@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-01)
 ---
 
 # Funding and phasing options: capability contract
@@ -115,7 +116,7 @@ No typed edge is reported to `mgmt:capability/capital-allocation` or `mgmt:capab
 For the steward (the answer would change a stage or a specification outcome):
 
 1. What this capability does at stage 2 of `pt:journey/new-product-initial-budget`: does it apply when a newly authorized product's needs do not fit its funding envelope, with no budget yet? (entry, open question 1).
-2. How the funding envelope is known in Pricing, budgeting & expense advisory: no context-map row carries it from Capital planning or from the books, and its content is not defined (entry, open question 4). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
+2. How the funding envelope is known in Pricing, budgeting & expense advisory: no context-map row carries it from Capital planning or from the books (entry, open question 4). Its content is partly decided (open register 3, P-01: own amount and period, set by the Management Team at the investment decision, released in phases, reviewed at each); any conditions beyond that are not defined. Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
 3. Funding for products not yet profitable (entry, open question 2; Product Team domain map, open question 4). *Decided 9 December 2026 (open register bss-053):* with no product results or forecast the alternatives are modelled on the budget effect alone, as partial advice naming the missing inputs (entry, open question 3).
 4. *Decided 10 December 2026 (open register 2, bss2-023; Product Team decisions, Finance 9):* when no alternative fits, advice goes out saying so and naming what is missing, never a refusal; the route for more funding is the team's separate funding request to Product portfolio management, which the advice names (guarantee 7; entry, open questions 5 and 6).
 

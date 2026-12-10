@@ -5144,8 +5144,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person in Employment & separation record what follows with a leaver whose device is not returned, and send back only the device's asset status; never held by an AI agent, and it locks or wipes nothing.
+  described: true
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -5614,8 +5614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, record a pay and reward decision that applies by rule the one published rate of the employee's role; it touches personal data and allocates no team's profit share.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/read-payment-dispute
   capability: mgmt:capability/payment-dispute-handling
   kind: query
@@ -5754,8 +5754,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record Durion's payroll tax registration with a tax or unemployment authority where people work, so that withholding can be set up.
+  described: true
 - id: mgmt:permission/payroll-tax-withholding/record-new-hire-report
   capability: mgmt:capability/payroll-tax-withholding
   kind: command
@@ -5764,8 +5764,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a new hire has been reported to the state new-hire reporting agency; it touches personal data about the employee.
+  described: true
 - id: mgmt:permission/payroll-tax-withholding/check-withholding-set-up
   capability: mgmt:capability/payroll-tax-withholding
   kind: query
@@ -8464,8 +8464,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a placement the Technical Team declined, with its team-level reason, as an uncompleted placement; it compares no people and keeps no count of declines.
+  described: true
 - id: mgmt:permission/technical-team-placement/hand-over-placed-person
   capability: mgmt:capability/technical-team-placement
   kind: command
