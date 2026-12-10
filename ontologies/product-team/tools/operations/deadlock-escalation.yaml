@@ -10,6 +10,9 @@
 # makes the outcome of an escalation the team's decision.
 
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+# Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6, 15 and 16);
+#   Management decisions-steward-survey.md, Strategy & Governance 7: facilitation before every escalation,
+#   any member may escalate once facilitation has failed.
 
 id: "pt:tools/operations/deadlock-escalation"
 status: draft
@@ -73,11 +76,12 @@ operations:
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
     kind: command
     when_to_use: >-
-      Use it when the team's members have themselves decided to escalate; for a hiring decision, only once
-      Business Support's consensus facilitation has been tried and consensus is still not reached.
+      Use it when a member of the team has decided to escalate, once Business Support's consensus facilitation
+      has been tried and consensus is still not reached; any member may do so (Strategy & Governance 7).
     when_not_to_use: >-
       Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
-      team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation.
+      team: the issue stays undecided. Do not use it for any matter before consensus facilitation.
+      Not for a reserved matter, which is referred, not escalated (Strategy & Governance 7).
       It passes on no content of coaching.
     inputs:
       - fact: "A matter the team must decide collectively and has not decided"
@@ -85,11 +89,11 @@ operations:
         personal_data: true
         required: always
         note: "Personal data depends on the matter."
-      - fact: "That the team's members have decided to escalate the issue"
+      - fact: "That a member of the team has decided to escalate the issue"
         from: "pt:role/consensus-facilitator"
         personal_data: false
         required: always
-        note: "The decision is the members'; the graph has no role for a team member as such. How it is reached is open (contract open question 4)."
+        note: "Any member may escalate once facilitation has failed (Strategy & Governance 7); the graph has no role for a team member as such, so the Consensus facilitator stands in."
       - fact: "Which steps the team has taken to resolve the issue; never the content of coaching"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
@@ -98,8 +102,8 @@ operations:
       - fact: "That Business Support's consensus facilitation was tried on the matter and consensus is still not reached"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
-        required: conditional
-        note: "When the issue is a hiring decision. Open for other matters (contract open question 3). No Product Team context-map row carries it (open question 2)."
+        required: always
+        note: "For every matter (Strategy & Governance 7). Carried on the Product Team context-map row 'Requests for consensus facilitation on any matter ...' (Consensus decisions & escalation, two-way)."
     outputs:
       - fact: "That the team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
@@ -114,9 +118,6 @@ operations:
       - "pt.not-ready.escalation-not-decided-by-members"
       - "pt.not-ready.consensus-facilitation-not-tried"
       - "pt.not-ready.tmlu-review-not-held"
-      - "pt.undecided.persistent-deadlock-criteria"
-      - "pt.undecided.escalation-procedure-not-defined"
-      - "pt.undecided.who-decides-to-escalate"
       - "pt.undecided.escalation-content"
       - "pt.undecided.escalation-without-failed-consensus"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
@@ -128,7 +129,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The escalation procedure, the steps that must come first for a matter that is neither a hiring decision nor an unfulfilled commitment, how the members decide and which Management role receives it are open (contract open questions 1, 3, 4 and 9). Settled by the steward survey, Management 10 (7 December 2026): an unfulfilled commitment is escalated only after a TMLU review or direct renegotiation."
+    open_note: "Which Management role receives it is open (contract open question 9), and so is what an escalation holds (open question 5). Settled: facilitation before every escalation and any member may escalate (Strategy & Governance 7; contract open questions 1, 3 and 4); an unfulfilled commitment is escalated only after a TMLU review or direct renegotiation (steward survey, Management 10)."
 
   - id: "pt:operation/deadlock-escalation/record-escalation-outcome"
     purpose: "Record what the Management Team returned on an escalated issue and route it back to the team."

@@ -22,8 +22,10 @@
 #          consensus of the member and the team, as the first TMLU does, and is recorded in Responsibilities & TMLUs;
 #          if they cannot agree, the route is the Team Management 6 route.
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
-# Not specified because undecided: what becomes of a transferred member's earlier TMLU; a new hire's first TMLU that
-#          cannot be agreed.
+# Settled, no scenario yet (open register 2, CONFIRMATIONS point 16; contract guarantee 12): a new hire's first TMLU
+#          that cannot be agreed is not recorded and follows the same route (mediation, then Governance, then back to
+#          the team).
+# Not specified because undecided: what becomes of a transferred member's earlier TMLU.
 #          See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's Team Member Letter of Understanding with the rest of the team.

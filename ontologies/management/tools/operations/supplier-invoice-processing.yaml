@@ -98,7 +98,7 @@ operations:
       - "mgmt.not-found.team-purchase-not-passed-for-payment"
       - "mgmt.declined.supplier-invoice-does-not-match-purchase"
       - "mgmt.undecided.invoice-match-tolerance-not-defined"
-      - "mgmt.undecided.receipt-confirmation-before-payment"
+      - "mgmt.not-ready.receipt-not-confirmed"
       - "mgmt.undecided.team-purchase-invoice-matching-owner"
       - "mgmt.not-permitted.order-change-outside-procurement"
     permission: "mgmt:permission/supplier-invoice-processing/record-invoice-match"
@@ -113,7 +113,7 @@ operations:
       moment: after_effect
       what_is_approved: "That invoices matched with no person present were matched to the right purchases."
     open: true
-    open_note: "What counts as a match and the tolerances are open (contract open question 1), as are receipt confirmation and the matching of a team's purchases (open questions 3 and 4)."
+    open_note: "What counts as a match and the tolerances are open (contract open question 1), as is the matching of a team's purchases (open question 4). Receipt is settled: the requester confirms it before payment (Shared Operations 9), so a matched invoice without that confirmation returns mgmt.not-ready.receipt-not-confirmed."
 
   - id: "mgmt:operation/supplier-invoice-processing/list-unmatched-invoices"
     purpose: "List the invoices that could not be matched and have reached a person."

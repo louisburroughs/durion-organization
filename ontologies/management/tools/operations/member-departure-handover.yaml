@@ -135,12 +135,11 @@ operations:
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.handover-not-confirmed"
       - "mgmt.not-found.departure-handover-not-started"
       - "mgmt.not-permitted.employment-leave-or-access-outside-handover"
-      - "mgmt.undecided.access-and-shared-secrets-in-handover"
     permission: "mgmt:permission/member-departure-handover/record-handover"
     callers:
       roles:
@@ -148,7 +147,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the report of access nobody else holds to Workplace technology & support (needs agreement from mgmt-shared-operations); a shared secret the member can still hand over and the order against access removal; who confirms."
+    open_note: "Contract open questions 2 and 6: the report of access nobody else holds now has a context-map row to Workplace technology & support (Team Management 5) but no cross-domain contract or event; who confirms. Settled (Conflict 2; Shared Operations 14; second open register, Confirmation 16): the handover is planned before the departure takes effect and does not delay access revocation; a sole-held secret goes to break-glass custody (contract guarantee 9); mgmt.undecided.access-and-shared-secrets-in-handover removed."
 
   - id: "mgmt:operation/member-departure-handover/read-handover"
     purpose: "Read where a member's handover stands: what is listed, which responsibilities are held or covered, which are gaps."

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Control remediation follow-up: capability contract
@@ -110,14 +111,14 @@ Not `requires` control testing: a shortfall may also come from an audit or an in
 - Specification: [`../specifications/control-remediation-follow-up.feature`](../specifications/control-remediation-follow-up.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
 - Decisions: steward survey Risk & Compliance 8 and 9 (`ontologies/management/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none. Open shortfalls pass to Enterprise risk inside the Risk & Compliance domain. The agreement of a fix with an operating domain, the update of a working standard, certification shortfalls from Standards and a disagreement sent to Governance have no context-map row.
+- Cross-domain contracts it relies on: none. Open shortfalls pass to Enterprise risk inside the Risk & Compliance domain. The agreement of a fix with an operating domain and the update of a working standard have no context-map row. Certification shortfalls from Standards, the outside auditor's findings from Governance and a disagreement sent to Governance have rows in the Management context map, but no cross-domain contract is written for them yet.
 
 ## Open questions
 
 1. The operating domain of each control and the role that agrees a fix (entry, open question 1); until then precondition 2 cannot be checked against a known counterpart.
-2. *Decided (steward survey Risk & Compliance 8):* a fix that meets a legal obligation binds; any other disagreement goes to Governance (guarantees 7 and 8). The hand-over to Governance has no context-map row and no error code yet (steward-survey knock-on notes).
+2. *Decided (steward survey Risk & Compliance 8):* a fix that meets a legal obligation binds; any other disagreement goes to Governance (guarantees 7 and 8). The hand-over to Governance travels on the row Compliance to Governance and raises `mgmt.declined.remediation-disagreement-to-governance` (confirmations of 10 December 2026, point 16).
 3. A time limit for a fix (entry, open question 3).
 4. *Decided (steward survey Risk & Compliance 8):* a failed retest keeps the same shortfall open under a revised fix (guarantee 9).
 5. The link to Standards for a working standard (entry, open question 5).
-6. The links that bring audit and inquiry findings in as shortfalls (entry, open question 6). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls; the row is to be added.
+6. *Settled (steward survey Risk & Compliance 9 and Strategy & Governance 8; confirmations of 10 December 2026, point 16):* Standards passes certification findings, a refusal or a loss to Compliance as shortfalls, and Governance passes the outside auditor's findings to Compliance, each on its own row; a government inquiry's findings arise in Compliance itself (`mgmt:capability/government-inquiry-response`), so no row is needed. `mgmt.undecided.audit-shortfall-link-not-agreed` is no longer raised here.
 7. What the approval tests, and whether recording and closing need their own (entry, open question 7).

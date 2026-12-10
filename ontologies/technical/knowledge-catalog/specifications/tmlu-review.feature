@@ -9,12 +9,14 @@
 #          trigger, outcome and stages 1 to 4), tech:catalog/contract/tmlu-record-keeping (guarantee 2),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 3, 9 and 12),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1 and other 12),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 # Not specified because undecided: where a revised TMLU is negotiated, agreed and recorded after an advancement;
-# who decides an advancement; whether the review may itself revise a TMLU; whether the review waits for the pay
+# whether the review may itself revise a TMLU; whether the review waits for the pay
 # and reward decision; who takes part in the review conversation; whether a member's disagreement with the result
-# is a dispute;
-# the review interval; what an AI agent may read.
+# is a dispute (parked, open register 2, confirmation 19);
+# the review interval.
 # See Open questions in capabilities/tmlu-review.md.
 Feature: TMLU review
   Reviewing each member's TMLU against what was agreed and revising it when responsibilities change.

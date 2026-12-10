@@ -137,7 +137,7 @@ No edge to `bss:capability/escalation-to-management-team` or `tech:capability/es
 5. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 6. Settled (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039): on a matter that is not a hiring decision the Management Team's outcome is direction that returns the matter to the team, binding only on a reserved matter (guarantee 4). The row for `pt.undecided.escalation-outcome-for-other-matters` was removed.
 7. What happens when the team resolves the issue itself after escalating. Settled for a matter returned to the team that it still cannot agree (open register, tech-066, Board choice): there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. It applies to every matter, as the hiring route does.
-8. Whether a reserved matter is referred here without a failed consensus (`bss:journey/compliant-path-design`, stage 6, gap). Precondition 1 cannot be checked for that use until it is decided.
+8. Whether a reserved matter is referred here without a failed consensus (`bss:journey/compliant-path-design`, stage 6, gap). Strategy & Governance 7 says "a reserved matter is referred, not escalated", which reads as answering it (not here); the code `pt.undecided.escalation-without-failed-consensus` was not in the steward's list of settled codes, so it is kept until the steward matches it (notes file).
 9. Which Management Team role receives the escalation.
 10. Guarantee 7 has no scenario.
 11. No legal point is stated; none has a source in the RAG.

@@ -26,6 +26,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (19)
 ---
 
 # TMLU review
@@ -88,11 +91,11 @@ Settled by a source:
 Not settled; each is an open question:
 
 - Where a revision that follows an advancement is negotiated, agreed and recorded (Open questions 1).
-- Who decides an advancement, so when it counts as recognised (journey stage 2, gap).
 - Whether the review may itself revise a TMLU (Open questions 3).
 - Who takes part in the review conversation, and how its result is reached.
-- What follows when the member disagrees with the result.
-- What an AI agent may read to gather evidence.
+- What follows when the member disagrees with the result (parked as open by The Board, open register 2, confirmation 19).
+
+Settled since (open register 2, confirmation 16): an advancement counts as recognised once the Technical Team has decided it by consensus (Talent Development 1); an AI agent gathering evidence gets no content of a TMLU, because only the member, the affected colleagues and whoever holds the record read it (Talent Development other 12).
 
 ## Rules it depends on
 
@@ -126,13 +129,13 @@ A member's TMLU, the evidence of delivered work set against the member's commitm
 ## Open questions
 
 1. **Where is the revised TMLU negotiated, agreed and recorded after an advancement?** Stage 5 of `tech:journey/member-advancement` uses Responsibility allocation and TMLU review only. `tech:journey/tmlu-review-cycle` follows a review with TMLU negotiation, the team's agreement and TMLU record keeping; the advancement journey has none of them and does not lead to the cycle. Until it is decided, the journey's outcome ("reflected in their responsibilities") can be met for the allocation and not for the TMLU.
-2. **Who decides an advancement?** The journey's stage 2 gap: "Who decides an advancement (the team by consensus, or the Management Team) is not recorded." Until it is decided, whether the review at stage 5 can start cannot be checked.
+2. *Closed (Talent Development 1; open register 2, confirmation 16):* the Technical Team decides each member's advancement by consensus; the Management Team is informed by report. The journey's stage 2 gap text is for the graph to update.
 3. **Does the review itself revise a TMLU?** The graph description says "revising it when responsibilities change". The cycle journey puts the revision in TMLU negotiation; `tech:journey/long-absence-cover` stage 4 ("Temporary revision of affected TMLUs") uses TMLU review and TMLU record keeping with no negotiation and no team agreement. The TMLU record keeping contract records only an agreed TMLU.
 4. **Does the review wait for the pay and reward decision?** Stage 4 comes before stage 5; no source says the review depends on it.
 5. **Who takes part in the review conversation, and how is its result reached?** The graph says "between people"; the operating model says "outcomes and peer feedback" and "peer evaluation should be evidence-based and allow a fair response" (evidence only). It is for the TMLU procedures (Governance), which are not in a catalog.
 6. **What follows when the member disagrees with the result, or the review shows commitments not met?** `tech:journey/tmlu-commitment-shortfall` is a candidate journey that itself starts with this capability; no rule says when a review becomes a shortfall. Settled (Team Management 12, 7 December 2026): a shortfall is raised by a member or the team, the review then takes evidence of delivered work from Project management, and if the recorded status behind that evidence later proves wrong the review is reopened and the member told. Settled too (open register 2, tech2-017): a dispute in the renegotiation that follows a held review goes to whole-team consensus and then the Technical route (see Exceptions). Whether a member's disagreement with the result itself counts as such a dispute is not stated.
 7. **The review interval** is set by Management's TMLU procedures and is not stated; "quarterly" is the operating model's proposal and the name of Business Support's facilitation capability, not a recorded decision for this team.
-8. **What an AI agent may read to gather evidence.** TMLUs are confidential to the team. Who in the team reads the content of a member's TMLU is settled (Talent Development other 12): only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs (role parked, Management open question 7). Whether an AI agent may read it stays open in the TMLU record keeping contract (its open question 3).
+8. **What an AI agent may read to gather evidence.** TMLUs are confidential to the team. Who in the team reads the content of a member's TMLU is settled (Talent Development other 12): only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs (role parked, Management open question 7). *Closed (open register 2, confirmation 16):* an AI agent is none of these readers and gets no content of the TMLU (TMLU record keeping contract, open question 3).
 9. **No context-map row carries Business Support's review facilitation to the Technical Team**, nor the TMLU procedures from Governance, nor a recognised advancement from Advancement & transfer pathways into Responsibilities & TMLUs. Decided, not yet on the maps: Business Support's TMLU facilitation serves the Technical Team, with a row in both teams' maps (Team Management 9), and Governance tells each team's Responsibilities & TMLUs directly of the TMLU procedures and their changes (Team Management 10). A TMLU agreed before the procedures are in force stands and is reviewed against them at its next review (Team Management 9). The row for a recognised advancement is still open.
 10. **How the new development plan (stage 6) and the revised TMLU relate.** Decided in part (Team Management 6): a new development plan requires the review's result. The same question is open for a first TMLU (`tech:journey/new-hire-onboarding-and-assessment`, stage 7, gap).
 11. **Which law applies to a TMLU review as an employment record** (for example a record of performance): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

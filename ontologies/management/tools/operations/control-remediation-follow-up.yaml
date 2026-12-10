@@ -36,15 +36,15 @@ operations:
         required: conditional
         note: "When an inspection finds a shortfall."
       - fact: "The findings of an audit"
-        from: "open"
+        from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "Open: no context-map row carries the outside auditor's findings to Compliance as shortfalls (contract open question 6). They are recorded as given (steward survey Risk & Compliance 8)."
+        note: "The outside auditor's findings, passed on by Governance over the row Governance to Compliance (steward survey Strategy & Governance 8); recorded as given (Risk & Compliance 8)."
       - fact: "A certification finding, refusal or loss"
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: conditional
-        note: "Passed on by Standards as a shortfall (steward survey Risk & Compliance 9); the context-map row is not yet added."
+        note: "Passed on by Standards as a shortfall over the row Standards to Compliance (steward survey Risk & Compliance 9)."
     outputs:
       - fact: "The shortfall record"
         to: "mgmt:subdomain/compliance"
@@ -55,7 +55,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 4, 6, 10, 11]
     errors:
-      - "mgmt.undecided.audit-shortfall-link-not-agreed"
       - "mgmt.undecided.operating-domain-of-control-not-recorded"
     permission: "mgmt:permission/control-remediation-follow-up/record-control-shortfall"
     callers:
@@ -69,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the shortfall stands as recorded against the control."
     open: true
-    open_note: "How findings of the outside auditor or a government inquiry arrive is open (contract open question 6); certification findings come from Standards (steward survey Risk & Compliance 9) once the row is added. Whether recording needs an approval of its own is open (open question 7)."
+    open_note: "The outside auditor's findings come from Governance and certification findings from Standards, each on its row; a government inquiry's findings arise in Compliance (contract open question 6 settled; confirmations of 10 December 2026, point 16). Whether recording needs an approval of its own is open (open question 7)."
 
   - id: "mgmt:operation/control-remediation-follow-up/propose-control-fix"
     purpose: "Propose a fix for an open shortfall, to be agreed with the domain that operates the control and approved by the Compliance officer."
