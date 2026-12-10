@@ -31,7 +31,7 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The ground for the move | A need to restructure; or an approach or opportunity for a merger, acquisition or exit | Strategy; external party (Open: no context-map row names a counterparty to a transaction) | no | always (one of them) |
-| Decision rights and approvals | What authority Governance grants (context-map row). Open: their content | Governance | no | always |
+| Decision rights and approvals | What authority Governance grants (context-map row): the Management Team plans and proposes by consensus, and a company-level transaction is in the board's reserved set (Strategy & Governance 1 and 9; open register mgmt-088) | Governance | no | always |
 | The capital position and funding for a transaction | A view of capital. Open: no context-map row carries it | Capital planning | no | Open |
 | The decision on the restructuring or transaction | The board's resolution, on the Management Team's consensus proposal, and any required vote, certified (Strategy & Governance 1, 9) | Governance (Board reporting; Shareholder vote administration) | no | always, before anything is recorded as decided |
 | Counterparty diligence | The findings of diligence on the counterparty | Due diligence support (`mgmt:capability/due-diligence-support`; Strategy & Governance 9) | Open | for a merger, acquisition or exit |
@@ -70,7 +70,7 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 
 ## Error behaviour
 
-`mgmt.undecided.corporate-transaction-approval` and `mgmt.undecided.acquirer-due-diligence` are no longer used (Strategy & Governance 1 and 9). `mgmt.not-ready.transaction-not-signed-before-announcement` is new with the decisions of 7 December 2026.
+`mgmt.undecided.corporate-transaction-approval`, `mgmt.undecided.acquirer-due-diligence` and `mgmt.undecided.strategy-decision-rights-not-defined` are no longer used (Strategy & Governance 1 and 9; open register mgmt-088), and are retired under Confirmation 16 of the second open register (10 December 2026). `mgmt.not-ready.transaction-not-signed-before-announcement` is new with the decisions of 7 December 2026.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -82,7 +82,6 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 | The decision is to be recorded and the board has not resolved on the move | `mgmt.not-ready.board-decision-not-given` | Nothing is recorded as decided (precondition 3) | Puts the move to the board through Board reporting |
 | The decision is to be recorded and a required vote has not been certified | `mgmt.not-ready.vote-outcome-not-certified` | Nothing is recorded as decided (precondition 3) | Waits for the certified outcome |
 | A notice is to be sent before the transaction is signed | `mgmt.not-ready.transaction-not-signed-before-announcement` | Nothing is sent (guarantee 8) | Holds the prepared notice until signature |
-| Which decision rights Governance grants for the move is asked | `mgmt.undecided.strategy-decision-rights-not-defined` | Nothing is assumed | Stops and raises the open question |
 | Nobody is named who may sign for the corporation | `mgmt.undecided.transaction-signatory-not-named` | Nothing is recorded as signed | Stops and raises the open question with Governance (entry, open question 2) |
 | The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 5) | Stops and raises the open question (entry, open question 4) |
 

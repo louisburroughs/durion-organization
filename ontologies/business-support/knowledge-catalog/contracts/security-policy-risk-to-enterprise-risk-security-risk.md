@@ -49,7 +49,7 @@ An **agreed message**: rated security risk is passed to Enterprise risk. It is n
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Security policy & risk | Pass approved, rated security risk | Pass a rating the Security risk architect has not approved; record a risk as accepted |
-| Enterprise risk | Receive the rated security risk for the enterprise risk register | Open: whether it may change a rating, and who accepts a risk left untreated (open question 2) |
+| Enterprise risk | Receive the rated security risk for the enterprise risk register | Accept a security risk for the owning team (the owning team accepts, within the risk appetite, recorded in Security policy & risk; Data Management & Security 11). Open: whether it may change a rating |
 
 ## Shared meaning
 

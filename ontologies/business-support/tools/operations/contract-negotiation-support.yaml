@@ -51,7 +51,7 @@ operations:
     guarantees: [2, 3]
     errors:
       - "bss.not-ready.negotiation-terms-not-stated"
-      - "bss.declined.financing-documents-not-drafted-in-contract-support"
+      - "bss.declined.financing-documents-not-handled-in-contract-support"
       - "bss.undecided.contract-support-handover-message"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"

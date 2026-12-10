@@ -63,7 +63,7 @@ operations:
     guarantees: [2, 6, 10, 11]
     errors:
       - "bss.not-ready.contract-deal-facts-not-given"
-      - "bss.declined.financing-documents-not-drafted-in-contract-support"
+      - "bss.declined.financing-documents-not-handled-in-contract-support"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/contract-drafting/hand-over-drafting-instruction"

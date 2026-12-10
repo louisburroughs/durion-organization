@@ -50,7 +50,7 @@ None of these is settled by a recorded decision; each is an open question.
 
 - Whether the matter needs a vote at all is not established (Open questions 1).
 - The rules of the vote (who may vote, notice, quorum, the majority needed, consent in writing) are not recorded (Open questions 2).
-- Who is entitled to vote cannot be established: where the share register is kept is not stated (Open questions 3).
+- Who is entitled to vote: *settled* in where it is read; the shareholder register sits with the corporate records in Governance (Strategy & Governance 8; Open questions 3).
 - The vote does not approve the matter: what then happens to the transaction sits with its lead, not here.
 - A shareholder or investor disputes the count or the outcome.
 - The matter is withdrawn before the vote is held.

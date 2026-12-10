@@ -146,7 +146,7 @@ operations:
       moment: before_effect
       what_is_approved: "The test result, as the control status Enterprise risk and the board's reporting rely on."
     open: true
-    open_note: "What the approval tests is open (contract open question 5). The findings to Governance have no context-map row (open question 3)."
+    open_note: "What the approval tests is open (contract open question 5). The findings reach Governance as control status over the row Compliance to Governance (Risk & Compliance 9; open question 3 settled)."
 
   - id: "mgmt:operation/control-testing/decline-control-test-result"
     purpose: "Decline a drafted test result, so that it does not stand and the control gets no new status."

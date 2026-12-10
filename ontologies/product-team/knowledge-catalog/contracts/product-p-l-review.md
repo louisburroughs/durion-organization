@@ -75,6 +75,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The team disputes a figure in its product P&L | `bss.undecided.disputed-figure-route` (existing, Business Support) | The figure stays as reported (guarantee 4) | Stop and raise the open question |
 | The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
 
+No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; to be retired), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code stays Business Support's, where `profit-participation-calculation` still raises it).
+
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 5.
@@ -89,7 +91,7 @@ Edges within `pt:journey/product-results-and-portfolio-exchange` only.
 | --- | --- | --- | --- |
 | `pt:capability/product-p-l-review` | requires | `bss:capability/product-results-explanation` | Precondition 1 holds only because the explanation was given (its guarantee 1); both in stage 1 |
 | `bss:capability/product-p-l-reporting` | precedes | `pt:capability/product-p-l-review` | Both in stage 1; in `pt:journey/product-p-l-review` the reporting is stage 2 and the review stage 3. Not `requires`: the review rests on the explanation, and who may read the view is undecided (`bss.undecided.p-l-view-readers`) |
-| `pt:capability/product-p-l-review` | precedes | `pt:capability/product-results-reporting` | Stage 1 before stage 2. Not `requires`: no context-map row carries the reading there (open question 3), and that contract names the product's figures as Open |
+| `pt:capability/product-p-l-review` | precedes | `pt:capability/product-results-reporting` | Stage 1 before stage 2. The reading reaches it as "The team's P&L" (Product Evolution 19). Not `requires`: that contract names the product's figures as Open |
 | `pt:capability/product-p-l-review` | precedes | `pt:capability/commercial-results-reporting` | Stage 1 before stage 2 in this journey. Mere order; in `pt:journey/commercial-results-reporting` the order is the other way round (stage 3, then this capability at stage 4) |
 
 ## Links

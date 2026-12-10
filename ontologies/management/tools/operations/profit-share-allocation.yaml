@@ -108,7 +108,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake."
+    open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake (parked as open, second open register, Confirmation 19). A stake of one or some members is declared and they stand aside in Decision conflict handling (Team Management 10; contract guarantee 11); mgmt.undecided.personal-stake-in-decision is raised here only when every member has a stake."
 
   - id: "mgmt:operation/profit-share-allocation/record-board-decision"
     purpose: "Record the board's decision on the allocation: approved or not approved."
@@ -173,7 +173,6 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.profit-share-allocation-not-approved-by-board"
-      - "mgmt.undecided.profit-share-allocation-route-to-payroll"
       - "mgmt.undecided.profit-share-use-other-than-payments"
       - "mgmt.not-permitted.profit-share-allocation-by-ai-agent"
     permission: "mgmt:permission/profit-share-allocation/hand-over-approved-allocation"

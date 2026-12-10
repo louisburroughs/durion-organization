@@ -29,6 +29,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 20)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # TMLU negotiation: capability contract
@@ -109,7 +111,7 @@ No policy or invariant in the Business Support catalog states the record-keeping
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`: precondition 1 for a member who arrives by transfer.
 - The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. Would show as how a negotiation is run and accepted; Open until they are.
 
-Guarantee 4 rests on the graph's mode and mode reason, which are candidates. Guarantees 6 to 9 and preconditions 3 and 4 rest on the steward survey, Team Management 5, 6, 7 and 16; no catalog entry states them.
+Guarantee 4 rests on the graph's mode and mode reason, which are candidates. Guarantees 6 to 9 and preconditions 3 and 4 rest on the steward survey, Team Management 5, 6, 7 and 16; guarantee 12 on Team Management 6, Conflict 20 and bss-118; no catalog entry states them. `bss.undecided.own-tmlu-negotiation-not-concluded` is no longer used here and is retired (open register 2, confirmation point 16); `bss.undecided.first-responsibilities-of-transferred-member` is settled by Team Management 5 (precondition 3) and retired with it.
 
 ## Related capabilities
 
