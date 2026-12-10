@@ -499,3 +499,39 @@ Bundled rows (59 per-code rows inside pt3-043, pt3-045, pt3-046, pt3-047, pt3-04
 Cross-team conflicts: 12 contradictions (part A), 22 dependencies and points to watch (part B), and 13 differing T items (part C; they overlap A1 and A2).
 
 Kind changes proposed by answers: 5 T items to S (bss3-036, bss3-030, mgmt3-056, mgmt3-039, pt3-028), 1 to P (pt3-044), 2 sub-rows to P, 1 Standards decision outside the four kinds (mgmt3-063).
+
+## Agent to item ids it must respond to in round 2
+
+Built from the "Agents who must respond" and "Source agents" columns of the T table and the bundled rows, and from part A of the conflicts. P, R and E items are not in round 2: they go to The Board with the round-1 Proposals and the research.
+
+| Agent | Items | Count |
+| --- | --- | --- |
+| `bss-coaching-advice` | bss3-042, tech3-027 | 2 |
+| `bss-data-management-security` | bss3-021, bss3-022, bss3-024, bss3-025, bss3-027, bss3-041, bss3-048, mgmt3-038, mgmt3-059, mgmt3-063, pt3-024, pt3-039, pt3-043, pt3-044, tech3-025, tech3-028, tech3-032, tech3-035, tech3-039, pt3-046 / code 52, pt3-046 / code 51, pt3-047 /, pt3-043.13, pt3-043.14, pt3-048 /, Conflict A3 (mgmt3-093, mgmt3-110), Conflict A5 (pt3-047 (`containment-decision-side`)), Conflict A6 (tech3-061 (option B)) | 28 |
+| `bss-financial-advisory` | bss3-029, bss3-030, bss3-031, bss3-032, bss3-034, bss3-035, mgmt3-056, pt3-021, pt3-027 | 9 |
+| `bss-legal` | bss3-020, bss3-036, bss3-037, bss3-038, bss3-039, bss3-041, bss3-047, pt3-039, pt3-041, tech3-023, pt3-047 / | 11 |
+| `bss-marketing-analytics-enablement` | bss3-041, mgmt3-054 | 2 |
+| `bss-people-enablement` | bss3-022, bss3-024, bss3-025, bss3-026, bss3-027, bss3-028 | 6 |
+| `bss-procurement-advisory` | bss3-021, bss3-022, bss3-023, bss3-024, bss3-026, bss3-034, pt3-030 | 7 |
+| `bss-service-management` | bss3-020, bss3-045, bss3-046, bss3-047, bss3-048, mgmt3-036 | 6 |
+| `bss-team-management` | bss3-028, bss3-035, bss3-042, bss3-043, bss3-044, bss3-045, mgmt3-041, mgmt3-058 | 8 |
+| `mgmt-finance-investor-relations` | bss3-030, mgmt3-028, mgmt3-029, mgmt3-044, mgmt3-047, mgmt3-052, mgmt3-055, mgmt3-056, pt3-049, pt3-046 / code 40, pt3-048 /, Conflict A12 (mgmt3-052) | 12 |
+| `mgmt-human-resources` | mgmt3-025, mgmt3-027, mgmt3-031, mgmt3-042, mgmt3-057, mgmt3-058, mgmt3-059, mgmt3-061, mgmt3-064, pt3-035, pt3-049, tech3-037, tech3-038, Conflict A7 (mgmt3-057 (knock-on)), Conflict A10 (tech3-040) | 15 |
+| `mgmt-risk-compliance` | bss3-039, bss3-044, mgmt3-025, mgmt3-027, mgmt3-028, mgmt3-030, mgmt3-033, mgmt3-037, mgmt3-039, mgmt3-043, mgmt3-044, mgmt3-046, mgmt3-048, mgmt3-050, mgmt3-051, mgmt3-052, mgmt3-053, mgmt3-054, mgmt3-055, mgmt3-063, mgmt3-064, pt3-028, pt3-037, pt3-047 /, Conflict A8 (pt3-028 / Q-032), Conflict A12 (mgmt3-052) | 26 |
+| `mgmt-shared-operations` | bss3-046, mgmt3-030, mgmt3-031, mgmt3-032, mgmt3-033, mgmt3-034, mgmt3-035, mgmt3-036, mgmt3-037, mgmt3-038, mgmt3-039, mgmt3-040, mgmt3-041, mgmt3-042, mgmt3-044, mgmt3-045, mgmt3-046, mgmt3-063, tech3-026, tech3-032, tech3-043, tech3-046, tech3-047, Conflict A1 (mgmt3-040 (and its duplicate tech3-033)), Conflict A2 (mgmt3-035, tech3-031), Conflict A3 (mgmt3-093, mgmt3-110), Conflict A4 (pt3-045 (open question 2 of `ontology-bundle-setup`)) | 27 |
+| `mgmt-strategy-governance` | bss3-031, bss3-037, bss3-043, bss3-045, mgmt3-026, mgmt3-029, mgmt3-043, mgmt3-045, mgmt3-047, mgmt3-048, mgmt3-049, mgmt3-050, mgmt3-055, mgmt3-058, mgmt3-060, mgmt3-062, pt3-025, pt3-031, pt3-038, pt3-039, pt3-041, tech3-022, tech3-023, tech3-026, tech3-027, tech3-030, tech3-038, tech3-049, Conflict A11 (pt3-031) | 29 |
+| `mgmt-team-management` | bss3-028, bss3-035, bss3-042, bss3-044, bss3-045, mgmt3-025, mgmt3-057, mgmt3-060, mgmt3-061, tech3-037, tech3-038, Conflict A7 (mgmt3-057 (knock-on)) | 12 |
+| `pt-customer-experience` | bss3-031, mgmt3-047, pt3-019, pt3-022, pt3-023, pt3-024, pt3-025, pt3-037, pt3-046, pt3-046 / code 7, pt3-046 / code 39, pt3-046 / code 40, pt3-046 / code 44, pt3-046 / code 50, pt3-046 / code 56, pt3-046 / code 71, pt3-046 / code 82, pt3-046 / code 88, pt3-046 / code 90, pt3-046 / code 91, pt3-046 / code 38, pt3-046 / code 52, pt3-046 / code 83, pt3-046 / code 43, pt3-046 / code 87, pt3-046 / code 51, pt3-047 /, pt3-048 / | 28 |
+| `pt-finance` | bss3-024, bss3-030, mgmt3-029, mgmt3-056, mgmt3-062, pt3-019, pt3-021, pt3-027, pt3-030, pt3-031, pt3-049, pt3-046 / code 44, Conflict A11 (pt3-031) | 13 |
+| `pt-go-to-market` | bss3-029, bss3-032, bss3-047, pt3-019, pt3-020, pt3-024, pt3-027, pt3-028, pt3-048, pt3-046 / code 39, pt3-046 / code 40, pt3-046 / code 44, pt3-046 / code 50, pt3-046 / code 71, pt3-046 / code 88, pt3-046 / code 38, pt3-046 / code 43, pt3-048 /, Conflict A8 (pt3-028 / Q-032) | 19 |
+| `pt-management` | bss3-024, bss3-025, bss3-027, bss3-039, bss3-042, mgmt3-041, pt3-035, pt3-040, pt3-045, tech3-029, tech3-037, tech3-049, pt3-046 / code 91 | 13 |
+| `pt-product-development` | bss3-032, mgmt3-046, pt3-020, pt3-034, pt3-037, pt3-043, pt3-047, tech3-032, pt3-047 /, pt3-043.4, Conflict A5 (pt3-047 (`containment-decision-side`)) | 11 |
+| `pt-product-evolution` | bss3-032, pt3-022, pt3-023, pt3-024, pt3-034, pt3-038, pt3-039, pt3-040, pt3-041, pt3-042, pt3-043, pt3-046 / code 7, pt3-046 / code 50, pt3-046 / code 56, pt3-043.1, pt3-043.3, pt3-048 / | 17 |
+| `pt-product-ontology` | pt3-043, pt3-044, pt3-045, pt3-046 / code 82, pt3-046 / code 83, pt3-043.1, pt3-043.2, pt3-043.3, pt3-043.4, pt3-043.5, pt3-043.6, pt3-043.9, pt3-043.10, pt3-043.11, pt3-043.13, pt3-043.14, pt3-043.15, Conflict A4 (pt3-045 (open question 2 of `ontology-bundle-setup`)) | 18 |
+| `tech-ai-agent-engineering` | mgmt3-035, mgmt3-050, pt3-043, tech3-025, tech3-035, tech3-039, tech3-042, pt3-043.13, Conflict A2 (mgmt3-035, tech3-031), Conflict A6 (tech3-061 (option B)) | 10 |
+| `tech-architecture-standards` | mgmt3-035, mgmt3-063, pt3-043, pt3-045, tech3-025, tech3-026, tech3-032, tech3-043, tech3-046, tech3-047, tech3-048, pt3-043.11, Conflict A2 (mgmt3-035, tech3-031) | 13 |
+| `tech-delivery-practices-tooling` | mgmt3-040, mgmt3-050, pt3-043, tech3-028, tech3-035, tech3-042, tech3-043, pt3-043.4, Conflict A1 (mgmt3-040 (and its duplicate tech3-033)) | 9 |
+| `tech-experimentation-innovation` | bss3-038, mgmt3-036, pt3-034, tech3-021, tech3-022, tech3-023, tech3-043, Conflict A6 (tech3-061 (option B)) | 8 |
+| `tech-knowledge-engineering` | bss3-045, mgmt3-050, mgmt3-058, mgmt3-063, pt3-043, pt3-045, tech3-024, tech3-046, pt3-043.6, pt3-043.9, pt3-043.10, pt3-043.11, Conflict A4 (pt3-045 (open question 2 of `ontology-bundle-setup`)) | 13 |
+| `tech-talent-development` | tech3-029, tech3-030, tech3-037, tech3-038, tech3-044, tech3-045, tech3-049, Conflict A9 (tech3-037, tech3-049) | 8 |
+| `tech-team-management` | bss3-028, bss3-035, bss3-042, bss3-045, mgmt3-040, mgmt3-041, mgmt3-057, tech3-027, Conflict A1 (mgmt3-040 (and its duplicate tech3-033)), Conflict A7 (mgmt3-057 (knock-on)), Conflict A10 (tech3-040) | 11 |
