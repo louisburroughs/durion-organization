@@ -32,6 +32,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-07)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087)
 ---
 
 # Escalated deadlock resolution: capability contract
@@ -46,6 +48,7 @@ Promises a team that a decision it escalated because it could not reach consensu
 | The steps already taken | Which earlier steps have been taken (direct discussion, renegotiation, conflict coaching), never the content of coaching; Business Support reports the steps it took part in, with the content-free fact of its suitability check (team, date and result, which may be "not the applicable step"; no person, content or reasons; kept only by Coaching & Advice and shown on escalation only, conflict 3), and the team supplies the steps Business Support never saw (Strategy & Governance 7, other 17) | Consensus facilitation & escalation support (Business Support Team), asked by this capability; the escalating team | no | always |
 | That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached; the only step Business Support requires or reports as required (conflict 4). Governance asks the team about direct discussion and records the answer as information; Business Support does not verify it | Consensus facilitation & escalation support (Business Support Team); the escalating team (direct discussion) | no | facilitation always (Strategy & Governance 7); direct discussion never required |
 | The outcome of the check for conflicts of interest | That the Management Team applied the conflict-of-interest check, and whether a CEO or CTO is party and steps aside. Open: what the rule requires of anyone else with a stake (entry, open question 4) | Consensus decisions & escalation (Management Team; `mgmt:capability/decision-conflict-handling`) | yes; held in Consensus decisions & escalation (Management Team) | always (Strategy & Governance 3) |
+| The board's answer on a matter a team could not agree | What the board answered on a matter a team sent to Governance after an escalation's outcome had returned it and the team still could not agree (guarantee 13) | Governance (`mgmt:capability/board-reporting`, operation `record-board-decision`) | depends on the matter | when the board has answered (Q-086 option B; Confirmation 6) |
 
 ## Outputs
 

@@ -82,7 +82,6 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | The handover is asked to end or settle the member's employment, administer the leave, close an account or grant or revoke access | `mgmt.not-permitted.employment-leave-or-access-outside-handover` | Nothing of the employment, the leave or access changes (guarantees 4 and 5) | Takes it to Employment & separation, Payroll & benefits, Workplace technology & support or Business Support's Identity & access management |
 | Whether an absence counts as long is asked | `mgmt.undecided.long-absence-not-defined` | No cover is planned on an assumed length | Stops and raises the open question (entry, open question 5) |
 | How the team learns of a departure other than a resignation, or what it is told, is asked | `mgmt.undecided.team-notification-of-departure` (existing) | Nothing about the person is assumed | Stops and raises the open question (entry, open question 6) |
-| The member's commitments are to be read from the member's TMLU | `mgmt.undecided.management-tmlu-not-ratified` (existing; worded for onboarding, would need widening) | No TMLU is read | Stops and raises the open question (Management domain map, open question 2) |
 
 ## Rules enforced
 

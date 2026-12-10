@@ -6,7 +6,10 @@
 # INVARIANT: CONSENSUS, NEVER VOTING (pt:catalog/invariant/consensus-not-voting, as the
 # Business Support domain map and the operating model extend it to this team).
 # - No operation here takes, counts or records a vote, a majority or a tie-breaker.
-#   A matter ends as a decision the team reached by consensus, or as no decision.
+#   A matter ends as a decision the team reached by consensus, or as no decision; a matter the
+#   team still could not agree after an escalation ends with the board's answer, which binds the
+#   team and is recorded as the board's answer, never as the team's decision (The Board, C-02 A,
+#   10 December 2026: the rule against a tie-breaker applies inside a team, not above it).
 # - No AI agent may call any operation here (mode human-only), and nothing here lets
 #   an AI agent, a role or a tool decide or agree for the team or for a member.
 # - No operation has an approval block: nobody approves the team's decision.
@@ -192,10 +195,24 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-business-support"
+    direction: consumes
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/consensus-decision-making/request-team-decision"
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-business-support"
+    direction: consumes
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/consensus-decision-making/request-team-decision"
 
 open_questions:
-  - "No event is written: every output stays inside Team Management, where subdomains may share a model. The context-map row for the code of conduct and conflict-of-interest rule (into Business Support) is the Management Team's to realize. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
+  - "The two consumed events realize the row 'Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support' (open register 2 confirm-apply, Q-051 common ground 1). No event is written for the board's answer coming back (Q-086 option B; no cross-domain contract yet). Every other output stays inside Team Management, where subdomains may share a model. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
   - "A member's position must come from that member, but the graph has no role id for a Business Support Team member as such, so callers.roles cannot express that only the member gives it."
   - "The graph gives ai-assisted as a secondary mode (AI can prepare options and summaries beforehand). Mode human-only closes every operation here to AI agents, so that preparation has no operation; whether it should have one is a mode question for the graph."
   - "Whether record-consensus-outcome and bss:capability/team-decision-log are one recording or two is not settled by the contract; the log is written by another run."

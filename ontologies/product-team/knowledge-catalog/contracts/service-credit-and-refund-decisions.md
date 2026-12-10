@@ -26,6 +26,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093)
 ---
 
 # Service credit and refund decisions: capability contract
@@ -125,9 +127,9 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/budg
 
 ## Open questions
 
-1. The team pricing limit has no value and no stated measure; whether a credit or refund is within it cannot be checked. Precondition 3 cannot be tested until then. What happens to one above it is settled (steward survey, Finance 11: the Management Team decides it); which Management subdomain receives it, and the row that carries it, are not.
+1. The team pricing limit has no value and no stated measure; whether a credit or refund is within it cannot be checked. Precondition 3 cannot be tested until then. What happens to one above it is settled (steward survey, Finance 11: the Management Team decides it), and so is where it goes (open register pt-022; Strategy & Governance 5; open register 2, Q-093, confirmed by The Board on 10 December 2026): a request to Governance, decided in Above-limit price decision as a recorded exception. The context-map row that carries the request and the answer is not yet drawn (open question 3).
 2. Whether the decision is the Customer success partner's alone or the team's by consensus, for all cases or some.
-3. No context-map row brings the contract's terms and promised service levels, or the published team pricing limit, to Customer success & accounts.
+3. No context-map row brings the contract's terms and promised service levels, or the published team pricing limit, to Customer success & accounts. The row for an above-limit credit or refund ("Customer success & accounts | Governance | above-limit credit or refund request; Governance's recorded exception or decline back", two-way) is implied by open register 2, Q-093, and is for `context-map-cartographer` in both the Product Team and Management maps.
 4. Settled (steward survey, Finance 10): an issued credit or refund reaches the team from the books as a cost; nothing is sent from here to Team budget & P&L.
 5. Whether anything comes back from central billing (issued, failed, returned). The row is one-way.
 6. What the decided credit or refund carries, and what "service credit" and "refund" consist of.

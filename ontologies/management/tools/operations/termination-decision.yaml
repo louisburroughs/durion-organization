@@ -62,9 +62,11 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a termination case rests on the member's TMLU and the original, which Governance
-      holds, has not yet been obtained.
+      holds, has not yet been obtained, and the member has been told that the case has started
+      (contract precondition 4; Q-036, Board answer C-01, 10 December 2026).
     when_not_to_use: >-
-      Do not use it for any purpose other than a termination case. Never called by an AI agent.
+      Do not use it for any purpose other than a termination case, or before the member has been
+      told that the case has started. Never called by an AI agent.
     inputs:
       - fact: "The termination case"
         from: "mgmt:subdomain/employment-separation"

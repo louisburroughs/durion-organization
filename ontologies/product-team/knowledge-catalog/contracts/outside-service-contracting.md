@@ -105,7 +105,7 @@ Failures of the drafting, the negotiation support and the signature are defined 
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team` (Business Support's rule; honoured from the team's side): guarantees 2, 3 and 4.
 - `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: guarantee 3.
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2: the team contracts for itself, within its limits; the shared-vendor error.
-- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 1.
+- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 1; vendor selection guidance and the signed-off vendor check result are conditional inputs, never preconditions.
 - Guarantees 6 to 8 rest on the steward survey decisions Finance 11 to 13 (Product Team, Decisions from review).
 
 ## Related capabilities
@@ -117,6 +117,7 @@ Edges within `bss:journey/contract-request-to-signature` only.
 | `pt:capability/outside-service-contracting` | triggers | `bss:capability/service-request-intake` | Stage 1: the journey's trigger is a Product Team asking for a contract; the team's request is what intake receives |
 | `pt:capability/outside-service-contracting` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 2. Mere order |
 | `pt:capability/outside-service-contracting` | requires | `bss:capability/signature-routing` | The one delegated-limit check sits there; this capability calls it and keeps none of its own (conflict 10). Not in this journey's adjacent stages; listed for the graph |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/vendor-data-recovery` | In `pt:journey/team-vendor-exit`, stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract; what the vendor's contract obliges on the return of data reaches Vendor data recovery from Contract support, not from here. Replaces `outside-service-contracting` `precedes` `customer-environment-and-data-migration` (open register 2, Q-063 option A, consented 10 December 2026; pt2-051). Not in this journey; listed for the graph |
 
 Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `pt:capability/team-vendor-management` (stages not adjacent in this journey; the edges Finance 12 implies are listed for the graph).
 

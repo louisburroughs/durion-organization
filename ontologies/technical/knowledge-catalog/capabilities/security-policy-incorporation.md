@@ -36,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** none in the graph.
-- **Named in journeys:** Security risk architect (`bss:role/security-risk-architect`) and Privacy officer (`bss:role/privacy-officer`), Business Support, in the stages that use this capability; MCP generator maintainer (`tech:role/mcp-generator-maintainer`) in `tech:journey/mcp-generator-release`, stage 3; Standards steward (`mgmt:role/standards-steward`) in `bss:journey/security-policy-lifecycle`, stage 4.
+- **Named in journeys:** Security risk architect (`bss:role/security-risk-architect`) and Privacy officer (`bss:role/privacy-officer`), Business Support, in the stages that use this capability; Standards steward (`mgmt:role/standards-steward`) in `bss:journey/security-policy-lifecycle`, stage 4.
 
 ## How it is done
 

@@ -67,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: the route to Product Teams and the file format the MCP generators expect."
+    open_note: "Contract open question 2: the file format the MCP generators expect. The route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, Q-126, extending tech2-032)."
 
   - id: "tech:operation/permissions-file-tooling/check-permissions-file"
     purpose: "Find where a product's permissions file and its OpenAPI document are out of step, in the team's own pipeline."
@@ -90,10 +90,10 @@ operations:
         required: conditional
         note: "Absent for a product that has none yet; every operation is then reported without an entry."
       - fact: "A release of the permissions file tooling"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
         required: always
-        note: "Which row carries the tooling to the team is open (contract open question 1)."
+        note: "Received on the row 'pipeline tooling, CI checks' and taken into the team's pipeline by DevOps (open register 2, Q-126, extending tech2-032). Who runs the check is a role question, left open."
     outputs:
       - fact: "Permissions file findings"
         to: "pt:role/contract-and-tool-curator"
@@ -198,7 +198,7 @@ events:
     operation: "tech:operation/permissions-file-tooling/publish-permissions-file-tooling"
 
 open_questions:
-  - "No event goes to a Product Team or to Business Support: no context-map row carries API documentation & contract tooling to them (contract open question 1)."
+  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
   - "No operation checks the permission mapping against Business Support's security policy; no capability does (contract open question 5)."
   - "Access capabilities and a generated lexicon (guide 8, Proposed) are not designed here; no capability covers them (contract open question 5)."
   - "Other journeys use this capability (agent tool exposure, agent and service identity, generator release, catalog refresh set-up); only their shared needs are designed here."

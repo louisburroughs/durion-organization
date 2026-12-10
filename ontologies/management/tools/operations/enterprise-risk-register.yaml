@@ -32,7 +32,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the reporting domain or team, in its own terms. Open: which links are agreed (contract open question 5)."
+        note: "From the reporting domain or team, in its own terms, over its context-map row into Enterprise risk (contract open question 5)."
       - fact: "The report after customer data loss without a security breach"
         from: "pt:subdomain/sre"
         personal_data: true

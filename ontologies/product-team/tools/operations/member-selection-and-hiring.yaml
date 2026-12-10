@@ -9,6 +9,12 @@
 # rejects a candidate, records a selection by vote, or lets an AI agent or a
 # screening result decide. The selection is recorded only from the team's
 # consensus decision, and only a person may record it.
+#
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md
+#   (Q-052: screened-candidates consumed on list-candidates; Q-104: a hire's outcome at intake comes back;
+#   Q-112: request-screening and request-training emit the requests; Q-113: record-hiring-ended) and
+#   BOARD-ANSWERS.md (C-06: record-hiring-ended and Talent acquisition's record-withdrawal confirmed),
+#   10 December 2026.
 
 id: "pt:tools/operations/member-selection-and-hiring"
 status: draft
