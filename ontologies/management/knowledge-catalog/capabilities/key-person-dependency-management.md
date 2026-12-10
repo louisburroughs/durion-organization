@@ -79,7 +79,6 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - Whether the input to the corporate continuity plan names members or only responsibilities.
-- How the team's aggregate people-risk signal reaches Enterprise risk (journey gap, `mgmt:journey/mgmt-key-person-dependency`, stage 5).
 - Who judges that only a new member can relieve a dependency.
 - A dependency nobody in the team can or will take on, with no hire in sight.
 - What makes an account critical (the same gap as in Break-glass access custody).
@@ -116,7 +115,7 @@ That a responsibility, a piece of knowledge, an account or a relationship rests 
 
 1. **No context-map row** carries the team's key-person dependency to Enterprise risk (as an input to the continuity plan, or as an aggregate people-risk signal), or anything about accounts held by one member to Workplace technology & support. The graph and the journeys show each; no cross-domain contract was written.
 2. **Names or responsibilities.** Whether the input to the corporate continuity plan names the member a dependency rests on, or only the responsibility (corporate continuity planning, open question 7).
-3. **The team's people-risk signal.** How a team's own aggregate people-risk signal reaches Enterprise risk alongside Human Resources' reporting is not defined (journey gap; `mgmt.undecided.team-people-risk-signal-route`). In a team as small as the Management Team, whether any aggregate of its key-person dependency can avoid pointing to one person is also open.
+3. *Settled (Risk & Compliance 5 and 7; second open register, Confirmation 16; second confirmation cycle, Q-083 and The Board, C-14, 10 December 2026):* the team's residual key-person dependency reaches Enterprise risk only in the Management Team's one risk report per cycle, which [Team risk reporting](team-risk-reporting.md) (Project management) assembles, agrees by consensus and sends on the row Project management to Enterprise risk; a group too small to hide a person is merged or withheld with the reason given. Still open: in a team as small as the Management Team, whether any aggregate of its key-person dependency can avoid pointing to one person.
 4. **How often.** "A scheduled review" has no schedule, and no change in people is defined as one that triggers a review.
 5. **Who judges** that a dependency can be relieved only by a new member, and whether the team agrees it.
 6. **Who confirms a finding.** The mode reason leaves the reduction to members; whether a listed dependency stands on the steward's word, the member's or the team's is not recorded (the Product Team's capability has its Continuity steward agree findings; the Management Team has no such rule).

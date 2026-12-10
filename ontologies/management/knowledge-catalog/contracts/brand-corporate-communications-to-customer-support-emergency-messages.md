@@ -15,7 +15,7 @@ context_map_link:
 graph_nodes:
   - mgmt:subdomain/brand-corporate-communications
   - pt:subdomain/customer-support
-  - mgmt:capability/corporate-communications
+  - mgmt:capability/emergency-communications-coordination
 sources:
   - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Brand & corporate communications; section 1, Enterprise risk to Brand & corporate communications)
   - ontologies/product-team/domain-models/context-map.md (Management Team, Customer support row)
@@ -26,6 +26,9 @@ sources:
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - mgmt:catalog/contract/emergency-communications-coordination
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-141)
 ---
 
 # Approved outside messages in a declared emergency: cross-domain contract
@@ -44,11 +47,13 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. It owns the approved message. Customer support (Product Team) is its customer and owns the delivery to the team's customers. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
+One emitter and one deliverer (The Board, second confirmation cycle, C-24; Q-141): the source capability is `mgmt:capability/emergency-communications-coordination`, which emits `mgmt:event/emergency-communications-coordination/emergency-message-approved`; `mgmt:capability/corporate-communications` emits nothing on this link. In Customer support, `pt:capability/incident-intake-and-reporting` delivers the approved message (operation `issue-emergency-message`); `pt:capability/support-request-handling` does not.
+
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The approved outside message | What Durion says outside about the emergency, approved for every outside audience | no | When an emergency is declared and the message is approved (corporate communications contract, guarantees 1 and 5) |
+| The approved outside message | What Durion says outside about the emergency, approved for every outside audience | no | When an emergency is declared and the message is approved in emergency communications coordination (its contract, guarantee 8) |
 | A change to the approved message | A fact about the message | no | Open (open question 2) |
 
 ## Required
@@ -83,7 +88,7 @@ Kind of interface: a published constraint with help to meet it, limited to a dec
 
 ## Links
 
-- Capability contracts on each side: Brand & corporate communications: [`corporate-communications`](corporate-communications.md). Customer support (Product Team): none written yet.
+- Capability contracts on each side: Brand & corporate communications: [`emergency-communications-coordination`](emergency-communications-coordination.md) (no longer [`corporate-communications`](corporate-communications.md), C-24). Customer support (Product Team): `pt:catalog/contract/incident-intake-and-reporting`.
 - Specifications: [`../specifications/corporate-communications.feature`](../specifications/corporate-communications.feature)
 - Rules: [`../policies/outside-communications-in-the-corporations-name.md`](../policies/outside-communications-in-the-corporations-name.md)
 - Decisions: Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?".
@@ -92,5 +97,5 @@ Kind of interface: a published constraint with help to meet it, limited to a dec
 
 1. Whether anything flows back from the team (what its customers are asking, that the message was delivered). The row is one-way.
 2. How a change to an approved message reaches the team.
-3. *Settled* (Strategy & Governance 10: in an emergency the approved outside message governs; Confirmation 16 of the second open register, 10 December 2026): the team does not adapt the approved message on its own; a change comes back as a new draft. `mgmt.undecided.emergency-message-adaptation` is retired. Needs agreement from `pt-customer-experience` for its own contracts (`support-request-handling`, `incident-intake-and-reporting`).
+3. *Settled* (Strategy & Governance 10: in an emergency the approved outside message governs; Confirmation 16 of the second open register, 10 December 2026): the team does not adapt the approved message on its own; a change comes back as a new draft. `mgmt.undecided.emergency-message-adaptation` is retired (Q-141, confirmed by The Board in the second confirmation cycle). `pt-customer-experience` changes its own contracts (`support-request-handling` stops delivering the message; `incident-intake-and-reporting` delivers it).
 4. The Business Support and Technical Teams have no such row; whether they speak outside in a declared emergency is not recorded.

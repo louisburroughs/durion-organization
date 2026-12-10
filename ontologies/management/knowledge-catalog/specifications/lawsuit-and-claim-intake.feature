@@ -8,11 +8,12 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 2 and 3),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7; Data Management & Security 13)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7; Data Management & Security 13),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
 #        bss:catalog/policy/who-may-request-a-legal-hold
 # Not covered, because undecided: how served papers pass from Governance; what passes back to Employment &
-# separation for a claim by an employee or former employee; when a vendor issue becomes a claim; what must be done by when after service; the release of the
+# separation for a claim by an employee or former employee; what must be done by when after service; the release of the
 # hold. See Open questions in capabilities/lawsuit-and-claim-intake.md.
 Feature: Lawsuit and claim intake
 
@@ -61,6 +62,13 @@ Feature: Lawsuit and claim intake
     When Employment & separation passes it on
     Then it reaches Disputes & claims directly
     And it is taken in as any other claim
+
+  Scenario: A vendor claim arrives with the contract facts from Procurement
+    Given an issue with a corporate or shared vendor has become a claim
+    When the Corporate buyer hands the contract facts over from Procurement
+    Then they reach Disputes & claims with the contract, its terms and the record of the issue
+    And the claim is recorded only once the Disputes and claims coordinator confirms the prepared claim record
+    And Procurement decides nothing about the claim
 
   Scenario: A contract-obligation question that has become a dispute is taken in whole
     Given Contract support has been advising on what a contract obliges

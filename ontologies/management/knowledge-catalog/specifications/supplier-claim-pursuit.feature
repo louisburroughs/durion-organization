@@ -12,8 +12,9 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 15)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
 # Not covered, because undecided: the delegated limits and what makes a matter material; when outside counsel is
-# needed; when a supplier failure becomes a claim; how reports from Procurement or a Product Team reach
-# Disputes & claims; whether a team's own supplier claim is pursued here. See Open questions in
+# needed; how a report from a Product Team reaches Disputes & claims; whether a team's own supplier claim is
+# pursued here. (The contract facts for a vendor claim come from Procurement on their own row: The Board,
+# second confirmation cycle, C-19; covered by lawsuit-and-claim-intake.) See Open questions in
 # capabilities/supplier-claim-pursuit.md.
 Feature: Claim pursuit
 

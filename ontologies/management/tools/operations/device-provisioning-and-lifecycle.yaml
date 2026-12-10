@@ -238,7 +238,7 @@ operations:
     guarantees: [7, 8]
     errors:
       - "mgmt.not-ready.legal-hold-check-not-cleared"
-      - "mgmt.undecided.device-not-returned-threshold"
+      - "mgmt.undecided.device-not-returned"
     permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned"
     callers:
       roles:
@@ -246,7 +246,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. How many reminders or days before a device counts as not returned is policy content (Q-074), so a new undecided code is proposed for it. No cross-domain contract realizes the hand-over to Employment & separation, so no event is emitted; the context-map row is listed in the apply-2 notes."
+    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. How many reminders or days before a device counts as not returned is policy content (Q-074); device-not-returned is to be narrowed to that (apply-2 notes). No cross-domain contract realizes the hand-over to Employment & separation, so no event is emitted; the context-map row is listed in the apply-2 notes."
 
 events: []
 

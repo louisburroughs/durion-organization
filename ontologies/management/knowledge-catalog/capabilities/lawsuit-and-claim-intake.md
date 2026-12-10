@@ -57,12 +57,12 @@ Settled by the sources:
 - A notice that opens a government inquiry or audit is not a claim; it goes to Compliance ([policy](../policies/compliance-leads-every-government-inquiry.md)).
 - When a question about what a contract obliges becomes a dispute, Business Support's Contract support passes it whole to Disputes & claims and continues only as dispute case support (steward survey, Business Support, Legal 7). This holds in `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` as in any other.
 - Disputes & claims asks to lift only the legal holds it requested itself, through its own capabilities; a hold placed by Compliance or Legal is not lifted at its request (steward survey, Business Support, Data Management & Security 13).
+- When a vendor issue with a corporate or shared vendor becomes a claim, the Corporate buyer hands the contract facts to Disputes & claims on the row Procurement to Disputes & claims, "Contract facts for a vendor claim"; Procurement decides nothing about the claim, and intake confirms whether it is one (The Board, second confirmation cycle, C-19, 10 December 2026).
 
 Not settled; each is an open question:
 
 - How served papers pass from Governance to Disputes & claims (no context-map row).
 - A claim by an employee or former employee, which the journey says "leads to" Employment & separation.
-- When a vendor issue becomes a claim.
 - What must be done by when after service: no law is in the RAG.
 - When a hold Disputes & claims requested is released.
 
@@ -95,6 +95,6 @@ Not settled; each is an open question:
 5. What a legal hold request must hold is not recorded (`bss:catalog/policy/who-may-request-a-legal-hold`, open question 3).
 6. *Decided (steward survey Risk & Compliance 15):* intake runs beside the first legal reading from Business Support and does not wait for it (both are at stage 2).
 7. Whether a threatened claim, or a demand not yet made formally, is taken in, and whether a hold is requested for it.
-8. Whether the claims the corporation has against others pass through the same intake in every case (`mgmt:journey/supplier-or-third-party-claim` uses it; when a vendor issue becomes a claim is not defined).
+8. Whether the claims the corporation has against others pass through the same intake in every case (`mgmt:journey/supplier-or-third-party-claim` uses it). *Decided 10 December 2026 (The Board, second confirmation cycle, C-19):* when a vendor issue with a corporate or shared vendor becomes a claim, the Corporate buyer hands the contract facts to Disputes & claims on the row Procurement to Disputes & claims ("Contract facts for a vendor claim"), and intake confirms whether it is a claim; `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here.
 9. Who may read a claim record, which can identify the other party.
 10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.
