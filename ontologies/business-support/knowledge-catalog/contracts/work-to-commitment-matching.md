@@ -96,7 +96,7 @@ No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-a
 
 ## Open questions
 
-1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Whether Data Management & Security has agreed, as the survey's recommendation required, is not recorded.
+1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Data Management & Security's agreement is recorded as Business Support's decision: the AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060). Which facts beyond capacity and availability count stays open (policy content, bss2-059).
 2. Settled; no longer open: no approval by the work coordinator; a match stands on the member's acceptance (steward survey, Team Management 8).
 3. What happens when a member does not accept the work assigned.
 4. What follows for unmatched work: replanning, a TMLU review, a staffing need or outside help.

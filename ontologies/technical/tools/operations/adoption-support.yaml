@@ -62,6 +62,8 @@ operations:
     guarantees: [1, 2, 5, 6]
     errors:
       - "tech.not-found.recommendation-not-in-register"
+      - "tech.not-ready.demonstration-not-confirmed-honest"
+      - "tech.declined.architecture-demonstrated-elsewhere"
       - "tech.undecided.adoption-support-for-a-team-without-a-row"
       - "tech.declined.outside-adoption-support"
     permission: "tech:permission/adoption-support/record-demonstration"
@@ -72,7 +74,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4); the role that confirms a demonstration is honest is not named, and its two error codes are not yet defined (contract open question 6)."
+    open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4); the role that confirms a demonstration is honest is not named (contract open question 6; a role question). Its two error codes are defined and listed here (open register 2, tech2-035)."
 
   - id: "tech:operation/adoption-support/record-adoption-help"
     purpose: "Record the help given to a team while it adopts an item it has decided to adopt."

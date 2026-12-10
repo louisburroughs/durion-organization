@@ -11,11 +11,12 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
 # Not covered, because undecided: the criteria for declaring; what the binding decisions may cover beyond their duration;
-# where the review afterwards sits; what a notice of a loss must hold.
+# who reviews the binding decisions afterwards (a role question); what a notice of a loss must hold.
 # See Open questions in capabilities/emergency-declaration-and-coordination.md.
 Feature: Emergency declaration and coordination
 

@@ -44,6 +44,8 @@ Promises Payroll & benefits and the teams that the bonus rules in force are ones
 1. The rules in force are the rules as decided ("Governance sets the corporate bonus rules").
 2. A draft is never used as the rules ("A draft of the rules is not the rules in force").
 3. The rules are distinct from a team's profit share rules ("The corporate bonus rules are distinct from a team's profit share rules").
+4. The rules are decided by the Management Team's consensus; they go to the board only where they are the profit rules the Management Team is paid under ("The Management Team decides the corporate bonus rules by consensus"; open register 2, mgmt2-056).
+5. The bonus rules are held here and not in Role and pay frameworks, which set roles and base pay only ("A team reads the corporate bonus rules, not the pay frameworks, for its bonus structure"; open register 2, pt2-025).
 
 ## Error behaviour
 
@@ -66,4 +68,4 @@ Promises Payroll & benefits and the teams that the bonus rules in force are ones
 
 ## Open questions
 
-1. The content of the rules (pt-051) and who decides them.
+1. The content of the rules (pt-051, policy content) and how often they are reviewed (mgmt2-057, policy content). Who decides them is settled (guarantee 4; mgmt2-056).

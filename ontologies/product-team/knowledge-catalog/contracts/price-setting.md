@@ -51,7 +51,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The price proposal | Proposed prices and what they rest on | The team (Consensus decision-making); Pricing steward | no |
-| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), with the discount range the team agreed for each plan (Legal 10), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration, which hands them over for configuration; Revenue expectation forecasting) | no |
+| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), with the discount range the team agreed for each plan (Legal 10), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Agreed price and plan handover, which hands them over for configuration; Revenue expectation forecasting) | no |
 | The request for a price outside the limit | The price the team prefers and why | Governance (Management Team; steward survey, Go-to-Market 7), received by `mgmt:capability/above-limit-price-decision`, on the existing two-way row Pricing & subscriptions to the Management Team, "Requests for a price outside the team pricing limit; the answer back" (open register 2 pt2-028) | no |
 
 ## Preconditions

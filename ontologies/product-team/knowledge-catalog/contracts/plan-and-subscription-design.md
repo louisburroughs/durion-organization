@@ -42,7 +42,7 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted plan definitions | Each plan, what it includes and the service levels and guarantees it offers | The team (Consensus decision-making); Pricing steward; SRE, for its confirmation | no |
-| The product's plans | The plans the team has agreed (Product Team glossary, "Plans and prices") | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Price setting; Billing service configuration, which hands them over for configuration) | no |
+| The product's plans | The plans the team has agreed (Product Team glossary, "Plans and prices") | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Price setting; Agreed price and plan handover, which hands them over for configuration; label per open register 2 pt2-035) | no |
 
 ## Preconditions
 

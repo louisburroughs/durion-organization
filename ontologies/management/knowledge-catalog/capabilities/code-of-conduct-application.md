@@ -60,7 +60,10 @@ One of (same journey, outcome; steward survey decision, Team Management 8, as am
 
 - a concern that is not a complaint is settled by the members concerned in conversation, with Business Support coaching if they ask for it, and only the fact that it is closed is recorded;
 - a complaint, or a concern not settled, goes to Governance's intake;
-- a complaint or concern about someone working in Governance goes to complaint intake in Employment & separation instead.
+- a complaint or concern about someone working in Governance, a disputed personal stake of someone working in Governance, or a complaint or concern about the whole Management Team, goes to complaint intake in Employment & separation instead;
+- a C-level subject, or a mixed complaint, goes to the board; investigation sits in Employment & separation.
+
+The journey's hand-over text states these routes (`mgmt:journey/mgmt-code-of-conduct-in-team`, `hands_to`; open register mgmt2-013, 10 December 2026).
 
 ## Exceptions
 
@@ -74,6 +77,7 @@ Settled by a source:
 - **Nobody receives a complaint about their own domain.** A complaint, or a concern not settled, about someone working in Governance goes to complaint intake in Employment & separation, not to Governance's intake (Team Management 8, as amended in review; built on "Who handles a complaint about a Management Team member?" and "Nobody investigates a complaint about themselves").
 - **The facilitator as subject.** When the concern is about the holder of the consensus facilitator role, another member holds that role for the case (steward survey decision, Team Management 9).
 - **The whole team as subject.** A concern about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject goes to the board, as already recorded (Team Management 9, as amended in review).
+- **A mixed complaint goes to the board** (open register mgmt2-013, 10 December 2026), as a C-level subject does. What makes a complaint mixed, and whether it reaches the board directly or through Governance's intake, are not recorded (open question 10).
 - **While a complaint is investigated** the team is told only that the member's responsibilities need cover for a time, with no complaint content, by Employment & separation; this capability passes nothing of the complaint to the team (steward survey decision, Team Management 11).
 
 Not settled; each is an open question:
