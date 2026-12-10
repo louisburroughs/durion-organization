@@ -655,7 +655,7 @@ Write the contract from the business side. The OpenAPI document describes the ex
    3. Put only the design choices to the teams, in one consensus round of at most three rounds.
    4. The steward chooses where the teams cannot agree, then confirms the whole set.
    5. Carry the set through in one apply.
-   6. List what the apply leaves open, then ask the steward the points to confirm, one at a time.
+   6. List what the apply leaves open, then ask the steward the points to confirm, all at once, each with options and a recommendation.
 
    Policy content, role questions and evidence stay open and are listed, not put to the teams.
 
