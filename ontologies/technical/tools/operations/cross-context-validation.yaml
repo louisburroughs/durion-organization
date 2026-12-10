@@ -46,17 +46,17 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "For agent tooling built from a domain agent method or another team's process: in use beyond its origin team, in at least one product (AI & Agent Engineering 11). Open: which record shows it; the number of teams is parked as policy content."
+        note: "For agent tooling built from a domain agent method or another team's process: in use beyond its origin team, in at least one product (AI & Agent Engineering 11), meaning at least one Product Team other than the origin team (The Board, P-77, tech3-060). Open: which record shows it."
       - fact: "A validation sandbox"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: conditional
         note: "For a run in the Technical Team's own sandboxes."
       - fact: "A Product Team's choice to host a validation run"
-        from: "open"
+        from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "For a run in a willing Product Team's own product-development sandbox, at its choice (contract guarantee 10; Q-126, Experimentation & Innovation 14). Open: no context-map row named for it (contract open question 3)."
+        note: "For a run in a willing Product Team's own product-development sandbox, at its choice (contract guarantee 10; Q-126, Experimentation & Innovation 14), on the two-way row Generalization & validation to a willing Product Team's SRE agreed in tech3-034 (third open register, round 3; drawn by the cartographer). No cross-domain contract or event id exists for it yet."
       - fact: "Ontology validation tooling"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false

@@ -26,7 +26,12 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-No accountable role is named by a decision: it is a role question (Management domain map, open question 13; Q-024). The tool design lists candidate callers only.
+Named by The Board (R-31, 10 December 2026; mgmt3-108, mgmt3-109):
+
+- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), who decides.
+- Contributing: Corporate secretary (`mgmt:role/corporate-secretary`), who records the exception and returns it to the team.
+
+The graph has no `owned_by` edge for this capability yet; it is listed for the steward.
 
 ## How it is done
 

@@ -45,11 +45,13 @@ operations:
       - fact: "The shipped component inventory"
         to: "pt:subdomain/product-engineering"
         personal_data: false
+      - fact: "Whether licence advice is on record"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "pt.not-ready.component-inventory-tooling-not-available"
-      - "pt.undecided.licence-advice-before-shipping"
     permission: "pt:permission/shipped-component-inventory/record-shipped-components"
     callers:
       roles:
@@ -58,7 +60,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: not_applicable
     open: true
-    open_note: "Contract open questions 1 and 3: whether advice must precede shipping; which tooling, on which row."
+    open_note: "Contract open question 3: which tooling, on which row. Licence advice before shipping is settled (third open register pt3-047, guarantee 6): optional, never a gate; a component without it is marked 'no licence advice on record'."
 
   - id: "pt:operation/shipped-component-inventory/check-component-shipped"
     purpose: "Answer whether the product, as last built, ships a named component or version."
@@ -68,8 +70,9 @@ operations:
       the product, or before asking for licence advice on a component.
     when_not_to_use: >-
       It answers only from the team's own inventory, never from the Technical
-      Team's register or a licence clearance record. Callers outside the team
-      have no agreed link yet.
+      Team's register or a licence clearance record. Outside the team it answers
+      only on the two drawn rows (Security operations & incident response; the
+      Technical Team's register).
     inputs:
       - fact: "The question asked of the inventory"
         from: "pt:subdomain/product-engineering"
@@ -85,7 +88,6 @@ operations:
     errors:
       - "pt.not-ready.shipped-component-inventory-not-generated"
       - "pt.not-found.shipped-component-not-found"
-      - "pt.undecided.shipped-component-inventory-handover-not-agreed"
     permission: "pt:permission/shipped-component-inventory/check-component-shipped"
     callers:
       roles:
@@ -94,7 +96,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: the answer to Security operations & incident response is settled (Data Management & Security 6; context-map row still to be added); no row carries it to the Technical Team's register."
+    open_note: "Both rows are drawn (context map lines 325 and 389; third open register pt3-047), but no cross-domain contract or event carries the answer yet. The Product engineer records the team's adoptions in the Technical Team's register (third open register, R-28); that recording is the register's operation, not this one."
 
   - id: "pt:operation/shipped-component-inventory/read-shipped-component-inventory"
     purpose: "Read the whole inventory of components and versions the product ships."
@@ -131,6 +133,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the inventory to Security operations & incident response or the Technical Team's register, or a licence advice request to Intellectual property support."
+  - "No event is written: the rows to Security operations & incident response and to the Technical Team's register are drawn, but no cross-domain contract carries them yet; no row carries a licence advice request to Intellectual property support."
   - "Which Technical Team tooling generates the inventory, and on which row it reaches the team, is not recorded."
   - "No operation sends a request for licence advice or disposes of the inventory: no row carries the request (bss.undecided.licence-advice-handover-message) and no retention period is set (pt.undecided.product-records-retention-period)."

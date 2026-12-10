@@ -237,5 +237,5 @@ events:
     operation: "pt:operation/roadmap-item-handoff/hand-over-roadmap-items"
 
 open_questions:
-  - "What a defined item holds is not recorded (contract open question 1); a builder cannot fix an item's shape until it is. It carries a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3)."
+  - "What a defined item holds is not recorded (contract open question 1); a builder cannot fix an item's shape until it is. It carries a measurable intended result (Product Evolution 18) in the five parts of P-55 (third open register, pt3-060) and, for an imposed change, any binding date (Product Evolution 3)."
   - "Whether items are pushed when confirmed or read when planning starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."

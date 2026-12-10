@@ -11,6 +11,7 @@ sources:
   - mgmt:catalog/capability/above-limit-price-decision
   - mgmt:catalog/specification/above-limit-price-decision
   - mgmt:catalog/contract/delegated-limit-setting
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-63, P-64, R-31)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)

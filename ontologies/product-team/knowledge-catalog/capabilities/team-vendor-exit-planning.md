@@ -77,7 +77,7 @@ The reason says "the team approves"; the accountable role in the graph is the Te
 
 ## Ends when
 
-- The vendor dependency assessment and the vendor exit plan for the team vendor stand, on approval (graph mode; who approves is question 1).
+- The vendor dependency assessment and the vendor exit plan for the team vendor stand, on the team's consensus (R-37).
 - For a product that ends: not specified here. The graph description speaks of replacing a vendor; what the plan holds when no vendor is replaced, and what it passes to Payables and to Company card administration at stage 3 of the wind-down, is not recorded (question 2).
 
 ## Exceptions

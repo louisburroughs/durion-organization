@@ -201,7 +201,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), but no context-map row or cross-domain contract carries the Technical Team's allocation to Payroll & benefits yet."
+    open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), and the row to Payroll & benefits is drawn on both maps (third open register, tech3-040); no cross-domain contract or event (tech:event/profit-share-allocation/bonus-allocations-agreed, to be written) carries the Technical Team's allocation yet, so the code stays."
 
 events:
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
@@ -215,5 +215,5 @@ events:
 open_questions:
   - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists). No event is written for the agreed allocation to Payroll & benefits: no cross-domain contract carries it (contract open question 5)."
   - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
-  - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it."
+  - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it. Settled by R-53 (10 December 2026): the approval stays with the team; the recording role is the capability's accountable role in the role map; no new role."
   - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

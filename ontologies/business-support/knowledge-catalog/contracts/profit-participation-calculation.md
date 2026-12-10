@@ -144,10 +144,10 @@ For the steward (the answer would change a stage or a specification outcome):
 
 Parked:
 
-4. The profit participation rules and the definitions they turn on are not recorded (entry, open question 2).
+4. The profit participation rules and most definitions they turn on are not recorded (entry, open question 2). *Decided 10 December 2026 (P-49):* the definition of distributable profit; no reserve percentage. *Decided (P-37):* at a wind-down, items received within 90 days after the product ends go to the closing accounts and the participation is finalised after that window.
 5. The profit participation statement is not defined (entry, open question 4).
 6. Whether a calculated allocation can name a member; if so both outputs are personal data and this contract's column changes (entry, open question 7). Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
 7. Teams without a product, and the destinations with no context-map row: Business Support's own Team budget & profit-share allocation and the Management Team's (entry, open question 8). *Decided 10 December 2026 (second confirmation cycle, Q-054):* the Technical Team receives the same event, `profit-participation-issued`, for its share, one per team per period, under its own cross-domain contract ([`product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation.md`](product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation.md)). Until the format point (one event naming more than one contract) is settled, the emitter's fields keep naming the Product Team contract.
-8. How service credits and refunds enter the amount (entry, open question 9).
+8. *Decided 10 December 2026 (third open register, P-20):* service credits and refunds enter through the P&L of the period the books record them in (guarantee 10).
 9. Record and retention of the result (entry, open question 10); the candidate mode and role names (open question 12).
 10. The Management cross-domain contract asks who governs the returning half, the calculated allocations (its open question 2). This contract states what Business Support returns (Outputs; guarantee 2); whether that needs a contract of its own here is not decided.

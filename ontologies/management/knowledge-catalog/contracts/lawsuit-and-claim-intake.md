@@ -32,7 +32,7 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A lawsuit or claim served on the corporation | The item and the fact of its receipt | Governance (`mgmt:capability/corporate-records-keeping`, Outputs; the registered agent and official mail). Open: no context-map row | yes where the other party is a person: that party's identity; held in Disputes & claims | for a claim that is served |
+| A lawsuit or claim served on the corporation | The item and the fact of its receipt | Governance (`mgmt:capability/corporate-records-keeping`, Outputs; the registered agent and official mail), on the row Governance to Disputes & claims: served legal papers received through the registered agent, passed on the day received (third open register, mgmt3-043) | yes where the other party is a person: that party's identity; held in Disputes & claims | for a claim that is served |
 | A claim referred or raised inside Durion | A customer disagreement that has become a dispute or claim; a failure by a supplier or another party; a chargeback the billing provider has handed back | Sales & customer contracts (Product Team; graph); Procurement (row "Procurement to Disputes & claims", below); Revenue collection & billing operations (context-map row "Chargebacks the billing provider hands back"). Open: no context-map row for the first | Open: yes where the other party is a person | for such a claim |
 | The contract facts for a vendor claim | When a vendor issue with a corporate or shared vendor becomes a claim: the contract, its terms and the record of the issue | Procurement, handed over by the Corporate buyer (`hand-over-contract-facts` in `mgmt:capability/shared-vendor-contract-ownership` and `mgmt:capability/corporate-vendor-management`), on the row Procurement to Disputes & claims, "Contract facts for a vendor claim" (The Board, second confirmation cycle, C-19, 10 December 2026). Procurement decides nothing about the claim | no, unless a vendor is one person (open) | for a claim against a corporate or shared vendor |
 | A customer dispute that has become a claim | That a customer disagreement has become a dispute or claim | Product Team, Customer success & accounts, straight to Disputes & claims (steward survey Risk & Compliance 15), on the row "Product Teams, Disputes & claims, A customer dispute that has become a claim" | Open: yes where the customer is a person | for such a claim |
@@ -90,7 +90,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | The hold is to be released because the claim has ended | `mgmt.undecided.legal-hold-release-not-defined` (*new*, shared with `mgmt:catalog/contract/government-inquiry-response`) | The hold stays in place | Stops and raises the open question (entry, open question 4) |
 | What must be done by when after service depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 
-Records management & retention raises its own codes on a legal hold request (Business Support Team's `errors.md`); they are not raised here. `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here (The Board, second confirmation cycle, C-19, 10 December 2026): when a vendor issue becomes a claim, the Corporate buyer hands the contract facts over on the row Procurement to Disputes & claims, and whether the matter is a claim is confirmed at intake (guarantee 1; a record not accepted stands as `mgmt.declined.claim-intake-not-accepted`).
+Records management & retention raises its own codes on a legal hold request (Business Support Team's `errors.md`); they are not raised here. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts over on the row Procurement to Disputes & claims (The Board, second confirmation cycle, C-19, 10 December 2026). `mgmt.undecided.vendor-issue-to-claim-handover` is raised here again, narrowed to the point that is still open, when a vendor issue or a finding that a supplier owes the corporation becomes a claim (third open register, mgmt3-044); it retires when that point is set. `mgmt.undecided.served-papers-handover-not-agreed` is no longer raised here and retires: the row Governance to Disputes & claims carries served legal papers received through the registered agent, passed on the day received (third open register, mgmt3-043).
 
 ## Rules enforced
 
@@ -106,7 +106,7 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | triggers | Lawsuit and claim intake | A lawsuit or claim served on the corporation is forwarded (that contract, Outputs; graph edge). No context-map row carries it |
+| Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | triggers | Lawsuit and claim intake | A lawsuit or claim served on the corporation is forwarded on the day received (that contract, Outputs; graph edge), on the row Governance to Disputes & claims (third open register, mgmt3-043) |
 | Lawsuit and claim intake | parallel_with | Dispute case support (`bss:capability/dispute-case-support`) | Both are used at stage 2; intake runs beside the first legal reading (guarantee 8; steward survey Risk & Compliance 15) |
 | Lawsuit and claim intake | triggers | Legal hold handling (`bss:capability/legal-hold-handling`) | The legal hold request starts the hold (guarantee 3; that contract, precondition 1; context-map row) |
 | Lawsuit and claim intake | triggers | Insurance programme management (`mgmt:capability/insurance-programme-management`) | Enterprise risk is told of the claim so that insurers are notified (guarantee 6; stage 4) |
@@ -125,10 +125,11 @@ The `requires` edges from Outside counsel instruction, Defence direction and Dis
 
 ## Open questions
 
-1. No context-map row for served papers from Governance (entry, open question 1).
+1. *Decided (third open register, mgmt3-043):* the row Governance to Disputes & claims carries served papers, passed on the day received; `mgmt.undecided.served-papers-handover-not-agreed` retires. No cross-domain contract is written for the row; it is Governance's to write, as the side that exposes the papers.
 2. A claim by an employee or former employee (entry, open question 2). *Decided in part (steward survey Risk & Compliance 15):* it comes straight from Employment & separation; what passes back is not stated, and the context-map rows from Employment & separation, Customer success & accounts and Accounting & financial reporting are not yet added.
 3. No context-map row for the claim's exposure to Accounting & financial reporting (entry, open question 3).
 4. The release of the hold (entry, open question 4). No operation asks for a release.
 5. What a legal hold request must hold, and which side writes the cross-domain contract for the row.
 6. *Decided (steward survey Risk & Compliance 15):* intake runs beside the first legal reading and does not wait for it (guarantee 8).
 7. Guarantee 7 has no scenario; guarantee 2 rests on a candidate mode.
+8. When a vendor issue, or a finding that a supplier owes the corporation, becomes a claim (policy point; third open register, mgmt3-044). The hand-over once it is one is decided (C-19).

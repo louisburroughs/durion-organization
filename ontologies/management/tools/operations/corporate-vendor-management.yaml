@@ -214,12 +214,13 @@ operations:
         personal_data: false
         note: "And to the subdomain that has the need."
     preconditions: [1, 2]
-    guarantees: [3, 4, 7]
+    guarantees: [3, 4, 7, 9]
     errors:
       - "mgmt.not-found.vendor-not-managed"
       - "mgmt.not-permitted.personal-data-in-vendor-management"
       - "mgmt.undecided.vendor-performance-measures"
       - "mgmt.provider-unavailable.vendor-does-not-respond"
+      - "mgmt.not-ready.vendor-escalation-not-decided"
     permission: "mgmt:permission/corporate-vendor-management/record-vendor-escalation"
     callers:
       roles:
@@ -227,7 +228,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. What performance is measured against stays open (contract open question 3)."
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name, a Proposal (mgmt3-037). Escalation with a vendor every product depends on is decided by Management Team consensus with the CTO taking part (third open register, mgmt3-037; the CTO's part awaits durion-cto's consent). The new code vendor-escalation-not-decided is to be defined in errors.md (apply-3 notes). What performance is measured against stays open (contract open question 3)."
 
   - id: "mgmt:operation/corporate-vendor-management/propose-vendor-exit"
     purpose: "Prepare the exit from a vendor of the corporation, and the return of Durion's data, for the decision where it sits."

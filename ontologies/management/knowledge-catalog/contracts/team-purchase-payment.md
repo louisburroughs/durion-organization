@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-029, P-31, R-31)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)

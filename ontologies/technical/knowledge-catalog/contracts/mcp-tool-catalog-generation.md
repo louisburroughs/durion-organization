@@ -28,6 +28,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-79, tech3-062; mgmt3-035, A2; tech3-025)
 ---
 
 # MCP tool catalog generation: capability contract
@@ -60,7 +61,7 @@ Promises every Product Team that uses it that a released generator version turns
 1. To write a version: the input formats are given by API documentation & contract tooling (context-map row; `tech:journey/mcp-generator-release`, stage 1 before stage 2).
 2. To test a version: a tools-development sandbox is ready (sandbox policy; same journey, stage 4).
 3. To release: a version exists and has been tested in a tools-development sandbox (specification, first scenario, Given; same journey, stage 4 before stage 5).
-4. To release: the version's permission mapping has passed the test against the permission-mapping rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3; specification, "Release waits on the permission-mapping test against the approved standard"). Open: no such standard is approved yet.
+4. To release: the version's permission mapping has passed the test against the permission-mapping rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3; specification, "Release waits on the permission-mapping test against the approved standard"). Open: the standard is not approved yet; its proposed content is P-79 (third open register).
 
 ## Guarantees
 
@@ -121,7 +122,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 ## Open questions
 
 1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
-2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Open: no such standard is approved yet (entry, open question 2).
+2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Decided (P-79, third open register, tech3-062): the six rules the Technical Team proposes for the standard (second input). Open: Standards has not approved it, so the test still cannot run; and whether this capability `requires` `mgmt:capability/standards-publication-and-versioning` (mgmt3-035 and A2: both "no edge" and that edge have every consent, and the record does not say which was chosen; under "no edge" this contract must also record which standard version a release was tested against) (entry, open question 2).
 3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

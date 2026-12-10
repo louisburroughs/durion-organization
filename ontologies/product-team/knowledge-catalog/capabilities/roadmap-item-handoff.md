@@ -66,7 +66,7 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- What else a defined item holds, and the form of a measurable intended result.
+- What else a defined item holds. (The form of the intended result is settled: one named measure and its source, baseline at hand-off, target, when it is checked, and no personal data; third open register P-55, pt3-060, 10 December 2026; draft.)
 - What happens to items already handed on, and to work planned from them, when the team agrees a new order.
 - What follows when a drafted item cannot be made to say what the team meant.
 
@@ -107,7 +107,7 @@ This draft was written for the first row; the others were read for triggers only
 
 ## Open questions
 
-1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"). *Partly settled:* it states a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3). The form of the intended result, and anything else an item holds, are not recorded; the glossary entry and the gap on stage 1 of `pt:journey/improvement-outcome-review` still state the old position.
+1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"). *Partly settled:* it states a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3). The form of the intended result is settled by P-55 (third open register, pt3-060): five parts, as in Exceptions. Anything else an item holds is not recorded; the glossary entry and the gap on stage 1 of `pt:journey/improvement-outcome-review` still state the old position (for the steward).
 2. **Items already handed on when the team agrees a new order**: whether they are withdrawn, changed or left to planning, and what becomes of work planned from them.
 3. **A drafted item that cannot be made to say what the team meant**: whether it goes back to the team's consensus, and how.
 4. **Whether a scope question found while defining an item** is taken to Scope change initiation, and whether the item is held meanwhile.
