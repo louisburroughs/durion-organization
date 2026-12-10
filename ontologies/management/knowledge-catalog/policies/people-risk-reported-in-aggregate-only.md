@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-080)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, mgmt3-084)
 ---
 
 # People risk is reported in aggregate only
@@ -21,6 +22,7 @@ Draft. Not agreed until the steward approves it.
 2. **Personal data stays inside Human Resources.** What the aggregate is made from stays in the Human Resources subdomain that holds it.[^2]
 3. **In Human Resources' own terms.** People risk is reported in Human Resources' own terms (the context map's example is "an attrition trend"); Risk & Compliance translates it into its risk taxonomy, and Human Resources never has to adopt that taxonomy.[^3]
 4. **Anonymised patterns too.** An anonymised pattern shared from a team's work (for example a coaching pattern) is bound by this rule as well as by Business Support's one rule on what may be shown at a walk or shared as a pattern: it crosses in aggregate only, never about one person.[^4]
+5. **Small groups.** No group of fewer than 5 people is reported. A smaller group is merged with another group or withheld, with the reason sent to Enterprise risk (The Board, third open register, 10 December 2026, P-15; draft).
 
 ## Owner
 
@@ -32,7 +34,7 @@ Draft. Not agreed until the steward approves it.
 
 ## Open questions
 
-- The level of aggregation that keeps a person unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). Until it is, this rule says what may not cross and not how small a group may be.
+- *Set on 10 December 2026 (P-15):* a group of fewer than 5 is not reported (point 5). Whether the same threshold applies to engagement and exit-feedback aggregates, and whether a team of fewer than 5 can ever have its own figure reported, is not recorded.
 - Whether the rule also binds a people-risk signal a team reports itself (gap in `mgmt:journey/mgmt-key-person-dependency`, stage 5) is not recorded; the domain map states it for Organizational well-being, and the context map for "HR".
 - Whether a named role (not a person) may appear in a people-risk report, for example a single-person dependency on one role, is not recorded.
 - Outside evidence is missing: which US federal and state rules, and which Canadian rules, bear on passing workforce health, complaint or attrition information inside an employer.

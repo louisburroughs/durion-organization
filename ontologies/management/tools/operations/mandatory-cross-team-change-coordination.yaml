@@ -251,7 +251,11 @@ operations:
       - fact: "What gives way"
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
-        note: "And to CI/CD practices & pipeline tooling when the notice was about the tooling."
+        note: "For a late method, not tooling."
+      - fact: "What gives way"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        note: "When the notice was about the tooling, on the two-way late-notice row, which brings what gives way back (third open register, mgmt3-040 B)."
     preconditions: [4, 5]
     guarantees: [2, 3, 4, 10, 12]
     errors:
