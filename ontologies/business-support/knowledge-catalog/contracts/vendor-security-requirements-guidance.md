@@ -87,6 +87,11 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
 | A result is looked for and none exists for the vendor | `bss.not-found.no-vendor-check-result` | Nothing is returned as a result | Asks for a check |
 
+No longer errors (second open register, point 16, confirmed 10 December 2026; both codes retired):
+
+- A vendor does not meet a requirement and the team asks what it must do: the team handles the risk by an exception in Security policy & risk, a compensating control, or not buying (guarantee 10; Legal 3). `bss.undecided.vendor-non-conformance-handling` is not used here.
+- Which capability holds the vendor check: it is held in Security policy & risk, by Vendor security requirements (`bss:capability/vendor-security-requirements`), which assesses the vendor against versioned requirements and signs off the result, not the purchase (decisions-steward-survey.md, Legal 3; open register bss-041, for a recruiting partner). `bss.undecided.vendor-check-holder` is not used here. Which role approves is a role question, parked with the role items in Management open question 13. What this settlement leaves for this contract is Open question 1.
+
 ## Rules enforced
 
 - `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 5 and the declined error `vendor-check-is-not-a-purchase-decision`.

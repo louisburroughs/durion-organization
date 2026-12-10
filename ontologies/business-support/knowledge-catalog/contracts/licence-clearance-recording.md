@@ -22,7 +22,7 @@ Promises a team that asked for licence advice on a component that the third-part
 | The licence question | The component, the licence terms it is offered under and the use the team intends | Intellectual property support (`bss:capability/open-source-licence-advice`, as the team stated it) | no | always |
 | The team that asked | Which team asked for the advice, never a person | Intellectual property support (`bss:capability/open-source-licence-advice`) | no | always |
 | The team's decision on the component | Whether the team used, shipped or did not use the component | Open (entry, open question 3) | no | open |
-| The retention schedule and any legal hold | How long a clearance record is kept, and whether a legal hold covers it | Records management & retention. Open: no context-map row carries either to Intellectual property support | no | when a record is to be disposed of |
+| The retention schedule and any legal hold | How long a clearance record is kept, and whether a legal hold covers it | Records management & retention: legal hold handling notifies every holder, and each disposal checks for holds again when it takes effect (Data Management & Security 14). The row inside Business Support that carries the notice to Intellectual property support is listed for the context map (second open register, confirmation 16) | no | when a record is to be disposed of |
 
 ## Outputs
 
@@ -60,7 +60,6 @@ Four codes exist in `errors.md`; the others are new and proposed in this run.
 | A legal hold covers the record | `bss.declined.records-under-legal-hold` (existing) | The record is kept (guarantee 5) | Waits for Records management & retention to lift the hold |
 | The period for the record has not passed | `bss.not-ready.retention-period-not-passed` (existing) | The record is kept (guarantee 5) | Waits |
 | The retention schedule sets no period for clearance records | `bss.undecided.licence-clearance-record-retention-period` | The record is kept | Stops and raises the open question (entry, open question 5) |
-| A notice of a legal hold, or the schedule, is to reach Intellectual property support and no hand-over is defined | `bss.undecided.legal-hold-notice-handover-message` (existing) | The record is kept | Stops and raises the open question |
 | The team's decision on the component is to be recorded | `bss.undecided.team-decision-in-licence-clearance-record` | Only the advice is recorded | Stops and raises the open question (entry, open question 3) |
 | A role other than the team that asked looks for a record | `bss.undecided.licence-clearance-record-access` | Nothing is shown | Stops and raises the open question (entry, open question 4) |
 | A record is to cross to a Product Team's or the Technical Team's subdomain and no agreed message carries it | `bss.undecided.licence-advice-handover-message` (existing) | Nothing crosses | Stops and raises the open question (entry, open question 4) |

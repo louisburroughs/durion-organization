@@ -201,7 +201,8 @@ operations:
 
 open_questions:
   - "The certification bodies are an external party and no cross-domain contract covers the link (contract open question 6), so no event is defined for the hand-over or the hand-back."
-  - "Who decides to seek a certification is a recorded gap, so no operation decides or records that decision; it is an input fact with an open source."
-  - "No operation chooses, buys or signs with a certification body: whether that sits in Procurement is open."
+  - "Who decides to seek a certification is decided (the Management Team, on Standards' proposal; Risk & Compliance 9); no operation records that decision here, it is an input fact."
+  - "No operation chooses, buys or signs with a certification body: that sits in Procurement (Shared Operations 7); who signs is open."
+  - "Findings to Compliance cross inside the Management Team, so no cross-domain contract or event is defined for them."
   - "The mode is AI-assisted: no command runs unattended; the Standards steward's review of evidence is its own operation, approve-audit-evidence."
   - "What a certification standard requires of its audits has no source in the RAG (contract open question 7)."

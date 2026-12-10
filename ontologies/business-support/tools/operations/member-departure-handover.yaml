@@ -204,12 +204,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 3: whether Identity & access management or the Management Team is told that the handover is complete is not recorded, so neither is a caller."
+    open_note: "Contract open question 1: whether Identity & access management is told that the handover is complete by this capability or by the leaver signal from joiner and leaver setup is not recorded, so it is not a caller."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Identity & access management, Employment & separation or Payroll & benefits (contract open question 1)."
-  - "No operation hands over shared secrets or asks for access for a taking member: what stage 6 of bss:journey/person-access-lifecycle asks of the team is not recorded (contract open question 3)."
+  - "No event is written: the internal row 'Responsibilities & TMLUs | Identity & access management | the member's handover done' exists but no event id is named on either side; no row links Responsibilities & TMLUs with Employment & separation (contract open question 1)."
+  - "Shared secrets and sole-held access are named in record-work-in-progress-handover, never handed over as secrets; a taking member's access is asked for in Identity & access management (contract guarantees 7 and 12; steward survey, Data Management & Security 9)."
   - "No operation returns responsibilities to a member who comes back from a long absence (contract open question 8)."
   - "The remaining members' agreement must come from the members themselves, but the graph has no role id for a team member as such; callers are the candidate roles only."

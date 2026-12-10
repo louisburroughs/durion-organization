@@ -55,7 +55,7 @@ Promises the team, and everything that reads the product's knowledge graph (impa
 3. Each graph-only node names the concept or asset that defines it (scenario "A graph-only node names what defines it").
 4. The result of the validation checks is before the Domain modeler when a change is put for approval (scenario "The graph change is checked before it is put for approval").
 5. It changes no catalog entry and adds no meaning; the graph is authored from the catalog (guide 8, step 18, "Author the graph from the catalog"). No scenario.
-6. A fault the checks find is recorded with the change and put before the Domain modeler, who weighs it under the team's decision rights; it stops the merge only where an approved standard makes the check blocking, or the team has adopted the check into its own pipeline as blocking (steward survey, Product Development other 17 and Product Ontology 10 as amended; confirmed as settling open question 3 on 10 December 2026). No scenario yet.
+6. A fault the checks find is recorded with the change and put before the Domain modeler, who weighs it under the team's decision rights; it stops the merge only where an approved standard makes the check blocking, or the team has adopted the check into its own pipeline as blocking (scenario "A fault found by the checks is a finding the Domain modeler weighs"; steward survey, Product Development other 17 and Product Ontology 10 as amended; confirmed as settling open question 3 on 10 December 2026).
 
 ## Error behaviour
 
@@ -100,6 +100,6 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 
 1. Node and edge types for product graphs not agreed (entry, open question 1).
 2. *Decided* (Product Ontology 2): concept nodes wait for approved meaning (precondition 1). Candidate capabilities and roles as graph nodes are not covered by the decision.
-3. *Decided* (Product Development other 17; Product Ontology 10 as amended; confirmed 10 December 2026): a fault blocks only where an approved standard says so or the team has adopted the check as blocking; otherwise it is a finding the Domain modeler weighs (guarantee 6). `pt.undecided.graph-validation-fault-handling` is no longer raised. Guarantee 6 has no scenario.
+3. *Decided* (Product Development other 17; Product Ontology 10 as amended; confirmed 10 December 2026): a fault blocks only where an approved standard says so or the team has adopted the check as blocking; otherwise it is a finding the Domain modeler weighs (guarantee 6). `pt.undecided.graph-validation-fault-handling` is no longer raised.
 4. Whether a mismatch between graph edges and file links stops a change (entry, open question 4).
 5. Placement in Catalog stewardship & change control with an accountable role from Domain modeling (entry, open question 5).

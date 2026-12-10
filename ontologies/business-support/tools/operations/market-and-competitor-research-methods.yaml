@@ -154,7 +154,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract exists for the rows 'marketing methods, training' (Product Teams; Brand & corporate communications), and the decided row to Strategy (Marketing & Analytics Enablement 12) is not yet in the context maps (contract open question 1)."
+  - "No event is written: no cross-domain contract exists for the rows 'marketing methods, templates, training' (Product Teams; Brand & corporate communications), and the row to Strategy (Marketing & Analytics Enablement 12), now drawn in both teams' context maps, has no cross-domain contract yet (contract open question 1)."
   - "Whether this capability or the Marketing method library publishes the approved methods is open (contract open question 2)."
-  - "No operation revises or retires a method (contract open question 3)."
+  - "No operation here marks a method to retire: retirement is a mark at the scheduled review (Marketing & Analytics Enablement 4), and whether the Marketing method library's review carries these methods is open (contract open question 2)."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 5)."

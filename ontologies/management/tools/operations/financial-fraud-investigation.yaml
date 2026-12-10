@@ -144,7 +144,6 @@ operations:
       - "mgmt.undecided.fraud-findings-handover-not-agreed"
       - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.not-permitted.claim-pursuit-by-fraud-investigation"
-      - "mgmt.undecided.fraud-investigation-employee-joining-hr"
     permission: "mgmt:permission/financial-fraud-investigation/hand-over-findings"
     callers:
       roles:

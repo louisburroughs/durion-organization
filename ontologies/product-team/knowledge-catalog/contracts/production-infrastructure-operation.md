@@ -121,7 +121,7 @@ Not reported: an edge to `bss:capability/access-provisioning` or `bss:capability
 
 Questions 1 and 6 are for the steward; the rest are parked.
 
-1. **Access during a transfer:** when the handing-over members' access is removed, whether both teams hold access for a time, and which team's Delivery engineer approves the receiving members' requests. Would add scenarios and change precondition 2 and guarantee 4.
+1. **Access during a transfer:** *partly settled* (Product Evolution 14 and 15): both teams hold access for an overlap, and Identity & access management grants and revokes it under Business Support's policy (guarantee 9). Still open: when the overlap ends and the handing-over members' access is removed, and which team's Delivery engineer approves the receiving members' requests (open register 2, confirmation 16: kept open by `pt-product-development`, so `pt.undecided.production-access-and-accounts-on-product-transfer` stays, narrowed). Would add scenarios and change precondition 2 and guarantee 4.
 2. **Which changes need the role's approval** when infrastructure "runs itself", in particular automatic adjustment of capacity.
 3. **Whether provider accounts and arrangements pass with the product**, and by which capability (this one, Team vendor management or Product handover).
 4. **What happens while a cloud or technology provider is unavailable**, beyond handling a failing product as an incident.
