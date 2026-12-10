@@ -66,7 +66,46 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How an adoption reaches the record and the versioning convention are open (contract open questions 2 and 3). A decision not to adopt is settled (Knowledge Engineering 6); recording a shared one needs an operation of its own, not yet designed."
+    open_note: "How an adoption reaches the record and the versioning convention are open (contract open questions 2 and 3). A decision not to adopt is settled (Knowledge Engineering 6) and recorded by record-shared-non-adoption, never by this operation (open-register-2 tech2-022)."
+
+  - id: "tech:operation/model-adoption-record/record-shared-non-adoption"
+    purpose: "Record a team's decision not to adopt a registered model, with its reason, when the team has chosen to share it; never as an adoption."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team shares, by its own choice, a decision not to adopt a registered model,
+      with its reason, through its Shared model registration (pt:operation/shared-model-registration/record-adoption-decline).
+      It records by rule, with no judgement (Knowledge Engineering 6; open-register-2 tech2-022).
+    when_not_to_use: >-
+      Never for a decision the team has not chosen to share, and nothing is asked of a team that does not
+      share one. Never to record an adoption, and a recorded decision is never counted as an adopter
+      (contract guarantee 6). It approves, requires or changes nothing in the model or the team's ontology.
+    inputs:
+      - fact: "A decision not to adopt, with its reason, that the team chose to share"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "Sent by the Product Team's pt:operation/shared-model-registration/record-adoption-decline, approved there by the team's Domain modeler; an input fact, not a request to approve."
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A recorded decision not to adopt"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 6]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.declined.outside-model-adoption-record"
+    permission: "tech:permission/model-adoption-record/record-shared-non-adoption"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: "Added 10 December 2026 (open-register-2 FINAL-SET tech2-022; Knowledge Engineering 6)."
 
   - id: "tech:operation/model-adoption-record/list-recorded-adopters"
     purpose: "List the teams recorded as having adopted a registered model, each with its version, or that none is recorded."
@@ -138,6 +177,6 @@ open_questions:
   - "No event is written: the cross-domain contract for the row 'shared model registry; originating team governs' does not list the adopted model reaching this record, so it is named as an input fact only (contract open question 2)."
   - "No operation ends or changes an adoption when a team stops using a model or its product changes hands (tech.undecided.model-adoption-end-not-defined; contract open question 4)."
   - "No dispose operation: the retention schedule sets no period for this record (contract open question 5)."
-  - "No operation yet records a decision not to adopt that a team chooses to share, with its reason (contract guarantee 6; Knowledge Engineering 6); it is to be added with its permission when the tools files are next assembled."
+  - "A decision not to adopt that a team chooses to share, with its reason, is recorded by record-shared-non-adoption (contract guarantee 6; Knowledge Engineering 6; open-register-2 FINAL-SET tech2-022); its permission is added when permissions.yaml and access-capabilities.yaml are next assembled (generate_tools.py)."
   - "Other journeys use this capability (fault or withdrawal, version update, governance hand-over, shared model contribution); those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the record names teams, never a person."

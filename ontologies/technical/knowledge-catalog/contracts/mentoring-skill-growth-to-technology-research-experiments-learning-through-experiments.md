@@ -23,7 +23,7 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)"
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
-  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-011)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-011)
 ---
 
 # Mentoring & skill growth to Technology research & experiments, learning through experiments: cross-domain contract

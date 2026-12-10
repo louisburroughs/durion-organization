@@ -22,6 +22,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-021)
 ---
 
 # Ontology check integration: capability contract
@@ -43,6 +46,7 @@ Promises Ontology quality & validation tooling that a release of its pipeline on
 | Packaged pipeline steps, awaiting approval | The released checks (or automation) packaged to run as steps in a pipeline, each step tied to the check it runs | Pipeline tooling engineer | no |
 | Approved pipeline steps | The packaged pipeline steps, once approved, held in CI/CD practices & pipeline tooling ready to be offered to Product Teams | CI/CD practices & pipeline tooling; to the Product Teams' DevOps on the row "pipeline tooling, CI checks" (decision, Knowledge Engineering 3; [cross-domain contract](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)) | no |
 | That the packaging was declined | That the packaged steps stand for nothing | Pipeline tooling engineer | no |
+| A warning of a fault in delivery tooling | That released pipeline steps supplied here are faulty, what is affected and what teams can do | The adopters named in the one register, in the Product Teams' DevOps (guarantee 9; open register 2, tech2-021) | no |
 
 ## Preconditions
 
@@ -62,8 +66,9 @@ Promises Ontology quality & validation tooling that a release of its pipeline on
 6. Approved steps are offered to the Product Teams' DevOps on the row "pipeline tooling, CI checks"; the ontology quality tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (decision, Knowledge Engineering 3).
 7. A failed step is a finding the Product Team weighs; whether it blocks the team's pipeline is set by the team, and an adopted step is enforced by the team's own pipeline as one of Delivery pipeline operation's checks. No step is packaged with a blocking effect set by the Technical Team, and a failure is a non-conformance only where an approved standard requires the check (decisions, Knowledge Engineering 2; Product Development 8).
 8. Approved steps are released like any pipeline tooling: directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; a release without a Semantic Versioning number is not available (decision, Delivery Practices & Tooling 4; open register, tech-033).
+9. A fault in released pipeline steps, not being a packaged innovation, is handled by this subdomain, which warns the steps' adopters using the one register; it does not go through Adopter fault notification (decision, Experimentation & Innovation 4; open register 2, tech2-021; worded as `pipeline-tooling-provision` guarantee 8; no scenario states it).
 
-Not promised, because nothing recorded supports it: how teams running a faulty version are given a corrected one (open question 5). The supplying subdomain warns adopters using the one register (decision, Experimentation & Innovation 4).
+Not promised, because nothing recorded supports it: how teams running a faulty version are given a corrected one (open question 5).
 
 ## Error behaviour
 
@@ -109,5 +114,5 @@ Edges to other capabilities of `tech:journey/ontology-quality-tool-release` only
 2. *Closed* (Knowledge Engineering 2; Product Development 8): the team sets whether a failed step blocks its pipeline (guarantee 7).
 3. The line with Pipeline ontology checks (entry, open question 3).
 4. The "automation" row has no cross-domain contract; what makes automation ready to package is not recorded.
-5. Corrected versions after a fault (entry, open question 5); the warning sits with the supplying subdomain (Experimentation & Innovation 4).
+5. Corrected versions after a fault (entry, open question 5). The warning is *closed* (Experimentation & Innovation 4; open register 2, tech2-021): it is guarantee 9, carried by the operation `issue-fault-warning`.
 6. The approving role is the graph owner, taken as *Proposed* (entry, open question 6).

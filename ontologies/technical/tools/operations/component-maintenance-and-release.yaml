@@ -51,6 +51,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the release is of the billing integration, released here with one approval (steward survey, Architecture & Standards 10)."
+      - fact: "The design quality check of a drafted change"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When the release is of a design system: the Design system steward's check, recorded by tech:operation/design-system-maintenance/record-design-quality-check before the release approval here (tech-048; open register 2, tech2-028)."
     outputs:
       - fact: "The drafted release, awaiting approval"
         to: "tech:role/component-maintainer"

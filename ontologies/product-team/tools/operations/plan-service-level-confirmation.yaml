@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "No context-map row carries them to SRE (contract open question 1)."
+        note: "Inside the Product Team, on the requires edge from plan-and-subscription-design; no context-map row is drawn (FINAL-SET pt-052; open register 2, pt2-032)."
       - fact: "Reliability measurements"
         from: "pt:subdomain/sre"
         personal_data: false

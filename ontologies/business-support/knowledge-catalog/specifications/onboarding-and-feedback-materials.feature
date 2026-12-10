@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/onboarding-and-feedback-materials
 # Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)
 Feature: Onboarding and feedback training and materials
   Teams are trained in onboarding new members and giving each other
   feedback, and are given the materials they use to do both.
@@ -45,6 +45,13 @@ Feature: Onboarding and feedback training and materials
     Then the current release is marked "under revision" and stays available to teams
     And revision of the materials starts from the register
     And it does not wait for an explanation from Regulatory & compliance advisory
+
+  Scenario: A release under revision is read with a notice, not refused
+    Given the current onboarding and feedback materials are marked "under revision"
+    When a team reads the current materials
+    Then the read succeeds and returns the release with its "under revision" mark
+    And the notice "bss.not-ready.materials-release-under-revision" is given with it
+    And the team may use the release or wait for the revised release
 
   Scenario: Teams and screeners are told what changed
     Given a revised release of the onboarding and feedback materials has been approved

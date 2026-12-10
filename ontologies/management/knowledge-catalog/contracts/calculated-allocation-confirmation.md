@@ -37,14 +37,17 @@ Promises Business Support that no figure that feeds a team's profit participatio
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The calculated allocation, as returned | Each team's share as calculated under the rules, reviewed by a Business Support role | Business Support, Product economics & profit participation (`bss:capability/profit-participation-calculation`; cross-domain contract `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules`) | no. Open: whether an allocation ever names a member | always |
-| The books | The per-team and consolidated accounts the figures are confirmed against | Accounting & financial reporting (`mgmt:capability/team-and-consolidated-bookkeeping`; same subdomain) | no | always |
+| The books | Each team's closed results for the period and the closed consolidated results the figures are confirmed against | Accounting & financial reporting (`mgmt:capability/team-and-consolidated-bookkeeping`; same subdomain) | no | always |
+| The rules version in force for the period | Which version of the profit participation rules applies to the period | Accounting & financial reporting (`mgmt:capability/profit-participation-rule-setting`; same subdomain) | no | always |
 | The decision to confirm or to decline | That the person has confirmed, or declined to confirm | Accounting & financial reporting; the Financial controller as candidate | no | before any confirmation takes effect |
+| The reason for a decline | Which of the three tests (guarantee 6) failed and the difference found, in words | Accounting & financial reporting; the Financial controller as candidate | no (it names no person) | for a decline |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The confirmation of the calculated allocation, or that it is not confirmed | That the allocation was confirmed against the books, or was not | Business Support, Product economics & profit participation (event `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, consumed by `bss:operation/profit-participation-calculation/issue-profit-participation`) | no |
+| The confirmation of the calculated allocation | That the allocation was confirmed against the books (the confirmed outcome only) | Business Support, Product economics & profit participation (event `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, consumed by `bss:operation/profit-participation-calculation/issue-profit-participation`; second open register, bss2-020) | no |
+| The decline, with its reason | That the allocation was not confirmed, which test failed and the difference found | Business Support, Product economics & profit participation (event `mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined`, consumed by `bss:operation/profit-participation-calculation/propose-profit-participation` to start the recalculation; second open register, mgmt2-005, mgmt2-006) | no |
 
 ## Preconditions
 

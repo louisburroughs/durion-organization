@@ -52,12 +52,11 @@ Settled by the open register (pt-052; confirmed 9 December 2026):
 
 - **Where there are no measurements, the confirmation rests on the team's recorded targets.**
 - **Reliability monitoring stays as it is.** It does not give the confirmation.
-- **No row from SRE to Pricing & subscriptions is drawn** by this decision (that was option B): the link is the `requires` edge.
+- **No row from SRE to Pricing & subscriptions is drawn** by this decision (that was option B): the link is the `requires` edge, and the confirmation reaches Pricing & subscriptions that way (open register 2, pt2-032).
+- **What a confirmation holds** (open register 2, pt2-032, decided 10 December 2026): the drafted plan it refers to and, for each service level the plan offers, the level, whether SRE confirms it can be met, its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured), approved or declined by the Site reliability engineer, and the date.
 
-Not settled; each is an open question:
+Not settled; an open question:
 
-- How the confirmation reaches Plan and subscription design across domains, with no context-map row (open question 1).
-- What a confirmation holds (which levels, against what margin).
 - Where the team's own targets are recorded (Reliability monitoring, open question 2).
 
 ## Rules it depends on
@@ -78,7 +77,7 @@ No journey stage uses it in the graph yet; it is a precondition of `pt:capabilit
 
 ## Open questions
 
-1. **How the confirmation reaches Pricing & subscriptions.** The decision draws the edge but no context-map row. Needs agreement from `pt-go-to-market`.
-2. **What the confirmation holds.**
+1. **How the confirmation reaches Pricing & subscriptions.** *Decided 10 December 2026 (open register 2, pt2-032, as FINAL-SET pt-052 settled):* on the `requires` edge; no context-map row.
+2. **What the confirmation holds.** *Decided 10 December 2026 (open register 2, pt2-032):* see Exceptions.
 3. **The roles and the mode** were confirmed by The Board on 9 December 2026 (point 19).
 4. **Realization** is left to Component sourcing (not yet reviewed).

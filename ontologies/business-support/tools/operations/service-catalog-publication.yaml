@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "From the providing domain, or from the service agreements; for a Technical Team service the Technical Team is a party (Shared Operations 10; which Technical Team subdomain is not recorded)."
+        note: "From the providing domain, or from the service agreements; for a Technical Team service the Technical Team is a party through Packaging & dissemination, with tech:capability/technical-service-offering as the single contact point (Shared Operations 10; open-register-2 bss2-056)."
       - fact: "The request route"
         from: "bss:role/service-request-coordinator"
         personal_data: false

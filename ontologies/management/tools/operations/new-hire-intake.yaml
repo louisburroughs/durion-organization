@@ -23,9 +23,10 @@ operations:
       conditions of employment are published (steward survey Human Resources 6 and 8).
     when_not_to_use: >-
       Do not use it for a candidate the team has not selected, or before the conditions of
-      employment are published. A founder is not hired: do not use it for a successor CEO or CTO,
-      whom the board appoints in Governance when a founder leaves (Board answer 1, open register-2
-      mgmt2-011; how an appointed successor reaches intake is a point to confirm). It never weighs or replaces the team's choice, and it does not approve the hire.
+      employment are published. A founder is not hired: a successor CEO or CTO is appointed by
+      the board, in Governance, when a founder leaves, not selected by a team (Board answer 1, open
+      register-2 mgmt2-011); whether and how an appointed successor is recorded here is a point to
+      confirm. It never weighs or replaces the team's choice, and it does not approve the hire.
     inputs:
       - fact: "The selected hire"
         from: "pt:subdomain/membership-hiring"

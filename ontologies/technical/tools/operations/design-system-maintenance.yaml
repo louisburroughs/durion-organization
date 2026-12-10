@@ -200,16 +200,10 @@ operations:
     open: false
     open_note: ""
 
-events:
-  - id: "tech:event/design-system-maintenance/design-system-released"
-    direction: emits
-    fact: "A released design system version"
-    personal_data: false
-    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
-    counterpart: "pt:subdomain/product-design-ux"
-    operation: "tech:operation/design-system-maintenance/approve-design-system-release"
+events: []
 
 open_questions:
+  - "The event design-system-released moved to Component maintenance and release (tech:event/component-maintenance-and-release/design-system-released, emitted by publish-component-release), where the design system is released (tech-048; open register 2, tech2-028). This capability emits no event; its check reaches Component maintenance and release inside the Architecture & Standards domain."
   - "No operation serves the Brand and communications steward in mgmt:journey/corporate-brand-change, stage 5: no context-map row joins Brand & corporate communications and Design systems & UX practices, and how the two design systems relate is undecided (contract open question 1)."
   - "No operation withdraws a released version or tells its adopting teams: withdrawal is undecided (contract open question 5)."
   - "No operation enters a release in the Recommendation and adoption register: whether it is a recommendation is undecided (contract open question 4)."

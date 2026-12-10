@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)
 ---
 
 # Budget planning advice
@@ -82,6 +83,7 @@ Not a rule entry, but recorded in the domain map: Business Support is funded by 
 - `bss:journey/product-pl-explanation`, stage 6; `bss:journey/new-product-economics`, stages 1 and 6; `bss:journey/profit-rule-or-limit-change-impact`, stage 2; `bss:journey/operating-budget-cycle`, stage 1.
 - `pt:journey/operating-budget-setting`, stage 3; `pt:journey/budget-tracking-and-variance`, stage 4; `pt:journey/revenue-and-cost-forecast`, stage 4; `pt:journey/financial-risk-reporting`, stage 2.
 - `mgmt:journey/mgmt-operating-budget-cycle`, stage 2; `tech:journey/operating-budget-cycle`, stage 2; `tech:journey/budget-tracking-and-adjustment`, stage 3.
+- `mgmt:journey/yearly-pay-rate-adjustment`, stage 2, "Costing of the adjustment against budgets and envelopes": the capability of Pricing, budgeting & expense advisory that costs the planned pay adjustment against a team's budget (decided 10 December 2026, open register 2, mgmt2-007; the `uses` edge is in the Management graph). The stage's gap on how the adjustment reaches each team's budget stays open there.
 
 Only the first was examined for this draft.
 

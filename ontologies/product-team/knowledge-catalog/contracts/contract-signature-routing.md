@@ -25,6 +25,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-007)
 ---
 
 # Contract signature routing: capability contract
@@ -65,6 +68,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 4. Routing signs nothing: a contract is signed only by a person with the authority to sign, and until then neither Durion nor the customer is bound ("Routing signs nothing").
 5. The Account executive knows the result of an above-limit request, and a contract returned with reasons is never treated as signed ("The team learns the result of an above-limit signature request").
 6. No contract is signed, within or above the limit, while the customer's trade-screening result is pending or missing; a blocked result closes the opportunity and nothing is signed ("No contract is signed while the trade-screening result is not clear").
+7. A contract within the limit stays within delegated authority (open register 2 bss2-026; conflict 10): if the listed signer cannot sign, Business Support passes it to another holder of the Contract support signing role on Governance's list; if a listed signer declines on the merits, or no listed holder can sign, it returns to the team with the reason, and the team may revise it and ask again. It is never sent to Governance as above the limit. The signature record (who signed, when, under which entry of `mgmt:capability/signing-authority-register` and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing`; the team receives the signed contract and records it, with the fact that it was signed and under which authority, in `pt:capability/customer-contract-register` (open register 2 bss2-027).
 
 ## Error behaviour
 
@@ -119,7 +123,7 @@ No edge to Signing authority register (`mgmt:capability/signing-authority-regist
 
 1. Settled (conflict 10, replacing steward survey Go-to-Market 1 on the check): the one limit check is in Business Support's Signature routing; this capability calls it and sends an above-limit contract to Governance.
 2. Settled in part (open register pt-021, bss-017): the above-limit contract row exists in the Product Team context map (between Sales & customer contracts and the Management Team, Strategy & governance), so none is added, and sending the request needs no team consensus as such. Still open: the cross-domain contract for that row is not written; the Management contract's open question 1 asks the same.
-3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call.
+3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call. Settled (open register 2 bss2-026, bss2-027): a within-limit contract a listed signer cannot sign passes to another listed holder; one declined on the merits, or that no listed holder can sign, returns to the team with the reason (guarantee 7); the signature record stays with Contract support. Who is on the list is Governance's register and a role question.
 4. The limit's value and the measure (entry, open question 1). Until they exist every routing ends in an `undecided` code.
 5. No context-map row carries the published limits from the service catalog to Sales & customer contracts; the service-catalog row lands in Purchasing & outside services.
 6. The law of signature (entry, open question 5): evidence needed before any rule is written.

@@ -116,7 +116,7 @@ Edges within `pt:journey/support-service-review` only.
 
 ## Open questions
 
-1. Settled that the design is made against the promised service levels, read from the contract register (steward survey, Customer Experience 6). The read link from Sales & customer contracts to Customer support is to be drawn as a context-map row (open register, pt-092); `pt-go-to-market`'s agreement is not recorded, and if it objects the row is a question again.
+1. Settled that the design is made against the promised service levels, read from the contract register (steward survey, Customer Experience 6), on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (open register pt-092; open register 2, pt2-023).
 2. Settled (Customer Experience 6): the design sets the AI limits and what makes a case escalated, disputed or sensitive. No approved AI standard is written, and the limits a team agrees are not recorded.
 3. No context-map row carries a proposed design from Customer support to Consensus decisions & escalation, or the team's decision back.
 4. No row carries the alignment of support escalation procedures with SRE's incident handling; only reported incidents have one.
