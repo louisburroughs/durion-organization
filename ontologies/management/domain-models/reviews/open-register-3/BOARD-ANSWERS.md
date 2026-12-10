@@ -66,3 +66,8 @@ owner: Management Team
 | R-52 | tech3-075 | Who judges that a software licence allows evaluation use | **The trial owner: the Agent tooling engineer for agent frameworks, the trial's owning role elsewhere; unclear terms go to Contract counsel and the trial waits** (The Board's choice; not the recommended option) |
 | R-53 | tech3-076 | Which roles record in the Technical Team's management tool designs; who records a match | Approval stays with the member, those affected or the team; the recording roles are the accountable roles in the role map for each capability; no new role (recommended) |
 | R-54 | tech3-077 | Which role asks for and reads the view of members available for selection | **The CTO is accountable, with the Portfolio steward contributing** (The Board's choice; not the recommended option) |
+| R-41 | pt3-081 | Who covers the role keeping TMLU originals when its holder is the member concerned | Corporate secretary; if one person holds both roles, the team names another member by consensus (recommended) |
+| R-43 | pt3-083 | Who confirms a product retirement is complete | Portfolio steward, on the Retirement coordinator's report (recommended) |
+| R-44 | pt3-084 | Who brings a rule's meaning to approval | Catalog steward brings and records it; the approval is the team's, by consensus or its set decision rights (recommended) |
+| R-42 | pt3-082 | Which Product Team roles call the new hiring and escalation operations | **Held** for the escalation revisit (`REVISIT.md` point 1) |
+| R-55 | tech3-078 | Which Technical Team role records the board referral and the board's answer | **Held** for the escalation revisit (`REVISIT.md` point 1) |

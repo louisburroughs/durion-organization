@@ -28,4 +28,4 @@ A Product Team does not send disputes to The Board itself.
 
 ## 2. Role questions not yet answered
 
-R-41 to R-44 (pt3-081, pt3-082, pt3-083, pt3-084) were sent but not answered. R-41, R-43 and R-44 are asked again after R-54. R-42 (pt3-082) and R-55 (tech3-078) depend on point 1 and wait for the revisit.
+R-41, R-43 and R-44 were answered when asked again. R-42 (pt3-082) and R-55 (tech3-078) depend on point 1 and wait for the revisit.
