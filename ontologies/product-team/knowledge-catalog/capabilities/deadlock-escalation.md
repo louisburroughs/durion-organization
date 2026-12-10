@@ -75,9 +75,6 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- When a failed consensus counts as a persistent deadlock, and the escalation procedure (domain map, open question 2).
-- Which of the steps the graph description names (direct discussion, renegotiation, facilitation, conflict coaching) must have been taken for a matter that is neither a hiring decision nor an unfulfilled commitment.
-- How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 - What an escalation holds.
 - The team resolves the issue itself after escalating.
 

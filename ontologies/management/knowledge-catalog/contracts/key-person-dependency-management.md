@@ -46,7 +46,7 @@ Promises the Management Team that it knows where its own work depends on a singl
 | A dependency only a new member can relieve | Which responsibility or capacity the team cannot cover from its present members; names no person (*Proposed*, following Member departure handover) | Membership & hiring; Management Team membership steward | no |
 | The team's input on critical people | Which of the Management Team's responsibilities depend on a single member | Enterprise risk (Corporate continuity planning; Continuity and emergency coordinator). Open: no context-map row; whether it names members (entry, open questions 1 and 2) | open; treated as by responsibility |
 | Accounts only one member holds | Open: what is passed, if anything; never credentials | Open (Workplace technology & support; graph, "emergency access to critical accounts held by one person"). No context-map row | Open |
-| The team's aggregate people-risk signal | Open: form and route undecided (journey gap) | Open (Enterprise risk; graph relation) | Open |
+| The team's residual key-person dependency, for its risk report | The residual dependency, carried in the team's one approved risk report per cycle ("no risk" when none); a group too small to hide a person is merged or withheld, with the reason given (steward survey decisions, Risk & Compliance 5 and 7) | Enterprise risk, through the Management Team's own per-cycle risk report. Open: no Management context-map row from Team Management to Enterprise risk is drawn, and no Management capability is named to send the report | by responsibility; no member named |
 
 ## Preconditions
 
@@ -76,7 +76,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). New codes a
 | A view of another team's key-person dependency, or a company-wide view, is asked for or offered | `mgmt.not-permitted.company-wide-key-person-view` (new) | No view beyond the Management Team's own is assembled or held (guarantee 4) | Leaves each team's dependency with that team |
 | A dependency is to be passed to Membership & hiring and nobody has found that only a new member can relieve it | `mgmt.undecided.new-member-only-dependency-not-judged` (new) | Nothing is passed to Membership & hiring | Stops and raises the open question (entry, open question 5) |
 | The input to the continuity plan would name the member a dependency rests on | `mgmt.undecided.key-person-input-names-members` (new) | The input is given by responsibility only (guarantee 6) | Stops and raises the open question (entry, open question 2) |
-| The team's aggregate people-risk signal is to go to Enterprise risk | `mgmt.undecided.team-people-risk-signal-route` (existing) | Nothing is passed over an assumed route (guarantee 6) | Stops and raises the open question (entry, open question 3) |
 | Whether an account counts as critical is needed | `mgmt.undecided.critical-account-not-defined` (existing) | The account is listed as held by one member without being called critical | Stops and raises the open question (entry, open question 7) |
 | When a scheduled review of key-person dependency is due is needed | `mgmt.undecided.key-person-review-schedule-not-defined` (new) | No review is reported as due or overdue | Stops and raises the open question (entry, open question 4) |
 

@@ -24,6 +24,8 @@ sources:
   - mgmt:catalog/specification/corporate-communications
   - mgmt:catalog/contract/corporate-communications
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Approved outside messages in a declared emergency: cross-domain contract
@@ -77,7 +79,7 @@ Kind of interface: a published constraint with help to meet it, limited to a dec
 | --- | --- | --- |
 | A message is asked for as an emergency message and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | The team's own customer messages stay the team's |
 | A message is passed to the team that has not been approved | `mgmt.not-ready.communication-not-approved` | The team waits for the approved message |
-| The team needs to change or add to the approved message for its customers | `mgmt.undecided.emergency-message-adaptation` | Stop and raise the open question |
+| The team's change or addition to the approved message is to be delivered before it is approved | `mgmt.not-ready.communication-not-approved` | The approved message governs; the team delivers it as approved and brings the change back as a new draft (Strategy & Governance 10) |
 
 ## Links
 
@@ -90,5 +92,5 @@ Kind of interface: a published constraint with help to meet it, limited to a dec
 
 1. Whether anything flows back from the team (what its customers are asking, that the message was delivered). The row is one-way.
 2. How a change to an approved message reaches the team.
-3. Whether the team may adapt the approved message. Needs agreement from `pt-customer-experience`.
+3. *Settled* (Strategy & Governance 10: in an emergency the approved outside message governs; Confirmation 16 of the second open register, 10 December 2026): the team does not adapt the approved message on its own; a change comes back as a new draft. `mgmt.undecided.emergency-message-adaptation` is retired. Needs agreement from `pt-customer-experience` for its own contracts (`support-request-handling`, `incident-intake-and-reporting`).
 4. The Business Support and Technical Teams have no such row; whether they speak outside in a declared emergency is not recorded.

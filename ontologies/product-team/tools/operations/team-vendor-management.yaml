@@ -35,7 +35,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "From Outside service contracting, which receives the signature result (steward survey, Finance 12). No context-map row yet carries the result from the signer to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
+        note: "From Outside service contracting, which receives the signature result (steward survey, Finance 12) on the two-way rows to Business Support (signature within the limit, and the signature result back) and to the Management Team (above-limit purchases for decision and signature; the signature result back). Personal data only where the provider, its signatory or its contact is a person."
       - fact: "The provider, its contract and the dates that matter for it, as drafted for the record"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
@@ -50,7 +50,6 @@ operations:
     errors:
       - "pt.not-ready.vendor-contract-not-signed"
       - "pt.not-permitted.shared-vendor-stays-with-procurement"
-      - "pt.undecided.signed-vendor-contract-handover-not-agreed"
     permission: "pt:permission/team-vendor-management/propose-vendor-record-entry"
     callers:
       roles:
@@ -63,7 +62,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted entry for the provider and its signed contract, before it is in the team vendor record."
     open: true
-    open_note: "Contract open questions 2 and 6: no context-map row yet carries the signature result from the signer, and where the signed copy is kept is not recorded. Settled (Finance 12): the signed contract comes from Outside service contracting, and a provider is a team vendor only once signed."
+    open_note: "Contract open question 6: where the signed copy is kept is not recorded. Settled (Finance 12; contract open question 2, closed in open register 2, confirmation 16): the signed contract comes from Outside service contracting, which receives the signature result on the drawn rows, and a provider is a team vendor only once signed; pt.undecided.signed-vendor-contract-handover-not-agreed is no longer raised here."
 
   - id: "pt:operation/team-vendor-management/approve-vendor-record-entry"
     purpose: "Approve the drafted entry so that the signed contract is recorded and the provider is a team vendor."

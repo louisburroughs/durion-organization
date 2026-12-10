@@ -137,6 +137,11 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
+      - fact: "The team's confirmation that what was bought was received"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Shared Operations 9 (the requester confirms receipt before payment). Open: which row carries it (contract open question 8; needs agreement from pt-finance)."
     outputs:
       - fact: "The payment"
         to: "external party: suppliers"

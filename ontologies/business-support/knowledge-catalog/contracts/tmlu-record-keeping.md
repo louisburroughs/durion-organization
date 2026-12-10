@@ -95,7 +95,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | Disposal is asked for and a legal hold covers the record | `bss.declined.records-under-legal-hold` (exists) | The record is kept | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention period has not passed | `bss.not-ready.retention-period-not-passed` (exists) | The record is kept | Wait |
 | Disposal is asked for and the retention schedule sets no period for TMLU records | `bss.undecided.own-tmlu-record-retention-period` | The record is kept | Stop and raise the open question with Records management & retention (open question 2) |
-| The original is asked for a termination case, and no rule says when and how custody passes | `bss.undecided.own-original-tmlu-custody` | Open; the record stays in the team | Stop and raise the open question (open question 7) |
+| The original is asked for and no termination case concerning the member has started | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | The original stays in the team; nothing of its content is given (guarantees 2 and 10) | Ask again only once a termination case has started; until then a fact about the record may be read |
 | Project management asks, for matching, for the content of a member's TMLU rather than commitment facts | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Only commitment facts are given (guarantee 8) | Use the commitment facts (capacity, availability) |
 
 ## Rules enforced
@@ -105,7 +105,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantees 3 to 5 and precondition 3.
 - The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. Would show as what a record holds and how agreement is shown; Open until they are.
 
-Guarantee 6 rests on the steward survey, Coaching & Advice 12 (7 December 2026); the graph's mode reason, which still asks for a role holder's approval of a hold, states the old position. Guarantees 8 and 9 and precondition 1's consensus rest on the steward survey, Team Management 5 and 8 (7 December 2026). `bss.undecided.own-tmlu-agreement-before-recording`, `bss.undecided.own-tmlu-commitments-for-matching` and `bss.not-ready.own-tmlu-legal-hold-not-approved` are no longer used here.
+Guarantee 6 rests on the steward survey, Coaching & Advice 12 (7 December 2026); the graph's mode reason, which still asks for a role holder's approval of a hold, states the old position. Guarantees 8 and 9 and precondition 1's consensus rest on the steward survey, Team Management 5 and 8 (7 December 2026). Guarantee 10 and precondition 4 rest on The Board's confirmation of 10 December 2026 (open register 2, confirmation point 2). `bss.undecided.own-tmlu-agreement-before-recording`, `bss.undecided.own-tmlu-commitments-for-matching` and `bss.not-ready.own-tmlu-legal-hold-not-approved` are no longer used here, and neither is `bss.undecided.own-original-tmlu-custody` (settled by point 2; retired under point 16).
 
 ## Related capabilities
 
