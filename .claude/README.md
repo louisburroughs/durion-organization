@@ -103,6 +103,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | `settle-open-items` | Settle everything still open in one cycle: gather it into one register sorted by kind, put the team questions through one consensus round, take The Board's choices and confirmation, carry the decisions through in one apply, then ask The Board the points to confirm. Use after a batch of decisions has been recorded and their knock-on effects or open points need settling, or when The Board asks for what is still open. |
 | `sync-agents` | Regenerate the domain agents and the .claude/README.md index after a domain map or research-sources.yaml changes, and add or adjust research sites. Use after any domain or subdomain change, or when the allow-list changes. |
 | `team-consensus` | Put a question to an agent team and reach its answer the way Durion's teams must: by consensus, never by vote, with facilitation and escalation when the members cannot agree, and The Board (the user) when they still cannot. Use whenever a question needs more than one agent of a team, or a team's answer. |
+| `write-plainly` | Write anything people will read (guides, READMEs, domain maps, catalog entries, review notes, decisions, research reports, questions to The Board) clearly and briefly, for readers who are not specialists. Specialist documents are referenced, not copied, and their meaning is said simply. Use whenever a skill or agent writes or rewrites prose. |
 
 ## Network allow-list
 

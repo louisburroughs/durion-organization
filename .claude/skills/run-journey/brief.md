@@ -12,6 +12,7 @@ Read first: the journey in its team's `domain-models/journey-map.md`; your domai
 - **Where, not who.** A subdomain is where a responsibility sits; it does not act. Roles (graph `Actor` nodes) act; a role is not a person.
 - **Jurisdiction.** US first (Delaware for the entity, federal plus the states involved, which are not listed), then where Canada differs. Name the jurisdiction of every legal point. If the RAG holds no source for a legal point, do not state the law: list it under `evidence_needed`.
 - **Your team's folder only.** Never edit a graph, a domain or context map, a `glossary.md`, an `errors.md`, an `index.md`, a `README.md`, or another team's or another agent's files. Never run git.
+- **Plain writing.** Follow `.claude/skills/write-plainly/SKILL.md`. Entries, scenarios, `when_to_use` and permission descriptions are read by people who are not specialists: short sentences, everyday words, the point first. Cite a law, standard or research note and say in a sentence what it means here; don't copy it.
 - Vocabulary: Team (never Pod), TMLU, Durion Software Solutions.
 
 ## 1. Catalog entry: `knowledge-catalog/capabilities/<slug>.md`

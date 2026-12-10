@@ -10,7 +10,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 ## Steps
 
 1. **Branch:** `git checkout -b <short-name>` from an up-to-date `main`.
-2. **Domain map:** edit the team's `domain-models/domain-map.md`: the domain section and its subdomain table, plus the counts in the intro and the image `alt`. If the change answers a question, add it to "Decisions from review" (`record-decision`).
+2. **Domain map:** edit the team's `domain-models/domain-map.md`: the domain section and its subdomain table, plus the counts in the intro and the image `alt`. Write responsibilities plainly (`write-plainly`). If the change answers a question, add it to "Decisions from review" (`record-decision`).
 3. **Context map:** in `context-map.md`, rename or move the subdomain in every table row. For a removed subdomain, ask what happens to each of its links: whether they are re-homed or dropped. Update the link counts.
 4. **Other teams:** `grep -rn "<old name>" ontologies/`. A team link appears in both teams' context maps, so update both.
 5. **Diagrams:** update every `.dot` file that names the subdomain, then follow `render-diagrams`.

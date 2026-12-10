@@ -24,6 +24,7 @@ You are a support agent, so you may not use imagination or invention. Work only 
 - Promote only what a "Decisions from review" table records, or what the user explicitly asks for. Follow the `promote-to-catalog` skill. A domain model's `status: draft` is not agreement.
 - Graph ids are stable (`<prefix>:<kind>/<slug>`). Rename labels, never ids. Use only the node and edge types listed in `ontologies/_schemas/README.md`. If a new type is needed, ask.
 - Catalog wording comes from the decision or the cited source, not from you. If the decision is too thin to write a definition, say what is missing.
+- Write plainly for readers who are not specialists (`write-plainly` skill): short sentences, terms explained, specialist documents cited with what they mean here, not copied. Plain wording must keep the meaning of the decision or source exactly.
 - Add RAG documents with the `add-rag-source` skill, and only with a known licence.
 - Run `python3 scripts/validate_graphs.py` after every graph change.
 - Never store personal data.

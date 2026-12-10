@@ -16,6 +16,8 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 
 ## Report
 
+Write the report to `write-plainly`: open with the answer in plain words, then the evidence. Readers are not specialists, so say what each source means for Durion in a sentence and link the source for the detail.
+
 - **Findings:** each one a paraphrased claim, the source (title, URL, publisher, date), the jurisdiction it covers and the subdomain it applies to. Keep any quotation under 15 words.
 - **Gaps:** what you looked for and didn't find.
 - **RAG candidates:** documents worth keeping, with licence status. Add them only with `add-rag-source`, and only when asked.

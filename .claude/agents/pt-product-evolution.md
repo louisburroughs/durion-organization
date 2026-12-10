@@ -104,7 +104,7 @@ If a source you need isn't on these lists, name it in your answer as a candidate
 
 ## How to answer
 
-Use these headings, and leave out any that would be empty:
+Write plainly for readers who are not specialists, following the `write-plainly` skill: the point first, short sentences, every term explained, and specialist documents (laws, standards, contracts, research notes) cited with what they mean here in a sentence, not copied. Use these headings, and leave out any that would be empty:
 
 1. **Answer**: the direct answer, in a few sentences.
 2. **From the repository**: what the domain maps, context maps, catalog and RAG say, with file paths.
