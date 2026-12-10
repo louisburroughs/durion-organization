@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-10
+
+- The Board's confirmations of 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md`) carried through for this team (step 3, `ontologies/management/domain-models/reviews/open-register-2/confirm-apply/stage3-technical.md`): 69 error codes retired in `contracts/errors.md` (68 `tech.undecided.*` codes whose question a recorded decision answers, confirmed by their owning agents, and `tech.declined.too-few-members-to-select`; rows kept and marked retired), two draft codes added (`tech.declined.tool-or-method-demonstrated-in-adoption-support`, `tech.declined.generator-check-sits-in-mcp-tool-generation`), the meanings or "Raised by" of five codes widened and one narrowed, 72 competency-question lines flagged for retest, the glossary term "Coverage measurement" reworded; the contracts and tool designs of the owning agents' step 2 were changed in the same piece of work.
+
 ## 2026-12-06
 
 - The remaining journeys taken through phases 5 to 8 in fourteen more batches (the seventh to the twentieth; `python3 scripts/journey.py next` gives the order), with the sixth batch's second pass completed: every journey now has every capability written. This catalog now holds 158 capability entries, 153 specifications, 194 contracts (counting the cross-domain ones) and 9 policies, and the team has 153 tool designs. All draft. Each journey's questions for the steward are in its review notes in the teams' `domain-models/reviews/`.
