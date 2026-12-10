@@ -52,3 +52,7 @@ owner: Management Team
 | R-34 | pt3-074 | Product Team roles: record consensus, send the risk report, hold approval of a need, "a team member as such" | **No new role:** Consensus facilitator records, Work coordinator sends the risk report, Membership coordinator holds the need; "any member" is written in the operations' notes and callers stay the existing roles (The Board's choice; not the recommended option) |
 | R-35 | pt3-075 | Who approves a go-live; who agrees an agent's return after a halt | Delivery engineer approves go-live (not the role that ran the check); Product engineer agrees the return (recommended) |
 | R-36 | pt3-076 | Who confirms the receivers are ready in a product hand-over | **The Portfolio steward** (The Board's choice; not the recommended option) |
+| R-37 | pt3-077 | Who decides vendor renewals and exits; who approves the exit plan | Team purchasing coordinator renews on unchanged terms within budget and limit; renegotiation, exit and the exit plan by team consensus (recommended) |
+| R-38 | pt3-078 | Who supplies contract evidence for a chargeback | Account executive (recommended) |
+| R-39 | pt3-079 | What the catalog version history records as approver | "The team" with the decision record id where consensus is needed; the role id for ordinary entries; never a person's name; the Catalog steward records it (recommended) |
+| R-40 | pt3-080 | Who sends an unresolved matter to the board and records the answer | **The Consensus facilitator sends and records** (The Board's choice; not the recommended option) |
