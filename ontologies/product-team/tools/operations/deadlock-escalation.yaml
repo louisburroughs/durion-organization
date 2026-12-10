@@ -129,7 +129,7 @@ operations:
         to: "pt:role/consensus-facilitator"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 5, 6, 7, 8, 9]
     errors:
       - "pt.not-ready.consensus-not-sought"
       - "pt.not-ready.escalation-not-decided-by-members"

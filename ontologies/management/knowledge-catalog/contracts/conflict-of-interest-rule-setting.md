@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # Conflict-of-interest rule setting: capability contract
@@ -57,7 +58,9 @@ Promises every team one conflict-of-interest rule in force, changed only by a de
 4. Setting the rule handles nobody's personal stake and takes in no fact about a member or a stake ("Setting the rule handles nobody's personal stake").
 5. The rule in force states that a member with a personal stake declares it and stands aside; that a decision every decider shares in goes ahead with every stake declared; that anyone may raise a stake and the handling is recorded only if disputed; where a disputed stake goes; and that the deciding team applies the check before a deadlock decision or an investigation ("The rule says declare and stand aside, and a shared stake goes ahead"; policy, points 4 to 8).
 6. A check of a particular person or decision against the rule is made by the deciding team, not here ("Applying the rule to a case is the deciding team's"; Strategy & Governance 3).
-7. The rule in force states that a candidate stands aside from the decision on their own selection, that a member whose removal is decided declares the stake, stands aside and is heard first, and that a member's own TMLU is not a stake to stand aside from because the member takes part as a party to it (the last stays a Proposal; open register pt-099). No scenario.
+7. The rule in force states that a candidate stands aside from the decision on their own selection, and that a member whose removal is decided declares the stake, stands aside and is heard first (open register pt-099). No scenario.
+8. The rule in force states that a member's own TMLU is a stake: when the team decides on it, the member declares it, may give facts and views, and does not count when the team consents on its side, but still agrees or declines as a party (The Board, P-27, 10 December 2026, replacing pt-099's Proposal that it was not a stake) ("A member's own TMLU is a stake, and the member stays a party").
+9. The rule in force states what standing aside covers: the member may give facts when asked, then leaves the discussion and takes no part in consensus, and the record notes in one line that and why (The Board, P-40) ("Standing aside means facts when asked, then leaving").
 
 ## Error behaviour
 
@@ -96,7 +99,7 @@ Edges inside `mgmt:journey/operating-rule-revision`.
 
 ## Open questions
 
-1. *Settled*: the content (policy, points 4 to 8) and who decides (Strategy & Governance 1 and 3). Left open: what standing aside covers in detail.
+1. *Settled*: the content (policy, points 4 to 10) and who decides (Strategy & Governance 1 and 3), including what standing aside covers (P-40). Left open: whether interests are declared ahead of a matter.
 2. *Settled* (Strategy & Governance 3): the deciding team checks a case. The journeys that stage a check on this capability need re-pointing in the graph.
 3. No context-map row carries the rule to the Management Team's own Consensus decisions & escalation or to Business Support's Consensus facilitation & escalation support, or feedback from applying it back to Governance.
 4. Guarantee 2 rests on a candidate journey stage.

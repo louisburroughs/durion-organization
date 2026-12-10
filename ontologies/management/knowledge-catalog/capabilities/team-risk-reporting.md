@@ -41,10 +41,10 @@ Enterprise risk, where the report is received, sits in a different domain of the
 
 ## Roles
 
-The accountable role is a role question (Q-083, kind R), parked in the Management domain map's open question 13. No role is named here as accountable.
+The Board answered the role question (role answer R-30, mgmt3-107, 10 December 2026); the graph does not yet carry it.
 
-- **Candidate caller:** Management Team work coordinator (`mgmt:role/management-work-coordinator`), who plans and tracks the team's work in Project management. Not an accountable role until the role question is answered.
-- **Contributing, candidates:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`, the residual key-person dependency); Management Team budget steward (`mgmt:role/management-budget-steward`, budget risks, *Proposed*); Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`, the team's agreement).
+- **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`), who plans and tracks the team's work in Project management.
+- **Contributing:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`, the residual key-person dependency) and Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`, the team's agreement) (R-30). The Management Team budget steward (`mgmt:role/management-budget-steward`, budget risks) stays a *Proposed* contributor; R-30 does not name it.
 - **On the receiving side:** Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 
 ## How it is done
@@ -53,7 +53,7 @@ Proposed for the graph: mode **AI-led and human-approved**; provider **in-house*
 
 ## Starts when
 
-A reporting cycle for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, "Collection of risk reports from domains and teams"); and, in `mgmt:journey/mgmt-key-person-dependency`, stage 5, when the team's residual key-person dependency is to be reported. The cycle's length is Enterprise risk's policy content and is not set here.
+A reporting cycle for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, "Collection of risk reports from domains and teams"); and, in `mgmt:journey/mgmt-key-person-dependency`, stage 5, when the team's residual key-person dependency is to be reported. The cycle is quarterly: the report is due within 15 working days of the quarter's end; on the due date the team is reminded, and 10 working days later the register marks it "not reported". The cycle is never a gate on work (The Board, third open register P-32, mgmt3-076, 10 December 2026; Enterprise risk's policy content, draft).
 
 ## Ends when
 
@@ -61,7 +61,7 @@ The team has agreed the report by consensus and it has been sent to Enterprise r
 
 ## Exceptions
 
-- **A drafted report reports nothing until the team has agreed it** by consensus. If the team cannot agree, the Management Team's own route applies: Business Support's coaching, then the CEO or the CTO ([Own-deadlock handling](own-deadlock-handling.md)); nothing is sent meanwhile.
+- **A drafted report reports nothing until the team has agreed it** by consensus. If the team cannot agree, the Management Team's own route applies: Business Support's coaching, then the CEO or the CTO, then The Board ([Own-deadlock handling](own-deadlock-handling.md)); nothing is sent meanwhile.
 - **One report per cycle, "no risk" when there is none** (Risk & Compliance 5).
 - **The team reports in its own terms**; translation into the enterprise risk taxonomy is done in Enterprise risk (register contract, guarantee 2).
 - **A report names no member** and holds no fact about one person (register contract, guarantee 4; Risk & Compliance 7). A key-person dependency is put as a responsibility without cover. In a team as small as the Management Team, whether any aggregate can avoid pointing to one person is open (open question 4).

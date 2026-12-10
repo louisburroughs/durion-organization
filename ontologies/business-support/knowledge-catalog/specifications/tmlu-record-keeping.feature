@@ -43,12 +43,12 @@ Feature: TMLU record keeping
     Then nothing is recorded as the member's TMLU
     And any current TMLU stands
 
-  # Steward survey, Team Management 8 (7 December 2026).
+  # Steward survey, Team Management 8 (7 December 2026); The Board, P-09 (10 December 2026).
   Scenario: Matching receives commitment facts only
     Given a member has a current TMLU in the team's own TMLU records
     When work-to-commitment matching asks for the member's commitments
-    Then it receives only facts about them, such as capacity and availability
-    And it receives nothing of the content of the TMLU
+    Then it receives only the member's capacity, availability and the names of the team responsibilities the member holds or covers
+    And it receives nothing of the content of the TMLU, of what was committed or of how well
 
   # Open register 2, bss2-060 (10 December 2026).
   Scenario: An AI agent proposing matches reads commitment facts only

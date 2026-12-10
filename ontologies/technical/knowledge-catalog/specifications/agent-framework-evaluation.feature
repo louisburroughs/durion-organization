@@ -7,14 +7,26 @@
 #          identity & compliance"),
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9 and 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9 and 12),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-52; P-78)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
-# Not covered, because undecided: what a candidate is evaluated against; who judges that a licence allows
-# evaluation use; what Business Support's policy allows into a sandbox; where the reasons for not recommending are
+# Not covered, because undecided: what a candidate is evaluated against; where the reasons for not recommending are
 # published. See Open questions in capabilities/agent-framework-evaluation.md.
 Feature: Agent framework evaluation
+
+  Scenario: The trial owner judges whether the licence allows evaluation use
+    Given a candidate agent framework is to be trialled before the vendor, licence and security checks are done
+    When the Agent tooling engineer, as the trial owner, reads the framework's licence
+    Then the Agent tooling engineer judges whether it allows evaluation use without anyone signing for Durion
+    And where the terms are unclear they go to Contract counsel and no trial starts until the answer is back
+
+  Scenario: Only synthetic data and the team's own test accounts go into a trial
+    Given a candidate agent framework is being trialled in a tools-development sandbox
+    When customer or personal data is offered for the trial
+    Then the data does not go into the sandbox
+    And the trial uses only synthetic or made-up data and the Technical Team's own test accounts
 
   Scenario: A candidate is trialled in a tools-development sandbox and judged by the Agent tooling engineer
     Given a candidate agent framework has been brought forward for evaluation

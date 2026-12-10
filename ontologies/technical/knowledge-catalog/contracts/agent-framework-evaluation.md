@@ -67,8 +67,8 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 6. No trial starts before the stage 2 checks unless the framework's own licence allows evaluation use without anyone signing for Durion, and no customer data is used in such a trial (precondition 4; decisions-steward-survey, AI & Agent Engineering 9).
 7. No recommendation is decided before the stage 2 checks are done (precondition 5; decisions-steward-survey, AI & Agent Engineering 9).
 8. Demonstration and adoption help are not done here; they are Adoption support's ("Demonstration and adoption help are left to Adoption support"; decisions-steward-survey, AI & Agent Engineering 9).
-9. Whether a framework's licence allows evaluation use without anyone signing for Durion is judged by the Agent tooling engineer as the trial owner; where the terms are unclear, they go to Contract counsel and no trial starts until the answer is back (R-52, third open register; draft). No scenario states it yet.
-10. Trial data is synthetic or made-up data and the Technical Team's own test accounts only; no customer or personal data goes into the sandbox, before or after the checks (P-78, third open register; draft). No scenario states it yet.
+9. Whether a framework's licence allows evaluation use without anyone signing for Durion is judged by the Agent tooling engineer as the trial owner; where the terms are unclear, they go to Contract counsel and no trial starts until the answer is back (R-52, third open register; draft; "The trial owner judges whether the licence allows evaluation use").
+10. Trial data is synthetic or made-up data and the Technical Team's own test accounts only; no customer or personal data goes into the sandbox, before or after the checks (P-78, third open register; draft; "Only synthetic data and the team's own test accounts go into a trial").
 
 ## Error behaviour
 

@@ -7,6 +7,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17).
+# Changed by ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041, mgmt3-110).
 
 capability: "mgmt:capability/break-glass-access-custody"
 contract: "mgmt:catalog/contract/break-glass-access-custody"
@@ -79,7 +80,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From the team that depends on the account, through its holder of the membership or responsibilities role; for a corporate system, the owning function (Shared Operations 12). Which roles may ask is a role question (Q-070, Management open question 13)."
+        note: "From the team that depends on the account, through its responsibilities role, on the two-way row from its Responsibilities & TMLUs to Workplace technology & support (mgmt3-041; the Management Team's own accounts need no row); for a corporate system, the owning function's role (The Board, R-32, third open register)."
       - fact: "That the holder is unavailable"
         from: "open"
         personal_data: true

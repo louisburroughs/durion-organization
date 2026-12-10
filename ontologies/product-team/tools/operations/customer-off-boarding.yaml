@@ -38,7 +38,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "A decided retirement comes from Product succession & continuity; no context-map row carries it (contract open question 2). A stopped subscription ended after the set period comes from Revenue collection & billing operations (Finance & Investor Relations 6)."
+        note: "A decided retirement comes from Product succession & continuity on the row 'One off-boarding case per customer on a retirement' (Customer Experience 9). A stopped subscription ended 90 days after the stop comes from Revenue collection & billing operations (Finance & Investor Relations 6; open register 3, P-34, draft)."
       - fact: "What the contract obliges at the end"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
@@ -135,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this customer's subscription is to be ended, its environment closed and its data returned, kept or deleted as the case says."
     open: true
-    open_note: "No context-map row carries the calls to DevOps, Pricing & subscriptions or billing, and whether one approval covers every irreversible step is open (contract open questions 2 and 8). A retirement's cases are approved one customer at a time (steward survey, Customer Experience 9); code `pt.not-permitted.retirement-closures-approved-as-a-set` is defined in errors.md."
+    open_note: "The call to DevOps travels on the row 'Per-customer environment closure call' (Customer Experience 9); the call to Pricing & subscriptions travels on row 112 once it is widened to off-boarding (open register 3, pt3-048); no row carries the call to stop billing (pt.undecided.off-boarding-handover-not-agreed, narrowed, pt3-046 code 40). Whether one approval covers every irreversible step is open (contract open questions 2 and 8). A retirement's cases are approved one customer at a time (steward survey, Customer Experience 9); code `pt.not-permitted.retirement-closures-approved-as-a-set` is defined in errors.md."
 
   - id: "pt:operation/customer-off-boarding/decline-off-boarding-case"
     purpose: "Decline a prepared off-boarding case that is wrong or that the customer has withdrawn from."
@@ -232,7 +232,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From Pricing & subscriptions, DevOps and Revenue collection & billing operations; no context-map row carries any of them back (contract open question 2)."
+        note: "From Pricing & subscriptions, DevOps and Revenue collection & billing operations; no context-map row carries a confirmation back (contract open question 2; pt.undecided.off-boarding-handover-not-agreed, narrowed, open register 3, pt3-046 code 40)."
     outputs:
       - fact: "Confirmation of completion"
         to: "external party: customers"
@@ -320,7 +320,7 @@ events:
     operation: "pt:operation/customer-off-boarding/propose-off-boarding-case"
 
 open_questions:
-  - "The process, the data rules and the tools are consumed from Business Support's and the Technical Team's events on their cross-domain contracts (open register 2, confirmation 23); whether the tools are a condition of off-boarding stays open (contract open question 1). No row carries the calls to DevOps, Pricing & subscriptions or billing, so no event is emitted."
+  - "The process, the data rules and the tools are consumed from Business Support's and the Technical Team's events on their cross-domain contracts (open register 2, confirmation 23); whether the tools are a condition of off-boarding stays open (contract open question 1). The rows to DevOps and (once widened) to Pricing & subscriptions run inside the Product Team; no cross-domain contract is written for them, and no row carries the call to stop billing, so no event is emitted."
   - "The off-boarding process and the data rules are not in the repository, so the steps of a case cannot be designed further (contract open question 1)."
   - "The Pricing steward and the Delivery engineer read an off-boarding on the journeys' evidence; the graph gives those roles no edge to this capability."
   - "The personal-data flags have not been reviewed by Data Management & Security."

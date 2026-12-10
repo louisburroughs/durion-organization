@@ -59,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where consent is recorded and where recruitment sits are decided (Product Ontology 5). Still open: the form of consent, the rules for an incentive and the jurisdictions in scope (contract open questions 1 to 3)."
+    open_note: "Where consent is recorded and where recruitment sits are decided (Product Ontology 5); the form of consent and the incentive rule were decided 10 December 2026 (P-60; contract guarantees 11 and 12). Still open: the jurisdictions in scope (contract open question 3)."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-practitioner-recruitment"
     purpose: "Record that a practitioner has been recruited for a round of research, and any incentive offered."
@@ -68,8 +68,8 @@ operations:
       Use it when the Practitioner researcher has recruited a practitioner, after the safeguards are recorded
       (recruitment and any incentive sit here, Product Ontology 5).
     when_not_to_use: >-
-      It records no accounts and no consent (consent is recorded in Research privacy safeguards). No rule for an
-      incentive is set here: that is policy content (open register pt-103).
+      It records no accounts and no consent (consent is recorded in Research privacy safeguards). It records no
+      incentive other than none, or a small fixed thank-you the same for everyone in the round (P-60).
     inputs:
       - fact: "The practitioner recruited"
         from: "external party: domain practitioners"
@@ -84,10 +84,10 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [3]
-    guarantees: [6, 7, 10]
+    guarantees: [6, 7, 10, 12]
     errors:
       - "pt.not-ready.research-safeguards-not-applied"
-      - "pt.undecided.practitioner-recruitment"
+      - "pt.not-permitted.practitioner-incentive-outside-rule"
     permission: "pt:permission/practitioner-interviews-and-observation/record-practitioner-recruitment"
     callers:
       roles:
@@ -95,7 +95,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 9 December 2026 (open register pt-102). Also used for a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). Open: any rule for incentives (pt-103, policy content) and the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
+    open_note: "Added 9 December 2026 (open register pt-102). Also used for a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). The incentive rule was decided 10 December 2026 (P-60, draft; contract guarantee 12). Open: the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-session"
     purpose: "Record what was said and observed in an interview or observation session, as a research record held in Knowledge acquisition & practitioner research."
@@ -115,7 +115,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
         required: always
-        note: "Recorded in Research privacy safeguards (Product Ontology 5); the form in which consent is obtained is open (contract open question 1)."
+        note: "Recorded in Research privacy safeguards (Product Ontology 5); written or electronic, with a separate yes for recording and for an AI agent taking part (P-60, 10 December 2026; contract guarantee 11)."
       - fact: "The withdrawal record"
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
@@ -126,11 +126,11 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [4, 5, 8, 9, 10]
+    guarantees: [4, 5, 8, 9, 10, 11]
     errors:
       - "pt.not-ready.practitioner-research-question-not-framed"
       - "pt.not-ready.research-safeguards-not-applied"
-      - "pt.undecided.practitioner-consent-recording"
+      - "pt.not-ready.practitioner-consent-not-recorded"
       - "pt.not-permitted.practitioner-withdrawn"
       - "pt.undecided.practitioner-participation-shortfall-or-withdrawal"
     permission: "pt:permission/practitioner-interviews-and-observation/record-session"

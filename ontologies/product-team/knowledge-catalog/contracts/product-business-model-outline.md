@@ -32,7 +32,7 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 | Commercial analysis from the existing product | Analysis drawn from the existing product | Business analyst (candidate role) | no | Open |
 | Experience of plans, prices and subscriptions | What the existing product has shown | Pricing & subscriptions (graph edge). Open: no context-map row carries it | no | Open |
 | Explanation of product economics | How product economics work, for the outline | Product economics & profit participation (Business Support Team; graph edge). Open: no context-map row carries it into this subdomain | no | Open |
-| Pricing advice for the proposed product | Pricing options and the effect of each, as advice, given on the team's request | Pricing, budgeting & expense advisory (Business Support Team), on the two-way row "pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back" (open register 2, Q-089 (a), second confirmation cycle, 10 December 2026; context-map row still to be drawn) | no | when the team has asked for it; never a precondition of the outline or of the venture proposal (`bss:catalog/policy/financial-advice-is-advisory`) |
+| Pricing advice for the proposed product | Pricing options and the effect of each, as advice, given on the team's request | Pricing, budgeting & expense advisory (Business Support Team), on the two-way row "pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back" (open register 2, Q-089 (a), second confirmation cycle, 10 December 2026). Event `bss:event/pricing-advice/proposed-product-pricing-options-given` on `bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice` (third open register bss3-032) | no | when the team has asked for it; never a precondition of the outline or of the venture proposal (`bss:catalog/policy/financial-advice-is-advisory`) |
 | The approval of the outline | That the accountable role approves or declines the drafted outline | Venture proposer (candidate role) | no | always, before the outline is part of a proposal |
 
 ## Outputs
@@ -40,7 +40,7 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The business model outline | How the proposed product would earn, what it would need before it pays for itself, and the assumptions behind both | New product & ontology proposals (`pt:capability/new-venture-proposal`); with the proposal, Product portfolio management (Management Team) | no |
-| A request for pricing advice | That the team asks for pricing advice for the proposed product, with the pricing question; the team's choice, never a gate | Pricing, budgeting & expense advisory, Business Support Team (same two-way row; open register 2, Q-089 (a)) | no |
+| A request for pricing advice | That the team asks for pricing advice for the proposed product, with the pricing question; the team's choice, never a gate. Event `pt:event/product-business-model-outline/proposed-product-pricing-advice-requested` (*Proposed* id, named by this domain under bss3-032) | Pricing, budgeting & expense advisory, Business Support Team (same two-way row and contract; open register 2, Q-089 (a)) | no |
 
 `pt:journey/new-product-initial-budget` also has the outline received in Team budget & P&L of the new or receiving team; no context-map row carries it there (open question 4).
 
