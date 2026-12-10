@@ -102,4 +102,5 @@ Whether Product portfolio management may question or return an envelope, and wha
 1. What a funding envelope contains (an amount, a period, conditions, phasing) is not recorded.
 2. How a changed, released or transferred envelope is made known. Several journeys adjust envelopes (wind-down, sale or spin-off, succession); no rule covers it.
 3. Whether Product portfolio management may return an envelope, and how a disagreement between the investment cases and the money available is settled. Tied to where approval of the allocation sits (capability entry, open question 1).
+5. A team's funding request passed on for Capital planning's part (Confirmation 9) is read here as the team's request, not as Product portfolio management asking for funding by a route other than the investment case; whether a grant then changes an envelope between planning rounds is open (open question 2; capital allocation contract, open question 6).
 4. How an envelope goes on from Product portfolio management to a Product Team ("Portfolio decisions, funding, capacity") is that subdomain's side. Whether Capital planning also tells teams directly is open (capability entry, open question 3).
