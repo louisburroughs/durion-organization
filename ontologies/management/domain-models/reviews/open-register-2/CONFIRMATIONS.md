@@ -29,3 +29,7 @@ The 25 points in the "To confirm" section of [`LEFT-OPEN.md`](LEFT-OPEN.md) were
 | 17 | Operations, events, codes and names the agents chose where the row named none | A: kept as draft names |
 | 18 | Texts and stage names the answers left to the apply (`mgmt2-009`, `mgmt2-012`, `mgmt2-013`, `mgmt2-014`) | A: confirmed as written |
 | 19 | Technical Team Management 8's Decisions row (Board answer 9) | A: the row's text stays and gains "Superseded by Management Team Management 10 (10 December 2026)"; the two side questions (every member has a stake in a profit-share split; whether disagreeing with a review's result is a dispute) are parked as open |
+| 20 | Fraud findings: readers and routes (`mgmt2-031`, `mgmt2-033`) | A: Governance is told whenever someone in Accounting & financial reporting is investigated, and the context-map rows for each reader of the findings (Accounting & financial reporting, Disputes & claims, Enterprise risk, Employment & separation) are drawn |
+| 21 | Operations the shared-operations agent left undesigned (`mgmt2-051`) | A: `mgmt-shared-operations` designs them as Proposals for The Board to confirm |
+| 22 | Standards exceptions (`mgmt2-054`, `mgmt2-053`) | A: left open until the Standards subdomain approves the three proposals |
+| 23 | Events with no other side | A: one cleanup pass in which each owning agent names the missing emitter or consumer |
