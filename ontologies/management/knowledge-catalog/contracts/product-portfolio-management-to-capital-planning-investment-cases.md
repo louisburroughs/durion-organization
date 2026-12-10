@@ -40,7 +40,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Product portfolio management subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the investment case. Capital planning (Finance & Investor Relations domain) is its customer and translates the case into its own capital-allocation terms. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/investment-case-management`. Receiving capability: `mgmt:capability/capital-allocation` (graph edge to Product portfolio management, "source of investment cases; destination of funding envelopes").
+Source capability: `mgmt:capability/investment-case-management`. Receiving capability: `mgmt:capability/capital-allocation` (graph edge to Product portfolio management, "source of investment cases; destination of funding envelopes"); the event `investment-case-sent` is consumed by `mgmt:operation/capital-allocation/propose-allocation` (Q-050, second confirmation cycle).
 
 ## Exposed
 

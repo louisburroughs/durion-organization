@@ -43,7 +43,7 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the delegated limits. Service catalog & service levels (Service Management, Business Support Team) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/delegated-limit-setting` (graph edge to Service catalog & service levels, "publication of the limits in the service catalog").
+Source capability: `mgmt:capability/delegated-limit-setting` (graph edge to Service catalog & service levels, "publication of the limits in the service catalog"). The event `mgmt:event/delegated-limit-setting/limits-set` is consumed by `bss:operation/delegated-limits-publication/publish-limits` (named by `bss-service-management`; Q-051 (4), second confirmation cycle).
 
 ## Exposed
 

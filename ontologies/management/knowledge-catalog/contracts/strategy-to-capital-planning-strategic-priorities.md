@@ -40,7 +40,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Strategy subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the priorities. Capital planning (Finance & Investor Relations domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/strategic-theme-setting` (graph edge to Capital planning, "destination of strategic priorities"). Receiving capability: `mgmt:capability/capital-allocation` (graph edge to Strategy, "source of strategic priorities").
+Source capability: `mgmt:capability/strategic-theme-setting` (graph edge to Capital planning, "destination of strategic priorities"). Receiving capability: `mgmt:capability/capital-allocation` (graph edge to Strategy, "source of strategic priorities"); the event `mgmt:event/strategic-theme-setting/strategic-priorities-published`, emitted by `publish-themes-and-goals`, is consumed by `mgmt:operation/capital-allocation/propose-allocation` (named by `mgmt-finance-investor-relations`; Q-050, second confirmation cycle).
 
 ## Exposed
 

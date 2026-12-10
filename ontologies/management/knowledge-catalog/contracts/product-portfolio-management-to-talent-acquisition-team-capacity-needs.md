@@ -41,7 +41,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Product portfolio management subdomain, Strategy & Governance domain, Management Team. It owns the meaning of a team capacity need. Talent acquisition (Human Resources domain) is its customer and translates the need into its own hiring and team model. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability written so far: `mgmt:capability/venture-establishment` (graph edge to Talent acquisition, "destination of team capacity needs"), for a venture being established. Which capability states the needs of an existing product is open (open question 1). Receiving capability: `mgmt:capability/workforce-planning` (its contract, input "Team capacity needs" and precondition 1).
+Source capability written so far: `mgmt:capability/venture-establishment` (graph edge to Talent acquisition, "destination of team capacity needs"), for a venture being established. Which capability states the needs of an existing product is open (open question 1). Receiving capability: `mgmt:capability/workforce-planning` (its contract, input "Team capacity needs" and precondition 1). The event `mgmt:event/venture-establishment/team-capacity-needs-stated`, emitted by `hand-over-team-capacity-needs`, is consumed by `mgmt:operation/workforce-planning/propose-workforce-plan` (input "Team capacity needs", `required: always`), not by vacancy design: a capacity need never decides any team's hiring (Q-050, second confirmation cycle).
 
 ## Exposed
 

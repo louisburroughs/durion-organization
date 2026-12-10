@@ -41,7 +41,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the disclosure policy. Existing investor relations (Finance & Investor Relations domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/disclosure-policy` (graph edge to Existing investor relations, "reporting to investors under the policy"). Receiving capability: `mgmt:capability/investor-reporting` (candidate).
+Source capability: `mgmt:capability/disclosure-policy` (graph edge to Existing investor relations, "reporting to investors under the policy"). Receiving capability: `mgmt:capability/investor-reporting` (candidate); the event `mgmt:event/disclosure-policy/disclosure-policy-in-force`, emitted by `mgmt:operation/disclosure-policy/publish-policy`, is consumed by `mgmt:operation/investor-reporting/propose-investor-report` (named by `mgmt-finance-investor-relations`; Q-050, second confirmation cycle).
 
 ## Exposed
 
