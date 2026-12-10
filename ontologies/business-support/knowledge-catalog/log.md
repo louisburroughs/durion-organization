@@ -4,7 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-10
 
-- Second confirmation cycle carried through (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/APPLY-2.md`): one cross-domain contract added (`product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation`, Profit participation to the Technical Team); the check operations and one event left `vendor-security-requirements-guidance` (now AI-autonomous); 11 error codes retired, 8 narrowed or reworded, 2 added; no entry added or removed. See `apply-2/steward-business-support.md` in that folder.
+- Second confirmation cycle carried through (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/APPLY-2.md`): one cross-domain contract added (`product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation`, Profit participation to the Technical Team); the check operations and one event left `vendor-security-requirements-guidance` (now AI-autonomous); 11 error codes retired, 7 narrowed or reworded, 2 widened, 2 added; no entry added or removed. See `apply-2/steward-business-support.md` in that folder.
 
 ## 2026-12-06
 
