@@ -206,6 +206,7 @@ events:
     operation: "tech:operation/observability-pattern-adoption/propose-observability-practice"
 
 open_questions:
+  - "No operation sends a security-relevant finding: while tech.undecided.observability-tooling-split is open this capability recommends no tooling, so nothing is sent; once the split is settled, an operation sends its findings once to Security operations & incident response on the Q-085 row (third open register, tech3-035; contract Outputs)."
   - "No operation offers tooling: whether it is provided here or in Monitoring tooling provision is open (contract open question 2)."
   - "No operation withdraws a superseded practice: no capability covers retiring monitoring tooling (contract open question 6)."
   - "No operation takes in a team's monitoring need: no context-map row brings one to Reliability & observability practices (contract open question 4)."

@@ -9,7 +9,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-19)
 # rules: bss:catalog/policy/financial-advice-is-advisory, pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
 # see the capability entry's open questions for the rest.
@@ -28,11 +29,13 @@ Feature: Budget planning advice
     And the team receives advice on whether the planned hire fits its operating budget
     And the decision on the operating budget stays with the team
 
+  # Reworded for the third open register, P-19 (10 December 2026): the team's own budget check binds.
   Scenario: The team decides, whatever the advice says
     Given the team has received advice that the planned hire does not fit its operating budget
-    When the team decides by consensus to go ahead with the hire
+    When the team decides its budget by consensus, for example by changing other lines so that the hire fits
     Then the team's decision stands
     And no approval from the Business Support Team is needed for the decision
+    And the vacancy is opened only if the hire fits the team's agreed operating budget by the team's own check
 
   Scenario: A hire that does not fit leads to options, not a refusal
     Given the review shows that the planned hire does not fit the team's operating budget
@@ -67,3 +70,11 @@ Feature: Budget planning advice
     When the team asks the Business Support Team for budget planning advice
     Then the advice is given on the draft
     And the team agrees its budget by consensus only after it has the advice
+
+  # Third open register, P-19 (10 December 2026).
+  Scenario: A hire is advised on against the team's own budget at full cost
+    When the team asks the Business Support Team whether the planned hire fits
+    Then the Pricing and budget advisor checks the hire against the team's own agreed operating budget
+    And the hire is counted at full cost, meaning published base pay, employer taxes and benefits, for the rest of the budget period
+    And no corporate approval is asked for or given
+    And the advice decides nothing about whether the vacancy is opened

@@ -119,7 +119,7 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
 ## Open questions
 
 1. The basis for allocating among members is not decided (entry, open question 1).
-2. *Closed (Team Management 3, 7 December 2026):* a failed consensus on the allocation takes the same route as hiring: Business Support's consensus facilitation, then Governance, with the matter returned to the team.
+2. *Closed (Team Management 3, 7 December 2026):* a failed consensus on the allocation takes the same route as hiring: Business Support's consensus facilitation, then the Management Team, whose decision binds the team (unlike on a hiring decision; The Board's escalation answers E-0 and E-2, 10 December 2026).
 3. Whether the Technical Team's share may or must go to something other than its members (entry, open question 2).
 4. Whom the allocation covers when membership changed within the period (entry, open question 5).
 5. How the agreed allocation reaches Payroll & benefits. Settled in part (Human Resources 13): one route to Bonus payout for every team, with a recorded decision; payroll checks the recorded decision, payroll status and total. No context-map row carries it from the Technical Team (entry, open question 7).

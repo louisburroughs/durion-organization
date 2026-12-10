@@ -40,7 +40,7 @@ Promises the team, Product engineering and the generation of the MCP tool catalo
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A proposed permissions change | The permissions derived for an operation, or a change to them, not yet approved | Contract and tool curator | no |
-| The permissions record | `permissions.yaml`: for each operation, the permissions it requires, each with a description a person can review | Contracts & MCP tool catalog, for MCP catalog generation (`pt:capability/mcp-catalog-generation`); Product engineer (`pt:role/product-engineer`), who enforces it in code. Open: whether it travels on the row "contracts, MCP catalog" (open question 2) | no |
+| The permissions record | `permissions.yaml`: for each operation, the permissions it requires, each with a description a person can review | Contracts & MCP tool catalog, for MCP catalog generation (`pt:capability/mcp-catalog-generation`); Product engineer (`pt:role/product-engineer`), who enforces it in code, on the row "contracts, MCP catalog" (row 74; third open register, pt3-043.7, 10 December 2026) | no |
 | Operations lacking an entry | The operations that have no permissions entry, as a finding | Contract and tool curator; the team's release decision (Product Ontology 10) | no |
 | Access capabilities | Job-shaped bundles of recorded permissions, kept with the record (Product Ontology 7) | Contracts & MCP tool catalog; Agent tool exposure and Product engineering read them | no |
 | The permissions record, for exposure | Which operations have approved entries, so exposure selects only from them | Agent tool exposure (`pt:capability/agent-tool-exposure`; Product Ontology 7) | no |
@@ -74,7 +74,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | An operation has no entry in the record | `pt.not-ready.operation-permission-entry-missing` (*new*) | The operation is reported, not treated as needing no permission (guarantee 3) | Derive and propose its entry |
 | The record is to be used to grant access, or a filtered tool list is offered as access control | `pt.not-permitted.permission-record-grants-no-access` (*new*) | No access is granted by the record (guarantee 5) | Enforce authorization when the operation runs; grants follow the access policy |
 | An access capability names a permission the record does not hold | `pt.not-ready.access-capability-permission-not-recorded` | The access capability does not stand (guarantee 7) | Record the permission first, or correct the bundle |
-| The record is to be handed to Product engineering and no route is agreed | `pt.undecided.permissions-record-route-to-product-engineering` (*new*) | The record stays in Contracts & MCP tool catalog | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
 
@@ -101,12 +100,12 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Specification: [`../specifications/permissions-catalog-maintenance.feature`](../specifications/permissions-catalog-maintenance.feature)
 - Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)
 - Decisions: steward survey, Product Ontology 7 and 10 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md), only if the record travels on that row (open question 2). No row links this subdomain with Business Support's Identity & access management.
+- Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md), which carries the record (open question 2, decided). No row links this subdomain with Business Support's Identity & access management.
 
 ## Open questions
 
 1. *Decided* (Product Ontology 7): access capabilities sit here (guarantee 7); the lexicon sits in MCP catalog generation. No tool operation records an access capability yet.
-2. Whether `permissions.yaml` travels to Product engineering on the row "contracts, MCP catalog" (that contract's open question 3), and whether operations come back from Product engineering by any row.
+2. *Decided* for the first half (third open register, pt3-043.7, 10 December 2026): `permissions.yaml` travels to Product engineering on row 74, "contracts, MCP catalog"; it is part of what the code is built to, and the MCP catalog is generated from it after implementation (Product Ontology 7). `pt.undecided.permissions-record-route-to-product-engineering` retires with no replacement. Still open: whether operations come back from Product engineering by any row.
 3. No context-map row links Contracts & MCP tool catalog with Identity & access management, although Business Support's journey on scoping an agent's access uses this record.
 4. Whether permissions are derived from the contracts or from the implementation, and which wins for an existing product when they differ.
 5. Whether a permission that touches personal data needs a review by Data Management & Security before approval.

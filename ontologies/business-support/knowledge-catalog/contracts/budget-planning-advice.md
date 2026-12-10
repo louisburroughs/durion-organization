@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-19)
 ---
 
 # Budget planning advice: capability contract
@@ -63,6 +64,7 @@ Promises a team that asks for it a review of its draft operating budget against 
 8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
 9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4; Product Team decision Finance other 16).
 10. The advice is given on the team's draft budget, drafted in Team budget & P&L, and before the team agrees its budget by consensus; the consensus comes after the advice. Scenario: "The advice comes on the team's draft, before its consensus" (Product Team decision Finance 5).
+11. For a planned hire, fit is advised against the team's own agreed operating budget, counting the hire's full cost (published base pay, employer taxes and benefits) for the rest of the budget period. The corporate personnel and budget procedures ask nothing more: there is no corporate approval, and if the hire does not fit, the vacancy is not opened (the team's own check binds; the advice decides nothing). Scenario: "A hire is advised on against the team's own budget at full cost" (third open register, P-19).
 
 "Does not fit" is an output (guarantee 4), not an error; so is partial advice when product results or a forecast are missing (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
 
@@ -73,14 +75,14 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No draft operating budget is handed over (precondition 2) | `bss.not-ready.draft-budget-missing` | No advice is given; nothing is decided for the team | Drafts the budget in Operating budget planning, then asks again |
-| The team asks whether the hire fits the corporate personnel and budget procedures | `bss.undecided.corporate-budget-procedures-not-defined` | Advice covers only the team's own operating budget | Open: waits on Product Team domain map, open question 3 |
+| The team asks whether the hire fits the corporate personnel and budget procedures | None: not an error. The procedures say only what is decided (guarantee 11; third open register, P-19). It replaces `bss.undecided.corporate-budget-procedures-not-defined`, which retires | The advice covers the team's own agreed operating budget at full cost | Reads the advice; the team's own check decides whether the vacancy is opened |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Open | Open: entry open question 3 |
 
 ## Rules enforced
 
 - `bss:catalog/policy/financial-advice-is-advisory`: guarantees 2, 3 and 4, and the limits in guarantee 6.
 - `pt:catalog/invariant/consensus-not-voting`: precondition 3 and guarantee 3 (the team's decision is by consensus).
-- `mgmt:catalog/policy/hiring-within-corporate-procedures`: not yet enforceable here; shows as the `undecided` error on corporate procedures.
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`: guarantee 11. Its content for budgets is set by The Board's answer P-19 (third open register, 10 December 2026); writing it into the policy entry is the Management Team's.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 6 (this capability does not set pay). How published pay enters the budget is Open.
 
 ## Related capabilities
@@ -108,12 +110,12 @@ For the steward (the answer would change a stage or a specification outcome):
 
 1. Is asking for this advice required before a hire, or optional? (entry, open question 2). If required, the edge to stage 3 becomes `requires` and a `not-ready` outcome is needed in the Management Team's hiring procedures.
 2. *Decided 7 December 2026 (Financial Advisory 5):* partial advice on the budget effect alone, naming the missing inputs (guarantee 7). Needs agreement from `pt-finance`.
-3. The corporate personnel and budget procedures a hire must fit (Product Team domain map, open question 3): already raised; this contract cannot say what the advice checks beyond the team's own budget.
+3. *Decided 10 December 2026 (third open register, P-19):* the procedures say only what is decided: the hire is checked against the team's own agreed operating budget at full cost (published base pay, employer taxes and benefits) for the rest of the budget period; no corporate approval; if it does not fit, the vacancy is not opened (guarantee 11).
 
 Parked:
 
 4. Whether, where and for how long the advice is recorded (entry, open question 6; Records management & retention).
 5. Which teams other than Product Teams may ask (entry, open question 3), the service level (open question 7), the candidate role names (open question 9). Review before issue is decided (Financial Advisory 4; guarantee 9).
 6. Whether a draft operating budget shows individual members' pay. If it does, the input is personal data and this contract's column changes. Not recorded anywhere.
-7. How a planned hire is costed (entry, open question 4; needs agreement from `mgmt-finance-investor-relations` and `mgmt-human-resources`).
+7. How a planned hire is costed (entry, open question 4). *Decided 10 December 2026 (P-19):* full cost, meaning published base pay, employer taxes and benefits, for the rest of the budget period. How employer taxes and benefits are estimated for a role is not recorded (needs `mgmt-human-resources` and `mgmt-finance-investor-relations`); no source in the RAG says how far employer taxes vary by US state or Canadian province, and the states and provinces are not known (E-01, parked).
 8. Funding and phasing options has no catalog entry or contract; the hand-over to it in guarantee 4 rests on the specification alone.

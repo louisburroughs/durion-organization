@@ -16,7 +16,7 @@
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: what a Technical Team role does when a customer's data is returned; which
-# steps are automated and which stay with a person; what Business Support's policy allows as test data; how a fault report comes back; what a team does
+# steps are automated and which stay with a person; how a fault report comes back; what a team does
 # while no tools exist; evidence of return or deletion.
 # See Open questions in capabilities/customer-off-boarding-automation-tooling.md.
 Feature: Customer off-boarding automation tooling
@@ -52,11 +52,11 @@ Feature: Customer off-boarding automation tooling
     Then the testing takes place in a tools-development sandbox of the Technical Team
     And nothing is run in a Product Team's production environment by the Technical Team
 
-  Scenario: No customer or personal data is used to test the tools unless Business Support's policy allows
+  Scenario: Only synthetic data and the team's own test accounts are used to test the tools
     Given off-boarding tools are being tested in a tools-development sandbox
-    And Business Support's policy does not allow customer or personal data in the sandbox
     When test data is chosen
-    Then no customer or personal data is used
+    Then only synthetic or made-up data and the Technical Team's own test accounts are used
+    And no customer or personal data goes into the sandbox
 
   Scenario: Tools tested in a sandbox that held forbidden data are retested
     Given off-boarding tools were tested in a tools-development sandbox

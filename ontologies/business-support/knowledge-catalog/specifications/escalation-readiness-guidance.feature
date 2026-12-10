@@ -4,8 +4,10 @@
 # capability: bss:capability/escalation-readiness-guidance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for bss:journey/consensus-facilitation, stage 6. The capability is kept (steward
-# survey, Coaching & Advice 1). The route for every matter (consensus facilitation, then
-# escalation to Governance) and what is told of an engagement (Coaching & Advice 2) are decided.
+# survey, Coaching & Advice 1). The route for every matter (consensus facilitation, then the
+# Management Team for a decision: The Board, E-0 to E-3, 10 December 2026, open-register-3/REVISIT.md,
+# superseding "escalation to Governance") and what is told of an engagement (Coaching & Advice 2)
+# are decided. P-17 (bss3-064): no test; Business Support checks only that facilitation took place.
 # Who may ask, and the offer after a failed facilitation, follow the Product Team's steward
 # survey, Management 11.
 # No scenario covers what is kept of a check, or the Business Support, Technical and Management
@@ -34,8 +36,16 @@ Feature: Escalation readiness guidance
     Given a team cannot reach consensus on a matter
     And no facilitated discussion of it has taken place
     When the team asks which resolution steps remain
-    Then consensus facilitation is named as the step that remains before escalation to Governance
+    Then consensus facilitation is named as the step that remains before escalation to the Management Team for a decision
     And the guidance blocks nothing
+
+  Scenario: After facilitation, the team may escalate on its own statement
+    Given a team's facilitated discussion has ended without consensus
+    And a member says the team is still stuck
+    When the team asks which resolution steps remain
+    Then the guidance says the team's Consensus facilitator may send the matter to the Management Team for a decision
+    And no test of how stuck the team is applies
+    And the guidance does not name The Board as a step the team may take
 
   Scenario: Other earlier steps are information only
     Given a team cannot reach consensus on a matter

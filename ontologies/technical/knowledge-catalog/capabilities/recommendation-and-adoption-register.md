@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-28)
 ---
 
 # Recommendation and adoption register
@@ -47,6 +48,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Sourcing recommendations for entry in the register".
 - **Named with it in journeys:** Innovation disseminator (`tech:role/innovation-disseminator`), for packaged innovations and their adoptions; Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), on the adopting side.
+- **Who records an adoption** (The Board, R-28, third open register, 10 December 2026): the adopting team. In a Product Team the Product engineer (`pt:role/product-engineer`) records it; for a corporate adoption the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) records it. How this sits with "adoption counts from each product's shipped-component record; no team is asked to report" (Architecture & Standards 9) is a point to confirm (Open questions).
 
 ## How it is done
 

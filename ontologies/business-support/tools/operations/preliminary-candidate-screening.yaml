@@ -129,7 +129,7 @@ operations:
       moment: before_effect
       what_is_approved: "The screening result and the reasons each candidate passed, before the requesting team sees them."
     open: true
-    open_note: "Whether human review of each result is required by law is open (contract open question 3). For the Business Support Team's own hiring no context-map row carries the shortlist (8)."
+    open_note: "Whether human review of each result is required by law is open (contract open question 3). For the other teams' own hiring the rows are decided (bss3-028) but no contract carries the shortlist yet (8)."
 
   - id: "bss:operation/preliminary-candidate-screening/read-screening-result"
     purpose: "Let the requesting team read the screening result and reasons handed back for its own role."
@@ -187,7 +187,7 @@ events:
     operation: "bss:operation/preliminary-candidate-screening/approve-screening-result"
 
 open_questions:
-  - "The team's request arrives as the team's own event, `pt:event/member-selection-and-hiring/screening-requested`, emitted by `pt:operation/member-selection-and-hiring/request-screening` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. It comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1). The same question for the Business Support, Technical and Management Teams' own hiring stays with their Team Management agents."
+  - "The team's request arrives as the team's own event, `pt:event/member-selection-and-hiring/screening-requested`, emitted by `pt:operation/member-selection-and-hiring/request-screening` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. It comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1). The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-screening` event, on new rows from each team's Membership & hiring (third open register, bss3-028); those events, rows and contracts do not exist yet, so no `consumes` entry is written for them."
   - "No cross-domain contract or event carries 'screening delivered' to Service usage recording (People Enablement 1); the context-map row is to be added."
   - "No operation covers a team challenging a result or its reasons, or asking about candidates who did not pass: no rule exists for either (bss.undecided.screening-result-challenge, bss.undecided.candidates-not-passed)."
   - "Screening criteria: the source is open (contract open question 2); the check against the published hiring practices and US federal equal-employment rules before screening is decided (Team Management 2)."
@@ -196,5 +196,5 @@ open_questions:
   - "Privacy requirements for candidate data are not written (contract open question 4); the personal-data flags here follow the contract's tables only."
   - "No cross-domain contract carries a partner's candidate shortlist into Candidate screening support; no event is defined for it."
   - "No separate event is defined for the reasons each candidate passed: they are handed over with the screened candidates on approval."
-  - "For the Business Support Team's own hiring no context-map row and no cross-domain contract carries the shortlist (contract open question 8)."
-  - "The requesting-team callers are the Product Team and Business Support coordinators; the Management and Technical Teams' own hiring journeys also use this capability and their roles are not listed."
+  - "For the Business Support, Technical and Management Teams' own hiring the rows are decided (bss3-028) but not drawn, and no cross-domain contract carries the request or the shortlist (contract open question 8)."
+  - "The requesting-team callers are the Product Team and Business Support coordinators (for the Product Team, the Membership coordinator calls screening, R-42); the Management and Technical Teams' own hiring journeys also use this capability and their calling roles are not named by any source."

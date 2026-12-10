@@ -9,11 +9,12 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06; Q-104)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06; Q-104),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, mgmt3-058,
+#          mgmt3-059, mgmt3-064, conflict A7, P-43)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
-# published rate; what happens to an agreement or eligibility record already started for a person
-# who withdraws; identity checks other than eligibility.
+# published rate; identity checks other than eligibility; state and Canadian retention periods.
 # Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
 # selection; its scenarios are in offer-of-employment.feature (proposed capability).
 # See Open questions in capabilities/new-hire-intake.md.
@@ -98,12 +99,46 @@ Feature: New-hire intake
       | team                  |
       | Product Team          |
       | Business Support Team |
+      | Technical Team        |
+      | Management Team       |
+
+  # Third open register, mgmt3-057, mgmt3-058 (c) and conflict A7 (10 December 2026)
+  Scenario Outline: Every handing-over team is told the outcome of its hire by the same route
+    Given the <team> has handed over the person it has selected
+    When intake approves the hire, declines it on a published condition, or records the person's withdrawal
+    Then the team's own Membership & hiring receives that outcome
+    And the outcome carries the same event id whichever team receives it
+
+    Examples:
+      | team                  |
+      | Product Team          |
+      | Business Support Team |
+      | Technical Team        |
+      | Management Team       |
+
+  # Third open register, mgmt3-059 (b); the period is P-43 (US federal only)
+  Scenario: A record already started for a person who withdraws is closed and never reused
+    Given an employment agreement or an eligibility record has been started for a selected person
+    And the person withdraws before employment starts
+    When intake records the withdrawal
+    Then the record is closed "withdrawn, not used"
+    And it is kept in the restricted store
+    And it is never used for another hire
+    And it is disposed of only when its retention period ends and the legal-hold check clears
 
   Scenario: Intake waits until the conditions of employment are published
     Given a team hands over the person it has selected
     And the conditions of employment are not published
     When intake is to start
     Then intake does not start
+
+  # Third open register, mgmt3-064 option A
+  Scenario: No hire is approved until the conditions of employment are published
+    Given a team has handed over the person it has selected
+    And the conditions of employment are not published
+    When the hire would be put forward for approval
+    Then no hire is approved
+    And conditions the law requires, such as eligibility verification, still apply
 
   Scenario: The joiner signal goes when the employment agreement is signed
     Given a selected hire has been approved

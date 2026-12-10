@@ -103,8 +103,8 @@ operations:
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
-      Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome is direction and only returns the matter to the team, which must then reach consensus itself.
-      The board's answer binds the team (except on a hiring decision, where it is direction, C-32) but is recorded by Deadlock escalation as the board's answer, never here as what the team decided (Q-086; C-02).
+      Never use it to record the outcome of consensus facilitation or the Management Team's decision on an escalation as the team's decision.
+      The Management Team's decision binds the team, except on a hiring decision, where it is direction and the team must then reach consensus itself (E-2, third open register); it is recorded by Deadlock escalation as the Management Team's decision, never here as what the team decided.
       Never use it to record a decision to open a vacancy for a planned hire whose budget check gave "does not fit".
       It is not the team's lasting decision record, which is a separate candidate capability.
     inputs:
@@ -117,7 +117,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
-        note: "Each member's own position, given by that member; held by the team. Never counted towards a majority. No role id exists for a team member as such (see open_questions)."
+        note: "Each member's own position, given by that member; held by the team. Never counted towards a majority. Any member gives it; no role is added for a team member as such and the Consensus facilitator records the outcome (R-34, The Board's choice, third open register)."
     outputs:
       - fact: "What the team decided"
         to: "pt:subdomain/consensus-decisions-escalation"
@@ -145,7 +145,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: after a failed consensus, facilitation first, then any member may escalate (Strategy & Governance 7, open question 2); a team that still cannot agree after an escalation returns the matter sends it to The Board with each member's position (tech-066, open question 9)."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: after a failed consensus, facilitation first, then any member may escalate, with no test of being stuck (Strategy & Governance 7; P-17; open question 2); the Management Team then decides, binding the team except on a hiring decision, and a team never sends a matter to The Board (E-0 to E-3, third open register; open question 9). The Consensus facilitator records the outcome (R-34)."
 
   - id: "pt:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."
@@ -199,7 +199,7 @@ events:
 open_questions:
   - "Settled; no longer open: no agreed membership need is passed to Team budget & P&L, because the need is not agreed by a consensus decision of its own and the budget check comes before the consensus to open the vacancy (decision of 5 December 2026). Still open: no cross-domain contract carries the result of the budget check from Team budget & P&L (Finance domain) into this decision, so no consuming event is written for it."
   - "The outputs go to the subdomain that raised the matter, which can be any of the team's domains; no cross-domain contract carries a team decision out of the Management domain."
-  - "A member's position must come from that member, but the graph has no role id for a team member as such, so callers.roles cannot express that only the member gives it."
+  - "A member's position must come from that member. Settled (R-34, The Board's choice, third open register, 10 December 2026): no role is added for a team member as such; 'any member' is written in the operations' notes and the callers stay the existing roles, so callers.roles still cannot express that only the member gives it."
   - "No error code exists for a matter that is not collective (within one member's agreed delegated authority, precondition 1)."
   - "No error code exists for the stage preconditions not holding (the result of the budget check not known to the team, precondition 3; candidates not interviewed, precondition 4)."
   - "Whether record-consensus-outcome and the separate candidate capability pt:capability/team-decision-record are one recording or two is not settled by the contract."

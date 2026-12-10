@@ -48,7 +48,7 @@ operations:
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5, 6, 7]
+    guarantees: [1, 2, 5, 6, 7, 9]
     errors:
       - "bss.undecided.delegated-limit-values"
       - "bss.not-ready.limit-not-received-from-governance"

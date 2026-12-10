@@ -34,8 +34,11 @@ operations:
     when_not_to_use: >-
       Do not use it when the team has not asked, or to give advice straight to the team: that
       is the approve operation. It never approves or refuses a budget or a hire, never sets
-      pay, and never works out the funding, phasing or cost alternatives themselves. It does
-      not say whether a hire fits the corporate personnel and budget procedures.
+      pay, and never works out the funding, phasing or cost alternatives themselves. For a
+      planned hire, fit is checked against the team's own agreed operating budget at full cost
+      (published base pay, employer taxes and benefits) for the rest of the budget period; the
+      corporate procedures ask nothing more and no corporate approval is sought (third open
+      register, P-19). Whether the vacancy is opened is the team's own check, not this advice.
     inputs:
       - fact: "Request for advice: that a team asks for budget planning advice"
         from: "pt:subdomain/team-budget-pl"
@@ -70,10 +73,9 @@ operations:
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 6, 7, 8, 9]
+    guarantees: [1, 6, 7, 8, 9, 11]
     errors:
       - "bss.not-ready.draft-budget-missing"
-      - "bss.undecided.corporate-budget-procedures-not-defined"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/budget-planning-advice/propose-budget-advice"
     callers:
@@ -116,7 +118,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors: []
     permission: "bss:permission/budget-planning-advice/approve-budget-advice"
     callers:

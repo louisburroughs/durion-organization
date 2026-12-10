@@ -33,7 +33,7 @@ Promises Product engineering, and the product's AI agent through it, that the MC
 | The API documentation | `OpenAPI.yaml`, generated from the implementation: for each operation, purpose, when to use it, inputs and outputs, schemas, return codes, error conditions and description, machine-readable (Product Ontology 7) | Contracts & MCP tool catalog (API documentation, `pt:capability/api-documentation`) | no | always |
 | The permissions | `permissions.yaml`: the permissions each operation requires, defined before exposure (Product Ontology 7) | Contracts & MCP tool catalog (Permissions catalog maintenance, `pt:capability/permissions-catalog-maintenance`) | no | always |
 | The MCP generators | The generator version the team has adopted as a pipeline step | MCP tool generation (Technical Team; row "MCP generators"), offered by CI/CD practices (Product Ontology 19) | no | always |
-| That an operation has changed | A change to an operation's behaviour, contract, schema, permissions or suitability | Delivery pipeline (DevOps). Open: no context-map row carries it here (open question 4) | no | for regeneration |
+| That an operation has changed | A change to an operation's behaviour, contract, schema, permissions or suitability | Delivery pipeline (DevOps), as a pipeline run that regenerates the catalog, on the two-way row DevOps and Contracts & MCP tool catalog (third open register, pt3-043.8, 10 December 2026; drawn by the cartographer in that apply) | no | for regeneration |
 | The capability contracts | The contracts an operation's documentation must be in step with | Contracts & MCP tool catalog (Contract definition) | no | to report staleness (Product Ontology 8) |
 | A warning of a faulty generator version | That a generator version the team uses is faulty, with the risk and a workaround | MCP tool generation (Technical Team). Open: whether the row "MCP generators" carries it | no | when one is issued (Product Ontology 19) |
 
@@ -43,7 +43,7 @@ Promises Product engineering, and the product's AI agent through it, that the MC
 | --- | --- | --- | --- |
 | The MCP tool catalog | Every documented operation's tool, each with its documentation and required permission; the product's agent is offered the subset Agent tool exposure selects | Product engineering (row "contracts, MCP catalog"); Product engineer; Contract and tool curator | no |
 | The lexicon | The terms the catalog's tools use, generated with the catalog (Product Ontology 7) | Product engineering; Contract and tool curator | no |
-| The generation result | Whether the catalog is complete; which operations were left out for a missing input; which inputs are stale | Contract and tool curator; the team's release decision (Release planning and rollback, DevOps). Open: no row carries it to DevOps | no |
+| The generation result | Whether the catalog is complete; which operations were left out for a missing input; which inputs are stale | Contract and tool curator; the team's release decision (Release planning and rollback, DevOps), back on the same two-way row (pt3-043.8) | no |
 
 ## Preconditions
 
@@ -74,7 +74,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; c
 | The MCP generators cannot be run | `pt.provider-unavailable.mcp-generators-unavailable` | No catalog is generated; the earlier catalog is not given as current | Restore the generators and generate again |
 | The MCP tool catalog is looked for and none has been generated | `pt.not-found.mcp-tool-catalog-not-found` | Nothing is changed | Generate it |
 | An input is out of step with its capability contract or the OpenAPI document | `pt.not-ready.generation-input-stale` | Reported as a finding; generation is not stopped unless a blocking check applies (guarantee 7) | Bring the input into step, or weigh the finding at the release decision |
-| The regeneration is to be triggered from the delivery pipeline with no context-map row | `pt.undecided.pipeline-regeneration-handover-not-agreed` | Nothing crosses on an unrecorded link; the catalog is regenerated only when asked within this subdomain | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
@@ -106,5 +105,5 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 1. *Decided* (Product Ontology 8 and 10): missing inputs leave the operation out and mark the catalog incomplete; stale inputs are reported to the release decision; only an approved standard or a check the team adopts blocks.
 2. *Decided* (Product Ontology 7): generation is from `OpenAPI.yaml` and `permissions.yaml`, after implementation; the capability contracts are what staleness is measured against.
 3. *Decided* (Product Ontology 7): the catalog holds every documented operation; exposure selects a subset.
-4. No row carries the pipeline's trigger into this subdomain (entry, open question 4), nor the generation result to the release decision.
+4. *Decided* (third open register, pt3-043.8, 10 December 2026): a two-way row DevOps and Contracts & MCP tool catalog carries the pipeline run that regenerates the MCP tool catalog, and the generation result back (operations left out, catalog marked incomplete); basis Product Ontology 7 and 8. `pt.undecided.pipeline-regeneration-handover-not-agreed` retires once the row is drawn. No cross-domain contract for the row is written yet.
 5. No cross-domain contract for the row "MCP generators" (entry, open question 5), so a warning of a faulty generator version reaches the team on no recorded contract.

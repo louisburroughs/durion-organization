@@ -29,7 +29,8 @@ operations:
     when_not_to_use: >-
       Never draft from a prioritization proposal or an order the team has not agreed.
       What it drafts is not given to anyone.
-      Do not say anything about timing or about feedback the round did not consider while the rule on that is open.
+      Never promise a date unless the roadmap item is agreed and handed to planning; for feedback the round did not consider, say only that it was received and is kept for a later round.
+      Draft nothing for a customer who asked not to be contacted, and nothing for a customer who has left while the rule on that is open (open register 3, pt3-046 code 52).
     inputs:
       - fact: "The agreed roadmap"
         from: "pt:subdomain/product-roadmap-improvement"
@@ -49,7 +50,7 @@ operations:
         to: "pt:role/customer-insight-steward"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 8, 9, 10]
     errors:
       - "pt.not-ready.roadmap-order-not-agreed"
       - "pt.not-found.roadmap-not-found"
@@ -68,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted reply tells the customer rightly, from the agreed roadmap, what was and was not taken up."
     open: true
-    open_note: "The roadmap outcome has no context-map row back, and what may be said about timing or unconsidered feedback is open (contract open questions 2 and 4)."
+    open_note: "The roadmap outcome has no context-map row back (contract open question 2; pt.undecided.roadmap-outcome-handover-not-agreed stays until the row 'Product roadmap & improvement to Customer feedback & discovery: the roadmap outcome' is drawn, open register 3, pt3-046 code 56). What may be said about timing or unconsidered feedback is settled (guarantees 8 and 9); a customer who has left stays open (contract open question 6)."
 
   - id: "pt:operation/feedback-loop-closure/approve-feedback-reply"
     purpose: "Approve a drafted reply, so that it is given to the customer, through the Customer success partner for an account customer."
@@ -96,7 +97,7 @@ operations:
         to: "pt:subdomain/customer-support"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 7]
+    guarantees: [1, 2, 4, 7, 10]
     errors:
       - "pt.not-ready.feedback-reply-not-approved"
       - "pt.not-found.feedback-reply-not-found"

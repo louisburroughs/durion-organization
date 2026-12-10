@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05)
 ---
 
 # Delegated limits publication: capability contract
@@ -57,6 +58,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 6. No separate limit for service credits and refunds is published; they fall under the published team pricing limit ("No separate limit is published for service credits and refunds"; policy, point 3).
 7. Nothing is published as a limit that the Management Team has not set: no value is assumed where none is defined (precondition 1; entry, open question 1). No scenario: what the catalog shows meanwhile is undecided.
 8. Each limit (outside buying, delegated signature, team pricing) has one check, which other capabilities call and which reads the value published here; publishing holds no check of its own. Above a limit a team may plan the item, and the Management Team decides it, as for signature ("Each limit's one check reads the value published in the service catalog"; product-team decisions-steward-survey.md, Finance 11).
+9. No separate limit is published for Business Support's own buying of outside help or an outside training programme: the one outside-buying limit the Management Team sets applies to every team, Business Support included, and above it the above-limit route applies ("Business Support buys outside help within the one outside-buying limit"; P-05, bss3-053, The Board, 10 December 2026). No figure is given; the limit's value stays open (guarantee 7).
 
 ## Error behaviour
 

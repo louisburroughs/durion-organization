@@ -73,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed course or certification and training provider, before the arrangement commits budget or the member's time."
     open: true
-    open_note: "A paid arrangement is checked against the team's agreed budget at approval (Talent Development 8); the purchase route is decided (tech-061) and the limit is policy content, not set (tech-091; contract open question 2)."
+    open_note: "A paid arrangement is checked against the team's agreed budget at approval (Talent Development 8); the purchase route is decided (tech-061) and there is no separate limit: the agreed training budget line is the limit (P-82, third open register)."
 
   - id: "tech:operation/external-training-and-certification/approve-training-arrangement"
     purpose: "Approve a proposed training arrangement so that it stands as the member's arrangement."
@@ -113,7 +113,7 @@ operations:
     errors:
       - "tech.not-ready.training-arrangement-not-proposed"
       - "tech.declined.training-arrangement-not-accepted"
-      - "tech.undecided.training-purchase-limit-not-set"
+      - "tech.not-ready.training-outside-agreed-budget-line"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/external-training-and-certification/approve-training-arrangement"
     callers:
@@ -127,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "The training arrangement for the member, before it commits budget or the member's time."
     open: true
-    open_note: "The Mentor approves; a paid arrangement is checked against the team's agreed budget (Talent Development 8). The purchase route is decided (tech-061: the team buys within the agreed line, no further approval; procurement advice is advice, not a gate); the limit is policy content (tech-091). Open: how the arrangement reaches Payables (output to 'open'; contract open questions 2 and 3). The code for a cost outside an agreed line (`tech.not-ready.training-outside-agreed-budget-line`) is in the error vocabulary."
+    open_note: "The Mentor approves; a paid arrangement is checked against the team's agreed budget (Talent Development 8). The purchase route is decided (tech-061: the team buys within the agreed line, no further approval; procurement advice is advice, not a gate). No separate limit: the agreed training budget line is the limit, and above it the team decides by consensus (P-82, third open register), raised as `tech.not-ready.training-outside-agreed-budget-line`. Open: how the arrangement reaches Payables (output to 'open'; contract open question 3)."
 
   - id: "tech:operation/external-training-and-certification/record-training-completion"
     purpose: "Note that a member completed an approved course or obtained the certification, for application in experiments."
@@ -214,7 +214,7 @@ events: []
 
 open_questions:
   - "No event is defined: no context-map row or cross-domain contract yet carries the arrangement to Team budget & profit-share allocation, Payables or Business Support, and the training-provider row is an external party's."
-  - "Decided that paid training is checked against the team's agreed budget, a budget change going to the team's consensus (Talent Development 8); the purchase route and limit are undecided (contract open question 2)."
+  - "Decided that paid training is checked against the team's agreed budget, a budget change going to the team's consensus (Talent Development 8); the purchase route is decided (tech-061), and there is no separate limit, the agreed training budget line being the limit (P-82, third open register, 10 December 2026)."
   - "Decided that completions and certifications stay in the Technical Team's own record (Talent Development 5)."
   - "What passes to a training provider about the member is not recorded; no review of the personal-data flags by Data Management & Security has been done."
   - "No role exists in a graph for the member being trained, so the member's part is an input fact with no caller."

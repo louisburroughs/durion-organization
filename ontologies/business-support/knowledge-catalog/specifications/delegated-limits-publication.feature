@@ -10,7 +10,9 @@
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to
 #          signature, stage 6),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode)
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05, The Board,
+#          10 December 2026)
 # rules: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
 # Not covered, because undecided: a limit that has no value (none is defined yet); the check of
 # explanatory wording; how those who rely on a limit are told of a change; a "spending" limit; which
@@ -50,3 +52,10 @@ Feature: Delegated limits publication
     When a separate limit for service credits and refunds is asked for
     Then no separate limit is published
     And service credits and refunds fall under the published team pricing limit
+
+  Scenario: Business Support buys outside help within the one outside-buying limit
+    Given the Management Team has set the outside-buying limit
+    When a separate limit for Business Support's own buying of outside help or an outside training programme is asked for
+    Then no separate limit is published
+    And Business Support's purchase is checked against the same published outside-buying limit as every other team's
+    And a purchase above that limit follows the above-limit route

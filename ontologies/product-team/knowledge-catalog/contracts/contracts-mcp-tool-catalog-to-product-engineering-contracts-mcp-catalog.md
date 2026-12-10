@@ -36,6 +36,7 @@ Contracts & MCP tool catalog (Product Team, Product Ontology) owns the meaning o
 | The approved contracts | Capability and cross-domain contracts that stand, each linked to its capability, scenarios and rules | no | Once the Contract and tool curator has approved them (`pt:catalog/contract/contract-definition`, guarantee 2) |
 | That a contract has changed | A fact about a contract, after the catalog changed | no | When an approved contract is updated (same contract, guarantee 4) |
 | The MCP catalog | The tool catalog generated from the contracts | no | Open: MCP catalog generation (`pt:capability/mcp-catalog-generation`) has no contract yet (open question 1) |
+| The permissions record | `permissions.yaml`: the permissions each operation requires, which the code enforces and from which the MCP catalog is generated after implementation | no | Once a change to it has been approved (`pt:catalog/contract/permissions-catalog-maintenance`, guarantee 2); third open register, pt3-043.7, 10 December 2026; Product Ontology 7 |
 
 ## Required
 
@@ -74,10 +75,10 @@ A **partnership** between two domains of the same team, as the context map names
 - Capability contracts on each side: [`contract-definition.md`](contract-definition.md) (exposing side); [`feature-implementation.md`](feature-implementation.md) (receiving side, input "The approved catalog and contracts"). [`mcp-catalog-generation.md`](mcp-catalog-generation.md) (exposing side, the generated MCP tool catalog). API documentation does not use this link ([`api-documentation.md`](api-documentation.md)). Both events on this link (`pt:event/contract-definition/contract-approved`, `pt:event/mcp-catalog-generation/mcp-tool-catalog-generated`) are consumed by the Feature implementation tool design (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/contract-definition.feature`](../specifications/contract-definition.feature)
 - Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); guidelines rule 7 (*Established*)
-- Decisions: none.
+- Decisions: third open register, pt3-043.4 and pt3-043.7 (`ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`).
 
 ## Open questions
 
 1. The MCP catalog is part of what the row carries, and MCP catalog generation has no contract; what it exposes and when is not recorded here.
 2. Nothing runs back: a discovery while building (for example behaviour the contracts lack) reaches the catalog by no recorded row (`pt:catalog/contract/feature-implementation`, open question 7).
-3. Whether API documentation and `permissions.yaml` travel on this row as well, or are Product engineering's own output from implementation metadata (guide 5 generates OpenAPI "from the same implementation metadata"), is not recorded.
+3. *Decided* (third open register, 10 December 2026): `permissions.yaml` travels on this row (pt3-043.7; Exposed). API documentation is generated from the implementation metadata and checked against the contracts (pt3-043.4), so it does not travel here. Whether the row's label should be widened to "contracts, permissions, MCP catalog" is the cartographer's to say; the meaning is carried either way.

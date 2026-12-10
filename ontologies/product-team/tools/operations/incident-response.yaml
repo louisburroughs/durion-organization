@@ -86,7 +86,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: true
         required: conditional
-        note: "After a referral; reaches the team through Consensus decisions & escalation. Whether it holds personal data is open; flagged until decided."
+        note: "After a referral; reaches the team through Consensus decisions & escalation (pt:operation/emergency-referral-and-response/record-management-answer), including the closure of a declared emergency, after which binding decisions no longer prevail (contract guarantee 8; third open register pt3-037). Whether it holds personal data is open; flagged until decided."
     outputs:
       - fact: "The handled incident"
         to: "pt:subdomain/sre"
@@ -94,13 +94,15 @@ operations:
       - fact: "Fixes needed during the incident"
         to: "pt:subdomain/product-engineering"
         personal_data: false
+      - fact: "A containment step taken at once"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
     preconditions: [2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 8, 9]
     errors:
       - "pt.not-found.product-incident-not-found"
       - "pt.not-ready.runbook-not-approved"
       - "pt.not-permitted.incident-command-only-by-a-person"
-      - "pt.undecided.containment-decision-side"
       - "mgmt.declined.incident-not-declared-an-emergency"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/incident-response/record-incident-handling"
@@ -111,8 +113,8 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 5: containment authority in a security incident is not decided."
+    open: false
+    open_note: "Containment authority is settled (third open register, conflict A5 option (a), confirmed by The Board; contract guarantee 9): the Incident coordinator may contain at once, including taking the product offline, and records it with Security operations told in the same step, evidence kept; once Security operations takes part, its Security incident responder decides containment and recovery, carried out jointly. The personal-data flag on the containment output follows the incident record's and is not reviewed."
 
   - id: "pt:operation/incident-response/request-security-incident-handling"
     purpose: "Report a suspected security incident in the product to Security operations & incident response, with the product's incident facts."
@@ -133,10 +135,9 @@ operations:
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 7]
+    guarantees: [2, 7, 9]
     errors:
       - "bss.undecided.security-incident-classification"
-      - "pt.undecided.containment-decision-side"
       - "pt.not-permitted.reserved-emergency-authority-not-held-in-team"
     permission: "pt:permission/incident-response/request-security-incident-handling"
     callers:
@@ -170,7 +171,6 @@ operations:
     guarantees: [3, 5, 6]
     errors:
       - "mgmt.undecided.emergency-declaration-criteria"
-      - "pt.undecided.incident-referral-handover-not-agreed"
       - "pt.not-permitted.incident-command-only-by-a-person"
       - "pt.not-permitted.reserved-emergency-authority-not-held-in-team"
     permission: "pt:permission/incident-response/hand-over-incident-for-referral"
@@ -180,7 +180,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: the criteria are not set and no context-map row carries the incident from SRE to Consensus decisions & escalation."
+    open_note: "Contract open question 1: the criteria are not set. The row SRE to Consensus decisions & escalation is settled (third open register pt3-047, to be drawn by the cartographer); the receiving operations are hand-over-referral and propose-referral in emergency-referral-and-response. No event id is agreed yet."
 
   - id: "pt:operation/incident-response/read-incidents"
     purpose: "Read the product's incidents, their handling and whether service is restored."
@@ -248,5 +248,5 @@ events:
 
 open_questions:
   - "No operation passes incident status to Customer support: no context-map row carries it from SRE (contract open question 3)."
-  - "No event is written for the hand-over to Consensus decisions & escalation: no context-map row or cross-domain contract carries it (contract open question 2)."
+  - "No event is written for the hand-over to Consensus decisions & escalation. The row is settled (third open register pt3-047), but the cross-domain contract (SRE to Consensus decisions & escalation, as for customer-support-to-sre-reported-incidents) and its event id are still to be written with pt-management (emergency-referral-and-response)."
   - "The personal-data flags (reported incidents, the incident record) have not been reviewed by Data Management & Security."

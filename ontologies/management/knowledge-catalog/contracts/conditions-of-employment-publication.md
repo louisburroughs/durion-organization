@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-027, mgmt3-064)
 ---
 
 # Conditions of employment publication: capability contract
@@ -49,12 +50,13 @@ Promises the teams and new-hire intake one published set of conditions of employ
 3. Publishing a condition never moves the choice of person from the team ("Publishing a condition does not move the choice of person").
 4. A condition names no person and holds no result of a check: it is a rule, and personal data never appears in it.
 5. Compliance's obligations register is the single source for any condition required by law: this capability publishes such a condition citing its register entry (`mgmt:capability/obligations-register-publication`) without restating the legal text; a condition Durion sets itself is published here alone (open register mgmt-089).
+6. No hire is approved until the conditions of employment are published; conditions the law requires, such as eligibility verification, apply in any case (third open register, mgmt3-064 option A; Human Resources 6 and mgmt-094 rest on it).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The list of conditions is not defined yet | `mgmt.undecided.conditions-not-defined` | No hire is declined on a requirement that is not published (guarantee 2). Open: whether a hire can be approved while no condition is published | Stops and raises the open question (entry, open question 1) |
+| The list of conditions is not defined yet | `mgmt.undecided.conditions-not-defined` | No hire is declined on a requirement that is not published (guarantee 2), and no hire is approved while no condition is published (guarantee 6; mgmt3-064 option A) | Stops and raises the open question (entry, open question 1) |
 | A condition changes while a hire is between selection and approval | `mgmt.undecided.condition-changed-mid-hire` | Open | Stops and raises the open question |
 | A condition applies only in some places or to some roles | `mgmt.undecided.condition-scope` | Open. The US states involved are not listed; Canada to follow | Stops and raises the open question |
 
@@ -68,7 +70,9 @@ Promises the teams and new-hire intake one published set of conditions of employ
 | Capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Conditions of employment publication | relates_to | Obligations register publication (`mgmt:capability/obligations-register-publication`), role "source of a legally required condition" | Guarantee 5: the register is the single source for a condition the law requires (open register mgmt-089) |
-| New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Conditions of employment publication | The approval tests the hire against published conditions only |
+| Insurance programme management (`mgmt:capability/insurance-programme-management`) | precedes | Conditions of employment publication | Condition "only where an insurer or the risk position requires a condition of employment": a condition has to exist before it can be published (third open register, mgmt3-027 (a)); the `relates_to` edge stays |
+| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Conditions of employment publication | Same condition; same source (mgmt3-027 (a)); the `relates_to` edge stays |
+| New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Conditions of employment publication | The approval tests the hire against published conditions only, and no hire is approved until they are published (guarantee 6) |
 | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | requires | Conditions of employment publication | The check starts only where a published condition calls for one |
 | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | requires | Conditions of employment publication | The verification starts only where a published condition calls for it |
 

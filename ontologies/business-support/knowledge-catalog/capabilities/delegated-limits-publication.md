@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05)
 ---
 
 # Delegated limits publication
@@ -59,6 +60,7 @@ Settled by a recorded source:
 
 - **Business Support is asked to set, change or waive a limit.** It does not: the Management Team sets the limits and Business Support publishes them ([policy](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md), points 1 and 2).
 - **A separate limit for service credits and refunds.** None is published: credits and refunds fall under the team pricing limit (same policy, point 3).
+- **A separate limit for Business Support's own outside help or outside training.** None is published: the one outside-buying limit the Management Team sets applies to every team, Business Support included; above it the above-limit route applies (P-05, bss3-053, The Board, 10 December 2026). No figure is given.
 - **A gate.** Reading a published limit needs nobody's approval: every interface to a Product Team is "a service they request or a published constraint with help to meet it" (context map, section 4).
 
 Not settled; each is an open question:

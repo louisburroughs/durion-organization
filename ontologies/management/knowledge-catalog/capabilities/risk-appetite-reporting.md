@@ -63,7 +63,7 @@ Resting on the candidate mode:
 
 Not settled; each is an open question:
 
-- No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated is policy content (second open register, mgmt2-036).
+- No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated was policy content (second open register, mgmt2-036), now set: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066; policy content The Board set, draft). Which six categories is not recorded.
 - The position is above the risk appetite: who accepts a residual risk above appetite for the corporation is not decided (gap, `mgmt:journey/risk-treatment`, stage 3).
 - A domain or team has not reported for the period: no rule says whether the position may be reported without it.
 
@@ -89,7 +89,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk, with each revision. Still open: the form in which it is stated (policy content, mgmt2-036).
+1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk, with each revision. *Decided 10 December 2026 (third open register, P-22, mgmt3-066):* its form, per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; the position is reported against each category's level and tolerances. Still open: which six categories (no source names them).
 2. *Decided 7 December 2026 (Management domain map, Decisions from review; carried through 10 December 2026, The Board's confirmations, point 16):* a position above the appetite is reported to Governance at once, outside the cycle, and Governance tells the board at once; nobody accepts a residual risk above the appetite.
 3. The reporting period, and whether an event other than a shortfall above appetite starts a report outside it. *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report.
 4. Whether the position may be reported when a domain's or team's report is missing.

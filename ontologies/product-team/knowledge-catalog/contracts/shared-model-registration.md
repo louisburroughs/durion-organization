@@ -66,6 +66,7 @@ Promises the team that a registered model is adopted into its product only once 
 6. Whether a model the team governs changes is the team's decision; the team never changes a shared model another team governs (scenario "A change to a model the team governs is the team's decision"; Technical Team domain map, Decisions from review).
 7. Reuse of a model this team governs by another Durion product is authorized or refused by this team, with Intellectual property support advising, and the authorization assigns no intellectual property (scenario "Reuse of a model inside Durion is authorized by its governing team"; Product Ontology 15).
 8. A decision not to adopt a registered model reaches the registry only when the team chooses to share it, and then with its reason; nothing is sent by default (scenario "A decision not to adopt is shared only by the team's choice"; Knowledge Engineering 6).
+9. Before it publishes a new version of a model it governs, the team notifies every team that recorded the model as adopted, through the registry's notification (Product Ontology 16). Adopters' comments are advice; nothing waits for their approval (scenario "Adopters are notified before a new version, and their comments are advice"; third open register, pt3-043.9, 10 December 2026; context-map design rule: no routine approval gate between Product Teams).
 
 ## Error behaviour
 
@@ -82,7 +83,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A registered model is asked for and the registry holds none | `pt.not-found.registered-model-not-found` (new) | Nothing is adopted | Check which model is meant, or model it within the product |
 | The team is to change a shared model another team governs | `pt.not-permitted.shared-model-changed-only-by-governing-team` (new) | The model is unchanged (guarantee 6) | Put the change to the governing team |
 | A model is to be offered before its meaning is approved | `pt.not-ready.offered-model-not-in-approved-catalog` | Nothing is offered (precondition 2) | Put the meaning for approval first |
-| A change to a model the team governs is to be made and no rule says how reusing teams are consulted | `pt.undecided.reusers-consultation-before-change` (new) | The model is unchanged | Stop and raise the open question (open question 2) |
 | Whether a model is registrable must be said and no criteria exist | `pt.undecided.shared-model-registrability-not-defined` (new) | The offer stands as made; nothing is assumed registered | Stop and raise the open question (open question 3) |
 | The Technical Team's generalization would change an offered model's terms | `pt.undecided.shared-model-generalization` (new) | The model is unchanged | Stop and raise the open question (open question 4) |
 | A version of a model must be named and no convention exists | `pt.undecided.shared-model-versioning-convention` (new) | No version is named on an assumption | Stop and raise the open question (open question 5) |
@@ -116,9 +116,9 @@ The edge `pt:capability/shared-asset-dependency-tracking` requires this capabili
 ## Open questions
 
 1. *Decided* (Product Ontology 15): the governing team authorizes reuse inside Durion, with Intellectual property support advising (guarantee 7). Which row carries the authorization and the advice is open.
-2. How the originating team consults reusing teams before a change (gap on stage 5 of the same journey).
+2. *Decided* (third open register, pt3-043.9, 10 December 2026): by notice through the registry to every recorded adopter before a new version is published; comments are advice and nothing waits for approval (guarantee 9). `pt.undecided.reusers-consultation-before-change` retires with no replacement; the gap on stage 5 of `pt:journey/shared-model-contribution` can be removed.
 3. What makes a model registrable (gap on stage 3 of `tech:journey/shared-model-registration`).
 4. Whether generalization of a model's terms by the Technical Team changes the model (gap on stage 2 of the same journey).
-5. The versioning convention for registered models (gap on stage 2 of `tech:journey/shared-model-version-update`).
+5. The versioning convention for registered models (gap on stage 2 of `tech:journey/shared-model-version-update`). Kept open by the third open register (pt3-043.11): it waits on a convention the Technical Team proposes and Standards approves; `pt.undecided.shared-model-versioning-convention` stays until then.
 6. Which side owns the cross-domain contract for the two-way row "shared model registry; originating team governs".
 7. *Decided* (Product Ontology 2): a model is offered only after its meaning is approved (precondition 2).

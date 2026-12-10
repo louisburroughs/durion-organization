@@ -271,7 +271,7 @@ operations:
       - fact: "The original of the member's TMLU"
         to: "mgmt:subdomain/governance"
         personal_data: true
-      - fact: "That the original was handed over, and the date; the team's copy is kept marked as a copy, never sent elsewhere or offered in place of the original"
+      - fact: "That the original was handed over, and the date; the team's copy is kept marked as a copy, never sent elsewhere or offered in place of the original, and kept and disposed of together with the TMLU record it belongs to (P-44)"
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: []
@@ -286,7 +286,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route is decided (Team Management 10; confirmation 2) and the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, but no cross-domain contract is written, so no event is. Who covers the governance role when its holder is the member concerned is a role question (Management domain map open question 13). The caller role is a candidate."
+    open_note: "The route is decided (Team Management 10; confirmation 2) and the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, but no cross-domain contract is written, so no event is. Who covers the role keeping TMLU originals when its holder is the member concerned: the Corporate secretary; if one person holds both roles, the team names another member by consensus (R-41, open-register-3/FINAL-SET.md section 6, asked for the Product Team and applied here as the same question). The caller role is a candidate. The cross-domain contract and event are work item tech3-015, waiting for the case-start notice contract (mgmt3-015)."
 
 events: []
 

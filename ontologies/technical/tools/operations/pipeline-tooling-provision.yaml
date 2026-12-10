@@ -293,4 +293,5 @@ events:
 
 open_questions:
   - "No operation takes in a need, an experiment result or a sandbox, or passes a release to the register, over an agreed link: no context-map row carries them (contract open question 2)."
-  - "The cross-domain contract for the row \"pipeline tooling, CI checks\" names only the dependency watch tooling in its Exposed table; the release of pipeline tooling is to be added there."
+  - "The cross-domain contract for the row \"pipeline tooling, CI checks and release practice\" lists the release of pipeline tooling and the subdomain's other releases in its Exposed table (third open register, tech3-011)."
+  - "A fault in a release is warned about by the supplying engineering role, here the Pipeline tooling engineer, through issue-fault-warning; the Innovation disseminator leaves stage 3 of tech:journey/delivery-tooling-fault-response (third open register, R-45, tech3-068)."

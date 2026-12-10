@@ -92,7 +92,7 @@ Not settled (open questions):
 ## Open questions
 
 1. *Decided (Product Ontology 7):* access capabilities sit here; the lexicon sits in MCP catalog generation. This capability gains an output (access capabilities) and needs an operation for it, not yet designed.
-2. Whether `permissions.yaml` travels to Product engineering on the row "contracts, MCP catalog" (`pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`, open question 3), or is Product engineering's own output from implementation metadata (guide 5).
+2. Whether `permissions.yaml` travels to Product engineering on the row "contracts, MCP catalog" (`pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`, open question 3), or is Product engineering's own output from implementation metadata (guide 5). *Decided* (third open register, pt3-043.7, 10 December 2026): it travels on that row (row 74); `pt.undecided.permissions-record-route-to-product-engineering` retires with no replacement.
 3. Business Support's journey uses this record to scope an AI agent's access, but no context-map row links Contracts & MCP tool catalog with Identity & access management.
 4. Whether the permissions are derived from the contracts (graph mode reason) or from the implementation (guide 5 generates OpenAPI "from the same implementation metadata"); for an existing product, which wins when they differ.
 5. Whether a permission that touches personal data needs a review by Data Management & Security (Business Support Team) before it is approved; no rule says so.

@@ -14,8 +14,9 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # Not covered, because undecided: what a pattern contains; what "workable" is checked against; whether the
 # demonstration must be confirmed first; personal data a pattern may tell a team to capture; what else
-# starts a revision, and who decides between revising and withdrawing at retirement. See Open
-# questions in capabilities/observability-pattern-design.md.
+# starts a revision. See Open questions in capabilities/observability-pattern-design.md.
+# Sources also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50: who decides
+#          between revising and withdrawing a pattern at retirement).
 Feature: Observability pattern design
 
   Scenario: An observability pattern is made available once the Reference architect approves it
@@ -55,3 +56,11 @@ Feature: Observability pattern design
     When the reference architecture is withdrawn as retired
     Then the pattern is revised or withdrawn
     And Reliability & observability practices is told
+
+  # The Board, R-50 (third open register, 10 December 2026).
+  Scenario: The Reference architect decides between revising and withdrawing the pattern
+    Given the reference architecture of an observability pattern has been withdrawn as retired
+    And the Observability tooling engineer and the Component maintainer have given their views
+    When it is decided whether the pattern is revised or withdrawn
+    Then the Reference architect makes the decision
+    And no contributing role decides it

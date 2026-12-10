@@ -6,11 +6,12 @@
 #          ontologies/management/domain-models/context-map.md (Organizational well-being to Enterprise risk;
 #          All domains to Risk & Compliance),
 #          ontologies/management/domain-models/journey-map.md (Reporting aggregate people risk),
-#          ontologies/management/knowledge-graph/graph.yaml (mode and roles; candidates)
+#          ontologies/management/knowledge-graph/graph.yaml (mode and roles; candidates),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15)
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only
-# Not covered, because undecided: the level of aggregation that keeps a person unidentifiable in a small
-# group; which signals a report must contain and how often it is made; a signal that cannot wait for the
-# cycle; a team's own people-risk signal; whether anything comes back from Enterprise risk.
+# Not covered, because undecided: levels of aggregation other than the minimum group size; which signals
+# a report must contain and how often it is made; a signal that cannot wait for the cycle; whether
+# anything comes back from Enterprise risk.
 # See Open questions in capabilities/aggregate-people-risk-reporting.md.
 Feature: Aggregate people-risk reporting
 
@@ -45,3 +46,12 @@ Feature: Aggregate people-risk reporting
     Given an approved people-risk report has reached Enterprise risk
     When the Enterprise risk officer asks for the facts about one person behind a trend
     Then nothing about that person is returned
+
+  # Third open register, P-15 (The Board, 10 December 2026)
+  Scenario: A group of fewer than 5 people is not reported
+    Given a people-risk report is being compiled
+    And one group in it has fewer than 5 people
+    When the Well-being and safety coordinator reviews the report
+    Then that group is not reported as it stands
+    And it is merged with another group or withheld
+    And the reason is given to Enterprise risk

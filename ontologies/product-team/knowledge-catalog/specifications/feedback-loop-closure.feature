@@ -7,10 +7,10 @@
 #          Turning customer feedback into roadmap needs, stage 4),
 #          pt:catalog/contract/roadmap-prioritization (guarantees 1 and 2)
 # rules: pt:catalog/invariant/consensus-not-voting
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7; Product Evolution 19)
-# Not covered, because undecided: how customers are split between the two subdomains that reach them; what a
-# customer is told about feedback the round did not consider, or about timing; customers who have left
-# or asked not to be contacted.
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7; Product Evolution 19);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-046 code 52)
+# Not covered, because undecided: how customers are split between the two subdomains that reach them; customers
+# who have left.
 # See Open questions in capabilities/feedback-loop-closure.md.
 Feature: Feedback loop closure
 
@@ -52,3 +52,20 @@ Feature: Feedback loop closure
     When a reply to the customer about that feedback is to be drafted
     Then the feedback is first added to the body of feedback through Feedback collection and consolidation
     And no reply about it is given before it is there
+
+  # Open register 3, pt3-046 code 52 (ROUND-2-OUTCOME 2.2): the cases settled in this capability.
+  Scenario: Feedback the round did not consider is acknowledged and kept
+    Given a customer gave feedback that the round did not consider
+    When a reply to the customer is drafted and approved
+    Then the reply says the feedback was received and is kept for a later round
+
+  Scenario: A reply promises no date before the item is handed to planning
+    Given a reply concerns an improvement on the agreed roadmap
+    And the roadmap item has not been handed to planning
+    When the reply is drafted
+    Then it promises no date
+
+  Scenario: A customer who asked not to be contacted gets no reply
+    Given a customer gave feedback and asked not to be contacted
+    When replies for the round are given
+    Then that customer gets no reply

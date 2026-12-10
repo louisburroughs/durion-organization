@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-67, P-78, A6, pt3-048)
 ---
 
 # Privacy requirements are published once, for every team, with help to meet them
@@ -31,7 +32,13 @@ Durion's privacy requirements are set in Privacy & data protection, published on
 7. **Customer off-boarding.** A Product Team's customer off-boarding is governed directly by these requirements; leaving reasons that name a contact stay in the off-boarding record and are passed on with the contact removed.[^8]
 8. **Analytics data is de-identified by default.** Analytics data preparation uses de-identified data by default, and identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow. Which states and provinces apply is not recorded.[^9]
 
-This entry states no privacy requirement and no law. Which privacy laws bind Durion, in which US states and whether in Canada, is not recorded in the repository; nothing here is a statement of US, Canadian or any other law.
+**Privacy requirement text The Board set** (third open register, 10 December 2026; `status: draft`, to be published by the Privacy officer as requirements):[^10]
+
+9. **Evidence used to review a rule is de-identified first** (P-67, pt3-044, pt3-043.14): names, contacts and account ids are removed before review; where that is impossible, a data protection impact check is made and access is restricted to the review only.
+10. **No group under 5 is reported** (P-15, bss3-062, mgmt3-084): in a usage report or a people-risk report, counts or figures for a group of fewer than 5 are merged or withheld, with the reason sent to Enterprise risk; confidential-service use for teams under 5 goes into one Business Support-wide total.
+11. **What goes into a Technical Team sandbox** (P-78, tech3-061; conflict A6): synthetic or made-up data and the Technical Team's own test accounts; no customer data and no personal data. `tech-experimentation-innovation` also allows public data and Durion's own non-personal artifacts, which this domain accepted in conflict A6; whether P-78's "synthetic only" excludes them is not said (open question 6). Marked "needs evidence".
+
+This entry states no privacy requirement and no law beyond points 9 to 11, which are Durion's own rules, not statements of US, Canadian or any other law. Which privacy laws bind Durion, in which US states and whether in Canada, is not recorded in the repository; nothing here is a statement of US, Canadian or any other law.
 
 ## Classification
 
@@ -48,6 +55,8 @@ This entry states no privacy requirement and no law. Which privacy laws bind Dur
 2. Settled in part (Business Support steward survey, Legal 14; point 6): the obligations register is the single source and Privacy & data protection reads it. Still not reconciled: whether the published privacy requirements are a translation of Compliance's obligations, given that "other domains do not translate them", or a separate publication built on them.
 3. Where the requirements are published (the service catalog, the knowledge catalog or a record of their own) and how a change is versioned and made known are not recorded.
 4. Point 3 rests on a domain-coupling row that names "security and data policies"; that it covers privacy requirements is read from the row beside it ("Security and privacy policies are non-negotiable") and from the operating model's "Security, privacy and data policies".
+5. **Billing and revenue data to Business analytics** (third open register, pt3-048, round 3): the new row carries customer personal data "only as Business Support's privacy policy allows". What may pass is not yet written. A note from the round, not a condition: the policy should say payment card data does not pass on that row.
+6. **P-78 and conflict A6 differ in wording.** A6 (agreed by this domain and both Technical agents) allows synthetic data, public data and Durion's own non-personal artifacts; P-78's recommended text says synthetic data and the team's own test accounts. Both exclude customer and personal data, so the privacy side is the same; whether public data and non-personal artifacts are allowed is for The Board to confirm.
 
 [^1]: `ontologies/business-support/domain-models/domain-map.md`, Data Management & Security, Privacy & data protection row ("Privacy requirements, data protection impact checks and breach notification").
 [^2]: Same file, Data Management & Security ("Company-wide data and security, for every team including the Technical Team"); operating model ("Security, privacy and data policies come from the Business Support Team and apply to every team, including the Technical Team").
@@ -58,3 +67,4 @@ This entry states no privacy requirement and no law. Which privacy laws bind Dur
 [^7]: `ontologies/business-support/domain-models/decisions-steward-survey.md`, Legal 14 (decided 7 December 2026).
 [^8]: `ontologies/product-team/domain-models/decisions-steward-survey.md`, Customer Experience 8 (decided 7 December 2026).
 [^9]: `ontologies/business-support/domain-models/decisions-steward-survey.md`, Marketing & Analytics Enablement 11 (decided 7 December 2026).
+[^10]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4 (P-15, P-67, P-78) and section 3 (A6). The Board accepted the recommended option on each; the figures are agents' Proposals.

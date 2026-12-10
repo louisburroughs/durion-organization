@@ -41,7 +41,7 @@ An issue a team could not resolve by consensus has been escalated to the Managem
 
 ## Ends when
 
-The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it sits in Governance (`mgmt:capability/escalated-deadlock-resolution`).
+The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it is the Management Team's decision (`mgmt:capability/escalated-deadlock-resolution`), which binds the team except on a hiring decision, where it is direction (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). The process history is not a judgement on the issue and does not weigh on that decision.
 
 ## Exceptions
 

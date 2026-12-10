@@ -13,8 +13,9 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001, Q-033),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036; C-01)
-# Not specified because undecided: how long a TMLU record, or the copy of a handed-over original, is kept;
-# who covers the governance role (a role question).
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-29, P-44, R-17; The Board, 10 December 2026)
+# Not specified because undecided: who covers the governance role for a Management Team member's original
+# (R-41 was answered on the Product Team's item; its reading here is to be confirmed).
 # See Open questions in capabilities/member-tmlu-record-keeping.md.
 Feature: Member TMLU record keeping
   Keeping the Management Team's own TMLU records current and held in the team, and carrying out the retention
@@ -96,3 +97,24 @@ Feature: Member TMLU record keeping
     When the member's TMLU record is closed
     Then the member has no current TMLU in the team
     And nothing of the content passes to another team
+
+  # Third open register P-29 (mgmt3-073), The Board, 10 December 2026; needs evidence.
+  Scenario: A TMLU record is kept three years after it closes or is replaced
+    Given a member's TMLU record closed, or was replaced by a new TMLU, less than three years ago
+    When disposal of the record is asked for
+    Then the record is kept
+    And once three years have passed it is disposed of only with a person's approval and only if no legal hold applies
+
+  # Third open register P-44 (mgmt3-085), The Board, 10 December 2026.
+  Scenario: The copy of an original is disposed of with its record
+    Given the team keeps a marked copy of an original it handed to Governance
+    When the TMLU record the copy belongs to is disposed of under the retention schedule and the hold check
+    Then the copy is disposed of together with it
+    And the copy is never kept longer or shorter than its record
+
+  # The Board's role answer R-17 (mgmt3-094), 10 December 2026; a point to confirm for personal data.
+  Scenario: Every Management Team member may read every member's TMLU
+    Given a member has a current TMLU in the Management Team's own TMLU records
+    When another member of the Management Team asks to read it
+    Then the member may read its content inside the team's own records
+    And nobody outside the team receives the content

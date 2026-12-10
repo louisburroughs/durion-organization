@@ -45,6 +45,6 @@ The sources name Product Teams ("Hiring stays with Product Teams") and, in the P
 
 ## Open questions
 
-1. Does the policy read "the requesting team" for every team (Management, Business Support and Technical Teams' own hiring too), or only Product Teams? The domain map's scope decision names Product Teams only.
+1. Does the policy read "the requesting team" for every team (Management, Business Support and Technical Teams' own hiring too), or only Product Teams? The domain map's scope decision names Product Teams only. *Settled in part 10 December 2026 (third open register, bss3-028):* those three teams ask for screening the same way as a Product Team, from their own selection capability, and Business Support approves nothing about the request. That supports reading "the requesting team" for every team, but the domain map's scope decision is not reworded; rewording it is for the Business Support steward.
 2. The graph's reason for the screening capability's mode says human review of a screening result "may be required by law (jurisdiction to check)". No recorded source states such a rule. If one applies, it is an external constraint with its own entry and its own evidence, not part of this policy.
 3. May a team look at candidates the filter did not pass? "Preliminary" and "the team makes the hiring decision" suggest yes, but no source says so in terms.

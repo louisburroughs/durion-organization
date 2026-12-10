@@ -303,12 +303,14 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the hiring for a vacancy has ended: the selected person has been taken on (the employee handed
-      back on the first day, mgmt:event/new-hire-intake/employee-handed-back), or the vacancy is withdrawn. It
-      lets non-hire record disposal start under Records management & retention's rules.
+      back on the first day, mgmt:event/new-hire-intake/employee-handed-back), the vacancy is withdrawn, or the
+      hiring is given up with nobody selected. It carries the reason. It lets non-hire record disposal start under
+      Records management & retention's rules: retention starts when the event arrives, whatever the reason
+      (bss3-027, third open register).
     when_not_to_use: >-
       Never at hand-over-selected-hire, and never on an approval at intake alone (the person may still withdraw).
-      It carries no personal data about any candidate. A hiring that ends with nobody selected and the vacancy
-      given up has no end yet (contract open question 8), so it is not used for that case.
+      It carries no personal data about any candidate. For "given up with nobody selected", never before the
+      team's consensus to end the hiring is in its decision record (bss3-027).
     inputs:
       - fact: "The vacancy whose hiring has ended"
         from: "pt:subdomain/membership-hiring"
@@ -325,8 +327,13 @@ operations:
         personal_data: false
         required: conditional
         note: "When the vacancy is withdrawn."
+      - fact: "The team's consensus to end the hiring with nobody selected, as recorded in its decision record"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the hiring is given up with nobody selected (bss3-027; pt3-036 option B)."
     outputs:
-      - fact: "End of the hiring, for the vacancy only"
+      - fact: "End of the hiring, for the vacancy only, with its reason (taken on, vacancy withdrawn, or given up with nobody selected)"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: false
     preconditions: []
@@ -340,7 +347,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A hiring that ends with nobody selected and the vacancy given up has no end event until contract open question 8 is answered, so it does not start non-hire record disposal (Q-113). When retention starts is Records management & retention's rule (bss.undecided.candidate-record-retention-period)."
+    open_note: "Settled (bss3-027, third open register, 10 December 2026): the existing event carries a reason, including 'given up with nobody selected', and retention starts when it arrives, whatever the reason; the period is P-18 (2 years from the end of the hiring, unless a legal hold applies), Business Support's to write. Callers: the Membership coordinator (R-42)."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
@@ -366,7 +373,7 @@ events:
     operation: "pt:operation/member-selection-and-hiring/request-training"
   - id: "pt:event/member-selection-and-hiring/hiring-ended"
     direction: emits
-    fact: "End of the hiring, for the vacancy only"
+    fact: "End of the hiring, for the vacancy only, with its reason (taken on, vacancy withdrawn, or given up with nobody selected)"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
     counterpart: "bss:subdomain/candidate-screening-support"

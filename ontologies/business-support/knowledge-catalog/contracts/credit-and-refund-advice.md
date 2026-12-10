@@ -26,6 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-031, P-20, P-31, P-64, R-31)
 ---
 
 # Credit and refund advice: capability contract
@@ -39,7 +40,8 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 | Request for advice | That a team asks for advice on the financial effect of a service credit or refund (entry, "Starts when"). An input fact; asking is the team's choice | Customer success & accounts (Product Team); candidate role Customer success partner | Open: yes where the request names a customer who is a person; whether the customer's identity is needed at all is not recorded (open question 6). Flagged yes until decided; held in Customer success & accounts | always |
 | The service credit or refund | What the team is considering or has promised: which product, and what the credit or refund is. Open: what it is stated in (entry, open question 2) | Customer success & accounts (Product Team) | Open, as above | always |
 | Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support; same domain; context-map row "product results") | no | when the team has them; without them partial advice goes out (guarantee 8; second confirmation cycle, Q-090, 10 December 2026) |
-| The team pricing limit | The published limit credits and refunds fall under (glossary, "Team pricing limit") | Service catalog & service levels (Business Support). Its value is not defined | no | Open (entry, open question 5) |
+| The team pricing limit | The published limit credits and refunds fall under (glossary, "Team pricing limit"). Values decided (third open register, P-31): a credit or refund up to one month's fees, under an upper dollar cap The Board sets at the first operating budget; not yet published | Service catalog & service levels (Business Support) | no | when the team asks whether the credit or refund is within the limit |
+| The customer's other discretionary credits and refunds in the last 12 months | What the credit or refund is measured as against the limit: its amount plus every other discretionary credit or refund to the same customer in the last 12 months; credits promised in the signed contract do not count (P-64) | Open: as the team states it with its request, or from Revenue collection & billing operations (entry, open question 5) | Open, as the request | when the team asks whether the credit or refund is within the limit |
 | The team's budget | Open: the graph has the Pricing and budget advisor contribute the fit "within the team pricing limit and budget"; no row for this advice carries a budget (entry, open question 7) | Open | no | Open |
 
 ## Outputs

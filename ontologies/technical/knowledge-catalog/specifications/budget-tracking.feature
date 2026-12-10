@@ -55,7 +55,7 @@ Feature: Budget tracking
     Then the check shows whether the spend falls within the agreed budget line
     And no new decision and no confirmation is needed for a spend within the line
 
-  Scenario: An overspend the team cannot cover goes to facilitation, then Governance
+  Scenario: An overspend the team cannot cover goes to facilitation, then the Management Team
     Given the team's spending exceeds its operating budget
     And the team has not been able to settle it by consensus
     When the overspend is taken further

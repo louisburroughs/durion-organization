@@ -81,4 +81,4 @@ This is a **service the team requests**. It is never a routine approval gate (co
 1. The Product Team map's row does not name "the signature result back"; whether to align its wording is the cartographer's (no new row is implied).
 2. A vendor contract signed within the limit for Purchasing & outside services travels on its own row (Product Team map, "Purchasing & outside services ... signature within the limit, and the signature result back"); no cross-domain contract is written for it.
 3. How long the record of the signing is kept is set by Records management & retention, which has not set a period.
-4. Which role signs, and who is on the list, is parked (bss-014, bss2-025).
+4. *Which role signs: answered by The Board (R-02, bss3-070, third open register):* the Delegated contract signatory. Who is on the list is Governance's register.

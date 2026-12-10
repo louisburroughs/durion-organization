@@ -48,8 +48,8 @@ operations:
       - fact: "That an operation has changed"
         from: "pt:subdomain/devops"
         personal_data: false
-        required: open
-        note: "No context-map row carries it (contract open question 4)."
+        required: conditional
+        note: "A pipeline run that regenerates the catalog, on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8; contract open question 4). No cross-domain contract or event id yet."
       - fact: "The capability contracts"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
@@ -65,13 +65,15 @@ operations:
       - fact: "The generation result"
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
+      - fact: "The generation result"
+        to: "pt:subdomain/devops"
+        personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.api-documentation-incomplete"
       - "pt.not-ready.permission-entry-missing"
       - "pt.provider-unavailable.mcp-generators-unavailable"
-      - "pt.undecided.pipeline-regeneration-handover-not-agreed"
     permission: "pt:permission/mcp-catalog-generation/publish-mcp-tool-catalog"
     callers:
       roles:
@@ -80,7 +82,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). Still open: the pipeline trigger (contract open question 4). The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
+    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). The pipeline trigger and the result back travel on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8). Still open: no cross-domain contract or event id exists for that row. The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/mcp-catalog-generation/check-mcp-catalog-inputs"
     purpose: "Check that every operation has complete API documentation and a permissions.yaml entry before or after generation."

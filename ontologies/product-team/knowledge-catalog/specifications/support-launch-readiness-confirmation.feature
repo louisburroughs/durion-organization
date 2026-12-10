@@ -3,9 +3,11 @@
 # steward: TBD
 # capability: pt:capability/support-launch-readiness-confirmation
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10; Go-to-Market 10)
-# Not covered, because undecided: what "ready" means in full for support (policy content); how the result is handed
-# to Product launch coordination. See Open questions in capabilities/support-launch-readiness-confirmation.md.
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10; Go-to-Market 10),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51: support's minimum list, draft;
+#          pt3-046 code 71: the row Marketing → Customer support carries the request and the confirmation back)
+# Not covered, because undecided: what "briefed" and "known issues listed" require beyond the minimum list.
+# See Open questions in capabilities/support-launch-readiness-confirmation.md.
 Feature: Support launch readiness confirmation
 
   Scenario: Support is confirmed ready when the three checks hold
@@ -34,6 +36,13 @@ Feature: Support launch readiness confirmation
     And the limits for AI answering are not set
     When support readiness is to be confirmed
     Then it is not confirmed
+
+  Scenario: Support is not confirmed until it is briefed, known issues are listed and an escalation route is named
+    Given a launch is to reach customers
+    And support has not been briefed on the release, or the known issues are not listed, or no escalation route is named
+    When support readiness is to be confirmed
+    Then it is not confirmed
+    And the reason is recorded
 
   Scenario: Launch coordination reaches support readiness only through release education readiness
     Given Product launch coordination needs the readiness of support

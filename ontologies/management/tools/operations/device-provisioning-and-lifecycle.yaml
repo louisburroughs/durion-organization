@@ -256,13 +256,20 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. When a device counts as not returned is set (P-45, third open register); device-not-returned retires. The new code device-return-period-not-passed is to be defined in errors.md (apply-3 notes). Which remote-wipe step names check-legal-hold: this one and record-device-recovery (mgmt3-019)."
+    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. When a device counts as not returned is set (P-45, third open register); device-not-returned retires. The new code device-return-period-not-passed is to be defined in errors.md (apply-3 notes). Both wipe steps (this one and record-device-recovery) name check-legal-hold (mgmt3-019)."
 
-events: []
+events:
+  - id: "mgmt:event/device-provisioning-and-lifecycle/device-not-returned"
+    direction: emits
+    fact: "That a leaver's device is not returned"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/device-provisioning-and-lifecycle/record-device-not-returned"
 
 open_questions:
   - "The issue of a device to a new employee and the recovery of a leaver's device are designed (recovery added by the second confirmation cycle, C-20). Maintaining and replacing devices have no contract yet, so no operation is defined for them."
-  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). The count of reminders or days is policy content (Q-074)."
+  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). It counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and at least two reminders went unanswered (The Board, P-45, third open register). The event device-not-returned is consumed by mgmt:operation/offboarding/record-device-not-returned-decision (for mgmt-human-resources to add); Employment & separation's decision comes back to the workplace asset register as the device id and its asset status only (mgmt3-042)."
   - "No cross-domain contract exists for the work location (Employment & separation) or for the security and access policies (Business Support), because no context-map row carries either; no event is defined."
   - "The request to Procurement stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the issue runs from the joiner checklist with nobody calling it is not expressible here."

@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-042, P-45)
+  - mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned
 ---
 
 # Workplace asset register: capability contract
@@ -31,6 +33,8 @@ Promises whoever recovers a departing employee's technology that the register te
 | The leaver signal | That a person is leaving, so that devices are recovered and accounts closed. *Proposed term.* Open: its content and timing; no context-map row carries it | Employment & separation (Offboarding); the employment record stays in Human Resources | yes | always |
 | That a device is recovered | Which workplace device has come back from the departing employee, and the state it is now in. Open: which states exist (entry, open question 2) | Workplace technology & support (Joiner and leaver setup, leaver side). Open: who reports it in this journey (entry, open question 3) | yes; held in Workplace technology & support | when a device is recovered |
 | That company software is released | Which company software the departing employee no longer holds | Workplace technology & support; Procurement where a licence is released (same domain). Open: who reports it in this journey | yes; held in Workplace technology & support | when software is released |
+| That a leaver's device is not returned | That the device counts as not returned (The Board, P-45) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a device is not returned |
+| The asset status of a device not returned | Employment & separation's decision, as the device id and its asset status only: written off, recovered or still pending; no reason, no deduction, no fact about the person (third open register, mgmt3-042) | Employment & separation, on the two-way row with Workplace technology & support (C-20), under `mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned` | no | after Employment & separation decides |
 
 ## Outputs
 
@@ -54,6 +58,7 @@ Promises whoever recovers a departing employee's technology that the register te
 5. The register recovers no device, closes no account and removes no access (same scenario; entry, Where it sits).
 6. A device's return is shown on the confirmation of the role holder who received it alone; no further agreement is asked (Shared Operations other 18; "A returned device is shown on the role holder's confirmation alone").
 7. Company software is shown as released only once the legal hold check has cleared, since no licence is released before then (Shared Operations 14).
+8. A device not returned is shown as still pending once it counts as not returned, and then with the asset status Employment & separation's decision gives (written off, recovered or still pending); the register records the device id and the status only, never a reason, a deduction or any fact about the person (third open register, mgmt3-042; "A device not returned shows the asset status that comes back").
 
 ## Error behaviour
 
@@ -63,7 +68,7 @@ Promises whoever recovers a departing employee's technology that the register te
 | When the leaver signal is given, or what it carries, is needed and no rule states it | `mgmt.undecided.leaver-signal-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 4) |
 | A recovery or release is reported for a device or software the register does not hold, or does not show as held by the person | `mgmt.not-found.asset-not-in-register` | Nothing is changed | Checks what was reported; registration is outside this draft |
 | The register is asked to show a device as recovered, or software as released, with no report of it | `mgmt.not-ready.asset-change-not-reported` | The register still shows the asset as held by the person (guarantee 4) | Has the recovery or release reported where it sits |
-| A device is not returned | `mgmt.undecided.device-not-returned` | The register still shows the device as held by the person; nothing else is assumed | Stops and raises the open question (entry, open question 1) |
+| The asset status that comes back for a device not returned is not one of written off, recovered or still pending, or carries a reason or a fact about the person | `mgmt.not-permitted.asset-status-carries-personal-detail` (new; mgmt3-042) | Nothing is recorded from it; the device stays shown as still pending | Employment & separation sends the device id and one of the three statuses only |
 | The state to record for a recovered device is one no rule names | `mgmt.undecided.asset-states-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
@@ -86,11 +91,11 @@ Access revocation (`bss:capability/access-revocation`) is in the same stage; no 
 - Specification: [`../specifications/workplace-asset-register.feature`](../specifications/workplace-asset-register.feature)
 - Rules: [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md)
 - Decisions: Management domain map, Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Where does granting a new employee's access to company systems sit" (4 December 2026: split).
-- Cross-domain contracts it relies on: none. The leaver signal crosses from Human Resources to Shared Operations with no context-map row, so no cross-domain contract was written. The reports of recovery and release stay inside Shared Operations.
+- Cross-domain contracts it relies on: [`workplace-technology-support-to-employment-separation-device-not-returned`](workplace-technology-support-to-employment-separation-device-not-returned.md) (draft; the asset status back, mgmt3-042). The leaver signal's row (Employment & separation to Workplace technology & support, Human Resources 2) has no cross-domain contract yet. The reports of recovery and release stay inside Shared Operations.
 
 ## Open questions
 
-1. A device that is not returned (entry, open question 1). Who decides what follows (Employment & separation) and when a remote wipe may follow are decided (The Board, C-20, 10 December 2026; device provisioning and lifecycle, `record-device-not-returned`); what the register shows at the end of the journey is not.
+1. A device that is not returned (entry, open question 1). Decided: who decides what follows (Employment & separation) and when a remote wipe may follow (The Board, C-20); when it counts as not returned (P-45); what the register shows: the asset status that comes back, written off, recovered or still pending (third open register, mgmt3-042; guarantee 8). Still open: how long a status may stay "still pending".
 2. Which states an asset may be in (entry, open question 2).
 3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 6 (entry, open question 3).
 4. The leaver signal has no context-map row, and precondition 1 rests on it (entry, open question 4).

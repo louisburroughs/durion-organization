@@ -62,12 +62,14 @@ Feature: Profit share allocation
     Then the correction is sent only once the Product Team agrees the changed split by consensus
     And until then the agreed split stays as it is
 
-  # Decisions: Human Resources 13 (Management); Team Management 2 (Technical)
+  # Decisions: Human Resources 13 (Management); Team Management 2 (Technical); escalation path E-0 to E-3
+  # (open-register-3/REVISIT.md, The Board, 10 December 2026)
   Scenario: Nothing goes toward Bonus payout while the team's consensus on the split fails
     Given the Product Team has not reached consensus on the split for the period
     When the team's bonus allocations are looked for
     Then nothing is sent toward Bonus payout for the period
-    And the matter follows the common route of consensus facilitation, then escalation to Governance, which returns it to the team
+    And the matter follows the common route: Business Support's mediation, then the Consensus facilitator sends it to the Management Team for a decision
+    And the Management Team's decision binds the team
 
   # Decision: Management other 18
   Scenario: A member with a stake particular to them stands aside

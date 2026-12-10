@@ -205,7 +205,7 @@ operations:
     open_note: "Contract open questions 4 and 6: what happens to a held bonus portion, and who is covered on a membership change within a period. Settled (Finance 1 and 4): allocations follow by rule and are kept in Profit participation allocation's own record."
 
   - id: "pt:operation/bonus-structure-design/hand-over-bonus-allocations"
-    purpose: "Sends the bonus allocations, a correction to them, or \"nothing allocated\", to Payroll & benefits to be paid."
+    purpose: "Sends the bonus allocations, a correction or revision of them, or \"nothing allocated\", to Payroll & benefits to be paid."
     kind: command
     when_to_use: >-
       Use it at stage 4, once the allocations have been worked out from the
@@ -238,7 +238,7 @@ operations:
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [4, 5]
-    guarantees: [6, 7, 8, 11]
+    guarantees: [6, 7, 8, 11, 12]
     errors:
       - "pt.not-ready.bonus-structure-not-agreed"
       - "pt.not-ready.bonus-portion-not-agreed"
@@ -251,7 +251,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 7 and the cross-domain contract's questions 2 and 3: the period and the date by which allocations must arrive are not recorded. Settled (Finance 3 and 4): only a failing item comes back, with reasons; nil is reported as nothing allocated."
+    open_note: "Contract open question 7 and the cross-domain contract's questions 2 and 3: the period and the date by which allocations must arrive are not recorded. Settled (Finance 3 and 4): only a failing item comes back, with reasons; nil is reported as nothing allocated. Settled (third open register, pt3-049; P-47): an allocation already in a pay run is never edited; a revision goes as a new record naming the allocation it corrects, agreed by consensus; an increase is paid in the next run; a decrease is recorded as difference not recovered (contract guarantee 12)."
 
 events:
   - id: "pt:event/bonus-structure-design/bonus-allocations-agreed"

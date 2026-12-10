@@ -95,25 +95,27 @@ operations:
     open_note: "Contract open questions 2, 5 and 6: the plan at a product's end, what an assessment tests, and planning before the provider is a team vendor. Settled for this operation (contract open question 4, narrowed in open register 2, confirmation 16): its inputs from SRE and Product engineering travel on drawn rows, so pt.undecided.vendor-exit-handover-not-agreed is no longer raised here; read-vendor-exit-plan keeps it for readers outside the subdomain."
 
   - id: "pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan"
-    purpose: "Approve the drafted assessment and plan so that they stand for the team vendor."
+    purpose: "Record that the team has agreed the drafted assessment and plan by consensus, so that they stand for the team vendor."
     kind: command
     when_to_use: >-
-      Use it when the accountable role has checked the drafted assessment and
-      plan and accepts the risks they leave.
+      Use it when the Product Team has reached consensus on the drafted
+      assessment and plan and the risks they leave (R-37).
     when_not_to_use: >-
-      Never called by an AI agent. It approves the plan only: it ends no
-      contract, gives no notice, signs nothing and commits no spend.
+      Never called by an AI agent, and never on the Team purchasing
+      coordinator's say alone, a vote or a tie-breaker. It approves the plan
+      only: it ends no contract, gives no notice, signs nothing and commits no
+      spend.
     inputs:
       - fact: "The drafted assessment and plan"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
         note: ""
-      - fact: "That the accountable role approves the drafted plan"
-        from: "pt:role/team-purchasing-coordinator"
+      - fact: "That the Product Team has agreed the drafted plan by consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "The accountable role approves, not the team's consensus (steward survey, Finance 15 with Finance 7)."
+        note: "The team approves the exit plan by consensus (third open register, R-37, The Board, 10 December 2026), replacing the accountable role's approval under Finance 15 with Finance 7; recorded by the Consensus facilitator (R-34)."
     outputs:
       - fact: "The vendor dependency assessment and the vendor exit plan, and that the plan was approved"
         to: "pt:subdomain/purchasing-outside-services"
@@ -122,26 +124,28 @@ operations:
     guarantees: [1, 4, 5, 6]
     errors:
       - "pt.not-found.vendor-exit-plan-not-found"
+      - "pt.declined.consensus-not-reached"
     permission: "pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan"
     callers:
       roles:
+        - "pt:role/consensus-facilitator"
         - "pt:role/team-purchasing-coordinator"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/team-purchasing-coordinator"
+      approver: "The Product Team, by consensus, recorded by the Consensus facilitator (R-37, R-34)"
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
-    open: false
-    open_note: ""
+    open: true
+    open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. This collides with Finance 15 with Finance 7 and is listed for The Board's confirmation. The graph's accountable role and the specification's scenarios are not yet changed."
 
   - id: "pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan"
     purpose: "Decline the drafted plan so that it does not stand."
     kind: command
     when_to_use: >-
-      Use it when the drafted assessment or plan is wrong or leaves a risk the
-      accountable role does not accept.
+      Use it when the team, by consensus, finds the drafted assessment or plan
+      wrong or does not accept a risk it leaves (R-37).
     when_not_to_use: >-
       Never called by an AI agent. It does not end a vendor relationship or a
       contract.
@@ -151,11 +155,11 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That the accountable role declines the drafted plan"
-        from: "pt:role/team-purchasing-coordinator"
+      - fact: "That the Product Team has declined the drafted plan by consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: ""
+        note: "R-37 (third open register): the exit plan is the team's by consensus."
     outputs:
       - fact: "That the draft does not stand and no risk is recorded as accepted"
         to: "pt:subdomain/purchasing-outside-services"
@@ -168,12 +172,13 @@ operations:
     permission: "pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan"
     callers:
       roles:
+        - "pt:role/consensus-facilitator"
         - "pt:role/team-purchasing-coordinator"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/team-purchasing-coordinator"
+      approver: "The Product Team, by consensus, recorded by the Consensus facilitator (R-37, R-34)"
       moment: before_effect
       what_is_approved: "That the drafted plan is declined and does not stand."
     open: false

@@ -71,7 +71,7 @@ It promises nothing about which accessibility standard binds in law, a record of
 
 ## Error behaviour
 
-`pt.not-found.published-language-entry-not-found`, `pt.not-ready.entry-not-approved-for-publishing`, `pt.undecided.publication-outside-the-team` and `pt.undecided.launch-readiness-handover-not-agreed` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows.
+`pt.not-found.published-language-entry-not-found`, `pt.not-ready.entry-not-approved-for-publishing` and `pt.undecided.publication-outside-the-team` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows. Retired from this contract (open register 3, pt3-046 code 71, 10 December 2026): `pt.undecided.launch-readiness-handover-not-agreed`, with no replacement: the context-map row "Marketing → Customer onboarding & education: Launch readiness request; the area's explicit confirmation back" (Go-to-Market 10) carries a launch request.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -85,8 +85,7 @@ It promises nothing about which accessibility standard binds in law, a record of
 | Training on a customer's setup is to be given and the customer has not accepted the setup (precondition 4) | `pt.not-ready.setup-not-accepted` | No training on the setup is given (guarantee 5) | Waits for the customer's sign-off in Customer onboarding |
 | Course material is to be approved and has not passed the accessibility check (precondition 5) | `pt.not-ready.help-content-accessibility-not-checked` | It is not approved and not released to customers (guarantee 6) | Checks it against Accessibility design and the Technical Team's accessibility practice guidance (open register, pt-108; the code, defined for help content, is widened in meaning to training material). `pt.undecided.training-accessibility-check` is no longer used here |
 | The customer's users who attend are to be recorded | `pt.undecided.training-attendance-record` | No attendee is recorded on an assumed rule | Stops and raises the open question (entry, open question 2) |
-| Training is to be arranged with or delivered to customers and no context-map row or channel is recorded | `pt.undecided.training-route-to-customers` | Nothing is delivered on an unrecorded route | Stops and raises the open question (entry, open question 3) |
-| A request for training is received from Product launch coordination | `pt.undecided.launch-readiness-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 8) |
+| Training is to be arranged with or delivered to customers and no context-map row or channel is recorded | `pt.undecided.training-route-to-customers` (kept until the row "Customers ⇄ Customer onboarding & education: training arranged with and delivered to customers" is drawn, then retired; open register 3, pt3-046 code 90) | Nothing is delivered on an unrecorded route | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -121,4 +120,4 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 5. Whether training must be covered by the customer's agreed terms.
 6. The boundary with Help content currency for revising training.
 7. Settled (Customer Experience 2; open register, pt-079): training follows acceptance; in `pt:journey/account-expansion` setup is stage 4, the change of the subscription stage 5 and training stage 6.
-8. A request for training from Product launch coordination; no context-map row. Needs agreement from `pt-go-to-market`.
+8. Settled (open register 3, pt3-046 code 71): a launch request reaches Customer onboarding & education on the row "Marketing → Customer onboarding & education" (Go-to-Market 10), with the confirmation back. No cross-domain contract or event is written for that row.

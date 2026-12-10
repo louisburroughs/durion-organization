@@ -12,7 +12,9 @@
 #          carried through 10 December 2026, open-register-2/CONFIRMATIONS.md point 16): for every matter, direct
 #          discussion and consensus facilitation come before escalation, and any member may escalate once
 #          facilitation has failed; no scenario here depends on criteria for a "persistent deadlock".
-#          A team that still cannot agree after an escalation returns the matter sends it to The Board (tech-066).
+#          The Board, E-0 to E-3 (third open register, 10 December 2026; supersedes tech-066 here): after Business
+#          Support's mediation the Management Team decides; its decision binds the team except on a hiring decision,
+#          where it is direction; a team never sends a matter to The Board.
 # Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-024):
 #          a revised draft budget never opens the vacancy in the journey that gave "does not fit"; "fits" comes only in
 #          a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.

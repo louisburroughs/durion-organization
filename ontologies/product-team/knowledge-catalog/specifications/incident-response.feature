@@ -5,8 +5,9 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; bss:catalog/policy/security-incidents-coordinated-below-declared-emergency; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; mgmt:catalog/contract/emergency-declaration-and-coordination; pt:catalog/contract/on-call-and-operating-procedures; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1, 2)
 # Roles are candidates from the graphs. No severity levels, response times or classification are stated because none is recorded.
 # Not specified because undecided: how an incident is classified; the criteria for passing an incident on for referral;
-#          which side decides containment that takes the product offline; what the team does while a declaration is awaited;
-#          how incident status reaches customers.
+#          what the team does while a declaration is awaited; how incident status reaches customers.
+# Containment that takes the product offline is settled (third open register, conflict A5 / pt3-047 containment-decision-side, option (a),
+#          confirmed by The Board, 10 December 2026); its scenarios below are draft.
 Feature: Incident response
   Detecting, handling and resolving the product's own incidents, working with
   security operations where security is involved, and passing on for referral an
@@ -54,6 +55,31 @@ Feature: Incident response
     When the decision reaches the team
     Then it reaches the Incident coordinator through Consensus decisions & escalation
     And it prevails over the team's own incident handling
+
+  # Third open register, pt3-037 (10 December 2026): the closure event reaches the team; mgmt3-067 (P-23): a binding
+  # emergency decision lapses at closure, except irreversible outside commitments and the emergency records.
+  Scenario: Binding decisions stop prevailing once the emergency is closed
+    Given a declared emergency's binding decisions have prevailed over the team's incident handling
+    When the closure of the emergency reaches the Incident coordinator through Consensus decisions & escalation
+    Then the binding decisions no longer prevail over the Incident coordinator's own decisions
+    And anything that was irreversible is not undone
+
+  # Third open register, conflict A5 / pt3-047 containment-decision-side, option (a), confirmed by The Board, 10 December 2026.
+  Scenario: The team contains a suspected security incident at once and tells security operations in the same step
+    Given an incident suggests that the product's security may be compromised
+    And harm is happening now
+    When the Incident coordinator contains it, including by taking the product offline
+    Then Security operations & incident response is told in the same step
+    And the team does not wait for Security operations before acting to stop the harm
+    And the evidence is kept and no logs are wiped
+
+  # Third open register, conflict A5 / pt3-047 containment-decision-side, option (a), confirmed by The Board, 10 December 2026.
+  Scenario: Once security operations takes part, containment and recovery are its decisions, carried out jointly
+    Given Security operations & incident response is taking part in a security incident in the product
+    When a containment or recovery decision is needed, including bringing the product back online
+    Then the Security incident responder decides it
+    And it is carried out jointly with the team in its product
+    And a team that disagrees uses Security incident escalation while the decision stands
 
   # Decisions from review, "What is reserved to the Management Team in an emergency?";
   # mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk, point 3; graph description.

@@ -55,10 +55,11 @@ Settled by a recorded rule or decision:
 - Negotiation may go on while the prospect's trade-screening match is pending; the result is a condition of signing and of activation, not of agreeing terms. A blocked result closes the opportunity, and the negotiation with it (steward survey, Go-to-Market 2).
 - A negotiated expansion is one request with any renewal, and its setup is agreed before the subscription changes; a self-service upgrade within the plan's rules is not negotiated and goes straight to Subscription order handling (Go-to-Market 15).
 - Discounts: the team agrees each plan's prices and the discount range a role may grant by consensus; the Account executive grants a discount inside that range; a discount outside it, or any other term outside the set plans and prices, needs the team's consensus; a price beyond the Management Team's pricing limit goes to Governance as a request (steward survey, Legal 10).
+- A negotiated discount counts as price against the team pricing limit; a non-price term counts against the delegated signature limit. The Account executive may agree alone only terms within the agreed plans and a discount range the team set by consensus (third open register P-63, pt3-067; policy content set by The Board, 10 December 2026, draft).
 
 Not settled; each is an open question:
 
-- A discount or non-standard term: whether it counts against the team pricing limit is not defined, and the limits have no values (journey gap, *Winning a customer*, stage 3). What the Account executive may grant alone is settled (Legal 10).
+- The limits are not yet set by Governance and published by Business Support (The Board gave their form in P-31: a discount up to 20% off the published price; journey gap, *Winning a customer*, stage 3).
 - The customer withdraws, or the two sides do not agree.
 
 ## Rules it depends on
@@ -82,7 +83,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether a negotiated discount or a non-standard term counts against the team pricing limit. The limits have no values (domain map, open question 1). Settled (steward survey, Legal 10): what the Account executive may agree without the team's consensus is a discount inside the range the team agreed.
+1. Settled (third open register P-63, The Board, 10 December 2026): a negotiated discount counts as price against the team pricing limit, a non-standard non-price term against the signature limit. Still open: the limits are not yet set and published (domain map, open question 1; form in P-31). Settled (steward survey, Legal 10): what the Account executive may agree without the team's consensus is a discount inside the range the team agreed.
 2. The order of negotiation and drafting: the Product Team journey negotiates (stage 3) before the draft (stage 4); the Business Support journey drafts (stage 4) before negotiation (stage 5).
 3. Settled (steward survey, Go-to-Market 2): a trade-screening result is not a condition of agreeing terms; it is a condition of signing and of activation, and a blocked result closes the opportunity.
 4. Which terms are "commercial" (the team's to agree) and which are legal terms on which Business Support's position is needed; whether the team may agree a term against a position it was given.

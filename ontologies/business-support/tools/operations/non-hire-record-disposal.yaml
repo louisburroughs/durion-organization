@@ -68,7 +68,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "The period is not set."
+        note: "2 years from the end of the hiring (The Board, third open register P-18; draft)."
       - fact: "Legal hold"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -79,12 +79,11 @@ operations:
         to: "bss:role/candidate-screener"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
     errors:
       - "bss.not-ready.retention-period-not-passed"
       - "bss.declined.records-under-legal-hold"
       - "bss.not-found.no-non-hire-records-held"
-      - "bss.undecided.candidate-record-retention-period"
     permission: "bss:permission/non-hire-record-disposal/check-disposal-due"
     callers:
       roles:

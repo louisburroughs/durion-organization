@@ -42,19 +42,18 @@ operations:
         required: always
         note: "Open: no limit value is defined."
       - fact: "The measure of the contract against the limit"
-        from: "open"
+        from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
-        required: open
-        note: "Open: what about the contract is compared with the limit."
+        required: always
+        note: "Total value over the committed term after discounts, and whether any term lies outside the published standard terms, which sends the contract higher whatever its value (third open register P-62; contract guarantee 8)."
     outputs:
       - fact: "The route"
         to: "pt:role/account-executive"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1]
+    guarantees: [1, 8]
     errors:
       - "bss.undecided.delegated-limit-values"
-      - "pt.undecided.contract-measure-against-signature-limit"
       - "pt.not-ready.terms-not-agreed-with-customer"
     permission: "pt:permission/contract-signature-routing/check-contract-against-signature-limit"
     callers:
@@ -64,7 +63,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The limit has no value and its measure is not recorded (contract open question 4). Settled (conflict 10): the one check is Business Support's Signature routing; this operation calls it and checks nothing itself."
+    open_note: "The limit is not yet set or published (contract open question 4). Settled (third open register P-62): the measure is the total value over the committed term after discounts, with non-standard terms going higher whatever the value. Settled (conflict 10): the one check is Business Support's Signature routing; this operation calls it and checks nothing itself."
 
   - id: "pt:operation/contract-signature-routing/request-delegated-signature"
     purpose: "Pass a customer contract that is within the limit on for signature by a Contract support role on Governance's list of delegated signatories."

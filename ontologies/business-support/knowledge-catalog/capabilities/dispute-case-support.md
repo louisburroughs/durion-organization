@@ -40,7 +40,7 @@ Candidate, from the graph: **AI-assisted**, **third-party**. "Legal analysis for
 
 - "Disputes & claims opens a dispute or claim, or a team refers a customer dispute" (`bss:journey/dispute-case-support`, trigger).
 - A question about what a contract obliges becomes a dispute: it passes whole to Disputes & claims, and Contract support's work on it continues only here, as dispute case support (decided 7 December 2026, Legal 7).
-- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator. Which role is named at stage 6 is parked as a role question (Legal 7, modified).
+- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator. *Answered by The Board (R-07, bss3-075, third open register, 10 December 2026):* Legal's role at stage 6 is the Regulatory advisor, who owns this capability; the Contract counsel contributes only where the claim concerns a contract. The graph change at stage 6 is the Management Team's (listed for its steward).
 
 ## Ends when
 

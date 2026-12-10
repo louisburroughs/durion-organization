@@ -17,7 +17,7 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside
 # service cannot deliver; a named record of who completed training a law requires (an employer's record,
-# not kept here; which states require it is evidence still needed); how the advertising and consent constraints reach Marketing methods & training; which US
+# not kept here; which states require it is evidence still needed); which US
 # states are involved. See Open questions in capabilities/legal-awareness-training.md.
 Feature: Legal awareness training
   Teams are taught the legal constraints that recur in their work, so they recognise them before asking for

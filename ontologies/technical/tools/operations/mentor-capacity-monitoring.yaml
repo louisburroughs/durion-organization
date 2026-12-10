@@ -69,7 +69,7 @@ operations:
         from: "tech:team"
         personal_data: false
         required: always
-        note: "The team sets the measure (Talent Development 6); no value is recorded (contract precondition 3)."
+        note: "The team sets the measure (Talent Development 6); set by P-81 (third open register, draft): a mentor within 4 weeks for every developing member, no mentor guiding more than 3, persistent if missed at two quarterly checks in a row (contract precondition 3)."
     outputs:
       - fact: "The result of the comparison"
         to: "tech:role/talent-pathway-steward"
@@ -86,7 +86,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The team sets the measure (Talent Development 6) but has set none, so the check stops on tech.undecided.mentor-sufficiency-not-defined until it does (contract open question 2). When the comparison is made is open (open question 5)."
+    open_note: "The measure is set (Talent Development 6; P-81). Who counts as an experienced mentor and as a person in development is open, and the check stops on tech.undecided.mentor-sufficiency-not-defined where that cannot be told (contract open question 2). Persistence is judged at quarterly checks; whether the comparison also runs between them is open (open question 5)."
 
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-shortfall"
     purpose: "Record a mentor shortfall the comparison shows and raise it to where the staffing need is worked out; where it persists against the team's measure, state so for reporting."
@@ -133,7 +133,7 @@ events: []
 
 open_questions:
   - "No cross-domain contract exists for a raised shortfall (no context-map row between Mentoring & skill growth and Membership & hiring), so no event is defined; the shortfall is named as an output fact only."
-  - "The deterministic mode rests on 'a set threshold' (graph mode reason). The team sets it, including when a shortfall persists (Talent Development 6); none is set, and nothing here supplies an operation to record it, since where the measure is recorded is not stated."
+  - "The deterministic mode rests on 'a set threshold' (graph mode reason). The team sets it, including when a shortfall persists (Talent Development 6); its value is P-81 (third open register, 10 December 2026, draft): a mentor within 4 weeks, no more than 3 members per mentor, persistent if missed at two quarterly checks in a row. Nothing here supplies an operation to record it, since where the measure is recorded is not stated."
   - "No operation withdraws or closes a raised shortfall; what closes one is not recorded."
   - "The Membership coordinator is not a caller: the shortfall reaches that role as an output. Whether that role may also read the result of the comparison (as the placement journey's stage 2 suggests) is not decided."
   - "Mentor load and availability and the people in development are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

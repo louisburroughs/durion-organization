@@ -36,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The limits themselves have not yet been agreed (Open questions, 2).
+Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The Board set the limits on 10 December 2026 (P-76, tech3-059): with no person present, AI may apply security patches and minor updates, rebuild a sandbox from its recorded definition and retire a sandbox idle for 30 days with nothing linked, all within a monthly spending cap, and a person reviews afterwards. No figure for the cap is decided (Open questions, 2).
 
 ## Starts when
 

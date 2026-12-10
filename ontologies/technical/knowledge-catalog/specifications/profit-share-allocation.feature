@@ -36,7 +36,7 @@ Feature: Profit-share allocation
     And nothing is passed on to be paid
     And no vote or tie-breaker settles the allocation
 
-  Scenario: An allocation the team cannot agree goes to facilitation, then Governance, and returns to the team
+  Scenario: An allocation the team cannot agree goes to facilitation, then the Management Team
     Given the team's members cannot reach consensus on the allocation
     When the matter is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision

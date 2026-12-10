@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-26, P-47, P-58, P-59)
 ---
 
 # The team sets its own bonus structure, within corporate rules
@@ -40,7 +41,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 
 - Consensus, never voting: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md).
 - Published roles and base pay: [`../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), point 6: base pay stays the published rate for the role, and team members can add to their earnings through profit sharing.
-- The corporate rules themselves, set in Governance (Finance 3). Their content is not recorded anywhere in the repository: no catalog entry, domain map or RAG document says what a bonus structure must stay within (open question 1).
+- The corporate rules themselves, set in Governance (Finance 3). Their content was decided by The Board on 10 December 2026 (third open register, P-58; draft) but is not yet in Governance's catalog entry: a bonus is paid only from the team's allocated bonus share; the structure and the per-member split are set by consensus; current members and leavers are covered pro rata; bonuses are paid through Payroll with withholding; the structure is published before the period; nothing is recovered except as decided (P-47: until the law is known, a paid bonus is never recovered); nothing is promised for a future period. The rules are reviewed yearly (P-26). Payroll counts every corporate bonus toward overtime for hourly staff (P-59; US federal).
 
 ## Governs
 
@@ -48,7 +49,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 
 ## Open questions
 
-1. What the corporate bonus rules contain (policy content; kept open, register row pt2-064). Governance sets them (Finance 3) in the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (pt-050). Decided 10 December 2026 (pt2-025, Board answer 6): stage 1 of `pt:journey/bonus-structure-and-payout` reads them there, "Reading of the corporate bonus rules", and no longer from Role and pay frameworks, which sets roles and base pay only; the team designs its bonus structure within the corporate rules.
+1. What the corporate bonus rules contain: decided by The Board (third open register, P-58, 10 December 2026; draft), listed under "Depends on rules held elsewhere"; still to be written into Governance's own catalog entry. P-58's "per-member split by consensus" reads differently from point 4 here (allocations follow by rule from the structure, Finance 1), and "leavers pro rata" from Payroll's check of facts (Finance 3); both are listed for The Board's confirmation. Governance sets them (Finance 3) in the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (pt-050). Decided 10 December 2026 (pt2-025, Board answer 6): stage 1 of `pt:journey/bonus-structure-and-payout` reads them there, "Reading of the corporate bonus rules", and no longer from Role and pay frameworks, which sets roles and base pay only; the team designs its bonus structure within the corporate rules.
 2. Whether a person who is not a member (an adviser from Business Support, for example) may contribute without taking part in the decision. Only members take part (Finance 1).
 3. Whether this entry is an `application-policy` or, once the corporate rules are set as parameters, a `configurable-policy`.
 

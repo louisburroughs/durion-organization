@@ -46,6 +46,7 @@ The team that asked has been told what the licence terms of the component allow 
 
 Settled by a recorded source:
 
+- **The advice is an optional input before shipping, never a gate** (third open register, pt3-047 `licence-advice-before-shipping`, 10 December 2026). A Product Team may ship a component with no licence advice; its shipped-component inventory then marks "no licence advice on record", and the licence stays a legal obligation either way. The guarantee sits in the Product Team's file.
 - **The advice is not an approval and not a refusal.** The Business Support Team enables rather than gates (context map, design principles; `CLAUDE.md`, context-map design rules). Whether to build or buy a technical component sits in the Technical Team's Component sourcing (build or buy) (`tech:capability/build-or-buy-evaluation`); whether to buy for the product sits with the Product Team (`pt:capability/product-purchasing`).
 - **The judgement is the outside service's.** Business Support does not give the legal judgement itself ([policy](../policies/legal-advice-from-third-party-expert-service.md)). Where the service has given no advice, none is given in its place.
 - **This capability keeps no record of what a product ships.** Each Product Team records the third-party and open-source components its product ships, using tooling from the Technical Team; the Technical Team keeps a register of what it has recommended and who adopted it (Product Team, Technical and Management domain maps, Decisions from review).

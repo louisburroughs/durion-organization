@@ -45,22 +45,22 @@ operations:
         personal_data: false
         required: conditional
         note: "To build or test the corrected version."
-      - fact: "Incident data to reproduce the fault"
-        from: "open"
+      - fact: "Data to reproduce the fault"
+        from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
-        required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used (contract open question 9)."
+        required: conditional
+        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data from the incident (P-78, third open register; contract guarantee 11)."
     outputs:
       - fact: "The drafted fault notice, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 11]
     errors:
       - "tech.declined.fault-notice-only-for-recommended-agent-tooling"
       - "tech.not-ready.agent-tooling-fault-not-stated"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
       - "tech.undecided.agent-incident-findings-route"
       - "tech.undecided.agent-tooling-notice-without-corrected-version"
       - "tech.declined.vulnerability-handling-sits-in-security-operations"
@@ -77,7 +77,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the fault is confirmed and the warning and corrected version may go to the adopting teams."
     open: true
-    open_note: "Contract open questions 1, 5 and 9: the route of incident findings, when a withdrawal comes instead of a correction, and which incident data Business Support's policy lets into a sandbox (none that is customer or personal data otherwise: AI & Agent Engineering 12). Settled: the warning may go before a corrected version exists (AI & Agent Engineering 2)."
+    open_note: "Contract open questions 1 and 5: the route of incident findings, and when a withdrawal comes instead of a correction. Settled: the warning may go before a corrected version exists (AI & Agent Engineering 2); only synthetic or made-up data and the Technical Team's own test accounts go into the sandbox (P-78, third open register)."
 
   - id: "tech:operation/agent-tooling-fault-notification/approve-agent-tooling-fault-notice"
     purpose: "Confirm the fault and approve the warning and corrected version, so that they are sent to every adopting team the register shows."
@@ -135,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "The confirmation of the fault and the warning and corrected version sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 3, 4, 5 and 6: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2); a security-relevant finding goes once to Business Support's Vulnerability tracking (Experimentation & Innovation 5; its context-map row is not yet drawn)."
+    open_note: "Contract open questions 3, 4, 5 and 6: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2); a security-relevant finding goes once to Business Support's Vulnerability tracking (Experimentation & Innovation 5), as an emitted event on a proposed cross-domain contract (tech3-039), when it meets a test of P-14 (third open register: data or secrets exposed, action beyond permissions, a control bypassed, a published CVE; when in doubt, sent)."
 
   - id: "tech:operation/agent-tooling-fault-notification/decline-agent-tooling-fault-notice"
     purpose: "Record that the fault is not confirmed, or that the drafted warning or corrected version is not accepted, so that nothing is sent."
@@ -242,8 +242,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/agent-tooling-fault-notification/security-relevant-finding-referred"
+    direction: emits
+    fact: "That a confirmed fault in recommended agent tooling has a security effect, what it is and which tooling and version it affects; no personal data"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-security-operations-incident-response-security-relevant-finding"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "tech:operation/agent-tooling-fault-notification/approve-agent-tooling-fault-notice"
+
 open_questions:
-  - "No event is emitted: no cross-domain contract carries the fault notice to a Product Team or the corrected version to Packaging & dissemination."
+  - "Only the security-relevant finding is an event (tech3-039): no cross-domain contract carries the fault notice to a Product Team or the corrected version to Packaging & dissemination."
   - "No operation applies a correction: each adopting team applies it in its own product."
   - "Whether stage 4 hands the fault to tech:journey/agent-tooling-fault-correction is open (contract open question 2)."
-  - "No review of the personal-data flags by Data Management & Security has been done; incident data is open."
+  - "No review of the personal-data flags by Data Management & Security has been done; data in the sandbox is synthetic only (P-78)."

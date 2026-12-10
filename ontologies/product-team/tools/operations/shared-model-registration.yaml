@@ -255,8 +255,9 @@ operations:
       Use it when a change to a model this team governs is put forward by the team, an adopting team or
       the Technical Team.
     when_not_to_use: >-
-      Never for a model another team governs: put the change to that team. It does not tell adopting
-      teams of the change; that sits with the Technical Team's registry.
+      Never for a model another team governs: put the change to that team. It does not itself send the
+      notice to adopting teams: the notice goes through the Technical Team's registry before the new
+      version is published, and adopters' comments are advice, never an approval (contract guarantee 9).
     inputs:
       - fact: "A proposed change to a model the team governs"
         from: "open"
@@ -268,11 +269,10 @@ operations:
         to: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
     preconditions: [4]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 9]
     errors:
       - "pt.not-permitted.shared-model-changed-only-by-governing-team"
       - "pt.not-ready.shared-model-proposal-not-approved"
-      - "pt.undecided.reusers-consultation-before-change"
       - "pt.undecided.shared-model-versioning-convention"
     permission: "pt:permission/shared-model-registration/record-model-change-decision"
     callers:
@@ -286,7 +286,7 @@ operations:
       moment: before_effect
       what_is_approved: "Whether the model changes, and its new version."
     open: true
-    open_note: "How reusing teams are consulted before a change, and the versioning convention, are not defined (contract open questions 2 and 5)."
+    open_note: "Decided 10 December 2026 (third open register, pt3-043.9): adopters are notified through the registry before a new version; comments are advice (contract guarantee 9). Still open: the versioning convention (contract open question 5, kept by pt3-043.11)."
 
   - id: "pt:operation/shared-model-registration/record-reuse-authorization"
     purpose: "Record the governing team's authorization, or refusal, of reuse of a model it governs by another Durion product."

@@ -25,15 +25,15 @@ operations:
     purpose: "Find and draft the answer to a due diligence request from the information supplied, and put it to the accountable role holder."
     kind: command
     when_to_use: >-
-      Use it when a prospective investor has made a due diligence request and the
-      subdomains that hold the information have supplied it. The request is taken in as an
-      input fact; making it is not a call that anyone here approves.
+      Use it when a prospective investor has made a due diligence request, or Strategy has
+      passed on a counterparty's due diligence request on Durion, and the subdomains that hold
+      the information have supplied it. The request is taken in as an input fact; making it is
+      not a call that anyone here approves.
     when_not_to_use: >-
       Do not use it to release anything: a drafted answer leaves nothing. Do not use it for
-      diligence Durion performs on a counterparty, which Strategy leads with this capability's
-      support (Strategy & Governance 9) and for which no operation is designed yet, or to
-      negotiate terms. For a request from the
-      other party to a company-level transaction it stops, because that is not decided.
+      diligence Durion performs on a counterparty (use hand-over-counterparty-financial-findings),
+      or to negotiate terms. A counterparty's request is taken only through Strategy, never
+      straight from the counterparty (third open register, mgmt3-055).
     inputs:
       - fact: "The due diligence request"
         from: "external party: prospective investors"
@@ -55,20 +55,20 @@ operations:
         personal_data: false
         required: open
         note: "Open: no context-map row carries them from Governance to New investor relations."
-      - fact: "The request to support a company-level transaction"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: whether a counterparty's diligence is covered, and by which link the lead asks."
+      - fact: "A counterparty's due diligence request on Durion"
+        from: "mgmt:subdomain/strategy"
+        personal_data: true
+        required: conditional
+        note: "When the counterparty to a company-level transaction or product sale asks; it stays behind Strategy's anti-corruption layer (mgmt3-055). Row 167 is to be widened for this direction."
     outputs:
       - fact: "The drafted answer, for approval"
         to: "mgmt:role/investor-relations-officer"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "mgmt.not-found.due-diligence-information-not-held"
-      - "mgmt.undecided.due-diligence-for-transaction-counterparty"
+      - "mgmt.not-permitted.counterparty-contact-outside-strategy"
       - "mgmt.undecided.personal-data-in-due-diligence"
       - "mgmt.undecided.disclosure-clearance-for-due-diligence"
     permission: "mgmt:permission/due-diligence-support/propose-due-diligence-answer"
@@ -85,7 +85,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted answer goes forward for release approval; nothing leaves the company on this step."
     open: true
-    open_note: "Whether a counterparty's diligence in a company-level transaction is covered, and whether personal data may be in an answer, are open (contract open questions 1 and 4)."
+    open_note: "Settled (third open register, mgmt3-055): a counterparty's diligence on Durion is covered here, through Strategy. Whether personal data may be in an answer is open (contract open question 4)."
 
   - id: "mgmt:operation/due-diligence-support/approve-due-diligence-release"
     purpose: "Approve the release of a drafted answer that holds only information cleared for release."
@@ -187,14 +187,18 @@ operations:
       - fact: "The answer released"
         to: "external party: prospective investors"
         personal_data: true
+      - fact: "The answer released, for the counterparty"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
       - fact: "What was released, in the investor record"
         to: "mgmt:subdomain/new-investor-relations"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "mgmt.not-ready.due-diligence-release-not-approved"
       - "mgmt.not-ready.disclosure-gate-not-passed"
+      - "mgmt.not-permitted.counterparty-contact-outside-strategy"
       - "mgmt.withdrawn.due-diligence-request-withdrawn"
     permission: "mgmt:permission/due-diligence-support/issue-due-diligence-answer"
     callers:
@@ -208,9 +212,58 @@ operations:
       moment: before_effect
       what_is_approved: "The release approved in approve-due-diligence-release; nothing more is released than was approved."
     open: true
-    open_note: "Whether what was released is kept on record, and where, is Proposed shape only (contract open question 5). What happens to released information when a request is withdrawn is open."
+    open_note: "A prospective investor's answer goes to the investor; a counterparty's answer goes to Strategy, which deals with the counterparty (mgmt3-055). Whether what was released is kept on record, and where, is Proposed shape only (contract open question 5). What happens to released information when a request is withdrawn is open."
+
+  - id: "mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings"
+    purpose: "Draft the financial side of diligence Durion performs on a counterparty and hand the approved findings to Strategy."
+    kind: command
+    when_to_use: >-
+      Use it when Strategy has asked, on row 167, for support with diligence on the counterparty
+      to a company-level transaction or product sale, and the information the financial questions
+      need has been gathered. AI may draft the findings; the accountable role holder approves
+      them before they leave.
+    when_not_to_use: >-
+      It decides nothing about the transaction and agrees no term. It does not contact the
+      counterparty: the counterparty stays behind Strategy's anti-corruption layer. It does no
+      sanctions or export screening of the counterparty, which is done in Compliance.
+    inputs:
+      - fact: "The request for financial diligence on a counterparty"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+        note: "The counterparty, the transaction or product sale, the financial questions, and when (Q-088). Open where the counterparty is a person."
+      - fact: "Financial statements and accounting records"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the financial questions need Durion's own figures for comparison."
+    outputs:
+      - fact: "Financial diligence findings on the counterparty"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5, 7]
+    errors:
+      - "mgmt.not-ready.due-diligence-release-not-approved"
+      - "mgmt.not-permitted.counterparty-contact-outside-strategy"
+    permission: "mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That these financial findings on the counterparty go to Strategy as drafted."
+    open: true
+    open_note: "Added by the third open register (mgmt3-055, 10 December 2026; Q-088). Row 167 has no cross-domain contract, so no event is defined; the request side is Strategy's to write. Where the counterparty is a person, the personal-data flags are to be reviewed by Data Management & Security."
 
 open_questions:
-  - "No event is defined: the answer goes to an external party through an anti-corruption layer, and no cross-domain contract carries anything to or from this capability."
+  - "No event is defined: the answer to an investor goes to an external party through an anti-corruption layer, and no cross-domain contract realizes row 167 with Strategy (the counterparty's request in and the cleared answer back; the request for diligence on a counterparty in and the findings back)."
+  - "The permission for hand-over-counterparty-financial-findings is added with scripts/generate_tools.py; mgmt.not-permitted.counterparty-contact-outside-strategy is new and needs adding to errors.md."
   - "No operation records a withdrawal of the request; mgmt.withdrawn.due-diligence-request-withdrawn is listed where it can surface."
   - "The mode's rule puts an approval block on propose-due-diligence-answer and issue-due-diligence-answer as well as on the approval itself; whether one person's approval of the release is enough for all three is for the Technical Team's method and the steward."

@@ -18,8 +18,8 @@
 # - The consensus to open a vacancy (stage 3) comes after the team's own budget check and
 #   can only be taken on a result of "fits". Nobody confirms or approves that result.
 # - A hiring decision without consensus goes to Business Support's consensus facilitation,
-#   then by escalation to the Management Team. The outcome only returns the matter to the
-#   team; no operation here records an escalation's outcome as the team's decision.
+#   then by escalation to the Management Team. Its decision is direction on a hiring decision
+#   (E-2); no operation here records it as the team's decision.
 
 id: "bss:tools/operations/consensus-decision-making"
 status: draft
@@ -157,7 +157,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: no persistent-deadlock criteria are needed, since any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; open question 2), and a team that still cannot reach consensus after an escalation returns the matter sends it to The Board with each member's position (open question 10). Settled on 10 December 2026: the board's answer comes back through Governance, is recorded here as its own outcome kind and binds the team (contract guarantee 9; Q-086 option B; The Board, C-02 A)."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: no persistent-deadlock criteria are needed, since any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open question 2). Settled on 10 December 2026 (The Board, E-0 to E-3): the Management Team decides an escalated matter, its decision is recorded here as its own outcome kind and binds the team except on a hiring decision, and the team sends nothing to The Board (contract guarantee 9; open question 10). The consumes entry for the board's answer (bss3-014, Q-086 B) is not written: E-0 to E-3 supersede it."
 
   - id: "bss:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."
@@ -213,8 +213,8 @@ events:
     operation: "bss:operation/consensus-decision-making/request-team-decision"
 
 open_questions:
-  - "The two consumed events realize the row 'Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support' (open register 2 confirm-apply, Q-051 common ground 1). No event is written for the board's answer coming back (Q-086 option B; no cross-domain contract yet). Every other output stays inside Team Management, where subdomains may share a model. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
+  - "The two consumed events realize the row 'Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support' (open register 2 confirm-apply, Q-051 common ground 1). No board's answer comes to the team (The Board, E-0 and E-3, 10 December 2026, superseding Q-086 option B). No consumes entry is written yet for Coaching & Advice's 'help has ended' event on the own-team facilitation row (bss3-042): the event id and its cross-domain contract are not yet written on the Coaching & Advice side. Every other output stays inside Team Management, where subdomains may share a model. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
   - "A member's position must come from that member, but the graph has no role id for a Business Support Team member as such, so callers.roles cannot express that only the member gives it."
   - "The graph gives ai-assisted as a secondary mode (AI can prepare options and summaries beforehand). Mode human-only closes every operation here to AI agents, so that preparation has no operation; whether it should have one is a mode question for the graph."
   - "Whether record-consensus-outcome and bss:capability/team-decision-log are one recording or two is not settled by the contract; the log is written by another run."
-  - "No operation asks for facilitation of the team's own decision or takes an unresolved issue to the Management Team. For a hiring decision the route is decided (contract guarantee 8: bss:capability/consensus-facilitation first, then escalation, through bss:capability/escalation-to-management-team); those steps belong to those capabilities' own designs. Parked: Business Support facilitating its own disagreement (contract open question 6)."
+  - "No operation asks for facilitation of the team's own decision or takes an unresolved issue to the Management Team. For a hiring decision the route is decided (contract guarantee 8: bss:capability/consensus-facilitation first, then escalation, through bss:capability/escalation-to-management-team); those steps belong to those capabilities' own designs. Settled: Business Support's own disagreement is mediated by a Coaching & Advice member who steps outside the debate (Coaching & Advice 6), then the consensus steward sends it to the Management Team (E-0, E-3)."

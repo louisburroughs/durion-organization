@@ -97,4 +97,4 @@ Edges to capabilities of `bss:journey/member-hiring`.
 4. The journey places this capability at stage 8 only; the record starts at stage 4 (entry, open question 1). The answer would change the journey's stages.
 5. What the record contains, and whether records of the impact of screening by group are kept (entry, open questions 5 and 6).
 6. Which system holds the record (entry, open question 4). Which subdomain holds it is decided: Candidate screening support (People Enablement 2).
-7. How long a record is kept is the retention schedule's question (`bss.undecided.candidate-record-retention-period`, non-hire record disposal): US federal and the states involved, which are not listed; Canada after.
+7. How long a record is kept is the retention schedule's question. For a candidate not hired it is set: 2 years from the end of the hiring, unless a legal hold applies (The Board, third open register P-18; carried out in non-hire record disposal). Whether law requires another period is evidence still owed (bss3-089): US federal can be checked; the states involved are not listed; Canada after.

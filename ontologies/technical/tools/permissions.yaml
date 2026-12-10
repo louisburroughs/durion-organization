@@ -2934,8 +2934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters named in the one register, and Shared services management, that released tooling for a mandatory change is faulty, once a Pipeline tooling engineer approves the warning.
+  described: true
 - id: tech:permission/mandatory-change-tooling/read-tooling-check-result
   capability: tech:capability/mandatory-change-tooling
   kind: query
@@ -3294,8 +3294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record a decision not to adopt a registered model that a team chose to share, with its reason; never recorded as an adoption.
+  described: true
 - id: tech:permission/model-adoption-record/list-recorded-adopters
   capability: tech:capability/model-adoption-record
   kind: query
@@ -3714,8 +3714,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters of released ontology pipeline steps that the steps are faulty, after approval; runs and repairs nothing in a team's pipeline.
+  described: true
 - id: tech:permission/ontology-check-integration/read-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: query

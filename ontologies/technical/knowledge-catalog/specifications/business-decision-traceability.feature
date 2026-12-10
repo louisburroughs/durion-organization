@@ -58,6 +58,14 @@ Feature: Business decision traceability
     And it is not returned to the recording team
     And it may still go to standards marked as unlinked
 
+  # The Board, R-49 (third open register, 10 December 2026).
+  Scenario: The Reference architect writes the "no business decision" reason
+    Given an architecture decision of the Technical Team implements no recorded business decision
+    And the recording team has told the Reference architect why
+    When the decision is marked "no business decision"
+    Then the reason is the one the Reference architect wrote from what the team told it
+    And no AI agent writes the reason
+
   Scenario: A Product Team's architecture decision is not linked here
     Given an architecture decision recorded by a Product Team for its own product
     When it is put forward for linking in Architecture decision practice (ADRs)

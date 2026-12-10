@@ -73,7 +73,6 @@ No rule is recorded for what onboarding must cover, how feedback is to be given,
 - `mgmt:journey/mgmt-new-member-onboarding`, stage 1
 - `tech:journey/new-hire-onboarding-and-assessment`, stage 3
 - `tech:journey/mentor-development`, stage 2
-- `tech:journey/talent-practice-review`, stage 2
 
 ## Specification
 
@@ -92,6 +91,6 @@ No rule is recorded for what onboarding must cover, how feedback is to be given,
 5. Is the training required before a team onboards a member, or offered? No source makes it a condition, and a condition would be an approval gate, which the context-map rules exclude. This entry treats it as offered.
 6. What onboarding must cover and when it has ended are not defined (glossary, "Onboarding (of a new member)"), so the materials have no agreed content to teach. The same holds for feedback: no source states a feedback practice.
 7. A revision that falls while a team's training is under way, or while a team is onboarding a member with the earlier materials: no source says which version applies.
-8. `tech:journey/talent-practice-review`, stage 2, uses this capability for "Collection of member feedback". *Decided 7 December 2026 (People Enablement 6):* the Technical Team collects its own member feedback, so that stage should not use this capability; the graph change is for `tech-talent-development`.
+8. `tech:journey/talent-practice-review`, stage 2, uses this capability for "Collection of member feedback". *Decided 7 December 2026 (People Enablement 6):* the Technical Team collects its own member feedback, so that stage should not use this capability. The Technical graph no longer has that `uses` edge. *Decided 10 December 2026 (third open register, R-48):* no new role at that stage; the Talent pathway steward is accountable, the Capability assessor contributes, and `bss:role/people-practice-trainer` is removed from the stage's roles (a Technical graph change for the Technical steward).
 9. The Management and Technical Teams use this capability in their own journeys, and no context-map row carries people-practice training to either (the Business Support map has the row for Product Teams only; the Management map's Talent acquisition row names "people-practice training ... back", the Business Support map's matching row is "role & pay frameworks", Into Business Support).
 10. What happens when an outside training provider cannot deliver a programme: no source covers it.

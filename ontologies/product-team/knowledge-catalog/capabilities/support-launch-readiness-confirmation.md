@@ -15,6 +15,7 @@ sources:
   - pt:catalog/capability/support-service-design
   - pt:catalog/capability/user-guide-and-help-content-authoring
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51, pt3-046 code 71)
 ---
 
 # Support launch readiness confirmation
@@ -51,10 +52,12 @@ Settled by the decision (open register, pt-109):
 - Launch coordination reaches it only through `pt:journey/release-education-readiness`, not directly.
 - Whether to wait or go without a readiness is the team's decision (Go-to-Market 10); this capability only confirms or reports.
 - The billing setup is a condition of sales readiness, not of this capability.
+- Support's minimum list (open register 3, P-51, The Board, 10 December 2026; draft policy content): help content published, support briefed, known issues listed, escalation route named; teams may add items. Checked here with the three pt-109 checks.
+- The request arrives from, and the confirmation goes back to, Marketing on the context-map row "Marketing → Customer support" (Go-to-Market 10); `pt.undecided.launch-readiness-handover-not-agreed` is retired (open register 3, pt3-046 code 71).
 
 Not settled; each is an open question:
 
-- What "ready" means in full (`pt.undecided.launch-readiness-criteria`; policy content).
+- What "briefed" and "known issues listed" require beyond the minimum list.
 - Realization is left to Component sourcing (mode, provider and accountable role were confirmed by The Board on 9 December 2026, point 17).
 
 ## Rules it depends on
@@ -75,5 +78,5 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What "ready" means in full for support; the three checks are the decided minimum.
-2. Whether the confirmation is recorded on a context-map row to Product launch coordination: the journey's last stage hands the result back (`pt.undecided.launch-readiness-handover-not-agreed`).
+1. Settled as a minimum (open register 3, P-51): the three pt-109 checks plus support briefed, known issues listed and an escalation route named. What the two middle items require is not defined.
+2. Settled (open register 3, pt3-046 code 71): the row "Marketing → Customer support" carries the confirmation back. No cross-domain contract or event is written for it.

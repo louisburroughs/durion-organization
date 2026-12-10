@@ -8,7 +8,9 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5; Talent Development 8 as amended)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Decided (open-register/FINAL-SET.md, tech-061): the purchase route within an agreed line.
-# Not covered, because undecided: the limit for paid training (tech-091); what
+# Decided (open-register-3/FINAL-SET.md, P-82): no separate limit; the agreed training budget line is the limit,
+# covered by "Paid training is checked against the team's agreed budget".
+# Not covered, because undecided: what
 # follows when the member does not complete or the training provider cannot deliver; the member leaving while an
 # arrangement is open.
 # See Open questions in capabilities/external-training-and-certification.md.
