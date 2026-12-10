@@ -99,7 +99,7 @@ No edge is reported to Disclosure policy (`mgmt:capability/disclosure-policy`, s
 
 ## Open questions
 
-1. Whether a counterparty's diligence in a company-level transaction is covered (entry, open question 1). Every operation stops on `mgmt.undecided.due-diligence-for-transaction-counterparty` for such a request until it is decided.
+1. Whether a counterparty's diligence in a company-level transaction is covered (entry, open question 1). Every operation stops on `mgmt.undecided.due-diligence-for-transaction-counterparty` for such a request until it is decided. *Settled beside it* (Strategy & Governance 9; open register 2, Confirmation 16): diligence Durion performs on the counterparty to a company-level transaction, as acquirer, is led from Strategy with this capability's support. `mgmt.undecided.acquirer-due-diligence` is no longer raised here. What the support consists of, and by which link Strategy asks for it, are not recorded, so no operation is designed for it yet.
 2. Precondition 3 has no link that makes it true for New investor relations: the context map carries the disclosure policy to Existing investor relations only (entry, open question 2).
 3. Whether an undertaking of confidence comes first (entry, open question 3).
 4. Whether personal data may be in an answer (entry, open question 4). The personal-data cells follow from the answer.

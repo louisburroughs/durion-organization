@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (23)
 ---
 
 # Mandatory cross-team change coordination: capability contract
@@ -126,5 +127,5 @@ Edges to other capabilities of `mgmt:journey/supplier-exit` only.
 3. Whether the change binds every Product Team or every team (entry, open question 3).
 4. How the method and the tooling reach the Product Teams (entry, open question 4). The change reaches the Technical Team on the context-map row "A declared mandatory change out, which starts the method" (entry, open question 5, answered by the row).
 5. What a team's progress consists of (entry, open question 8). What shows the change done is decided (Delivery Practices & Tooling 6, guarantee 9).
-7. What "gives way" can mean when the Technical Team cannot be ready in time (the date, the scope, or the method), and which role decides it, are not recorded (guarantee 10); the context-map row the decision implies (Technical Team to Shared services management) is not yet in either map.
+7. What "gives way" can mean when the Technical Team cannot be ready in time (the date, the scope, or the method), and which role decides it, are not recorded (guarantee 10); the context-map row (Technical Team to Shared services management) is now drawn, and an operation to record the notice is a point 21 proposal (confirm-apply, 10 December 2026).
 6. Decided (Shared Operations 4 and 5): in a vendor's exit, the exit is decided by Management Team consensus before the change is declared.

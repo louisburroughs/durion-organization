@@ -89,7 +89,7 @@ Also shown by the sources, and reported in the run notes: Member transfer handov
 - Specification: [`../specifications/advancement-outcome-intake.feature`](../specifications/advancement-outcome-intake.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`transfer-needs-selection-by-the-receiving-team`](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team)
 - Decisions: none recorded for this capability. Management domain map, Talent retention row; Management domain map, open question 8 (whether the conditions apply to a transfer or member exchange).
-- Cross-domain contracts it relies on: none exists. The outcomes cross on the context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; the Technical Team (Advancement & transfer pathways) owns what is exposed, so that contract is not written here.
+- Cross-domain contracts it relies on: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes`](../../../technical/knowledge-catalog/contracts/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (Technical Team, draft), on the context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; the Technical Team (Advancement & transfer pathways) owns what is exposed.
 
 ## Open questions
 

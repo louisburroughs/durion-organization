@@ -48,7 +48,7 @@ The request is answered with information cleared for release, or the request is 
 Settled by a map or a catalog entry:
 
 - Information not approved under the disclosure policy does not leave the company; internal plans and the portfolio model are never exposed directly (Management context map, section 2, "ACL: disclosure gate").
-- Diligence Durion performs on a target, as acquirer: not covered here or by any capability (journey gap, stage 3). The transaction contract stops on `mgmt.undecided.acquirer-due-diligence`.
+- Diligence Durion performs on a target, as acquirer: *settled* (Strategy & Governance 9): counterparty diligence is led from Strategy with this capability's support. What the support consists of is not recorded; `mgmt.undecided.acquirer-due-diligence` is retired (open register 2, Confirmation 16).
 
 Not settled; each is an open question:
 

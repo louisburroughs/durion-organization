@@ -97,7 +97,6 @@ operations:
     errors:
       - "pt.not-ready.product-p-l-not-available"
       - "bss.undecided.disputed-figure-route"
-      - "bss.undecided.cost-allocation-method-not-defined"
       - "pt.undecided.p-l-reading-found-wrong-at-review"
     permission: "pt:permission/product-p-l-review/record-p-l-reading"
     callers:

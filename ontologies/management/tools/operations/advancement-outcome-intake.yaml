@@ -159,8 +159,17 @@ operations:
     open: true
     open_note: "No error code covers a withdrawn move; one is needed (knock-on notes). The source of a withdrawal other than the Technical Team's has no context-map row."
 
+events:
+  - id: "tech:event/advancement-and-transfer-reporting/advancement-or-transfer-outcome-reported"
+    direction: consumes
+    fact: "An advancement or transfer outcome"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"
+    counterpart: "tech:subdomain/advancement-transfer-pathways"
+    operation: "mgmt:operation/advancement-outcome-intake/record-outcome"
+
 open_questions:
-  - "The outcome crosses from the Technical Team on a context-map row that has no cross-domain contract yet (the Technical Team owns what is exposed), so no event is defined."
+  - "The Technical Team's outcome crosses under its cross-domain contract tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes; record-outcome consumes its event under the Technical Team's own id (second open register, Confirmation 23, 10 December 2026). Moves from other teams' Membership & hiring have no row or contract yet."
   - "The hand-over to Pay and reward decisions stays inside Talent retention (one subdomain); no event is needed."
   - "This capability receives every agreed move between teams (steward survey Human Resources 10); record-outcome takes them all, but only the Technical Team's moves have a context-map row."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

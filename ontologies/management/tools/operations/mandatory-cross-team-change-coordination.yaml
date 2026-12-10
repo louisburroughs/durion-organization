@@ -103,7 +103,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. For a change whose basis is a legal obligation, Compliance declares and this operation only publishes it (conflict 13). No context-map row yet carries the start of the method to the Technical Team (contract open question 4)."
+    open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. For a change whose basis is a legal obligation, Compliance declares and this operation only publishes it (conflict 13). The start of the method reaches the Technical Team on the context-map row 'A declared mandatory change out, which starts the method'; no cross-domain contract or event exists for that direction yet."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-team-progress"
     purpose: "Record a Product Team's reported progress toward the fixed date of a declared change."
@@ -140,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time (Team Management 14, guarantee 10) has no operation: no context-map row carries it yet."
+    open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time (Team Management 14, guarantee 10) now has a context-map row but no operation (confirm-apply, point 21 proposal)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-method-and-tooling"
     purpose: "Record, against a declared change, the method and the tooling the Technical Team supplies for it."
@@ -254,4 +254,5 @@ open_questions:
   - "The Management Team declares by consensus (Shared Operations 4); publish-mandatory-change records that declaration, with the candidate owner as caller."
   - "A team's progress is an input fact over the cross-domain contract, recorded here; the Product Team is not approved or declined as a reporter."
   - "No operation handles a missed fixed date, an exception or a moved date: none is recorded."
-  - "No event carries the change to the Technical Team or the late teams to Standards or Enterprise risk: no context-map row exists for either."
+  - "No event carries the change to the Technical Team (a context-map row exists, no cross-domain contract) or the late teams to Standards or Enterprise risk (no row)."
+  - "The Product Team's progress event and the Technical Team's method and tooling events are consumed here (confirm-apply, point 23, 10 December 2026); record-method-and-tooling was added for the last two and is a draft name."
