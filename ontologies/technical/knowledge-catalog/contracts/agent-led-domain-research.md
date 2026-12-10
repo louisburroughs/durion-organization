@@ -67,7 +67,7 @@ Not promised, because nothing recorded supports it: that a revised ontology engi
 
 ## Error behaviour
 
-`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (`tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` is no longer raised: Knowledge Engineering 11); the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (`tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` is retired, open register 2, confirmation 16: Knowledge Engineering 11); the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
