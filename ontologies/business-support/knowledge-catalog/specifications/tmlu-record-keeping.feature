@@ -29,10 +29,11 @@ Feature: TMLU record keeping
     Then the commitments are held as the member's current TMLU in the team's own TMLU records
     And TMLU facilitation holds no record of them
 
-  # Steward survey, Team Management 5 (7 December 2026); conflict 20 (9 December 2026): agreement of those affected, whole-team consensus only for a dispute.
-  Scenario: A TMLU those affected have not agreed is not recorded
+  # Steward survey, Team Management 5 (7 December 2026); open register, bss-118 (9 December 2026). Conflict 20 applies
+  # to the other teams, not to the Business Support Team's own records (The Board, answer 8, 10 December 2026).
+  Scenario: A TMLU the team has not agreed by consensus is not recorded
     Given a member's commitments have been negotiated
-    And the member and the colleagues the TMLU affects have not agreed the TMLU
+    And the team has not agreed the TMLU by consensus (for a renegotiation, the member and the team)
     When the TMLU is to be recorded
     Then nothing is recorded as the member's TMLU
     And any current TMLU stands
@@ -43,6 +44,13 @@ Feature: TMLU record keeping
     When work-to-commitment matching asks for the member's commitments
     Then it receives only facts about them, such as capacity and availability
     And it receives nothing of the content of the TMLU
+
+  # Open register 2, bss2-060 (10 December 2026).
+  Scenario: An AI agent proposing matches reads commitment facts only
+    Given an AI agent proposes matches in work-to-commitment matching
+    When it reads a member's commitments
+    Then it reads them only through the reading of commitment facts, under an access grant limited to that reading
+    And it reads nothing of the content of the TMLU
 
   Scenario: The content of a TMLU stays in the team's own TMLU records
     Given a member has a current TMLU in the team's own TMLU records

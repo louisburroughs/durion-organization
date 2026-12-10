@@ -426,9 +426,9 @@ access_capabilities:
   roles:
   - bss:role/mediator
 - id: bss:access/consensus-facilitation
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in and closing consensus facilitation requests
+  description: Record that a team's request for consensus facilitation arrived, and report to the team when the help has ended, without anything said and without the team's decision.
+  described: true
   permissions:
   - bss:permission/consensus-facilitation/record-facilitation-request
   - bss:permission/consensus-facilitation/record-help-ended
