@@ -98,10 +98,11 @@ operations:
     when_to_use: >-
       Use it once the experiment has run and the Technology researcher has confirmed what it found.
       Promising results are put forward for generalization and validation; otherwise the item is set
-      aside with the reason.
+      aside with the reason. Findings go to Component sourcing and to Automation & agent tooling on
+      the context-map rows drawn by The Board's D-11.
     when_not_to_use: >-
       Do not use it for findings no person has confirmed. It records no recommendation, buys nothing
-      and offers nothing to another team; findings for the build-or-buy judgement have no agreed route.
+      and offers nothing to another team.
     inputs:
       - fact: "The trial of an agent framework"
         from: "tech:role/agent-tooling-engineer"
@@ -119,14 +120,16 @@ operations:
         to: "tech:role/technology-researcher"
         personal_data: false
       - fact: "The findings for the build-or-buy judgement"
-        to: "open"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+      - fact: "The findings for the build-or-buy judgement"
+        to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
     preconditions: [4]
     guarantees: [2, 3, 4]
     errors:
       - "tech.not-ready.experiment-findings-not-confirmed"
       - "tech.not-found.experiment-not-found"
-      - "tech.undecided.experiment-findings-handover-not-agreed"
       - "tech.declined.outside-practical-experimentation"
     permission: "tech:permission/practical-experimentation/record-experiment-findings"
     callers:
@@ -134,8 +137,8 @@ operations:
         - "tech:role/technology-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The route of findings to Component sourcing and to Automation & agent tooling is open (contract open question 3; code narrowed, Q-126)."
+    open: false
+    open_note: "The route of findings to Component sourcing and to Automation & agent tooling is decided: both context-map rows are drawn (The Board, D-11; contract open question 3). tech.undecided.experiment-findings-handover-not-agreed is retired."
 
   - id: "tech:operation/practical-experimentation/read-experiment-findings"
     purpose: "Read the confirmed findings of one experiment."
@@ -204,7 +207,6 @@ operations:
 events: []
 
 open_questions:
-  - "No operation sends findings to Build-or-buy evaluation or to Automation & agent tooling: no context-map row (contract open question 3)."
   - "No operation replies to an origin team: no capability covers it (entry, open question 6)."
   - "The secondary mode (AI-led and human-approved) has no operation of its own: which part of an experiment it covers is not recorded (entry, open question 8)."
   - "No operation disposes of experiment records: where they are kept and for how long is not stated (entry, open question 3)."
