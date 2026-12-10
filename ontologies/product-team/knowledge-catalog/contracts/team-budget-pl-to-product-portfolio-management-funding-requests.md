@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
   - pt:catalog/contract/operating-budget-planning
   - pt:catalog/contract/budget-tracking-and-variance
   - pt:catalog/invariant/consensus-not-voting
@@ -75,7 +76,7 @@ The request is an **agreed message**, and the decision back is the answer on the
 
 ## Links
 
-- Capability contracts on the Product Team side: [`operating-budget-planning.md`](operating-budget-planning.md) (guarantee 11); [`budget-tracking-and-variance.md`](budget-tracking-and-variance.md). Management side (Proposal): [`investment-case-management.md`](../../../management/knowledge-catalog/contracts/investment-case-management.md).
+- Capability contracts on the Product Team side: [`operating-budget-planning.md`](operating-budget-planning.md) (guarantee 11); [`budget-tracking-and-variance.md`](budget-tracking-and-variance.md). Management side (confirmation 9): [`investment-case-management.md`](../../../management/knowledge-catalog/contracts/investment-case-management.md).
 - Rules: [`consensus-not-voting`](../invariants/consensus-not-voting.md)
 - Decisions: Product Team `decisions-steward-survey.md`, Finance 9; conflicts OUTCOME, conflict 16 (the request is handed off and is not a stage of the budget-revision journey); open register pt-055, pt-123; open register 2, pt2-027.
 

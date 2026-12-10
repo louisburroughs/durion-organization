@@ -29,6 +29,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # TMLU review: capability contract
@@ -41,7 +43,7 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 | --- | --- | --- | --- | --- |
 | The member's current TMLU | What the member and the team last agreed as the member's commitments | Responsibilities & TMLUs (the team's own TMLU records; `tech:capability/tmlu-record-keeping`) | yes; never leaves the team's own TMLU records | always |
 | The occasion for the review | That a scheduled review falls due, that the member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger), or that a member or the team has raised a shortfall (Team Management 12) | Responsibilities & TMLUs. The interval of a scheduled review is set by the TMLU procedures, Governance (Management Team), and is not stated; Governance tells the team's Responsibilities & TMLUs of the procedures directly (Team Management 10), a row not yet on the maps (open question 7) | no | always |
-| That the member's advancement has been recognised | A fact about the advancement, without the readiness evidence behind it. Open: who decides an advancement (open question 2) | Open; Advancement & transfer pathways (`tech:journey/member-advancement`, stage 2). No context-map row carries it (open question 9) | yes | when the review follows an advancement |
+| That the member's advancement has been recognised | A fact about the advancement, without the readiness evidence behind it. The Technical Team decides each member's advancement by consensus (Talent Development 1) | Consensus decisions & escalation, after Advancement & transfer pathways' readiness finding (`tech:journey/member-advancement`, stage 2; Technical context map row "Advancement & transfer pathways | Consensus decisions & escalation (both ways)"). No row carries it on to Responsibilities & TMLUs (open question 9) | yes | when the review follows an advancement |
 | The responsibilities the member now holds | Which responsibilities the member has agreed to take | Responsibilities & TMLUs (`tech:capability/responsibility-allocation`, its contract's first output) | yes; the team's own record | when responsibilities have changed |
 | Evidence of delivered work against the member's commitments | What the member has delivered, set against the commitments | Project management (graph edge of `tech:role/work-coordinator`; which role supplies it stays parked), only on request after a shortfall is raised (Team Management 12) | yes | when a shortfall has been raised; otherwise Open: no source says a review cannot be held without it |
 | Evidence of what was agreed, gathered | What an AI agent may gather to prepare the review | Open: what may be read is not decided (open question 8) | yes | Open |
@@ -62,7 +64,7 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 ## Preconditions
 
 1. The person is a member of the Technical Team and has a current TMLU in the team's own TMLU records (specification, Background; made true by `tech:capability/tmlu-record-keeping`, its contract's guarantee 1).
-2. There is an occasion for the review: a scheduled review falls due, or the member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger; "A review after a change of responsibilities finds that the TMLU is to be revised"). In `tech:journey/member-advancement`: the member's advancement has been recognised (journey outcome and stage 2). Open: who decides an advancement (open question 2), and the interval of a scheduled review (open question 7).
+2. There is an occasion for the review: a scheduled review falls due, or the member's responsibilities change (`tech:journey/tmlu-review-cycle`, trigger; "A review after a change of responsibilities finds that the TMLU is to be revised"). In `tech:journey/member-advancement`: the member's advancement has been recognised by the team's consensus (journey outcome and stage 2; Talent Development 1). Open: the interval of a scheduled review (open question 7).
 3. For a result: the review conversation has been held between people ("Evidence that has been gathered is not a review"; graph mode reason). Open: who takes part (open question 5).
 
 ## Guarantees
@@ -79,14 +81,13 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member`, `tech.not-found.tmlu-record-not-found`, `tech.not-permitted.tmlu-content-stays-in-the-team`, `tech.undecided.tmlu-record-access-within-the-team` and `tech.undecided.advancement-decision-not-defined` exist there; the other six are new with this contract.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member`, `tech.not-found.tmlu-record-not-found` and `tech.not-permitted.tmlu-content-stays-in-the-team` exist there; the others were new with this contract. `tech.undecided.tmlu-record-access-within-the-team` and `tech.undecided.advancement-decision-not-defined` are no longer used here: Talent Development other 12 and Talent Development 1 settle them (open register 2, confirmation 16).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The person is not a member of the Technical Team | `tech.not-ready.person-not-a-team-member` | No review is held | Wait until the person has joined the team as a member |
 | A review is asked for and the team keeps no TMLU record for that member | `tech.not-found.tmlu-record-not-found` | No review is held | A member with no agreed TMLU has no record: the first TMLU is negotiated, agreed and recorded first |
 | A review is asked for on a member's advancement and the advancement has not been recognised | `tech.not-ready.advancement-not-recognised` | No review is held on that occasion; the current TMLU stands | Wait for the advancement to be recognised |
-| A review is asked for on an advancement and nothing says who decides an advancement | `tech.undecided.advancement-decision-not-defined` | Open | Stop and raise the open question (open question 2) |
 | A scheduled review is to be found due and no review interval has reached the team | `tech.undecided.tmlu-review-interval-not-set` | Open; no review is held as a scheduled one | Stop and raise the open question (open question 7). A review on a change of responsibilities does not depend on it |
 | Gathered evidence is to stand, or to be recorded or read, as the result of a review and no review conversation has been held between people | `tech.not-ready.tmlu-review-not-held` | There is no result; the current TMLU stands (guarantee 2) | Hold the review conversation |
 | The content of the TMLU or of the review is asked for outside the team's own TMLU records | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing of the content is given (guarantee 4) | Ask for a fact about the review only |

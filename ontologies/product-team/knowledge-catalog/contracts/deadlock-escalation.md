@@ -28,20 +28,23 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6, 15 and 16)
 ---
 
 # Deadlock escalation: capability contract
 
-Promises the team's members that an issue they cannot resolve by consensus is taken to the Management Team only on their own decision to escalate, that a hiring decision goes to consensus facilitation first, that nothing said in coaching goes with it, and that what comes back on a hiring decision is direction and never the team's decision. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `mgmt:journey/escalated-deadlock-resolution` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the team's members that an issue they cannot resolve by consensus is taken to the Management Team only on a member's decision to escalate once consensus facilitation has failed, that every matter goes to consensus facilitation first, that nothing said in coaching goes with it, and that what comes back on a hiring decision is direction and never the team's decision. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `mgmt:journey/escalated-deadlock-resolution` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The unresolved issue | A matter the team must decide collectively and has not decided | Consensus decisions & escalation (`pt:capability/consensus-decision-making`, "No decision") | depends on the matter; held in the team's own records | always |
-| The members' decision to escalate | That the team's members have decided to escalate the issue | The team's members, with the Consensus facilitator (`pt:role/consensus-facilitator`; graph mode reason; no role in the graph stands for a member). How it is reached is Open (open question 4) | no | always |
+| A member's decision to escalate | That a member of the team has decided to escalate the issue; any member may, once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7) | A member of the team, with the Consensus facilitator (`pt:role/consensus-facilitator`; graph mode reason; no role in the graph stands for a member) | no | always |
 | The steps already taken | Which steps the team has taken to resolve the issue (direct discussion, renegotiation, facilitation, conflict coaching); never the content of coaching | Consensus decisions & escalation; assembled with AI assistance (graph mode reason) | depends on the matter | always |
-| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried on the matter and consensus is still not reached | Consensus facilitation & escalation support, Business Support Team. No Product Team context-map row carries it (open question 2) | no | when the issue is a hiring decision; Open otherwise (open question 3) |
+| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried on the matter and consensus is still not reached | Consensus facilitation & escalation support, Business Support Team, on the Product Team context-map row "Requests for consensus facilitation on any matter ...; facilitation, and notice that help has ended, back" (Consensus decisions & escalation, two-way) | no | always (Strategy & Governance 7; for a hiring decision also the decision of 5 December 2026) |
 | The Management Team's outcome | What the Management Team returns on the escalated issue | Governance, Management Team (context-map row "limits, contract signature, escalations", two-way) | depends on the matter | when an outcome is given |
 
 Guidance from Business Support on which resolution steps remain (`bss:capability/escalation-readiness-guidance`) may inform the members; it is not an input this capability waits for.
@@ -57,15 +60,15 @@ Guidance from Business Support on which resolution steps remain (`bss:capability
 ## Preconditions
 
 1. The team has sought consensus on the issue and has not reached it (scenario "An issue the team cannot resolve by consensus is taken to the Management Team"; made true by `pt:capability/consensus-decision-making`, error row `pt.declined.consensus-not-reached`). Open for a referral without a failed consensus (open question 8).
-2. The team's members have decided to escalate (scenario "A drafted escalation is not an escalation"; graph mode reason, a candidate). How the decision is reached is Open (open question 4).
-3. For a hiring decision: Business Support's consensus facilitation has been tried and consensus is still not reached (scenario "A hiring decision is escalated only after consensus facilitation"; Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
+2. A member of the team has decided to escalate; any member may do so alone once consensus facilitation has failed (scenario "A drafted escalation is not an escalation"; graph mode reason, a candidate; Management decisions steward survey, Strategy & Governance 7).
+3. For every matter: direct discussion (the team has sought consensus, precondition 1) and Business Support's consensus facilitation have been tried and consensus is still not reached; coaching is a step only where it applies (Strategy & Governance 7). For a hiring decision this was already decided (scenario "A hiring decision is escalated only after consensus facilitation"; Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
 4. For a commitment a member has not fulfilled: a TMLU review or a direct renegotiation has been held first (scenario "An unfulfilled commitment is escalated only after a TMLU review or renegotiation"; made true by `pt:capability/tmlu-review` or `pt:capability/tmlu-negotiation`; steward survey, Management 10). Business Support's coaching stays offered and is never a condition.
 
 ## Guarantees
 
 1. An issue that meets the preconditions is taken to the Management Team (Governance) for resolution (scenario "An issue the team cannot resolve by consensus is taken to the Management Team"; domain map, "unresolved issues go to the Management Team").
 2. The issue stays undecided in the team while it is escalated; no vote or tie-breaker settles it (same scenario; `pt:catalog/invariant/consensus-not-voting`).
-3. A hiring decision is not escalated before Business Support's consensus facilitation has been tried (scenario "A hiring decision is escalated only after consensus facilitation").
+3. No matter is escalated before Business Support's consensus facilitation has been tried (scenario "A hiring decision is escalated only after consensus facilitation", for a hiring decision; Strategy & Governance 7 for every matter, no scenario yet).
 4. An outcome the Management Team gives is routed back to the team. For a hiring decision it is direction and is never recorded or used as the team's decision: the team must reach consensus itself, and no vacancy is opened and nobody is handed over for employment on the outcome alone (scenario "The outcome of an escalated hiring decision returns the matter to the team"; Management domain map, Decisions from review, 5 December 2026). On a matter that is not a hiring decision the outcome is likewise direction that returns the matter to the team, binding only on a reserved matter; Governance reaches it by Management Team consensus (scenario "The outcome on a matter other than a hiring decision returns the matter to the team"; Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). A team that still cannot agree after the return sends the matter to The Board with each member's position (open question 7; tech-066).
 5. Nothing is taken to the Management Team on a draft alone: an AI agent may assemble the record of steps already taken and draft the escalation, and the members decide and own the case (scenario "A drafted escalation is not an escalation").
 6. The escalation and the record of steps already taken name the steps and never hold the content of coaching (scenario "The escalation names the steps taken and never the content of coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).

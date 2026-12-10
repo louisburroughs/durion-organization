@@ -91,7 +91,7 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 6, 7, 9, 10]
+    guarantees: [2, 3, 5, 6, 7, 9, 10, 11]
     errors:
       - "mgmt.not-ready.management-profit-share-not-calculated"
       - "mgmt.undecided.management-profit-share-not-set"

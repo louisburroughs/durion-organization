@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Internal capability assessment: capability contract
@@ -31,7 +33,7 @@ Promises strategy work in Strategy (the setting of themes and goals, and the ass
 | The enterprise risk picture | The corporation's risks as Enterprise risk holds them. Open: no context-map row carries it to Strategy | Enterprise risk | no | Open: as above |
 | The state of the products and Product Teams | How the product portfolio stands | Product portfolio management (same domain; shared kernel) | no | Open: as above |
 | The assessment of technical competencies | A view of what the corporation can do technically, about the corporation and never about a person | Chief technology officer (candidate role) | no | Open |
-| The approval, or the return | The accountable role holder's decision on the compiled assessment | Chief executive officer (candidate role). Open: whether it is the team's consensus decision instead (entry, open question 7) | no | always, before strategy relies on it |
+| The approval, or the return | The accountable role holder's decision on the compiled assessment | The Management Team's consensus (Consensus decisions & escalation), recorded by the chief executive officer (candidate role): approving the assessment is not on Governance's CEO/CTO list, so consensus decides (Strategy & Governance 1; open register mgmt-088; Confirmation 16 of the second open register) | no | always, before strategy relies on it |
 
 ## Outputs
 
@@ -66,7 +68,8 @@ Promises strategy work in Strategy (the setting of themes and goals, and the ass
 | A source is not available when the assessment is compiled or approved | `mgmt.undecided.capability-assessment-source-missing` | Nothing is assumed in the source's place. Open: whether an assessment may be approved without it | Stops and raises the open question (entry, open question 4) |
 | The financial position or the enterprise risk picture is to be drawn and no agreed message carries it to Strategy | `mgmt.undecided.capability-assessment-source-not-agreed` | Nothing is drawn on an invented link | Stops and raises the open question (entry, open question 3) |
 | What the assessment must cover is asked | `mgmt.undecided.capability-assessment-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open questions 1 and 2) |
-| Who may approve is asked: the CEO alone or the team by consensus | `mgmt.undecided.strategy-decision-rights-not-defined` (existing) | Nothing is approved on an assumed right | Stops and raises the open question with Governance |
+
+`mgmt.undecided.strategy-decision-rights-not-defined` is no longer raised: who approves is settled (Strategy & Governance 1; open register mgmt-088; retired under Confirmation 16 of the second open register, 10 December 2026).
 
 ## Rules enforced
 
@@ -99,7 +102,7 @@ No edge to the capabilities of stage 2 (capital position and funding): the sourc
 
 1. Two inputs cross a domain boundary with no context-map row (Accounting & financial reporting to Strategy; Enterprise risk to Strategy). Reported, not invented.
 2. Guarantees 1 and 2 rest on the capability's candidate mode, and guarantee 3 on its candidate description ("as an input to strategy"); none rests on a recorded decision.
-3. Whether the approval is the CEO's or the team's consensus (entry, open question 7): the input "The approval, or the return" leaves it open.
+3. *Settled* (Strategy & Governance 1; open register mgmt-088; Confirmation 16 of the second open register): the approval is the Management Team's consensus, recorded by the chief executive officer role (entry, open question 7).
 4. Whether an assessment may be approved with a source missing, and what "operations" and "competencies" draw on (entry, open questions 2 and 4).
 5. Who may read an assessment made for a transaction in negotiation (entry, open question 6).
 6. Whether Strategic theme setting requires an approved assessment: its contract lists no such input, and the strategy cycle is another journey.

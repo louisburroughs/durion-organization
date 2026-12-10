@@ -119,9 +119,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval, or the return"
-        from: "mgmt:role/chief-executive-officer"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
+        note: "The Management Team's consensus: approving the assessment is not on Governance's CEO/CTO list (Strategy & Governance 1; open register mgmt-088; Confirmation 16 of open register 2). The chief executive officer role records it."
     outputs:
       - fact: "The approved assessment"
         to: "mgmt:subdomain/strategy"
@@ -131,7 +132,6 @@ operations:
     errors:
       - "mgmt.not-found.capability-assessment-not-made"
       - "mgmt.undecided.capability-assessment-source-missing"
-      - "mgmt.undecided.strategy-decision-rights-not-defined"
     permission: "mgmt:permission/internal-capability-assessment/approve-capability-assessment"
     callers:
       roles:
@@ -144,7 +144,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment of the corporation's own operations, finances, risks and competencies, as an input to strategy."
     open: true
-    open_note: "Whether the approval is the CEO's or the Management Team's consensus decision is open (contract open question 3)."
+    open_note: "Whether an assessment may be approved with a source missing is open (contract open question 4)."
 
   - id: "mgmt:operation/internal-capability-assessment/decline-capability-assessment"
     purpose: "Return a compiled assessment unapproved, with the reasons."

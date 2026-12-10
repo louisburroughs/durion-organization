@@ -7,9 +7,12 @@
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-consensus-decision-making (the common version this capability fills)
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
-#          how facilitation and escalation work, what happens if the team still cannot reach consensus after an
-#          escalation has returned the matter to it.
+# Not specified because undecided: what counts as consensus, who must take part, how facilitation works.
+# Decided 7 December 2026 (ontologies/management/domain-models/decisions-steward-survey.md, Strategy & Governance 7;
+#          carried through 10 December 2026, open-register-2/CONFIRMATIONS.md point 16): for every matter, direct
+#          discussion and consensus facilitation come before escalation, and any member may escalate once
+#          facilitation has failed; no scenario here depends on criteria for a "persistent deadlock".
+#          A team that still cannot agree after an escalation returns the matter sends it to The Board (tech-066).
 # Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-024):
 #          a revised draft budget never opens the vacancy in the journey that gave "does not fit"; "fits" comes only in
 #          a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.

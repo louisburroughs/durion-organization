@@ -39,10 +39,10 @@ operations:
         required: always
         note: "Open: Governance or Strategy identifies it; no context-map row carries it."
       - fact: "Those entitled to vote"
-        from: "open"
+        from: "mgmt:subdomain/governance"
         personal_data: true
         required: always
-        note: "Open: where the share register is kept is not stated."
+        note: "Read from the shareholder register, which sits with the corporate records in Governance (Strategy & Governance 8). No context-map row is named for reading it."
       - fact: "The rules of the vote"
         from: "open"
         personal_data: false
@@ -56,9 +56,7 @@ operations:
     guarantees: [2, 5]
     errors:
       - "mgmt.not-ready.vote-matter-not-identified"
-      - "mgmt.undecided.corporate-transaction-approval"
       - "mgmt.undecided.shareholder-vote-rules-not-recorded"
-      - "mgmt.undecided.share-register-not-located"
     permission: "mgmt:permission/shareholder-vote-administration/propose-voting-materials"
     callers:
       roles:
@@ -72,7 +70,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared notice and materials go forward for approval; nothing is sent on this step."
     open: true
-    open_note: "Which matters need a vote, the rules of a vote and where the share register is kept are not recorded (contract open questions 1 and 2)."
+    open_note: "The rules of a vote are not recorded (contract open question 1). Whether a matter needs a vote is identified where it is led, not here (Strategy & Governance 9); the share register sits in Governance (Strategy & Governance 8)."
 
   - id: "mgmt:operation/shareholder-vote-administration/approve-voting-materials"
     purpose: "Approve the notice and voting materials that have passed the disclosure gate."
@@ -164,10 +162,10 @@ operations:
         personal_data: false
         required: always
       - fact: "Those entitled to vote"
-        from: "open"
+        from: "mgmt:subdomain/governance"
         personal_data: true
         required: always
-        note: "Open: where the share register is kept is not stated."
+        note: "From the shareholder register in Governance's corporate records (Strategy & Governance 8)."
     outputs:
       - fact: "The notice and voting materials"
         to: "external party: existing investors and shareholders"
@@ -177,7 +175,6 @@ operations:
     errors:
       - "mgmt.not-ready.voting-materials-not-approved"
       - "mgmt.not-ready.disclosure-gate-not-passed"
-      - "mgmt.undecided.share-register-not-located"
       - "mgmt.undecided.shareholder-vote-rules-not-recorded"
       - "mgmt.withdrawn.vote-matter-withdrawn"
     permission: "mgmt:permission/shareholder-vote-administration/issue-vote-notice"
@@ -209,7 +206,7 @@ operations:
         personal_data: true
         required: always
       - fact: "Those entitled to vote"
-        from: "open"
+        from: "mgmt:subdomain/governance"
         personal_data: true
         required: always
       - fact: "The rules of the vote"
@@ -226,7 +223,6 @@ operations:
     errors:
       - "mgmt.not-found.shareholder-vote-not-found"
       - "mgmt.undecided.shareholder-vote-rules-not-recorded"
-      - "mgmt.undecided.share-register-not-located"
       - "mgmt.withdrawn.vote-matter-withdrawn"
     permission: "mgmt:permission/shareholder-vote-administration/record-vote-count"
     callers:
@@ -321,6 +317,6 @@ operations:
 
 open_questions:
   - "No event is defined: no context-map row, and so no cross-domain contract, carries the matter needing a vote in, or the certified outcome out to Governance or to the matter's lead."
-  - "Every operation that sends a notice or certifies an outcome is open until the rules of a vote and the place of the share register are recorded."
+  - "Every operation that sends a notice or certifies an outcome is open until the rules of a vote are recorded. The share register sits with the corporate records in Governance (Strategy & Governance 8); no context-map row is named for reading it."
   - "No operation records a withdrawal of the matter or a dispute of the count; mgmt.withdrawn.vote-matter-withdrawn and mgmt.undecided.vote-outcome-disputed are listed where they can surface."
   - "Seven operations are more than the usual five: the materials and the outcome each have their own approval, as the graph's reason for the mode names both."

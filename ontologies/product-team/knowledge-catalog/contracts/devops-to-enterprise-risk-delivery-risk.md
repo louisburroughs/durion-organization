@@ -1,6 +1,6 @@
 ---
 id: pt:catalog/contract/devops-to-enterprise-risk-delivery-risk
-status: draft
+status: retired
 steward: TBD
 version: 0.1.0
 supersedes:

@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Control testing: capability contract
@@ -101,13 +103,13 @@ No edge is reported to the enterprise risk register (stage 2): its contract list
 - Specification: [`../specifications/control-testing.feature`](../specifications/control-testing.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
 - Decisions: Management domain map, Decisions from review, "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"; "Can someone outside Durion hold a role...?"
-- Cross-domain contracts it relies on: none. Control status passes inside the Risk & Compliance domain (shared kernel), so no cross-domain contract is written. The findings to Governance have no context-map row.
+- Cross-domain contracts it relies on: none. Control status passes inside the Risk & Compliance domain (shared kernel), so no cross-domain contract is written. The findings reach Governance as control status over the row Compliance to Governance; no cross-domain contract is written for that row yet.
 
 ## Open questions
 
 1. What a test consists of, its frequency and the statuses a control can have (entry, open question 1).
 2. Who defines and who operates a required control, and how evidence reaches Compliance (entry, open questions 2 and 3).
-3. The link that carries control findings to Governance (entry, open question 4). Its answer decides whether board reporting `requires` this capability. Decided (steward survey Risk & Compliance 9): control status carries findings, certification shortfalls included, to the register and the board; the row from Compliance to Governance for board reporting is still to be added.
-4. The split between the kinds of audit and control testing (entry, open question 5). *Decided for certification (steward survey Risk & Compliance 9):* certification stays in Standards (guarantee 8). Still open: the line with the outside financial audit in Governance.
+3. *Settled (steward survey Risk & Compliance 9; confirmations of 10 December 2026, point 16):* control status carries findings, certification shortfalls included, to the register and the board, over the context-map row Compliance to Governance ("control status, for the board"); `mgmt.undecided.control-findings-to-governance-link-not-agreed` is no longer raised here. Still open: whether board reporting `requires` this capability (no decision names the edge).
+4. *Settled (steward survey Risk & Compliance 8 and 9, Strategy & Governance 8; confirmations of 10 December 2026, point 16):* certification audits stay in Standards (guarantee 8); the outside auditor, chosen in Governance, tests and its result is taken in here as given (guarantees 4 and 7), and Governance passes its findings to Compliance. `mgmt.undecided.audit-and-control-testing-split-not-defined` is no longer raised here.
 5. What the approval tests (entry, open question 6). *Decided (steward survey Risk & Compliance 8):* the outside auditor's result needs no approval here and stands as given (guarantee 7).
 6. The outside auditor's testing being late (entry, open question 7).

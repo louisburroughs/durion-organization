@@ -45,7 +45,6 @@ operations:
       - "mgmt.not-found.required-control-not-published"
       - "mgmt.undecided.control-test-method-not-defined"
       - "mgmt.undecided.control-evidence-link-not-agreed"
-      - "mgmt.undecided.audit-and-control-testing-split-not-defined"
     permission: "mgmt:permission/control-testing/propose-control-test-result"
     callers:
       roles:
@@ -67,10 +66,9 @@ operations:
       Use it when the outside auditor Governance has arranged has tested a required control
       and its result reaches Compliance.
     when_not_to_use: >-
-      Do not use it for a certification audit, which stays in Standards, or for the audit of
-      the financial statements, whose line with control testing is not decided. It never
-      reworks the auditor's result, and it does not report to the board; the auditor does
-      that through Governance.
+      Do not use it for a certification audit, which stays in Standards. It never reworks the
+      auditor's result, and it does not report to the board; the auditor does that through
+      Governance, which passes its findings to Compliance.
     inputs:
       - fact: "The outside auditor's test result"
         from: "external party: external auditors"
@@ -89,7 +87,6 @@ operations:
     errors:
       - "mgmt.not-found.required-control-not-published"
       - "mgmt.provider-unavailable.auditor-test-result-not-delivered"
-      - "mgmt.undecided.audit-and-control-testing-split-not-defined"
     permission: "mgmt:permission/control-testing/record-auditor-test-result"
     callers:
       roles:
@@ -103,7 +100,7 @@ operations:
       moment: before_effect
       what_is_approved: "Only that the auditor's result is recorded as the auditor gave it; the result itself stands as given and is not approved or reworked here (steward survey Risk & Compliance 8)."
     open: true
-    open_note: "Decided 7 December 2026: the outside auditor's result stands as given, and certification audits stay in Standards (steward survey Risk & Compliance 8 and 9; contract guarantees 7 and 8). Still open: the line between control testing and the audit of the financial statements (contract open question 4)."
+    open_note: "Decided 7 December 2026: the outside auditor's result stands as given, and certification audits stay in Standards (steward survey Risk & Compliance 8 and 9; contract guarantees 7 and 8); Governance passes the outside auditor's findings to Compliance (Strategy & Governance 8). The split is settled (contract open question 4; confirmations of 10 December 2026, point 16)."
 
   - id: "mgmt:operation/control-testing/approve-control-test-result"
     purpose: "Approve a drafted test result, so that it stands as control status and is reported back to Enterprise risk."
@@ -112,7 +109,7 @@ operations:
       Use it when the Compliance officer accepts a drafted result as the control's status.
     when_not_to_use: >-
       Never called by an AI agent. It agrees no fix and changes no obligation or required
-      control. It passes nothing to Governance: no agreed link carries the findings.
+      control. The approved status reaches Governance for the board as control status.
     inputs:
       - fact: "The drafted test result"
         from: "mgmt:subdomain/compliance"
@@ -129,11 +126,14 @@ operations:
       - fact: "A shortfall"
         to: "mgmt:subdomain/compliance"
         personal_data: false
+      - fact: "The control findings"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+        note: "As control status, for the board, over the row Compliance to Governance (steward survey Risk & Compliance 9; confirmations of 10 December 2026, point 16)."
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 5]
     errors:
       - "mgmt.not-found.control-test-result-not-found"
-      - "mgmt.undecided.control-findings-to-governance-link-not-agreed"
     permission: "mgmt:permission/control-testing/approve-control-test-result"
     callers:
       roles:

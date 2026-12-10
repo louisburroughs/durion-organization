@@ -44,7 +44,7 @@ The team books themselves are not an input: no context-map row carries them from
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The reading of the product P&L | The team's understanding of its product's results for the period and what drove them | Team budget & P&L (kept there); the Product Team, for its decisions on what to do (`pt:journey/product-p-l-review`, stage 4) | no (subject to open question 6) |
-| The reading, for the product results | The same fact, for the assembly of product results at stage 2 | Product roadmap & improvement (`pt:capability/product-results-reporting`). Open: no context-map row carries it (open question 3) | no |
+| The reading, for the product results | The same fact, for the assembly of product results at stage 2 | Product roadmap & improvement (`pt:capability/product-results-reporting`), as the agreed message "The team's P&L" on the row Team budget & P&L to Product roadmap & improvement, its one landing point (Product Evolution 19) | no |
 
 ## Preconditions
 
@@ -58,7 +58,10 @@ The team books themselves are not an input: no context-map row carries them from
 4. The reading changes no figure: the figures stay as Business Support reported them and the team books as the Management Team keeps them (scenario "Reading the P&L changes none of its figures"; Product Team domain map, "The Management Team keeps the books"; `bss:catalog/contract/product-results-explanation`, guarantee 3).
 5. The reading decides nothing for the team: what the team does about its results is agreed only by its consensus, never by a vote, a tie-breaker or the reading itself (scenario "The reading decides nothing for the team"; `pt:catalog/invariant/consensus-not-voting`; `bss:catalog/policy/financial-advice-is-advisory`, honoured from the team's side).
 
-It promises nothing about what a reading contains, about comparability with other products (the cost allocation method is not defined), about a disputed figure, or about how the reading reaches Product results reporting (open questions 3, 4 and 7).
+6. The reading carries the cost allocation method the P&L view states and, while that method is the interim one, the view's "provisional" label; it never presents a provisional figure as final or as comparable like with like with another product (Financial Advisory 2).
+7. The reading reaches Product roadmap & improvement only as the agreed message "The team's P&L", from Team budget & P&L (Product Evolution 19).
+
+It promises nothing about what a reading contains, about the content of the agreed cost allocation method, or about a disputed figure (open questions 4 and 7).
 
 ## Error behaviour
 
@@ -70,8 +73,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A reading is looked for and none has been made for the period | `pt.not-found.p-l-reading-not-found` (*new*) | Nothing is returned as a reading | Have the P&L reviewed once it is available |
 | The team's books are to be read directly from Accounting & financial reporting | `mgmt.undecided.team-books-readers` (existing, Management Team) | Nothing is given on an unrecorded link; the reading rests on what Business Support explained | Stop and raise the open question (open question 2) |
 | The team disputes a figure in its product P&L | `bss.undecided.disputed-figure-route` (existing, Business Support) | The figure stays as reported (guarantee 4) | Stop and raise the open question |
-| The team asks how a shared cost reached its product, or whether its P&L is comparable with another's | `bss.undecided.cost-allocation-method-not-defined` (existing, Business Support) | The reading states no method | Stop and raise the open question (Product Team domain map, open question 4) |
-| The reading is to be passed to Product roadmap & improvement for the product results | `pt.undecided.p-l-reading-handover-not-agreed` (*new*) | Open: no context-map row carries it; nothing is passed on an unrecorded link | Stop and raise the open question (open question 3) |
 | The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
 
 ## Rules enforced

@@ -265,8 +265,24 @@ operations:
     open: true
     open_note: "No period is set, and whether Records management & retention is told of a disposal is open (contract open questions 3 and 5)."
 
+events:
+  - id: "bss:event/privacy-requirements-publication/privacy-requirements-published"
+    direction: consumes
+    fact: "That new or changed privacy requirements have been approved and published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements"
+    counterpart: "bss:subdomain/privacy-data-protection"
+    operation: "pt:operation/research-privacy-safeguards/check-research-against-requirements"
+  - id: "tech:event/practitioner-research-safeguards/research-safeguards-set"
+    direction: consumes
+    fact: "The practitioner research safeguards"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "pt:operation/research-privacy-safeguards/check-research-against-requirements"
+
 open_questions:
-  - "No event: the only cross-domain contract on this capability's links (privacy requirements) is owned and emitted by Business Support; the team consumes it as an input fact."
+  - "No event is emitted. Two are consumed (added 10 December 2026 under point 23 of The Board's confirmations): Business Support's published privacy requirements, which bind, and the Technical Team's safeguards, offered for adoption and binding only where Standards approves them or they carry Business Support's privacy policy (contract guarantee 9)."
   - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; the form in which it is obtained is not defined (contract open question 1; policy content)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."

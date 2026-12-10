@@ -96,5 +96,5 @@ Only edges to capabilities of `mgmt:journey/device-lifecycle-and-disposal`.
 3. Settled (Data Management & Security 10): the Security risk architect signs off.
 4. How affected teams are consulted before publication (entry, open question 4).
 5. Settled (Data Management & Security 10): a security policy binds on publication; whether Standards approval is by consensus or by the CEO or the CTO stays with `mgmt-shared-operations`.
-6. The risk appetite, and which policies allow an exception; where exceptions sit and who accepts is decided (Data Management & Security 11; entry, open question 6).
+6. The risk appetite, and which policies allow an exception; where exceptions sit and who accepts is decided (Data Management & Security 11; entry, open question 6). `bss.undecided.security-policy-exception-route` is retired (10 December 2026, The Board's point 16); until the appetite is set, `mgmt.undecided.risk-appetite-not-set` is raised. Whether a given policy allows an exception is read from the published policy.
 7. What a policy on removing company data from equipment says, and which laws it must meet: US federal and the states involved (not listed; e-waste rules vary by state), then Canada, federal and provincial. The RAG holds nothing on it (entry, open questions 2 and 8).

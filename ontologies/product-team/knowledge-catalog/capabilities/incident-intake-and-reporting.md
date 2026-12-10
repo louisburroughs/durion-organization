@@ -64,7 +64,7 @@ Not settled; each is an open question:
 - What makes customer reports "point to" a product incident (no criteria recorded).
 - Whether a report that suggests a security cause goes to SRE first or straight to Security operations & incident response.
 - How status updates and the list of affected customers reach Customer support from SRE.
-- How a breach notice reaches customers, and through which Product Team subdomain.
+- (Settled, open register pt-056, carried through by open register 2, confirmation 16: a breach notice reaches customers through Customer breach notice delivery in Customer success & accounts, not through this capability.)
 
 ## Rules it depends on
 

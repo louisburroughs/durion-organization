@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 10)
 ---
 
 # Release deployment

@@ -12,9 +12,12 @@
 # are allocated by the team's consensus, before the first TMLU is negotiated.
 # Decided 7 December 2026 (steward survey, Coaching & Advice 5): in every journey, a rebuilt team included, the
 # team's needs are identified before responsibilities are allocated.
-# Not covered, because undecided: whether allocations outside onboarding and reallocation need the team's consensus;
-# what happens when the member and the rest of the team do not agree, or no member takes a responsibility; where the
-# list of the team's responsibilities comes from; the return of responsibilities after a long absence.
+# Settled, no scenario yet (steward survey, Team Management 4 and 9; open register 2, CONFIRMATIONS point 16): every
+# allocation needs the team's consensus; a responsibility no present member takes goes to the team's consensus
+# between a staffing need and outside help, after its own budget check (contract guarantees 8 and 9).
+# Not covered, because undecided: what happens when the member and the rest of the team do not agree on first
+# responsibilities; where the list of the team's responsibilities comes from; the return of responsibilities after a
+# long absence.
 Feature: Responsibility allocation
 
   Scenario: A new member's first responsibilities are allocated by the team's consensus

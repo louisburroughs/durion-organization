@@ -3,7 +3,8 @@
 # Written from pt:catalog/contract/release-deployment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Sources (added): ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
+# Sources (added): ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14);
+# ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 10)
 # Kept visible: no operation here approves a release, rolls one back, tracks a
 # mandatory change to its date or selects a vendor.
 
@@ -126,7 +127,8 @@ operations:
     when_to_use: >-
       Emitted at the start and end of each deployment.
     when_not_to_use: >-
-      It is not a report of delivery risk to the Management Team.
+      It is not a report of delivery risk; that goes from Release planning
+      and rollback into the team's risk report.
     inputs:
       - fact: "The deployment record"
         from: "pt:subdomain/devops"
@@ -148,37 +150,6 @@ operations:
       on_behalf_of: not_applicable
     open: false
     open_note: ""
-
-  - id: "pt:operation/release-deployment/issue-delivery-risk-report"
-    purpose: "Report the team's delivery risk to Enterprise risk."
-    kind: command
-    when_to_use: >-
-      Use it when the team's delivery carries a risk to report.
-    when_not_to_use: >-
-      It reports on no other team's delivery and asks Enterprise risk for no
-      approval.
-    inputs:
-      - fact: "The deployment record"
-        from: "pt:subdomain/devops"
-        personal_data: false
-        required: open
-        note: "What delivery risk draws on is not defined."
-    outputs:
-      - fact: "Delivery risk"
-        to: "mgmt:subdomain/enterprise-risk"
-        personal_data: false
-    preconditions: []
-    guarantees: []
-    errors:
-      - "pt.undecided.delivery-risk-content"
-    permission: "pt:permission/release-deployment/issue-delivery-risk-report"
-    callers:
-      roles:
-        - "pt:role/delivery-engineer"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: what delivery risk is and when it is reported."
 
   - id: "pt:operation/release-deployment/read-deployment-record"
     purpose: "Read which releases were deployed, when, and with what result."
@@ -213,16 +184,9 @@ operations:
     open: false
     open_note: ""
 
-events:
-  - id: "pt:event/release-deployment/delivery-risk-reported"
-    direction: emits
-    fact: "Delivery risk"
-    personal_data: false
-    cross_domain_contract: "pt:catalog/contract/devops-to-enterprise-risk-delivery-risk"
-    counterpart: "mgmt:subdomain/enterprise-risk"
-    operation: "pt:operation/release-deployment/issue-delivery-risk-report"
+events: []
 
 open_questions:
-  - "Who approves a release for deployment is not recorded; the check reads an approval whose source is open (contract open question 1)."
+  - "Who approves a release is settled (the Product engineer, Product Development 9); how a higher-risk release is agreed is open (contract open question 1)."
   - "No operation reports a mandatory change's progress: it goes back through Project management, and no row links DevOps with it (contract open question 3)."
-  - "What delivery risk is, and when it is reported, is not defined (contract open question 2)."
+  - "The former operation issue-delivery-risk-report and its event pt:event/release-deployment/delivery-risk-reported were removed (open register 2, confirmation 10): delivery risk reaches Enterprise risk only inside the team's risk report, from release-planning-and-rollback's issue-periodic-delivery-risk-input."

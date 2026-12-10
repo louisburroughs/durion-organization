@@ -65,17 +65,17 @@ A **published constraint with help to meet it** (Business Support context map, s
 | --- | --- | --- |
 | The team relies on a draft that is not approved | `bss.not-ready.security-policy-not-approved` | Applies only published policies |
 | The team asks which policy covers a matter and none does | `bss.not-found.no-security-policy-covers-question` | Takes the need to the Security risk architect |
-| The team asks for an interim exception | `bss.undecided.security-policy-exception-route` | Raises the open question; reports the shortfall |
+| The team asks for an exception and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-policy-exception-route`, settled by Data Management & Security 11) | Meets the policy as published meanwhile; reports the shortfall |
 
 ## Links
 
 - Capability contracts on each side: [`security-policy-and-standards.md`](security-policy-and-standards.md). Product engineering side: none written.
 - Specifications: [`../specifications/security-policy-and-standards.feature`](../specifications/security-policy-and-standards.feature)
 - Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md)
-- Decisions: none recorded on this link.
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 11 (exceptions sit in Security policy & risk; the owning team accepts only within the risk appetite, in writing and time-limited).
 
 ## Open questions
 
 1. How affected teams are consulted before a policy is published (gap, `bss:journey/security-policy-lifecycle`, stage 2); no row carries a team's view back.
-2. Whether a team may ask for an interim exception, and who grants it (gap, `bss:journey/policy-non-conformance`, stage 3).
+2. Decided (Data Management & Security 11; confirmed 10 December 2026 under The Board's point 16): exceptions sit in Security policy & risk, and the owning team accepts a security risk only within the risk appetite, in writing and time-limited, where the policy allows; nobody accepts above appetite. `bss.undecided.security-policy-exception-route` is retired; until the risk appetite is set, `mgmt.undecided.risk-appetite-not-set` is raised.
 3. The graph relates the capability to the Product Development domain, the maps to Product engineering; whether other Product Team subdomains (DevOps, SRE) receive security policies directly is not recorded.
