@@ -26,7 +26,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028) | may be | always |
+| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028); or, for a service credit or refund, Customer success & accounts, sent by `pt:capability/service-credit-and-refund-decisions` on the row "Above-limit credit or refund: the team's request; Governance's recorded exception or decline back" (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle; to be drawn in both maps) | may be | always |
 | The team pricing limit in force | The limit as Governance's record holds it | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (candidate) | no | before an answer |
 
