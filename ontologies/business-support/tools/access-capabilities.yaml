@@ -3548,6 +3548,7 @@ access_capabilities:
   permissions:
   - bss:permission/tmlu-record-keeping/read-commitment-facts
   - bss:permission/tmlu-record-keeping/record-delivered-work-evidence
+  - bss:permission/tmlu-record-keeping/hand-over-tmlu-original
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper

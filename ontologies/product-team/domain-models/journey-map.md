@@ -1295,7 +1295,7 @@ Corrects an approved term or rule found to be wrong and tells everything that re
 | 4 | Handling of any product incident | Incident response | Incident coordinator, Site reliability engineer |
 | 5 | Correction of the entry | Ontology rule correction method (Technical Team), Catalog error correction, Meaning approval | Catalog steward |
 | 6 | Regeneration of contracts and tools | Contract definition, MCP catalog generation | Contract and tool curator, Product engineer |
-| 7 | Correction of support answers and help content<br>*Gap:* Whether and how customers given a wrong answer are told is not decided. | Ontology-grounded answering, Help content currency | Support specialist, Education content author |
+| 7 | Correction of support answers and help content<br>*Gap:* Which customers received an answer resting on the corrected entry is not traced; Support request handling tells them (Product Ontology 13). | Ontology-grounded answering, Help content currency | Support specialist, Education content author |
 | 8 | Reporting of the risk<br>*Gap:* When a catalog error counts as product risk to report to Enterprise risk is not stated. | Enterprise risk register (Management Team) | Enterprise risk officer (Management Team) |
 
 ### Reviewing that approved rules are right in practice

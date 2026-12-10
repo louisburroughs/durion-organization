@@ -4139,6 +4139,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tmlu-record-keeping/hand-over-tmlu-original
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/tmlu-review-evidence-of-delivered-work
   label: Giving evidence of delivered work to a TMLU review
   description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.

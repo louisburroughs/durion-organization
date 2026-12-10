@@ -746,6 +746,16 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: pt:permission/budget-tracking-and-variance/record-funding-decision
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-funding-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/bundle-indexing-and-competency-testing/publish-indexes
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -5476,16 +5486,6 @@ permissions:
   ai_agent: unattended
   description: Tell SRE that a deployment of the product is under way or done.
   described: true
-- id: pt:permission/release-deployment/issue-delivery-risk-report
-  capability: pt:capability/release-deployment
-  kind: command
-  operations:
-  - pt:operation/release-deployment/issue-delivery-risk-report
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Send the team's delivery risk to Enterprise risk in the Management Team.
-  described: true
 - id: pt:permission/release-deployment/read-deployment-record
   capability: pt:capability/release-deployment
   kind: query
@@ -7276,6 +7276,16 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: pt:permission/tmlu-record-keeping/hand-over-tmlu-original
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/hand-over-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/tmlu-review/read-review-status
   capability: pt:capability/tmlu-review
   kind: query

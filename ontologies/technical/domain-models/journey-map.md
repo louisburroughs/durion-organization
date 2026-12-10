@@ -156,7 +156,7 @@ Works with a university or the research community on a shared research question,
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Identification of the partner and question | Research partnership coordination, Research agenda setting | Technology researcher |
-| 2 | Alignment with strategic partnerships<br>*Gap:* Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided. | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
+| 2 | Alignment with strategic partnerships<br>*Gap:* Which Management subdomain agrees to a research partnership, and on which context-map row, is not decided (that Management Team agreement is needed is decided: Talent Development 11). | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
 | 3 | Research agreement<br>*Gap:* Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap). | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
 | 4 | Joint experiments | Practical experimentation, Sandbox provisioning, Non-production isolation | Technology researcher, Sandbox steward |
 | 5 | Recording of shared results<br>*Gap:* Publication of results and their review are not covered. | Research partnership coordination | Technology researcher |
@@ -1775,7 +1775,7 @@ Shows the Management Team that the Technical Team is neither second-class nor a 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Gathering of outcomes<br>*Gap:* When reporting happens is not decided. | Advancement and transfer reporting, Mentor capacity monitoring | Talent pathway steward |
-| 2 | Preparation of the aggregate report<br>*Gap:* The level of aggregation that keeps individual personnel data out of shared records is not defined. | Advancement and transfer reporting | Talent pathway steward |
+| 2 | Preparation of the aggregate report | Advancement and transfer reporting | Talent pathway steward |
 | 3 | Intake by the Management Team | Advancement outcome intake (Management Team), Aggregate people-risk reporting (Management Team) | Reward and retention specialist (Management Team), Well-being and safety coordinator (Management Team) |
 | 4 | Feedback into the team's talent practices | Learning effectiveness review, Team process improvement | Talent pathway steward, Capability assessor |
 

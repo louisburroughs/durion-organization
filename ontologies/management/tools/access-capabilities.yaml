@@ -439,6 +439,15 @@ access_capabilities:
   roles:
   - mgmt:role/chief-technology-officer
   - mgmt:role/portfolio-steward
+- id: mgmt:access/capital-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/capital-allocation/give-funding-request-part
+  basis: owned_by
+  roles:
+  - mgmt:role/treasurer
 - id: mgmt:access/capital-allocation-deciding
   label: Deciding the portfolio's capital allocation
   description: Prepare, decide and record the capital allocation across the product portfolio and pass the funding envelopes on to Product portfolio management.
@@ -2359,6 +2368,15 @@ access_capabilities:
   - mgmt:role/corporate-buyer
   - mgmt:role/payroll-and-benefits-administrator
   - mgmt:role/financial-controller
+- id: mgmt:access/investment-case-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/investment-case-management/decide-funding-request
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.
@@ -2919,6 +2937,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/mandatory-cross-team-change-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/market-intelligence-interpretation
   label: Interpreting market intelligence
   description: Record and read market intelligence on technology trends and on signals for the products and new ventures; the Portfolio steward also records key-account input.

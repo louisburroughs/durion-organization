@@ -6276,6 +6276,16 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it; disposal cannot be undone.
   described: true
+- id: tech:permission/tmlu-record-keeping/hand-over-tmlu-original
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/hand-over-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/tmlu-review/check-commitment-evidence
   capability: tech:capability/tmlu-review
   kind: query

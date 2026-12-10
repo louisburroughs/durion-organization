@@ -928,7 +928,7 @@ Facilitates a team's discussion so it can reach its own consensus decision.
 | --- | --- | --- | --- |
 | 1 | Request for facilitation | Facilitation, coaching and advice requests (Product Team), Service request intake | Consensus facilitator (Product Team), Service request coordinator |
 | 2 | Preparation of the discussion | Consensus facilitation | Consensus facilitator |
-| 3 | Facilitated discussion<br>*Gap:* When Business Support facilitates its own team's decision, independence of the facilitator is not addressed. | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
+| 3 | Facilitated discussion | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 4 | Handling of conflicts of interest raised | Conflict of interest handling (Product Team), Conflict-of-interest rule setting (Management Team) | Consensus facilitator (Product Team), Governance rules steward (Management Team) |
 | 5 | Recording of the decision by the team<br>*Gap:* Only Business Support has a decision-log capability; where other teams record decisions is not modelled. | Team decision log | Business Support consensus steward |
 | 6 | Check of remaining steps when deadlocked<br>*Gap:* Proposal. | Escalation readiness guidance | Consensus facilitator |
@@ -1287,7 +1287,7 @@ Takes a shared marketing method or template (including market and competitor res
 | 4 | Alignment with corporate brand usage rules | Brand usage rules (Management Team) | Brand and communications steward (Management Team), Marketing methods steward |
 | 5 | Publication of the method in the shared library | Marketing method library, Service catalog publication, Marketing template provision | Marketing methods steward, Service catalog owner |
 | 6 | Use of the method by teams for their own marketing | Product positioning (Product Team), Marketing materials production (Product Team), Campaign management (Product Team), Market and competitor analysis (Product Team), Corporate communications (Management Team) | Product marketer (Product Team), Brand and communications steward (Management Team) |
-| 7 | Revision or retirement of the method<br>*Gap:* A retired method stays readable, marked retired, for a notice period; how long the notice period is and how teams still using a retired template are told are open. | Marketing method library | Marketing methods steward |
+| 7 | Revision or retirement of the method<br>*Gap:* A retired method stays readable, marked retired, for a notice period; how long the notice period is is open (bss2-036). | Marketing method library | Marketing methods steward |
 
 ### Analytics method from identified need to retirement
 
@@ -1424,7 +1424,7 @@ Carries a change in advertising, marketing-consent or privacy law (US federal or
 | 1 | Identification of the change and its obligations | Legal obligation tracking, Regulatory requirements translation (Management Team), Obligations register publication (Management Team) | Regulatory advisor, Compliance officer (Management Team), Privacy officer |
 | 2 | Assessment of affected methods and templates<br>*Gap:* No register links methods and templates to the obligations they carry. | Marketing compliance guidance | Marketing methods steward |
 | 3 | Update of methods and templates | Marketing compliance guidance, Marketing template provision | Marketing methods steward, Regulatory advisor |
-| 4 | Notice to teams and refresher training<br>*Gap:* How teams using a template are reached is not set out. | Marketing training delivery | Marketing and analytics trainer, Product marketer (Product Team) |
+| 4 | Notice to teams and refresher training | Marketing training delivery | Marketing and analytics trainer, Product marketer (Product Team) |
 
 ### Updating analytics guidance after a data-governance or privacy policy change
 
@@ -1562,7 +1562,7 @@ Helps a team check a new or existing vendor against Business Support's published
 | 1 | Explanation of the requirements that apply | Vendor security requirements guidance, Vendor security requirements | Vendor security liaison |
 | 2 | Gathering of the vendor's evidence<br>*Gap:* Which evidence is acceptable (for example an independent assurance report) is not recorded in the catalog. | Vendor security requirements guidance | Vendor security liaison, Team purchasing coordinator (Product Team) |
 | 3 | Assessment of gaps and residual risk | Security risk assessment, Data protection impact checks | Security risk architect, Privacy officer, Vendor security liaison |
-| 4 | Handling of a vendor that does not conform<br>*Gap:* What follows when a vendor cannot meet a requirement (exception, compensating control, or not buying) is not decided. | Policy non-conformance handling | Security risk architect, Vendor security liaison |
+| 4 | Handling of a vendor that does not conform | Policy non-conformance handling | Security risk architect, Vendor security liaison |
 | 5 | Team decision on the vendor | Team vendor management (Product Team) | Team purchasing coordinator (Product Team) |
 
 ### Supporting a team's review of its vendors' performance
@@ -2165,9 +2165,9 @@ Takes a member's unmet TMLU commitment through direct discussion, renegotiation,
 | --- | --- | --- | --- |
 | 1 | Direct discussion within the team | TMLU review | Business Support TMLU record keeper |
 | 2 | Renegotiation of the commitment | TMLU negotiation, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
-| 3 | Conflict coaching over the unfulfilled commitment<br>*Gap:* When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided. | Conflict coaching suitability check, Conflict coaching | Conflict coach |
+| 3 | Conflict coaching over the unfulfilled commitment | Conflict coaching suitability check, Conflict coaching | Conflict coach |
 | 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Consensus facilitator, Chief executive officer (CEO) (Management Team) |
-| 5 | Recording of the outcome in the TMLU record<br>*Gap:* How the team passes the original TMLU to the Management Team in a case that leads to termination is not described. | TMLU record keeping | Business Support TMLU record keeper |
+| 5 | Recording of the outcome in the TMLU record<br>*Gap:* The team hands the original to Governance only when a termination case starts; whether a copy stays with the team is not decided (second open register, confirmation 2, 10 December 2026). | TMLU record keeping | Business Support TMLU record keeper |
 
 ### Making a team decision by consensus
 
@@ -2197,7 +2197,7 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Recognition that consensus has failed<br>*Gap:* The point at which the team treats consensus as failed is not defined. | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Consensus facilitator |
+| 1 | Recognition that consensus has failed | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Consensus facilitator |
 | 2 | Hand-over of the issue with the steps already taken | Escalation to Management Team, Unresolved issue handover, Escalation process history | Business Support consensus steward, Consensus facilitator |
 | 3 | Resolution by the Management Team | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 | 4 | Recording and application of the resolution | Team decision log | Business Support consensus steward |

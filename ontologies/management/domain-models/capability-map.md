@@ -9,7 +9,7 @@ sources: [mgmt:model/domain-map]
 
 # Management Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 214 capabilities, of which 68 are proposals, with 523 links to other subdomains and domains (170 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 214 capabilities, of which 68 are proposals, with 524 links to other subdomains and domains (171 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -141,7 +141,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Mode | Spans | Roles |
 | --- | --- | --- | --- | --- | --- |
-| **Investment case management** | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | map | **AI-led, human-approved**<br>*AI can build and refresh each case from product results; a role holder approves it before it goes to capital planning.* | **Capital planning**: destination of investment cases; source of funding envelopes<br>**Strategy**: source of themes and goals | **Portfolio steward**, Chief executive officer (CEO) |
+| **Investment case management** | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | map | **AI-led, human-approved**<br>*AI can build and refresh each case from product results; a role holder approves it before it goes to capital planning.* | **Capital planning**: destination of investment cases; source of funding envelopes<br>**Strategy**: source of themes and goals<br>**Team budget & P&L, Product Team**: receives a team's funding request and gives the decision back, with Capital planning | **Portfolio steward**, Chief executive officer (CEO) |
 | **New venture authorization** | Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team. | map | **AI-assisted**<br>*Committing capital and people to a new venture is an accountable decision; AI evaluates the proposal and its assumptions.* | **New product & ontology proposals, Product Team**: source of proposals; destination of decisions<br>**Talent acquisition**: destination of team capacity needs | **Portfolio steward**, Chief executive officer (CEO), Chief technology officer (CTO) |
 | **Product succession and retirement** | Decides the succession, transfer and retirement of products in the portfolio. | map | **AI-assisted**<br>*These decisions affect customers and team members' livelihoods, so people decide; AI supplies the analysis and transition plans.* | **Product succession & continuity, Product Team**: succession planning for the product; its succession, transfer or retirement carried out once decided | **Portfolio steward**, Chief technology officer (CTO) |
 | **Team failure determination** | Determines, from product results and risk signals, whether a Product Team is failing. | map | **AI-assisted** (also deterministic)<br>*Signals can be monitored by rule, but declaring a team failing is a grave judgement that people must own.* | **Enterprise risk**: destination of product and delivery risk | **Portfolio steward**, Chief executive officer (CEO), Chief technology officer (CTO) |

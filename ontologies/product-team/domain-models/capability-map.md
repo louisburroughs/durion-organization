@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 182 capabilities, of which 89 are proposals, with 407 links to other subdomains and domains (177 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 182 capabilities, of which 89 are proposals, with 406 links to other subdomains and domains (176 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -56,7 +56,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Mode | Spans | Roles |
 | --- | --- | --- | --- | --- | --- |
-| **Release deployment** | Deploying the product's releases to production. | map | **Deterministic**<br>*An approved release is deployed by the pipeline as code; no judgement is needed at the deployment step itself.* | **Product engineering**: source of releases<br>**Enterprise risk, Management Team**: destination of delivery risk | **Delivery engineer**, Product engineer, Site reliability engineer |
+| **Release deployment** | Deploying the product's releases to production. | map | **Deterministic**<br>*An approved release is deployed by the pipeline as code; no judgement is needed at the deployment step itself.* | **Product engineering**: source of releases | **Delivery engineer**, Product engineer, Site reliability engineer |
 | **Delivery pipeline operation** | Building and running the product's build, test and deployment pipelines. | map | **Deterministic** (also AI-led, human-approved)<br>*Pipelines run as code; changes to them are drafted by AI and approved by a role.* | **CI/CD practices & pipeline tooling, Technical Team**: source of pipeline tooling and CI checks<br>**Catalog change control**: Catalog stewardship & change control reads the ontology results of the pipeline's checks (steward survey, Product Development 8) | **Delivery engineer**, Product engineer |
 | **Production infrastructure operation** | Running the product's production hosting and services, including its cloud and technology providers and access to them. | map | **AI-led, human-approved** (also deterministic)<br>*Infrastructure is defined as code and runs itself; changes to production and to access need a role's approval.* | **Identity & access management, Business Support Team**: handling of access requests<br>**SRE**: destination of operational signals | **Delivery engineer**, Site reliability engineer |
 | **Billing integration operation** | Embedding the standard billing service in the product and keeping the integration running. | map | **Deterministic** (also AI-led, human-approved)<br>*The integration runs as code once embedded; changes touch customers' money, so a role approves each one.* | **Pricing & subscriptions**: source of plans, prices and subscriptions<br>**Reusable frameworks & components, Technical Team**: source of the standard billing integration<br>**Revenue collection & billing operations, Management Team**: collection of revenue from billing data; stopping and resuming of service on non-payment | **Delivery engineer**, Product engineer |

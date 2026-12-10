@@ -19,7 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Billing provider management](billing-provider-management.feature) | 6 scenarios. | draft |
 | [Billing service configuration](billing-service-configuration.feature) | 9 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
-| [Board reporting](board-reporting.feature) | 11 scenarios. | draft |
+| [Board reporting](board-reporting.feature) | 12 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 10 scenarios. | draft |
 | [Brand usage rules](brand-usage-rules.feature) | 8 scenarios. | draft |
 | [Break-glass access custody](break-glass-access-custody.feature) | 5 scenarios. | draft |
@@ -51,7 +51,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.feature) | 5 scenarios. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.feature) | 9 scenarios. | draft |
 | [Control testing](control-testing.feature) | 7 scenarios. | draft |
-| [Outside investigation of fraud implicating someone in Accounting & financial reporting](controller-fraud-outside-investigation.feature) | 10 scenarios. | draft |
+| [Outside investigation of fraud implicating someone in Accounting & financial reporting](controller-fraud-outside-investigation.feature) | 11 scenarios. | draft |
 | [Corporate bonus rule setting](corporate-bonus-rule-setting.feature) | 5 scenarios. | draft |
 | [Corporate brand stewardship](corporate-brand-stewardship.feature) | 5 scenarios. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 6 scenarios. | draft |
@@ -72,7 +72,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Disclosure policy](disclosure-policy.feature) | 8 scenarios. | draft |
 | [Dispute settlement and resolution](dispute-settlement-and-resolution.feature) | 9 scenarios. | draft |
 | [Due diligence support](due-diligence-support.feature) | 5 scenarios. | draft |
-| [Emergency communications coordination](emergency-communications-coordination.feature) | 5 scenarios. | draft |
+| [Emergency communications coordination](emergency-communications-coordination.feature) | 6 scenarios. | draft |
 | [Emergency declaration and coordination](emergency-declaration-and-coordination.feature) | 16 scenarios. | draft |
 | [Employee expense reimbursement](employee-expense-reimbursement.feature) | 4 scenarios. | draft |
 | [Employee HR enquiries](employee-hr-enquiries.feature) | 6 scenarios. | draft |
@@ -103,7 +103,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Insurance programme management](insurance-programme-management.feature) | 7 scenarios. | draft |
 | [Internal capability assessment](internal-capability-assessment.feature) | 4 scenarios. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |
-| [Investment case management](investment-case-management.feature) | 7 scenarios. | draft |
+| [Investment case management](investment-case-management.feature) | 8 scenarios. | draft |
 | [Investor feedback handling](investor-feedback-handling.feature) | 4 scenarios. | draft |
 | [Investor feedback intake](investor-feedback-intake.feature) | 6 scenarios. | draft |
 | [Investor pitching](investor-pitching.feature) | 5 scenarios. | draft |
@@ -121,7 +121,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Member resignation intake](member-resignation-intake.feature) | 7 scenarios. | draft |
 | [Member TMLU agreement](member-tmlu-agreement.feature) | 4 scenarios. | draft |
 | [Member TMLU record keeping](member-tmlu-record-keeping.feature) | 11 scenarios. | draft |
-| [New-hire intake](new-hire-intake.feature) | 17 scenarios. | draft |
+| [New-hire intake](new-hire-intake.feature) | 18 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 8 scenarios. | draft |
 | [Non-payment service stop](non-payment-service-stop.feature) | 9 scenarios. | draft |
@@ -208,7 +208,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Termination decision](termination-decision.feature) | 7 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 6 scenarios. | draft |
 | [Time recording](time-recording.feature) | 6 scenarios. | draft |
-| [TMLU procedure stewardship](tmlu-procedure-stewardship.feature) | 10 scenarios. | draft |
+| [TMLU procedure stewardship](tmlu-procedure-stewardship.feature) | 11 scenarios. | draft |
 | [Trade-compliance programme](trade-compliance-programme.feature) | 6 scenarios. | draft |
 | [Treasury controls administration](treasury-controls-administration.feature) | 8 scenarios. | draft |
 | [Vendor sourcing and selection](vendor-sourcing-and-selection.feature) | 12 scenarios. | draft |

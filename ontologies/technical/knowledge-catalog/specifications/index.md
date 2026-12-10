@@ -123,7 +123,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Reliability practice guidance](reliability-practice-guidance.feature) | 6 scenarios. | draft |
 | [Research agenda setting](research-agenda-setting.feature) | 7 scenarios. | draft |
 | [Research method piloting](research-method-piloting.feature) | 13 scenarios. | draft |
-| [Research partnership coordination](research-partnership-coordination.feature) | 6 scenarios. | draft |
+| [Research partnership coordination](research-partnership-coordination.feature) | 7 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
 | [Reuse readiness assessment](reuse-readiness-assessment.feature) | 4 scenarios. | draft |
@@ -154,10 +154,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technology transfer experiments](technology-transfer-experiments.feature) | 8 scenarios. | draft |
 | [Technology transfer support](technology-transfer-support.feature) | 8 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 10 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 11 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 12 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
 | [Tool-catalog refresh in pipelines](tool-catalog-refresh-in-pipelines.feature) | 4 scenarios. | draft |
 | [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 6 scenarios. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 6 scenarios. | draft |
-| [Work coordination](work-coordination.feature) | 5 scenarios. | draft |
+| [Work coordination](work-coordination.feature) | 7 scenarios. | draft |

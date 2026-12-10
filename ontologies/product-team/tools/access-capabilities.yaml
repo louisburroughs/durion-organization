@@ -269,6 +269,7 @@ access_capabilities:
   permissions:
   - pt:permission/budget-tracking-and-variance/record-need-deferral
   - pt:permission/budget-tracking-and-variance/request-extra-funding
+  - pt:permission/budget-tracking-and-variance/record-funding-decision
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
@@ -3456,7 +3457,6 @@ access_capabilities:
   - pt:permission/release-deployment/check-release-ready
   - pt:permission/release-deployment/publish-release-to-production
   - pt:permission/release-deployment/notify-deployment
-  - pt:permission/release-deployment/issue-delivery-risk-report
   - pt:permission/release-deployment/read-deployment-record
   basis: owned_by
   roles:
@@ -4670,6 +4670,15 @@ access_capabilities:
   - pt:role/work-coordinator
   - pt:role/membership-coordinator
   - pt:role/consensus-facilitator
+- id: pt:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/tmlu-record-keeping/hand-over-tmlu-original
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/tmlu-record-stewardship
   label: Keeping the team's TMLU records
   description: Recording, reading, holding and disposing of the team's own TMLU records under the retention schedule and any legal hold.

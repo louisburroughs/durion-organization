@@ -5326,6 +5326,16 @@ permissions:
   ai_agent: none
   description: Mark the TMLU record of a member who has left the Business Support Team as closed.
   described: true
+- id: bss:permission/tmlu-record-keeping/hand-over-tmlu-original
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/hand-over-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-record-keeping/record-legal-hold
   capability: bss:capability/tmlu-record-keeping
   kind: command

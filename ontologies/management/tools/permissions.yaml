@@ -776,6 +776,16 @@ permissions:
   ai_agent: with_person
   description: Pass the funding envelopes of a decided allocation to Product portfolio management.
   described: true
+- id: mgmt:permission/capital-allocation/give-funding-request-part
+  capability: mgmt:capability/capital-allocation
+  kind: command
+  operations:
+  - mgmt:operation/capital-allocation/give-funding-request-part
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
   kind: query
@@ -3876,6 +3886,16 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/investment-case-management/decide-funding-request
+  capability: mgmt:capability/investment-case-management
+  kind: command
+  operations:
+  - mgmt:operation/investment-case-management/decide-funding-request
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/investor-feedback-handling/record-investor-feedback
   capability: mgmt:capability/investor-feedback-handling
   kind: command
@@ -4376,6 +4396,16 @@ permissions:
   ai_agent: with_person
   description: Record the progress a Product Team reports toward the fixed date of a declared mandatory change.
   described: true
+- id: mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
+  capability: mgmt:capability/mandatory-cross-team-change-coordination
+  kind: command
+  operations:
+  - mgmt:operation/mandatory-cross-team-change-coordination/record-method-and-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: query
