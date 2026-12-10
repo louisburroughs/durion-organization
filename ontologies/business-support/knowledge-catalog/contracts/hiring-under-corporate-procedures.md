@@ -71,7 +71,7 @@ Promises the Business Support Team that the person it selected for itself, and n
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
 | After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | The team decides what to do with its vacancy; Open |
 | After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | Open | Open (entry, open question 6) |
-| The hand-over or the hand-back has no agreed message to travel by | `bss.undecided.own-hire-handover-message` | Open: no context-map row and no cross-domain contract carries the Business Support Team's own hire | Stops and raises the open question (Open questions, 1) |
+| The hire approval, a decline or a withdrawal is to come back to the team and has no agreed message to travel by | `bss.undecided.own-hire-handover-message` (meaning to be narrowed to this) | Open: no context-map row carries the approval, a decline or a withdrawal back to Membership & hiring | Stops and raises the open question (Open questions, 1) |
 
 ## Rules enforced
 

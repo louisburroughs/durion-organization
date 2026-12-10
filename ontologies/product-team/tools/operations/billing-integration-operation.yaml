@@ -227,7 +227,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/standard-billing-integration/billing-integration-released"
+    direction: consumes
+    fact: "A release of the standard billing integration"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"
+    counterpart: "tech:subdomain/reusable-frameworks-components"
+    operation: "pt:operation/billing-integration-operation/propose-integration-change"
 
 open_questions:
   - "The mode is deterministic, which needs no approval block. The three change operations carry one because the graph's secondary mode and its reason have a role approve each change; whether that holds is for the steward (contract open question 6)."

@@ -27,7 +27,7 @@ Promises every team, and Employment & separation, one code of conduct in force, 
 | A change need | That the code is due for review, a law has changed, a gap was exposed or a team asks for a change; never a case about a person | Governance (journey stage 1); a team, as a request | no | when a change starts |
 | A proposed code, or a change to it | A draft; never the code | Governance rules steward (graph; candidate) | no | when the code is set or changed |
 | The legal obligations the code must reflect | Published obligations | Compliance (graph edge). Open: no context-map row | no | Open |
-| The decision on the code or the change | That it is decided. Open: who decides (entry, open question 2) | Open | no | before a change is in force |
+| The decision on the code or the change | That it is decided: Governance drafts, the Management Team agrees by consensus, and the change comes into force when Operating procedure documentation publishes it (Strategy & Governance 3; Confirmation 16 of the second open register) | Consensus decisions & escalation (Management Team); Operating procedure documentation (Governance) | no | before a change is in force |
 
 ## Outputs
 
@@ -39,7 +39,7 @@ Promises every team, and Employment & separation, one code of conduct in force, 
 
 ## Preconditions
 
-1. For a change to be in force: it has been decided ("A drafted change to the code is not in force until it is decided"). Open: by whom.
+1. For a change to be in force: the Management Team has agreed it by consensus and Operating procedure documentation has published it ("A drafted change to the code is not in force until it is decided"; Strategy & Governance 3).
 2. For the code to be given: a code of conduct is in force ("Every team receives the code of conduct in force"). Open: none is recorded yet.
 
 ## Guarantees

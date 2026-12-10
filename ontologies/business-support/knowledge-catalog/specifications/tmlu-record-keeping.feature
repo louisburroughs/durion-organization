@@ -78,3 +78,17 @@ Feature: TMLU record keeping
     Given the retention schedule sets no period for TMLU records, or the period has not passed
     When disposal of a TMLU record is asked for
     Then the record is kept
+
+  # The Board, open register 2, CONFIRMATIONS point 2 (10 December 2026).
+  Scenario: The original goes to Governance when a termination case starts
+    Given the team keeps the original of a member's TMLU
+    And a termination case concerning the member has started
+    When the original is asked for
+    Then the team hands the original to Governance
+
+  # The Board, open register 2, CONFIRMATIONS point 2 (10 December 2026).
+  Scenario: The original stays in the team while no termination case has started
+    Given the team keeps the original of a member's TMLU
+    And no termination case concerning the member has started
+    When the original is asked for
+    Then the original stays in the team

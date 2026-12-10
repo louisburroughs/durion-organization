@@ -63,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who agrees the strategy and what it contains are open (contract open questions 1 and 2); findings cross no context-map row (open question 3)."
+    open_note: "Who agrees the strategy and what it contains are open (contract open questions 1 and 2). Findings reach Compliance over the row Accounting & financial reporting to Compliance (open question 3, settled for findings)."
 
   - id: "mgmt:operation/fraud-prevention-strategy/publish-fraud-prevention-strategy"
     purpose: "Make the strategy, or its latest revision, available to Accounting & financial reporting, which operates the fraud controls under it."
@@ -137,6 +137,7 @@ events:
 
 open_questions:
   - "Who agrees the strategy (the Compliance officer or the Management Team) is not recorded; the record operation is called by the accountable role until it is set."
-  - "Fraud findings and the operation of the controls cross no context-map row back to Compliance; no event is consumed for them."
+  - "Fraud findings reach Compliance over the row Accounting & financial reporting to Compliance (Finance & Investor Relations 9), but no cross-domain contract is written for that row and no Finance tool design emits an event for it, so none is consumed here. The operation of the controls has no row back."
   - "Fraud risk to Enterprise risk stays inside Risk & Compliance; no cross-domain contract is needed."
-  - "Contract guarantee 8 (steward survey Risk & Compliance 15): fraud implicating the Financial controller is investigated under Compliance with an outside investigator. No operation is defined for it: it needs a capability, a permission and an outside-investigator hand-over first (listed in the steward-survey knock-on notes)."
+  - "The event strategy-published waits for a consuming operation in `mgmt-finance-investor-relations`'s `financial-fraud-controls` tool design (confirmations of 10 December 2026, point 23)."
+  - "Contract guarantee 8 (steward survey Risk & Compliance 15): fraud implicating the Financial controller, or anyone else in Accounting & financial reporting, is investigated under Compliance with an outside investigator, in `mgmt:capability/controller-fraud-outside-investigation` and its own tool design."

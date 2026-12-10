@@ -254,7 +254,21 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "bss:event/security-policy-and-standards/security-policy-published"
+    direction: consumes
+    fact: "That a security policy, or its revision, has been published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "pt:operation/secure-coding/check-security-change"
+  - id: "bss:event/security-policy-and-standards/security-policy-retired"
+    direction: consumes
+    fact: "That a published security policy has been retired"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "pt:operation/secure-coding/check-security-change"
 
 open_questions:
   - "No event is written: the capability emits nothing across a domain boundary on a cross-domain contract; a security question back to Security policy & risk has no row."
