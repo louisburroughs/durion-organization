@@ -426,6 +426,16 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: bss:permission/breach-notification/record-notice-delivery
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/record-notice-delivery
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/breach-notification/read-notification-decision
   capability: bss:capability/breach-notification
   kind: query
@@ -656,6 +666,16 @@ permissions:
   ai_agent: with_person
   description: Lets the Consensus facilitator record that a team's request for consensus facilitation arrived from Service request intake; it is not the request, approves nothing and waits for no first TMLU.
   described: true
+- id: bss:permission/consensus-facilitation/issue-facilitation-offer
+  capability: bss:capability/consensus-facilitation
+  kind: command
+  operations:
+  - bss:operation/consensus-facilitation/issue-facilitation-offer
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -1066,6 +1086,16 @@ permissions:
   ai_agent: unattended
   description: Lets a person or an AI agent acting for the Data steward add or update a business data asset's entry in the company-wide data catalog, reviewed afterwards by sampling.
   described: true
+- id: bss:permission/data-catalog-maintenance/approve-catalog-change
+  capability: bss:capability/data-catalog-maintenance
+  kind: command
+  operations:
+  - bss:operation/data-catalog-maintenance/approve-catalog-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/data-catalog-maintenance/record-personal-data-marking
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -1266,6 +1296,26 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: bss:permission/delegated-contract-signing/hand-over-to-another-signatory
+  capability: bss:capability/delegated-contract-signing
+  kind: command
+  operations:
+  - bss:operation/delegated-contract-signing/hand-over-to-another-signatory
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/delegated-contract-signing/decline-within-limit-signature
+  capability: bss:capability/delegated-contract-signing
+  kind: command
+  operations:
+  - bss:operation/delegated-contract-signing/decline-within-limit-signature
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/delegated-contract-signing/hand-over-signed-contract
   capability: bss:capability/delegated-contract-signing
   kind: command
@@ -1281,7 +1331,7 @@ permissions:
   kind: query
   operations:
   - bss:operation/delegated-contract-signing/read-signing-record
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: none
   description: TODO
@@ -3556,6 +3606,16 @@ permissions:
   ai_agent: with_person
   description: Ask Business Support's TMLU facilitator to support the review of one of the team's members' TMLU; shows that a named member's review is open.
   described: true
+- id: bss:permission/quarterly-tmlu-review-facilitation/request-review-reminders
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: command
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/request-review-reminders
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: event
@@ -3882,7 +3942,7 @@ permissions:
   operations:
   - bss:operation/renewal-and-exit-advice/issue-advice-not-ready-warning
   personal_data: false
-  approval: true
+  approval: false
   ai_agent: unattended
   description: TODO
   described: false
@@ -5186,6 +5246,16 @@ permissions:
   ai_agent: unattended
   description: Lets an AI agent pass an unusual question about the TMLU procedures to the TMLU facilitator for a person's help.
   described: true
+- id: bss:permission/tmlu-procedure-guidance/issue-facilitator-help
+  capability: bss:capability/tmlu-procedure-guidance
+  kind: command
+  operations:
+  - bss:operation/tmlu-procedure-guidance/issue-facilitator-help
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-procedure-guidance/read-procedure-explanation
   capability: bss:capability/tmlu-procedure-guidance
   kind: query

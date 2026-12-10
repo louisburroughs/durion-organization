@@ -576,6 +576,16 @@ permissions:
   ai_agent: none
   description: Decline a proposed billing setup so that it does not take effect.
   described: true
+- id: pt:permission/billing-service-configuration/record-handover-acceptance
+  capability: pt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - pt:operation/billing-service-configuration/record-handover-acceptance
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/billing-service-configuration/read-billing-setup
   capability: pt:capability/billing-service-configuration
   kind: query
@@ -4866,6 +4876,16 @@ permissions:
   ai_agent: none
   description: Approve a drafted order so that it is placed with the supplier and commits the team's money.
   described: true
+- id: pt:permission/product-purchasing/request-order-under-shared-contract
+  capability: pt:capability/product-purchasing
+  kind: command
+  operations:
+  - pt:operation/product-purchasing/request-order-under-shared-contract
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/product-purchasing/decline-order
   capability: pt:capability/product-purchasing
   kind: command
@@ -5536,6 +5556,16 @@ permissions:
   ai_agent: with_person
   description: Lets the Delivery engineer send Customer support the approved notice of what a release changes.
   described: true
+- id: pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/issue-periodic-delivery-risk-input
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/release-planning-and-rollback/read-release-plans
   capability: pt:capability/release-planning-and-rollback
   kind: query
@@ -5651,6 +5681,16 @@ permissions:
   kind: command
   operations:
   - pt:operation/research-privacy-safeguards/record-practitioner-consent
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/record-practitioner-withdrawal
   personal_data: true
   approval: false
   ai_agent: with_person

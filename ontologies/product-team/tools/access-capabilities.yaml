@@ -190,6 +190,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/billing-service-configuration/record-handover-acceptance
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/billing-setup-approval
   label: Set up agreed plans and prices in billing
   description: Propose, approve or decline the setup of agreed plans and prices in the billing service, and see the setup.
@@ -3043,6 +3052,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/product-purchasing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-purchasing/request-order-under-shared-contract
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -3443,6 +3461,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/release-planning-and-rollback-contribute
   label: Contribute to release plans
   description: Drafting release plans with their content and risk assessment, and seeing plans and roll-backs, without accepting any risk.
@@ -3561,6 +3588,7 @@ access_capabilities:
   described: false
   permissions:
   - pt:permission/research-privacy-safeguards/record-practitioner-consent
+  - pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
   basis: owned_by
   roles:
   - pt:role/practitioner-researcher

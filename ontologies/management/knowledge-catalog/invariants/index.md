@@ -6,4 +6,5 @@ Rules that must always hold. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [The result of the team's own budget check binds the vacancy](budget-check-result-binds-the-vacancy.md) | **The result of the team's own budget check binds: the vacancy is opened only on a result of "fits".** A revised draft budget never opens the vacancy for the hire that gave "does not fit"; a later check gives "fits" only in a new hiring... | draft |
 | [Only the Management Team ends employment](only-management-ends-employment.md) | The decision to terminate employment is reserved to the Management Team. | draft |

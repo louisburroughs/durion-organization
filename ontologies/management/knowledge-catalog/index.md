@@ -9,7 +9,7 @@ Read this index first, then one group's index. What each folder holds is in the 
 | [Glossary](glossary.md) | 552 terms | Terms and their definitions |
 | [Capabilities](capabilities/index.md) | 220 | What the business can do |
 | [Policies](policies/index.md) | 48 | Rules Durion has chosen |
-| [Invariants](invariants/index.md) | 1 | Rules that must always hold |
+| [Invariants](invariants/index.md) | 2 | Rules that must always hold |
 | State models | 0 | Lifecycles of key entities |
 | [Specifications](specifications/index.md) | 215 | Expected behaviour, in Gherkin |
 | [Contracts](contracts/index.md) | 267 | What each capability and each link between domains promises |

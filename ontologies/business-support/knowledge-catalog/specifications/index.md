@@ -15,7 +15,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Anonymised pattern sharing](anonymised-pattern-sharing.feature) | 6 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 8 scenarios. | draft |
 | [Application intake](application-intake.feature) | 4 scenarios. | draft |
-| [Breach notification](breach-notification.feature) | 11 scenarios. | draft |
+| [Breach notification](breach-notification.feature) | 12 scenarios. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 7 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 8 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 5 scenarios. | draft |
@@ -38,20 +38,20 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Data loss recovery support](data-loss-recovery-support.feature) | 6 scenarios. | draft |
 | [Data protection impact checks](data-protection-impact-checks.feature) | 7 scenarios. | draft |
 | [Data quality management](data-quality-management.feature) | 9 scenarios. | draft |
-| [Delegated contract signing](delegated-contract-signing.feature) | 6 scenarios. | draft |
+| [Delegated contract signing](delegated-contract-signing.feature) | 10 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 5 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Conflict coaching](disagreement-mediation.feature) | 12 scenarios. | draft |
 | [Dispute case support](dispute-case-support.feature) | 7 scenarios. | draft |
 | [Escalation process history](escalation-process-history.feature) | 9 scenarios. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.feature) | 9 scenarios. | draft |
-| [Escalation to Management Team](escalation-to-management-team.feature) | 5 scenarios. | draft |
+| [Escalation to Management Team](escalation-to-management-team.feature) | 9 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 7 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 9 scenarios. | draft |
 | [External training programme sourcing](external-training-programme-sourcing.feature) | 6 scenarios. | draft |
-| [Funding and phasing options](funding-and-phasing-options.feature) | 5 scenarios. | draft |
+| [Funding and phasing options](funding-and-phasing-options.feature) | 6 scenarios. | draft |
 | [Goal and measure-setting methods](goal-and-measure-setting-methods.feature) | 4 scenarios. | draft |
-| [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 9 scenarios. | draft |
+| [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 10 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 7 scenarios. | draft |
 | [Identity lifecycle management](identity-lifecycle-management.feature) | 11 scenarios. | draft |
 | [Individual management coaching](individual-management-coaching.feature) | 8 scenarios. | draft |
@@ -76,12 +76,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Off-boarding process development](off-boarding-process-development.feature) | 11 scenarios. | draft |
-| [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 8 scenarios. | draft |
+| [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 9 scenarios. | draft |
 | [Open-source licence advice](open-source-licence-advice.feature) | 6 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 10 scenarios. | draft |
 | [Out-of-hours security response](out-of-hours-security-response.feature) | 7 scenarios. | draft |
 | [Outside counsel engagement](outside-counsel-engagement.feature) | 9 scenarios. | draft |
-| [People-practice materials feedback](people-practice-materials-feedback.feature) | 6 scenarios. | draft |
+| [People-practice materials feedback](people-practice-materials-feedback.feature) | 7 scenarios. | draft |
 | [Personal data inventory](personal-data-inventory.feature) | 4 scenarios. | draft |
 | [Policy non-conformance handling](policy-non-conformance-handling.feature) | 8 scenarios. | draft |
 | [Post-incident review](post-incident-review.feature) | 5 scenarios. | draft |
@@ -136,11 +136,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 6 scenarios. | draft |
-| [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 7 scenarios. | draft |
+| [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 8 scenarios. | draft |
 | [TMLU needs identification](tmlu-needs-identification.feature) | 6 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 11 scenarios. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 6 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 7 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 8 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
 | [Trade compliance advice](trade-compliance-advice.feature) | 6 scenarios. | draft |
 | [Training provider review](training-provider-review.feature) | 5 scenarios. | draft |

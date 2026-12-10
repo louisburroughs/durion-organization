@@ -16,7 +16,7 @@ How the Business Support Team runs itself. The same TMLU framework applies to ev
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go first to mediation by a Coaching & Advice member who steps outside the debate, then to the Management Team (Governance), and return to the team. |
+| Consensus decisions & escalation | Making the team's own collective decisions by consensus. Unresolved issues go first to mediation by a Coaching & Advice member who steps outside the debate, then to the Management Team (Governance), and return to the team. The outcome is direction, binding only on a reserved matter; if the team still cannot agree, the matter goes to The Board with each member's position (Management Strategy & Governance 6; open register 2, pt2-039). |
 | Membership & hiring | Selecting and hiring the team's own members within corporate personnel and budget procedures. Also the team's side of a member's resignation, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
 | Project management | Planning and coordinating the team's own work, matching it to members' commitments and tracking progress |

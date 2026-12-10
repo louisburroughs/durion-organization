@@ -1981,7 +1981,7 @@ The team sets its bonus structure within corporate rules and passes the resultin
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Reading of the corporate bonus and pay rules | Role and pay frameworks (Management Team), Role and pay framework alignment (Business Support Team), Corporate bonus rule setting (Management Team) | People and pay framework steward (Management Team), Profit participation steward |
+| 1 | Reading of the corporate bonus rules | Role and pay framework alignment (Business Support Team), Corporate bonus rule setting (Management Team) | People and pay framework steward (Management Team), Profit participation steward |
 | 2 | Design or update of the bonus structure | Bonus structure design, Responsibility allocation | Profit participation steward, Membership coordinator, TMLU steward |
 | 3 | Agreement of the standing bonus structure by consensus | Consensus decision-making, Team decision record | Consensus facilitator, Profit participation steward |
 | 4 | Submission of bonus allocations for payout | Bonus payout (Management Team), Payroll processing (Management Team), Payroll tax withholding (Management Team), Bonus structure design | Profit participation steward, Payroll and benefits administrator (Management Team) |
@@ -2062,15 +2062,15 @@ When a team vendor fails, ends its service or is not renewed, the team replaces 
 - **Trigger:** A team vendor fails, announces the end of a service or model, or the team decides not to renew
 - **Outcome:** The product no longer depends on the vendor, data is returned, the contract is closed and records are kept
 - **Comes from:** Technical: model provider watch; pt-finance: team-vendor-review-and-renewal
-- **Leads to:** Management: supplier risk and exit planning
+- **Leads to:** Management: Enterprise risk, through pt:capability/team-risk-reporting
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Notice of vendor failure or service end | Model provider watch (Technical Team), Key dependency tracking, Reliability monitoring | Model provider watcher (Technical Team), Site reliability engineer, Team purchasing coordinator |
 | 2 | Activation of the exit plan and choice of replacement | Team vendor exit planning, Renewal and exit advice (Business Support Team), Sourcing options advice (Business Support Team), Build-or-buy evaluation (Technical Team) | Team purchasing coordinator, Team finance steward, Sourcing advisor (Business Support Team), Sourcing analyst (Technical Team) |
 | 3 | Contracting of the replacement | Outside service contracting | Team purchasing coordinator |
-| 4 | Return of data and closure of the contract | Contract ending and transfer support (Business Support Team), Customer environment and data migration | Contract counsel (Business Support Team), Delivery engineer, Team purchasing coordinator |
-| 5 | Input to the team's risk report | Supplier risk and exit planning (Management Team), Team risk reporting | Team purchasing coordinator, Work coordinator |
+| 4 | Return of data and closure of the contract | Contract ending and transfer support (Business Support Team), Vendor data recovery | Contract counsel (Business Support Team), Delivery engineer, Team purchasing coordinator |
+| 5 | Input to the team's risk report | Team risk reporting | Team purchasing coordinator, Work coordinator |
 | 6 | Retention of vendor and purchase records | Retention schedule management (Business Support Team), Records disposal (Business Support Team) | Records manager (Business Support Team) |
 
 ### Resolving a dispute with a team vendor
@@ -2373,7 +2373,6 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-2 of this team's 182 capabilities are used by no journey of any team:
+1 of this team's 182 capabilities are used by no journey of any team:
 
-- **Vendor data recovery** (DevOps)
 - **Plan service level confirmation** (SRE)

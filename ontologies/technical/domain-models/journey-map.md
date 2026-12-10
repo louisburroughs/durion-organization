@@ -36,7 +36,7 @@ Takes an innovation a Product Team found locally and investigates it in a Techni
 | 3 | Placing of the innovation on the research agenda<br>*Gap:* How the agenda ranks a Product Team innovation against scouting results and stated needs is not decided. | Research agenda setting, Team work planning | Technology researcher, Work coordinator |
 | 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
 | 5 | Running of the experiment | Practical experimentation, Experiment-based learning | Technology researcher, Mentor, Innovation liaison (Product Team) |
-| 6 | Recording of findings and reply to the origin team<br>*Gap:* No capability covers reporting the findings back to the origin team; where experiment records are kept and how long (retention rules from Records management & retention) is not stated. | Practical experimentation | Technology researcher, Innovation liaison (Product Team) |
+| 6 | Recording of findings and reply to the origin team<br>*Gap:* How long experiment records are kept is not stated. | Practical experimentation, Product Team innovation intake | Technology researcher, Innovation liaison (Product Team) |
 
 ### Scouting a new technology into an experiment
 
@@ -175,7 +175,7 @@ Develops and proves a way to move an application between technologies without lo
 | 1 | Identification of the portability need | Model provider watch, Recommended component watch, Tooling needs gathering | Model provider watcher, Portability method steward |
 | 2 | Drafting of the method | Migration method development | Portability method steward, Technology researcher, Ontology quality toolsmith |
 | 3 | Transfer experiments in a sandbox | Technology transfer experiments, Sandbox provisioning | Portability method steward, Technology researcher, Sandbox steward |
-| 4 | Check that the ontology survived the transfer<br>*Gap:* What 'without losing its ontology' is measured against is not defined. | Ontology consistency checking, Ontology coverage measurement | Ontology quality toolsmith |
+| 4 | Check that the ontology survived the transfer | Ontology consistency checking, Ontology coverage measurement | Ontology quality toolsmith |
 | 5 | Capture as a portability pattern | Portability pattern capture, Pattern catalog curation | Portability method steward, Innovation disseminator, Reference architect |
 | 6 | Documentation for adopters | Adoption documentation | Innovation disseminator |
 
@@ -929,7 +929,7 @@ Takes what a Product Team's review of an incident involving its AI agent shows i
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Handling and review of the incident by the Product Team | Incident response (Product Team), Post-incident review (Product Team), Production AI agent oversight (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
-| 2 | Sharing of the findings with the Technical Team<br>*Gap:* No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route. | Incident practice guidance | Innovation liaison (Product Team), Technology researcher |
+| 2 | Sharing of the findings with the Technical Team<br>*Gap:* Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3. | Incident practice guidance | Innovation liaison (Product Team), Technology researcher |
 | 3 | Analysis against tooling, methods and integrations | Agent evaluation tooling, Agent-led domain research, Model integration | Agent tooling engineer, Agent methods engineer |
 | 4 | Hand-over of a confirmed fault to the correction of agent tooling | Agent tooling fault notification | Agent tooling engineer |
 | 5 | Input to revised AI agent requirements | Agent requirements drafting | Agent tooling engineer, Standards proposer |

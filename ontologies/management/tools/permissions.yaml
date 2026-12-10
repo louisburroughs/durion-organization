@@ -526,6 +526,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the board decided on a matter, as the board gave it, and bring it back to where the matter sits.
   described: true
+- id: mgmt:permission/board-reporting/issue-shared-emergency-notice
+  capability: mgmt:capability/board-reporting
+  kind: command
+  operations:
+  - mgmt:operation/board-reporting/issue-shared-emergency-notice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/bonus-payout/record-bonus-allocations
   capability: mgmt:capability/bonus-payout
   kind: command
@@ -2536,6 +2546,16 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/record-binding-decision-review
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/record-binding-decision-review
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -4116,6 +4136,16 @@ permissions:
   ai_agent: unattended
   description: TODO
   described: false
+- id: mgmt:permission/joiner-and-leaver-setup/record-leaver-account-closure
+  capability: mgmt:capability/joiner-and-leaver-setup
+  kind: command
+  operations:
+  - mgmt:operation/joiner-and-leaver-setup/record-leaver-account-closure
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: query
@@ -4576,6 +4606,16 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: mgmt:permission/member-tmlu-record-keeping/hand-over-member-tmlu-original
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -4806,6 +4846,16 @@ permissions:
   ai_agent: unattended
   description: Reading the obligations and required controls of the last published version for a subject and place; it holds no personal data.
   described: true
+- id: mgmt:permission/obligations-register-publication/read-required-condition-entry
+  capability: mgmt:capability/obligations-register-publication
+  kind: query
+  operations:
+  - mgmt:operation/obligations-register-publication/read-required-condition-entry
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/offboarding/record-departure
   capability: mgmt:capability/offboarding
   kind: command
@@ -6246,6 +6296,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder record that a licence has been taken into use, so that it is no longer shown as available.
   described: true
+- id: mgmt:permission/renewal-and-licence-tracking/record-licence-release
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: command
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/record-licence-release
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/renewal-and-licence-tracking/record-licence-need
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: command
@@ -6916,6 +6976,16 @@ permissions:
   ai_agent: with_person
   description: May make a held shared vendor contract known to the Product Teams that depend on the vendor.
   described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract-end
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: query
@@ -7146,6 +7216,16 @@ permissions:
   ai_agent: none
   description: Grant a team's request for an exception to an approved standard and tell the team.
   described: true
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command

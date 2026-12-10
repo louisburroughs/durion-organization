@@ -233,7 +233,6 @@ access_capabilities:
   - tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal
   - tech:permission/ai-agent-standards-proposal/decline-agent-requirements-draft
   - tech:permission/ai-agent-standards-proposal/read-agent-requirements-proposal
-  - tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
   - tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
   - tech:permission/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft
   - tech:permission/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
@@ -513,8 +512,8 @@ access_capabilities:
   roles:
   - tech:role/tmlu-steward
 - id: tech:access/ambiguity-criteria-writing
-  label: "Write the criteria for ambiguity detection"
-  description: "Draft criteria for ambiguous or conflicting terms and rules, approve or decline a draft, and read the approved version."
+  label: Write the criteria for ambiguity detection
+  description: Draft criteria for ambiguous or conflicting terms and rules, approve or decline a draft, and read the approved version.
   described: true
   permissions:
   - tech:permission/ambiguity-criteria-writing/propose-ambiguity-criteria
@@ -692,8 +691,8 @@ access_capabilities:
   roles:
   - tech:role/capability-assessor
 - id: tech:access/backup-and-recovery-practice
-  label: "Draft backup and recovery requirements"
-  description: "Draft the backup and recovery requirements a product must meet, for submission to Standards after Business Support's review."
+  label: Draft backup and recovery requirements
+  description: Draft the backup and recovery requirements a product must meet, for submission to Standards after Business Support's review.
   described: true
   permissions:
   - tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements
@@ -738,7 +737,6 @@ access_capabilities:
   description: Help draft backup and recovery requirements from reference architectures and reliability practice, and follow what was proposed and decided; approve or send nothing.
   described: true
   permissions:
-  - tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
   - tech:permission/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
   basis: contributes
   roles:
@@ -1012,6 +1010,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/component-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/component-intake/withdraw-pending-intake
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/component-intake-decision
   label: Decide component intake
   description: Prepare intake checks and accept or decline candidate components for the maintained reusable set.
@@ -1316,6 +1323,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/component-maintainer
+- id: tech:access/design-system-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/design-system-maintenance/record-design-quality-check
+  basis: owned_by
+  roles:
+  - tech:role/design-system-steward
 - id: tech:access/design-system-reading
   label: Reading the released design system
   description: Reading the released design system a Product Team may adopt in its own product design.
@@ -1332,7 +1348,6 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/design-system-maintenance/propose-design-system-change
-  - tech:permission/design-system-maintenance/approve-design-system-release
   - tech:permission/design-system-maintenance/decline-design-system-change
   - tech:permission/design-system-maintenance/read-design-system
   basis: owned_by
@@ -1478,6 +1493,15 @@ access_capabilities:
   - tech:permission/escalation-to-management/hand-over-escalation
   - tech:permission/escalation-to-management/record-escalation-outcome
   - tech:permission/escalation-to-management/read-escalation
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
+- id: tech:access/escalation-to-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/escalation-to-management/record-board-referral
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
@@ -1737,8 +1761,8 @@ access_capabilities:
   roles:
   - tech:role/innovation-generalizer
 - id: tech:access/innovation-packaging
-  label: "Correct or withdraw a packaged innovation"
-  description: "Put a correction of a packaged innovation outside the maintained reusable set to the Innovation disseminator for approval, and withdraw one once approved."
+  label: Correct or withdraw a packaged innovation
+  description: Put a correction of a packaged innovation outside the maintained reusable set to the Innovation disseminator for approval, and withdraw one once approved.
   described: true
   permissions:
   - tech:permission/innovation-packaging/propose-package-correction
@@ -1823,11 +1847,20 @@ access_capabilities:
   roles:
   - tech:role/tmlu-steward
 - id: tech:access/learning-effectiveness-review
-  label: "Record members' feedback on talent practices"
-  description: "Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices."
+  label: Record members' feedback on talent practices
+  description: Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices.
   described: true
   permissions:
   - tech:permission/learning-effectiveness-review/record-member-feedback
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/learning-effectiveness-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/learning-effectiveness-review/hand-over-materials-feedback
   basis: owned_by
   roles:
   - tech:role/capability-assessor
@@ -1865,12 +1898,21 @@ access_capabilities:
   - pt:role/product-engineer
   - pt:role/delivery-engineer
 - id: tech:access/mandatory-change-tooling
-  label: "Handle late tooling and read the tooling check"
-  description: "Tell Shared services management that tooling for a declared mandatory change cannot be ready by the fixed date, and read the result of the tooling's check on a team's own product."
+  label: Handle late tooling and read the tooling check
+  description: Tell Shared services management that tooling for a declared mandatory change cannot be ready by the fixed date, and read the result of the tooling's check on a team's own product.
   described: true
   permissions:
   - tech:permission/mandatory-change-tooling/issue-late-tooling-notice
   - tech:permission/mandatory-change-tooling/read-tooling-check-result
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
+- id: tech:access/mandatory-change-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mandatory-change-tooling/issue-fault-warning
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
@@ -2149,6 +2191,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/model-adoption-record
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/model-adoption-record/record-shared-non-adoption
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/model-adoption-record-keeping
   label: Keeping the record of shared model adoptions
   description: Record the adoptions teams have approved of registered models, and look up who has adopted which model and version, in the shared semantic model registry.
@@ -2274,8 +2325,8 @@ access_capabilities:
   roles:
   - tech:role/reliability-practice-engineer
 - id: tech:access/monitoring-tooling-provision
-  label: "Warn adopters of faulty monitoring tooling"
-  description: "Warn the adopters of a version of the monitoring tooling that it is faulty, using the one register of recommendations and adoptions."
+  label: Warn adopters of faulty monitoring tooling
+  description: Warn the adopters of a version of the monitoring tooling that it is faulty, using the one register of recommendations and adoptions.
   described: true
   permissions:
   - tech:permission/monitoring-tooling-provision/issue-fault-warning
@@ -2316,6 +2367,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/observability-pattern-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/observability-pattern-design/withdraw-observability-pattern
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/observability-pattern-reading
   label: Read observability patterns to build practices
   description: Read the approved observability patterns of reference architectures to draft observability practices and tooling from them.
@@ -2423,6 +2483,15 @@ access_capabilities:
   - pt:role/customer-success-partner
   - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
+- id: tech:access/ontology-check-integration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-check-integration/issue-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/ontology-check-integration-packaging
   label: Packaging ontology checks as pipeline steps
   description: Package released ontology checks and automation as pipeline steps, approve or decline the packaging, and offer approved steps to Product Teams.
@@ -2696,8 +2765,8 @@ access_capabilities:
   - tech:role/api-contract-steward
   - tech:role/observability-tooling-engineer
 - id: tech:access/pipeline-tooling-provision
-  label: "Warn adopters of faulty pipeline tooling"
-  description: "Warn the adopters of a release of pipeline tooling that it is faulty, using the one register of recommendations and adoptions."
+  label: Warn adopters of faulty pipeline tooling
+  description: Warn the adopters of a release of pipeline tooling that it is faulty, using the one register of recommendations and adoptions.
   described: true
   permissions:
   - tech:permission/pipeline-tooling-provision/issue-fault-warning
@@ -2826,11 +2895,22 @@ access_capabilities:
   roles:
   - tech:role/practitioner-research-methodologist
 - id: tech:access/product-team-innovation-intake
-  label: "Hand the outcome back to the origin team"
-  description: "Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation."
+  label: Hand the outcome back to the origin team
+  description: Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation.
   described: true
   permissions:
   - tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
+- id: tech:access/product-team-innovation-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/product-team-innovation-intake/hand-over-experiment-findings
+  - tech:permission/product-team-innovation-intake/hand-over-meaning-query
+  - tech:permission/product-team-innovation-intake/record-origin-team-advice
   basis: owned_by
   roles:
   - tech:role/technology-researcher
@@ -2957,6 +3037,15 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/design-system-steward
+- id: tech:access/reference-architecture-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/reference-architecture-publication/withdraw-reference-architecture
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/reference-architecture-reading-for-products
   label: Read published reference architectures for a product
   description: Read the published reference architectures when choosing a product's architecture; reading asks for no approval and binds the team to nothing.
@@ -3194,8 +3283,8 @@ access_capabilities:
   roles:
   - tech:role/practitioner-research-methodologist
 - id: tech:access/research-method-piloting
-  label: "Invite Product Teams to host a pilot"
-  description: "Send an open invitation to host a pilot to Product Teams' Knowledge acquisition & practitioner research, with the method description, the success criteria and what is kept as de-identified findings."
+  label: Invite Product Teams to host a pilot
+  description: Send an open invitation to host a pilot to Product Teams' Knowledge acquisition & practitioner research, with the method description, the success criteria and what is kept as de-identified findings.
   described: true
   permissions:
   - tech:permission/research-method-piloting/request-pilot-host

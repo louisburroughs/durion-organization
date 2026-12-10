@@ -287,6 +287,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/board-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/board-reporting/issue-shared-emergency-notice
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/board-reporting-contribute-technology
   label: Contributing technology reporting to the board pack
   description: Putting technology reporting into the board pack and seeing what the board decided.
@@ -1489,6 +1498,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/emergency-declaration-and-coordination/record-joined-referral
   - mgmt:permission/emergency-declaration-and-coordination/record-emergency-closure
+  - mgmt:permission/emergency-declaration-and-coordination/record-binding-decision-review
   basis: owned_by
   roles:
   - mgmt:role/continuity-and-emergency-coordinator
@@ -2466,6 +2476,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/joiner-and-leaver-setup/request-missing-licence
   - mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
+  - mgmt:permission/joiner-and-leaver-setup/record-leaver-account-closure
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -2983,6 +2994,7 @@ access_capabilities:
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
   - mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
+  - mgmt:permission/member-tmlu-record-keeping/hand-over-member-tmlu-original
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
@@ -3064,6 +3076,15 @@ access_capabilities:
   - mgmt:permission/obligations-register-publication/propose-register-version
   - mgmt:permission/obligations-register-publication/approve-register-version
   - mgmt:permission/obligations-register-publication/read-published-obligations
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/obligations-register-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/obligations-register-publication/read-required-condition-entry
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
@@ -3826,6 +3847,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/renewal-and-licence-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-release
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/report-to-investors
   label: Report to investors and shareholders
   description: Draft reports to investors and shareholders, approve or decline them, deliver what was approved and read what was delivered.
@@ -4131,6 +4161,15 @@ access_capabilities:
   roles:
   - pt:role/team-purchasing-coordinator
   - bss:role/contract-counsel
+- id: mgmt:access/shared-vendor-contract-ownership
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/signal-and-follow-a-new-employee-setup
   label: Signal and follow a new employee's setup
   description: Give the signal that a selected person has been taken on and is to be equipped, and see whether the person is equipped before the hand-over to the team.
@@ -4236,6 +4275,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/standards-proposer
+- id: mgmt:access/standards-exception-and-non-conformance-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/standards-exception-deciding
   label: Decide exceptions and shortfalls
   description: Receive exception requests and shortfall reports, prepare assessments and grant or refuse exceptions.

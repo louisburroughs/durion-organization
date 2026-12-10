@@ -45,7 +45,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Component intake](component-intake.feature) | 7 scenarios. | draft |
 | [Component inventory tooling](component-inventory-tooling.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 10 scenarios. | draft |
-| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 9 scenarios. | draft |
+| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 11 scenarios. | draft |
 | [Contract compatibility checking](contract-compatibility-checking.feature) | 5 scenarios. | draft |
 | [Cross-context validation](cross-context-validation.feature) | 9 scenarios. | draft |
 | [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 7 scenarios. | draft |
@@ -69,10 +69,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Incident practice guidance](incident-practice-guidance.feature) | 8 scenarios. | draft |
 | [Innovation adoption reporting](innovation-adoption-register.feature) | 7 scenarios. | draft |
-| [Innovation generalization](innovation-generalization.feature) | 4 scenarios. | draft |
+| [Innovation generalization](innovation-generalization.feature) | 5 scenarios. | draft |
 | [Innovation packaging](innovation-packaging.feature) | 9 scenarios. | draft |
 | [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.feature) | 5 scenarios. | draft |
-| [Learning effectiveness review](learning-effectiveness-review.feature) | 6 scenarios. | draft |
+| [Learning effectiveness review](learning-effectiveness-review.feature) | 7 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 7 scenarios. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.feature) | 8 scenarios. | draft |
 | [MCP catalog refresh](mcp-catalog-refresh.feature) | 7 scenarios. | draft |
@@ -82,7 +82,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Membership change handling](membership-change-handling.feature) | 6 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 5 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 8 scenarios. | draft |
-| [Migration method development](migration-method-development.feature) | 4 scenarios. | draft |
+| [Migration method development](migration-method-development.feature) | 5 scenarios. | draft |
 | [Model adoption record](model-adoption-record.feature) | 7 scenarios. | draft |
 | [Model integration](model-integration.feature) | 8 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 6 scenarios. | draft |
@@ -106,23 +106,23 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Pipeline ontology checks](pipeline-ontology-checks.feature) | 9 scenarios. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.feature) | 8 scenarios. | draft |
 | [Placed person admission](placed-person-admission.feature) | 7 scenarios. | draft |
-| [Portability pattern capture](portability-pattern-capture.feature) | 8 scenarios. | draft |
+| [Portability pattern capture](portability-pattern-capture.feature) | 9 scenarios. | draft |
 | [Practical experimentation](practical-experimentation.feature) | 5 scenarios. | draft |
 | [Practitioner observation method](practitioner-observation-method.feature) | 5 scenarios. | draft |
 | [Practitioner research safeguards](practitioner-research-safeguards.feature) | 9 scenarios. | draft |
 | [Product-ontology guideline drafting](product-ontology-guideline-drafting.feature) | 6 scenarios. | draft |
-| [Product Team innovation intake](product-team-innovation-intake.feature) | 9 scenarios. | draft |
+| [Product Team innovation intake](product-team-innovation-intake.feature) | 11 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 7 scenarios. | draft |
 | [Progress tracking](progress-tracking.feature) | 7 scenarios. | draft |
 | [Readiness review](readiness-review.feature) | 7 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 10 scenarios. | draft |
 | [Recommended component watch](recommended-component-watch.feature) | 5 scenarios. | draft |
 | [Reference architecture publication](reference-architecture-publication.feature) | 6 scenarios. | draft |
-| [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 8 scenarios. | draft |
+| [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 11 scenarios. | draft |
 | [Release and roll-back practice](release-and-roll-back-practice.feature) | 7 scenarios. | draft |
 | [Reliability practice guidance](reliability-practice-guidance.feature) | 6 scenarios. | draft |
 | [Research agenda setting](research-agenda-setting.feature) | 7 scenarios. | draft |
-| [Research method piloting](research-method-piloting.feature) | 10 scenarios. | draft |
+| [Research method piloting](research-method-piloting.feature) | 13 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 6 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
@@ -151,11 +151,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technical service offering](technical-service-offering.feature) | 5 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 6 scenarios. | draft |
 | [Technology scouting](technology-scouting.feature) | 4 scenarios. | draft |
-| [Technology transfer experiments](technology-transfer-experiments.feature) | 7 scenarios. | draft |
+| [Technology transfer experiments](technology-transfer-experiments.feature) | 8 scenarios. | draft |
 | [Technology transfer support](technology-transfer-support.feature) | 8 scenarios. | draft |
-| [TMLU negotiation](tmlu-negotiation.feature) | 8 scenarios. | draft |
+| [TMLU negotiation](tmlu-negotiation.feature) | 10 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 11 scenarios. | draft |
-| [TMLU review](tmlu-review.feature) | 7 scenarios. | draft |
+| [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
 | [Tool-catalog refresh in pipelines](tool-catalog-refresh-in-pipelines.feature) | 4 scenarios. | draft |
 | [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 6 scenarios. | draft |

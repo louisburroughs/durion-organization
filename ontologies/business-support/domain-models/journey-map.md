@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 136 journeys with 688 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 136 journeys with 689 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -207,7 +207,7 @@ Takes a team's complaint about how a Business Support service was delivered (lat
 | 1 | Receipt of the complaint<br>*Gap:* No capability covers receiving and tracking complaints about Business Support services. | Service request intake | Service request coordinator |
 | 2 | Investigation with the providing domain<br>*Gap:* No capability covers investigating a service complaint. Complaints about conduct or pay go elsewhere (bss:capability/complaint-route-signposting); this journey is about service quality only. | – | Service catalog owner |
 | 3 | Remedy agreed with the team | Team work planning | Business Support work coordinator, Service catalog owner |
-| 4 | Escalation when no remedy is agreed<br>*Gap:* Whether an unresolved service complaint between teams goes to conflict coaching, to the Management Team's shared services management or to escalated deadlock resolution is not decided. | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
+| 4 | Escalation when no remedy is agreed<br>*Gap:* An unresolved service complaint between teams uses the same route as any escalation: direct discussion and consensus facilitation, then escalation to Governance (Management Strategy & Governance 7; open-register-2 pt2-039). | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
 | 5 | Recording for performance review | Service level performance reporting, Service satisfaction measurement | Service demand analyst |
 
 ### Introducing a new team to Business Support services
@@ -296,7 +296,7 @@ Applies the Management Team's profit rules to the period's results so that every
 | 1 | Receipt of the profit rules in force<br>*Gap:* The profit rules themselves are not yet in any knowledge catalog. | Profit participation rule-setting (Management Team) | Financial controller (Management Team), Profit participation calculator |
 | 2 | Gathering of product results and team books | Product P&L reporting, Team and consolidated bookkeeping (Management Team) | Product economics analyst, Profit participation calculator |
 | 3 | Calculation of each team's participation | Profit participation calculation | Profit participation calculator, Product economics analyst |
-| 4 | Return of the calculated allocations to the Management Team<br>*Gap:* Whether the Management Team confirms the figures before they are issued is not stated in the domain maps; the context map shows only a two-way exchange of rules and allocations. | Profit participation calculation, Profit participation rule-setting (Management Team) | Profit participation calculator, Financial controller (Management Team) |
+| 4 | Return of the calculated allocations to the Management Team | Profit participation calculation, Profit participation rule-setting (Management Team), Calculated allocation confirmation (Management Team) | Profit participation calculator, Financial controller (Management Team) |
 | 5 | Issue of the profit participation statement to each team<br>*Gap:* The profit participation statement is listed as a message to define in the knowledge catalog (context-map.md, Next steps) and does not exist yet. | Profit participation calculation | Profit participation calculator |
 | 6 | Explanation of the derivation to each team | Product results explanation | Profit participation calculator, Profit participation steward (Product Team), Team budget steward (Technical Team), Business Support budget steward, Management Team budget steward (Management Team) |
 
@@ -1830,7 +1830,7 @@ Takes a published vulnerability or threat advisory to the products and systems i
 | 2 | Finding of affected products and systems | Vulnerability tracking, Shipped component inventory (Product Team), Recommendation and adoption register (Technical Team) | Security incident responder, Product engineer (Product Team) |
 | 3 | Rating and notice to owning teams | Vulnerability tracking, Security risk assessment, Component advisory and withdrawal (Technical Team) | Security incident responder, Security risk architect, Component maintainer (Technical Team) |
 | 4 | Fixing by the owning team | Live product maintenance (Product Team), Release deployment (Product Team), Component maintenance and release (Technical Team) | Product engineer (Product Team), Delivery engineer (Product Team), Component maintainer (Technical Team) |
-| 5 | Confirmation of closure or handling as an incident<br>*Gap:* If the vulnerability has been exploited, the journey continues as a security incident. | Vulnerability tracking, Security incident response | Security incident responder |
+| 5 | Confirmation of closure or handling as an incident<br>*Gap:* If the vulnerability has been exploited, the journey hands to `bss:journey/security-incident-response`. | Vulnerability tracking, Security incident response | Security incident responder |
 
 ### Handling a team that cannot yet meet a security or privacy policy
 
@@ -2130,9 +2130,10 @@ Brings a newly hired member into the team's ways of working, first responsibilit
 | --- | --- | --- | --- |
 | 1 | Set-up of workplace equipment, accounts and access | Joiner and leaver setup (Management Team), Device provisioning and lifecycle (Management Team), Access provisioning, Identity lifecycle management | Workplace technology administrator (Management Team), Access administrator |
 | 2 | Introduction to the team's ways of working | New member onboarding, Onboarding and feedback training and materials | Business Support membership coordinator, People-practice trainer, Self-management coach |
-| 3 | Allocation of first responsibilities | Responsibility allocation, TMLU needs identification, Consensus decision-making | Business Support TMLU record keeper, Business Support work coordinator |
-| 4 | Negotiation and recording of the first TMLU | TMLU negotiation, TMLU record keeping, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
-| 5 | Inclusion of the member in the team's work plan | Work-to-commitment matching, Team work planning | Business Support work coordinator |
+| 3 | Identification of the needs the member's TMLU must cover | TMLU needs identification | TMLU facilitator |
+| 4 | Allocation of first responsibilities | Responsibility allocation, Consensus decision-making | Business Support TMLU record keeper, Business Support work coordinator |
+| 5 | Negotiation and recording of the first TMLU | TMLU negotiation, TMLU record keeping, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
+| 6 | Inclusion of the member in the team's work plan | Work-to-commitment matching, Team work planning | Business Support work coordinator |
 
 ### Reviewing members' TMLUs
 
@@ -2190,7 +2191,7 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus
-- **Outcome:** The Management Team has resolved the issue, and the team has recorded and applied the resolution
+- **Outcome:** The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position
 - **Comes from:** Making a team decision by consensus (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait
 
