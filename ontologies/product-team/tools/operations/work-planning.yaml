@@ -199,7 +199,7 @@ events:
 
 open_questions:
   - "No event carries the retirement plan in or the planned retirement work out to Product succession & continuity: no context-map row or cross-domain contract links it with Project management (contract open question 2); both are named as facts only."
-  - "The row 'roadmap items' has no cross-domain contract yet; its owner is Product roadmap & improvement, so the roadmap items are named as an input fact."
+  - "Closed (open register 2, confirmation 23): the roadmap items arrive under pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items, consumed by propose-work-plan."
   - "The graph has no role id for a team member as such, so 'members approve each plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal."
   - "No operation records what follows when a plan is not approved: it is not recorded (contract open question 3)."
   - "Planned work is flagged as not personal data on the proposal that it names work and not a member; no review by Data Management & Security has been done."
