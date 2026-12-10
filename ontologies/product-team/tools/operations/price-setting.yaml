@@ -138,7 +138,7 @@ operations:
       Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit, or the limit has no value (the prices are then marked for re-check).
     when_not_to_use: >-
       Never use it for a proposal the team has not agreed, or for a price outside the limit.
-      It sets nothing up in billing: the agreed prices are handed over (Billing service configuration) and Revenue collection & billing operations configures them.
+      It sets nothing up in billing: the agreed prices are handed over (Agreed price and plan handover) and Revenue collection & billing operations configures them.
     inputs:
       - fact: "The price proposal"
         from: "pt:subdomain/pricing-subscriptions"

@@ -62,6 +62,6 @@ The rules are decided and in force, and available to Payroll & benefits and to t
 ## Open questions
 
 1. The content of the rules (pt-051, policy content).
-2. Who decides the rules and how often they are reviewed.
-3. The accountable role (parked).
+2. *Settled in part* (10 December 2026, open register 2, mgmt2-056): Management Team consensus decides the rules; the board approves only the profit rules the Management Team is paid under. How often they are reviewed stays open (mgmt2-057, policy content).
+3. *Settled* (9 December 2026, CONFIRMATIONS point 25): the accountable role is the Governance rules steward (a candidate role).
 4. Whether `mgmt-finance-investor-relations` reads `profit-participation-rule-setting` as covering any of this; I keep them apart.

@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-052)
 ---
 
 # Release planning and rollback: capability contract
@@ -138,6 +139,6 @@ Question 1 was for the steward; the rest are parked.
 2. Who approves a release and how a higher-risk release is agreed (gap, `pt:journey/production-release`, stage 1); whether accepting the deployment risk here is the approval Release deployment needs.
 3. Notice of a release to customers themselves (gap, `pt:journey/production-release`, stage 3).
 4. No context-map row carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps.
-5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks". Product Ontology 10, 11 and 14 add two Product Team hand-overs, the pre-release report in and the notice of a roll-back out, between Catalog stewardship & change control and DevOps; no context-map row for them is checked here, and who determines that a meaning is withdrawn is not recorded.
+5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks". Product Ontology 10, 11 and 14 add two Product Team hand-overs, the pre-release report in and the notice of a roll-back out, between Catalog stewardship & change control and DevOps; both rows are in the Product Team context map ("Catalog stewardship & change control -> DevOps: The pre-release report", Product Ontology 11; "DevOps -> Catalog stewardship & change control: A rollback, with whether its meaning is withdrawn", Product Ontology 14; checked 10 December 2026, open register 2, pt2-052). Who determines that a meaning is withdrawn is not recorded.
 6. When a roll-back is chosen over a fix, and what becomes of data written by a release that is rolled back.
 7. What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103); that it comes from here, on the row DevOps -> Project management, is decided (open register 2, pt2-017 and pt2-036).

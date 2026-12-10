@@ -170,7 +170,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: matching reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8; contract guarantee 8). Still open: which facts beyond capacity and availability count (contract open question 8), and Data Management & Security's agreement that an AI agent proposing matches reads these facts only."
+    open_note: "Settled: matching reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8; contract guarantee 8). Decided by Business Support with Data Management & Security's agreement (open register 2, bss2-060): an AI agent that proposes matches in Work-to-commitment matching reads only these facts, through this operation, under an access grant limited to this operation and recorded in Identity & access management. Still open: which facts beyond capacity and availability count (contract open question 8; policy content, bss2-059)."
 
   - id: "bss:operation/tmlu-record-keeping/record-delivered-work-evidence"
     purpose: "Record, with the team's own TMLU records, evidence of work a member has delivered, for the member's TMLU review."

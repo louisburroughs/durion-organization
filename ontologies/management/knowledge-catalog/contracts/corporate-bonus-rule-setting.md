@@ -12,6 +12,9 @@ sources:
   - mgmt:catalog/specification/corporate-bonus-rule-setting
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-056)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
 ---
 
 # Corporate bonus rule setting: capability contract
@@ -24,13 +27,13 @@ Promises Payroll & benefits and the teams that the bonus rules in force are ones
 | --- | --- | --- | --- | --- |
 | A ground for setting or revising the rules | That rules are first needed, due for review or no longer fit | Governance; a Product Team's bonus structure (stage 1 of its journey) | no | when rules are set |
 | The effect of candidate rules | A model of the rules on teams, in aggregate | Governance (AI-assisted) | no | when drafting |
-| The decision on the drafted rules | That the rules were decided | The deciding body (not recorded; default, Management Team consensus) | no | before the rules are in force |
+| The decision on the drafted rules | That the rules were decided | The Management Team, by consensus; the board's approval as well only where they are the profit rules the Management Team is paid under (open register 2, mgmt2-056; Strategy & Governance 1) | no | before the rules are in force |
 
 ## Outputs
 
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
-| The corporate bonus rules in force | The rules as decided | Payroll & benefits; Product Teams (through the journey) | no |
+| The corporate bonus rules in force | The rules as decided | Payroll & benefits; Product Teams, read at stage 1 of `pt:journey/bonus-structure-and-payout` ("Reading of the corporate bonus rules"), within which the team designs its bonus structure (open register 2, pt2-025) | no |
 
 ## Preconditions
 

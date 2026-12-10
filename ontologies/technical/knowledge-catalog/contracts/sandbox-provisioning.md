@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Sandbox provisioning: capability contract

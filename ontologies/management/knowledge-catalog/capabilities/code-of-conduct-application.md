@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/management-member-complaint-intake
   - mgmt:catalog/capability/decision-conflict-handling
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8, 9, 11)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
 ---
 
 # Code of conduct application

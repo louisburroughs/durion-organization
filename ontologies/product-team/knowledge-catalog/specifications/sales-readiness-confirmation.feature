@@ -27,11 +27,11 @@ Feature: Sales readiness confirmation
     Then it is not confirmed
     And the launch's readiness is not recorded as confirmed in every area
 
-  Scenario: The acceptance of the hand-over is read from Billing service configuration
+  Scenario: The acceptance of the hand-over is read from Agreed price and plan handover
     Given a launch that sells has been taken in
-    And Revenue collection & billing operations has sent back its acceptance of the hand-over to Billing service configuration
+    And Revenue collection & billing operations has sent back its acceptance of the hand-over to Agreed price and plan handover
     When the Account executive checks the conditions for sales readiness
-    Then the acceptance is read from Billing service configuration
+    Then the acceptance is read from Agreed price and plan handover
     And a hand-over returned with reasons is not taken as accepted
     And the acceptance is not a re-check of the price
 

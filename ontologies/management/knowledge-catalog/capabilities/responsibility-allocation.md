@@ -18,6 +18,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6, 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Responsibility allocation
@@ -97,7 +98,7 @@ No rule about allocation itself is written; none is needed beyond these.
 ## Used by
 
 - `mgmt:journey/mgmt-member-departure-handover`, "Handing over a departing Management Team member's responsibilities", stage 4, Reallocation of the departing member's responsibilities.
-- `mgmt:journey/mgmt-member-hiring`, stage 1, Identification of the membership need, as a "consider" use only (open register mgmt-069). The founder-role case (CEO and CTO roles, where the board states the need) is that journey's recorded deviation (mgmt-026).
+- `mgmt:journey/mgmt-member-hiring`, stage 1, Identification of the membership need, as a "consider" use only (open register mgmt-069). The journey has no founder-role case: a founder is not hired, and when a founder leaves the board appoints the successor CEO or CTO, with the team's hiring journey assisting (Board answer 1, open register mgmt2-011; the earlier note of a founder-role deviation, mgmt-026, is withdrawn).
 - Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/mgmt-new-member-onboarding` (stage 2), `mgmt:journey/mgmt-member-long-absence-cover` (stages 2 and 5), `mgmt:journey/mgmt-responsibility-coverage-cycle` (stage 2), `mgmt:journey/mgmt-code-of-conduct-in-team` (stage 3).
 
 ## Specification

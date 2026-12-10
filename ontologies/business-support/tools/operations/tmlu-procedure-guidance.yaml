@@ -2,8 +2,10 @@
 # Written from bss:catalog/contract/tmlu-procedure-guidance, for
 # tech:journey/first-tmlu-agreement, stage 2.
 # Kept visible: guidance is a service a team asks for and never a gate. The team's question
-# is an input fact. The approval blocks below are the TMLU facilitator's review AFTER the
-# effect, of the explanation only, never of the team's TMLU.
+# is an input fact. The approval blocks below are the TMLU facilitator's approval BEFORE the
+# effect, of the explanation only, never of the team's TMLU (steward survey, Coaching & Advice 7).
+# The facilitator's own help with an unusual case runs in the secondary mode, AI-assisted
+# (open register 2, bss2-002).
 
 id: "bss:tools/operations/tmlu-procedure-guidance"
 status: draft
@@ -103,7 +105,7 @@ operations:
       moment: before_effect
       what_is_approved: "The AI's explanation, reviewed by a person in the TMLU facilitator role against the TMLU procedures (steward survey, Coaching & Advice 7); never the team's TMLU."
     open: true
-    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6); the Technical and Management Teams have no context-map row (contract open question 5)."
+    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6). The Technical and Management Teams are served on the row drawn under decisions row bss-065 (contract open question 5, closed)."
 
   - id: "bss:operation/tmlu-procedure-guidance/request-facilitator-help"
     purpose: "Pass an unusual case to the TMLU facilitator, who helps the team apply the procedures."

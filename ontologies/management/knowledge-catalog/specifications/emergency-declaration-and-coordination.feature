@@ -92,6 +92,18 @@ Feature: Emergency declaration and coordination
     And the teams are told that the emergency is closed and the matter is back with them
     And the binding decisions are marked for review afterwards
 
+  Scenario: The binding decisions are reviewed in Enterprise risk after closure and the result goes to Governance for the board
+    Given an emergency has been closed in Enterprise risk
+    When the binding decisions taken during it are reviewed
+    Then the review is recorded with the emergency in Enterprise risk
+    And its result goes to Governance for the board through board reporting
+    And no binding decision is changed by the review
+
+  Scenario: The binding decisions are not reviewed before the emergency is closed
+    Given an emergency is declared and not yet closed
+    When the review of its binding decisions is to be recorded
+    Then nothing is reviewed or sent to Governance
+
   Scenario: A member holding the incident role refers without waiting for the team's consensus
     Given a situation crosses teams or cannot wait for consensus
     When a member of the owning team who holds the incident role refers it through the team's Consensus decisions & escalation subdomain

@@ -74,7 +74,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled (open register 2 pt2-030, part 1): the acceptance comes back to Billing service configuration on the row widened to two-way and is read from there; no event is defined yet. Still open: the readiness criteria (pt2-021, P); how a launch that does not sell is recognised is a Proposal only (pt2-030, part 3); which role confirms is a parked role question."
+    open_note: "Settled (open register 2 pt2-030, part 1): the acceptance comes back to Agreed price and plan handover on the row widened to two-way and is read from there; no event is defined yet. Still open: the readiness criteria (pt2-021, P); how a launch that does not sell is recognised is a Proposal only (pt2-030, part 3); which role confirms is a parked role question."
 
   - id: "pt:operation/sales-readiness-confirmation/read-sales-readiness"
     purpose: "Read whether sales has confirmed its readiness for a launch."

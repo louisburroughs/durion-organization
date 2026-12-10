@@ -48,7 +48,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 ## Guarantees
 
 1. Sales readiness is confirmed explicitly by the Account executive, and by nobody else; no AI agent and no other area confirms it ("Nobody else confirms sales readiness"; Go-to-Market 10).
-2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109). The acceptance is read from Billing service configuration, which receives it from Revenue collection & billing operations; a hand-over returned with reasons is not an acceptance (open register 2 pt2-030).
+2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109). The acceptance is read from Agreed price and plan handover (`pt:capability/billing-service-configuration`), which receives it from Revenue collection & billing operations; a hand-over returned with reasons is not an acceptance (open register 2 pt2-030).
 3. A sales readiness that is not confirmed leaves the launch readiness unconfirmed and puts the choice to wait or go without sales to the team's consensus ("Sales is not ready and the team decides"; Go-to-Market 10).
 
 ## Error behaviour
@@ -57,7 +57,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Sales readiness is to be confirmed for a launch that sells and Revenue collection & billing operations has not accepted the hand-over | `pt.not-ready.billing-handover-not-accepted` (*new*) | Sales readiness is not confirmed (guarantee 2) | Waits for the acceptance, or has the hand-over corrected in Billing service configuration |
+| Sales readiness is to be confirmed for a launch that sells and Revenue collection & billing operations has not accepted the hand-over | `pt.not-ready.billing-handover-not-accepted` (*new*) | Sales readiness is not confirmed (guarantee 2) | Waits for the acceptance, or has the hand-over corrected in Agreed price and plan handover |
 | The launch's readiness is to be recorded and sales has not confirmed | `pt.not-ready.launch-area-readiness-not-confirmed` | The launch readiness is not confirmed; nobody confirms for sales (guarantees 1 and 3) | Asks the Account executive to confirm |
 | The plans and prices for the release are not agreed | `pt.not-ready.prices-and-plans-not-agreed` | Nothing is confirmed | Takes them to the team's consensus |
 
@@ -79,7 +79,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 - Specification: [`../specifications/sales-readiness-confirmation.feature`](../specifications/sales-readiness-confirmation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` (pt-109)
-- Cross-domain contracts it relies on: none directly. The acceptance of the hand-over crosses from Revenue collection & billing operations to Billing service configuration on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030; the row is the cartographer's to redraw); this capability reads it inside Go-to-Market.
+- Cross-domain contracts it relies on: none directly. The acceptance of the hand-over crosses from Revenue collection & billing operations to Agreed price and plan handover on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030; the row is the cartographer's to redraw); this capability reads it inside Go-to-Market.
 
 ## Open questions
 

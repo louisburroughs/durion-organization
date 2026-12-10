@@ -9,6 +9,10 @@ capability: tech:capability/escalation-to-management
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-019)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - tech:catalog/capability/escalation-to-management
   - tech:catalog/specification/escalation-to-management
   - tech:catalog/capability/consensus-decision-making
@@ -60,7 +64,7 @@ Promises the Technical Team's members that an issue they cannot resolve by conse
 1. An issue that meets the preconditions is taken to the Management Team (Governance) for resolution ("An issue the team cannot resolve by consensus is taken to the Management Team"; Technical domain map, "Unresolved issues go to the Management Team").
 2. The issue stays undecided in the team while it is escalated; no vote or tie-breaker settles it (same scenario; `pt:catalog/invariant/consensus-not-voting`; `mgmt:catalog/contract/common-consensus-decision-making`, guarantees 2 and 3).
 3. No matter is escalated before Business Support's consensus facilitation has been tried ("A hiring decision is escalated only after consensus facilitation"; "Any matter is escalated only after consensus facilitation"; Team Management 3).
-4. The outcome of an escalated matter is direction to the team and is never recorded or used as the team's decision: the team must reach consensus itself. For a hiring decision, no vacancy is opened and nobody is handed over for employment on the outcome alone ("The outcome of an escalated hiring decision returns the matter to the team"; "The outcome of any escalated matter returns it to the team"; Management domain map, Decisions from review, 5 December 2026; Team Management 3).
+4. The outcome of an escalated matter is direction to the team and is never recorded or used as the team's decision: the team must reach consensus itself. For a hiring decision, no vacancy is opened and nobody is handed over for employment on the outcome alone ("The outcome of an escalated hiring decision returns the matter to the team"; "The outcome of any escalated matter returns it to the team"; Management domain map, Decisions from review, 5 December 2026; Team Management 3). On a matter other than a hiring decision this is also the Management Team's settled position: the outcome is direction that returns the matter to the team, binding only on a reserved matter, and a reserved matter is referred, not escalated (Management steward survey, Strategy & Governance 6 and 7; open register 2, pt2-039).
 5. Nothing is taken to the Management Team on a draft alone: an AI agent may assemble the steps already taken and draft the referral, and the members judge and own the case ("A drafted referral is not an escalation").
 6. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, Governance, "resolving escalated deadlocks"). No scenario.
 7. An urgent cross-team issue that cannot wait for consensus is not escalated here; it stays in Emergency referral and response (`tech:capability/emergency-referral-and-response`; Team Management 3). No scenario.
@@ -118,9 +122,9 @@ No edge to `tech:capability/advancement-and-transfer-reporting`: the persistent 
 2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability.
 3. The escalation procedure and the criteria for persistent deadlock are still to define.
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
-5. *Closed (Team Management 3):* the Management Team's outcome returns the matter to the team for every matter, which must then agree itself.
+5. *Closed (Team Management 3; Management Strategy & Governance 6; open register 2, pt2-039):* the Management Team's outcome returns the matter to the team for every matter, which must then agree itself; it binds only on a reserved matter, which is referred rather than escalated. `tech.undecided.escalation-outcome-for-other-matters` is not used here.
 6. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 7. Which Management role receives and resolves a Technical Team escalation.
 8. How the members' judgement that consensus has failed is reached, and whether one member may escalate.
-9. What happens when the team resolves the issue itself after escalating. *The second half is closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the matter goes to The Board with each member's position (guarantee 10).
+9. What happens when the team resolves the issue itself after escalating. *The second half is closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the matter goes to The Board with each member's position (guarantee 10). The referral to The Board is recorded by `record-board-referral` in the tool design (open register 2, tech2-019); no context-map row carries it.
 10. Guarantee 6 has no scenario.
