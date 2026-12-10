@@ -211,9 +211,16 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
     counterpart: "mgmt:subdomain/governance"
     operation: "bss:operation/consensus-decision-making/request-team-decision"
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: consumes
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
+    operation: "bss:operation/consensus-decision-making/record-consensus-outcome"
 
 open_questions:
-  - "The two consumed events realize the row 'Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support' (open register 2 confirm-apply, Q-051 common ground 1). No board's answer comes to the team (The Board, E-0 and E-3, 10 December 2026, superseding Q-086 option B). No consumes entry is written yet for Coaching & Advice's 'help has ended' event on the own-team facilitation row (bss3-042): the event id and its cross-domain contract are not yet written on the Coaching & Advice side. Every other output stays inside Team Management, where subdomains may share a model. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
+  - "The first two consumed events realize the row 'Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support' (open register 2 confirm-apply, Q-051 common ground 1). No board's answer comes to the team (The Board, E-0 and E-3, 10 December 2026, superseding Q-086 option B). The third, Coaching & Advice's 'help has ended' (bss3-042), is consumed at record-consensus-outcome as the nearest step: it closes the team's note of its facilitation request, and no outcome waits for it. Whether a separate operation should record a facilitation request and its close is open. Every other output stays inside Team Management, where subdomains may share a model. The two rows added on 5 December 2026 (the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) have no cross-domain contract yet, so no event is defined for them."
   - "A member's position must come from that member, but the graph has no role id for a Business Support Team member as such, so callers.roles cannot express that only the member gives it."
   - "The graph gives ai-assisted as a secondary mode (AI can prepare options and summaries beforehand). Mode human-only closes every operation here to AI agents, so that preparation has no operation; whether it should have one is a mode question for the graph."
   - "Whether record-consensus-outcome and bss:capability/team-decision-log are one recording or two is not settled by the contract; the log is written by another run."
