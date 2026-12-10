@@ -107,6 +107,8 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `iapp.org`: IAPP (global privacy law comparisons)
 - `ico.org.uk`: UK Information Commissioner's Office
 - `www.worldbank.org`: World Bank (business environment data by country)
+- `fightspam.gc.ca`: Canada's anti-spam legislation (CASL)
+- `crtc.gc.ca`: CRTC (CASL enforcement and guidance)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

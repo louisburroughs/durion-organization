@@ -125,6 +125,8 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `www.bis.gov`: US Bureau of Industry and Security (export controls)
 - `www.gov.uk`: UK Government (HMRC, employment, Companies House, export control)
 - `www.fatf-gafi.org`: FATF (anti-money-laundering standards)
+- `laws-lois.justice.gc.ca`: Justice Laws Website (Canadian federal statutes)
+- `www.ecfr.gov`: Electronic Code of Federal Regulations (US)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

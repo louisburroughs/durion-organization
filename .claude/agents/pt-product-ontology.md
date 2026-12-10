@@ -105,6 +105,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `spec.openapis.org`: OpenAPI Specification
 - `cucumber.io`: Cucumber / Gherkin reference
 - `adr.github.io`: Architecture Decision Records
+- `ethics.gc.ca`: Panel on Research Ethics (TCPS2, research with people)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

@@ -123,6 +123,8 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `eur-lex.europa.eu`: EUR-Lex (GDPR, EU AI Act and other EU law)
 - `www.sanctionsmap.eu`: EU Sanctions Map
 - `ofac.treasury.gov`: US OFAC sanctions
+- `fightspam.gc.ca`: Canada's anti-spam legislation (CASL)
+- `crtc.gc.ca`: CRTC (CASL enforcement and guidance)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

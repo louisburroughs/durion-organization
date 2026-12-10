@@ -138,6 +138,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `www.sba.gov`: US Small Business Administration
 - `www.worldbank.org`: World Bank (business environment data by country)
 - `www.iosco.org`: IOSCO (international securities regulation)
+- `delcode.delaware.gov`: Delaware Code (company law: votes, conflicts of interest)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

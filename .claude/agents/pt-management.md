@@ -115,6 +115,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `www.pmi.org`: Project Management Institute
 - `www.eeoc.gov`: US Equal Employment Opportunity Commission
 - `www.ilo.org`: International Labour Organization (labour standards, NATLEX)
+- `delcode.delaware.gov`: Delaware Code (company law: votes, conflicts of interest)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 
