@@ -225,7 +225,16 @@ operations:
     open: true
     open_note: "How Compliance reaches the classification is not governed by a cross-domain contract (contract open question 2)."
 
+events:
+  - id: "mgmt:event/trade-compliance-programme/programme-version-published"
+    direction: consumes
+    fact: "That a new or changed version of the trade-compliance programme and its classification guidance has been published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-classification"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "pt:operation/product-trade-classification/propose-classification"
+
 open_questions:
-  - "No event is defined: no cross-domain contract governs the classification passed back to Compliance; the existing contract for the row covers screening only."
+  - "Only the published programme version is consumed (open register 2, confirmation 23); no event passes the classification back to Compliance. The Management Team now has a cross-domain contract for the classification half of the row (compliance-to-product-engineering-trade-compliance-programme-and-classification); whether the hand-over should emit on it is not checked here."
   - "No operation sends a question for advice: it enters through Business Support's service request intake, and no context-map row links Product engineering with Regulatory & compliance advisory."
   - "The mode's rule puts an approval on propose-classification and hand-over-classification; the approver is the same candidate role that owns the capability."

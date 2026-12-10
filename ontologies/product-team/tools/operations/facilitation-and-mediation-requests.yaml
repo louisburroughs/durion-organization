@@ -187,6 +187,6 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is written: no cross-domain contract carries a request from Consensus decisions & escalation to Business Support. The row 'conflict coaching' is in both context maps and its contract is the Business Support Team's to write; no row carries consensus facilitation to a Product Team."
-  - "Contract open question 2: whether a request passes through Business Support's service request intake is not recorded, so no output is addressed to Service catalog & service levels."
+  - "No event is written: no cross-domain contract carries a request from Consensus decisions & escalation to Business Support. The rows 'conflict coaching' and 'Requests for consensus facilitation on any matter ...' are in the Product Team context map; their contracts are the Business Support Team's to write (it owns the service exposed)."
+  - "A request passes through Business Support's Service request intake as a catalog service (Coaching & Advice 4); the outputs still name the Coaching & Advice subdomains as destination, as the row does. Whether an output should be addressed to the intake subdomain instead is for bss-coaching-advice to say with its cross-domain contract."
   - "Contract open question 4: whether requests for individual and team coaching are made here is not recorded; no operation is designed for them."
