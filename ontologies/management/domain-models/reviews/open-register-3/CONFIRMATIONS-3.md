@@ -23,3 +23,7 @@ The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) P
 | K-10 | R-13 against Finance & Investor Relations 4 and 9 | (a) R-13 replaces them on releasing the payment run; the bank mandate stays as set (recommended). |
 | K-11 | R-27 against Risk & Compliance 10 and mgmt2-034 | (a) Both: Compliance requests a hold; on finance records the R-27 roles place it (recommended). |
 | K-12 | R-03 against Finance & Investor Relations 2 | (a) Read together: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support (recommended). |
+| K-13 | R-32, who records break-glass use | (b) A Workplace technology & support role records the use, not Business Support's Access administrator (The Board's own choice). |
+| K-14 | R-37 against Finance 7 and 15 | (a) R-37 governs: a vendor exit plan, renegotiation and exit rest on the team's consensus (recommended). |
+| K-15 | P-58 against bonus payout guarantee 6 | (a) P-58 governs: leavers are paid pro rata, and guarantee 6 changes to match (recommended). |
+| K-16 | P-66 against Experimentation & Innovation 14 | (a) P-66 governs a Product Team's own trials; decision 14 covers only the Technical Team's experiments (recommended). |
