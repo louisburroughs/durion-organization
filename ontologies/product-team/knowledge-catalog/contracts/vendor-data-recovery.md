@@ -83,6 +83,6 @@ Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:ca
 
 ## Open questions
 
-1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, in place of `pt:capability/customer-environment-and-data-migration`; the graph edge is for the steward.
+1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, in place of `pt:capability/customer-environment-and-data-migration`; the graph edge is drawn.
 2. **Accountable role and approver role** (open register, pt-047): answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Delivery engineer (`pt:role/delivery-engineer`), a candidate role (open register 2, pt2-042).
 3. **Personal data** in the recovered data: flags not reviewed by Data Management & Security.

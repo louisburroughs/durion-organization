@@ -7,6 +7,8 @@
 # employment. No operation here decides anything, records a member's position
 # or the reasons, or tells the Management Team anything. The mode is
 # human-only: no AI agent may call any operation, and none has an approval.
+#
+# Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16).
 
 id: "pt:tools/operations/member-removal-from-team"
 status: draft
@@ -90,8 +92,7 @@ operations:
       - "pt.not-ready.tmlu-review-not-held"
       - "pt.not-permitted.removal-does-not-end-employment"
       - "pt.not-permitted.team-removal-not-a-resignation"
-      - "pt.undecided.personal-stake-in-decision"
-      - "pt.undecided.persistent-deadlock-criteria"
+      - "pt.not-permitted.member-with-stake-stands-aside"
       - "pt.undecided.removal-referral-not-agreed"
       - "pt.undecided.tmlu-record-on-member-leaving"
     permission: "pt:permission/member-removal-from-team/record-member-removed"
@@ -101,7 +102,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 (the member concerned and the conflict-of-interest rule), 4 (what a removal leads to) and 6 (the TMLU record)."
+    open_note: "Contract open questions 4 (what a removal leads to) and 6 (the TMLU record). Settled: the member whose removal is decided stands aside and is heard first (Management other 18; open register pt-099); a removal without consensus follows the consensus-failure route, facilitation then escalation by any member (Strategy & Governance 7). Second-register confirmation 16."
 
   - id: "pt:operation/member-removal-from-team/check-removal"
     purpose: "Tell whether a removal is before the team or has been decided for a member."
