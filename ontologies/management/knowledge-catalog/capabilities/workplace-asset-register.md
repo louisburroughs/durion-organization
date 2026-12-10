@@ -57,7 +57,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question.
 
-- A device is not returned (recorded as a gap in *Recovering technology from a leaver*, stage 6: who decides, and whether a wipe is forced, is not set).
+- A device is not returned. Decided (The Board, C-20, 10 December 2026): Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears; device provisioning and lifecycle records the device as not returned. What the register shows for it is not set.
 - The departing employee holds something the register does not show, or the register shows something the person does not hold.
 - The departure does not go ahead after recovery has started (a resignation is withdrawn).
 
@@ -82,7 +82,7 @@ Not settled; each is an open question.
 
 ## Open questions
 
-1. **A device that is not returned.** What the register shows, who decides, and whether a wipe is forced are not set (gap in *Recovering technology from a leaver*, stage 6). Until then the register can only keep showing the device as held by the person. Whether Offboarding's close-out waits for equipment is open there too (Offboarding contract, open question 4).
+1. **A device that is not returned.** Who decides and when a remote wipe may follow are decided (The Board, C-20, 10 December 2026: Employment & separation decides; remote lock at once, remote wipe only after the legal hold check clears). What the register shows, and when a device counts as not returned (policy content), are not set (gap in *Recovering technology from a leaver*, stage 6, narrowed). Until then the register can only keep showing the device as held by the person. Whether Offboarding's close-out waits for equipment is open there too (Offboarding contract, open question 4).
 2. **What the register holds and which states an asset may be in.** The graph says "what exists, who holds it and what state it is in"; the journeys name recovered, wiped, reassigned, lost and disposed of, and licences released. No list of states is recorded.
 3. **Who reports a recovery to the register in this journey.** Stage 6 lists Joiner and leaver setup, whose specification and contract now cover the leaver side (accounts closed only after the legal hold check clears, Shared Operations 14). *Recovering technology from a leaver* places the recovery itself in Device provisioning and lifecycle and the release of licences in Renewal and licence tracking (Procurement), neither of which is listed in stage 6 of this journey.
 4. **The leaver signal.** When it is given and which facts about the person it carries are not decided, and no context-map row carries it from Employment & separation to Workplace technology & support (Offboarding contract, open question 2).

@@ -90,7 +90,7 @@ Access revocation (`bss:capability/access-revocation`) is in the same stage; no 
 
 ## Open questions
 
-1. A device that is not returned (entry, open question 1). It decides what the register shows at the end of the journey.
+1. A device that is not returned (entry, open question 1). Who decides what follows (Employment & separation) and when a remote wipe may follow are decided (The Board, C-20, 10 December 2026; device provisioning and lifecycle, `record-device-not-returned`); what the register shows at the end of the journey is not.
 2. Which states an asset may be in (entry, open question 2).
 3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 6 (entry, open question 3).
 4. The leaver signal has no context-map row, and precondition 1 rests on it (entry, open question 4).

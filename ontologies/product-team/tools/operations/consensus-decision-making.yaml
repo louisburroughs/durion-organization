@@ -64,6 +64,11 @@ operations:
         personal_data: true
         required: conditional
         note: "At stage 6 of the hiring journey. Held in the team's own records, in Membership & hiring."
+      - fact: "The code of conduct in force"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "Published by Governance on the row 'Code of conduct and conflict-of-interest rule' (Into the Product Team); consumed as mgmt:event/code-of-conduct-stewardship/code-in-force-for-product-teams (open register 2, Q-052, second confirmation cycle), as the Business Support Team's request-team-decision consumes its own (Q-051). It sets no step of the decision."
     outputs:
       - fact: "A question the team must decide collectively"
         to: "pt:role/consensus-facilitator"

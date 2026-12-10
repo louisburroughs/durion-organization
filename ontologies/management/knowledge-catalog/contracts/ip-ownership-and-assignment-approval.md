@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
+  - bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
 ---
 
 # IP ownership and assignment approval: capability contract

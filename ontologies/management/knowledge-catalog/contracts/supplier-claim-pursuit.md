@@ -22,6 +22,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
 ---
 
 # Claim pursuit: capability contract
@@ -108,13 +109,13 @@ No edge to the stage 1 capabilities (Corporate vendor management, Team vendor ma
 - Specification: [`../specifications/supplier-claim-pursuit.feature`](../specifications/supplier-claim-pursuit.feature)
 - Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, Decisions from review, "Who owns disputes and litigation ...?", "Which Management subdomain holds disputes and litigation?", "Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers?" and "Does the Management Team get its legal advice in-house or from an outside expert service?"
-- Cross-domain contracts it relies on: [`regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`](../../../business-support/knowledge-catalog/contracts/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md) (Business Support Team, draft); Business Support owns what is exposed. External legal counsel is an external party, not a domain. No context-map row carries anything from Procurement, a Product Team or Accounting & financial reporting to Disputes & claims, so none was written.
+- Cross-domain contracts it relies on: [`regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`](../../../business-support/knowledge-catalog/contracts/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md) (Business Support Team, draft); Business Support owns what is exposed. External legal counsel is an external party, not a domain. The rows from Procurement (C-19) and Accounting & financial reporting to Disputes & claims have no cross-domain contract yet; each is the exposing side's to write. No row carries a Product Team's report.
 
 ## Open questions
 
 1. *Decided (steward survey Risk & Compliance 13):* by delegated limits (guarantee 6). The limits and what makes a matter material are not set (entry, open question 1).
 2. When outside counsel is needed (entry, open question 2).
-3. No context-map rows for the reports that start a claim (entry, open question 3). Steward survey Risk & Compliance 15 decides a row from Accounting & financial reporting straight to Disputes & claims; it is not yet in the context map.
+3. The reports that start a claim (entry, open question 3). *Decided:* the row from Accounting & financial reporting (steward survey Risk & Compliance 15) is drawn, and the contract facts for a vendor claim come on the row Procurement to Disputes & claims (The Board, second confirmation cycle, C-19). Still no row for a Product Team's report of a supplier failure.
 4. The Business Support row is one-way, and which Legal subdomain supplies the supplier contract is not recorded (entry, open question 4).
 5. Whether a team's own supplier claim is pursued here (entry, open question 5).
 6. No context-map row carries the outcome to Procurement for supplier risk (entry, open question 6).

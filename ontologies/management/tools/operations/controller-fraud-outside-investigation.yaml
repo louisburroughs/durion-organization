@@ -101,7 +101,7 @@ operations:
       - fact: "What to preserve"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5)."
+        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). On the row Compliance to Accounting & financial reporting, received by mgmt:operation/finance-system-configuration/record-preservation-instruction, not by financial-fraud-investigation (second confirmation cycle, Q-028; command confirmed by The Board, C-06 item 5). Records management & retention does not tell Accounting & financial reporting directly."
     preconditions: [1, 2, 5]
     guarantees: [1, 2, 7, 9, 10, 11, 12]
     errors:
