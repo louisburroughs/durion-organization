@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
 ---
 
 # Responsibility allocation
@@ -46,7 +47,7 @@ Candidate, from the graph: mode **human-only**, with an **AI-assisted** secondar
 One of, from the journeys that use it:
 
 - A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 4, after the identification of needs at stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output), or a member has arrived by transfer (`tech:journey/transfer-to-business-support`; steward survey, Team Management 5).
-- A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team (`bss:journey/responsibility-reallocation`, stages 1 and 2; `bss:journey/new-service-introduction`, stage 6).
+- A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team (`bss:journey/responsibility-reallocation`, stages 1 and 2; `bss:journey/new-service-introduction`, stage 7).
 - A member leaves, or starts or returns from a long absence (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stages 2 and 4).
 - A covering member is to be agreed for a single-member dependency (`bss:journey/key-person-cover-planning`, stage 2), or capacity falls short of demand (`bss:journey/capacity-shortfall-response`, stage 4).
 
@@ -89,7 +90,7 @@ The agreement of the member (mode reason) is a candidate from the graph, not a r
 ## Used by
 
 - `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 4, Allocation of first responsibilities.
-- Not taken through phase 5 yet: `bss:journey/responsibility-reallocation` (stages 1 and 2), `bss:journey/long-absence-cover` (2 and 4), `bss:journey/key-person-cover-planning` (2), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/capacity-shortfall-response` (4), `bss:journey/new-service-introduction` (6).
+- Not taken through phase 5 yet: `bss:journey/responsibility-reallocation` (stages 1 and 2), `bss:journey/long-absence-cover` (2 and 4), `bss:journey/key-person-cover-planning` (2), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/capacity-shortfall-response` (4), `bss:journey/new-service-introduction` (7).
 
 ## Specification
 

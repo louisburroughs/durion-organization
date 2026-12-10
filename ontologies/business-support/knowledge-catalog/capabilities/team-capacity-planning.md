@@ -12,6 +12,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
 ---
 
 # Team capacity planning
@@ -75,7 +76,7 @@ No new rule is written for this capability.
 - `bss:journey/team-work-planning-cycle`, stage 1, Gathering of demand and work items.
 - `bss:journey/demand-and-capacity-planning`, stage 3, Matching of demand to team capacity.
 - `bss:journey/capacity-shortfall-response`, stage 3, Choice of remedy.
-- `bss:journey/new-service-introduction`, stage 6, Capacity for the new service.
+- `bss:journey/new-service-introduction`, stage 7, Capacity for the new service.
 
 Only the first has been taken through these phases.
 

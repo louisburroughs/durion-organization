@@ -10,8 +10,7 @@
 # Derived from the fillers' specifications; the Product Team's wording is kept where they differ
 # (see "Differences between the teams' versions" in capabilities/common-operating-budget-planning.md).
 # No amounts, periods or thresholds are stated because none is recorded.
-# Not specified because undecided: what the team does after a result of "does not fit"; what "the existing budget" covers
-#          when the budget later changes; how a planned hire is costed;
+# Not specified because undecided: what the team does after a result of "does not fit" (a revised draft budget never opens the vacancy; a later check is made in a new journey, against the budget in force then: pt2-024); where a result is recorded; how a planned hire is costed;
 #          fit with corporate personnel and budget procedures (not defined).
 # Decided 5 December 2026: the check is the team's own and gives a result only; there is no budget confirmation.
 # Decided 5 December 2026: the result binds; the vacancy cannot be opened until the hire fits the existing budget.
