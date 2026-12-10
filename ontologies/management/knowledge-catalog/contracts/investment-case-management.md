@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
 ---
 
 # Investment case management: capability contract
