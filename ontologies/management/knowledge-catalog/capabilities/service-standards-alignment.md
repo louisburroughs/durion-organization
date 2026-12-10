@@ -47,7 +47,7 @@ So AI may compare the agreement with the service standards and draft an alignmen
 
 ## Starts when
 
-Business Support has decided by consensus to offer a new service and recorded the decision (journey stage 2), has described it and its request route (stage 3) and has defined its service level (stage 4), and the agreement for the service is in Shared services management to be checked (stage 5). How a first agreement for a new service is drafted is open (`mgmt:catalog/capability/service-agreement-management`, open question 7).
+Business Support has decided by consensus to offer a new service and recorded the decision (journey stage 2), has described it and its request route (stage 3) and has defined its service level (stage 4), and the agreement for the service is in Shared services management to be checked (stage 5). A first agreement for a new service is drafted in service agreement management (`propose-service-agreement`; Q-111, second confirmation cycle, 10 December 2026).
 
 ## Ends when
 
