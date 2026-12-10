@@ -29,7 +29,7 @@ The two maps word what crosses identically.
 
 Reusable frameworks & components (Technical Team, Architecture & Standards) owns the meaning of the standard billing integration and its releases. Product engineering (Product Team, Product Development) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/standard-billing-integration`. On the Product Team side the capability that embeds and runs the integration is `pt:capability/billing-integration-operation`, which sits in DevOps, not in Product engineering where the row ends (open question 2).
+Source capability: `tech:capability/standard-billing-integration`; a release is published, and its one event `tech:event/component-maintenance-and-release/billing-integration-released` emitted, by `tech:capability/component-maintenance-and-release` (Q-122, the billing-integration fold, confirmed by The Board on 10 December 2026; that contract's guarantee 14). On the Product Team side the capability that embeds and runs the integration is `pt:capability/billing-integration-operation`, which sits in DevOps, not in Product engineering where the row ends (open question 2).
 
 ## Exposed
 

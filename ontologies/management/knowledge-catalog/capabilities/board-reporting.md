@@ -82,6 +82,12 @@ Settled by the capability's candidate mode:
 
 - A board pack that AI has assembled is not passed to the board until a role holder has approved it, and dealing with the board is done by a person.
 
+Settled in the second confirmation cycle (10 December 2026):
+
+- A team's unresolved matter (one an escalation's outcome returned and the team still could not agree) comes to Governance from the team with each member's position; putting it to the board is Governance's step, through the board pack (Q-087). It is put for the board's answer, not as a reserved-set approval.
+- The board's answer comes back through Governance: board reporting brings it in and `escalated-deadlock-resolution` returns it to the team on the row that carried the matter out (Q-086 option B). It binds the team (The Board, C-02).
+- Board reporting passes a board appointee to new-hire intake only for a successor CEO or CTO appointed by the board (Q-018).
+
 Not settled; each is an open question:
 
 - The board does not approve a matter put to it, or does not decide.

@@ -31,7 +31,7 @@ operations:
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: conditional
-        note: "Always in the supplier-exit journey. Open: no context-map row carries it (contract open question 3)."
+        note: "Always in the supplier-exit journey; on the row Enterprise risk and Procurement (both ways; Shared Operations 5 and 8)."
       - fact: "The financial exposure"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
@@ -47,10 +47,10 @@ operations:
         required: open
         note: "Which accounts are held, never the credentials. Open: no context-map row carries it."
       - fact: "The Management Team's own key-person dependency"
-        from: "open"
+        from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "By role only; whether it names people is open (contract open question 6)."
+        required: conditional
+        note: "Responsibilities only (Risk & Compliance 7), from the Management Team's approved risk report for the cycle (mgmt:capability/team-risk-reporting, Project management), as recorded in the enterprise risk register (contract guarantee 8; The Board, second confirmation cycle, C-14)."
       - fact: "Risk scenarios and supplier exposure"
         from: "mgmt:role/enterprise-risk-officer"
         personal_data: false
@@ -89,7 +89,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft goes forward for approval as the corporation's plan; nothing stands yet."
     open: true
-    open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); four inputs cross no context-map row (open question 3)."
+    open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); three inputs (Standards' backup and recovery requirements, emergency access, a Product Team's recovery results) cross no context-map row, so continuity-input-link-not-agreed stays, narrowed to them (open questions 3 and 7)."
 
   - id: "mgmt:operation/corporate-continuity-planning/approve-continuity-plan"
     purpose: "Approve a drafted plan or revision so that it stands as the corporation's continuity plan."
@@ -199,4 +199,4 @@ operations:
 open_questions:
   - "Who approves the plan is a recorded gap (Keeping the corporate continuity plan ready, stage 3); every approval names the accountable role until it is set."
   - "No events are defined: the plan crosses no context-map row, so no cross-domain contract carries it to other domains or teams."
-  - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the other inputs have no row (contract open question 3)."
+  - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the supplier risk assessment comes on the row Enterprise risk and Procurement, and each team's continuity input inside its approved risk report; the other three inputs have no row (contract open question 3)."

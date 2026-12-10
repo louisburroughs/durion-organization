@@ -335,7 +335,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover retired). The row is drawn by context-map-cartographer; no cross-domain contract realizes it yet, so no event is emitted."
+    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The row is drawn by context-map-cartographer; no cross-domain contract realizes it yet, so no event is emitted."
 
 open_questions:
   - "No event is defined: no cross-domain contract carries the contract facts to Disputes & claims (the row is decided, C-19), experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."

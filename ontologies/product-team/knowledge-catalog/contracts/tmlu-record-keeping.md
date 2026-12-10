@@ -24,6 +24,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
   - ontologies/management/domain-models/decisions-steward-survey.md (mgmt2-065; second-register confirmation 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-038)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01)
 ---
 
 # TMLU record keeping: capability contract
@@ -40,7 +43,8 @@ Promises a Product Team and each of its members that a negotiated TMLU is held i
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Business Support Team (graph relation). No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
 | A legal hold, or its lifting | That a legal hold covers TMLU records the team keeps, or no longer does | Records management & retention (graph relation; `pt:journey/tmlu-record-retention`, stage 2). No context-map row (open question 1) | Open: a hold may name whose records it covers | when a hold is placed or lifted |
 | The TMLU procedures | The procedures a TMLU record follows; content not recorded | Governance, Management Team (`pt:journey/tmlu-agreement`, stage 4). No context-map row to Responsibilities & TMLUs (open question 4) | no | Open |
-| A request for the original, for a termination case | That a termination case concerning the member has started and Governance needs the original TMLU (stage 2 of `mgmt:journey/termination-tmlu-custody`) | Governance, Management Team. Which subdomain tells the team that the case has started is Open (open question 7) | yes | when a termination case concerning the member starts |
+| Notice that a termination case has started | That a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance; never the grounds (stage 2 of `mgmt:journey/termination-tmlu-custody`) | Employment & separation, Management Team, when the case starts and after the member has been told that it has started; its own message and its own context-map row into Responsibilities & TMLUs, separate from the departure notice (Q-036; The Board's answer C-01, 10 December 2026; the row is drawn by the cartographer) | yes | when a termination case concerning the member starts |
+| Governance's follow-up | That the original has not arrived and is still needed; sent only if it does not arrive, never as a routine request, and only after the member has been told the case has started | Governance, Management Team, under the existing `not-held` row of `mgmt:capability/tmlu-procedure-stewardship` (Q-036; C-01) | yes | only if the original does not arrive |
 
 ## Outputs
 
@@ -51,7 +55,8 @@ Promises a Product Team and each of its members that a negotiated TMLU is held i
 | That a facilitated first TMLU has been recorded | The fact only that the first TMLU whose negotiation it facilitated has been recorded; never its content (steward survey, Management 9) | TMLU facilitation, Business Support Team (context map, "TMLU negotiation & reviews") | yes (that a named member's first TMLU is recorded); no content |
 | That a record is held, kept or disposed of | That a legal hold is applied or lifted on the team's TMLU records, or that a record has been disposed of | Responsibilities & TMLUs. Confirmation to Records management & retention is Open (open question 1) | Open |
 | The original TMLU, for a termination case | The member's original TMLU record | Governance, Management Team, only when a termination case concerning the member starts; the person covering the governance role stores it, never the person it concerns (second-register confirmation 2). No context-map row carries it yet (open question 1) | yes |
-| That the original was handed over | The fact only that the original went to Governance for a termination case | Responsibilities & TMLUs (the team's own records) | yes |
+| That the original was handed over | The fact and the date of the hand-over of the original to Governance for a termination case | Responsibilities & TMLUs (the team's own records) | yes |
+| The team's copy of the original | A copy of the original, marked as a copy, kept in the team's own TMLU records; never sent elsewhere and never offered in place of the original (Q-033) | Responsibilities & TMLUs only (the team's own TMLU records) | yes; never leaves the team's own TMLU records |
 
 ## Preconditions
 

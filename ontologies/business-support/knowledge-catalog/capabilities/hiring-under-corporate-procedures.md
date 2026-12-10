@@ -16,6 +16,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 18; open register bss-067)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-104)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
 ---
 
 # Hiring under corporate procedures
@@ -99,7 +101,7 @@ Who the selected person is, and how the hire ended, are the team's own records, 
 
 ## Open questions
 
-1. **Settled in part: the rows for the hand-over and the hand-back.** The team hands its selected hire to Talent acquisition (steward survey, Team Management other 18; open register bss-067 (b)), and the Business Support context map now carries the hand-over ("Membership & hiring | The team's selected hire, handed over by the team only ...") and the first-day hand-back ("The hire handed over on the first day, from Talent acquisition"). Still open: no row carries the hire approval, a decline or a withdrawal back to the team, and no cross-domain contract was written (the Management Team's covers Product Teams only).
+1. **Settled in part: the rows for the hand-over and the hand-back.** The team hands its selected hire to Talent acquisition (steward survey, Team Management other 18; open register bss-067 (b)), and the Business Support context map now carries the hand-over ("Membership & hiring | The team's selected hire, handed over by the team only ...") and the first-day hand-back ("The hire handed over on the first day, from Talent acquisition"). Settled since: the hire approval, a decline and the selected person's withdrawal come back on their own row from Talent acquisition to Membership & hiring, from `approve-hire`, `decline-hire` and `record-withdrawal` (open register 2 confirm-apply, Q-104; The Board, C-06 A, 10 December 2026); `bss.undecided.own-hire-handover-message` retires. Still open: no cross-domain contract was written (the Management Team's covers Product Teams only).
 2. **Corporate personnel and budget procedures are not defined** (operating model, "To define"; Hiring within corporate procedures, open questions). No scenario covers a hire that does not fit them.
 3. Settled; no longer open: no budget confirmation is a condition of the hand-over, because there is none (decision of 5 December 2026, Management domain map, Decisions from review). The team's own budget check is at stage 2 of `bss:journey/member-hiring`, and its result binds the opening of the vacancy, not the hand-over. The number is kept so that references to the questions below still hold.
 4. **Independence of the checks on Business Support's own hires.** The Management Team's hire approval applies to "each hire a team has selected". Whether the three check capabilities are used for the other teams' own hires is parked in the Management domain map (open question 8, last item).

@@ -46,7 +46,7 @@ Promises every Product Team that a practice for planning a release, judging its 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted practice, awaiting acceptance | The draft | Pipeline tooling engineer | no |
-| An offered release and roll-back practice | A practice a Product Team may use to plan, judge and roll back its own releases | Product Teams' DevOps. Open: by which route (open question 2) | no |
+| An offered release and roll-back practice | A practice a Product Team may use to plan, judge and roll back its own releases | Product Teams' DevOps, on the row "pipeline tooling, CI checks", widened to "pipeline tooling, CI checks and release practice" (open register 2, Q-126) | no |
 | The release and roll-back tooling | Roll-back tooling the team runs in its own pipeline, released directly, versioned with Semantic Versioning (Delivery Practices & Tooling 4) | DevOps (Product Team), on the row "pipeline tooling, CI checks" (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`) | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
 
