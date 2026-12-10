@@ -13,7 +13,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 5)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support

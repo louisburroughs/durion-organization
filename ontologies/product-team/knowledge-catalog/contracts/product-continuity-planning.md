@@ -25,6 +25,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Product continuity planning: capability contract

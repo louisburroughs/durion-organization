@@ -216,7 +216,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the approved message was delivered to the team's customers as approved."
     open: true
-    open_note: "Whether the team may adapt the approved message, and whether delivery is confirmed back, are open (contract open question 7; Management cross-domain contract, open questions 1 and 3)."
+    open_note: "Whether delivery is confirmed back is open (Management cross-domain contract, open question 1). The approved message governs and is not adapted by the team (contract open question 7, settled by Management Strategy & Governance 10); a changed text gives mgmt.not-ready.communication-not-approved."
 
   - id: "pt:operation/support-request-handling/list-requests"
     purpose: "List support requests and their recorded resolutions, by customer, period or state."

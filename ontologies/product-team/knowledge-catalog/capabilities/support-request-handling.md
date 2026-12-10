@@ -85,7 +85,7 @@ Not settled; each is an open question:
 
 - (Settled, open register pt-056: `pt:capability/customer-breach-notice-delivery` tells customers of a breach; stage 3 of the breach journey now uses it in the Business Support graph, and the older edge from Breach notification to this capability is retired, open register 2, pt2-001.)
 - A support request that concerns an individual's personal data: the journey map says no Product Team capability yet routes it to Business Support's privacy request handling.
-- Whether the team may adapt an approved emergency message (`mgmt.undecided.emergency-message-adaptation`).
+- (Settled, Management steward survey, Strategy & Governance 10, carried through by open register 2, confirmation 16: in an emergency the approved outside message governs; the team does not adapt or add to it as the emergency message. `mgmt.undecided.emergency-message-adaptation` is no longer raised here.)
 
 ## Rules it depends on
 

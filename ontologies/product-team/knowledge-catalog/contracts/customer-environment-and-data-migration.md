@@ -90,7 +90,7 @@ It promises nothing about how long a migration takes, what happens to a failed o
 
 ## Related capabilities
 
-Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a graph. All three are weak: they rest on stage order alone, because what this capability does at stage 4 is open.
+Edges within `pt:journey/team-vendor-exit` only. All three are in the graph and rest on the old stage order alone; since stage 4 uses Vendor data recovery instead of this capability (pt2-051) and stage 5 uses Team risk reporting, none has a basis left. Whether each is kept, removed or redrawn is for The Board (open register 2, confirmation 8); `pt-product-development`'s proposal is in `ontologies/management/domain-models/reviews/open-register-2/confirm-apply/pt-product-development.md`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -108,9 +108,9 @@ Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Question 1 is settled; the rest are parked.
 
-1. **What the capability does at a vendor exit** (stage 4, "Return of data and closure of the contract"): *partly settled* (open register, bss-037 and pt-046): recovering the team's data from a leaving vendor is the capability Vendor data recovery (DevOps), not this one widened; whether this capability moves the recovered data into the replacement is not decided. Would change the stage's capability or this capability's description, and add scenarios.
+1. **What the capability does at a vendor exit.** *Settled* (Product Development 11; open register, bss-037 and pt-046; open register 2, pt2-051 and confirmation 16): nothing. Recovering the team's data from a leaving vendor and transferring it to where the team keeps it is Vendor data recovery (DevOps), which stage 4 of `pt:journey/team-vendor-exit` uses in place of this capability (guarantee 7). `pt.undecided.data-migration-at-vendor-exit` is retired.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
 3. **Customer user accounts:** Identity & access management or the Product Team alone.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.

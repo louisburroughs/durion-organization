@@ -53,9 +53,10 @@ Settled by a catalog rule or the guidelines:
 - A cross-domain contract is written only for a link the context maps carry: between domains, only agreed messages cross (`CLAUDE.md`, context-map design rules).
 - The Contract and tool curator declines a drafted contract: it does not stand (graph mode reason).
 
+- The Technical Team's contract template and error scheme are an optional input the team fits to its own choices; only a standard approved in Standards binds (steward survey, Product Development 3; confirmed as settling this question on 10 December 2026).
+
 Not settled (open questions):
 
-- Whether the team must use the Technical Team's contract template (a Technical Team proposal, not an approved standard).
 - What follows when a contract change is incompatible with what Product engineering has built (guide 5, Proposed CI controls).
 
 ## Rules it depends on

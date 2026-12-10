@@ -286,6 +286,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement, Customer support or Customer onboarding & education (contract open question 4)."
+  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement (contract open question 4); the readiness rows with Customer support and Customer onboarding & education exist but have no cross-domain contract yet."
   - "The launch decision is the team's by consensus (Go-to-Market 10); record-launch-decision names the Product marketer as the caller who records it, as the accountable role."
   - "The Support specialist and the Education content author are given check-launch-readiness from journey stage 4, not from a graph edge to this capability."

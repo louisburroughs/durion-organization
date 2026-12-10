@@ -16,6 +16,8 @@ sources:
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - tech:catalog/contract/mcp-tool-catalog-generation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Security policy incorporation
@@ -44,7 +46,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 - A technical standard is proposed or revised and a published security or privacy policy bears on it (`tech:journey/technical-standard-proposal`, stage 3; `tech:journey/technical-standard-revision`, stage 2; `tech:journey/product-ontology-guideline-revision`, stage 3; `tech:journey/agent-requirements-proposal` and `tech:journey/ai-agent-requirements-proposal`, stage 2; `mgmt:journey/technical-standard-approval`, stage 1).
 - Business Support publishes a security policy that is to be built into technical standards (`bss:journey/security-policy-lifecycle`, stage 4).
-- In `tech:journey/mcp-generator-release`, stage 3, the journey names this capability for a check of a generator's permission mapping against security policy; what it does there is not decided (Open questions 1).
+- In `tech:journey/mcp-generator-release`, stage 3, the journey names this capability for a check of a generator's permission mapping against security policy; that check sits in MCP tool generation (AI & Agent Engineering 3), and this capability only carries the policy into the permission-mapping standard the check uses (Open questions 1).
 
 ## Ends when
 

@@ -111,3 +111,4 @@ No edge to Contract signature routing (`pt:capability/contract-signature-routing
 5. The limits' values, and whether a limit differs by team or kind of contract (entry, open question 1). If a limit were set for one named person, the tables' "Personal data" columns would change.
 6. Whether a published limit passes through an approved catalog change (entry, open question 9). This contract follows the graph's mode: no approval.
 7. Guarantee 1 rests on a candidate mode reason; guarantee 7 has no scenario.
+8. No tool design declares that it consumes `bss:event/delegated-limits-publication/published-limits`. On the Product Team side, `pt:tools/operations/product-purchasing` (operation `check-purchase-fit`) reads the published outside-buying limit as an input fact; the consumes row is for `pt-finance` (open register 2, point 23). Inside Business Support, Signature routing reads the published limit by query (`read-published-limits`), not by event.

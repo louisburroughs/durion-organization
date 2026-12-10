@@ -36,7 +36,7 @@ Source capabilities written so far: `tech:capability/ontology-consistency-checki
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | A release of the consistency checks | The checks a team runs on its own ontology, with what each tests | no | Once the Ontology quality toolsmith has made it available, validated on more than one ontology (capability contract, preconditions 3 and 5; precondition 3 is open until the quality criteria are set) |
-| A version of the coverage tooling | The tooling that measures how much of a product's domain its ontology covers, against a named coverage definition (`tech:catalog/contract/ontology-coverage-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); what coverage means is open (that contract, open question 1) |
+| A version of the coverage tooling | The tooling that measures how much of a product's domain its ontology covers, against a named coverage definition (`tech:catalog/contract/ontology-coverage-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); coverage states domain coverage and guide 6 completeness (Experimentation & Innovation 9; that contract, guarantee 7) |
 | A version of the freshness tooling | The tooling that reports, by rule, which entries are past their review date, rest on a source changed since, or have no review date (`tech:catalog/contract/ontology-freshness-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); the freshness criteria are open (that contract, open question 1) |
 
 ## Required
@@ -64,7 +64,7 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Consistency report | none | Proposed in this run's notes for the Technical glossary |
 | Contradiction flag | none | Proposed in this run's notes for the Technical glossary |
 | Approved catalog | Product Team | In the glossary (draft); what the checks read |
-| Coverage measurement | none | Proposed in the coverage run's notes for the Technical glossary; what coverage means is open |
+| Coverage measurement | Technical | In the glossary (draft); it states domain coverage and guide 6 completeness (Experimentation & Innovation 9) |
 | Freshness report | none | Proposed in the freshness run's notes for the Technical glossary; what counts as stale is open |
 
 ## Error behaviour

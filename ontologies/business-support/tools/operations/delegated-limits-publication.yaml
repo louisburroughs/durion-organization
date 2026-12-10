@@ -104,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: no context-map row carries the published limits to Contract support or to Product Team subdomains other than Purchasing & outside services, so roles of those subdomains are not listed as callers beyond this journey's two."
+    open_note: "Contract open questions 1 and 4: the row to Contract support exists (open register bss-016); no context-map row carries the published limits to Product Team subdomains other than Purchasing & outside services, so roles of those subdomains are not listed as callers, and which route a team relies on when the Management Team also tells it a limit directly is not decided."
 
 events:
   - id: "bss:event/delegated-limits-publication/published-limits"
@@ -117,7 +117,8 @@ events:
 
 open_questions:
   - "No limit has a value; nothing can be published or checked until the Management Team sets one."
-  - "No event carries the published limits to Contract support, Sales & customer contracts, Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them."
+  - "No event carries the published limits to Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them. Contract support reads the limit by query (read-published-limits) on its existing row (open register bss-016); Sales & customer contracts calls Signature routing (Service Management 7)."
+  - "Point 23 (open register 2): the event published-limits has no consumer. Its Product Team receiver, pt:tools/operations/product-purchasing (pt-finance), takes the published outside-buying limit as an input fact of check-purchase-fit and declares no consumes; the consumes row is that file's to add."
   - "The limit as set is named as an input fact, not a consumed event: the row from Governance has no cross-domain contract."
   - "The check of explanatory wording the graph names has no operation; who checks is not recorded (contract open question 3)."
   - "No operation announces a changed limit: no capability covers announcing catalog changes."
