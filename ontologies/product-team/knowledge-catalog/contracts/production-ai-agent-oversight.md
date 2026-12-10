@@ -142,7 +142,7 @@ Question 1 is for the steward; the rest are parked.
 1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Product Development 5 (7 December 2026) settles what must be in place first (precondition 5); it names no approver beyond the Site reliability engineer of precondition 1. Data Management & Security 3 settles it for a halt in a security incident: the Security incident responder agrees (precondition 6). Open for any other halt.
 2. Which wrong actions halt the agent automatically, with no approval; no rule is written.
 3. The AI standards are not written, and the rows that carry standards land in Product engineering, not SRE.
-4. No context-map row carries the retention schedule or legal hold notices to SRE.
+4. No context-map row carries the retention schedule to SRE. Legal hold notices are settled: Legal hold handling notifies every holder, with a list of holders per team (Business Support Data Management & Security 14; open register, bss-059), so SRE, as the holder of agent logs, is told; `bss.undecided.legal-hold-notice-handover-message` is no longer cited here (open register 2, confirmation 16; its retirement is for `bss-data-management-security` and `bss-legal`). Whether a row is drawn for it is the cartographer's.
 5. No retention period is published for AI agent logs; what evidence of disposal is returned is not described. Where agent logs are disposed of is decided (open register 2, pt2-047: here, with evidence to `bss:capability/records-disposal`).
 6. What an agent risk report contains, how often it is sent and which role sends it.
 7. Whether the trail holds personal data, and what privacy requirement applies; none is published to SRE.

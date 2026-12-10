@@ -6,11 +6,12 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15; Finance & Investor Relations 9),
 #          ontologies/management/domain-models/domain-map.md (Compliance),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/suspected-financial-fraud),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-022, mgmt2-031, mgmt2-032, mgmt2-033, mgmt2-034, mgmt2-097)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-022, mgmt2-031, mgmt2-032, mgmt2-033, mgmt2-034, mgmt2-097),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (5, 20)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
 # Not covered, because undecided: what qualifies an outside investigator (policy content); reporting to an authority
-# (needs evidence); whether Accounting & financial reporting is a hold-notice holder.
+# (needs evidence).
 # See Open questions in capabilities/controller-fraud-outside-investigation.md.
 Feature: Outside investigation of fraud implicating someone in Accounting & financial reporting
 
@@ -41,8 +42,15 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     Then the Compliance officer holds the stages the Financial controller holds in any other case
     And the person implicated holds none of them
 
-  Scenario: Governance is told that an investigation of the Financial controller is open
-    Given an outside investigation of the Financial controller has started
+  Scenario: Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve
+    Given Compliance has requested a legal hold covering the records of an outside investigation
+    When Accounting & financial reporting must preserve records under it
+    Then Compliance holds the hold notice
+    And Accounting & financial reporting is told only which records to preserve
+    And it is not given the hold notice or told who is implicated
+
+  Scenario: Governance is told that an investigation of someone in Accounting & financial reporting is open
+    Given an outside investigation of the Financial controller, or of anyone else in Accounting & financial reporting, has started
     When the investigator is instructed
     Then Governance is told that the investigation is open, for the board through board reporting
     And Governance is given none of the findings to act on

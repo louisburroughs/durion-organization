@@ -199,7 +199,6 @@ operations:
       - "pt.declined.product-records-under-legal-hold"
       - "pt.undecided.product-records-retention-period"
       - "bss.undecided.retention-schedule-handover-message"
-      - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.disposal-evidence-from-holder"
     permission: "pt:permission/production-ai-agent-oversight/dispose-agent-action-trail"
     callers:
@@ -213,7 +212,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the trail entries named by period are disposed of."
     open: true
-    open_note: "Contract open questions 4 and 5: no row carries the schedule or holds to SRE, no period is published, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal."
+    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), no period is published, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
     purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."

@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
 ---
 
 # Member removal from team: capability contract

@@ -73,7 +73,7 @@ None in the catalog.
 
 ## Related capabilities
 
-Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is not yet in the graph). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation), `pt:capability/team-vendor-exit-planning`.
+Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is in the graph since 10 December 2026). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation, precondition 1), `pt:capability/team-vendor-exit-planning` (the decision to leave, precondition 2). No typed edge ties this capability to either yet; `pt-product-development` proposes them to The Board under open register 2, confirmation 8 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/pt-product-development.md`).
 
 ## Links
 
