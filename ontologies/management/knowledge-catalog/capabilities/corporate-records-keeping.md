@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Corporate records keeping
@@ -60,6 +62,8 @@ Settled by a recorded decision or a map:
 - A change to the board's membership is kept in the register of directors (domain map, "Where do changes to the board's membership ... sit?" "**Governance**, which keeps the register of directors").
 - Official notices that create obligations or open an inquiry go to Compliance, and lawsuits and claims served on the corporation go to Disputes & claims (graph edges of this capability; no context-map row carries either, see Open questions).
 - The retention schedule and legal holds reach the corporate records, and are carried out in Governance on the records held there ([retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); graph edge).
+- **Corporate records keeping is a hold-notice holder** (open register 2, mgmt2-027, confirming the condition of FINAL-SET bss-059): Governance confirms that this capability is on the Management Team's list of holders for the records it keeps (the register of directors and officers, board minutes and resolutions, the shareholder register and official mail), and the hold notice from Records management & retention reaches Governance on that list.
+- **The record of a within-limit signing is not kept here** (open register 2, bss2-027): who signed, when, under which entry of the signing authority register and which limit is kept by Contract support in `bss:capability/delegated-contract-signing`, and the signed contract goes to the team. This capability holds the corporation's own records.
 - Official mail is received and routed by rule, with no approval (Strategy & Governance 8).
 - A matter about a person is recorded only as "a decision was made" (Strategy & Governance 8).
 - The shareholder register is kept here, with the corporate records in Governance; the Corporate secretary role certifies votes (Strategy & Governance 8).

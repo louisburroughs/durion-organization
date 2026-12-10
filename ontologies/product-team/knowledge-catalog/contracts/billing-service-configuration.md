@@ -93,7 +93,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 | Agreed price and plan handover | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only plans and prices the team has agreed are handed over (precondition 1) |
 | Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Agreed price and plan handover (Product Team) | Revenue collection & billing operations configures what the team hands over (steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |
 | Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Billing service configuration (`mgmt:capability/billing-service-configuration`) | An order is activated only on a plan and price configured in the billing service. Replaces the earlier `requires` on this capability |
-| Billing service configuration (Product Team) | precedes | Revenue expectation forecasting (`pt:capability/revenue-expectation-forecasting`) | Stage 6 before stage 8; the forecast rests on the prices and plans the team set, not on the configuration |
+| Agreed price and plan handover | precedes | Revenue expectation forecasting (`pt:capability/revenue-expectation-forecasting`) | Stage 6 before stage 8; the forecast rests on the prices and plans the team set, not on the configuration |
 
 The earlier `requires` edge to Billing integration operation (`pt:capability/billing-integration-operation`) no longer holds: the team does not configure through the integration (steward survey, Go-to-Market 5).
 

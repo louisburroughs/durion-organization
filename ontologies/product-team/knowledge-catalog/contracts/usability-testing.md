@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014)
 ---
 
 # Usability testing: capability contract
@@ -30,7 +31,7 @@ Promises the Product designer that usability findings rest on sessions with user
 | --- | --- | --- | --- | --- |
 | The design, prototype or feature to try | What users are to try | Product design & UX (User experience design); for a feature in production, the product | no | always |
 | The prototype or test build | A buildable version for sessions | Product engineer (graph contributing role) | no | when the design needs one |
-| What participants said and were observed doing | Session material, with the participant's consent | External party: the product's users. Open: no external-party row (open question 3). Kept in the product research repository held by Product design & UX, with restricted access and retention under Records management & retention's schedule, never in a sandbox or a shared, central or Technical Team store (Product Development 15; conflict 24) | yes | always |
+| What participants said and were observed doing | Session material, with the participant's consent | External party: the product's users. Open: no external-party row (open question 3). Kept in the product research repository held by Product design & UX, with restricted access and retention under Records management & retention's schedule, never in a sandbox or a shared, central or Technical Team store (Product Development 15; conflict 24). It is not the restricted research store, which holds practitioner-research personal data in Knowledge acquisition & practitioner research; each store has one named holder (open register 2, bss2-014) | yes | always |
 | Customer needs and signals | What is known of customers' needs | Customer feedback & discovery (graph relation). Open: no context-map row (open question 2) | no | open |
 | The privacy safeguards for sessions | What may be recorded and kept, and for how long | Research privacy safeguards (`pt:capability/research-privacy-safeguards`, Knowledge acquisition & practitioner research) under Business Support's privacy policy (Product Development 15; needs agreement from `bss-data-management-security`). The safeguards' content and the retention period are not recorded (open question 4) | no | always |
 | Whether the design changes a user workflow | Whether testing before build is required | User experience design (Product Development 14) | no | always |

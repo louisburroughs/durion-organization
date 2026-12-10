@@ -89,7 +89,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). No context-map row carries it in yet."
+        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). Carried in on the row 'Shipped-component records, read for adoption'; an adoption from a team's own purchase of a recommended component comes this way too, never from the purchase order (open register 2, pt2-018)."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"

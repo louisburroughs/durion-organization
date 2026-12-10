@@ -65,7 +65,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). For the CEO or CTO founder role the selection is the board's, not the team's (steward survey decision, Team Management 14); no context-map row carries it."
+    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). A founder is not hired: the board appoints a successor CEO or CTO and the team's hiring journey assists (Board answer 1, open register mgmt2-011); whether the appointee is handed over here is a point to confirm."
 
   # The operation record-budget-fit was removed by the decision of 5 December 2026: there is no
   # budget confirmation, and no role confirms or approves the budget for a hire.
@@ -76,8 +76,8 @@ operations:
     when_to_use: >-
       Use it when the team has selected a person by consensus for a published role.
     when_not_to_use: >-
-      Never use it without the team's selection by consensus (or, for the CEO or CTO founder
-      role, the board's selection; steward survey decision, Team Management 14). What the CEO or the CTO decides on
+      Never use it without the team's selection by consensus. A founder is not hired; whether a successor
+      CEO or CTO the board appoints is handed over here is not settled (Board answer 1, open register mgmt2-011). What the CEO or the CTO decides on
       the team's deadlock is direction to the team, not its selection: never use it on that alone.
       It makes no offer, does not approve or employ the person, and carries no pay other than the
       published rate.

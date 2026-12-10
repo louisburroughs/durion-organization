@@ -65,8 +65,8 @@ operations:
     when_not_to_use: >-
       Never use it to declare for a member, and never for an interest someone else has raised that the member
       has not declared: anyone may raise a stake, but the member declares it and stands aside (Management steward
-      survey, Team Management 10), and the handling is judged and recorded only if the stake is disputed. It does not say whether the member must stand aside,
-      and it never judges a candidate.
+      survey, Team Management 10; one shape for every team, Board answer 9), and the handling is judged and
+      recorded only if the stake is disputed; a disputed stake goes to Governance's intake. It never judges a candidate.
     inputs:
       - fact: "Which matter is before the team for a consensus decision"
         from: "tech:subdomain/consensus-decisions-escalation"
@@ -88,7 +88,6 @@ operations:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-found.conduct-code-or-rule-not-available"
       - "tech.not-permitted.declaration-not-by-the-member"
-      - "mgmt.undecided.personal-stake-in-decision"
     permission: "tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration"
     callers:
       roles:
@@ -96,7 +95,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What counts as an interest and what follows from a declaration are not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
+    open_note: "What follows a declaration is settled for every team until Governance's rule exists: the member stands aside (guarantee 8; Board answer 9; open register 2, tech2-012). What counts as an interest is not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside"
     purpose: "Record that a member who declared an interest has personally stood aside from the decision."
@@ -122,12 +121,12 @@ operations:
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 7]
+    guarantees: [3, 4, 5, 7, 8]
     errors:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-ready.interest-not-declared"
       - "tech.not-permitted.declaration-not-by-the-member"
-      - "mgmt.undecided.personal-stake-in-decision"
+      - "tech.not-ready.too-few-members-to-decide"
     permission: "tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside"
     callers:
       roles:
