@@ -82,8 +82,11 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 | Event | Emitted by | Consumed by |
 | --- | --- | --- |
 | `bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval` | `bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment` | `mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check` |
-| `bss:event/ip-registration-preparation/prepared-ip-registration-for-approval` | `bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application` | Governance's new registration approval and decline operations (named in Q-107 as `approve-ip-registration` and `decline-ip-registration`; the ids are `mgmt-strategy-governance`'s to write) |
-| The decision back | Product portfolio management (not yet named) | `bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment` (a declined assignment); `bss:operation/ip-registration-preparation/hand-over-ip-registration-filing` (an approved application) |
+| `bss:event/ip-registration-preparation/prepared-ip-registration-for-approval` | `bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration` (Q-107) |
+| `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-assignment`; `.../decline-ip-assignment` | `bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment` (a declined assignment is prepared again) (third open register, bss3-037) |
+| `mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration`; `.../decline-ip-registration` | `bss:operation/ip-registration-preparation/hand-over-ip-registration-filing` (an approved application is filed) (third open register, bss3-037) |
+
+One IP record and no second approval: Intellectual property support acts on the decision and approves nothing again (bss3-037).
 
 ## Links
 
@@ -95,7 +98,7 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 ## Open questions
 
 1. How the need for an assignment reaches Intellectual property support from the Management Team (for a sale or spin-off, from Product portfolio management): no row.
-2. *Closed (Q-107):* the decision comes back on this link. Still open: the Management event for the decision, and the fact that an approved assignment was executed (recorded in the one IP record, conflict 11), are Governance's to name.
+2. *Closed (Q-107):* the decision comes back on this link. The decision events are named (`ip-assignment-decided`, `ip-registration-decided`; third open register, bss3-037). Still open: the fact that an approved assignment was executed (recorded in the one IP record, conflict 11) is Governance's to name, if it is to cross.
 3. *Closed (Q-107):* registrations cross on the same link; this contract is widened to them, keeping its id.
-4. Governance's registration approval and decline operations, and any decline code for a registration, are to be written by `mgmt-strategy-governance`.
+4. Governance's registration approval and decline operations exist (`approve-ip-registration`, `decline-ip-registration`); a decline code for a registration is still to be defined by `mgmt-strategy-governance`.
 5. Privacy requirements for an assignment whose other party is a person, or an application that names an inventor, are not written (Privacy & data protection). "Prepared IP registration application" needs a glossary entry.

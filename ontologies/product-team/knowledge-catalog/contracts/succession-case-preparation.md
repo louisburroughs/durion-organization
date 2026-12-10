@@ -62,8 +62,9 @@ Promises the team that its succession case is the members' own account of the te
 4. The case declares no team failing (the same scenario).
 5. Where the team can no longer run its product, the case says so and says that cover or a rebuild is needed; the team arranges no cover and begins no rebuild (scenario "A team that can no longer run its product says so in its case").
 6. The case does not show computed indicators as a health judgement (capability entry, Exceptions; `pt:catalog/contract/product-health-assessment`, guarantee 2; no scenario).
+7. Members who cannot agree the case take the common route for a failed consensus: Business Support's consensus facilitation (mediation), then the Management Team's decision, which binds the team (the matter is not a hiring decision). The team never sends the case or the disagreement to The Board itself (third open register pt3-040; escalation path E-0 to E-3, `open-register-3/REVISIT.md`; no scenario).
 
-It promises nothing about what a case must hold, whether the team has agreed it, how or how fast it reaches the Management Team, what it says about named members, or what the Management Team decides (open questions 1 to 5).
+It promises nothing about what a case must hold, how or how fast it reaches the Management Team, what it says about named members, or what the Management Team decides (open questions 1 to 5).
 
 ## Error behaviour
 
@@ -78,7 +79,8 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A succession case is looked for and none exists for the product | `pt.not-found.succession-case-not-found` | Nothing is changed | Have a case set out and recorded |
 | It must be said what a case must hold, or whether it may put a retirement, and no rule says | `pt.undecided.succession-case-content` | Open: nothing is fixed; no case is shown as complete against a rule | Stop and raise the open question (open question 2) |
 | The case is to pass to the Management Team and no agreed message carries it, or it must be said how fast a case from a team that cannot run its product goes | `pt.undecided.succession-case-handover-not-agreed` | Nothing passes on an unrecorded link | Stop and raise the open question (open question 1) |
-| It must be said whether the team has to agree the case, or members disagree with it, or too few members remain to agree | `pt.undecided.succession-case-team-agreement` | Open: the case is held as the Continuity steward recorded it | Stop and raise the open question (open question 3) |
+| The case is to go to the Management Team and the team has not reached consensus on it | `pt.declined.consensus-not-reached` (existing) | Nothing passes; the case is held as the Continuity steward recorded it (precondition 4) | Seek the team's consensus; if it fails, take the common route (guarantee 7) |
+| Members who cannot agree the case want the matter decided outside the team and consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` (existing) | Nothing is escalated (guarantee 7) | Ask Business Support for consensus facilitation first |
 | It must be said what the case may record about named members or their plans, or who may see it | `pt.undecided.succession-case-about-members` | Open: nothing about a named member is recorded on an assumed rule | Stop and raise the open question (open question 4) |
 | A recorded case is to be changed or withdrawn | `pt.undecided.succession-case-change-or-withdrawal` | Open: the recorded case stands unchanged | Stop and raise the open question (open question 5) |
 | A forecast is to be used in the case and no agreed message brings it to Product succession & continuity | `pt.undecided.forecast-handover-not-agreed` (existing) | Open | Stop and raise the open question (open question 7) |
@@ -113,7 +115,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/pr
 
 1. How the succession case reaches the Management Team, and how fast when the team can no longer run its product. No context-map row leaves Product succession & continuity; the graph names Product portfolio management as the destination. Needs agreement from `mgmt-strategy-governance`.
 2. What a case must hold: whether the health judgement, the key dependencies, the continuity plan, the roadmap outlook and a forecast are required parts, and whether a case may put the retirement of the product.
-3. Whether the case stands on the Continuity steward's record or on the team's consensus, and what follows when members disagree or too few remain.
+3. Settled (third open register pt3-040, 10 December 2026): the case is recorded by the Continuity steward and submitted on the team's consensus; members who cannot agree take facilitation, then the Management Team's decision; a team with few members follows Product Evolution 11. `pt.undecided.succession-case-team-agreement` retires (replacements `pt.declined.consensus-not-reached` and `pt.not-ready.consensus-facilitation-not-tried`).
 4. What the case may say about named members and their plans, who may see it and how long it is kept. The Management Team's contract marks the ground for a decision as holding no personal data; this contract leaves it open. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.
 5. Whether a recorded case can be changed or withdrawn, and until when.
 6. Whether the Management Team can ask the team for a case after a portfolio review or a failure determination.

@@ -123,7 +123,6 @@ operations:
       - "pt.not-ready.succession-case-not-set-out"
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.undecided.succession-case-content"
-      - "pt.undecided.succession-case-team-agreement"
       - "pt.undecided.succession-case-about-members"
       - "pt.undecided.succession-case-change-or-withdrawal"
     permission: "pt:permission/succession-case-preparation/record-succession-case"
@@ -133,7 +132,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 to 5: what a case must hold; whether the team must agree it; what it may say about named members; whether it can be changed."
+    open_note: "Contract open questions 2, 4 and 5: what a case must hold; what it may say about named members; whether it can be changed. The team's consensus is checked at hand-over, not here (pt3-040)."
 
   - id: "pt:operation/succession-case-preparation/hand-over-succession-case"
     purpose: "Give the recorded succession case to the Management Team as a ground for its succession decision."
@@ -152,17 +151,23 @@ operations:
         personal_data: true
         required: always
         note: ""
+      - fact: "The team's consensus to submit the case"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Third open register pt3-040: the case is submitted on the team's consensus. With few members left, the remaining members agree; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team (Product Evolution 11). Members who cannot agree take facilitation, then the Management Team's decision (contract guarantee 7)."
     outputs:
       - fact: "The succession case, for the Management Team's decision"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: true
-    preconditions: [3]
-    guarantees: [3, 4, 5]
+    preconditions: [3, 4]
+    guarantees: [3, 4, 5, 7]
     errors:
       - "pt.not-ready.succession-case-not-recorded"
       - "pt.not-found.succession-case-not-found"
       - "pt.undecided.succession-case-handover-not-agreed"
-      - "pt.undecided.succession-case-team-agreement"
+      - "pt.declined.consensus-not-reached"
+      - "pt.not-ready.consensus-facilitation-not-tried"
       - "pt.undecided.succession-case-about-members"
     permission: "pt:permission/succession-case-preparation/hand-over-succession-case"
     callers:

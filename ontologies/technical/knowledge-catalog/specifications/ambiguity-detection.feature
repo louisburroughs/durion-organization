@@ -9,11 +9,13 @@
 #          guidelines/product-ontology/README.md (rules 5, 6, 16 and 17), guidelines/product-ontology/02-lifecycle.md (step 6),
 #          guidelines/product-ontology/07-domain-agents.md,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040, tech-041, tech-071)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040, tech-041, tech-071),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-84, tech3-067)
 # rules: pt:catalog/policy/domain-agents-propose-stewards-decide, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: the content of the ambiguity criteria (not yet written by the Ontology
-# methodologist); how the missed-ambiguity test is run; what happens to open questions raised under a revised
-# method. See Open questions in capabilities/ambiguity-detection.md.
+# The kinds of ambiguity and the pass mark of the missed-ambiguity test follow P-84 (The Board, 10 December 2026;
+# draft). Not covered, because undecided: which three of the six kinds must be found in every seeded case (P-84
+# does not name them); what happens to open questions raised under a revised method. See Open questions in
+# capabilities/ambiguity-detection.md.
 Feature: Ambiguity detection
 
   Scenario: An ambiguous or conflicting term or rule a domain agent finds is raised as an open question, not resolved

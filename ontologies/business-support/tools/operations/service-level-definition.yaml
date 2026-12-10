@@ -47,7 +47,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: conditional
-        note: "When one is in force. Without one, any service's level may be proposed and published provisional (Marketing & Analytics Enablement 14; Q-111). A changed or withdrawn agreement arrives as the consumed event mgmt:event/service-agreement-management/service-agreement-changed (Q-051 (5)); the level is then proposed against the agreement now in force (contract guarantee 10)."
+        note: "When one is in force. Without one, any service's level may be proposed and published provisional (Marketing & Analytics Enablement 14; Q-111). A first agreement coming into force arrives as the consumed event mgmt:event/service-agreement-management/service-agreement-made (bss3-046, third open register, 10 December 2026); a changed or withdrawn agreement arrives as mgmt:event/service-agreement-management/service-agreement-changed (Q-051 (5)). Either way the level is then proposed against the agreement now in force (contract guarantee 10)."
       - fact: "A Technical Team service level draft"
         from: "open"
         personal_data: false
@@ -100,7 +100,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: conditional
-        note: "When one is in force; without one, any service's level is set as provisional (Marketing & Analytics Enablement 14; Q-111). Once the agreement is in force the level is recorded without the provisional mark (contract guarantee 10); this operation keeps the agreement as an input fact and consumes no event (Q-051 (5)). Which role marks a level agreed is a role question (Management open question 13)."
+        note: "When one is in force; without one, any service's level is set as provisional (Marketing & Analytics Enablement 14; Q-111). Once the agreement is in force the level is recorded without the provisional mark (contract guarantee 10); this operation keeps the agreement as an input fact and consumes no event (Q-051 (5)). The Service catalog owner is the role that marks a provisional level agreed (R-09, bss3-077, The Board, 10 December 2026)."
     outputs:
       - fact: "The set service level"
         to: "bss:subdomain/service-catalog-service-levels"
@@ -204,10 +204,17 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"
     counterpart: "mgmt:subdomain/shared-services-management"
     operation: "bss:operation/service-level-definition/propose-service-level"
+  - id: "mgmt:event/service-agreement-management/service-agreement-made"
+    direction: consumes
+    fact: "The service agreement in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"
+    counterpart: "mgmt:subdomain/shared-services-management"
+    operation: "bss:operation/service-level-definition/propose-service-level"
 
 open_questions:
   - "No event is emitted: the cross-domain contract bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog exposes the service levels for teams to read and leaves its service-level part open, and no capability covers announcing a change."
-  - "Settled (second confirmation cycle, Q-051 (5), 10 December 2026): a changed or withdrawn service agreement arrives as mgmt:event/service-agreement-management/service-agreement-changed on mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements, received by propose-service-level; record-service-level keeps the agreement as an input fact. A first agreement has no event yet (work in Shared services management, mgmt:tools/operations/service-agreement-management.yaml open question 1)."
+  - "Settled (second confirmation cycle, Q-051 (5), 10 December 2026): a changed or withdrawn service agreement arrives as mgmt:event/service-agreement-management/service-agreement-changed on mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements, received by propose-service-level; record-service-level keeps the agreement as an input fact. Settled (third open register, bss3-046, 10 December 2026): a first agreement arrives as the existing mgmt:event/service-agreement-management/service-agreement-made on the same contract, also received by propose-service-level; no new event id is added."
   - "No operation states a value or a measure for a service level: none is recorded (contract open question 1)."
   - "Other journeys use this capability for new, changed and retired services, the service agreement lifecycle and the Technical Team's offerings; those uses are outside this design."
   - "Marketing & Analytics Enablement 13 and 14, Q-111: a level of the method offer rests on an approved method library review; any service's level may be published provisional before its agreement is in force. No new operation marks a provisional level as agreed: on service-agreement-changed, propose-service-level proposes the level against the agreement now in force and record-service-level records it without the mark (contract guarantee 10). Which role does is a role question (Management open question 13)."
