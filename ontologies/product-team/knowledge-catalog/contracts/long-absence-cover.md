@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-097)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-048)
 ---
 
 # Long-absence cover: capability contract
@@ -55,7 +56,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 
 ## Preconditions
 
-1. The team knows that a member is, or is expected to be, on long absence (specification, Background; trigger of `pt:journey/long-absence-cover`). Payroll & benefits tells the team the fact only, at the start of the absence (Management steward survey, Human Resources 16); which of its capabilities sends it is for `mgmt-human-resources` to name.
+1. The team knows that a member is, or is expected to be, on long absence (specification, Background; trigger of `pt:journey/long-absence-cover`). Payroll & benefits tells the team the fact only, at the start of the absence (Management steward survey, Human Resources 16); the sender is `mgmt:operation/leave-administration/record-long-absence`, as `mgmt-human-resources` confirmed (open register 2, Q-048).
 2. The absent member's responsibilities are set out in the team's own allocation (scenario "An absent member's responsibility is covered by a colleague who agrees to take it on", Given; made true in Responsibilities & TMLUs, `pt:capability/responsibility-allocation`).
 3. To record a cover arrangement: the colleague who would cover has agreed to take the responsibility on (same scenario, When; graph mode reason, a candidate).
 4. For the hand-back: the member has returned from the long absence and cover arrangements are recorded ("Responsibilities are handed back when the member returns").

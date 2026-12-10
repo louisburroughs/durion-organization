@@ -39,7 +39,7 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 | The drafted communication | A draft; never a release | The approving role holder; the disclosure gate | Open (as the matter) |
 | The released communication | What was said in the corporation's name, to which audience | The outside audience (external party; Open: which channel) | Open (as the matter) |
 | The withholding with reasons | That the communication is not released, and why | The subdomain whose matter it is | no |
-| The approved outside message in a declared emergency | What Durion says outside about the emergency | Customer support (Product Team), which delivers it to its own customers (context-map row) | no |
+| The approved outside message in a declared emergency | What Durion says outside about the emergency. Passed to the team by emergency communications coordination (`mgmt:event/emergency-communications-coordination/emergency-message-approved`), the one emitter; this capability no longer emits its own event (The Board, second confirmation cycle, C-24; Q-141) | Customer support (Product Team; `pt:capability/incident-intake-and-reporting`), which delivers it to its own customers (context-map row) | no |
 
 ## Preconditions
 
@@ -54,7 +54,7 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 2. A communication that has not passed the disclosure gate does not leave the company ("A communication that has not passed the disclosure gate is not released").
 3. A communication ends released, or withheld with reasons ("A communication that is not approved is withheld with reasons"; journey outcome).
 4. A communication under a product brand is not made here; it stays with the Product Team (policy, point 2). No scenario.
-5. In a declared emergency the approved outside message reaches the Product Team, and delivery to the team's own customers stays the team's ("In a declared emergency the Product Team delivers the approved outside message to its own customers").
+5. In a declared emergency the approved outside message reaches the Product Team once, from emergency communications coordination, and delivery to the team's own customers stays the team's ("In a declared emergency the Product Team delivers the approved outside message to its own customers"; C-24, Q-141: one emitter).
 6. The communication decides nothing about its matter: it does not decide, sign or close a sale. No scenario.
 7. A notice about a company-level transaction or a product sale may be prepared during negotiation and is sent only after signature; nothing is announced before signature (Strategy & Governance 9).
 8. The disclosure gate gives one decision in Disclosure policy, with Compliance's check as an input, and the communication is released only on it (Strategy & Governance 10).

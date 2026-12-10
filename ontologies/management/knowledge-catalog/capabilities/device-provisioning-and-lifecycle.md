@@ -18,7 +18,7 @@ sources:
 
 Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce.
 
-**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **issue of a device to a new employee**. Maintaining, replacing and recovering devices belong to other journeys (a leaver, a lost or stolen device, a long absence, a health and safety report, a device from purchase to disposal) and are not described here.
+**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **issue of a device to a new employee**. Maintaining, replacing and recovering devices belong to other journeys (a leaver, a lost or stolen device, a long absence, a health and safety report, a device from purchase to disposal) and are not described here, except the recovery of a leaver's device and a device not returned, added to the specification, contract and tool design by the second confirmation cycle (The Board, C-20, 10 December 2026).
 
 ## Where it sits
 

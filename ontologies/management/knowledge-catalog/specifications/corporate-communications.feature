@@ -50,3 +50,4 @@ Feature: Corporate communications
     And an outside message has been approved in Brand & corporate communications
     When the approved outside message reaches the Product Team
     Then the Product Team delivers the message to its own customers
+    And the message reaches the team from emergency communications coordination only, not as a second message from corporate communications
