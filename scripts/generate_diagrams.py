@@ -249,7 +249,7 @@ class Team:
         stub_id = lambda k: nid("x", k[0].split("/", 1)[1] + "__" + k[1].split("/", 1)[1])
         title = f"{self.label}: subdomain links of {d['label']}"
         out = HEADER.format("context-map.md (Subdomain connections) and ../knowledge-graph/graph.yaml")
-        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.55, ranksep=1.6, title=title)
+        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.15, ranksep=0.8, title=title)
         out += "  " + CLUSTER.format(cid=nid("d", dslug), label=wrap(d["label"], 28))
         out += "".join("    " + node(self.sid(s), s["label"]) for s in inside)
         out += "    { rank=same; " + " ".join(self.sid(s) for s in inside) + " }\n  }\n"
@@ -272,13 +272,16 @@ class Team:
             dirn = "both" if both or (ahead and back) else ("forward" if ahead else "back")
             out += edge(self.sid(inside[i]), self.sid(inside[j]), "\\n⇄\\n".join(parts),
                         BLUE, NAVY, dirn, ", constraint=false")
+        m = 0
         for k in keys:
             own = nid("s", k[1].split("/", 1)[1])
             for provides, what, dirn in pairs[k]:
+                m += 1
                 if side[k] == "l":
-                    out += edge(stub_id(k), own, edge_label(what), BLUE, NAVY, dirn)
+                    out += via(stub_id(k), own, f"m{m}", edge_label(what), BLUE, NAVY, dirn, 1.8)
                 else:
-                    out += edge(own, stub_id(k), edge_label(what), BLUE, NAVY, dirn if not provides else {"forward": "back", "both": "both"}[dirn])
+                    out += via(own, stub_id(k), f"m{m}", edge_label(what), BLUE, NAVY,
+                               dirn if not provides else {"forward": "back", "both": "both"}[dirn], 1.8)
         out += legend([(BLUE, f"━━  Link between subdomains (table: Subdomain connections in context-map.md)"),
                        ("#727986", "Grey dashed boxes: subdomains of other " + html(self.label) + " domains, drawn once beside each subdomain they link with"),
                        ("#3a3a3e", "Arrow points from provider to consumer; two heads = two-way"),
@@ -338,53 +341,53 @@ class Team:
                            dict(team=olabel, links=len(drawn), rows=len(rows), skipped=skipped, subs=len(keep))))
         return result
 
-    def role_map(self, all_edges):
-        roles = [n for n in self.g["nodes"] if n["type"] == "Actor" and f"{self.prefix}:role/" in n["id"]]
-        rd = [e for e in all_edges if e["type"] == "relates_to" and e["from"].startswith(f"{self.prefix}:role/")
-              and self.nodes.get(e["to"], {}).get("type") == "Domain"]
+    def role_map(self, all_edges, team_of_prefix):
+        roles = sorted((n for n in self.g["nodes"] if n["type"] == "Actor" and n["id"].startswith(f"{self.prefix}:role/")),
+                       key=lambda r: r["label"])
+        ids = {r["id"] for r in roles}
+        rd = sorted((e for e in all_edges if e["type"] == "relates_to" and e["from"] in ids
+                     and self.nodes.get(e["to"], {}).get("type") == "Domain"), key=lambda e: (e["from"], e["to"]))
         home = {e["from"]: e["to"] for e in rd if (e.get("props") or {}).get("home")}
-        own = [d for d in self.domains]
         foreign = sorted({e["to"] for e in rd if not e["to"].startswith(self.prefix + ":")})
-        out = HEADER.format("../knowledge-graph/graph.yaml")
-        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.3, ranksep=2.6,
-                                              title=f"{self.label}: candidate roles by domain (none agreed)")
         rid = lambda r: nid("r", r.split("/", 1)[1])
         did = lambda d: nid("d", d.replace(":", "_").replace("/", "_"))
-        for d in own:
-            members = sorted((r for r in roles if home.get(r["id"]) == d["id"]), key=lambda r: r["label"])
-            if not members:
-                continue
-            out += "  " + CLUSTER.format(cid=nid("h", d["id"].split("/", 1)[1]), label="Home: " + wrap(d["label"], 28))
+        out = HEADER.format("../knowledge-graph/graph.yaml")
+        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.15, ranksep=1.2,
+                                              title=f"{self.label}: candidate roles by domain (none agreed)")
+        # Each domain is a cluster holding the domain and the roles whose home it is; a dashed
+        # line runs from a role to each other domain it also works in.
+        for d in self.domains:
+            members = [r for r in roles if home.get(r["id"]) == d["id"]]
+            out += "  " + CLUSTER.format(cid=nid("h", d["id"].split("/", 1)[1]), label="")
+            out += f'    {did(d["id"])} [label={q(wrap(d["label"], 20))}, fillcolor="{NAVY}", color="{NAVY}", fontcolor="#ffffff", fontsize=22];\n'
             out += "".join("    " + node(rid(r["id"]), r["label"], extra=", fontsize=17") for r in members)
             out += "  }\n"
-        homeless = sorted((r for r in roles if r["id"] not in home), key=lambda r: r["label"])
+        homeless = [r for r in roles if r["id"] not in home]
         if homeless:
             out += '  subgraph cluster_nohome { label="No home domain recorded"; fontsize=22; style="rounded,dashed"; color="#727986"; margin=26;\n'
             out += "".join("    " + node(rid(r["id"]), r["label"], extra=", fontsize=17") for r in homeless) + "  }\n"
-        out += '  subgraph cluster_domains { label="' + self.label + ' domains"; fontsize=24; fontcolor="#ffffff"; style="rounded,filled"; fillcolor="#1c2e48"; color="#1c2e48"; margin=26;\n'
-        out += "".join(f'    {did(d["id"])} [label={q(wrap(d["label"], 20))}, fillcolor="#f4f8fe", color="{BLUE}", fontcolor="{NAVY}", fontsize=22];\n' for d in own)
-        out += "  }\n"
-        for d in foreign:
-            n = self.nodes[d]
-            team = next(t for t in OTHER_TEAMS if t[0] == HOME_SLUG[next(f for f in TEAMS if load_cache[f]["prefix"] == d.split(":")[0])])
-            out += f'  {did(d)} [label={q(wrap(n["label"], 20) + "\\n(" + team[1] + ")")}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", style="rounded,filled,dashed"];\n'
-        order = {r["id"]: i for i, r in enumerate(sorted(roles, key=lambda r: r["label"]))}
-        for e in sorted(rd, key=lambda e: (order.get(e["from"], 0), e["to"])):
-            if e["from"] not in order:
-                continue
+        for e in rd:
             if home.get(e["from"]) == e["to"]:
-                out += f'  {rid(e["from"])} -> {did(e["to"])} [color="{TEAL}", penwidth=2.2];\n'
-            else:
-                out += f'  {rid(e["from"])} -> {did(e["to"])} [color="#8a909b", style=dashed];\n'
-        out += legend([(TEAL, "━━  Home domain of the role"),
-                       ("#8a909b", "- - -  Another domain the role also works in"),
+                out += f'  {did(e["to"])} -> {rid(e["from"])} [color="{TEAL}", penwidth=2.2, dir=none];\n'
+        # Each other domain a role also works in is drawn as a grey stub beside the role.
+        for e in rd:
+            if home.get(e["from"]) != e["to"]:
+                stub = nid("x", e["from"].split("/", 1)[1] + "__" + e["to"].replace(":", "_").replace("/", "_"))
+                n = self.nodes[e["to"]]
+                text = wrap(n["label"], 20)
+                if e["to"] in foreign:
+                    text += "\\n(" + team_of_prefix[e["to"].split(":")[0]] + ")"
+                out += (f'  {stub} [label={q(text)}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", '
+                        f'fontsize=16, style="rounded,filled,dashed"];\n'
+                        f'  {rid(e["from"])} -> {stub} [color="#8a909b", style=dashed, penwidth=1.6];\n')
+        out += legend([(TEAL, "━━  Home domain of the role (the role sits in its cluster)"),
+                       ("#8a909b", "- - &gt;  Grey box: another domain the role also works in"),
                        ("#3a3a3e", "Candidate roles proposed by the domain agents; none is agreed"),
                        ("#3a3a3e", "A role is a set of responsibilities, not a person or a position")])
         out += "}\n"
         return "role-map.dot", out, dict(roles=len(roles), links=len(rd), home=len(home))
 
 
-load_cache = {}
 
 
 # ---------------------------------------------------------------- the Markdown image blocks
@@ -438,7 +441,6 @@ def fill_markdown(t, b):
 def main():
     check = "--check" in sys.argv
     graphs = {f: load(f) for f in TEAMS}
-    load_cache.update(graphs)
     nodes = {n["id"]: n for g in graphs.values() for n in g["nodes"]}
     all_edges = [e for g in graphs.values() for e in g["edges"]]
     stale, problems, written, summary = [], [], [], []
@@ -456,7 +458,7 @@ def main():
         for name, text, c in t.team_maps():
             files[name] = text
             made["teams"].append((name, c))
-        name, text, c = t.role_map(all_edges)
+        name, text, c = t.role_map(all_edges, {g["prefix"]: next(n["label"] for n in g["nodes"] if n["type"] == "Team") for g in graphs.values()})
         files[name] = text
         made["roles"] = (name, c)
         md = fill_markdown(t, blocks(t, made))
