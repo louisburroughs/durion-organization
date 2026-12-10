@@ -72,10 +72,10 @@ operations:
         required: conditional
         note: "When an envelope has been set."
       - fact: "A team's funding request"
-        from: "pt:subdomain/product-roadmap-improvement"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: conditional
-        note: "When a team asks for extra funding; a separate request, decided by Product portfolio management with Capital planning (Product Team Finance 9)."
+        note: "When a team asks for extra funding; a separate request, decided by Product portfolio management with Capital planning (Product Team Finance 9). Carried on the existing two-way row Team budget & P&L to Product portfolio management, 'Funding requests; the decision back', under a two-way cross-domain contract with the events pt:event/operating-budget-planning/extra-funding-requested and pt:event/budget-tracking-and-variance/extra-funding-requested (open register 2, pt2-027). That this capability is the Management side is a Proposal of mgmt-strategy-governance, not yet confirmed by mgmt-finance-investor-relations; no event is consumed here until the contract is written."
     outputs:
       - fact: "The drafted investment case"
         to: "mgmt:role/portfolio-steward"
