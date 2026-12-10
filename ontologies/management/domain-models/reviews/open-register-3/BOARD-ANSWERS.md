@@ -32,3 +32,7 @@ owner: Management Team
 | R-14 | mgmt3-091 | Who instructs financing counsel | By kind of financing: Investor relations officer for raises from new investors and shareholder matters; Treasurer for a credit facility or other planned capital (recommended) |
 | R-15 | mgmt3-092 | Who declares and closes an emergency | Continuity and emergency coordinator; Enterprise risk officer contributes; binding decisions stay with the CEO and CTO (recommended) |
 | R-16 | mgmt3-093 (A3) | Who approves changes to payroll, finance or billing access | **The owning function's role approves, and the Access administrator checks it against policy** (The Board's choice; not the recommended option) |
+| R-17 | mgmt3-094 | Who may read the content of a Management TMLU record | **Every Management Team member may read every member's TMLU content** (The Board's choice; not the recommended option) |
+| R-18 | mgmt3-095 | How the disputes and claims deciding role is set up | Relabel the Disputes and claims coordinator as "Disputes and claims lead" (id kept), deciding within delegated limits (recommended) |
+| R-19 | mgmt3-096 | Role for outside financing counsel | New candidate role "Outside financing counsel", held by an outside firm engaged through Corporate purchasing (recommended) |
+| R-20 | mgmt3-097 | Who is accountable for the escalated deadlock resolution process | The CEO; the outcome stays the Management Team's (recommended) |
