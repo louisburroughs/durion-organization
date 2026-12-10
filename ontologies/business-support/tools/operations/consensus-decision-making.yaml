@@ -107,8 +107,7 @@ operations:
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
-      Never use it to record the outcome of consensus facilitation, or the Management Team's decision, as the team's own decision.
-      Never record the Management Team's decision as "What the team decided": it is kept apart from the team's own consensus. Nothing is sent from the team to The Board (E-0, E-3).
+      Never use it to record the outcome of consensus facilitation, or the Management Team's decision, as the team's own decision: that decision is kept apart from the team's own consensus and is never recorded as "What the team decided".
       Never use it to record a decision to open a vacancy when the result of the team's own budget check is does not fit.
       It is not the team's lasting decision record, which is the Team decision log.
     inputs:
