@@ -74,7 +74,7 @@ operations:
       - "tech.declined.trial-outside-tools-development-sandbox"
       - "tech.not-ready.trial-awaits-licence-clearance"
       - "tech.declined.customer-data-in-early-trial"
-      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
     permission: "tech:permission/agent-framework-evaluation/record-framework-trial-results"
     callers:
       roles:

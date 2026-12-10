@@ -79,7 +79,7 @@ operations:
       - "tech.not-ready.off-boarding-process-not-supplied"
       - "tech.undecided.off-boarding-steps-to-automate"
       - "tech.not-ready.off-boarding-data-rules-not-approved"
-      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.not-ready.retest-after-sandbox-breach"
       - "tech.declined.outside-off-boarding-tooling"
     permission: "tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools"

@@ -93,7 +93,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/escalated-deadlock-resolution`, "Resolving a team's deadlock", stage 3, Preparation and escalation to the Management Team.
-- Other journeys in the graphs, not taken through phase 5 here: `bss:journey/escalation-support` (stage 1), `bss:journey/tmlu-commitment-dispute` (stage 7), `bss:journey/compliant-path-design` (stage 6, with the gap "No capability covers referral of a legal question that only the Management Team's Compliance can settle; route not decided").
+- Other journeys in the graphs, not taken through phase 5 here: `bss:journey/escalation-support` (stage 1), `bss:journey/tmlu-commitment-dispute` (stage 7), `bss:journey/compliant-path-design` (stage 6; that `uses` edge is to be removed, bss3-039, third open register: a reserved matter is referred to Compliance, not escalated).
 
 ## Specification
 
@@ -116,5 +116,5 @@ An unresolved issue may concern named members (a disagreement over a TMLU commit
 5. **Settled: the decision on other matters** (The Board, E-2, 10 December 2026, superseding Strategy & Governance 6 and pt2-039 on this point): the Management Team's decision binds the team, except on a hiring decision (Exceptions). The journey's outcome reads "The matter is resolved, by the team or by the Management Team" (graph text), which fits E-0.
 6. **After escalating.** What happens when the team reaches consensus itself after escalating. The earlier settlement for a matter the team still could not agree after the return (to The Board with each member's position, tech-066) is superseded by E-0 to E-3. Still open: what follows when the team cannot reach consensus after the Management Team's direction on a hiring decision.
 7. **The receiving role.** Which Management Team role receives a Product Team's escalation. Role question, for the Management domain map's open questions. Settled on the team's side: the Consensus facilitator sends and records (E-3; R-40, R-42).
-8. **Settled: referral of a reserved matter** (open register 2, Q-046, 10 December 2026). A reserved matter is referred, not escalated (Strategy & Governance 7), so it raises `pt.not-permitted.matter-reserved-outside-team` here; `pt.undecided.escalation-without-failed-consensus` is no longer raised. `bss:journey/compliant-path-design` still uses this capability at stage 6; its gap stays `bss-legal`'s.
+8. **Settled: referral of a reserved matter** (open register 2, Q-046, 10 December 2026). A reserved matter is referred, not escalated (Strategy & Governance 7), so it raises `pt.not-permitted.matter-reserved-outside-team` here; `pt.undecided.escalation-without-failed-consensus` is no longer raised. The stage 6 `uses` of this capability in `bss:journey/compliant-path-design` is removed (bss3-039, third open register; `pt-management` and `mgmt-risk-compliance` consent); that journey's gap stays `bss-legal`'s.
 9. **Law.** No legal point is stated. Whether an escalated workplace disagreement creates duties for the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

@@ -31,6 +31,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-34, pt3-046 code 40, pt3-048)
 ---
 
 # Customer off-boarding: capability contract

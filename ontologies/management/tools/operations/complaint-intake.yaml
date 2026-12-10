@@ -87,7 +87,7 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 4, 7, 8]
+    guarantees: [1, 4, 7, 8, 13]
     errors:
       - "mgmt.not-permitted.management-member-complaint-in-complaint-intake"
       - "mgmt.not-permitted.report-about-governance-taken-as-complaint"

@@ -60,7 +60,7 @@ operations:
       - "tech.declined.fault-notice-only-for-recommended-agent-tooling"
       - "tech.not-ready.agent-tooling-fault-not-stated"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.agent-incident-findings-route"
       - "tech.undecided.agent-tooling-notice-without-corrected-version"
       - "tech.declined.vulnerability-handling-sits-in-security-operations"

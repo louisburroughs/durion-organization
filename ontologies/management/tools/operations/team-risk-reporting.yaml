@@ -8,9 +8,10 @@
 # Kept visible: no operation here assesses, ranks, treats or accepts a risk for the enterprise,
 # changes a budget, plan or TMLU, translates a risk into the enterprise risk taxonomy, or names a
 # member. Nothing is sent to Enterprise risk until the Management Team has agreed the report by
-# consensus; nobody outside the team approves it. The accountable role is a role question (Q-083,
-# kind R): the candidate caller below is the work coordinator, and the approver is the team's
-# consensus, stated in words with no role id.
+# consensus; nobody outside the team approves it. The accountable role is the Management Team work
+# coordinator, with the responsibilities steward and the consensus facilitator contributing (The Board's
+# role answer R-30, mgmt3-107, 10 December 2026); the approver is the team's consensus, stated in words.
+# Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30)
 
 id: "mgmt:tools/operations/team-risk-reporting"
 status: draft
@@ -121,11 +122,11 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver: "The Management Team, by consensus, before the draft is treated as the report (which role records the consensus is a role question, Management domain map open question 13)"
+      approver: "The Management Team, by consensus, before the draft is treated as the report (the work coordinator owns the capability and the consensus facilitator contributes, R-30)"
       moment: before_effect
       what_is_approved: "The drafted report, before anything in it is sent to Enterprise risk."
     open: true
-    open_note: "What a team risk is, and the cycle's length, are open (contract open questions 1 and 2); the accountable role is a role question (open question 3)."
+    open_note: "The cycle and the report's content are set (P-32; contract guarantee 9) and mgmt.undecided.team-risk-reporting-cycle-not-defined is no longer raised; a group under 5 is merged or withheld (P-15; guarantee 10). What a team risk is stays open (contract open question 2). The accountable role is the work coordinator (R-30), not yet in the graph."
 
   - id: "mgmt:operation/team-risk-reporting/record-team-agreement"
     purpose: "Record that the Management Team has agreed the drafted report by consensus, so that it may be sent."
@@ -133,7 +134,7 @@ operations:
     when_to_use: >-
       Use it when the team has reached consensus on the drafted report (Consensus decision-making).
       If consensus fails, the Management Team's own route applies (Business Support's coaching, then
-      the CEO or the CTO) and nothing is sent.
+      the CEO or the CTO, then The Board) and nothing is sent.
     when_not_to_use: >-
       Never called by an AI agent. It is not a vote, approves no treatment of a risk, and nobody
       outside the team may stand in for the team's agreement.
@@ -147,7 +148,7 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Which role records it is a role question (contract open question 3)."
+        note: "The consensus facilitator contributes the team's record (R-30, mgmt3-107)."
     outputs:
       - fact: "The agreed team risk report"
         to: "mgmt:subdomain/project-management"
@@ -170,8 +171,8 @@ operations:
       approver: "The Management Team, by consensus (the record is of that consensus; no single role approves)"
       moment: before_effect
       what_is_approved: "That the team's consensus on the report is recorded and the report may be sent."
-    open: true
-    open_note: "Which role records the team's consensus is a role question (contract open question 3)."
+    open: false
+    open_note: "Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026): the work coordinator owns the capability; the responsibilities steward and the consensus facilitator contribute."
 
   - id: "mgmt:operation/team-risk-reporting/hand-over-team-risk-report"
     purpose: "Send the Management Team's agreed risk report to Enterprise risk, for the enterprise risk register."
@@ -251,5 +252,5 @@ open_questions:
   - "No event is written: the row Project management to Enterprise risk (Q-083) runs between two domains of the Management Team and no cross-domain contract carries it; record-risk-report in enterprise-risk-register takes the report as an input fact."
   - "No operation takes in risk insight coming back from Enterprise risk (the two-way half of the row; contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
-  - "The accountable role is a role question (Q-083, kind R); the approvals name the team's consensus in words, with no role id."
+  - "The accountable role is the work coordinator (R-30, mgmt3-107); the graph has no owned_by edge for it yet. The approvals name the team's consensus in words, with no role id."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true."

@@ -10,11 +10,19 @@
 #          tech:catalog/contract/new-hire-onboarding (precondition 3),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: how a need for a sandbox reaches the capability; what Business Support's
-# policy allows into a sandbox; where sandbox infrastructure comes from; what a sandbox definition holds;
-# joint experiments with a Product Team or a research partner.
+# Not covered, because undecided: how a need for a sandbox reaches the capability; whether public data and
+# Durion's own non-personal artifacts may enter a sandbox (point to confirm after P-78); where sandbox
+# infrastructure comes from; what a sandbox definition holds; joint experiments with a Product Team or a
+# research partner.
+# The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026).
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
+
+  Scenario: Only synthetic data and the Technical Team's own test accounts are placed in a new sandbox
+    Given a tools-development sandbox is being set up
+    When customer data or personal data is to be placed in it
+    Then that data is not placed in the sandbox
+    And the sandbox may be set up with synthetic or made-up data or the Technical Team's own test accounts
 
   Scenario: A sandbox is set up from its definition for the Technical Team's tools development
     Given an experiment, a validation or the development of a tool in the Technical Team needs a sandbox

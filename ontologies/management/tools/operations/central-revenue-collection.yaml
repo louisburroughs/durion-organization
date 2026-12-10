@@ -59,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7); the code that says so is to be added (knock-on notes). Whether refunds, credits, chargebacks and sales tax are taken out before attribution is open (contract open question 2)."
+    open_note: "A receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7); at a wind-down, 12 months, then returned to the payer if known, otherwise as unclaimed-property law requires (P-38, draft); no operation returns or escheats it yet. The code that says so is to be added (knock-on notes). Whether refunds, credits, chargebacks and sales tax are taken out before attribution is open (contract open question 2)."
 
   - id: "mgmt:operation/central-revenue-collection/hand-over-revenue-by-team"
     purpose: "Pass revenue by team on to Accounting & financial reporting, to be recorded in each team's books."

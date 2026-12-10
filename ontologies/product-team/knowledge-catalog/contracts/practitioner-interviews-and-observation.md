@@ -96,6 +96,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantees 1 and 3 and the error `pt.not-permitted.research-finding-is-not-a-rule`.
 - `tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention` (draft; the safeguards are *Proposed*): guarantee 5; points 1 and 4 shown only as open questions 1 and 5.
+- The Board's policy answer P-60 (third open register, 10 December 2026; draft, needs evidence): guarantees 11 and 12.
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team` and `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: carried through precondition 2 (Research privacy safeguards applies them).
 
 ## Related capabilities

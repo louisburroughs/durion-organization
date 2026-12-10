@@ -15,8 +15,9 @@
 # Decided 10 December 2026 (open register 2, tech2-049): in a pilot the team hosts, it recruits here after the
 # safeguards and consent are recorded; a withdrawal is recorded in Research privacy safeguards and nothing more is
 # recorded from the practitioner. Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
-# Not covered, because undecided: in what form consent is obtained; the rules for any incentive; which US state or
-# Canadian law applies; too few participants in a round that is not a pilot; records already made when a practitioner
+# Decided 10 December 2026 (third open register, P-60; draft, needs evidence): written or electronic consent with a
+# separate yes for recording and for an AI agent; incentive none by default, else a small fixed thank-you, the same for all.
+# Not covered, because undecided: which US state or Canadian law applies; too few participants in a round that is not a pilot; records already made when a practitioner
 # withdraws.
 # See Open questions in capabilities/practitioner-interviews-and-observation.md.
 Feature: Practitioner interviews and observation
@@ -99,3 +100,19 @@ Feature: Practitioner interviews and observation
     When a new version is released because the safeguards changed
     Then the round moves to the new version
     And the team is told
+
+  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content, needs evidence)
+  Scenario: A session needs written consent, with a separate yes for recording and for an AI agent
+    Given a practitioner has been recruited for a round of research
+    When a session is to be held
+    Then it is held only once the practitioner's written or electronic consent is recorded in Research privacy safeguards
+    And the consent says what the research is for, what is recorded, who may see it, how long it is kept and that it can be withdrawn
+    And the session is recorded only if the practitioner gave a separate yes to recording
+    And an AI agent takes part only if the practitioner gave a separate yes to that
+
+  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content)
+  Scenario: An incentive is a small fixed thank-you, the same for all
+    Given practitioners are being recruited for a round of research
+    When the team considers an incentive
+    Then none is offered by default
+    And where the team offers one, it is a small fixed thank-you, the same for everyone in the round

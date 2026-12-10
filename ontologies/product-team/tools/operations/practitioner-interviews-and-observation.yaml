@@ -26,7 +26,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/practitioner-interviews-and-observation/check-research-readiness"
-    purpose: "Show whether a round of practitioner research may start: a framed research question, recorded safeguards, and what is still undefined (consent, recruitment)."
+    purpose: "Show whether a round of practitioner research may start: a framed research question, recorded safeguards, and what is still undefined (the jurisdictions in scope)."
     kind: query
     when_to_use: >-
       Use it before practitioners are recruited, interviewed or observed.
@@ -50,8 +50,6 @@ operations:
     errors:
       - "pt.not-ready.practitioner-research-question-not-framed"
       - "pt.not-ready.research-safeguards-not-applied"
-      - "pt.undecided.practitioner-consent-recording"
-      - "pt.undecided.practitioner-recruitment"
       - "bss.undecided.privacy-jurisdictions-in-scope"
     permission: "pt:permission/practitioner-interviews-and-observation/check-research-readiness"
     callers:

@@ -108,7 +108,7 @@ operations:
       - "tech.not-ready.domain-agent-method-not-published"
       - "tech.not-ready.method-for-tooling-not-selected"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.not-ready.model-integration-not-approved"
       - "tech.declined.model-access-without-anti-corruption-layer"
       - "tech.declined.outside-agent-tooling-from-methods"

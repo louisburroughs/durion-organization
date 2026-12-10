@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built trail tooling's completeness, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 6: route of a team's need, retention rules for agent logs, corporate systems, and what Business Support's policy allows as test data. Settled: the split with observability (AI & Agent Engineering 6)."
+    open_note: "Contract open questions 1, 2 and 4: route of a team's need, retention rules for agent logs, and corporate systems. Settled: the split with observability (AI & Agent Engineering 6); test data is synthetic or made-up data and the Technical Team's own test accounts only (P-78, third open register)."
 
   - id: "tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling"
     purpose: "Approve built trail tooling as complete, so that Product Teams can rely on it to trace their agents."

@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # Conflict-of-interest rule setting
@@ -58,16 +59,18 @@ Settled by a recorded decision or a map:
 
 - A team applies the rule and does not set it; a change a team wants comes to Governance as a change need ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 1 and 2; journey trigger).
 - **What the rule requires** ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8): a member with a personal stake declares it and stands aside; only a stake particular to one member counts; a decision every decider shares in goes ahead with every stake declared; anyone may raise a stake, and the handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake, or to complaint intake in Employment & separation when the person works in Governance (steward survey decisions: Product Team Management other 18 and Finance 2; Management Team Management 9 and 10).
-- **Stakes in a removal, a TMLU and a selection** (open register pt-099, 9 December 2026): a candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; a member's own TMLU is not a stake to stand aside from, because the member takes part as a party to it (this part stays a Proposal, and no member is barred from a TMLU they are party to). The wording of `pt.undecided.personal-stake-in-decision` is "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision". The rule is recorded (Product Team Management other 18 and Finance 2; Management Team Management 10); statements in the register and in the hiring notes that it is "not recorded anywhere" are out of date.
+- **Stakes in a removal, a TMLU and a selection** (open register pt-099, 9 December 2026): a candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; for a member's own TMLU, see the next point.
+- **A member's own TMLU is a stake** (The Board, P-27, 10 December 2026, replacing the Proposal of open register pt-099 that it was not): when the team decides on a member's own agreement with the team, the member declares the stake, may give facts and views, and does not count when the team consents on its side, but still agrees or declines as a party to the TMLU. The policy content is marked "needs evidence (`mgmt-strategy-governance`)".
+- **What standing aside covers** (The Board, P-40): a member standing aside from a decision they have a stake in may give facts when asked, then leaves the discussion and takes no part in consensus; the record notes in one line that and why they stood aside. For a member's own TMLU, P-27's wider "facts and views" applies, since the member remains a party. The wording of `pt.undecided.personal-stake-in-decision` is "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision". The rule is recorded (Product Team Management other 18 and Finance 2; Management Team Management 10); statements in the register and in the hiring notes that it is "not recorded anywhere" are out of date.
 - **Applying it to a case is the deciding team's.** The deciding team applies the check before a deadlock decision or an investigation; this capability sets the rule and checks no case (Strategy & Governance 3).
 - **Who decides the rule.** The Management Team agrees a change by consensus; the rule is not in the board's reserved set (Strategy & Governance 1 and 3).
 - **One shape for every team** (open register 2, tech2-012; Board answer 9, 10 December 2026): until Governance's rule text is published, every team uses the one conflict-of-interest shape of Management Team Management 10 (anyone may raise an interest, the member declares it and stands aside, and it is judged and recorded only if disputed; a disputed stake goes to Governance's intake under Team Management 9 as amended). Technical Team Management 8 (each team keeps its own shape) is superseded by Management Team Management 10. No refusal code arises when an interest is identified and not yet declared: `tech.undecided.interest-identified-not-declared` is retired with no replacement (the Technical Team's to apply).
 
 Not settled; each is an open question:
 
-- The rule's text is not yet published, so the teams' catalogs still stop on it (`mgmt.undecided.personal-stake-in-decision` and the codes beside it) until Operating procedure documentation publishes it.
+- The rule's text is not yet published, so the teams' catalogs still stop on it (`mgmt.undecided.personal-stake-in-decision` and the codes beside it) until Operating procedure documentation publishes it. With P-27 and P-40 the content that code waited on is decided; its retirement or narrowing (to the case where every member has a stake, as in profit-share allocation) is listed for the steward.
 - The rule changes while a decision it bears on is under way.
-- What standing aside covers in detail (taking part in the discussion, or only in the consensus).
+- Whether interests are declared ahead of a matter.
 
 ## Rules it depends on
 
@@ -91,7 +94,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Mostly settled* (see Exceptions): the rule's content is decided. Left open: whether a member who stands aside also leaves the discussion, and whether interests are declared ahead of a matter.
+1. *Mostly settled* (see Exceptions): the rule's content is decided, including what standing aside covers (P-40) and a member's own TMLU (P-27). Left open: whether interests are declared ahead of a matter.
 2. *Settled* (Strategy & Governance 1 and 3): Management Team consensus; the board does not approve it.
 3. **Its reach.** Strategy & Governance 3 extends the check to a deadlock decision and an investigation. Whether it covers a board nominee is not recorded.
 4. *Settled* (Strategy & Governance 3): the deciding team applies the rule to a case. The journeys that stage a check on this capability (board-membership-change stage 2, escalated-deadlock-resolution stage 5, management-member-complaint-investigation stage 2) should use the applying capability instead; listed for the graph.

@@ -106,7 +106,7 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 ## Open questions
 
 1. Settled on 7 December 2026: the Management Team decides by consensus; the board does not approve the limits (Strategy & Governance 1).
-2. No limit has a value, so precondition 2 cannot yet be met.
+2. The limits have draft values only (P-31), so precondition 2 cannot yet be met until one is decided and published.
 3. Settled on 7 December 2026: the limits are not sent to Product Teams directly, and no "spending" limit exists (Strategy & Governance 5). The Management context map's row to Product Teams still says otherwise.
 4. The evidence inputs other than the risk appetite have no context-map rows.
 5. Guarantee 6 has no scenario.

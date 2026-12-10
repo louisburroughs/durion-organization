@@ -34,7 +34,7 @@ operations:
       Never build in a criterion of correctness: the Product Team supplies the criteria from its own
       catalog and approved standards when it runs the tooling, and drafted or proposed AI agent
       requirements are never criteria. Never build outside a tools-development sandbox or run the
-      tooling on a product. Never use customer or personal data unless Business Support's policy allows.
+      tooling on a product. Test only with synthetic or made-up data and the Technical Team's own test accounts (P-78).
     inputs:
       - fact: "The call for evaluation"
         from: "open"

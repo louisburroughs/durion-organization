@@ -54,7 +54,7 @@ Promises Accounting & financial reporting and Capital planning that product reve
 2. All product revenue is collected centrally; a Product Team does not collect its own product's revenue ("All product revenue is collected centrally").
 3. The cash collected is supplied to Capital planning as cash receipts ("Collected cash is supplied to the cash plan").
 4. Attribution never changes a team's prices, plans or budget ("Attributing revenue does not reopen the team's prices").
-5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until it is attributed ("A receipt that cannot be attributed waits in a suspense account"; Finance & Investor Relations 7).
+5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until it is attributed ("A receipt that cannot be attributed waits in a suspense account"; Finance & Investor Relations 7). At a product's wind-down, unmatched money waits there 12 months; then it is returned to the payer if known, otherwise handled as unclaimed-property law requires (The Board, P-38, third open register, draft, "needs evidence"; which US state's unclaimed-property law applies depends on the payer's state and is not researched).
 6. Nothing here records revenue in the books or builds the cash forecast: those are the receiving capabilities' (entry, Where it sits; no scenario).
 
 ## Error behaviour
@@ -100,7 +100,7 @@ No edge is reported to the payables capabilities of stage 2, to payment run plan
 
 ## Open questions
 
-1. Settled: a receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7; guarantee 5). Not settled: how long it waits, what happens if it is never attributed, and whether it counts in the cash receipts.
+1. Settled: a receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7; guarantee 5). *Settled for a wind-down* (P-38, draft): unmatched money waits 12 months, then is returned to the payer if known, otherwise handled as unclaimed-property law requires. Not settled: how long an unattributed receipt waits outside a wind-down, which state's unclaimed-property law applies (it depends on where the payer is; the states are not listed, E-01), and whether it counts in the cash receipts.
 2. What revenue by team and cash receipts contain, and when and how often they are supplied (entry, open questions 2, 4 and 5).
 3. The interface between the billing service and the finance system (entry, open question 3): guarantee 1 says the revenue is passed on, not how.
 4. The output "The collected revenue of a product" is *Proposed* shape; whether a Product Team may read it has no row behind it (entry, open question 6).
