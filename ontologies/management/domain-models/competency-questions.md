@@ -69,6 +69,8 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 
 ## `mgmt-hiring-07` What happens to the agreement and the hire when employment eligibility cannot be verified before or at the start of work, after the agreement is signed?
 
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.eligibility-unverified-after-agreement` cited below is retired by the mgmt-099 rule: replaced by `mgmt.declined.published-condition-not-met`: eligibility is verified before the hire approval and the agreement (open register mgmt-095). The answer below predates it and is not yet retested.
+
 - **Kind:** exception
 - **Asked by:** mgmt:role/employment-and-separation-officer
 - **Answered today:** no
@@ -133,6 +135,8 @@ The questions below are for the journey *Employing a person a team has selected*
 - **Gap:** The contract, the specification and the operation have not been brought into line with the rule (a specification outcome; put to the steward). The default is federal only: what a US state or a Canadian province requires when its own certificate is missing is not covered, and the states where people work are not listed. Which facts the employee supplies is still 'Open' in the contract's Inputs.
 
 ## `mgmt-employment-06` What happens to the employee record, the payroll and withholding set-up, the benefits enrolment, the device and the accounts when the hire does not go ahead after they are in place?
+
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.eligibility-unverified-after-agreement` cited below is retired by the mgmt-099 rule: replaced by `mgmt.declined.published-condition-not-met`: eligibility is verified before the hire approval and the agreement (open register mgmt-095). The answer below predates it and is not yet retested.
 
 - **Kind:** exception
 - **Asked by:** mgmt:role/employment-and-separation-officer
@@ -417,6 +421,8 @@ The questions below are for the journey *Equipping a new or rebuilding team to h
 The questions below are for the journey *Defining and publishing roles and base pay* (`mgmt:journey/role-and-pay-framework-publication`), for mgmt:capability/hr-payroll-system-configuration (Human Resources, Payroll & benefits; stage 7) and mgmt:capability/internal-corporate-announcements (Strategy & Governance, Brand & corporate communications; stage 6), and how they meet the journey's other capabilities. They were proposed by the `mgmt-human-resources` domain agent on 5 December 2026 and tested by it against the Management graph, the Management catalog and the tools files as they stood that day. They are **Proposals**: none is agreed. Result: **1 answered, 2 partly, 1 not** (of 4).
 
 ## `mgmt-rolepay-01` What must be true before the published base pay rates are loaded into the HR/payroll system, which role is accountable, and who approves the load?
+
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.configuration-change-testing` cited below is retired by the mgmt-099 rule: replaced by `mgmt.not-ready.configuration-change-not-tested` (open register mgmt-067). The answer below predates it and is not yet retested.
 
 - **Kind:** dependency
 - **Asked by:** mgmt:role/payroll-and-benefits-administrator (or an agent preparing the load)
@@ -1110,6 +1116,8 @@ The questions below are for the journey *Facilitating a new member's first TMLU*
 
 ## `mgmt-newmembertmlu-02` What crosses between Business Support's TMLU facilitation and the Management Team's Responsibilities & TMLUs in this journey, which of it is personal data, and where is the agreed TMLU kept at stage 4?
 
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.management-tmlu-record-keeping-not-modelled` cited below is retired by the mgmt-099 rule: replaced by the codes of `mgmt:capability/member-tmlu-record-keeping`, which keeps the agreed TMLU (open register mgmt2-016). The answer below predates it and is not yet retested.
+
 - **Kind:** hand-over
 - **Asked by:** mgmt:role/management-responsibilities-steward, a TMLU facilitator of the Business Support Team (or an agent wiring stages 1 to 4)
 - **Answered today:** partly
@@ -1187,6 +1195,8 @@ The questions below are for the journey *Paying the bonuses a team allocates* (`
 The questions below are for the journey *Choosing and renewing the benefits programme* (`mgmt:journey/benefits-programme-renewal`), the capabilities written in this run: mgmt:capability/engagement-measurement (Human Resources, Organizational well-being; stage 1), mgmt:capability/vendor-sourcing-and-selection (Shared Operations, Procurement; stage 3) and mgmt:capability/corporate-vendor-management (Shared Operations, Procurement; stage 4), and how they meet the journey's other capabilities. They were proposed by the `mgmt-human-resources` domain agent on 5 December 2026 and tested by it against the Management graph, the Management catalog and the tools files as they stood that day. The two Procurement capabilities are outside that agent's domain: its questions on them read the files only and need agreement from `mgmt-shared-operations`. They are **Proposals**: none is agreed. Result: **1 answered, 3 partly, 1 not** (of 5).
 
 ## `mgmt-benefits-01` What must be true before a benefits provider stands as chosen at stage 3, and before the relationship with it is held in Procurement at stage 4?
+
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.supplier-checks-before-choice` cited below is retired by the mgmt-099 rule: replaced by `mgmt.not-ready.screening-match-not-decided` (open register mgmt-051). The answer below predates it and is not yet retested.
 
 - **Kind:** precondition
 - **Asked by:** mgmt:role/corporate-buyer, mgmt:role/well-being-and-safety-coordinator (or an agent automating stages 3 and 4)
@@ -2366,6 +2376,8 @@ The questions below are for the journey *Testing controls and closing shortfalls
 
 ## `mgmt-controltest-cert-01` What must be true before a certification audit is handed over at stage 3, and does it wait for control testing's readiness results or for the outside auditor to be arranged?
 
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.certification-decision-owner` cited below is retired by the mgmt-099 rule: no replacement: the Management Team decides which certification to seek, on Standards' proposal (Risk & Compliance 9; open register mgmt-039). The answer below predates it and is not yet retested.
+
 - **Kind:** dependency
 - **Asked by:** mgmt:role/standards-steward, mgmt:role/compliance-officer (or an agent wiring stage 3)
 - **Answered today:** partly
@@ -2558,6 +2570,8 @@ The questions below are for the journey *Making an insurance claim* (`mgmt:journ
 
 ## `mgmt-insclaim-02` Which role is accountable for giving notice of a loss from a declared emergency at stage 1, who receives it, and may an AI agent give it?
 
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.emergency-declaring-authority` cited below is retired by the mgmt-099 rule: replaced by `mgmt.not-permitted.emergency-binding-decision-not-by-founder-role` (open register mgmt-087). The answer below predates it and is not yet retested.
+
 - **Kind:** accountability
 - **Asked by:** an agent setting up permissions for stage 1, or mgmt:role/continuity-and-emergency-coordinator
 - **Answered today:** yes
@@ -2703,6 +2717,8 @@ The questions below are for the journey *Adopting a new or changed legal obligat
 
 ## `mgmt-obligation-01` What must be true before Standards translates a regulatory requirement into a working standard at stage 4, and must the obligation already be published in versioned form?
 
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.translation-before-obligation-publication` cited below is retired by the mgmt-099 rule: replaced by `mgmt.not-ready.obligations-version-not-approved` (open register mgmt-039). The answer below predates it and is not yet retested.
+
 - **Kind:** dependency
 - **Asked by:** mgmt:role/standards-steward (or an agent wiring stages 3 to 5)
 - **Answered today:** partly
@@ -2731,6 +2747,8 @@ The questions below are for the journey *Adopting a new or changed legal obligat
 The questions below are for the journey *Declaring and coordinating an emergency* (`mgmt:journey/cross-team-emergency`), the capability written in this run: mgmt:capability/continuity-plan-exercising (Risk & Compliance, Enterprise risk; stage 7), and how it meets the journey's other capabilities. They were proposed by the `mgmt-risk-compliance` domain agent on 6 December 2026 and tested by it against the graphs, the catalogs and the tools files as they stood that day. What they say of the teams' post-incident reviews reads those teams' files only and needs agreement from `pt-product-development` and `bss-data-management-security`. They are **Proposals**: none is agreed. Result: **1 answered, 2 partly, 0 not** (of 3).
 
 ## `mgmt-emergency-01` What must be true before what a declared emergency showed is recorded against the corporate continuity plan at stage 7, and does that wait for the emergency's closure at stage 6?
+
+- **Flagged for retest 10 December 2026 (second open register, mgmt2-070):** the code `mgmt.undecided.emergency-closure` cited below is not retired, but no Management contract or tool design uses it any more: the closure is an input from Enterprise risk, `record-emergency-closure`, contract guarantee 9 (Risk & Compliance 1; second open register mgmt2-046). The Technical and Product Team emergency contracts and tool designs still cite it, so it stays defined. The answer below predates it and is not yet retested.
 
 - **Kind:** dependency
 - **Asked by:** mgmt:role/continuity-and-emergency-coordinator (or an agent wiring stages 6 and 7)
