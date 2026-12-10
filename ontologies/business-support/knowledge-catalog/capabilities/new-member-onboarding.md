@@ -15,6 +15,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # New member onboarding
@@ -46,7 +47,7 @@ A new member joins the Business Support Team (`bss:journey/new-member-onboarding
 
 ## Ends when
 
-The new member has been introduced to the team's ways of working (`bss:journey/new-member-onboarding`, stage 2) and has been passed to Responsibilities & TMLUs for the allocation of first responsibilities and the negotiation of the first TMLU (stages 3 and 4). There, in this order, the team allocates the first responsibilities by consensus, then negotiates and agrees the first TMLU by consensus, then records it; the same holds for a member who arrives by transfer (steward survey, Team Management 5, 7 December 2026).
+The new member has been introduced to the team's ways of working (`bss:journey/new-member-onboarding`, stage 2) and has been passed to Responsibilities & TMLUs for the allocation of first responsibilities and the negotiation of the first TMLU (stages 4 and 5, after the identification of the needs the member's TMLU must cover at stage 3; open register 2, bss2-001). There, in this order, the team allocates the first responsibilities by consensus, then negotiates and agrees the first TMLU by consensus, then records it; the same holds for a member who arrives by transfer (steward survey, Team Management 5, 7 December 2026).
 
 The onboarding journey as a whole ends when "the member holds agreed first responsibilities under a recorded first TMLU and has the access and equipment to work". Access and equipment are set up in the Management Team and in Identity & access management; responsibilities are allocated and the TMLU negotiated and recorded in Responsibilities & TMLUs. None of that is done here. Who judges that onboarding has ended is open.
 
