@@ -123,7 +123,6 @@ operations:
       - "pt.declined.choice-departs-from-approved-standard"
       - "pt.not-ready.standards-exception-not-decided"
       - "pt.not-permitted.matter-reserved-outside-team"
-      - "bss.undecided.security-policy-exception-route"
     permission: "pt:permission/secure-coding/check-security-change"
     callers:
       roles:
@@ -132,7 +131,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 to 4: no policy content or approved standard is written; interim exceptions and the status of security standards are undecided."
+    open_note: "Contract open questions 2 and 4: no policy content or approved standard is written, and the status of security standards is undecided. Interim exceptions to a security policy are asked of Security policy & risk (Data Management & Security 11; contract open question 3)."
 
   - id: "pt:operation/secure-coding/approve-security-change"
     purpose: "Approve a drafted security change, so that it is passed to DevOps as a release."

@@ -1,7 +1,7 @@
 # Tool design for the capability "Outside investigation of fraud implicating someone in Accounting &
 # financial reporting" (Management Team). Draft. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/controller-fraud-outside-investigation (open register, mgmt-065;
-# second open register, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097),
+# second open register, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097; confirmations of 10 December 2026, points 5 and 20),
 # to the template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: the person implicated takes no part; a legal hold is requested before the investigator is
@@ -97,12 +97,17 @@ operations:
       - fact: "Notice that an investigation is open"
         to: "mgmt:subdomain/governance"
         personal_data: false
-        note: "For the board through mgmt:capability/board-reporting (open register 2, mgmt2-031); Governance acts on none of the findings."
+        note: "Whenever someone in Accounting & financial reporting is investigated, for the board through mgmt:capability/board-reporting (open register 2, mgmt2-031; confirmations of 10 December 2026, point 20); Governance acts on none of the findings."
+      - fact: "What to preserve"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5)."
     preconditions: [1, 2, 5]
-    guarantees: [1, 2, 7, 9, 10, 11]
+    guarantees: [1, 2, 7, 9, 10, 11, 12]
     errors:
       - "mgmt.not-ready.outside-investigator-not-engaged"
       - "mgmt.not-ready.fraud-legal-hold-not-requested"
+      - "mgmt.not-permitted.fraud-hold-notice-outside-compliance"
       - "mgmt.provider-unavailable.outside-investigator-not-delivering"
     permission: "mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction"
     callers:
@@ -111,7 +116,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What qualifies an investigator is policy content (open register 2, mgmt2-030; contract open question 1). Whether Accounting & financial reporting is a hold-notice holder is open (contract open question 6)."
+    open_note: "What qualifies an investigator is policy content (open register 2, mgmt2-030; contract open question 1). Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve (confirmations of 10 December 2026, point 5; contract guarantee 12)."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/record-investigation-findings"
     purpose: "Record the facts and the loss the outside investigator has established."
@@ -191,7 +196,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The row to Employment & separation is decided (mgmt2-022) and drawn by the cartographer; the rows carrying the loss amount and control failures to Accounting & financial reporting and the notice and result to Governance are listed in the second open register's apply notes. Compliance to Disputes & claims and to Enterprise risk are inside one domain."
+    open_note: "A row for each reader of the findings (Accounting & financial reporting, Disputes & claims, Enterprise risk, Employment & separation) is drawn under The Board's confirmation of 10 December 2026 (point 20); Compliance to Disputes & claims and to Enterprise risk are inside one domain."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/read-investigation"
     purpose: "Read where an outside investigation stands and what it found."
