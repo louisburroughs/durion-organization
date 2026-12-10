@@ -58,3 +58,20 @@ Feature: Rule classification and state modeling
     When the decision behind it is recorded
     Then it is recorded in Model decision record as a Domain Decision Record
     And a technical choice the rule was set apart from is recorded in Product engineering's ADR set, linked both ways
+
+  # Basis: third open register, pt3-043.6 and pt3-045 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 17
+  Scenario: Conflicting versions of a rule are listed as gaps
+    Given the product's documents, code or stories state the same rule differently
+    When the rule is drafted
+    Then each version is listed as a gap on the draft rule
+    And no version is chosen on an assumption
+    And the conflict goes to the steward only where its answer changes a journey's stages, a capability's owner or a specification's outcome
+
+  # Basis: third open register, pt3-045 (FINAL-SET.md, 10 December 2026)
+  Scenario: A rule that depends on where it applies is drafted with a variant per jurisdiction
+    Given a rule found depends on the US state or the country involved
+    When it is drafted
+    Then it is drafted as one rule with a variant per jurisdiction
+    And each variant names its jurisdiction, US federal or state first, then Canada
+    And no US state is assumed
+    And a state not yet known is listed as an open question on the rule

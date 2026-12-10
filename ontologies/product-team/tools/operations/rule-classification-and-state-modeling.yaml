@@ -61,13 +61,11 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 8, 9]
     errors:
       - "pt.not-ready.rule-source-not-cited"
       - "pt.not-ready.external-constraint-jurisdiction-not-stated"
       - "pt.not-permitted.technical-choice-not-a-catalog-rule"
-      - "pt.undecided.conflicting-rule-sources"
-      - "pt.undecided.location-dependent-rule-drafting"
     permission: "pt:permission/rule-classification-and-state-modeling/propose-rule-classification"
     callers:
       roles:
@@ -81,8 +79,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "The kind given to the rule and the draft, before either goes forward."
-    open: true
-    open_note: "What follows when sources disagree and how location-dependent rules are drafted are open (contract open questions 3 and 5). Decided 7 December 2026 (Product Ontology 3): rule decisions go to Model decision record as Domain Decision Records."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 3): rule decisions go to Model decision record as Domain Decision Records. Decided 10 December 2026 (third open register, pt3-043.6 and pt3-045): conflicting versions are listed as gaps, and a location-dependent rule has a variant per jurisdiction with no state assumed (contract guarantees 8 and 9)."
 
   - id: "pt:operation/rule-classification-and-state-modeling/approve-rule-draft"
     purpose: "Accept a classified rule and its draft as fit to go forward for the team's agreement and approval of meaning."

@@ -72,7 +72,7 @@ operations:
         from: "pt:subdomain/business-analytics"
         personal_data: true
         required: always
-        note: "Open: sources outside Go-to-Market and billing and revenue data have no context-map row (contract open questions 3 and 4)."
+        note: "Billing and revenue data for the team's own product come from Revenue collection & billing operations on their own row, read-only and not as booked revenue (third open register pt3-048); its contract and event are not written yet. Open: sources in the team's other domains have no context-map row (contract open question 4)."
       - fact: "The analytics method and data-use guidance"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
@@ -98,7 +98,6 @@ operations:
       - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analysis-question-not-framed"
       - "pt.undecided.customer-data-use-in-analysis"
-      - "pt.undecided.billing-and-revenue-data-source-undefined"
       - "pt.undecided.analytics-data-source-handover-not-agreed"
     permission: "pt:permission/analytics-data-preparation/record-prepared-data"
     callers:

@@ -17,7 +17,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: buy
-realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing for this capability (a corporate records and signing application is proposed for Signature routing). The role stands in as owner until bss-014 is answered (CONFIRMATIONS.md point 27)."
+realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing for this capability (a corporate records and signing application is proposed for Signature routing). The Delegated contract signatory signs (The Board, R-02, bss3-070, third open register; bss-014 answered)."
 
 operations:
   - id: "bss:operation/delegated-contract-signing/record-within-limit-signature"
@@ -69,7 +69,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Which role signs is parked (bss-014, bss2-025). The limit has no value, so nothing can be signed under it yet. The record's retention period is not yet set by Records management & retention."
+    open_note: "The Delegated contract signatory signs (The Board, R-02, bss3-070); who is on Governance's list is Governance's register. The limit's form is set (P-31) but not its dollar cap, so nothing can be signed under it yet. The record's retention period is not yet set by Records management & retention."
 
   - id: "bss:operation/delegated-contract-signing/hand-over-to-another-signatory"
     purpose: "Pass a contract within the limit to another holder of the Contract support signing role on Governance's list when the listed person cannot sign because they are unavailable."

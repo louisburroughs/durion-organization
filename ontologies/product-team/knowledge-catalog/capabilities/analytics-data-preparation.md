@@ -68,7 +68,6 @@ Resting on the sources:
 Not settled; each is an open question:
 
 - Which identifiable customer data the applicable state or provincial law and each contract allow (gap in `pt:journey/analysis-request`, stage 2); the de-identified default is settled.
-- How billing and revenue data from the Management Team's central billing reaches the team (gap in `pt:journey/commercial-results-reporting`, stage 1).
 - How a data quality problem found while preparing data is reported (`bss:journey/data-quality-issue`, stage 1; no context-map row).
 
 ## Rules it depends on
@@ -99,7 +98,7 @@ Not settled; each is an open question:
 
 1. **Which customer and usage data may be prepared**, and whether prepared data may name a customer who is a person. Settled in part (steward survey, Marketing & Analytics Enablement 11): de-identified by default, identifiable only where the contract and the applicable state or provincial law allow, under Business Support's privacy policy. Which states apply stays open. The journey gap says it depends on each customer's state or province and contract. What US federal and state law, and Canadian law, require is not in the RAG (the states are not listed). Needs agreement from `bss-data-management-security`.
 2. **No context-map row carries data governance or privacy requirements into Business analytics.** The graph relates the capability to Data governance & stewardship and Privacy & data protection; the only Business Support row into the team on privacy lands in Knowledge acquisition & practitioner research.
-3. **Billing and revenue data** from Revenue collection & billing operations: no capability or row brings it to the team (already open in the Commercial results reporting entry, its question 2). Needs agreement from `mgmt-finance-investor-relations`.
+3. **Billing and revenue data** from Revenue collection & billing operations. Settled (third open register pt3-048, round 3, 10 December 2026): they reach Business analytics on a new one-way row, for the team's own product only, read-only, not as booked revenue, with customer personal data only as Business Support's privacy policy allows (Commercial results reporting entry, its question 2). Still open: the row's cross-domain contract and event.
 4. **Data from the team's other domains** (usage from Product Development, accounts from Customer success & accounts, support data from Customer support): no context-map row carries it to Business analytics.
 5. **Reporting a data quality problem** to Data governance & stewardship: no context-map row.
 6. **The method need** a team's analysis reveals (`bss:journey/analytics-method-lifecycle`, "Comes from"): no context-map row carries it from the team to Business analytics methods & training (already open in `bss:catalog/contract/analytics-method-library`, open question 4).

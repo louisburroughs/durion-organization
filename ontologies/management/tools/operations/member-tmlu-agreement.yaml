@@ -135,6 +135,11 @@ operations:
         personal_data: false
         required: open
         note: "Never a condition; the context-map row 'TMLU facilitation' carries it, advice only (contract open question 2)."
+      - fact: "The version of the TMLU procedures in force when the negotiation opened"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Read from mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force (third open register mgmt3-060; contract guarantee 6). Governance still confirms that the event carries a version identifier (FINAL-SET R2-4.15)."
     outputs:
       - fact: "What the member and the rest of the team have agreed as the member's commitments"
         to: "mgmt:subdomain/responsibilities-tmlus"
@@ -143,7 +148,7 @@ operations:
         to: "mgmt:role/management-work-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
       - "mgmt.not-permitted.member-tmlu-agreed-by-ai-agent"
@@ -157,7 +162,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: whether the team agrees a TMLU by consensus. What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
+    open_note: "Contract open question 4 is settled: a TMLU is agreed by the team's consensus (Coaching & Advice 13; third open register mgmt3-013), and the member does not count in the team's consent on its own TMLU but agrees or declines as a party (P-27; guarantee 7). The version input stays open until Governance confirms the event carries a version identifier. What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
 
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
@@ -167,6 +172,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"
     counterpart: "mgmt:subdomain/governance"
     operation: "mgmt:operation/member-tmlu-agreement/propose-tmlu-draft"
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: consumes
+    fact: "The version of the TMLU procedures in force when the negotiation opened"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/member-tmlu-agreement/record-tmlu-agreed"
 
 open_questions:
   - "Management Team members have TMLUs (Coaching & Advice 13); mgmt.undecided.management-tmlu-not-ratified was removed from every operation with no replacement (second confirmation cycle, Q-001)."

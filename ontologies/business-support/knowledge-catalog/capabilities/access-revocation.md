@@ -78,11 +78,11 @@ Settled by a recorded decision or the graph:
 - Shared secrets the person knew, named by the team in its handover, are changed in Identity & access management at revocation (Data Management & Security 9).
 - The team reallocates the person's responsibilities by consensus and records the membership change in Membership & hiring; neither happens here (Data Management & Security 8).
 - On a transfer, both teams hold access for an overlap: the access for the new team is granted first in [Access provisioning](access-provisioning.md), and the former team's access is revoked here when the overlap ends, under Business Support's policy (Product Team steward survey, Product Evolution 15). How long the overlap lasts is not recorded.
+- **What "promptly" means** (The Board, 10 December 2026, P-10, bss3-057; access policy content, draft): no later than the moment a departure takes effect; within one working day on a role change; within one hour of the signal when a risk is found or the departure is involuntary. The figures are this domain's Proposal, which The Board accepted; the evidence behind them is not in the repository (marked "needs evidence").
 
 Not settled; each is an open question:
 
 - No access policy says which access a role in either team carries, so there is no rule to remove by.
-- What "promptly" means: no period is recorded.
 - A member exchange, where the move may not be lasting.
 - The agreed move is reversed after access was removed.
 

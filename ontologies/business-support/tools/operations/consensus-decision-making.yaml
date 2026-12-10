@@ -7,9 +7,10 @@
 # Business Support domain map and the operating model extend it to this team).
 # - No operation here takes, counts or records a vote, a majority or a tie-breaker.
 #   A matter ends as a decision the team reached by consensus, or as no decision; a matter the
-#   team still could not agree after an escalation ends with the board's answer, which binds the
-#   team and is recorded as the board's answer, never as the team's decision (The Board, C-02 A,
-#   10 December 2026; Q-086 option B).
+#   team escalated ends with the Management Team's decision, which binds the team (except on a
+#   hiring decision, where it is direction) and is recorded as the Management Team's decision,
+#   never as the team's own (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md).
+#   The team never sends a matter to The Board and records no board's answer.
 # - No AI agent may call any operation here (mode human-only), and nothing here lets
 #   an AI agent, a role or a tool decide or agree for the team or for a member.
 # - No operation has an approval block: nobody approves the team's decision.
@@ -98,16 +99,16 @@ operations:
     open_note: "Contract open question 3: whether a member with a personal stake takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 11: no error code is defined for a decision on opening a vacancy asked for before the budget result is known."
 
   - id: "bss:operation/consensus-decision-making/record-consensus-outcome"
-    purpose: "Record how a matter ended: the team reached consensus on it, it stays undecided, or the board answered it after the team could not agree."
+    purpose: "Record how a matter ended: the team reached consensus on it, it stays undecided, or the Management Team decided it after the team escalated it."
     kind: command
     when_to_use: >-
       Use it when the members themselves have reached consensus on a matter, or when they have not and the matter stays undecided, so the subdomain that raised it knows the outcome.
-      Use it also when the board's answer on a matter the team still could not agree after an escalation comes back through Governance: it is recorded as its own outcome kind, "the board's answer", and binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus and nobody is handed over on it alone (open register 2 confirm-apply, Q-086 option B; The Board, C-02 A and C-32).
+      Use it also when the Management Team's decision on a matter the team escalated has been recorded by escalation-to-management-team/record-escalation-outcome: it is recorded here as its own outcome kind, "the Management Team's decision", and binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus and nobody is handed over on it alone (The Board, E-2 and E-3, 10 December 2026).
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
-      Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome only returns the matter to the team, which must then reach consensus itself.
-      Never record the board's answer as "What the team decided": it is kept apart from the team's own consensus, as the board's answer.
+      Never use it to record the outcome of consensus facilitation, or the Management Team's decision, as the team's own decision.
+      Never record the Management Team's decision as "What the team decided": it is kept apart from the team's own consensus. Nothing is sent from the team to The Board (E-0, E-3).
       Never use it to record a decision to open a vacancy when the result of the team's own budget check is does not fit.
       It is not the team's lasting decision record, which is the Team decision log.
     inputs:
@@ -121,16 +122,16 @@ operations:
         personal_data: true
         required: always
         note: "Each member's own position, given by that member; held by the team. Never counted towards a majority. No role id exists for a team member as such (see open_questions)."
-      - fact: "The board's answer on a matter the team could not agree, returned through Governance"
-        from: "mgmt:subdomain/governance"
+      - fact: "The Management Team's decision on a matter the team escalated"
+        from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: conditional
-        note: "Only for a matter put to the board after an escalation's outcome returned it and the team still could not agree. Sent on by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome on the outward row made two-way ('...; the board's answer back through Governance'; Q-086 option B). No cross-domain contract or event id yet. Personal data depends on the matter."
+        note: "Only for a matter the team escalated, as recorded by bss:operation/escalation-to-management-team/record-escalation-outcome (The Board, E-2 and E-3). Same subdomain, so no event. Personal data depends on the matter."
     outputs:
       - fact: "What the team decided"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
-      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team, except on a hiring decision, where it is direction only (The Board, C-32)"
+      - fact: "The Management Team's decision, recorded as its own outcome kind and kept apart from the team's own consensus; it binds the team, except on a hiring decision, where it is direction only (The Board, E-2)"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
       - fact: "That the team has agreed to open a vacancy for the staffing need"

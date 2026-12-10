@@ -125,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method, before it goes on to validation."
     open: true
-    open_note: "Contract open question 5: no context-map row from Tools-development sandboxes to this subdomain is cited here. Settled: test data (P-78, third open register)."
+    open_note: "Contract open question 5: the routes into and out of this subdomain. Settled: test data (P-78, third open register)."
 
   - id: "tech:operation/agent-tooling-from-methods/approve-method-tooling"
     purpose: "Approve built tooling as still matching its method, so that it may go on to validation."

@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-036)
+  - tech:catalog/contract/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method
 ---
 
 # Ontology rule correction method
@@ -87,10 +89,8 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 
 Not settled; each is an open question:
 
-- Which Product Team subdomain receives the method (1).
 - What "since when" means (2).
 - Whether and how customers given a wrong answer are told (3).
-- How a team is told the method was revised (4).
 - How a shared case reaches the Technical Team (5).
 
 ## Rules it depends on
@@ -117,7 +117,7 @@ Only the first journey was examined in full; the other two were read for their s
 
 ## Contract
 
-[`../contracts/ontology-rule-correction-method.md`](../contracts/ontology-rule-correction-method.md) (draft)
+[`../contracts/ontology-rule-correction-method.md`](../contracts/ontology-rule-correction-method.md) (draft). The cross-domain contract for the row "The method for correcting a wrong catalog entry": [`../contracts/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method.md`](../contracts/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method.md) (draft).
 
 ## Personal data
 
@@ -125,10 +125,10 @@ None in the method. The evidence a team uses to confirm an error may hold person
 
 ## Open questions
 
-1. **Receiving subdomain.** The graph relates the method to Catalog stewardship & change control; the context maps carry "ontology methods, coaching" only into Domain modeling & context mapping, and the cross-domain contract for that row does not list this method among what it exposes. Reported as a hand-over without a context-map row. Needs agreement from `pt-product-ontology`.
+1. **Receiving subdomain.** Settled 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`): Catalog stewardship & change control receives the method on a new row, Technical side "Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review; using it is optional | Out to the team", Product Team side "Catalog stewardship & change control | The method for correcting a wrong catalog entry | Into the Product Team", with its own cross-domain contract; the existing contract to Domain modeling & context mapping is not widened. Still to do: `context-map-cartographer` draws both rows, and `pt-product-ontology` adds the `consumes` entry for the event.
 2. **"Since when."** The method has teams establish when the wrong version was in force, and a version is in force from its release (Product Team Product Evolution 16; `pt:catalog/contract/catalog-version-history`, guarantee 7; open register 2, confirmation 16, so no code is raised for it).
 3. **Customers given a wrong answer.** Whether and how they are told is not decided (gap, `pt:journey/catalog-error-correction`, stage 7). The method has no step for it.
-4. **Notice of a revised method.** Settled 10 December 2026 (second confirmation cycle, open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team; `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. Still open: this capability emits no such event yet, because no row or cross-domain contract carries it to a Product Team subdomain (open question 1, receiving subdomain).
+4. **Notice of a revised method.** Settled 10 December 2026 (second confirmation cycle, open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team; `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. With open question 1 settled (tech3-036), approving a version emits `tech:event/ontology-rule-correction-method/method-version-approved` on the new row; a withdrawal is a version that withdraws the method.
 5. **Shared cases.** No route is defined for a case a team chooses to share (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap); no capability names the root-cause step.
 6. **Agents' pick-up of a corrected rule.** The graph relates the method to Domain agent methods; the alignment is a gap needing agreement from `tech-ai-agent-engineering` (`tech:journey/wrong-rule-lesson-feedback`, stage 4).
 7. **Product graph types.** Tracing through a product graph rests on node and edge types not yet agreed (`tech.undecided.product-graph-schema-not-agreed`).

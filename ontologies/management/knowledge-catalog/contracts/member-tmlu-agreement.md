@@ -29,6 +29,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-050)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-013, mgmt3-060, P-27)
 ---
 
 # Member TMLU agreement: capability contract
@@ -114,7 +115,7 @@ Edges to capabilities of `bss:journey/tmlu-establishment-for-new-member` only.
 - Specification: [`../specifications/member-tmlu-agreement.feature`](../specifications/member-tmlu-agreement.feature)
 - Rules: [`../policies/tmlu-procedures-and-originals-sit-in-governance.md`](../policies/tmlu-procedures-and-originals-sit-in-governance.md); [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team); [TMLU facilitation holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md) (Business Support Team)
 - Decisions: Management domain map, Decisions from review, "Who owns the TMLU procedures?" and "How do the Management, Business Support and Technical Teams run themselves?"; steward survey decision, Coaching & Advice 13 (Management Team members have TMLUs); second confirmation cycle, Q-001 and Q-050 (10 December 2026)
-- Cross-domain contracts it relies on: none exists, and none was written. [`governance-to-tmlu-facilitation-tmlu-procedures`](governance-to-tmlu-facilitation-tmlu-procedures.md) carries the procedures to Business Support only; Business Support's TMLU facilitation contract realizes the row to a Product Team's Responsibilities & TMLUs only. The event `tmlu-procedures-in-force` is consumed here (Q-050), but no cross-domain contract names this second consumer until the Governance to Responsibilities & TMLUs row is drawn.
+- Cross-domain contracts it relies on: [`governance-to-responsibilities-tmlus-tmlu-procedures`](governance-to-responsibilities-tmlus-tmlu-procedures.md) (the procedures in force and their changes, consumed at `propose-tmlu-draft` and read at `record-tmlu-agreed`). Business Support's TMLU facilitation contract realizes the row to a Product Team's Responsibilities & TMLUs only.
 
 ## Open questions
 

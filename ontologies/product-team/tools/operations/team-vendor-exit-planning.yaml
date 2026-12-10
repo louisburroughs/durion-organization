@@ -58,7 +58,7 @@ operations:
         from: "bss:subdomain/vendor-management"
         personal_data: false
         required: conditional
-        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice. Consumed as bss:event/vendor-dependency-advice/vendor-dependency-advice and, for the exit side only, bss:event/renewal-and-exit-advice/renewal-and-exit-advice (Q-052 and Q-053, second confirmation cycle, 10 December 2026). The renewal side has no consumer until pt.undecided.vendor-renewal-decision-route (a role question) is settled."
+        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice. Consumed as bss:event/vendor-dependency-advice/vendor-dependency-advice and, for the exit side only, bss:event/renewal-and-exit-advice/renewal-and-exit-advice (Q-052 and Q-053, second confirmation cycle, 10 December 2026). The renewal side is consumed by pt:operation/team-vendor-management/record-vendor-renewal-decision (third open register, pt3-030 and R-37)."
       - fact: "That an AI model provider the product depends on changes a model or ends its support"
         from: "pt:subdomain/product-engineering"
         personal_data: false
@@ -90,7 +90,7 @@ operations:
       required: true
       approver_role: "pt:role/team-purchasing-coordinator"
       moment: before_effect
-      what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
+      what_is_approved: "That the drafted dependency assessment and exit plan are put to the team for its consensus decision (R-37); the plan stands only on that decision (approve-vendor-exit-plan)."
     open: true
     open_note: "Contract open questions 2, 5 and 6: the plan at a product's end, what an assessment tests, and planning before the provider is a team vendor. Settled for this operation (contract open question 4, narrowed in open register 2, confirmation 16): its inputs from SRE and Product engineering travel on drawn rows, so pt.undecided.vendor-exit-handover-not-agreed is no longer raised here; read-vendor-exit-plan keeps it for readers outside the subdomain."
 

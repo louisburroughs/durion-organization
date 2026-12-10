@@ -37,7 +37,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "The departing person's identity; held in Employment & separation and Workplace technology & support. No context-map row carries it (contract open question 2)."
+        note: "The departing person's identity; held in Employment & separation and Workplace technology & support. Carried on the drawn hold-notice row to Workplace technology & support (corrected 10 December 2026, bss3-016); no cross-domain contract yet (contract open question 2). The Records manager and the Workplace technology administrator hold the check in the leaver journey (R-29)."
     outputs:
       - fact: "Whether a hold covers the records asked about"
         to: "mgmt:role/workplace-technology-administrator"

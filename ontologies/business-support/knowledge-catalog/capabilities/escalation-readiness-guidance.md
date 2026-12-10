@@ -28,14 +28,14 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: **AI-autonomous**, with a secondary mode **AI-assisted**; **in-house**. "Checking remaining steps against the published escalation path suits AI; a deadlocked team may still want a person to talk it through."
 
-The route is decided for every matter: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support), then to escalation to Governance (steward survey, Coaching & Advice 1, which extends the hiring route of 5 December 2026 to every matter). Other earlier steps are information only:
+The route is decided for every matter of a team other than the Management Team: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support; the step The Board's path calls mediation), then to the **Management Team for a decision**, sent by the team's own Consensus facilitator; the decision binds the team except on a hiring decision, where it is direction and the team must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus, and a team never sends a matter to The Board itself (steward survey, Coaching & Advice 1; The Board, E-0 to E-3, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, superseding "escalation to Governance"). For the Management Team's own deadlocks the route stays Business Support coaching, then the CEO or the CTO, then The Board (E-1). Other earlier steps are information only:
 
 - direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?"); information only. The guidance says: "Governance expects direct discussion; Business Support does not verify it." (OUTCOME.md, conflict 4);
 - consensus facilitation before escalation, for every matter; it is the only step Business Support requires or reports as required (steward survey, Coaching & Advice 1; OUTCOME.md, conflict 4).
 
 Any member may escalate once facilitation has failed, and reserved matters are referred; no escalation is blocked for want of direct discussion (OUTCOME.md, conflict 4).
 
-The operating model lists the escalation procedure and the "criteria for persistent deadlock" as "To define" (evidence only). No such criteria are needed: any member may escalate once facilitation has failed (open question 1).
+The operating model lists the escalation procedure and the "criteria for persistent deadlock" as "To define" (evidence only). No test applies: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement, and Business Support checks only that facilitation took place (The Board, P-17, bss3-064; open question 1).
 
 ## Starts when
 
@@ -53,7 +53,7 @@ The team knows which of the named steps remain (journey outcome: "knows it is de
 
 - The team does not ask: no guidance is given, and nothing waits for it. Guidance is a service, never a condition of an escalation (context map, design principle 2).
 - The guidance is asked to decide whether the team escalates, or to escalate for it: declined. Escalating is the team's own act (`pt:capability/deadlock-escalation` and its counterparts in the other teams; not written yet).
-- No facilitated discussion of the matter has taken place: consensus facilitation is named as the step that remains before escalation to Governance, for any matter, because that route is decided (steward survey, Coaching & Advice 1). Naming it is information; the guidance blocks nothing and is never itself a condition.
+- No facilitated discussion of the matter has taken place: consensus facilitation is named as the step that remains before escalation to the Management Team, for any matter, because that route is decided (steward survey, Coaching & Advice 1; The Board, E-0). Naming it is information; the guidance blocks nothing and is never itself a condition.
 - Direct discussion, renegotiation or conflict coaching has not taken place: the guidance may name it, as information only; none is required (same decision).
 - The team wants a person to talk it through: the Consensus facilitator takes it up (graph, secondary mode). What the person then does beyond the same check is not recorded (open question 5).
 - Somebody asks what was said in conflict coaching or in a facilitated discussion: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). The guidance deals in which steps, never in what was said.
@@ -63,9 +63,9 @@ The team knows which of the named steps remain (journey outcome: "knows it is de
 ## Rules it depends on
 
 - [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md) (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
-- Steward survey, Coaching & Advice 1 (decided 7 December 2026): every matter a team cannot settle by consensus goes first to consensus facilitation, then to escalation to Governance; other earlier steps are information only; the guidance is never itself a condition. It extends the hiring route of 5 December 2026. No policy or invariant in a catalog states it yet.
+- Steward survey, Coaching & Advice 1 (decided 7 December 2026): every matter a team cannot settle by consensus goes first to consensus facilitation; other earlier steps are information only; the guidance is never itself a condition. What follows facilitation is The Board's escalation path of 10 December 2026 (E-0 to E-3, `open-register-3/REVISIT.md`): the Management Team decides, binding except on a hiring decision. No policy or invariant in a catalog states it yet.
 - Context-map design principle 2, "Enable, don't gate" (`ontologies/business-support/domain-models/context-map.md`). Not a catalog entry of its own.
-- No criteria for persistent deadlock are needed (second confirmation cycle, Q-045; open question 1).
+- No criteria for persistent deadlock are needed (second confirmation cycle, Q-045; The Board, P-17, bss3-064: no test; Business Support checks only that facilitation took place; open question 1).
 
 ## Used by
 
@@ -89,7 +89,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. Closed (second confirmation cycle, Q-045, 10 December 2026). The operating model lists the escalation procedure and the criteria for persistent deadlock as "To define" ("Consensus, not voting"; evidence only). The route is decided for every matter (consensus facilitation, then escalation to Governance; steward survey, Coaching & Advice 1), and nothing is required beyond it: consensus facilitation is the only step required or reported as required, and any member may escalate once it has failed (Conflict 4). No criteria for persistent deadlock are needed, so `pt.undecided.persistent-deadlock-criteria` is no longer raised here (open register 2, CONFIRMATIONS point 16; Q-045). A criterion, if one were ever wanted, would be policy content held by Governance with Coaching & Advice.
+1. Closed (second confirmation cycle, Q-045, 10 December 2026). The operating model lists the escalation procedure and the criteria for persistent deadlock as "To define" ("Consensus, not voting"; evidence only). The route is decided for every matter (consensus facilitation, then the Management Team for a decision; steward survey, Coaching & Advice 1; The Board, E-0 to E-3), and nothing is required beyond it: consensus facilitation is the only step required or reported as required, and any member may escalate once it has failed (Conflict 4). No criteria for persistent deadlock are needed, so `pt.undecided.persistent-deadlock-criteria` is no longer raised here (open register 2, CONFIRMATIONS point 16; Q-045). The Board settled the policy question on 10 December 2026: no test (P-17, bss3-064).
 2. Closed (steward survey, Coaching & Advice 2): the guidance learns the steps taken from the team's own account. Facts Coaching & Advice holds about an engagement are not shown to the team before an escalation.
 3. A request reaches Consensus facilitation & escalation support through Service request intake as a catalog service, with a context-map row in both teams' maps (steward survey, Coaching & Advice 4). The Product Team row carries the guidance ("Consensus facilitation on every matter … with a check of the remaining steps"); no row names it for the Technical Team, the Management Team or Business Support's own Team Management, so `bss.undecided.escalation-readiness-guidance-for-team-without-link` stays, narrowed to those three (confirmed by The Board, C-11 item 7, 10 December 2026).
 4. Whether guidance may reach a team before a person has seen it, and what is kept of a check. The mode is AI-autonomous with review afterwards; the matter the team names may hold personal data.

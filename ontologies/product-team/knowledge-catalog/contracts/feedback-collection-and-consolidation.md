@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-023, pt3-024)
 ---
 
 # Feedback collection and consolidation: capability contract
@@ -102,4 +103,4 @@ Not reported: an edge to Customer off-boarding at stage 7 (confirmation of compl
 4. How long feedback is kept, and what follows when a customer asks that what it said not be used.
 5. What follows when feedback reveals a support matter, an incident or a complaint not yet with Customer support; no row runs back to Customer support.
 6. Whether the reasons for leaving travel on the row "renewal & expansion signals" or a link of their own (inside one domain).
-7. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses to Product roadmap & improvement only through stated needs; the event `feedback-consolidated` and the output "The body of feedback, for the roadmap" were dropped. Fallback both sides can live with, not applied: Improvement outcome review may later read it as evidence on a delivered improvement, naming no person unless a privacy check has been done. Whether the Business analyst (Business analytics, Go-to-Market) may still read the body of feedback for an improvement review is not named by Q-140 and stays open.
+7. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses to Product roadmap & improvement only through stated needs; the event `feedback-consolidated` and the output "The body of feedback, for the roadmap" were dropped. Settled (open register 3, pt3-023 A and pt3-024 B): the Roadmap steward's read stays removed, and the Business analyst (Business analytics, Go-to-Market) no longer reads the body of feedback; an improvement review uses stated needs. Accepted as an optional addition: an event carrying feedback evidence on an improvement, aggregated and anonymised, naming no person unless the privacy check (`bss:capability/data-protection-impact-checks`) is done. Its id, emitting operation and contract are not named by any source, so it is not written.

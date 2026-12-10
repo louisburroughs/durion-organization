@@ -15,11 +15,11 @@
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The second scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a
 # recorded decision. The sixth and seventh scenarios rest on AI & Agent Engineering 9, extended to every
-# technology trial (Q-118; The Board, C-10, 10 December 2026).
-# Not covered, because undecided: who judges that a given licence allows evaluation use (evidence); which
-# data may enter the sandbox; where experiment records are kept and for how long; how findings reach
-# Build-or-buy evaluation and Automation & agent tooling; a reply to an origin team. See Open questions in
-# capabilities/practical-experimentation.md.
+# technology trial (Q-118; The Board, C-10, 10 December 2026). The eighth rests on The Board's R-52 and the
+# ninth on P-78 (open register 3, BOARD-ANSWERS.md and FINAL-SET.md, 10 December 2026).
+# Not covered, because undecided: what a given licence permits (evidence); whether public data and Durion's
+# own non-personal artifacts may enter the sandbox (point to confirm); a reply to an origin team. See Open
+# questions in capabilities/practical-experimentation.md.
 Feature: Practical experimentation
 
   Scenario: An experiment runs in a tools-development sandbox and nothing of it runs in production

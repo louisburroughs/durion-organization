@@ -74,4 +74,4 @@ Feature: TMLU review
     When the member and the affected colleagues agree the renegotiated commitments
     Then the revised TMLU is recorded in TMLU record keeping without a consensus decision of the whole team
     And a dispute over it goes to the team's consensus
-    And a dispute the team cannot settle goes to Business Support's consensus facilitation, then to Governance in the Management Team, back to the team, and then to The Board with each member's position
+    And a dispute the team cannot settle goes to Business Support's consensus facilitation, then to the Management Team, whose decision binds the team

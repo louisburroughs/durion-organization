@@ -12,9 +12,10 @@
 #          Experimentation & Innovation 15)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: how many teams count as use beyond the origin (policy content, parked) and who
-# selects; what happens to approved tooling when its method is revised; what Business Support's policy allows as
-# test data. See Open questions in capabilities/agent-tooling-from-methods.md.
+# Use beyond the origin means at least one Product Team other than the origin team (P-77, third open register);
+# test data is synthetic or made-up data and the Technical Team's own test accounts only (P-78).
+# Not covered, because undecided: who selects; what happens to approved tooling when its method is revised.
+# See Open questions in capabilities/agent-tooling-from-methods.md.
 Feature: Agent tooling from methods
 
   Scenario: Tooling is built only from a published domain agent method, in a tools-development sandbox
@@ -53,6 +54,17 @@ Feature: Agent tooling from methods
     Given a published domain agent method is used only by the team it came from
     When tooling for it is asked for
     Then the method is not selected for tooling yet
+
+  Scenario: Use by one Product Team besides the origin team counts as use beyond the origin
+    Given a published domain agent method is used by the team it came from and by one other Product Team
+    When tooling for it is asked for
+    Then the method counts as used beyond its origin and may be selected for tooling
+
+  Scenario: Only synthetic data and the team's own test accounts are used to test the tooling
+    Given tooling is being built from a selected method in a tools-development sandbox
+    When customer or personal data is offered to test it
+    Then the data does not go into the sandbox
+    And the tooling is tested only with synthetic or made-up data and the Technical Team's own test accounts
 
   Scenario: Approved tooling follows the full innovation path
     Given the Agent methods engineer has approved the built tooling

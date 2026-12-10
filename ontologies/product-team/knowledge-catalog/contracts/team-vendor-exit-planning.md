@@ -33,11 +33,13 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-061, Q-062)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-34, R-37, pt3-032)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
 ---
 
 # Team vendor exit planning: capability contract
 
-Promises a Product Team, and those who rely on its preparation for losing or leaving a vendor, that a vendor dependency assessment and a vendor exit plan for one of the team's own vendors stand only on the accountable role's approval, and that a plan ends no contract and pays nobody. Written for `mgmt:journey/product-financial-wind-down`, stage 3 ("Settlement of the product's suppliers and withdrawal of cards"); what the plan holds when the product ends is left open. The capability sits in **Purchasing & outside services** (`pt:subdomain/purchasing-outside-services`). It is a draft of a candidate capability; all roles named are candidates, and "vendor dependency assessment", "vendor exit plan" and the grouping of inputs and outputs are *Proposed*.
+Promises a Product Team, and those who rely on its preparation for losing or leaving a vendor, that a vendor dependency assessment and a vendor exit plan for one of the team's own vendors stand only on the team's consensus (R-37), and that a plan ends no contract and pays nobody. Written for `mgmt:journey/product-financial-wind-down`, stage 3 ("Settlement of the product's suppliers and withdrawal of cards"); what the plan holds when the product ends is left open. The capability sits in **Purchasing & outside services** (`pt:subdomain/purchasing-outside-services`). It is a draft of a candidate capability; all roles named are candidates, and "vendor dependency assessment", "vendor exit plan" and the grouping of inputs and outputs are *Proposed*.
 
 ## Inputs
 
@@ -90,8 +92,9 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A plan is asked for and the provider is not in the team vendor record (precondition 1) | `pt.not-found.team-vendor-not-found` | Nothing is drafted | Check whether a contract was signed and filed |
 | A plan is asked for a vendor every product depends on (precondition 2) | `pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement` (*new*) | No plan is prepared in the team (guarantee 3) | Procurement (Management Team) holds the supplier risk and the exit planning |
 | A vendor exit plan is looked for and none exists for the team vendor | `pt.not-found.vendor-exit-plan-not-found` (*new*) | Nothing is returned | Ask for a plan to be drafted |
-| A vendor exit plan is asked for and only a draft exists that has not been approved (precondition 3) | `pt.not-ready.vendor-exit-plan-not-approved` (*new*) | The draft is not given as the plan | Take the draft to the Team purchasing coordinator |
-| The Team purchasing coordinator declines the drafted plan | `pt.declined.vendor-exit-plan-not-accepted` (*new*) | The draft does not stand; no risk is recorded as accepted (guarantee 2) | Correct the draft and propose it again |
+| A vendor exit plan is asked for and only a draft exists that the team has not agreed (precondition 3) | `pt.not-ready.vendor-exit-plan-not-approved` (*new*) | The draft is not given as the plan | Bring the draft to the team's consensus decision |
+| The team declines the drafted plan | `pt.declined.vendor-exit-plan-not-accepted` (*new*) | The draft does not stand; no risk is recorded as accepted (guarantee 2) | Correct the draft and propose it again |
+| The team does not reach consensus on the drafted plan | `pt.declined.consensus-not-reached` (existing) | No plan stands; an earlier agreed plan is unchanged | Keep working on it; if the team cannot agree, Business Support mediates, then the Management Team decides, and its decision binds the team (third open register, E-0 to E-2) |
 | A plan is offered as the ending of a contract, a notice to the vendor or a payment to a supplier | `pt.not-permitted.exit-plan-ends-no-contract-and-pays-nothing` (*new*) | No contract is ended and nobody is paid by the plan (guarantee 5) | Have the notice or termination prepared in Contract support; pass purchases on to Payables |
 | A plan is to be drawn up or used because the product is retired, sold, spun off or transferred, and it must say what is ended, what passes on and what is settled | `pt.undecided.vendor-exit-at-product-end` (*new*) | Nothing is assumed about what is ended, assigned or settled | Stop and raise the open question (questions 2, 3 and 9) |
 | The dependency assessment or the exit plan is to be read by, or passed to, a subdomain outside Purchasing & outside services that no context-map row links for it | `pt.undecided.vendor-exit-handover-not-agreed` (*new*; narrowed in open register 2: supplier risk, the reliability dependency and failure notice, and the model change notice are settled by L3, Product Development 11 and 16, and Finance other 18 with pt-054, travel on drawn rows and no longer raise it) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 4) |
@@ -101,7 +104,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: precondition 2 and guarantee 3 (point 1; Management domain map decision on vendors every product depends on), and the team's own vendors (point 2).
 - `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 4.
 - Guarantee 5 rests on the Product Team domain map ("The Management Team's Payables pays") and on `bss:catalog/contract/contract-ending-and-transfer-support`, guarantee 3, not on a Product Team rule entry.
-- Precondition 3 rests on the candidate mode in the graph and on the steward survey decisions Finance 15 and Finance 7, not on a catalog rule. Guarantees 6 to 8 rest on Finance 15, Finance 13 and Finance other 18.
+- The invariant "consensus, never voting" ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)): precondition 3 (the plan stands on the team's consensus, R-37). The graph has no `governed_by` edge for it yet (apply-3 notes).
+- Precondition 3 rests on The Board's role answer R-37 (third open register), which replaces the Team purchasing coordinator's approval drawn from Finance 15 and Finance 7. Guarantees 6 to 8 rest on Finance 15, Finance 13 and Finance other 18.
 
 ## Related capabilities
 
@@ -128,7 +132,7 @@ Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2
 
 For the steward:
 
-1. Settled (Finance 15, with Finance 7): the accountable role approves the plan in this capability.
+1. Settled again (third open register, R-37, The Board, 10 December 2026): the exit plan is approved by the team's consensus, not by the accountable role alone as Finance 15 with Finance 7 had it. The specification's approval scenarios and the graph's accountable role for the approval are to follow (see the apply-3 notes; the collision with Finance 15 is listed for The Board's confirmation).
 2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. Shared vendors are left untouched (Finance 13). Settled in part (Finance & Investor Relations 8): the product's retirement execution ends the vendors and hands final invoices and cards to Payables, so this plan hands Payables nothing itself (guarantee 5). Whether the stage moves to another capability is still open.
 3. **Who carries out the exit** (notice, ending of the contract, return of data): the Product Team or the Management Team, and where.
 

@@ -35,7 +35,7 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 | --- | --- | --- | --- | --- |
 | The need for an analysis | What decision or question the analysis serves | Business analyst; the role that needs it (Roadmap steward, Customer insight steward, Product marketer, Account executive, Pricing steward, Team finance steward) | no | always |
 | The framed question | The question the analysis must answer, as the Business analyst framed it | Business analyst | no | always |
-| Usage, customer and commercial data | The data the question needs | Business analytics and Go-to-Market (shared kernel). Open: no context-map row from Product Development, Customer success & accounts or Customer support; billing and revenue data from Revenue collection & billing operations has no row (entry, open questions 3 and 4) | De-identified by default; identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy (steward survey, Marketing & Analytics Enablement 11); held where it comes from | always |
+| Usage, customer and commercial data | The data the question needs | Business analytics and Go-to-Market (shared kernel). Billing and revenue data for the team's own product come from Revenue collection & billing operations (Management Team) on their own one-way row to Business analytics, read-only and not as booked revenue (third open register pt3-048; entry, open question 3). Open: no context-map row from Product Development, Customer success & accounts or Customer support (entry, open question 4) | De-identified by default; identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy (steward survey, Marketing & Analytics Enablement 11); held where it comes from | always |
 | The analytics method and data-use guidance | How the analysis and its data are done, with the method's version | Business analytics methods & training (Business Support Team; context-map row "analytics methods, training"), as adopted by the team | no | when the team has adopted one |
 | A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
 | The privacy requirements for customer data | What may be used | Privacy & data protection (Business Support Team). Open: no context-map row lands them in Business analytics (entry, open question 2) | no | when customer data is prepared |
@@ -65,7 +65,7 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 
 ## Error behaviour
 
-`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis` and `pt.undecided.billing-and-revenue-data-source-undefined` exist; the other codes are new with this contract. `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is defined in `errors.md`.
+`pt.not-ready.analytics-data-not-prepared` and `pt.undecided.customer-data-use-in-analysis` exist; the other codes are new with this contract. `pt.undecided.billing-and-revenue-data-source-undefined` is no longer cited here: the row Revenue collection & billing operations to Business analytics is settled (third open register pt3-048). `pt.not-ready.analysis-method-not-recorded` is new with the steward-survey decisions and is defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,7 +75,6 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 | Findings are asked of the preparation | `pt.declined.prepared-data-is-not-a-finding` | Nothing is given as a finding (guarantee 4) | Asks the analysis capability that answers the question |
 | Prepared data is to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as prepared (guarantee 5) | States the method and version used |
 | Identifiable customer data is to be prepared and it is not known whether the customer contract and the applicable state or provincial law allow it (which states and provinces apply is not recorded) | `pt.undecided.customer-data-use-in-analysis` | The data is prepared de-identified; nothing that names a person is prepared on an assumption (guarantee 7) | Stops and raises the open question (entry, open question 1). The de-identified default is settled (Marketing & Analytics Enablement 11) |
-| Billing or revenue data from central billing is needed and no capability or row brings it | `pt.undecided.billing-and-revenue-data-source-undefined` | The prepared data says it is not included | Stops and raises the open question (entry, open question 3) |
 | Data from another domain of the team, or from Business Support's data governance, is needed and no context-map row carries it | `pt.undecided.analytics-data-source-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 4) |
 | A data quality problem is to be reported to Data governance & stewardship and no row carries it | `pt.undecided.data-quality-report-handover-not-agreed` | The problem is recorded with the question; nothing is sent on an unrecorded link | Stops and raises the open question (entry, open question 5) |
 
@@ -108,6 +107,6 @@ The `requires` edges from Usage analysis, Customer analysis, Marketing effective
 
 1. Settled in part (steward survey, Marketing & Analytics Enablement 11): de-identified by default; identifiable data only where the contract and the applicable state or provincial law allow, under Business Support's privacy policy (guarantee 7). Still open: which US states and Canadian provinces apply, and what they allow; no law is stated (entry, open question 1). Needs agreement from `bss-data-management-security`.
 2. No rows for data governance and privacy requirements into Business analytics (entry, open question 2).
-3. Billing and revenue data (entry, open question 3). Needs agreement from `mgmt-finance-investor-relations`.
+3. Settled (third open register pt3-048, round 3, 10 December 2026): billing and revenue data come on the row Revenue collection & billing operations to Business analytics. Still open: its cross-domain contract and event (Management side).
 4. Data from the team's other domains (entry, open question 4). Needs agreement from `pt-product-development` and `pt-customer-experience`.
 5. Reporting a data quality problem, and the method need (entry, open questions 5 and 6).

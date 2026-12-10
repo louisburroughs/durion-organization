@@ -74,7 +74,7 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 7. Approved tooling goes on only along the full innovation path: validation in use beyond its origin team (at least one product), in which Cross-context validation checks that the tooling still leaves meaning to human stewards in other teams' contexts (decisions-steward-survey, Experimentation & Innovation 15), reuse readiness, licence check, component intake, adoption documentation and Component adoption support ("Approved tooling follows the full innovation path"; AI & Agent Engineering 11).
 8. A failed validation or packaging withdraws the approval, and the tooling returns for change and goes on to no team ("A failed validation or packaging withdraws the approval ..."; AI & Agent Engineering 8 and 11).
 9. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; AI & Agent Engineering 1).
-10. Only synthetic or made-up data and the Technical Team's own test accounts are used to test the tooling in a sandbox; no customer or personal data (P-78, third open register; AI & Agent Engineering 12; no scenario of its own yet).
+10. Only synthetic or made-up data and the Technical Team's own test accounts are used to test the tooling in a sandbox; no customer or personal data ("Only synthetic data and the team's own test accounts are used to test the tooling"; P-78, third open register; AI & Agent Engineering 12).
 
 ## Error behaviour
 

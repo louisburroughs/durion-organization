@@ -21,7 +21,7 @@ Contract support, in the Legal domain of the Business Support Team (`bss:subdoma
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits". Which role holds the "Contract support role on Governance's list" is a parked role question (open register, bss-014); this role stands in as owner until bss-014 is answered (The Board, 9 December 2026, point 27).
+- Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits". *Answered by The Board (R-02, bss3-070, third open register, 10 December 2026):* the Delegated contract signatory is the Contract support role on Governance's list and signs within the delegated limit. Who holds it, and whether that person is on the list, is Governance's register; the role is still a candidate, like every role.
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Preparation of the final contract for signature".
 
 ## How it is done
@@ -50,7 +50,7 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- Which role is the signer, and who is on the list (bss-014 and open register 2 bss2-025, parked; Governance's register).
+- Who is on the list (Governance's register). Which role signs is answered: the Delegated contract signatory (R-02).
 
 ## Rules it depends on
 
@@ -75,7 +75,7 @@ The RAG holds no source on what makes a signature bind the corporation (Delaware
 
 ## Open questions
 
-1. Which role signs (bss-014 and bss2-025, parked until roles are agreed).
+1. *Closed by The Board (R-02, bss3-070, 10 December 2026):* the Delegated contract signatory signs (bss-014 and bss2-025 answered). Who holds it and is on the list stays with Governance's register.
 2. *Closed by bss2-026 (10 December 2026):* an unavailable signer's contract passes to another holder on the list; a decline on the merits, or no holder able to sign, returns it to the team with the reason; never to Governance as above the limit.
 3. *Closed by bss2-027 (10 December 2026):* the record of the signing is kept here; the signed contract goes to the team (Sales & customer contracts' register for a customer contract). The retention period is Records management & retention's to set.
-4. The delegated signature limit has no value (see Signature routing, open question 3), so the step cannot be carried out today.
+4. The delegated signature limit's form is set (P-31: within the outside-buying limit, 12 months or less, standard terms), but its dollar cap is not (The Board, at the first operating budget; see Signature routing, open question 3), so the step cannot be carried out today.

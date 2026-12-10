@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-100, Q-067)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-27, C-28, C-31)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-021, bss3-022, bss3-023, bss3-024, R-11)
 ---
 
 # Vendor security requirements guidance: capability contract

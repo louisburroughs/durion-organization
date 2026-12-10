@@ -157,9 +157,11 @@ operations:
     purpose: "At the library's scheduled review, mark each published marketing template to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
-      Use it when the scheduled review point is reached and the usage and satisfaction
-      evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it. A template marked to retire stays readable, marked retired, for a notice period.
+      Use it when the scheduled review point is reached (once a year from the template's
+      publication, or earlier if usage reports show no use for six months) and the usage and
+      satisfaction evidence has been gathered. It proposes marks only; no mark stands until a
+      person approves it. A template marked to retire stays readable, marked retired, for 90
+      days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       It revises no template itself (a revision goes through a new release), adapts no team's
       template and does not change the service catalog. It does not review methods or
@@ -187,7 +189,6 @@ operations:
     callers:
       roles:
         - "bss:role/marketing-methods-steward"
-        - "bss:role/marketing-analytics-trainer"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -196,7 +197,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published marketing template at the scheduled review."
     open: true
-    open_note: "The notice period for a retired template (open register bss-106) and who marks a template to retire (contract open question 1) are open. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
+    open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for templates, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Still open: who sets the review date. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
 
   - id: "bss:operation/marketing-template-provision/approve-review-outcome"
     purpose: "Approve the proposed marks of a scheduled review of the marketing templates."
@@ -205,7 +206,7 @@ operations:
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. A template marked to revise stays published as last approved
       until a revised release is approved; a template marked to retire stays readable,
-      marked retired, for a notice period.
+      marked retired, for 90 days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       An AI agent never calls it. It approves marks only; it does not update the service
       catalog itself, which receives the marks.

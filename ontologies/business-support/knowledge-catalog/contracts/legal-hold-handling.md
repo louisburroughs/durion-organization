@@ -36,7 +36,7 @@ Promises those who may request a legal hold, and whoever holds the records, that
 | The Records manager's approval of what the hold covers | That the Records manager approved the proposed scope, or did not | Records manager | no | before a hold is placed |
 | That the matter has ended, with the request to lift the hold | That the matter the hold serves is over and lifting is asked for | The requester that placed the hold only: Legal through Legal hold requests, Disputes & claims or Compliance through their own capabilities (Data Management & Security 13) | no | to lift a hold |
 | The Records manager's approval of the release | That the Records manager approved lifting the hold, or did not | Records manager | no | before a hold is lifted |
-| The records asked about | Whose workplace mail and chat, or which kind of record, a holder asks about | Open. For this journey, Workplace technology & support (Management Team); no context-map row carries it (open question 2) | yes: the departing person's identity; held in Employment & separation and, for the accounts, Workplace technology & support | for a check |
+| The records asked about | Whose workplace mail and chat, or which kind of record, a holder asks about | Open. For this journey, Workplace technology & support (Management Team), on the drawn hold-notice row "Notice to suspend disposal and the hold check at disposal, including the legal hold check cleared for a leaver" (Business Support context map; corrected 10 December 2026, bss3-016); no cross-domain contract yet (open question 2) | yes: the departing person's identity; held in Employment & separation and, for the accounts, Workplace technology & support | for a check |
 
 ## Outputs
 
@@ -105,7 +105,7 @@ Edges to capabilities of this journey only.
 | Legal hold handling | parallel_with | Retention schedule management (`bss:capability/retention-schedule-management`) | Both are used at stage 4; no source orders them. One says how long the mail and chat are kept, the other whether disposal is suspended |
 | Legal hold handling | parallel_with | Company software administration (`mgmt:capability/company-software-administration`) | Both are used at stage 4; no source orders them |
 
-Not reported, because the sources do not show it: `Company software administration requires Legal hold handling` (the decision that the holder carries a hold out points that way, but no context-map row carries the notice or the check to Workplace technology & support); any edge with Access revocation or Joiner and leaver setup (stage 2), or with Renewal and licence tracking (stage 6), although removing an account or releasing a licence could destroy what a hold covers (open question 6).
+Not reported, because the sources do not show it: `Company software administration requires Legal hold handling` (the decision that the holder carries a hold out points that way; the hold-notice row to Workplace technology & support is drawn, but no source names the edge); any edge with Access revocation or Joiner and leaver setup (stage 2), or with Renewal and licence tracking (stage 6), although removing an account or releasing a licence could destroy what a hold covers (open question 6).
 
 ## Links
 
@@ -126,3 +126,4 @@ Not reported, because the sources do not show it: `Company software administrati
 7. Whether the cross-domain contracts for the "Legal hold requests" rows are written on the requesters' side (they own the request) or here (Records management & retention owns the hold). Not decided; none exists yet.
 8. What the law requires to be preserved, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, open question 7).
 9. Whether more than the Records manager's approval is needed (entry, open question 8).
+10. Roles answered by The Board (10 December 2026): the Records manager and the Workplace technology administrator hold the legal-hold check in the leaver recovery journey (R-29); in the finance system the Financial controller approves and carries out a hold and a record-preservation instruction, unless Accounting may be implicated, when the Records manager places the hold (R-27). R-27 is still to be confirmed against Risk & Compliance 10, mgmt2-034 and Q-028 (entry, open question 12; FINAL-SET section 9, point 4). No operation here is changed for R-27 until it is confirmed: the hold's scope stays approved by the Records manager.

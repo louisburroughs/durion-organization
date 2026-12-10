@@ -12,12 +12,14 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-# Not covered, because undecided: the criteria for persistent deadlock beyond failed facilitation and how
-# long a stall lasts before the team is told; what the conflict-of-interest rule requires of a person with
-# a personal stake; a team that resolves the matter itself after escalating.
+# Not covered, because undecided: how long a stall lasts before the team is told; a team that resolves
+# the matter itself after escalating; a hiring decision the team still cannot agree after the Management
+# Team's direction; which Management capability records a referral to The Board.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
 Feature: Escalated deadlock resolution
@@ -69,6 +71,13 @@ Feature: Escalated deadlock resolution
     And consensus is still not reached
     When one member of the team escalates the decision
     Then the escalation is taken up without a consensus of the team to escalate
+
+  # open-register-3/FINAL-SET.md (P-17)
+  Scenario: The team's statement that facilitation failed is enough
+    Given a team states that Business Support's facilitation was tried and brought no consensus
+    And Business Support confirms that facilitation took place
+    When a member escalates the decision
+    Then the escalation is taken up with no further test of whether the team is stuck
 
   Scenario: A reserved matter is referred, not escalated
     Given a team brings a matter that is reserved to the Management Team
