@@ -32,6 +32,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018, mgmt3-037)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -133,9 +134,9 @@ Both edges start at the other capability; they are reported in this run's notes 
 ## Open questions
 
 1. No context-map row carries the signed copy from signature (Contract support, or Governance above the limits) to Procurement. The only Business Support row into Procurement carries drafting.
-2. The contract facts reach Disputes & claims on the row Procurement to Disputes & claims (The Board, C-19, 10 December 2026; guarantee 15), with no cross-domain contract yet. No context-map row carries anything between Procurement and Revenue collection & billing operations. The point at which a vendor issue becomes a claim is not recorded.
+2. The contract facts reach Disputes & claims on the row Procurement to Disputes & claims (The Board, C-19, 10 December 2026; guarantee 15), under [`procurement-to-disputes-claims-contract-facts-for-a-vendor-claim`](procurement-to-disputes-claims-contract-facts-for-a-vendor-claim.md) (third open register, mgmt3-018). No context-map row carries anything between Procurement and Revenue collection & billing operations. The point at which a vendor issue becomes a claim is not recorded.
 3. Guarantee 6 says only that the contract is made known: what the Product Teams receive is open, and so is whether the receiving subdomain is Purchasing & outside services (Product Team context map) or DevOps (graph edge).
 4. Which register holds the signed copy, and how this capability relates to Corporate records keeping in the same stage (entry, open question 3).
 5. How the work on one shared vendor is divided between this capability, corporate vendor management and supplier risk and exit planning (entry, open question 8).
-6. The contract covers the filing, the standing ownership and the hand-over of contract facts for a claim (guarantee 15). Escalation with a shared vendor has no rule to write from (The Board's C-18 covers the corporation's other vendors; a shared vendor's exit stays with Shared Operations 5). For termination, only the order on a replacement is decided (guarantee 12); the end of the contract is recorded by the operation `record-shared-vendor-contract-end`, and `mgmt.not-ready.products-not-switched-to-replacement` names an end asked for while a product has neither switched nor an agreed fallback (open register 2, mgmt2-051).
+6. The contract covers the filing, the standing ownership and the hand-over of contract facts for a claim (guarantee 15). Escalation with a shared vendor is decided by Management Team consensus, prepared by the Corporate buyer with the CTO taking part (C-18 extended by the third open register, mgmt3-037; the CTO's part awaits `durion-cto`'s consent); it is recorded in corporate vendor management (`record-vendor-escalation`). A shared vendor's exit stays with Shared Operations 5. For termination, only the order on a replacement is decided (guarantee 12); the end of the contract is recorded by the operation `record-shared-vendor-contract-end`, and `mgmt.not-ready.products-not-switched-to-replacement` names an end asked for while a product has neither switched nor an agreed fallback (open register 2, mgmt2-051).
 7. Where the list of shared vendors is published, and which context-map rows carry it and the per-team AI model provider accounts (guarantees 10 and 11), are not recorded.

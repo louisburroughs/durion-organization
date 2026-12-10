@@ -85,7 +85,7 @@ An **agreed message** between two domains of one team.
 
 ## Open questions
 
-1. What a roadmap item holds, including whether it states the intended result (gap on stage 1 of `pt:journey/improvement-outcome-review`).
+1. What a roadmap item holds. *Settled in part:* every item states a measurable intended result (Product Evolution 18) in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (third open register P-55, pt3-060, 10 December 2026). Anything else it holds is not recorded.
 2. What becomes of items already handed on, and of work planned from them, when the team agrees a new order.
 3. Whether anything flows back on this link (for example, that an item has been planned). The map shows one direction only. Needs agreement from `pt-management`.
 4. Whether items are pushed when confirmed or read when planning starts.

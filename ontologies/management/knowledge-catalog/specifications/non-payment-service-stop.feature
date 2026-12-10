@@ -35,7 +35,7 @@ Feature: Non-payment service stop
 
   Scenario: A pending resumption past the set time becomes an incident
     Given a customer's status has shown "paid, resumption pending"
-    When the set time has passed without the resumption applied
+    When 4 hours have passed since the payment was confirmed without the resumption applied
     Then it becomes an incident for Revenue collection & billing operations
 
   Scenario: A dispute of a stop returns to Revenue collection
@@ -48,6 +48,12 @@ Feature: Non-payment service stop
     When the period ends
     Then the subscription ends
     And Customer success & accounts in the Product Team carries out off-boarding
+
+  Scenario: A stopped subscription ends 90 days after the stop, after two reminders
+    Given a customer's service was stopped for non-payment and has not been paid
+    When 30 days and then 60 days have passed since the stop
+    Then the customer is reminded in-app and by email each time
+    And when 90 days have passed since the stop, the subscription ends
 
   Scenario: Service is stopped when a failed payment is still unpaid after follow-up
     Given a customer's card payment failed or prepayment ran out

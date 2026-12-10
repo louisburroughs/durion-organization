@@ -52,7 +52,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: s
 - Service is stopped, the customer has been told, and the status is there for the Product Team to see; or
 - service is resumed on payment, the customer has been told, and the status is there for the team to see.
 
-The journey's outcome also allows that service "stays stopped and passes to customer off-boarding": a subscription stopped past a set period ends, and Customer success & accounts in the Product Team carries out off-boarding (Finance & Investor Relations 6). The period is not set.
+The journey's outcome also allows that service "stays stopped and passes to customer off-boarding": a subscription stopped past a set period ends, and Customer success & accounts in the Product Team carries out off-boarding (Finance & Investor Relations 6). The period is 90 days after the stop, with reminders in-app and by email at 30 and 60 days (The Board, P-34, third open register, draft, "needs evidence").
 
 ## Exceptions
 

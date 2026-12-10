@@ -111,21 +111,29 @@ operations:
       - fact: "Product-level P&L view"
         to: "bss:role/profit-participation-calculator"
         personal_data: false
+      - fact: "Product-level P&L view (R-10)"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+      - fact: "Product-level P&L view, only for a portfolio decision on that product (R-10)"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 9]
     errors:
       - "bss.not-found.no-p-l-view-built"
-      - "bss.undecided.p-l-view-readers"
+      - "bss.not-permitted.p-l-view-reader-not-named"
     permission: "bss:permission/product-p-l-reporting/read-product-p-l-view"
     callers:
       roles:
         - "bss:role/pricing-and-budget-advisor"
         - "bss:role/product-economics-analyst"
         - "bss:role/profit-participation-calculator"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/portfolio-steward"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A team receives the view in the message 'team P&L explained', sent by Product results explanation (survey decision, Financial Advisory 3); who else outside Financial Advisory may read it is not decided. Unattended reading is listed because Expense advice (ai-autonomous in the graph, candidate) rests on the product results."
+    open_note: "Readers outside Financial Advisory are decided (third open register, R-10): the owning team, which receives the view in the message 'team P&L explained' (survey decision, Financial Advisory 3), the Financial controller, and the Portfolio steward only for a portfolio decision on that product; anyone else gets `bss.not-permitted.p-l-view-reader-not-named`. Still open: no context-map row carries the view to the Financial controller's or the Portfolio steward's subdomain, and the Portfolio steward's purpose condition has no recorded check. Unattended reading is listed because Expense advice (ai-autonomous in the graph, candidate) rests on the product results."
 
 events:
   - id: "bss:event/reporting-standards-definition/reporting-standard-published"
