@@ -65,7 +65,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). A founder is not hired: the board appoints a successor CEO or CTO and the team's hiring journey assists (Board answer 1, open register mgmt2-011): the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus, and the appointee joins through the usual new-hire intake (Confirmation 1, 10 December 2026); which capability passes the appointee to intake is not named."
+    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). A founder is not hired: the board appoints a successor CEO or CTO and the team's hiring journey assists (Board answer 1, open register mgmt2-011): the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus, and the appointee joins through the usual new-hire intake (Confirmation 1, 10 December 2026); Board reporting (Governance) passes the appointee to intake, not this design (second confirmation cycle, Q-018)."
 
   # The operation record-budget-fit was removed by the decision of 5 December 2026: there is no
   # budget confirmation, and no role confirms or approves the budget for a hire.
@@ -78,8 +78,8 @@ operations:
     when_not_to_use: >-
       Never use it without the team's selection by consensus. A founder is not hired; the board chooses and
       appoints a successor CEO or CTO and the appointee joins through the usual new-hire intake (Board answer 1,
-      open register mgmt2-011; Confirmation 1, 10 December 2026); whether that passes through this operation is
-      not named, so do not use it for an appointee until it is. What the CEO or the CTO decides on
+      open register mgmt2-011; Confirmation 1, 10 December 2026); Board reporting passes the appointee to
+      new-hire intake (second confirmation cycle, Q-018), so never use this operation for an appointee. What the CEO or the CTO decides on
       the team's deadlock is direction to the team, not its selection: never use it on that alone.
       It makes no offer, does not approve or employ the person, and carries no pay other than the
       published rate.
@@ -125,5 +125,5 @@ open_questions:
   - "No event is defined: the hand-over crosses from Team Management to Human Resources with no context-map row and no cross-domain contract; the existing contract covers Product Teams only."
   - "The selection itself is recorded in Member selection (mgmt:capability/member-selection, human-only), which has no tool design yet; this design reads it as an input fact."
   - "Whether the offer for a Management Team hire is made in Talent acquisition (decision of 4 December 2026) or by a member (graph mode reason) is to be confirmed; no offer operation is written here."
-  - "Settled (steward survey decision, Team Management 14, as corrected by Board answer 1, open register mgmt2-011): a C-level role no longer stops the hand-over, and a founder is not hired; the board appoints a successor CEO or CTO and the team's hiring journey assists (contract guarantee 5). Confirmed 10 December 2026 (second open register, Confirmation 1): the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints (Governance); the appointee joins through the usual new-hire intake. Still open: whether the appointee is passed to intake through this design. mgmt.undecided.own-hire-c-level-role is no longer used and is to be retired (Confirmation 16)."
+  - "Settled (steward survey decision, Team Management 14, as corrected by Board answer 1, open register mgmt2-011): a C-level role no longer stops the hand-over, and a founder is not hired; the board appoints a successor CEO or CTO and the team's hiring journey assists (contract guarantee 5). Confirmed 10 December 2026 (second open register, Confirmation 1): the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints (Governance); the appointee joins through the usual new-hire intake. Settled (second confirmation cycle, Q-018 and Q-019, 10 December 2026): Board reporting passes the appointee to intake, not this design; the team's budget check is information in its view to the board, not a gate, and the team opens no vacancy on its own consensus for that role. mgmt.undecided.own-hire-c-level-role is no longer used and is to be retired (Confirmation 16)."
   - "How the conflict-of-interest rule applies when the Management Team approves its own hire at intake has no rule; mgmt.undecided.own-hire-conflict-of-interest is listed where it can surface."

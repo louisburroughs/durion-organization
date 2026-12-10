@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Release and roll-back practice: capability contract
@@ -61,7 +62,7 @@ Promises every Product Team that a practice for planning a release, judging its 
 
 1. A practice is offered only once the Pipeline tooling engineer has accepted it (first scenario).
 2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
-3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, open host service). Tooling it carries reaches DevOps on the row "pipeline tooling, CI checks"; the route of the practice itself is open (open question 2).
+3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, open host service). The practice and the tooling it carries reach DevOps on the row "pipeline tooling, CI checks", whose label is widened to "pipeline tooling, CI checks and release practice" (open register 2, Q-126, confirmed by The Board on 10 December 2026; as Delivery Practices & Tooling 1 widened the SRE row for reliability practice).
 4. Provided, not run: the roll-back tooling is built and tested only in a tools-development sandbox, and the Technical Team runs nothing in production (scenario "Roll-back tooling is built and tested only in a tools-development sandbox"; sandbox policy, point 1; Technical domain map, scope decision "Production operations").
 5. The release decisions stay with the team: the Technical Team plans, accepts the deployment risk of, deploys and rolls back no release in any product; those are done in the Product Team's Release planning and rollback and Release deployment (scenario "The Product Team plans, accepts the risk of and rolls back its own releases"; `pt:catalog/contract/release-planning-and-rollback`, preconditions 2 and 4, guarantee 6; `pt:catalog/contract/release-deployment`).
 6. An offered practice binds no team; a team uses it by its own choice, and no risk level or roll-back rule in it binds a team unless a standard approved in Standards does (scenario "An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
@@ -86,7 +87,6 @@ Codes marked (existing) are defined in a team's `contracts/errors.md`; the other
 | The capability is asked to plan a team's release, accept its deployment risk, or decide or carry out a roll-back in a product | `tech.declined.release-decisions-stay-with-the-team` | None of it is done here (guarantee 5) | The Product Team does it in Release planning and rollback and Release deployment |
 | The capability is asked to require a team to use a practice, or to treat a risk level or roll-back rule in it as binding | `tech.declined.release-practice-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
 | A practice is to be accepted and it is needed whether the Reliability practice engineer must agree first | `tech.undecided.release-practice-checks-before-acceptance` | No practice is offered on an assumed agreement | Stops and raises the open question (open question 1) |
-| A practice is to reach DevOps and it is not recorded whether practices travel on the row "pipeline tooling, CI checks" | `tech.undecided.release-practice-route-to-devops` | The practice stays accepted and unoffered on any unrecorded route; its tooling may travel on the row (guarantee 3) | Stops and raises the open question (open question 2) |
 | A practice would settle how a higher-risk release is agreed in a team (who approves a release is settled: the Product engineer, Product Team Product Development 7 and 9) | `pt.undecided.release-approval-not-defined` (existing, narrowed) | Nothing is settled for the team by the practice (guarantee 5) | Stops and raises the open question with the Product Team (open question 4) |
 | A release of the roll-back tooling carries no Semantic Versioning number | `tech.not-ready.pipeline-tooling-release-not-versioned` (existing) | The release is not available (guarantee 8) | Gives it a Semantic Versioning number |
 | The engineer who built the roll-back tooling is asked to approve its release | `tech.declined.pipeline-tooling-release-approved-by-builder` (existing) | The release is not approved (guarantee 8) | Another Pipeline tooling engineer approves |
@@ -119,7 +119,7 @@ Not reported: edges with Delivery pipeline operation, Release deployment or Reli
 ## Open questions
 
 1. Whether the Reliability practice engineer must agree how deployment risk is judged, and the roll-back criteria, before a practice is offered (entry, open question 1; for the steward).
-2. Whether practices, as distinct from tooling, reach DevOps on the row "pipeline tooling, CI checks" (entry, open question 2). Needs agreement from `pt-product-development`.
+2. *Closed* (open register 2, Q-126, 10 December 2026; `pt-product-development` can live with it): practices, as well as tooling, reach DevOps on the row "pipeline tooling, CI checks", whose label is widened to "pipeline tooling, CI checks and release practice" in both teams' context maps (guarantee 3); `tech.undecided.release-practice-route-to-devops` is no longer raised here (entry, open question 2).
 3. *Closed* (open register, tech-075): a lesson arrives directly on the row "pipeline tooling, CI checks", two-way (guarantee 7).
 4. How a team agrees a higher-risk release: the Product Team's own gap, which no practice settles (entry, open question 4).
 5. *Closed* (Delivery Practices & Tooling 4; open register, tech-033): released as pipeline tooling, directly, Semantic Versioning, approver other than the builder (guarantee 8).

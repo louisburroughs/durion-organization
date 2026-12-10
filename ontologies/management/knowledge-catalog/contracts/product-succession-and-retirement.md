@@ -40,6 +40,7 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | The succession decision | Which product; succession, transfer or retirement | Product Team (context-map row "decisions on new ventures, succession and failure"; entry, open question 5) | no |
 | The signal of the change that causes departures | Which product and which decision; no named person | Employment & separation. Open: no context-map row (entry, open question 4) | no |
 | The decision, for the money side of the product | Which product, which decision and, for a retirement, its end date (Finance & Investor Relations 7) | Revenue collection & billing operations; Accounting & financial reporting. `mgmt:journey/product-financial-wind-down` starts on it; no context-map row carries it | no |
+| Product portfolio management's confirmation that the retirement is complete | That the retirement is complete, data kept under a legal hold or the retention schedule counted as complete (Legal 12, Business Support) | Product succession & continuity (Product Team), for `pt:operation/product-retirement-execution/record-retirement-complete`; on the row "Product succession & continuity ⇄ Product portfolio management" (W-20, to be drawn). Given by `record-succession-decision` at the close of the product in the portfolio, after the team reports completion (Q-139) | no |
 
 ## Preconditions
 
@@ -57,6 +58,7 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 6. The signal to Employment & separation says which product and which decision and names no person ("The signal of the change names no person").
 7. The decision is reached by the Management Team's consensus; a succession case agreed by the team may propose retirement, and the team's agreement is still not the decision (Strategy & Governance 11).
 8. The retirement decision is passed with its end date to Revenue collection & billing operations and to Accounting & financial reporting (Finance & Investor Relations 7).
+10. A retirement is complete only when Product portfolio management has confirmed it, after the team reports completion; data kept under a legal hold or the retention schedule counts as done, and the team's `record-retirement-complete` takes the confirmation ("Product portfolio management confirms a retirement complete"; Legal 12; Q-139, confirmed by The Board in the second confirmation cycle). Which role confirms is a role question (open question 13 of the Management domain map).
 9. Per-customer steps of a retirement, succession or off-boarding sit in customer off-boarding, not here; data rules prevail over the contract only where law requires; an unanswered customer's data follows the rules after a set period (Strategy & Governance other 20).
 
 ## Error behaviour

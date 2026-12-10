@@ -80,6 +80,7 @@ The calculated allocation has been reviewed by the accountable Business Support 
 - **No profit participation rule is in force.** Nothing is calculated (Management cross-domain contract for the rules, Error behaviour).
 - **A case no rule covers**, or a rule that turns on a definition that is not set (distributable profit, losses, reserves). Business Support supplies no rule of its own; the case goes back as undecided (same contract, Permitted interactions and Error behaviour).
 - **The period is not closed.** No product-level P&L view is built for it (Financial Advisory 1), so nothing is calculated.
+- **No cost allocation method is in force.** A participation that feeds people's pay is not calculated on the interim method, even though the P&L view and cost driver analysis may use it labelled provisional (Financial Advisory 2): the method is an accounting policy set in Accounting & financial reporting and must be in force (Finance & Investor Relations 10). Decided 10 December 2026 (second confirmation cycle, Q-091); the code is `bss.not-ready.cost-allocation-method-not-in-force`.
 - **A team questions its figure.** The route is set out above; the journey is `bss:journey/profit-participation-query`, not covered here.
 
 ## Rules it depends on
@@ -107,7 +108,7 @@ Only the first was examined for this draft.
 
 ## Contract
 
-[`../contracts/profit-participation-calculation.md`](../contracts/profit-participation-calculation.md) (draft). The hand-over to a Product Team is in the cross-domain contract [`product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md`](../contracts/product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md) (draft).
+[`../contracts/profit-participation-calculation.md`](../contracts/profit-participation-calculation.md) (draft). The hand-over to a Product Team is in the cross-domain contract [`product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md`](../contracts/product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md) (draft); the hand-over to the Technical Team in [`product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation.md`](../contracts/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation.md) (draft; Q-054).
 
 ## Open questions
 
@@ -118,7 +119,7 @@ Only the first was examined for this draft.
 5. **When and how often the calculation is made.** Not recorded. It rests on a view for a closed period only (Financial Advisory 1).
 6. **When the new product enters the calculation**: once it has profit (Financial Advisory 10); what counts as having profit is not recorded.
 7. **Whether a calculated allocation ever names a member.** The maps say "each team's share" (Management cross-domain contract, open question 3). Treated here as per team and not personal data; if it can name a member, it is personal data and feeds a person's pay.
-8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. No context-map row carries profit participation to Business Support's own Team budget & profit-share allocation or to the Management Team's.
+8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. No context-map row carries profit participation to Business Support's own Team budget & profit-share allocation or to the Management Team's. *Decided 10 December 2026 (second confirmation cycle, Q-054):* the Technical Team's share is issued on the same event as every team's, one per team per period, under its own cross-domain contract.
 9. **How service credits and refunds enter the amount.** The graph has the Service credit financial advisor contribute it; no rule says how.
 10. **Is the result recorded, and for how long?** Not stated. A figure that feeds pay is likely a company record; retention would sit with Records management & retention (`bss-data-management-security`) and no source in the RAG covers it.
 11. **Tax or accounting treatment of profit participation** (US federal and state; Canada) is not this capability's and has no source in the RAG beyond the Management notes on bonus pay. Nothing is stated here.
