@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-044, P-32)
 ---
 
 # Team risk reporting: capability contract
@@ -35,7 +37,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 | Budget data and budget risks | The team's operating budget against actuals, and the risks the Budget steward sees in them | Team budget & profit-share allocation (graph relation, "source of the team's budget risks"); Business Support budget steward | no | when there is one |
 | Responsibilities without cover | That a responsibility can be carried by one member only | Responsibilities & TMLUs (`bss:capability/responsibility-cover-planning`; `bss:journey/team-risk-reporting`, stage 1) | Open: it may point to one member; never reported as a named member | Open (entry, open question 5) |
 | The team's own treatment of a risk | What the team has agreed to do about a risk | Consensus decisions & escalation (`bss:capability/consensus-decision-making`; `bss:journey/team-risk-reporting`, stage 2) | no | Open: whether it must exist before reporting (entry, open question 4) |
-| A reporting point | That a risk review falls due, a new risk has appeared, or a reporting period for enterprise risk has opened | Open; for a reporting period, Enterprise risk (Management Team). An input fact, not a request to approve. No context-map row carries it | no | Open (entry, open question 3) |
+| A reporting point | That a quarter has ended (the report is due within 15 working days), or a new risk has appeared. Enterprise risk sends a reminder on the due date and marks "not reported" after 10 more working days; never a gate on work (The Board, P-32, 10 December 2026) | The team's own calendar, in Project management; the reminder from Enterprise risk (Management Team) on the row it shares with the report. An input fact, not a request to approve | no | always |
 | What a team risk is, and how it is described | The terms a risk is put in. Open: no definition or rating scale is recorded (entry, open question 2) | Open | no | Open |
 | The Work coordinator's approval | That the drafted report may go to the Management Team as it stands | Business Support work coordinator (`bss:role/bss-work-coordinator`) | no | always |
 
@@ -44,7 +46,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted risk list, awaiting approval | The risks to the team's delivery and budget that the plan and budget data show; it reports nothing | Business Support work coordinator | no |
-| The team risk report | The approved report of the team's delivery and budget risks, in the team's own terms, saying that it comes from the Business Support Team, with the team's own treatment noted where there is one | Enterprise risk (Management Team), taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`). No context-map row carries it (open question 1) | no |
+| The team risk report | The approved report of the team's delivery and budget risks, in the team's own terms, saying that it comes from the Business Support Team, with the team's own treatment noted where there is one | Enterprise risk (Management Team), taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`), on the row "Project management | Enterprise risk | One approved risk report per cycle ... risk insight back | Two-way" and `mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report` (third open register, bss3-044), as `bss:event/team-risk-reporting/team-risk-report-approved` | no |
 | That nothing was reported | That no risk was found, or that the risk is not one this capability reports | Whoever asked | no |
 
 ## Preconditions
@@ -56,7 +58,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 ## Guarantees
 
 1. Nothing is reported to the Management Team until the Business Support work coordinator has approved the report; a drafted risk list reports nothing, and no register entry rests on it ("A drafted risk list reports nothing until the Business Support work coordinator has approved it").
-2. An approved report of the team's delivery and budget risks reaches the Management Team, in Enterprise risk, and says that it comes from the Business Support Team ("The team's delivery and budget risks are reported in the team's own terms once approved"; `mgmt:catalog/contract/enterprise-risk-register`, precondition 1). Open until a link is agreed (open question 1).
+2. An approved report of the team's delivery and budget risks reaches the Management Team, in Enterprise risk, and says that it comes from the Business Support Team ("The team's delivery and budget risks are reported in the team's own terms once approved"; `mgmt:catalog/contract/enterprise-risk-register`, precondition 1), on the row and cross-domain contract agreed in the third open register (bss3-044).
 3. The report is in the team's own terms: the team does not translate its risks into the enterprise risk taxonomy (same scenario; Management context map, section 2; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 4. A report names no member and holds no fact about one person ("A team risk report holds nothing about one person"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 4).
 5. A report decides nothing about a risk: it is no assessment or ranking against the risk appetite, and the team's own treatment stays the team's decision ("Reporting decides nothing about the risk and changes neither plan nor budget"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 7).

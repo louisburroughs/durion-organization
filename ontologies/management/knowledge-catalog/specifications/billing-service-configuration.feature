@@ -67,3 +67,10 @@ Feature: Billing service configuration
     And unused prepayments are still to be refunded
     When billing for the product is to end
     Then billing ends only once the refunds have been issued
+
+  # Rests on The Board's P-35 (third open register, item mgmt3-078, 10 December 2026, draft,
+  # "needs evidence"); no operation sends the notice yet.
+  Scenario: Customers are given 60 days' notice before billing ends at a wind-down
+    Given a product is being wound down and its end date is set
+    When billing for the product is to end
+    Then its customers were given notice 60 days before the end date

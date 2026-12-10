@@ -136,7 +136,7 @@ In `ontologies/technical/knowledge-catalog/contracts/errors.md`:
 
 - **tech3-039**: the row Automation & agent tooling (Technical) to Security operations & incident response (Business Support) already exists (Technical context map, section 5, line about 250; Business Support mirror per Q-082). No new row. The cartographer may add the contract id to both rows.
 - **R-52**: Automation & agent tooling (Technical, AI & Agent Engineering) to Contract support (Business Support, Legal; holder of `bss:role/contract-counsel`). Label: "unclear licence terms for an evaluation trial; Contract counsel's answer back", two-way.
-  - R-52 names a role, not the subdomain. The subdomain is taken from where the role sits in the Business Support graph and needs `bss-legal`'s confirmation.
+  - R-52 names a role, not the subdomain. The subdomain is `bss:subdomain/contract-support`, the role's home subdomain in the Business Support graph. The graph also relates Contract counsel to `bss:capability/open-source-licence-advice` for "Reading of the licence terms as contract terms". Needs `bss-legal`'s confirmation.
   - No such row exists. The existing licence route runs through Component sourcing (Technical context map, line about 92).
 
 ## Other domains' files

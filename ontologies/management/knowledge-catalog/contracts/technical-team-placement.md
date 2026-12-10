@@ -116,4 +116,4 @@ No edge is reported to Joiner and leaver setup, Device provisioning and lifecycl
 4. The Technical Team's candidate journey *Taking in a placed graduate or developing employee* gives notice of the placement to the team's Membership coordinator (Membership & hiring); the context-map row names Onboarding & capability assessment. Only the row is realized.
 5. The role-changing outcome input has no context-map row from Onboarding & capability assessment to Talent acquisition or Talent retention.
 6. Preconditions 1 and 2 rest on candidate journeys, not on a recorded decision.
-7. How long the Technical Team's decline records are kept is open (Records management & retention; L2).
+7. *Settled (third open register, P-74, tech3-057, The Board, 10 December 2026):* a record of a declined placement is kept 2 years from the decline, or until 1 year after employment ends if that is later. P-73 (tech3-056): there is no waiting period before asking again; a further ask must state what changed, and a new readiness finding or assessment counts as a change.

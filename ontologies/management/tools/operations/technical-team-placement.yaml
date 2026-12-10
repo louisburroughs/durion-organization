@@ -136,7 +136,7 @@ operations:
         from: "tech:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: "L2. A team-level record, not a profile of the person; how long it is kept is open (Records management & retention)."
+        note: "L2. A team-level record, not a profile of the person; kept 2 years from the decline, or until 1 year after employment ends if later (third open register, P-74)."
     outputs:
       - fact: "The uncompleted placement"
         to: "mgmt:role/people-and-pay-framework-steward"
@@ -152,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A limit on declines or a waiting period is the Technical Team's policy content and not set; no count of declines is kept (L2). How long decline records are kept is open (Records management & retention)."
+    open_note: "No waiting period applies before asking again: a further ask must state what changed, and a new readiness finding or assessment counts as a change (third open register, P-73); no count of declines is kept (L2). Decline records are kept 2 years from the decline, or until 1 year after employment ends if later (P-74)."
 
   - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
     purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."

@@ -76,7 +76,7 @@ The data in the billing service (customers' identities and payment records) is n
 8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
 10. The cap on an unattended first fee is held in this configuration: it is the highest first-period price in the approved offering, with no fixed dollar figure, and a person decides any first fee above it; it is an exception threshold, not a second pricing limit (point 3; The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft, replacing the optional cap).
-11. When a product is wound down, customers are given notice 60 days before billing ends (The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); no operation sends it yet.
+11. When a product is wound down, customers are given notice 60 days before billing ends ("Customers are given 60 days' notice before billing ends at a wind-down"; The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); no operation sends it yet.
 
 ## Error behaviour
 

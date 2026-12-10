@@ -96,7 +96,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the findings recorded are the provider's findings for this check."
     open: true
-    open_note: "Where results are held, a provider holding results outside Human Resources, and the retention and privacy rules are parked (contract open question 1). The holding subdomain follows the graph's candidate placement."
+    open_note: "Results are held in the restricted store of Employment & separation, which alone reads it, for one year from the record or action, with a legal hold suspending disposal (third open register, P-43; US federal only). A provider holding results outside Human Resources stays parked (contract open question 1)."
 
   - id: "mgmt:operation/pre-employment-background-check/propose-check-outcome"
     purpose: "Read the findings against the published condition and prepare the answer: met or not met."
