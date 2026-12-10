@@ -119,7 +119,7 @@ operations:
     guarantees: [2, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-found.spend-report-not-issued"
-      - "mgmt.undecided.spend-report-readers"
+      - "mgmt.not-permitted.spend-report-to-other-than-the-team"
       - "mgmt.undecided.spend-reporting-period"
     permission: "mgmt:permission/team-spend-reporting/read-spend-report"
     callers:
@@ -132,7 +132,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Financial Advisory is not a caller: it sees a report only when the team shares it with its request for advice (conflict 5). Each steward reads its own team's report only; readers beyond the team stay undecided (contract open question 4). The period is open (open question 3)."
+    open_note: "Financial Advisory is not a caller: it sees a report only when the team shares it with its request for advice (conflict 5). Each steward reads its own team's report only; anyone else is refused with mgmt.not-permitted.spend-report-to-other-than-the-team (draft name, replacing the retired mgmt.undecided.spend-report-readers; conflict 5; contract open question 4). The period is open (open question 3)."
 
 events:
   - id: "mgmt:event/team-spend-reporting/spend-report"

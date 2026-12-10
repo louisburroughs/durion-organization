@@ -78,7 +78,7 @@ Settled by a source:
 - **Not in this repository.** No individual TMLU is ever recorded here (graph description: "outside this repository").
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
 - **A legal hold needs no approval in the team.** Records management & retention sets hold rules and the team, as holder, carries them out; no role in the team approves or can withhold a hold (steward survey, Coaching & Advice 12, 7 December 2026). The graph's mode reason, which asks for a role holder's approval, states the old position.
-- **The original for a termination case is the Management Team's to hold** (domain map, Decisions from review).
+- **The team keeps its originals; Governance receives one only when a termination case starts.** Each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it; Business Support follows the same rule (The Board, open register 2, confirmation point 2, 10 December 2026). The domain map's "The Management Team holds the original copy for cases that lead to termination" is read this way: Governance holds the original from the start of the case.
 - **A TMLU is agreed by consensus before it is recorded.** For the Business Support Team's own members, first responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by the team's consensus, then recorded (steward survey, Team Management 5, 7 December 2026); a renegotiation after a held TMLU review needs the consensus of the member and the team (open register, bss-118). Conflict 20 (agreement of those affected, whole-team consensus only for a dispute) applies to the other teams' TMLUs, not to these records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
 - **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8). An AI agent proposing matches reads only those facts, through `read-commitment-facts`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 
@@ -87,7 +87,7 @@ Not settled; each is an open question:
 - How long a TMLU record is kept: no period is written anywhere in the repository.
 - Who in the team may see the content of a member's TMLU.
 - What closing a record does, and whether the record of a member who transfers moves with the member.
-- When and how an original passes to the Management Team in a termination case (journey gap).
+- Whether the team keeps a copy once it has handed an original to Governance, and by which context-map row the request and the original travel (the rule itself is settled above).
 - How the team's records are produced for a case without exposing other members' records (journey gap).
 
 ## Rules it depends on
@@ -124,7 +124,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 4. **What the TMLU procedures require of a record.** Not in a catalog.
 5. Settled; no longer open: a first TMLU is agreed by the team's consensus (steward survey, Team Management 5, 7 December 2026) and a renegotiation after a held review by the consensus of the member and the team (open register, bss-118) before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8; open register 2, tech2-017).
 6. **What closing a record does**, and what becomes of the record of a member who transfers to another team.
-7. **Custody of the original in a termination case**: when and how it passes, and what stays with the team (`bss:journey/unfulfilled-commitment-resolution`, stage 5, gap).
+7. **Custody of the original in a termination case.** Settled in part: the team hands the original to Governance only when a termination case starts, and the person covering the governance role stores it (open register 2, confirmation point 2; operation `hand-over-tmlu-original`). Still open: whether a copy stays with the team. The stage 5 gap of `bss:journey/unfulfilled-commitment-resolution` is listed for the graph.
 8. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).
 9. **Records and holds inside one team.** Records management & retention is a subdomain of the same team as the records' holder; no source says whether that changes anything.
 10. **Employment-record law for a TMLU** (how long it must be kept, a member's right to see it): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source on TMLUs as records.

@@ -232,7 +232,56 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "mgmt:event/standards-publication-and-versioning/approved-standard-published"
+    direction: consumes
+    fact: "The published standard"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-approved-standards"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+  - id: "mgmt:event/standards-publication-and-versioning/standard-retired"
+    direction: consumes
+    fact: "A retirement"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-approved-standards"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-granted"
+    direction: consumes
+    fact: "The decision on the request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "pt:operation/architecture-and-framework-selection/record-exception-decision"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-refused"
+    direction: consumes
+    fact: "The decision on the request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "pt:operation/architecture-and-framework-selection/record-exception-decision"
+  - id: "tech:event/reference-architecture-publication/reference-architecture-published"
+    direction: consumes
+    fact: "A published reference architecture"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reference-architectures-patterns-to-product-engineering-reference-architectures"
+    counterpart: "tech:subdomain/reference-architectures-patterns"
+    operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+  - id: "tech:event/standards-publication-and-guidance/standard-guidance-published"
+    direction: consumes
+    fact: "Guidance to meet an approved standard"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-product-engineering-technical-standards"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+  - id: "tech:event/standards-publication-and-guidance/proposal-shown-as-advice"
+    direction: consumes
+    fact: "A proposal marked as advice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-product-engineering-technical-standards"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
 
 open_questions:
   - "No event is written: no cross-domain contract carries the row 'Requests for an exception to an approved standard; the decision back'; its meaning is Standards', so it is the Management Team's to write."

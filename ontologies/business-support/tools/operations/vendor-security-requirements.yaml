@@ -260,8 +260,8 @@ events:
 
 open_questions:
   - "No context-map row and no cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'."
-  - "What follows when a vendor does not meet a requirement is open (contract open question 3); no exception, decline or withdraw operation is designed."
+  - "Decided (Legal 3): when a vendor does not meet a requirement, the owning team handles the risk by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the exception is recorded with policy-non-conformance-handling, so no exception operation is designed here."
   - "Decided (Data Management & Security 12): the check comes before the team's choice and the data classification sets which requirements apply; the contract journey's stages are still to be brought in line (contract open question 5)."
-  - "Whether the capability applies to a customer or partner contract is open (contract open question 1)."
+  - "Decided (Legal 2): the capability applies to vendors only; a customer or partner contract whose counterparty is not a vendor is declined with bss.declined.vendor-security-requirements-for-vendors-only (new; contract open question 1)."
   - "The vendor's evidence is marked as holding no personal data on an assumption that is to be reviewed (contract open question 4)."
   - "The design was written for the contract journey; the capability is used by fourteen other journeys whose asking roles are not listed here."

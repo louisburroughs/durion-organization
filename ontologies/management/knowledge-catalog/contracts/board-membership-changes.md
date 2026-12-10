@@ -28,7 +28,7 @@ Promises the board, the investors and Existing investor relations that a nominat
 | The investors' board nomination | Who the investors nominate | Existing investor relations (context-map row); held in Governance | yes | when investors nominate |
 | A proposal to add or remove a board member | Which change is proposed | Open: who may propose one is not recorded | yes | when the change is not an investors' nomination |
 | The outcome of the check against the conflict-of-interest rule | Open: what the check tests and what a finding does (entry, open question 3) | Governance rules steward (graph; candidate) | yes | Open |
-| The decision on the change | That the change is decided, and by what act. Open: how a change is approved (entry, open question 1) | Open | yes | before anything is recorded |
+| The decision on the change | That the change is decided, and by what act: the stockholders' election or the investor agreement, which Governance records (Finance & Investor Relations other 19); changes to its own membership are in the board's reserved set (Strategy & Governance 1) | The stockholders' election (through Shareholder vote administration) or the investor agreement (through Existing investor relations) | yes | before anything is recorded |
 | The approval of the prepared resolution and register update | A role holder's decision | Corporate secretary (graph; candidate) | no | before the change is recorded |
 
 ## Outputs
@@ -43,7 +43,7 @@ Promises the board, the investors and Existing investor relations that a nominat
 ## Preconditions
 
 1. A nomination has come from Existing investor relations, or a change has been proposed ("An investors' board nomination is taken up as a proposed change").
-2. For anything to be recorded: a decision on the change is recorded ("A change that is not decided leaves the register of directors unchanged"). Open: who decides, and how.
+2. For anything to be recorded: a decision on the change is recorded, by the stockholders' election or the investor agreement ("A change that is not decided leaves the register of directors unchanged"; Finance & Investor Relations other 19; Confirmation 16 of the second open register).
 3. For the change to be recorded: the Corporate secretary has approved the prepared resolution and register update ("A decided change reaches the register of directors on the Corporate secretary's approval"; rests on the candidate mode).
 
 ## Guarantees
@@ -56,7 +56,7 @@ Promises the board, the investors and Existing investor relations that a nominat
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.register-change-not-decided` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.register-change-not-decided` exists; the others are new with this contract. `mgmt.undecided.board-change-approval-not-defined` is no longer raised: a change follows the stockholders' election or the investor agreement and Governance records it (Finance & Investor Relations other 19); it is retired under Confirmation 16 of the second open register (10 December 2026).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -64,7 +64,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-r
 | The prepared resolution and register update are to be recorded and the accountable role holder has not approved them | `mgmt.not-ready.board-change-papers-not-approved` | The register is unchanged | Takes the papers to approval |
 | The accountable role holder declines the prepared papers | `mgmt.declined.board-change-papers-not-approved` | The papers do not stand; the register is unchanged | Prepares them again, or the proposal ends |
 | A change is asked about and no nomination or proposal was received | `mgmt.not-found.board-change-not-found` | Nothing is returned as a change | Checks with Existing investor relations whether a nomination was passed on |
-| No rule says how a change to the board is approved | `mgmt.undecided.board-change-approval-not-defined` | Nothing is recorded | Stops and raises the open question (entry, open question 1) |
 | The board's size, the investors' nomination rights or the grounds for removal are needed and not recorded | `mgmt.undecided.board-composition-rules-not-recorded` | Nothing is recorded on an assumed rule | Stops and raises the open question (entry, open question 2) |
 | A nominee is to be checked against the conflict-of-interest rule and what the check tests, or what a finding does, is not recorded | `mgmt.undecided.nominee-conflict-of-interest-check` | No finding is recorded about the nominee | Stops and raises the open question (entry, open question 3) |
 
