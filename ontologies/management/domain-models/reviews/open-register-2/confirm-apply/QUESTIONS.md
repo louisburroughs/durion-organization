@@ -1097,7 +1097,7 @@ Management steward's Q18.
 
 ### Q-142 [W, Mgmt]
 
-- **Question:** Generators and checks to run by the main session after the three stewards' edits: `generate_tools.py` (new permissions `give-funding-request-part`, `decide-funding-request`, `record-method-and-tooling`, `tmlu-record-keeping/hand-over-tmlu-original`; descriptions then written and marked `described: true`; lexicon for new consumed events), `generate_agents.py` (`bss-team-management` stale), `generate_catalog_index.py`, `generate_capability_maps.py`, `generate_diagrams.py`; competency questions citing retired codes to be flagged for retest (Management, Business Support, Product Team, Technical; mgmt-099 / pt2-013 / point 17); and consumes entries for events whose emitter's note named the file but not the operation, once chosen.
+- **Question:** Generators and checks to run by the main session after the three stewards' edits: `generate_tools.py` (new permissions `hand-over-funding-request-part`, `record-funding-request-decision`, `record-method-and-tooling`, `tmlu-record-keeping/hand-over-tmlu-original`; descriptions then written and marked `described: true`; lexicon for new consumed events), `generate_agents.py` (`bss-team-management` stale), `generate_catalog_index.py`, `generate_capability_maps.py`, `generate_diagrams.py`; competency questions citing retired codes to be flagged for retest (Management, Business Support, Product Team, Technical; mgmt-099 / pt2-013 / point 17); and consumes entries for events whose emitter's note named the file but not the operation, once chosen.
 - **Options:** none stated
 - **Recommendation:** n/a
 - **Owning agent(s):** main session; stewards

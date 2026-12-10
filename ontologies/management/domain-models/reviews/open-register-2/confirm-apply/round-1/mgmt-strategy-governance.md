@@ -82,7 +82,7 @@ Why:
 - The dependency in the other direction is narrower: deciding a team's funding request needs Capital planning's *part* of the answer (Confirmation 9). The contract already carries it:
   - precondition 4 of `investment-case-management`;
   - the code `mgmt.not-ready.funding-request-capital-planning-part-missing`;
-  - the input of `decide-funding-request` from `mgmt:subdomain/capital-planning`.
+  - the input of `record-funding-request-decision` from `mgmt:subdomain/capital-planning`.
 - Option B would drop a true dependency to draw a narrower one.
 - Option C (`precedes` or `triggers` from `capital-allocation` to `investment-case-management`) makes a reciprocal pair with the existing `requires`. The Technical steward rejected the same kind of pair in Q-121.
 

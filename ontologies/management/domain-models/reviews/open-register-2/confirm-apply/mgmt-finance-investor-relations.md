@@ -7,7 +7,7 @@ Scope: Finance & Investor Relations (Management Team) only. All files are under 
 Confirmation 9 (a team's request for further funding goes to Product portfolio management, which asks Capital planning for its part):
 - `knowledge-catalog/contracts/capital-allocation.md`: new input (the team's funding request, as passed on) and output (Capital planning's part, event `mgmt:event/capital-allocation/funding-request-part-given`, draft name); guarantee 8 extended; error row for a part asked with no envelope set (`mgmt.not-found.funding-envelope-not-set`); the "code to be added" for the consensus step is now `mgmt.not-ready.management-consensus-not-reached`; related-capabilities row "Investment case management requires Capital allocation (proposed)"; open question 6 added.
 - `knowledge-catalog/contracts/capital-planning-to-product-portfolio-management-funding-envelopes.md`: exposed row for Capital planning's part; required row for the passed-on request; permitted-interactions row (Capital planning gives its part, does not decide or answer the team); open question 5.
-- `tools/operations/capital-allocation.yaml`: new operation `mgmt:operation/capital-allocation/give-funding-request-part` (open, with person), permission `mgmt:permission/capital-allocation/give-funding-request-part`, emitted event above; `record-allocation-decision` adds `mgmt.not-ready.management-consensus-not-reached`.
+- `tools/operations/capital-allocation.yaml`: new operation `mgmt:operation/capital-allocation/hand-over-funding-request-part` (open, with person), permission `mgmt:permission/capital-allocation/hand-over-funding-request-part`, emitted event above; `record-allocation-decision` adds `mgmt.not-ready.management-consensus-not-reached`.
 - `knowledge-catalog/specifications/capital-allocation.feature`, `knowledge-catalog/capabilities/capital-allocation.md`: the further-funding scenario and exception follow Confirmation 9.
 
 Confirmations 5 and 20 (legal hold held by Compliance; fraud findings on an employee go to Employment & separation):
@@ -70,7 +70,7 @@ Doubtful list: I agree all stay open (rows 11, 20, 36, 45, 50, 53, 55, 57, 66, 7
 ## Other domains' files
 
 Consumers of my events (point 23), to add on their side:
-- `mgmt-strategy-governance`: `investment-case-management` consumes `funding-envelopes-set` (propose-investment-case) and `funding-request-part-given` (decide-funding-request); `investor-feedback-intake/record-investor-feedback` consumes investor feedback.
+- `mgmt-strategy-governance`: `investment-case-management` consumes `funding-envelopes-set` (propose-investment-case) and `funding-request-part-given` (record-funding-request-decision); `investor-feedback-intake/record-investor-feedback` consumes investor feedback.
 - `mgmt-risk-compliance`: `enterprise-risk-register/record-risk-report` consumes the financial exposure report; `lawsuit-and-claim-intake/propose-claim-record` consumes the chargeback handed on; `government-inquiry-response` consumes the tax assessment's facts and records (request-facts-and-records) and the need for a legal hold (request-legal-hold).
 - `bss-financial-advisory`: `profit-participation-calculation` consumes profit-participation rules in force; `product-p-l-reporting`, `cost-allocation` and `cost-driver-analysis` consume team books and actuals.
 - Already consumed by Product Team files: spend report (budget-tracking-and-variance), service stopped and resumed (stopped-service-customer-handling).
