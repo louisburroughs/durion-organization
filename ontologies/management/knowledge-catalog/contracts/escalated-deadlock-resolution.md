@@ -73,6 +73,7 @@ Promises a team that a decision it escalated because it could not reach consensu
 10. A disagreement over a service agreement between Business Support and Shared services management is accepted; Governance gives a perspective and returns the matter to the two sides without deciding (Service Management 6, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`).
 11. A first TMLU escalated after mediation gets a new perspective and is returned to the team (Team Management 6, Business Support).
 12. An escalation about an unfulfilled commitment is sent back without a TMLU review (Management 10 and other 18, Product Team).
+13. There is no second escalation: a team that still cannot agree after the outcome has returned the matter to it sends the matter to The Board with each member's position, and the status quo stands meanwhile ("A team that still cannot agree sends the matter to The Board"; FINAL-SET tech-066; open register 2, pt2-039, citing Strategy & Governance 6 and 7). Recording that referral is the escalating team's own act.
 
 ## Error behaviour
 
