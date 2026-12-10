@@ -14,9 +14,10 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 113 links between the 28 subdomains across six domains" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:subdomain-links -->
+<!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
@@ -173,13 +174,14 @@ Click the diagram to open it full size.
 
 ## 3. External parties and other Durion teams
 
-<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 26 external parties on the left with 45 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 156 interfaces (46 with the Product Teams, 73 with the Business Support Team, 37 with the Technical Team)" width="100%"></a>
-
-Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
+There is one diagram for the external parties and one for each other Durion team. Click a diagram to open it full size. Links between Management Team subdomains are in section 1.
 
 ### External parties
 
 Every external interface goes through an anti-corruption layer. Outside models (a bank's covenant terms, a regulator's filing schema, a client's contract language) are translated at the edge and never become Management Team terms. Anything leaving the company passes the disclosure gate in Governance and Compliance.
+
+<!-- generated-diagrams:external -->
+<!-- /generated-diagrams:external -->
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
@@ -232,6 +234,9 @@ Every external interface goes through an anti-corruption layer. Outside models (
 ### Other Durion teams
 
 The Management Team publishes stable services and messages for the other teams. Each team translates them into its own ontology at the team boundary, so no team's model leaks into another's.
+
+<!-- generated-diagrams:teams -->
+<!-- /generated-diagrams:teams -->
 
 | Team | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
@@ -392,15 +397,26 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Shared services management | Service review reports and proposed improvements out, to the Technical subdomain that provides the reviewed service, reached through Packaging & dissemination (Technical service offering) as the single contact point; adoption or decline back, recorded for follow-up | Two-way |
 | Technical Team | Shared services management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Into the Management Team |
 
+## Candidate roles by domain
+
+The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
+
+<!-- generated-diagrams:roles -->
+<!-- /generated-diagrams:roles -->
+
 ## Editing the diagrams
 
-The diagrams are generated from the Graphviz sources in [`diagrams/`](diagrams/). Edit a `.dot` file, then regenerate its SVG from this folder:
+The tables in this file are the source of the diagrams for subdomain links, external parties and other Durion teams, and [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) is the source of the role diagram and of the subdomains' domains. These diagrams, and the image blocks above that show them, are generated: never edit them by hand. Edit the table (or the graph), then run from the repository root:
 
 ```sh
-dot -Tsvg diagrams/context-map.dot -o diagrams/context-map.svg
+python3 scripts/generate_diagrams.py
 ```
 
-Keep the tables in this file in step with the `.dot` files.
+It writes the `.dot` files in [`diagrams/`](diagrams/) and, where Graphviz is installed, their SVGs. Keep each table in step. Two diagrams stay hand-kept: `domain-map.dot` and `domain-coupling.dot`. After editing one, regenerate its SVG from the `diagrams/` folder:
+
+```sh
+dot -Tsvg domain-coupling.dot -o domain-coupling.svg
+```
 
 ## Next steps
 

@@ -20,9 +20,10 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 71 links between 29 subdomains in nine domains" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:subdomain-links -->
+<!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
@@ -140,7 +141,8 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer: an outside party's terms (a law firm's templates, a vendor's contract, a regulator's notice) are translated at the edge and never become Business Support's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support external parties: 7 external parties and the subdomains they deal with" width="100%"></a>
+<!-- generated-diagrams:external -->
+<!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
 
@@ -161,9 +163,10 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 53 with the Product Teams, 27 with the Technical Team and 72 with the Management Team" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per team.
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:teams -->
+<!-- /generated-diagrams:teams -->
 
 ### Product Teams
 
@@ -338,15 +341,26 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into Business Support |
 
+## Candidate roles by domain
+
+The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
+
+<!-- generated-diagrams:roles -->
+<!-- /generated-diagrams:roles -->
+
 ## Editing the diagrams
 
-The diagrams are generated from the Graphviz sources in [`diagrams/`](diagrams/). Edit a `.dot` file, then regenerate its SVG from this folder:
+The tables in this file are the source of the diagrams for subdomain links, external parties and other Durion teams, and [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) is the source of the role diagram and of the subdomains' domains. These diagrams, and the image blocks above that show them, are generated: never edit them by hand. Edit the table (or the graph), then run from the repository root:
 
 ```sh
-dot -Tsvg diagrams/context-map-teams.dot -o diagrams/context-map-teams.svg
+python3 scripts/generate_diagrams.py
 ```
 
-Keep the tables in this file in step with the `.dot` files.
+It writes the `.dot` files in [`diagrams/`](diagrams/) and, where Graphviz is installed, their SVGs. Keep each table in step. Two diagrams stay hand-kept: `domain-map.dot` and `domain-coupling.dot`. After editing one, regenerate its SVG from the `diagrams/` folder:
+
+```sh
+dot -Tsvg domain-coupling.dot -o domain-coupling.svg
+```
 
 ## Next steps
 

@@ -18,9 +18,10 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 46 links between 30 subdomains in seven domains" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:subdomain-links -->
+<!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
@@ -110,7 +111,8 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer. A vendor's product model or a specification's own vocabulary is translated into Durion's reusable assets and standards at the edge.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Technical Team external parties: seven external parties and the subdomains they deal with" width="100%"></a>
+<!-- generated-diagrams:external -->
+<!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
 
@@ -131,9 +133,10 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Technical Team interfaces with the Product Teams, the Business Support Team and the Management Team" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per team.
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:teams -->
+<!-- /generated-diagrams:teams -->
 
 ### Product Teams
 
@@ -248,15 +251,26 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 | Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, or passes the checks but will not sign on acceptable terms ("returned: terms not agreed"), with the failed check or the reason, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
 
+## Candidate roles by domain
+
+The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
+
+<!-- generated-diagrams:roles -->
+<!-- /generated-diagrams:roles -->
+
 ## Editing the diagrams
 
-The diagrams are generated from the Graphviz sources in [`diagrams/`](diagrams/). Edit a `.dot` file, then regenerate its SVG from this folder:
+The tables in this file are the source of the diagrams for subdomain links, external parties and other Durion teams, and [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) is the source of the role diagram and of the subdomains' domains. These diagrams, and the image blocks above that show them, are generated: never edit them by hand. Edit the table (or the graph), then run from the repository root:
 
 ```sh
-dot -Tsvg diagrams/context-map-teams.dot -o diagrams/context-map-teams.svg
+python3 scripts/generate_diagrams.py
 ```
 
-Keep the tables in this file in step with the `.dot` files.
+It writes the `.dot` files in [`diagrams/`](diagrams/) and, where Graphviz is installed, their SVGs. Keep each table in step. Two diagrams stay hand-kept: `domain-map.dot` and `domain-coupling.dot`. After editing one, regenerate its SVG from the `diagrams/` folder:
+
+```sh
+dot -Tsvg domain-coupling.dot -o domain-coupling.svg
+```
 
 ## Next steps
 
