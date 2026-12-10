@@ -101,7 +101,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 3: what a complaint holds, and a person at intake named in it."
+    open_note: "Contract open question 1: what a complaint holds. A holder of the Employee relations investigator role who is named in the complaint never takes it (third open register, R-25, mgmt3-102); who takes it when every holder is named is still open (contract open question 3)."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complaint"
     purpose: "Pass a recorded complaint on for investigation in Employment & separation."
@@ -111,7 +111,8 @@ operations:
       It is a hand-over inside Human Resources, not a request for approval.
     when_not_to_use: >-
       It investigates nothing and decides no outcome.
-      Never unattended; who passes the complaint on is a parked role question.
+      Never unattended. The Employee relations investigator takes the complaint from intake to
+      investigation, never a holder named in the complaint (third open register, R-25).
     inputs:
       - fact: "The complaint record"
         from: "mgmt:subdomain/employment-separation"
@@ -134,7 +135,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: who passes a complaint from intake to investigation (parked role question)."
+    open_note: "Settled (third open register, R-25, mgmt3-102, The Board, 10 December 2026): the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complainant"
     purpose: "Hand the person who raised a recorded complaint over for protection and support in Organizational well-being."

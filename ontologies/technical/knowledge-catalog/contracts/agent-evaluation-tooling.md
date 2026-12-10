@@ -70,7 +70,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 
 ## Error behaviour
 
-`tech.declined.data-not-allowed-in-tools-development-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). `tech.not-ready.tooling-sandbox-not-ready` is proposed in the same batch by `tech:catalog/contract/agent-tooling-from-methods`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.declined.data-not-allowed-in-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). `tech.not-ready.tooling-sandbox-not-ready` is proposed in the same batch by `tech:catalog/contract/agent-tooling-from-methods`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | Drafted or proposed, not approved, AI agent requirements are offered as criteria | `tech.declined.draft-requirements-not-evaluation-criteria` | They are not used as criteria (guarantee 6) | The team supplies criteria from its catalog and approved standards |
 | A validation or packaging of approved tooling fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the tooling is not available as released (guarantee 7) | Corrects the tooling and puts it for approval again |
 | Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
-| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-tools-development-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data or the Technical Team's own test accounts |
+| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data or the Technical Team's own test accounts |
 | Tooling is asked for, or is to be relied on, and the Agent tooling engineer has not approved it | `tech.not-ready.agent-evaluation-tooling-not-approved` | It is available to no team (guarantee 1) | Puts the built tooling to the Agent tooling engineer |
 | The Agent tooling engineer declines the built tooling | `tech.declined.agent-evaluation-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-evaluation-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |

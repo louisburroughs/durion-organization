@@ -78,7 +78,7 @@ All codes are *new*, proposed in this run's notes, except where marked existing.
 | A product's recovery is to be rehearsed in the corporate exercise | `mgmt.not-permitted.product-recovery-not-exercised-here` | Nothing is rehearsed for the product (guarantee 6) | Leaves it to the Product Team's recovery exercising |
 | It must be known whether the review of a declared emergency sits here | `mgmt.undecided.corporate-emergency-review-not-assigned` | What the emergency showed is kept as given; it is not treated as a reviewed finding | Stops and raises the open question (entry, open question 1) |
 | How often the plan is exercised, or on which scenarios, is needed | `mgmt.undecided.exercise-schedule-and-scope-not-defined` | Nothing is assumed (guarantee 7) | Stops and raises the open question (entry, open question 3) |
-| An input reaches Enterprise risk over a link no context map records | `mgmt.undecided.continuity-input-link-not-agreed` (existing) | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 4) |
+| An input reaches Enterprise risk over a link no context map records (narrowed: Standards' backup and recovery requirements, Workplace technology & support's emergency access arrangements, a Product Team's recovery results; third open register, mgmt3-046, retires once those rows are drawn) | `mgmt.undecided.continuity-input-link-not-agreed` (existing) | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 

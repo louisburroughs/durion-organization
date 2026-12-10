@@ -24,7 +24,14 @@ sources:
 
 Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. The team pricing limit also covers service credits and refunds. (Graph description, meaning unchanged.)
 
-No limit has a value yet: the operating model lists the values under "To define", and `CLAUDE.md` records them as a known gap. This entry describes how a limit comes to be set, not what any limit is.
+The limits now have **draft values**, set by The Board as policy content on 10 December 2026 (open register 3, P-31: the recommended option, relative to budget; the percentages are `mgmt-strategy-governance`'s proposal and rest on no stated source):
+
+- **Outside buying:** one purchase up to 10% of the team's approved yearly budget.
+- **Delegated signature:** within that limit, a term of 12 months or less, on standard terms. A customer contract is measured by its total value over the committed term after discounts; any contract with terms outside the published standard terms (liability, indemnity, extra credits, termination rights) goes higher whatever its value (P-62).
+- **Team pricing:** a discount up to 20% off the published price; a credit or refund up to one month's fees. A negotiated discount counts as price; a non-price term counts against the signature limit; the Account executive may agree alone only terms within agreed plans and a discount range the team set by consensus (P-63). A credit or refund is measured as the 12-month total of discretionary credits and refunds to the same customer; credits promised in the signed contract do not count (P-64).
+- **Upper cap:** The Board sets an upper dollar cap at the first operating budget. No figure is given.
+
+Business Support buying outside help or an outside training programme has no separate limit (P-05); nor has a Product Team's own AI model provider account (P-07), nor paid training in the Technical Team beyond its agreed training budget line (P-82, the Technical Team's). The values are drafts until published in Business Support's service catalog.
 
 ## Where it sits
 
@@ -76,7 +83,7 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 
 ## Used by
 
-- `mgmt:journey/delegated-limit-setting`, stage 3, "Drafting of the limits". In the same journey, stage 2 ("Risk and capital input") uses [Risk appetite setting](risk-appetite-setting.md), where a revision of the appetite may also be drafted (open register 2, mgmt2-038), and stage 1 ("Collection of evidence on current limits") reads the number of exceptions to the team pricing limit from the records of [Above-limit price decision](above-limit-price-decision.md); no separate count is kept (mgmt2-058).
+- `mgmt:journey/delegated-limit-setting`, stage 3, "Drafting of the limits". In the same journey, stage 2 ("Risk and capital input") uses [Risk appetite setting](risk-appetite-setting.md), where a revision of the appetite may also be drafted (open register 2, mgmt2-038), and stage 1 ("Collection of evidence on current limits") reads the number of exceptions to the team pricing limit from the records of [Above-limit price decision](above-limit-price-decision.md); no separate count is kept (mgmt2-058). Purchase exceptions recorded in [Above-limit purchase decision](above-limit-purchase-decision.md) are evidence for reviewing the outside-buying limit too, read as a count and a reason, never changing a limit on their own (open register 3, mgmt3-062).
 - Also, per the graphs: `bss:journey/pricing-advice`, `bss:journey/profit-rule-or-limit-change-impact`, `bss:journey/buying-rule-change-propagation`, `bss:journey/delegated-limits-publication`; `pt:journey/product-purchase-to-payment`, `pt:journey/price-and-plan-change`, `pt:journey/pricing-limit-change`.
 
 ## Specification
@@ -89,11 +96,11 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 
 ## Open questions
 
-1. The values of the limits are not defined, nor whether a limit differs by team, by product or by kind of contract or purchase.
+1. *Draft values set* (The Board, P-31, P-62 to P-64; see the top of this entry): relative to each team's approved yearly budget and published prices. Left open: the upper dollar cap; how P-31's "The Board sets an upper dollar cap" reads with Strategy & Governance 1 (limits are decided by the Management Team's consensus and are not in the board's reserved set), listed for confirmation.
 2. Settled on 7 December 2026: the Management Team decides a limit by consensus and the board does not approve it (Strategy & Governance 1).
 3. Settled on 7 December 2026: only three limits exist; there is no "spending" limit (Strategy & Governance 5). The Management context map's row to Product Teams still reads "Pricing, spending, outside-buying and signature limits out" and needs correcting.
 4. Settled on 7 December 2026: the limits are published once, through Business Support's service catalog, and Governance's record governs (Strategy & Governance 5). The same context-map row still sends the limits to Product Teams directly.
-5. What evidence a limit must rest on, beyond the board-approved risk appetite, which drafting waits for. The journey collects spend, pricing advice and guidance (stage 1) and capital input (stage 2); no source says these are required, and no context-map row carries them to Governance. One piece of evidence is settled: stage 1 reads the number of above-limit price exceptions from the recorded exceptions (open register 2, mgmt2-058).
+5. What evidence a limit must rest on, beyond the board-approved risk appetite, which drafting waits for. The journey collects spend, pricing advice and guidance (stage 1) and capital input (stage 2); no source says these are required, and no context-map row carries them to Governance. Two pieces of evidence are settled: stage 1 reads the number of above-limit price exceptions from the recorded exceptions (open register 2, mgmt2-058), and purchase exceptions as a count and a reason (open register 3, mgmt3-062).
 6. When a new limit takes effect, and what happens to commitments made under the earlier one.
 7. Whether the Management, Business Support and Technical Teams work within the same limits as Product Teams. The graph description says "every team"; the context-map rows name Product Teams and Business Support's catalog.
 8. How often the limits are reviewed. The journey is a cycle; no interval is recorded.
