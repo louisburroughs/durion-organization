@@ -19,6 +19,9 @@ sources:
   - bss:catalog/contract/consensus-decision-making
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 ---
 
 # Escalation to Management Team
@@ -59,7 +62,7 @@ So an AI agent may draft the escalation record in a session a person is driving;
 - `mgmt:journey/escalated-deadlock-resolution`, stage 3: a decision the team cannot reach by consensus is still unresolved after facilitation and conflict coaching (stages 1 and 2).
 - `bss:journey/unresolved-issue-escalation`, stage 2: the team has recognised that consensus has failed (stage 1; "The point at which the team treats consensus as failed is not defined", gap).
 - `bss:journey/unfulfilled-commitment-resolution`, stage 4: an unfulfilled TMLU commitment is still unresolved after direct discussion, renegotiation and conflict coaching.
-- `bss:journey/service-complaint-resolution`, stage 4: no remedy is agreed with the complaining team. Whether such a complaint comes here at all is not decided (stage gap; Open questions 6).
+- `bss:journey/service-complaint-resolution`, stage 4: no remedy is agreed with the complaining team. A service complaint between teams uses the same route (Management Strategy & Governance 7; open register 2, pt2-039); the stage gap that says it is not decided is listed for the graph.
 - A hiring decision (to open a vacancy, or to select a candidate) on which consensus is still not reached after consensus facilitation (Business Support domain map, Decisions from review, 5 December 2026).
 
 ## Ends when
@@ -79,13 +82,13 @@ Settled by a source:
 - **What the Management Team learns of the earlier steps is the process history only.** "Only that process history is shared, not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [Coaching content stays behind the confidentiality wall](../policies/coaching-content-stays-behind-confidentiality-wall.md)). That report sits in Consensus facilitation & escalation support (`bss:capability/escalation-process-history`), not here; the escalation record drafted here names steps, never what was said in coaching.
 
 - **The team's own disagreement is facilitated like any other team's.** A Coaching & Advice member who is not party to the matter facilitates it, so the step that comes before a hiring decision is escalated can be tried for this team too (steward survey, Coaching & Advice 6, 7 December 2026; the earlier "parked, not decided" is settled).
+- **Every matter goes through direct discussion and consensus facilitation first.** Direct discussion and consensus facilitation must come before escalation, coaching only where it applies; any member may escalate once facilitation has failed; a service complaint between teams uses the same route; a reserved matter is referred, not escalated (Management `decisions-steward-survey.md`, Strategy & Governance 7; open register 2, pt2-039).
+- **The outcome on any matter is direction.** Governance resolves the escalated deadlock by Management Team consensus, and the outcome is direction that returns the matter to the team, binding only on a reserved matter (Strategy & Governance 6; pt2-039).
+- **A team that still cannot agree goes to The Board.** If the team still cannot reach consensus after the matter has returned to it, the matter goes to The Board with each member's position (pt2-039; Technical `decisions-steward-survey.md`, Team Management 3; open register, FINAL-SET tech-066).
 
 Not settled; each is an open question:
 
-- When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
-- Whether consensus facilitation or conflict coaching must come first for a matter that is not a hiring decision.
-- What the Management Team's resolution is for the team when the matter is not a hiring decision: a binding decision, or direction that returns the matter.
-- What happens if the team still cannot reach consensus after an escalation returns a hiring decision to it.
+- When a failed consensus counts as a persistent deadlock ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only; the steps that come first are settled above).
 - By which link an emergency referral leaves this subdomain, and what makes an issue one that "cannot wait for consensus".
 
 ## Rules it depends on
@@ -126,13 +129,13 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 1. **No context-map row carries the escalation of a matter that is not a hiring decision** from Consensus decisions & escalation. The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row runs "Out to the team" only.
 2. **No context-map row carries an emergency referral from this subdomain.** The Business Support map's row is "Security operations & incident response | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way"; the Management map's row names the Business Support Team as a whole. Whether a team matter that "crosses teams or cannot wait for consensus" leaves through that row, a new one, or is not this subdomain's to refer, is not recorded; nor is what makes an issue one that cannot wait.
 3. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it (steward survey, Coaching & Advice 6, 7 December 2026).
-4. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `bss:catalog/contract/consensus-decision-making`; `bss:journey/unresolved-issue-escalation`, stage 1, gap).
-5. **Which steps must come first for a matter that is not a hiring decision**, and **what the resolution is for the team** on such a matter: `bss:journey/unresolved-issue-escalation` says "The Management Team has resolved the issue, and the team has recorded and applied the resolution"; the decision that an outcome only returns the matter speaks of hiring decisions only.
-6. **Whether an unresolved service complaint between teams is escalated here** (`bss:journey/service-complaint-resolution`, stage 4, gap: conflict coaching, shared services management or escalated deadlock resolution is not decided).
+4. **The criteria for persistent deadlock** are still to define (operating model; `bss:catalog/contract/consensus-decision-making`; `bss:journey/unresolved-issue-escalation`, stage 1, gap). The steps that come first are settled (5).
+5. Settled; no longer open: direct discussion and consensus facilitation come first on every matter, and the outcome on a matter that is not a hiring decision is direction that returns it to the team, binding only on a reserved matter (Management Strategy & Governance 6 and 7; open register 2, pt2-039). The outcome of `bss:journey/unresolved-issue-escalation` ("The Management Team has resolved the issue, and the team has recorded and applied the resolution") states the old position and is listed for the graph.
+6. Settled; no longer open: an unresolved service complaint between teams uses the same route (Strategy & Governance 7; pt2-039). The stage 4 gap of `bss:journey/service-complaint-resolution` is listed for the graph.
 7. **What an escalation record holds**, and how a matter that rests on a member's TMLU or on candidates is put to Governance without content that stays in the team. Not recorded.
 8. **Which Management role receives and resolves a Business Support escalation.**
 9. **Whether the team itself tells the Management Team which steps it has taken.** The graph's mode reason has AI draft "the escalation record from the steps already taken"; the recorded decision has the Management Team learn the process history from Business Support's Coaching & Advice domain. When the escalating team is Business Support itself, both are the same team; whether the two reports are one is not recorded.
-10. **What happens if the team still cannot reach consensus after a hiring decision is returned to it** (`mgmt:catalog/contract/common-consensus-decision-making`, open questions), and what happens when the team resolves the issue itself after escalating.
+10. **What happens when the team resolves the issue itself after escalating.** Settled: a team that still cannot reach consensus after the matter is returned to it sends it to The Board with each member's position (open register 2, pt2-039). No operation records that referral.
 11. **Where the receipt of the Management Team's outcome sits** (this capability, as proposed above, or Team decision log).
-12. **Whether a member may escalate alone**, or only the team: the mode reason says "members judge"; nothing says how the judgement is reached when the team cannot agree even on that.
+12. Settled; no longer open: any member may escalate once facilitation has failed (Management Strategy & Governance 7; pt2-039).
 13. **Role question, parked:** who holds the Business Support consensus steward role, and whether it rotates, is for the Management domain map's open questions.

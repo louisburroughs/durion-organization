@@ -165,7 +165,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the outcome is for the team when the matter is not a hiring decision, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 6 and 7)."
+    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7). Settled: on any matter the outcome is direction that returns it to the team, binding only on a reserved matter (Strategy & Governance 6; open register 2, pt2-039); a team that still cannot agree after the return sends it to The Board with each member's position (tech-066), and no operation here records that hand-over yet."
 
   - id: "pt:operation/deadlock-escalation/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

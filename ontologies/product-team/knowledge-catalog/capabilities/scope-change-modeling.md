@@ -20,6 +20,7 @@ sources:
   - pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-078)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-009)
 ---
 
 # Scope change modeling
@@ -44,7 +45,7 @@ Both rows cross between two domains of the team, so only agreed messages cross. 
 Candidates from the graph. None is agreed.
 
 - **Accountable:** Domain modeler (`pt:role/domain-modeler`): "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, kept consistent with the product ontology guidelines."
-- **Contributing:** Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries".
+- **Contributing:** Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries". The Venture proposer (`pt:role/venture-proposer`) no longer contributes: its edge was removed from the graph under Product Evolution 2 (open register pt-078; open register 2, pt2-009).
 - **In the journeys:** `pt:journey/product-scope-change`, stage 2, names the Domain modeler and the Catalog steward; `pt:journey/scope-change-remodeling`, stage 2, names the Domain modeler, the Contract and tool curator (`pt:role/contract-and-tool-curator`) and the Product engineer (`pt:role/product-engineer`). The last two have no graph edge to this capability; they contribute to Bounded context mapping, used at the same stage (open question 7).
 
 ## How it is done
@@ -119,7 +120,7 @@ This entry, its specification and its contract were written for the first; the s
 ## Open questions
 
 1. **Where a scope change becomes a replacement of the product mandate.** Not defined (gap on stage 3 of `pt:journey/product-scope-change`; `pt.undecided.new-product-scope-boundary`). This capability models the change; it does not judge whether it is reserved. No scenario covers an unclear case.
-2. *Decided (Product Evolution 2; open register pt-078):* Strategic domain modeling drafts a new product idea's ontology outline; Scope change modeling stays for changes to an existing product. The graph description, the relation to New product & ontology proposals and the Venture proposer edge are reworded or removed by the Product Team steward.
+2. *Decided (Product Evolution 2; open register pt-078):* Strategic domain modeling drafts a new product idea's ontology outline; Scope change modeling stays for changes to an existing product. The graph description is reworded, and the relation to New product & ontology proposals and the Venture proposer edge are removed (carried through by the Product Team steward; open register 2, pt2-009).
 3. **What agreement a reworked model needs, and whether every rework needs the whole team's consensus** or only a change of the division (`pt:catalog/capability/strategic-domain-modeling`, open question 3). The specification follows the journeys, which put a team decision after the modelling.
 4. **A declined reserved change.** What becomes of a reworked model when the Management Team does not authorize a change referred at stage 4 is not recorded; no capability names that decision (gap on stage 4).
 5. **Order with Change impact tracing.** Both are at stage 2 of `pt:journey/product-scope-change`. Guide 3 orders tracing after the catalog is updated; whether a reworked model is traced before the team agrees it, to inform the decision, is that entry's open question 3. Not settled here.

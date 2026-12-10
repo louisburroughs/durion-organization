@@ -89,7 +89,7 @@ operations:
         from: "bss:subdomain/tmlu-facilitation"
         personal_data: true
         required: open
-        note: "No context-map row carries them to the Management Team (contract open question 2)."
+        note: "Carried by the context-map row 'TMLU facilitation' (advice only); no cross-domain contract yet (contract open question 2)."
       - fact: "The TMLU procedures"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -139,7 +139,7 @@ operations:
         from: "bss:subdomain/tmlu-facilitation"
         personal_data: false
         required: open
-        note: "Never a condition; no context-map row (contract open question 2)."
+        note: "Never a condition; the context-map row 'TMLU facilitation' carries it, advice only (contract open question 2)."
     outputs:
       - fact: "What the member and the rest of the team have agreed as the member's commitments"
         to: "mgmt:subdomain/responsibilities-tmlus"
@@ -156,7 +156,6 @@ operations:
       - "mgmt.undecided.tmlu-procedures-changed-mid-negotiation"
       - "mgmt.undecided.tmlu-facilitation-for-management-team"
       - "mgmt.undecided.member-tmlu-commitment-disputed"
-      - "mgmt.undecided.management-tmlu-record-keeping-not-modelled"
     permission: "mgmt:permission/member-tmlu-agreement/record-tmlu-agreed"
     callers:
       roles:
@@ -164,13 +163,13 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 4 and 5: how the team keeps its TMLU records, whether the team agrees a TMLU by consensus, and what happens when no agreement is reached. Not ratified."
+    open_note: "Contract open questions 4 and 5: whether the team agrees a TMLU by consensus, and what happens when no agreement is reached. Not ratified. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
 
 events: []
 
 open_questions:
   - "Nothing here can be used until it is ratified that Management Team members have TMLUs (Management domain map, open question 2)."
-  - "No operation keeps the record as a capability of its own: the Management Team has no TMLU record-keeping capability, unlike the other three teams (contract open question 1)."
-  - "No event is written and no operation asks TMLU facilitation for anything: no context-map row or cross-domain contract links it with the Management Team's Responsibilities & TMLUs."
+  - "The record is kept by mgmt:capability/member-tmlu-record-keeping (open register bss-035; mgmt2-016), not by an operation here."
+  - "No event is written and no operation asks TMLU facilitation for anything: the context-map row from TMLU facilitation to Responsibilities & TMLUs is drawn (advice only, no approval; open register bss-065, mgmt2-067), but no cross-domain contract names its messages."
   - "No operation reads the TMLU procedures: their content is not in a catalog and no context-map row brings them to this subdomain."
   - "The member's own proposals and agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

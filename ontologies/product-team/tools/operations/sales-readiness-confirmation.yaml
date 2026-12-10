@@ -43,10 +43,15 @@ operations:
         required: always
         note: ""
       - fact: "The acceptance of the hand-over"
-        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: conditional
-        note: "For a launch that sells. No context-map row or event carries it back to the team (contract open question 3)."
+        note: "For a launch that sells. Configured, or returned with reasons; received by pt:capability/billing-service-configuration from Revenue collection & billing operations on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way, and read here (open register 2 pt2-030)."
+      - fact: "Whether the launch sells"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: "Proposal (open register 2 pt2-030, part 3): a launch sells when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in."
       - fact: "Sales' confirmation"
         from: "pt:role/account-executive"
         personal_data: false
@@ -69,7 +74,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The acceptance of the billing hand-over has no row or event back to the team (contract open question 3); which role confirms is a parked role question."
+    open_note: "Settled (open register 2 pt2-030, part 1): the acceptance comes back to Billing service configuration on the row widened to two-way and is read from there; no event is defined yet. Still open: the readiness criteria (pt2-021, P); how a launch that does not sell is recognised is a Proposal only (pt2-030, part 3); which role confirms is a parked role question."
 
   - id: "pt:operation/sales-readiness-confirmation/read-sales-readiness"
     purpose: "Read whether sales has confirmed its readiness for a launch."
@@ -103,6 +108,6 @@ operations:
     open_note: ""
 
 open_questions:
-  - "What else makes sales ready beyond the accepted billing hand-over is not recorded."
-  - "How a launch that does not sell is recognised is not recorded."
+  - "What else makes sales ready beyond the accepted billing hand-over is policy content, parked as pt2-021 (open register 2 pt2-030, part 2)."
+  - "How a launch that does not sell is recognised stands only as a Proposal (open register 2 pt2-030, part 3)."
   - "The personal-data flags have not been reviewed by Data Management & Security."

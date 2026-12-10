@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/quarterly-tmlu-review-facilitation
 graph_nodes: [bss:capability/quarterly-tmlu-review-facilitation]
-sources: [bss:catalog/capability/quarterly-tmlu-review-facilitation, bss:catalog/specification/quarterly-tmlu-review-facilitation, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/contract/tmlu-review, bss:catalog/contract/tmlu-commitment-negotiation-support, bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065)]
+sources: [bss:catalog/capability/quarterly-tmlu-review-facilitation, bss:catalog/specification/quarterly-tmlu-review-facilitation, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/contract/tmlu-review, bss:catalog/contract/tmlu-commitment-negotiation-support, bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008)]
 ---
 
 # Quarterly TMLU review facilitation: capability contract
@@ -18,7 +18,7 @@ Promises a team that asks for it support through the review of a member's TMLU, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for support with a review | That the team wants support with the review of a member's TMLU | Responsibilities & TMLUs (Product Team), `pt:role/tmlu-steward` (candidate). How it arrives is open (open question 1); for other teams no context-map row carries it (open question 4) | yes: it shows that a named member's review is open | always |
+| Request for support with a review | That the team wants support with the review of a member's TMLU | Responsibilities & TMLUs (Product Team), `pt:role/tmlu-steward` (candidate). How it arrives is open (open question 1); from the Business Support, Technical and Management Teams it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 4, closed) | yes: it shows that a named member's review is open | always |
 | TMLU procedures | The procedures TMLU work follows, including any review interval; content not recorded | Governance (Management Team) | no | always |
 | The review conversation | What the member and the team say about the member's commitments | The member and the members who take part; it stays in the review and the team's own TMLU records | yes | always, for support of the conversation |
 | The team's review dates | The dates the team gives so that it can be reminded; held only when the team asks for reminders (steward survey, Coaching & Advice 7) | Responsibilities & TMLUs of the team that asks | yes: they are about named members' reviews | only for reminders |
@@ -91,7 +91,7 @@ Edges to capabilities of `bss:journey/quarterly-tmlu-review` only.
 | `bss:capability/quarterly-tmlu-review-facilitation` | precedes | `bss:capability/tmlu-commitment-negotiation-support` | Stage 2 before stage 3, "Renegotiation of commitments that no longer fit". Mere order, and only where the review finds a revision needed and the team asks |
 | `bss:capability/quarterly-tmlu-review-facilitation` | precedes | `bss:capability/individual-management-coaching` | Stage 2 before stage 4. Mere order: coaching needs a request of its own and nothing of the review passes to it (guarantee 6) |
 
-No edge to `tech:capability/tmlu-review` or `bss:capability/tmlu-review` (also in stage 2) is reported: whether TMLU facilitation serves the Technical Team or the Business Support Team itself is undecided (open question 4). No edge to `pt:capability/tmlu-record-keeping` (stage 5): this capability hands nothing to the record.
+No edge to `tech:capability/tmlu-review` or `bss:capability/tmlu-review` (also in stage 2) is reported: TMLU facilitation serves both teams (decisions row bss-065; Coaching & Advice 6), but no source makes either review a precondition of this capability or the reverse, so no typed edge is proposed here. No edge to `pt:capability/tmlu-record-keeping` (stage 5): this capability hands nothing to the record.
 
 ## Links
 
@@ -106,7 +106,7 @@ No edge to `tech:capability/tmlu-review` or `bss:capability/tmlu-review` (also i
 1. How a request for TMLU facilitation arrives, and what intake may record of it (entry, open question 1).
 2. What the TMLU procedures require of a review, including its interval; precondition 2 can be checked only as "received" (entry, open question 2).
 3. Closed: TMLU facilitation holds a team's review dates only when the team asks, for reminders (steward survey, Coaching & Advice 7).
-4. Requests from the Technical Team and the Management Team (entry, open question 4). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
+4. Closed (decisions row bss-065; open register 2, bss2-008): requests from the Technical Team and the Management Team arrive on the drawn row and are served as a Product Team's (entry, open question 4). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 5. What AI may be given to prepare an agenda (entry, open question 5).
 6. Whether the cross-domain contract for "TMLU negotiation & reviews" is widened to reviews (entry, open question 6).
 7. What a facilitator's note of a review may hold (entry, open question 7).

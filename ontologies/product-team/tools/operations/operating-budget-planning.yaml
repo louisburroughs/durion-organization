@@ -284,7 +284,7 @@ operations:
       what_is_approved: "That the budget handed over is the one the team agreed by consensus."
 
     open: true
-    open_note: "Added from FINAL-SET.md (pt-089, a W row). No context-map row or cross-domain contract carries the message yet, so no event is defined; the permission is to be added when permissions are reassembled."
+    open_note: "Added from FINAL-SET.md (pt-089, a W row). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/agreed-budget-handed-over, consumed by mgmt:capability/team-and-consolidated-bookkeeping, under pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget. Open: the Management operation that consumes it is not designed."
 
   - id: "pt:operation/operating-budget-planning/request-extra-funding"
     purpose: "Sends a funding request for a new product's first budget to Product portfolio management, which decides with Capital planning."
@@ -334,7 +334,7 @@ operations:
       what_is_approved: "That the request states the need and cost the team means to ask funding for."
 
     open: true
-    open_note: "Added from FINAL-SET.md (pt-055). No context-map row from Team budget & P&L to Product portfolio management yet (contract open question 13), so no event is defined."
+    open_note: "Added from FINAL-SET.md (pt-055). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/extra-funding-requested under the two-way pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests. Open: the decision back has no event id or receiving operation, and the Management side (mgmt:capability/investment-case-management) is a Proposal."
 
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"

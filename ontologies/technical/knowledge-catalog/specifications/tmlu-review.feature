@@ -7,10 +7,13 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode reason and role edges of the capability),
 #          ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle
 #          trigger, outcome and stages 1 to 4), tech:catalog/contract/tmlu-record-keeping (guarantee 2),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 3, 9 and 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
 # Not specified because undecided: where a revised TMLU is negotiated, agreed and recorded after an advancement;
 # who decides an advancement; whether the review may itself revise a TMLU; whether the review waits for the pay
-# and reward decision; who takes part in the review conversation; what follows when the member disagrees;
+# and reward decision; who takes part in the review conversation; whether a member's disagreement with the result
+# is a dispute;
 # the review interval; what an AI agent may read.
 # See Open questions in capabilities/tmlu-review.md.
 Feature: TMLU review
@@ -63,3 +66,10 @@ Feature: TMLU review
     When the member's TMLU next falls due for review
     Then it is reviewed against the TMLU procedures
     And the TMLU stood until then as agreed
+
+  Scenario: A renegotiation after a held review needs the agreement of those affected
+    Given the member's TMLU has been reviewed and the result is that a revision is needed
+    When the member and the affected colleagues agree the renegotiated commitments
+    Then the revised TMLU is recorded in TMLU record keeping without a consensus decision of the whole team
+    And a dispute over it goes to the team's consensus
+    And a dispute the team cannot settle goes to Business Support's consensus facilitation, then to Governance in the Management Team, back to the team, and then to The Board with each member's position

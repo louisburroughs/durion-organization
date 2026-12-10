@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-048)
 ---
 
 # Team decision record: capability contract
@@ -41,7 +43,7 @@ Promises the members of a Product Team that what the team decision record shows 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20) | depends on the decision; none for a bonus structure and split |
+| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20); the Technical Team's `tech:capability/research-method-piloting`, which reads the hosting team's acceptance or refusal of a pilot invitation (open register 2, tech2-048; which context-map row carries it is open, question 11) | depends on the decision; none for a bonus structure and split |
 | That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions

@@ -20,6 +20,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040)
 ---
 
 # Learning effectiveness review
@@ -27,6 +29,8 @@ sources:
 Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not.
 
 Widened (bss-038, open register): it also collects the Technical Team's own member feedback on its talent practices, used at stage 2 of `tech:journey/talent-practice-review`. Business Support adds no capability for it. No new capability is added.
+
+Decided (open register 2, bss2-042): the part of that feedback which is about Business Support's people-practice materials and training is handed to People-practice training & materials (`bss:capability/people-practice-materials-feedback`), aggregated, with no member names and no assessment, development-plan or coaching content, under the cross-domain contract [Mentoring & skill growth to People-practice training & materials](../contracts/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback.md) (draft; its context-map row is proposed and not yet drawn). Feedback on a member's own development stays in the Technical Team; the hand-over is feedback, not a gate. Business Support reads it among the sources of a training gap (bss2-040).
 
 The capability is a proposal in the graph (`basis: proposal`). The Technical domain map names mentoring and learning in Mentoring & skill growth and the safeguard that the Technical Team is "neither a second-class team nor a permanent holding area"; it does not name a review of learning.
 

@@ -67,6 +67,7 @@ operations:
     errors:
       - "mgmt.not-found.standard-not-published"
       - "mgmt.undecided.working-standard-drafting-route"
+      - "tech.declined.innovation-not-a-proven-pattern"
     permission: "tech:permission/standards-proposal-drafting/propose-standard-draft"
     callers:
       roles:
@@ -121,6 +122,7 @@ operations:
       - "tech.not-ready.standard-proposal-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-proposal-binds-no-team"
+      - "tech.not-ready.binding-teams-not-heard"
       - "tech.undecided.standard-proposal-content-not-defined"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/standards-proposal-drafting/approve-standard-proposal"

@@ -17,6 +17,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-048)
 ---
 
 # Team decision record
@@ -56,12 +59,12 @@ The decision is in the team's decision record, in wording confirmed as stating w
 Settled by the sources:
 
 - **No consensus.** A matter the team has not reached consensus on is not recorded as a decision of the team ([Consensus, never voting](../invariants/consensus-not-voting.md), points 1 and 3).
-- **Outcome of consensus facilitation or of an escalation.** For a hiring decision, such an outcome is direction and only returns the matter to the team (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making contract, guarantee 8). It is therefore not recorded as a decision of the team. Whether the same holds for other matters, a bonus decision included, is not recorded (open question 8).
+- **Outcome of consensus facilitation or of an escalation.** For a hiring decision, such an outcome is direction and only returns the matter to the team (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making contract, guarantee 8). It is therefore not recorded as a decision of the team. The same holds for every other matter, a bonus decision included: the Management Team's outcome is direction that returns the matter to the team, binding only on a reserved matter (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). Whether the record shows that a matter came back with direction stays open (open question 8).
 - **Wording not confirmed.** A drafted entry does not stand as the team's record until its wording has been confirmed (graph, mode reason; candidate).
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "Records management & retention sets the rules and whoever holds the record carries them out" (Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). The decision record is not disposed of while a hold covers it.
 - **What the record holds.** Every decision that binds the team, including those it receives (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not the team's own consensus (steward survey, Management 7, 7 December 2026).
 - **Reopening.** A recorded decision, including one found to rest on wrong information, is reopened only by the team's consensus (steward survey, Management 7).
-- **A pilot invitation from the Technical Team.** The team accepts or declines an open invitation to host a pilot (`tech:capability/research-method-piloting`) by its own consensus, with no gate and no obligation; the decision is recorded here, in Team decision record, and reached in Consensus decision-making. `pt-management` names this capability as the one that records the decision, as the final set asks (open register, tech-055); the hosting team keeps recordings and transcripts under `pt:capability/research-privacy-safeguards`.
+- **A pilot invitation from the Technical Team.** The team accepts or declines an open invitation to host a pilot (`tech:capability/research-method-piloting`) by its own consensus, with no gate and no obligation; the decision is recorded here, in Team decision record, and reached in Consensus decision-making. `pt-management` names this capability as the one that records the decision, as the final set asks (open register, tech-055), and the Technical Team's `research-method-piloting` reads the acceptance or refusal from this record (open register 2, tech2-048); the hosting team keeps recordings and transcripts under `pt:capability/research-privacy-safeguards`.
 
 Not settled; each is an open question below:
 

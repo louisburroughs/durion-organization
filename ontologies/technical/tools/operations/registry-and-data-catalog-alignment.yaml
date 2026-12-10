@@ -33,8 +33,8 @@ operations:
       agent may run the comparison with no person present; it changes nothing.
     when_not_to_use: >-
       It settles no difference and changes neither side: neither the registry nor the data catalog
-      changes the other automatically (Knowledge Engineering 5). Do not report anything as conforming
-      to a format that is not recorded.
+      changes the other automatically (Knowledge Engineering 5). Do not report a field as agreeing
+      when one side does not expose it.
     inputs:
       - fact: "The registry entry"
         from: "tech:subdomain/shared-semantic-model-registry"
@@ -44,22 +44,17 @@ operations:
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
         required: always
-        note: "An input fact from Data catalog maintenance; row data catalog, stewardship has no cross-domain contract (contract open question 5)."
-      - fact: "The registry's knowledge format"
-        from: "tech:subdomain/ontology-engineering-methods"
+        note: "An input fact from Data catalog maintenance, on the row data catalog, stewardship (cross-domain contract data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship)."
+      - fact: "The fields the comparison uses"
+        from: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
-        required: open
-        note: "Not recorded (contract open question 2)."
-      - fact: "The data catalog format"
-        from: "bss:subdomain/data-governance-stewardship"
-        personal_data: false
-        required: open
-        note: "Not recorded (contract open question 2)."
+        required: always
+        note: "Identifier, label, meaning, owner and status, exposed by both sides; no storage format is set (open-register-2 tech2-052)."
       - fact: "That a data asset was retired"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
         required: conditional
-        note: "Triggers a comparison (Knowledge Engineering 5). Carried on the row data catalog, stewardship, which has no cross-domain contract (contract open question 5)."
+        note: "Triggers a comparison (Knowledge Engineering 5). Arrives as the event bss:event/data-catalog-maintenance/data-asset-retired on the row data catalog, stewardship (open-register-2 tech2-051)."
     outputs:
       - fact: "The comparison"
         to: "tech:role/semantic-registry-curator"
@@ -76,8 +71,7 @@ operations:
     errors:
       - "tech.not-found.registered-model-not-found"
       - "bss.not-found.data-asset-not-in-catalog"
-      - "tech.undecided.registry-knowledge-format-not-defined"
-      - "bss.undecided.data-catalog-format"
+      - "tech.not-ready.alignment-fields-not-exposed"
     permission: "tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
     callers:
       roles:
@@ -86,8 +80,8 @@ operations:
         - "bss:role/data-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The knowledge formats of both sides are not recorded (contract open question 2)."
+    open: false
+    open_note: "Formats settled: no storage format is set; the comparison uses the fields both sides share (open-register-2 tech2-052)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/propose-registry-alignment"
     purpose: "Draft a change to a registry entry that would bring it in step with the data catalog; it changes nothing until approved."
@@ -117,7 +111,7 @@ operations:
     guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-found.registered-model-not-found"
-      - "tech.undecided.registry-knowledge-format-not-defined"
+      - "tech.not-ready.alignment-fields-not-exposed"
       - "tech.declined.outside-registry-and-data-catalog-alignment"
     permission: "tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment"
     callers:
@@ -130,8 +124,8 @@ operations:
       approver_role: "tech:role/semantic-registry-curator"
       moment: before_effect
       what_is_approved: "The proposed change to the registry entry, before the entry is changed."
-    open: true
-    open_note: "The registry's knowledge format is not recorded (contract open question 2). Which side changes is settled: neither automatically (Knowledge Engineering 5)."
+    open: false
+    open_note: "Settled: no storage format is set, the comparison uses the shared fields (open-register-2 tech2-052); neither side changes automatically (Knowledge Engineering 5)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment"
     purpose: "Approve a proposed alignment, so that the registry entry is aligned and the approval recorded with it."

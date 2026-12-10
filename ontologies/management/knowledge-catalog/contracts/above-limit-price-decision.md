@@ -13,6 +13,9 @@ sources:
   - mgmt:catalog/contract/delegated-limit-setting
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
 ---
 
 # Above-limit price decision: capability contract
@@ -23,7 +26,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team (Sales & customer contracts; Product Team context map, row to Governance) | may be | always |
+| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028) | may be | always |
 | The team pricing limit in force | The limit as Governance's record holds it | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (candidate) | no | before an answer |
 
@@ -32,7 +35,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
 | The answer to the request | Approved as a recorded exception, or declined with reasons | The team that asked | no |
-| The recorded exception | The one price, credit or refund approved | Governance (record) | no |
+| The recorded exception | The one price, credit or refund approved | Governance (record); read at stage 1 of `mgmt:journey/delegated-limit-setting` as evidence that a limit may no longer fit (open register 2, mgmt2-058) | no |
 
 ## Preconditions
 
@@ -46,6 +49,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 3. A declined request returns to the team with reasons and records no exception ("A declined request is returned with reasons").
 4. A price within the limit is not decided here ("A price within the limit is not decided here").
 5. The limit changes only through Delegated limit setting ("Changing the limit is a separate act").
+6. No separate count of exceptions is kept: each recorded exception is the record, and Delegated limit setting reads the number of exceptions from these records when it collects evidence on the current limits; the team records no count and owes no report ("The exceptions recorded are the evidence for reviewing the limit"; open register 2, mgmt2-058, *Proposal* carried in the final answer).
 
 ## Error behaviour
 
@@ -68,6 +72,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | --- | --- | --- | --- |
 | Above-limit price decision | relates_to | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | The limit it works within; changed only there |
 | Above-limit price decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract |
+| Price setting (`pt:capability/price-setting`) | precedes | Above-limit price decision | Only for a price, credit or refund outside the team pricing limit; not `requires`, as most prices never leave the team (open register 2, mgmt2-010; basis FINAL-SET pt-022) |
 
 ## Links
 
@@ -76,5 +81,5 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 
 ## Open questions
 
-1. The accountable role.
+1. *Settled* (CONFIRMATIONS point 24): the accountable role is the Chief executive officer (a candidate role).
 2. The value of the limit (mgmt-101, policy content).

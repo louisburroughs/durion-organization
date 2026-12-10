@@ -6,6 +6,7 @@ id: "mgmt:tools/operations/renewal-and-licence-tracking"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
 
 capability: "mgmt:capability/renewal-and-licence-tracking"
 contract: "mgmt:catalog/contract/renewal-and-licence-tracking"
@@ -84,7 +85,46 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether a use is reported directly or read from the asset register, and whether the tracking names the person, are open (contract open question 1). A leaver's licence stays in use until the legal hold check clears (Shared Operations 14); no operation releases it yet, and the new code `mgmt.not-ready.legal-hold-check-not-cleared` is to be defined in errors.md."
+    open_note: "Whether a use is reported directly or read from the asset register, and whether the tracking names the person, are open (contract open question 1). A leaver's licence stays in use until the legal hold check clears (Shared Operations 14); its release is recorded by record-licence-release."
+
+  - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-release"
+    purpose: "Record that a leaver's licence is released, once the legal hold check has cleared, checking holds again when the release takes effect."
+    kind: command
+    when_to_use: >-
+      Use it when Workplace technology & support reports that a leaver's licence is to be released and
+      the legal hold check has cleared.
+    when_not_to_use: >-
+      Never before the legal hold check has cleared, and not if a hold is found when the release takes
+      effect: the licence then stays shown as in use. It ends no subscription or contract.
+    inputs:
+      - fact: "The release of a leaver's licence"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Open, as for a use: whether it names the person or only counts (contract open question 1)."
+      - fact: "That the legal hold check has cleared"
+        from: "bss:capability/legal-hold-handling"
+        personal_data: false
+        required: always
+        note: "Checked again when the release takes effect (conflict 25). No context-map row carries it (contract open question 4)."
+    outputs:
+      - fact: "The tracking brought up to date"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5, 7]
+    errors:
+      - "mgmt.not-found.licence-not-tracked"
+      - "mgmt.not-ready.legal-hold-check-not-cleared"
+    permission: "mgmt:permission/renewal-and-licence-tracking/record-licence-release"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Added by open register 2 (mgmt2-051) from guarantee 7. How the hold clearance reaches the tracking is not recorded (contract open question 4)."
 
   - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-need"
     purpose: "Record a reported need for a licence the corporation does not hold, and show it to the Corporate buyer for purchase."
@@ -122,6 +162,6 @@ operations:
 events: []
 
 open_questions:
-  - "Only the licence side for a new employee is designed. Renewal notices, the preparation and approval of a renewal decision (the graph's secondary mode), the release of a leaver's licences and contracts that are not software have no contract yet."
+  - "Only the licence side for a new employee and the release of a leaver's licence (guarantee 7; record-licence-release) are designed. Renewal notices, the preparation and approval of a renewal decision (the graph's secondary mode) and contracts that are not software have no contract yet."
   - "No event is defined: everything here passes between Procurement and Workplace technology & support inside Shared Operations, so no cross-domain contract is needed or referenced."
   - "No operation records the licences the corporation holds: how a purchase reaches the tracking is open (contract precondition 1)."

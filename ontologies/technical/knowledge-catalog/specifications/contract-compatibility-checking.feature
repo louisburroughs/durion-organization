@@ -12,8 +12,8 @@
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
 # Not covered, because undecided: what follows an incompatible change (whether a pipeline stops, how it bears on the
 # release decision); which kinds of change count as incompatible; how a deliberate breaking change is versioned and
-# announced; which route carries the check to a Product Team. See Open questions in
-# capabilities/contract-compatibility-checking.md.
+# announced. See Open questions in capabilities/contract-compatibility-checking.md. The route to a Product Team is
+# settled: only the row "pipeline tooling, CI checks" to DevOps (open register 2, FINAL-SET.md tech2-032).
 Feature: Contract compatibility checking
 
   Scenario: The compatibility check is released only after it is tested in a tools-development sandbox

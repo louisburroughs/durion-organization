@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; candidate roles and journeys; none agreed)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
 ---
 
 # Payment dispute handling
@@ -30,7 +31,7 @@ Handles card chargebacks and other payment disputes raised through the billing p
 
 Revenue collection & billing operations subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map places routine chargebacks here: Revenue collection & billing operations "handles card chargebacks as routine and hands one to Disputes & claims only if it becomes a legal claim", which is when the third-party billing provider hands the issue back to Durion (Decisions from review; [policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 4). The graph links it (`relates_to`) to:
 
-- the Product Team concerned: "source of the facts of the customer's account and service". The evidence is supplied by a new evidence-supply step in Sales & customer contracts, drawn from the contract register (Go-to-Market 16). No context-map row carries it yet (Open questions 2).
+- the Product Team concerned: "source of the facts of the customer's account and service". The evidence is supplied by a new evidence-supply step in Sales & customer contracts, drawn from the contract register (Go-to-Market 16), on the existing two-way row "Requests for chargeback evidence; the evidence back" (second open register, pt2-034; Open questions 2).
 - Accounting & financial reporting (same domain): "recording of reversed revenue and dispute costs".
 - Disputes & claims (Risk & Compliance domain): "destination of a chargeback once the billing provider hands it back as a legal claim", carried by the context-map row "Chargebacks the billing provider hands back".
 
@@ -73,7 +74,7 @@ Settled by a map, a decision or a catalog entry:
 Not settled; each is an open question:
 
 - What the "set limits" are, and what makes a chargeback large enough for a role holder's approval.
-- How the evidence is asked of the Product Team and by whom (no context-map row; parked role question).
+- By whom the evidence is asked of and supplied by the Product Team (parked role question; the route is settled, Open questions 2).
 - The Product Team does not supply evidence, or not in time.
 - The billing provider does not answer, or a response is late against the provider's or card scheme's deadline (no source in the RAG).
 - What is passed to the books for a reversed payment and its costs, and whether a chargeback reduces the team's revenue (`mgmt.undecided.revenue-by-team-content-not-defined`).
@@ -113,7 +114,7 @@ No outside evidence is in the RAG for this capability. Nothing here states a car
 ## Open questions
 
 1. *Settled* (Go-to-Market 17): [Lawsuit and claim intake](lawsuit-and-claim-intake.md) in Disputes & claims records a handed-back chargeback as a claim on the hand-back alone; the Disputes and claims coordinator may only send the file back for correction. The journeys still name Escalated chargeback takeover, which is Risk & Compliance's to align.
-2. How evidence is asked of the Product Team: the evidence comes from Sales & customer contracts' evidence-supply step, drawn from the contract register (Go-to-Market 16). Still open: no context-map row carries the request or the facts between Sales & customer contracts and Revenue collection & billing operations.
+2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the evidence comes from Sales & customer contracts' evidence-supply step (`hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`), drawn from the contract register, and the request and the evidence travel on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). Still open: which role supplies it (parked role question).
 3. The "set limits" within which routine chargebacks are handled without a person, and what makes one "large".
 4. Whether the hand-over to Disputes & claims needs a role holder's approval (the graph's mode reason says so) when the decision makes the hand-back itself the test.
 5. What is passed to the books for a won or accepted chargeback (reversed revenue, dispute costs), and whether a chargeback is taken out of the team's revenue.

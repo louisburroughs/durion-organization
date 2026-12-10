@@ -13,6 +13,8 @@ sources:
   - pt:catalog/contract/product-launch-coordination
   - pt:catalog/contract/billing-service-configuration
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 18)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
 ---
 
 # Sales readiness confirmation

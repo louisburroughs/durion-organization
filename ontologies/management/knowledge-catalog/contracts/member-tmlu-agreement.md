@@ -78,7 +78,8 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The TMLU procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` (exists; passed on) | Open | Stops and raises the open question |
 | The team asks Business Support to facilitate and no agreed message carries the request | `mgmt.undecided.tmlu-facilitation-for-management-team` | Open; the conversation may go on without facilitation (guarantee 5) | Stops and raises the open question (open question 2) |
 | The member and the rest of the team do not reach agreement | `mgmt.undecided.member-tmlu-commitment-disputed` | Nothing stands as the member's TMLU | Stops and raises the open question (open question 5) |
-| The agreed TMLU is to be kept and no rule says how the Management Team keeps its TMLU records | `mgmt.undecided.management-tmlu-record-keeping-not-modelled` | Open | Stops and raises the open question (open question 1) |
+
+The row for `mgmt.undecided.management-tmlu-record-keeping-not-modelled` was removed (open register mgmt2-016): the agreed TMLU is kept by [Member TMLU record keeping](member-tmlu-record-keeping.md), whose own codes apply when it is recorded (for example `mgmt.not-ready.member-tmlu-not-agreed-by-team`).
 
 ## Rules enforced
 
@@ -97,8 +98,7 @@ Edges to capabilities of `bss:journey/tmlu-establishment-for-new-member` only.
 | TMLU needs identification (`bss:capability/tmlu-needs-identification`) | precedes | Member TMLU agreement | Stage 1 before stage 3. Order only: no context-map row carries the identified needs to the Management Team |
 | TMLU procedure guidance (`bss:capability/tmlu-procedure-guidance`) | precedes | Member TMLU agreement | Stage 2 before stage 3. Order only |
 | Member TMLU agreement | parallel_with | TMLU commitment negotiation support (`bss:capability/tmlu-commitment-negotiation-support`) | Both in stage 3; the support runs beside the negotiation when asked and is never a condition (its contract, guarantee 5) |
-
-Not reported: an edge to a record-keeping capability at stage 4. The journey records that no Management Team TMLU record-keeping capability is in the graph, and the other teams' record keeping does not keep the Management Team's records.
+| Member TMLU agreement | precedes | Member TMLU record keeping (`mgmt:capability/member-tmlu-record-keeping`) | The agreement is recorded after it is reached (open register bss-035; that contract's Related capabilities) |
 
 ## Links
 
@@ -110,8 +110,8 @@ Not reported: an edge to a record-keeping capability at stage 4. The journey rec
 
 ## Open questions
 
-1. *Settled (open register bss-035, 9 December 2026):* a new capability, [Member TMLU record keeping](member-tmlu-record-keeping.md), keeps the record; output 1 goes to it. `mgmt.undecided.management-tmlu-record-keeping-not-modelled` is retired by the mgmt-099 rule once no contract or tool design uses it (this contract and its tool design still cite it).
-2. *Settled (open register bss-065, 9 December 2026):* the row from Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs is to be drawn, carrying advice only and no approval; until the cartographer has drawn it, no context-map row exists and the three "No context-map row" notes above still describe the map (entry, open question 3).
+1. *Settled (open register bss-035, 9 December 2026):* a new capability, [Member TMLU record keeping](member-tmlu-record-keeping.md), keeps the record; output 1 goes to it. This contract and its tool design no longer cite `mgmt.undecided.management-tmlu-record-keeping-not-modelled` (open register mgmt2-016), so it is retired by the mgmt-099 rule.
+2. *Settled (open register bss-065, 9 December 2026; drawn):* the row from Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs is in the Management context map ("TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support); advice only and no approval"). No cross-domain contract is written for it yet, and `mgmt.undecided.tmlu-facilitation-for-management-team` stays until one says how a request is carried (open register mgmt2-067).
 3. No context-map row brings the TMLU procedures from Governance to this subdomain, and their content is not recorded (entry, open question 4).
 4. Whether a TMLU is a consensus decision of the team before it stands (entry, open question 5). Guarantee 2 follows the journeys, which have a negotiation and an agreement and name no consensus decision.
 5. What happens when no agreement is reached (entry, open question 6).

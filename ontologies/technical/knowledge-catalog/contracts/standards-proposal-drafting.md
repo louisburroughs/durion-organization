@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Standards proposal drafting: capability contract

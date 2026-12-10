@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+  - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
 ---
 
 # Joiner and leaver setup: capability contract
@@ -59,6 +60,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | The need for a purchase of a missing licence | Which licence the standard bundle lacks; never a fact about the joiner | Corporate purchasing (Procurement, same domain) (Shared Operations 13) | no |
 | The request to revoke a leaver's access | That the access of a leaver, of a person moving between teams, or of a hire that does not go ahead is to be revoked (Shared Operations 14; Data Management & Security 8); for a leaver, at once | Access revocation (`bss:capability/access-revocation`, Identity & access management, Business Support Team). Open: no cross-domain contract | yes |
 | A sole-held account for custody | An account only the leaver held, to be taken into break-glass custody (Shared Operations 14) | Break-glass access custody (Workplace technology & support, same subdomain) | no |
+| That a leaver's accounts are closed | That the accounts made for a leaver in this capability are closed, after revocation, preservation and the legal hold check, with holds checked again when the closure takes effect (guarantees 6 and 11) | Workplace technology administrator (Workplace technology & support) | yes |
 
 ## Preconditions
 

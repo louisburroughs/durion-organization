@@ -43,6 +43,36 @@ Feature: Escalation to Management Team
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
+  # Management Strategy & Governance 7; open register 2, pt2-039 (10 December 2026).
+  Scenario: A matter that is not a hiring decision is escalated only after direct discussion and consensus facilitation
+    Given the Business Support Team has not reached consensus on a matter that is not a hiring decision
+    And direct discussion and consensus facilitation have not both been tried on it
+    When the matter is to be taken to the Management Team
+    Then it is not escalated
+    And it stays undecided in the team
+
+  # Management Strategy & Governance 7.
+  Scenario: Any member may escalate once facilitation has failed
+    Given consensus facilitation has been tried on a matter and consensus is still not reached
+    When one member of the Business Support Team takes the matter to the Management Team
+    Then the matter is with Governance for resolution
+    And it stays undecided in the team
+
+  # Management Strategy & Governance 6; open register 2, pt2-039.
+  Scenario: The outcome on any other matter returns it to the team
+    Given a matter of the Business Support Team that is not a hiring decision and not a reserved matter has been escalated
+    When the Management Team gives its outcome
+    Then the outcome is direction that returns the matter to the team
+    And the matter is decided only when the team itself has reached consensus on it
+
+  # Open register 2, pt2-039; Technical decisions-steward-survey.md, Team Management 3.
+  Scenario: A matter the team still cannot agree after an escalation goes to The Board
+    Given an escalated matter has been returned to the Business Support Team with direction
+    And the team still cannot reach consensus on it
+    When the matter is taken further
+    Then it goes to The Board with each member's position
+    And no vote or tie-breaker in the team settles it
+
   Scenario: A drafted escalation record is not an escalation and holds no coaching content
     Given an AI agent has drafted the escalation record from the steps already taken
     And the team's members have not judged that consensus has failed

@@ -3,8 +3,9 @@
 # steward: TBD
 # capability: mgmt:capability/above-limit-price-decision
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
-# Not covered, because undecided: the value of the team pricing limit; the accountable role.
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010, mgmt2-058, pt2-028)
+# Not covered, because undecided: the value of the team pricing limit.
 # See Open questions in capabilities/above-limit-price-decision.md.
 Feature: Above-limit price decision
 
@@ -37,3 +38,10 @@ Feature: Above-limit price decision
     When the limit is to change
     Then it changes only through delegated limit setting under reserved authority
     And prices are re-checked after the published limit changes
+
+  Scenario: The exceptions recorded are the evidence for reviewing the limit
+    Given above-limit prices have been approved as recorded exceptions
+    When delegated limit setting collects evidence on the current limits
+    Then it reads the number of exceptions from the recorded exceptions
+    And no separate count is kept
+    And Pricing & subscriptions owes no report of a count

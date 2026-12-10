@@ -260,5 +260,5 @@ events:
 
 open_questions:
   - "The validator requires every command of an AI-autonomous capability to be unattended with review after effect; the graph's secondary mode (a role holder approves large chargebacks and any hand-over) is named as an input fact. How a secondary mode is written is for the Technical Team's method."
-  - "No context-map row carries the request for evidence to a Product Team or the evidence back; request-chargeback-evidence and issue-chargeback-response depend on it."
+  - "Settled (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the request for evidence and the evidence back travel on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). No cross-domain contract is written for that row, so no event is defined for it here."
   - "The billing service provider is written as an external party, reached through the anti-corruption layer in Revenue collection & billing operations."

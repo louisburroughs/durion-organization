@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
 ---
 
 # Vendor data recovery
@@ -69,7 +70,11 @@ No catalog rule entry applies.
 
 ## Used by
 
-No journey stage uses it in the graph yet. It is the receiving end of the Legal 11 row for `pt:journey/team-vendor-exit`, stage 4 (open question 1).
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/team-vendor-exit` | 4, Return of data and closure of the contract, alongside `bss:capability/contract-ending-and-transfer-support`, in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is not yet in the graph) |
+
+It is the receiving end of the Legal 11 row at that stage.
 
 ## Specification
 
@@ -81,7 +86,7 @@ No journey stage uses it in the graph yet. It is the receiving end of the Legal 
 
 ## Open questions
 
-1. **Stage 4 of `pt:journey/team-vendor-exit`** uses `customer-environment-and-data-migration` and `bss:capability/contract-ending-and-transfer-support`; whether it also uses this capability is not decided in the open register. Needs agreement from `pt-finance` (journey owner).
+1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, alongside `bss:capability/contract-ending-and-transfer-support`, which passes it what the vendor contract obliges on data return, in place of `pt:capability/customer-environment-and-data-migration` (which sets up a new customer's environment).
 2. **Accountable role** (open register, pt-047): answered on 9 December 2026, the Delivery engineer.
 3. **Personal data in the recovered data.** The flags are not reviewed by Data Management & Security.
 4. **Realization** is for Component sourcing to propose.
