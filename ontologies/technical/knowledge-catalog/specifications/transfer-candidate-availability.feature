@@ -68,3 +68,9 @@ Feature: Transfer candidate availability
     When members available are shown to Product portfolio management
     Then the running Product Team's own selection of members from the Technical Team is not replaced
     And that selection stays in Membership & hiring
+
+  Scenario: The view is not given for cover or redeployment while that use is undecided
+    Given Product portfolio management asks for the members available to cover a product or to redeploy people in a collective separation
+    When the request is received
+    Then no member is shown for that purpose
+    And the open question is raised as tech.undecided.availability-for-cover-or-redeployment-not-defined

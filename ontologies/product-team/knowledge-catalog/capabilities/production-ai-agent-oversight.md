@@ -117,6 +117,6 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 3. **The AI standards** that oversight works within are not written.
 4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
 5. **No retention period is published** for AI agent logs; what evidence of disposal is returned is not described (journey gap on stage 6). Where the logs are disposed of is decided (open register 2, pt2-047: in this capability).
-6. **The agent risk report:** its content, how often, and which role sends it (`mgmt:catalog/capability/enterprise-risk-register`, open question 3).
+6. **The agent risk report:** its content, how often, and which role sends it (`mgmt:catalog/capability/enterprise-risk-register`, open question 3). Settled for the periodic input (third open register, P-32, R-26 and R-34, 10 December 2026): the team's report is quarterly, lists AI agent risk, is sent by the Work coordinator with SRE contributing, and is never a gate on work. Still open for the event report to Enterprise risk.
 7. **The trail may hold personal data** (what a customer asked the agent, for instance); no privacy requirement is published to SRE.
 8. **Outside law** on AI systems and on keeping or deleting their logs (US federal and the states involved; Canada): no source in the RAG.

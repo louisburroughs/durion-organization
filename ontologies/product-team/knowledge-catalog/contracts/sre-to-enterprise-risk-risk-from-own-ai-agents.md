@@ -68,7 +68,7 @@ An **agreed message** out of the Product Team, not an approval gate.
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A report is asked for and the Site reliability engineer has not approved one | `pt.not-ready.agent-control-change-not-approved` | Waits for the team's report |
-| It must be said what a report contains or when it is sent | `pt.undecided.agent-risk-report-content` | Raises the open question with the team |
+| It must be said what an event report contains or when it is sent (the periodic input is settled by P-32 and travels inside the team's quarterly report) | `pt.undecided.agent-risk-report-content` (to narrow to the event report, third open register) | Raises the open question with the team |
 
 ## Links
 

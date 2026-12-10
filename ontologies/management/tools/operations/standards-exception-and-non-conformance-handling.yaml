@@ -50,7 +50,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who in a team makes the request is a parked role question; requests from teams other than Product Teams have no row (contract open question 4)."
+    open_note: "Who in a Product Team makes the request is decided (The Board, R-26, third open register): the Governance liaison sends it and the Product engineer prepares it. Requests from teams other than Product Teams have no row (contract open question 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-shortfall-report"
     purpose: "Record a report that a product or service does not meet an approved standard."
@@ -147,6 +147,7 @@ operations:
       - fact: "The risk of an accepted exception or an open shortfall"
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
+        note: "Under mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018)."
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 6, 8, 11, 12]
     errors:

@@ -132,7 +132,7 @@ Not reported: an edge to the Product Team's MCP catalog generation and Agent too
 
 ## Open questions
 
-1. The row by which a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security; the referral itself is decided (entry, open question 1).
+1. Decided: an over-granting mapping is referred (AI & Agent Engineering 3) on the drawn row to Security operations & incident response; P-14 (third open register) sets when any fault is security-relevant (guarantee 10). Open: the row for a security-relevant generator fault other than an over-granting mapping, and whether a cross-domain contract and event are written for the referral, as for agent tooling (tech3-039) (entry, open question 1).
 2. Decided: adopting teams are advised, not required, to regenerate (decisions-steward-survey, AI & Agent Engineering 2).
 3. How a fault report arrives (entry, open question 3); the first input's source is open.
 4. The warning's route (entry, open question 4); the second output's route is open.

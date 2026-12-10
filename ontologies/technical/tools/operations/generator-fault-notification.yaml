@@ -106,10 +106,10 @@ operations:
         to: "tech:subdomain/mcp-tool-generation"
         personal_data: false
       - fact: "The referral of a mapping that grants more than `permissions.yaml` allows"
-        to: "bss:domain/data-management-security"
+        to: "bss:subdomain/security-operations-incident-response"
         personal_data: false
     preconditions: [4, 5]
-    guarantees: [1, 3, 4, 5, 8, 9]
+    guarantees: [1, 3, 4, 5, 8, 9, 10]
     errors:
       - "tech.not-found.generator-fault-warning-not-found"
       - "tech.not-found.recommendation-not-in-register"
@@ -129,7 +129,7 @@ operations:
       moment: before_effect
       what_is_approved: "The confirmation of the fault and the warning sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 1, 4, 5 and 8: the row for the security referral, the warning's route, the row from the register and adopters it does not show, and the faulty version. Settled: generators are in the register (AI & Agent Engineering 1); the warning goes at once and the fix follows (AI & Agent Engineering 2); an over-granting mapping is referred to Data Management & Security (AI & Agent Engineering 3)."
+    open_note: "Contract open questions 1, 4, 5 and 8: the row for a security-relevant fault other than an over-granting mapping (the over-granting row is drawn; P-14 sets the tests), the warning's route, the row from the register and adopters it does not show, and the faulty version. Settled: generators are in the register (AI & Agent Engineering 1); the warning goes at once and the fix follows (AI & Agent Engineering 2); an over-granting mapping is referred to Data Management & Security (AI & Agent Engineering 3)."
 
   - id: "tech:operation/generator-fault-notification/decline-generator-fault-warning"
     purpose: "Record that the fault is not confirmed, or that the drafted warning is not accepted, so that nothing is sent."

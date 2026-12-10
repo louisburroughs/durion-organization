@@ -14,7 +14,7 @@
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # "Agenda draft" and "agreed research agenda" are proposed names: the first for what stage 3 of
 # Setting the research agenda drafts, the second the journey's outcome wording.
-# Not covered, because undecided: the size of the share reserved for scouted work; how candidate topics
+# Not covered, because undecided: how the research capacity the share is taken from is measured; how candidate topics
 # are ranked; whether an unchosen candidate is set aside with a
 # reason; whether strategic themes or technical priorities bind the agenda; how the agreed agenda reaches
 # Team work planning. See Open questions in capabilities/research-agenda-setting.md.

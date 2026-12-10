@@ -85,7 +85,7 @@ operations:
       - fact: "The answer to the request"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
-        note: "For a credit or refund (Q-093)."
+        note: "For a credit or refund (Q-093): the decision event mgmt:event/above-limit-price-decision/price-exception-decided (one event for approved or declined), consumed by pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract, and no event goes from here to refund-and-credit-issuance (open register 3, pt3-025, mgmt3-047). No emits entry until the cross-domain contract for the row exists."
     preconditions: [1, 2]
     guarantees: [1, 2, 5, 6]
     errors:
@@ -94,6 +94,7 @@ operations:
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
       ai_agent: none
       on_behalf_of: required
     approval:
@@ -123,7 +124,7 @@ operations:
       - fact: "The answer to the request"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
-        note: "For a credit or refund (Q-093)."
+        note: "For a credit or refund (Q-093): the same event as approve-price-exception, mgmt:event/above-limit-price-decision/price-exception-decided, carrying the decline with reasons (pt3-025)."
     preconditions: [1]
     guarantees: [3]
     errors:
@@ -132,6 +133,7 @@ operations:
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
       ai_agent: none
       on_behalf_of: required
     approval:
@@ -145,5 +147,6 @@ operations:
 events: []
 
 open_questions:
-  - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (Pricing & subscriptions to the Management Team; Product Teams to Governance; open register 2, pt2-028) but no contract is written."
+  - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (Pricing & subscriptions to the Management Team; Product Teams to Governance; open register 2, pt2-028) but no contract is written. The Customer success & accounts row for an above-limit credit or refund is to be drawn; once its contract exists, add the emits entry for mgmt:event/above-limit-price-decision/price-exception-decided (pt3-025) and the consumes entry for the request."
+  - "Roles (The Board, R-31, 10 December 2026): the CEO decides; the Corporate secretary records the exception and returns it to the team, so it calls approve-price-exception and decline-price-exception to record and return what the CEO decided; the CEO remains the approver."
   - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."
