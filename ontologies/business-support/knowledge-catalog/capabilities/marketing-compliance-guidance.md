@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
+  - ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-035)
 ---
 
 # Marketing compliance guidance
@@ -61,7 +62,7 @@ The method or template carries the advertising, consent and privacy constraints 
 Settled by recorded text:
 
 - **No law of its own.** The legal constraints come from the Legal domain (graph `relates_to` and mode reason) and the privacy requirements from Privacy & data protection, where they are published once; other domains do not keep a version of their own ([Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md), point 3). Where no constraint has been explained or no requirement published for a matter, nothing is built in on a guess.
-- **No approval of a team's marketing.** Supplying a method is never a routine approval of what a team does with it ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)); interfaces carry advice, options and services (context map, design principle 2). A team asking Business Support to check or approve its own campaign or material before release is told that the constraints are in the methods and templates and that the marketing is its own. For a plan it wants to know is legally possible, the team may ask Regulatory & compliance advisory for compliant-path design (Business Support context map, section 4, "compliant-path design", two-way; the Product Team map lands that row in Product roadmap & improvement, not Marketing).
+- **No approval of a team's marketing.** Supplying a method is never a routine approval of what a team does with it ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)); interfaces carry advice, options and services (context map, design principle 2). A team asking Business Support to check or approve its own campaign or material before release is told that the constraints are in the methods and templates and that the marketing is its own. For a plan it wants to know is legally possible, the team may ask Regulatory & compliance advisory for compliant-path design (Business Support context map, section 4, "compliant-path design", two-way). The alternatives go back on one team-level row, Regulatory & compliance advisory to Product Teams and Management Team, to the team subdomain that asked, named in the message and not in the row (decided, Marketing & Analytics Enablement 15, first register bss-064; the row is drawn in the Product Team's and Management Team's maps under second register bss2-035).
 - **The constraints are accepted as they are, with help.** Legal and privacy constraints are among those a team must accept as they are, and they come with an explanation and help to meet them (context map, design principle 2).
 
 Settled by decision (Business Support, `decisions-steward-survey.md`):

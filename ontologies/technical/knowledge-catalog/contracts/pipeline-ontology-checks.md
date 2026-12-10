@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3 and 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
 ---
 
 # Pipeline ontology checks: capability contract
@@ -39,7 +40,7 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A release of the pipeline ontology checks | The checks, packaged from validated measurements, with what each tests | CI/CD practices & pipeline tooling (row "ontology checks"; cross-domain contract), which carries the packaged pipeline steps on to DevOps on "pipeline tooling, CI checks"; the tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (Knowledge Engineering 3) | no |
+| A release of the pipeline ontology checks | The checks, packaged from validated measurements, with what each tests | CI/CD practices & pipeline tooling (row "ontology checks"; cross-domain contract), which carries the packaged pipeline steps on to DevOps on "pipeline tooling, CI checks"; the tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (Knowledge Engineering 3), carried by the publish operations of Ontology coverage measurement, Ontology freshness measurement and Ontology consistency checking, not by this capability, which keeps only the CI/CD route (open-register-2 tech2-022) | no |
 | Ontology check findings | What the checks found on a team's ontology | The Product Team running the checks (Product engineer, Delivery engineer, Catalog steward); they stay with the team, and reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" (Knowledge Engineering 9) | no |
 
 ## Preconditions
@@ -102,7 +103,7 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 
 ## Open questions
 
-1. Settled 7 December 2026: the route to Product Teams (Knowledge Engineering 3).
+1. Settled 7 December 2026: the route to Product Teams (Knowledge Engineering 3). The direct route to Catalog stewardship & change control is carried by `tech:operation/ontology-coverage-measurement/publish-coverage-tooling`, `tech:operation/ontology-freshness-measurement/publish-freshness-tooling` and `tech:operation/ontology-consistency-checking/publish-consistency-checks`; this capability keeps only the CI/CD route (open-register-2 FINAL-SET tech2-022).
 2. Settled 7 December 2026: the effect of a failed check on the release (Knowledge Engineering 2; guarantee 6).
 3. The line with Ontology check integration (entry, open question 3).
 4. Whether Automated testing includes the checks (entry, open question 4).

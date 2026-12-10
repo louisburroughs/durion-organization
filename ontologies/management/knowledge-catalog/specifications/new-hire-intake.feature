@@ -7,7 +7,8 @@
 #          Talent acquisition and Talent retention, new-hire handover),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
 # published rate; a selected person who withdraws; identity checks other than eligibility.
@@ -127,8 +128,18 @@ Feature: New-hire intake
     Then intake does not take the person in
     And intake waits for the team's own hand-over of its selected hire
 
-  Scenario: A hire for a CEO or CTO founder role is not taken in through a team's hiring
-    Given a hire is for the CEO or CTO founder role
-    When the hire is to be made
-    Then the board handles it
-    And any other C-suite role, once the board has set it, is filled through the Management Team's own hiring and reaches intake like any member
+  # Board answer 1, open register-2 mgmt2-011: a founder is not hired; founders found the company.
+  # Which hiring steps assist the board, where the hand-over to the board sits and how an appointed
+  # successor reaches intake are points to confirm, so no scenario states them.
+  Scenario: A founder is not hired; the board appoints a successor CEO or CTO
+    Given a founder leaves the CEO or the CTO role
+    When the role is to be filled
+    Then the board appoints the successor CEO or CTO, in Governance
+    And the Management Team's hiring journey assists and gives the board its view
+    And the team does not make the appointment
+
+  Scenario: Any other C-suite role is filled through the Management Team's own hiring
+    Given the board has set a C-suite role other than the CEO or the CTO
+    When the role is to be filled
+    Then it is filled through the Management Team's own hiring
+    And the selected person reaches intake like any member

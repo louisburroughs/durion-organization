@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-004)
 ---
 
 # Financial risk reporting
@@ -32,11 +33,11 @@ This is a candidate capability (`props.status: candidate`, `basis: proposal` in 
 
 Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:subdomain/team-budget-pl`). The domain map gives the subdomain "The team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books."
 
-The graph relates the capability to two other subdomains (the `relates_to` edge to Enterprise risk, and the `precedes` edge to `mgmt:capability/enterprise-risk-register`, are removed: pt-032, 9 December 2026; the Enterprise risk link belongs to the team's risk report, and this capability's one outgoing edge is `precedes` `pt:capability/team-risk-reporting`):
+The graph relates the capability to one other subdomain, Pricing, budgeting & expense advisory. The `relates_to` edge to Enterprise risk and the `precedes` edge to `mgmt:capability/enterprise-risk-register` are removed (pt-032, 9 December 2026): the Enterprise risk link belongs to the team's risk report, and this capability's one outgoing edge towards it is `precedes` `pt:capability/team-risk-reporting`. The `relates_to` edge to Consensus decisions & escalation is removed too (open register 2, pt2-004, carrying pt-028 through): the input stands on the Team finance steward's approval alone. The two removed links are explained below:
 
 - **Enterprise risk** (Management Team; no edge of this capability's own since pt-032): the enterprise risk register that the team's one risk report reaches. Decided 9 December 2026 (L3): the financial risk no longer goes to Enterprise risk on its own. It is an input to `pt:capability/team-risk-reporting` (Project management, Product Team Management domain), which assembles the team's one risk report per cycle ("no risk" when none), approved by the team's consensus, and sends it to `mgmt:capability/enterprise-risk-register`. Event-driven reports (customer data loss, emergency referral) keep their own routes to Enterprise risk; only the periodic financial risk moves into the team report. This capability does not assemble the report: delivery, key-person and continuity content is not Finance's. Cycle and content are Enterprise risk's policy content.
 - **Pricing, budgeting & expense advisory** (Business Support Team): advice on the budget and forecast the risks are read from. Row "Team budget & P&L | pricing, expense, budget and funding advice | Two-way".
-- **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement. Decided 9 December 2026 (pt-028): the team's consensus approves the whole risk report in Team risk reporting; it is not a separate input to this capability.
+- **Consensus decisions & escalation** (Product Team, Management domain; no edge of this capability's own since pt2-004): decided 9 December 2026 (pt-028), the financial-risk input stands on the Team finance steward's approval alone, with no separate consensus on it; the team's consensus approves the whole risk report in Team risk reporting, and that is where the team's agreement on what it reports and how it responds is reached.
 
 ## Roles
 
@@ -104,7 +105,7 @@ No legal point is stated here. Whether any financial risk a team reports must be
 
 1. Settled (L3): financial risk goes to Enterprise risk only inside the team's one risk report, assembled by `pt:capability/team-risk-reporting` (Project management). Which Product Team role sends the report stays parked as a role question in the Management domain map. The context-map change is the cartographer's (see the notes file).
 2. **Where the portfolio review collects the report from**: from the team directly (stage 1, with no row to Product portfolio management for it) or from the enterprise risk register (stage 2). Needs agreement from `mgmt-strategy-governance` and `mgmt-risk-compliance`.
-3. Settled (pt-028, 9 December 2026): the input stands on the Team finance steward's approval alone; the team's consensus approves the whole report in Team risk reporting. (Open question 2 above, on the portfolio review, is not affected.)
+3. Settled (pt-028, 9 December 2026; carried through as pt2-004): the input stands on the Team finance steward's approval alone; the team's consensus approves the whole report in Team risk reporting, and the capability's `relates_to` edge to Consensus decisions & escalation is removed. (Open question 2 above, on the portfolio review, is not affected.)
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.
 5. **What the report contains**: the risk alone, or also the team's response (the Product Team journey's outcome is "The risk and the team's response are recorded").
 6. **Personal data.** A risk read from people costs could show a member's own pay; whether a report may do so is not recorded.

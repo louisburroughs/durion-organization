@@ -15,6 +15,13 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-003)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-004)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-020)
 ---
 
 # Calculated allocation confirmation
@@ -42,7 +49,17 @@ A Business Support role has reviewed a calculated allocation and returned it to 
 
 ## Ends when
 
-The calculated allocation is confirmed, and Business Support is told, so that it may issue the figures to the team; or the person declines to confirm, nothing is issued and the calculation is made again.
+The calculated allocation is confirmed, and Business Support is told on the event `calculated-allocation-confirmed`, so that it may issue the figures to the team; or the person declines to confirm, nothing is issued, Business Support is told on the event `calculated-allocation-declined` with the reason, and the calculation is made again (second open register, mgmt2-006, bss2-020, confirmed 10 December 2026).
+
+## What is tested against the books
+
+Decided (second open register, mgmt2-004, confirmed 10 December 2026). The confirmation tests three things and nothing else:
+
+1. Each team's results the calculation used equal that team's closed results for the period in [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md).
+2. The sum of the teams' shares equals the participation total the rules give on the closed consolidated results.
+3. The rules version applied is the one in force for the period in [Profit participation rule-setting](profit-participation-rule-setting.md).
+
+It does not re-judge how the rules were applied to a team; that dispute keeps the Financial Advisory 9 route.
 
 ## Exceptions
 
@@ -50,13 +67,13 @@ Settled by a recorded decision:
 
 - Figures that feed people's pay are confirmed here against the books before issue; Business Support issues nothing unconfirmed (Financial Advisory 9).
 - A team's dispute of a figure goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Financial Advisory 9). That dispute is not handled by this capability.
+- A decline carries a reason, in words, stating which of the three tests failed and the difference found, with no personal data; it goes to Business Support (`bss:subdomain/product-economics-profit-participation`) with the decline (second open register, mgmt2-005).
 
 Not settled; each is an open question:
 
-- What "confirmed against the books" tests: no source records the comparison.
-- Whether a declined confirmation needs a stated reason, and how long the calculation may be repeated.
+- How often a declined calculation may be repeated.
 - Whether an allocation ever names a member (cross-domain contract, open question 3).
-- Whether the Financial controller (accountable, chosen 9 December 2026) also confirms each allocation, or another role does.
+- Whether the Financial controller (accountable, chosen 9 December 2026) also confirms each allocation, or another role does (a role question).
 
 ## Rules it depends on
 
@@ -65,7 +82,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `mgmt:journey/profit-participation-determination`, stage 3, "Confirmation of the shares and recording of the liability" (proposed use; the graph change is listed in the notes of open register item mgmt-077).
+- `mgmt:journey/profit-participation-determination`, stage 3, "Confirmation of the shares and recording of the liability". The stage's gap reads, as decided (second open register, mgmt2-003): "The shares are confirmed against the books in `mgmt:capability/calculated-allocation-confirmation` before Business Support issues them; a team's dispute of a confirmed share goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Financial Advisory 9)."
+- `bss:journey/profit-participation-calculation`, stage 4, "Return of the calculated allocations to the Management Team"; Business Support's `bss:capability/profit-participation-calculation` `requires` this capability (second open register, bss2-018, Board answer 2).
 
 ## Specification
 
@@ -77,7 +95,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What the confirmation tests against the books, and who confirms as a role.
-2. Whether a declined confirmation carries a reason back to Business Support, and what bounds repeated declines.
+1. Who confirms as a role (a role question, parked under Management open question 13). *What is tested is settled* (mgmt2-004, above).
+2. What bounds repeated declines. *That a decline carries a reason is settled* (mgmt2-005).
 3. Whether an allocation can name a member, which would make it personal data (contract of the profit participation rules, open question 3).
-4. How the confirmation reaches Business Support: the event is named in Business Support's tool design for profit participation calculation, and Accounting & financial reporting's side is in this capability's tool design.
+4. *Settled* (mgmt2-006, bss2-020): the confirmation reaches Business Support on `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed` (confirmed outcome only), consumed by `bss:operation/profit-participation-calculation/issue-profit-participation`; a decline on `mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined`, carrying the reason, consumed by `bss:operation/profit-participation-calculation/propose-profit-participation` to start the recalculation.

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-096)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # New-hire intake
@@ -71,7 +72,7 @@ Settled by steward survey Human Resources 6 and 8 (7 December 2026):
 - Benefits enrolment may finish after the first day; devices are usual, not a condition.
 - No approver stands between a team's selection and intake, in any team.
 - A person placed in the Technical Team needs no further selection by that team, and a hire the Technical Team selects itself skips placement. Graduates go to Talent acquisition.
-- The board handles hires for the CEO and CTO founder roles. Any other C-suite role, once the board has set it, is filled through the Management Team's own hiring journey and reaches intake like any member.
+- A founder is not hired: founders found the company (Board answer 1, open register mgmt2-011, correcting the earlier wording that the board handles hires for the CEO and CTO founder roles). When a founder leaves, the board appoints a successor CEO or CTO (in Governance), and the Management Team's hiring journey assists and gives the board its view; the board, not the team, makes the appointment. Which steps of that journey assist, where the hand-over to the board sits, and how an appointed successor then reaches intake are not settled by the record (points to confirm). Any other C-suite role, once the board has set it, is filled through the Management Team's own hiring journey and reaches intake like any member.
 - A move between teams is not received here: Advancement outcome intake in Talent retention receives every agreed move (steward survey Human Resources 10).
 
 ## Rules it depends on

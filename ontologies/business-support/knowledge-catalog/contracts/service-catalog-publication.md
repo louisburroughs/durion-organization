@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056)
 ---
 
 # Service catalog publication: capability contract
@@ -29,7 +30,7 @@ Promises every team one published service catalog in which each listed service, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The change to the service | That a service is added, changed or withdrawn, or that its service agreement is agreed or withdrawn | The providing domain; for the service agreements, Shared services management (Management Team; graph, "agreement of the service agreements behind the catalog"); for a Technical Team service, the Technical Team as a party (Shared Operations 10) | no | always |
+| The change to the service | That a service is added, changed or withdrawn, or that its service agreement is agreed or withdrawn | The providing domain; for the service agreements, Shared services management (Management Team; graph, "agreement of the service agreements behind the catalog"); for a Technical Team service, the Technical Team as a party, through Packaging & dissemination (`tech:capability/technical-service-offering`, the single contact point; Shared Operations 10; bss2-056) | no | always |
 | The request route | How a team asks for the service | Service catalog & service levels (Service request coordinator, `bss:role/service-request-coordinator`: "Request routes for each listed service") | no | always |
 | Usage evidence | Which services teams find and use | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`) | no | Open: the graph names the contribution, no source says when it is needed |
 | The service level for the service | What teams can expect of the service | Service catalog & service levels (Service level definition) | no | Open |

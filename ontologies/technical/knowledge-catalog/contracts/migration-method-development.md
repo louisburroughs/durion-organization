@@ -20,6 +20,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9; open register tech-053)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
 ---
 
 # Migration method development: capability contract

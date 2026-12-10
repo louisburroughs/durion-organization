@@ -13,8 +13,11 @@
 #        and 3); tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # "Migration method" and "portability need" are proposed names.
+#          ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-010, W row):
+#          the measure is a product's catalog and graph before the transfer (Experimentation & Innovation 9);
+#          a trial on a sample application is marked "ontology check missing" (open register tech-053)
 # Not covered, because undecided: whether this capability or Cross-team migration method drafts the
-# method of a declared mandatory change; what "without losing its ontology" is measured against; whether
+# method of a declared mandatory change; whether
 # a method for a mandatory change must be tried before it is supplied; how the portability need and the
 # ontology checks reach this subdomain. See Open questions in capabilities/migration-method-development.md.
 Feature: Migration method development
@@ -44,3 +47,10 @@ Feature: Migration method development
     When a Product Team reads it
     Then the method is not shown as recommended by the Technical Team
     And the Product Team is not required to follow it on this capability's authority
+
+  Scenario: A method tried only on a sample application is marked "ontology check missing"
+    Given the Portability method steward has decided a migration method
+    And transfer experiments have tried it only on a sample application that has no product catalog
+    When the method is to be recorded as preserving the ontology
+    Then it is marked "ontology check missing"
+    And it is not recorded as preserving the ontology

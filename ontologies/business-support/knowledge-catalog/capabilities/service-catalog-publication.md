@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056)
 ---
 
 # Service catalog publication
@@ -59,7 +60,7 @@ Settled by a recorded source:
 - **A charge.** No listing states a charge to a team: "Business Support is funded by an agreed percentage of total company profits, so teams are **not charged** for services" (domain map, Service Management; Scope decisions, "Funding").
 - **A gate.** Finding or using a listed service needs nobody's approval: every interface to a Product Team is "a service they request or a published constraint with help to meet it" (context map, section 4; design principle 2).
 - **A change or withdrawal of a service that the Management Team's agreement owner does not accept** (from `bss:journey/service-change-or-retirement`). The current agreement stays in force, so the listing stays as last published; the disagreement goes to escalation (Governance), which returns the matter to the two sides rather than deciding; and a change that would move a responsibility assigned by a decision from review goes to the steward first, with nothing withdrawn before the steward decides (Service Management 6).
-- **A Technical Team service.** It is listed in the same catalog, under a service agreement to which the Technical Team is a party; when its agreement is withdrawn, the offering is withdrawn and so is its listing (Shared Operations 10). Which Technical Team subdomain is the party is not recorded.
+- **A Technical Team service.** It is listed in the same catalog, under a service agreement to which the Technical Team is a party; when its agreement is withdrawn, the offering is withdrawn and so is its listing (Shared Operations 10). The Technical party to the "service catalog" row is Packaging & dissemination (`tech:subdomain/packaging-dissemination`), through Technical service offering (`tech:capability/technical-service-offering`) as the single contact point, the same party as for the service agreements; Business Support's side is Service catalog & service levels (open register mgmt-076 and tech-081; second open register bss2-056).
 
 Not settled; each is an open question:
 
@@ -97,7 +98,7 @@ The catalog describes services, request routes and service levels. No source has
 4. **Telling teams about a change to the catalog.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 7). For the materials it is settled (People Enablement 5); for the catalog it is not.
 5. *(Closed, People Enablement 5.)* No notice of a revised release reaches this subdomain, so no context-map row is needed for one.
 6. **Where the catalog lands in each team.** The context maps carry the service catalog to the Product Team's Purchasing & outside services and to the Technical Team's Packaging & dissemination; the row with the Management Team carries "service agreements", not the catalog.
-7. *(Partly closed, Shared Operations 10.)* The catalog lists the Technical Team's services as well as Business Support's. Whether it also points to Management Team services is not decided (gap in `bss:journey/unlisted-request-handling`, stage 2). Shared Operations 10 needs agreement from `tech-experimentation-innovation`; which Technical Team subdomain is the party is not recorded.
+7. *(Partly closed, Shared Operations 10.)* The catalog lists the Technical Team's services as well as Business Support's. Whether it also points to Management Team services is not decided (gap in `bss:journey/unlisted-request-handling`, stage 2). *(The Technical party is closed, bss2-056.)* The Technical party to the "service catalog" row is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering` as the single contact point (second open register bss2-056, matching open register mgmt-076 and tech-081 for the service agreements).
 8. **What happens when a catalog change is declined** is not recorded.
 9. **Whether a listing change needs the service agreements to change first** is not stated for a change that leaves the service itself as it was. A withdrawn agreement withdraws the listing (Shared Operations 10), and a change the agreement owner does not accept leaves it as it is (Service Management 6).
 10. **Role question, parked:** who holds the Service catalog owner role is a role question for the Management domain map's open questions.

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/hiring-and-interviewing-training
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090)]
+sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
 
 # Hiring and interviewing training and materials: capability contract
@@ -57,6 +57,7 @@ Promises a team training in how to hire and interview, and the current materials
 | --- | --- | --- | --- |
 | No framework is published for the role the materials would describe | `bss.not-ready.frameworks-not-published` | The materials state no role or pay rate the framework does not state | Takes it to Talent acquisition (Management Team) |
 | The request asks Business Support to take part in the interviews' outcome or the selection | `bss.declined.selection-stays-with-team` | The team is still trained and holds the materials | Selects by consensus itself |
+| A release marked "under revision" is read (a notice, not a refusal; open register bss2-047) | `bss.not-ready.materials-release-under-revision` | The read succeeds and returns the release with its mark; nothing is withheld | Uses the release knowing it is under revision, or waits for the revised release |
 | An outside training provider cannot deliver a programme | Open | Open: no source covers it | Open |
 
 ## Rules enforced
@@ -91,4 +92,4 @@ The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` 
 2. Whether training is required or offered (entry, open question 2). This contract treats it as offered.
 3. What the materials must say about lawful interviewing and selection: outside sources not in the RAG; depends on the US states involved, which are not listed; Canada after (entry, open question 3).
 4. The corporate hiring procedures the training must reflect are not defined (entry, open question 4).
-5. No error code says that a release is under revision when a team picks it up, or that a release was relied on without the privacy check at approval; both are listed for the error vocabulary. The operation `record-release-under-revision` now marks a release "under revision" (open register bss-090); none yet sends the notice of what changed, which approval carries (entry, open question 5).
+5. *Decided 10 December 2026 (open register bss2-047):* on every read of a release marked "under revision", `bss.not-ready.materials-release-under-revision` is returned as a notice, not a refusal; the read succeeds and returns the release with its mark (error behaviour). No error code says that a release was relied on without the privacy check at approval; that is listed for the error vocabulary. The operation `record-release-under-revision` now marks a release "under revision" (open register bss-090); none yet sends the notice of what changed, which approval carries (entry, open question 5).

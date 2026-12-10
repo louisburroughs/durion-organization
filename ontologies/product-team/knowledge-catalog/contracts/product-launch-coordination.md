@@ -26,6 +26,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
 ---
 
 # Product launch coordination: capability contract
@@ -40,7 +41,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 | The team's positioning | The positioning the team agreed | Marketing (`pt:capability/product-positioning`, same subdomain) | no | before readiness is confirmed |
 | Approved marketing material for the release | Material the Product marketer approved | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | before readiness is confirmed |
 | The plans and prices for the release | Plans and prices the team agreed, and their setup in billing | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/billing-service-configuration`; same domain, shared kernel) | no | before readiness is confirmed; the billing setup is a condition of sales readiness for a launch that sells, not of the launch itself (open register pt-109) |
-| Sales readiness | Sales's explicit confirmation that it is ready to sell the release, given by `pt:capability/sales-readiness-confirmation` (not given for a launch that sells until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans; open register pt-109) | Sales & customer contracts; Account executive (graph edge; same domain) | no | before readiness is confirmed |
+| Sales readiness | Sales's explicit confirmation that it is ready to sell the release, given by `pt:capability/sales-readiness-confirmation` (not given for a launch that sells until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans; open register pt-109) | Sales & customer contracts, through `pt:capability/sales-readiness-confirmation`, which the Account executive owns (same domain; open register 2 pt2-003) | no | before readiness is confirmed |
 | Support and education readiness | The result of release education readiness: Customer Experience's explicit confirmation that support and education are each ready for the release. The only way stage 4 reaches support and training readiness (steward survey, Customer Experience 10) | Customer Experience (`pt:journey/release-education-readiness`, stage 4). Open: no context-map row (open question 4) | no | before readiness is confirmed |
 | What the release changes | The release plan's account of what is changing | DevOps (`pt:capability/release-planning-and-rollback`). Open: its notice goes to Customer support only; no row to Marketing | no | when available |
 | Post-launch results | Insights on what the launch did | Business analytics; Business analyst (row "Business analytics / Marketing / insights") | no | before the launch review is recorded |

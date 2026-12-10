@@ -13,6 +13,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 19)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
 ---
 
 # Plan service level confirmation

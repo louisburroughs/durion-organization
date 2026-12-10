@@ -20,6 +20,12 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-004)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-020)
 ---
 
 # Calculated allocation confirmation: capability contract
