@@ -100,9 +100,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/advancement-outcome-intake
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw an advancement or transfer move
+  description: Lets the reward and retention specialist record that a move the Technical Team reported is withdrawn, so pay and reward decisions no longer rest on it.
+  described: true
   permissions:
   - mgmt:permission/advancement-outcome-intake/withdraw-move
   basis: owned_by
@@ -2312,9 +2312,9 @@ access_capabilities:
   roles:
   - mgmt:role/payroll-and-benefits-administrator
 - id: mgmt:access/hr-payroll-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a test of an HR/payroll system change
+  description: Lets the payroll and benefits administrator record that a configuration change to the HR/payroll system was tested before it is used.
+  described: true
   permissions:
   - mgmt:permission/hr-payroll-system-configuration/record-configuration-change-test
   basis: owned_by
