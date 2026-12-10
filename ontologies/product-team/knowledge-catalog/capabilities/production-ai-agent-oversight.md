@@ -112,7 +112,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Who agrees the agent's return to service** after a halt (journey gap). The graph's mode reason makes the Site reliability engineer accountable for restoring; the journey says it is not decided. Product Development 5 (7 December 2026) settles the conditions (rule corrected, tools released, restricted running meanwhile) but names no further approver. Data Management & Security 3 names the Security incident responder for a halt in a security incident; open for any other halt.
+1. **Who agrees the agent's return to service** after a halt (journey gap). The graph's mode reason makes the Site reliability engineer accountable for restoring; the journey says it is not decided. Product Development 5 (7 December 2026) settles the conditions (rule corrected, tools released, restricted running meanwhile) but names no further approver. Data Management & Security 3 names the Security incident responder for a halt in a security incident. Settled for any other halt (third open register, R-35, pt3-075, 10 December 2026): the Product engineer agrees the return. `pt.undecided.agent-return-to-service-approver` is retired.
 2. **Automatic halts.** Which wrong actions halt the agent with no person's approval; the mode reason calls them "rule-based" and no rule is written. Needs agreement from `tech-ai-agent-engineering` (proposal) and `mgmt-shared-operations` (Standards).
 3. **The AI standards** that oversight works within are not written.
 4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.

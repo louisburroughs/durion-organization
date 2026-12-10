@@ -199,11 +199,36 @@ operations:
     open: true
     open_note: "No context-map row and no cross-domain contract carry this hand-over (contract open question 1). A decline at intake or a withdrawal returns the team to selection, then to sourcing (Management 2; Human Resources 8)."
 
+events:
+  # Third open register, A7 (10 December 2026): the hire outcomes come back to the Technical Team's
+  # Membership & hiring with the same event ids as for the other teams (mgmt3-058 pattern).
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: consumes
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: consumes
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: consumes
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire"
+
 open_questions:
-  - "No event is written: the hand-over of the selected hire crosses to Talent acquisition, but no cross-domain contract covers the Technical Team (the existing one covers Product Teams only) and no context-map row carries it."
-  - "Facts this capability consumes from the Management Team (the hiring procedures, the published roles, the hire approval or decline, the employee handed back) are input facts; their event ids are the Management Team's to define."
+  - "No event is emitted: the hand-over of the selected hire crosses to Talent acquisition, but no cross-domain contract covers the Technical Team's hand-over out (the existing one covers Product Teams only). The outcomes back (approval, decline, withdrawal) are consumed above (third open register, A7)."
+  - "Facts this capability consumes from the Management Team other than the hire outcomes (the hiring procedures, the published roles, the employee handed back) are input facts; their event ids are the Management Team's to define."
   - "The mode's rule puts an approval block on hand-over-selected-hire as well as on approve-hire-hand-over; they are one human decision, not two. Whether the hand-over is better treated under the secondary mode (deterministic) is for the method and the steward."
   - "No operation records that the Membership coordinator withheld approval, or why: the grounds are open (contract open question 4)."
   - "No operation covers sourcing of candidates or recruiting partners (entry, open question 9)."
   - "Settled; no longer open: no operation records, checks or approves a budget for the hire. There is no budget confirmation (decision of 5 December 2026, Management domain map); record-budget-confirmation was removed, and the realization note's 'readiness check' covers the selection, the published role and the procedures only."
-  - "No operation records that a selection went through consensus facilitation and escalation, or what the team does if it still cannot reach consensus afterwards: not recorded (Consensus decision-making (common) contract, open question 12)."
+  - "No operation records that a selection went through consensus facilitation and escalation, or what the team does if it still cannot reach consensus afterwards: not recorded (Consensus decision-making (common) contract, open question 12). On a hiring decision the Management Team's decision is direction and the team never sends the matter to The Board (The Board's escalation answers E-0 and E-2, 10 December 2026)."

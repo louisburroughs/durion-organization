@@ -33,6 +33,7 @@ Promises the Management Team that the person it selected for itself, and nobody 
 | The team's selection | The selected person's identity, as the team's consensus decision | Membership & hiring (Member selection); the decision is made in Consensus decisions & escalation. Held in Membership & hiring | yes | always, for the hand-over |
 | The published role the person was selected for | Which published role | Talent acquisition (Role and pay frameworks) | no | always |
 | The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition | no | always; Open while none is published |
+| The outcome at intake | That the hire was approved, declined, or that the selected person withdrew (the fact only, no reason), by the events `mgmt:event/new-hire-intake/hire-approved`, `hire-declined-on-condition` and `selected-person-withdrew`, consumed at `hand-over-selected-member` (third open register mgmt3-057, option (a), 10 December 2026). Open: no cross-domain contract yet names the Management Team's own Membership & hiring as a receiver | Talent acquisition (New-hire intake), on the widened row "approval, decline or the selected person's withdrawal" | yes | after hand-over |
 
 No budget fact is an input: the row "The budget confirmation" was removed by the decision of 5 December 2026 (there is no budget confirmation; see Preconditions).
 

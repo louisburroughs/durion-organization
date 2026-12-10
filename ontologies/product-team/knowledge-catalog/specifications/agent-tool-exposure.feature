@@ -14,7 +14,7 @@
 #          approved, an exposure may be made provisionally after a check against Business Support's security and privacy
 #          policies, and is rechecked once a standard is approved; the standards cover the production agent only
 #          (Product Ontology 9).
-# Not specified because undecided: which tool actions need human confirmation.
+# Decided 10 December 2026 (third open register, pt3-043.13): which tool actions need a person's confirmation.
 # See Open questions in capabilities/agent-tool-exposure.md.
 Feature: Agent tool exposure
   Deciding which contract capabilities are exposed as MCP tools to the product's AI agent and which permissions each
@@ -94,3 +94,19 @@ Feature: Agent tool exposure
     When an AI agent standard is approved
     Then the exposure is rechecked against that standard
     And it stays exposed only if it falls within the standard or Standards grants an exception
+
+  # Basis: third open register, pt3-043.13 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 1 and 9
+  Scenario Outline: An exposed action needs a person's confirmation in the stated cases
+    Given a capability is put to the team for exposure as a tool of the product's AI agent
+    And one of its actions <case>
+    When the team decides the exposure by consensus
+    Then the action is exposed only with a person's confirmation before it takes effect
+    And the operation's approvals in the tool design state why
+
+    Examples:
+      | case                                                                         |
+      | belongs to a capability whose mode is AI-led and human-approved              |
+      | belongs to a capability whose mode is human-only                             |
+      | changes recorded data                                                        |
+      | touches personal data                                                        |
+      | acts outside the product                                                     |

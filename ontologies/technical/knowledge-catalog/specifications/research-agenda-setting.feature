@@ -7,7 +7,8 @@
 #          stage 2; Setting the research agenda, stages 1 to 4),
 #          ontologies/technical/domain-models/domain-map.md (Consensus decisions & escalation; purpose
 #          "Demonstrate, don't police"), context-map design rules (no routine approval gates),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12 and 13)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12 and 13),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-75: the share is 20%)
 # rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
@@ -45,7 +46,7 @@ Feature: Research agenda setting
     And nothing has been bought, licensed or run in production because it was chosen
 
   Scenario: A scouted topic goes on alone only within the reserved share
-    Given the agreed research agenda reserves a share of capacity for scouted work
+    Given the agreed research agenda reserves 20% of the research capacity it plans for scouted work
     And a technology found by scouting is not on the agreed research agenda
     When the Technology researcher takes it up alone within the share
     Then it goes to Practical experimentation as a chosen topic recorded against the share

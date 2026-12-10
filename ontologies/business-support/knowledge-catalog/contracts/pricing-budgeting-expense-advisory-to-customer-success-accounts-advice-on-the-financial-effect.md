@@ -25,6 +25,7 @@ sources:
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20, P-31, P-64)
 ---
 
 # Pricing, budgeting & expense advisory to Customer success & accounts, advice on the financial effect: cross-domain contract
@@ -49,7 +50,7 @@ Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Advice on the financial effect | What the service credit or refund does to the team's revenue and product P&L | Open: yes where the request names a customer who is a person; flagged yes until decided | When the team asks (specification, scenario "A team is told the financial effect of a service credit or refund"). Service level: Open |
-| Advice on the effect on profit participation | Open: no rule says how a credit or refund enters the amount | no | Open |
+| Advice on the effect on profit participation | That the credit or refund lowers revenue in the period the books record it, and so that period's profit and participation; a closed period is never reopened (capability contract, guarantee 10; third open register, P-20) | no | With the advice on the financial effect, when the team asks |
 
 ## Required
 
@@ -73,7 +74,7 @@ Kind of interface: a **service the team requests**. It is never a routine approv
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Team pricing limit | Business Support | Credits and refunds fall under it. The Management and Product Team glossaries hold the same term |
+| Team pricing limit | Business Support | Credits and refunds fall under it. The Management and Product Team glossaries hold the same term. For a credit or refund: up to one month's fees under a dollar cap set at the first operating budget, measured on the customer's 12-month total of discretionary credits and refunds (third open register, P-31, P-64); not yet published |
 | Product results | Business Support | |
 | Advice (as opposed to approval) | Business Support | Governs the whole link |
 | Service credit; Refund | none | Used in the domain maps and both context maps; in no glossary. Proposed in this run's notes |

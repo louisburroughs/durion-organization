@@ -28,6 +28,7 @@ sources:
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)"
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)"
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040, A1, tech3-016)
 ---
 
 # The tooling for a mandatory change: cross-domain contract
@@ -87,7 +88,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | Tooling is asked for a change that has not been declared mandatory | `tech.not-ready.mandatory-change-not-declared` | Declares the change first, or does not treat it as mandatory |
 | Tooling is asked before it has been approved | `tech.not-ready.mandatory-change-tooling-not-approved` | Waits for the approved tooling |
 | Tooling is asked for a change for which none is recorded | `tech.not-found.mandatory-change-tooling-not-found` | Checks which change is meant |
-| The tooling cannot be ready by the fixed date | `tech.not-ready.mandatory-change-tooling-late` | Has been told on this row, as for a late method (open register, tech-078; needs agreement from `mgmt-shared-operations`); decides what gives way |
+| The tooling cannot be ready by the fixed date | `tech.not-ready.mandatory-change-tooling-late` | Has been told from CI/CD practices & pipeline tooling on the separate two-way late-notice row, which brings what gives way back (open register, tech-078; third open register, mgmt3-040 option B and A1); decides what gives way by Management Team consensus (C-16) |
 | The Technical Team is asked to make the change in a product or to cover a team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Arranges cover in the Management Team; the Product Team makes the change |
 
 ## Links
@@ -103,3 +104,4 @@ This is a **service** from the Technical Team to the Management Team, not an app
 2. How the declared change and its fixed date reach CI/CD practices & pipeline tooling: this row is one-way into the Management Team and no row runs back.
 3. *Closed* (Delivery Practices & Tooling 4): the Product Teams receive the tooling directly on the row "pipeline tooling, CI checks" into DevOps.
 4. Whether the tooling serves every team or every Product Team only.
+5. The late-tooling notice and what gives way travel on a separate two-way row that starts in CI/CD practices & pipeline tooling at both ends (third open register, mgmt3-040 option B, A1, tech3-016); no cross-domain contract or event realizes that row yet, and this contract does not stand in for it.

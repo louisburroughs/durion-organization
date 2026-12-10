@@ -12,12 +12,14 @@
 #          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team", stage 4);
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11, 14 and 15);
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-039; R-36, pt3-076; P-54, pt3-059)
 # The rebuild scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of
 #          the capability names a transfer and cover, not a rebuild (capability entry, open question 1).
-# Not specified because undecided: which role holds the confirmation that receivers are ready (a role question); whether customer contracts, vendor arrangements,
-#          budget and profit participation pass by this capability; how long the on-call and access overlap lasts; the
-#          hand-back from cover; a handover to a buyer outside Durion; what personal data may pass.
+# Collision to confirm: R-36 (The Board's choice) puts the readiness confirmation with the Portfolio steward, a Product
+#          portfolio management role; pt-059 had said Product portfolio management does not confirm readiness. R-36 is applied.
+# Not specified because undecided: whether the receivers must agree; whether customer contracts, vendor arrangements,
+#          budget and profit participation pass by this capability; which role in the cover hands back; what personal data may pass.
 Feature: Product handover
   Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a
   transfer, or to whoever the Management Team arranges as cover when the team cannot run its product.
@@ -61,13 +63,12 @@ Feature: Product handover
     Then the handover is confirmed
     And if any of the four is missing, the handover is not confirmed
 
-  # Open register, pt-059. Which role holds the confirmation stays a parked role question (R).
-  Scenario: Product handover records the confirmation and Product portfolio management records only the completed transfer
+  # Open register, pt-059; third open register R-36 (pt3-076, The Board's choice): the Portfolio steward confirms.
+  Scenario: Product handover records the confirmation, which the Portfolio steward gives
     Given the Management Team has decided to transfer the product to a receiving team
-    When a person confirms in Product handover that the receivers are ready on the four conditions
+    When the Portfolio steward confirms in Product handover that the receivers are ready on the four conditions
     Then Product handover records the confirmation
-    And Product portfolio management records only that the transfer is complete, at stage 7 of the product transfer journey
-    And Product portfolio management does not confirm that the receivers are ready
+    And Product portfolio management records that the transfer is complete, at stage 7 of the product transfer journey
 
   Scenario: On-call and access overlap during a transfer
     Given the Management Team has decided to transfer the product to a receiving team
@@ -75,6 +76,27 @@ Feature: Product handover
     Then both teams hold on-call duty and production access for an overlap
     And Identity & access management grants the receivers' access and revokes the handing-over team's under Business Support's policy
     And the whole catalog history passes to the receiving team with its holds
+
+  # Third open register, P-54 (pt3-059), 10 December 2026.
+  Scenario: The overlap ends after one rotation and at most 30 days
+    Given a transfer's handover has been confirmed
+    When the receiving team has carried one full on-call rotation alone without calling the handing-over team, or 30 days have passed since the confirmation, whichever comes first
+    Then the overlap ends
+    And the handing-over team's access is removed by Identity & access management
+
+  # Third open register, pt3-039, 10 December 2026.
+  Scenario: The hand-back from cover is recorded
+    Given a product handed to cover comes back to a team
+    When the cover hands back what changed while it ran the product
+    Then the receiving team's Continuity steward records the hand-back in Product handover
+
+  # Third open register, pt3-039, 10 December 2026.
+  Scenario: A sale to a buyer outside Durion passes only what the transaction contracts list
+    Given the Management Team has decided a sale of the product and the transaction contracts are signed
+    When the product is handed over to the buyer
+    Then only what the signed transaction contracts and the approved IP assignment list passes
+    And personal data passes only as those contracts and Business Support's privacy policy allow
+    And Product handover chooses no buyer, assigns no intellectual property and signs nothing
 
   Scenario: A team with no remaining members is spoken for in the handover
     Given the Management Team has arranged cover for a product whose team has no remaining members

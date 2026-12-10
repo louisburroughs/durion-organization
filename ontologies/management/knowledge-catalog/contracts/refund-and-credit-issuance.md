@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-047, pt3-025, P-31, P-64, R-31)
 ---
 
 # Refund and credit issuance: capability contract
@@ -113,7 +114,7 @@ The capability that makes precondition 1 true, the Product Team's *Service credi
 
 ## Open questions
 
-1. A credit or refund above the team pricing limit, and whether issuance checks the limit (entry, open question 1). Guarantee 4 says the decision is not weighed; a check against a published limit might still be wanted and no source says.
+1. *Settled* (Q-093; third open register, mgmt3-047, 10 December 2026): above the team pricing limit, a credit or refund is issued only with Governance's recorded exception, which comes with the team's decision (precondition 5, guarantee 8); without it, `pt.not-ready.above-limit-item-not-decided`. `mgmt.undecided.credit-or-refund-above-pricing-limit` is narrowed to "the limit has no value". The Board set the value in P-31 (credit or refund up to one month's fees, draft; P-64 measures it as a 12-month total per customer); once Governance writes it into the limit, the narrowed code can retire. Who decides above the limit is the CEO, the Corporate secretary recording the exception (R-31); that is Governance's side.
 2. Settled: who decides the final credits or refunds at a wind-down (Finance & Investor Relations 7; guarantee 6). Not settled: how a decision reaches here from Product portfolio management, which has no context-map row to Revenue collection & billing operations, and what refund "by rule" computes for part of a period.
 3. What the decided credit or refund carries (entry, open question 3).
 4. A refund the provider does not confirm, or that fails or is returned (entry, open question 4).

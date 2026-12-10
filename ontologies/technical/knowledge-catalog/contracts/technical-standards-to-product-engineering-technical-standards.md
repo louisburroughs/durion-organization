@@ -11,7 +11,7 @@ context_map_link:
   carries: "technical standards"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technical-standards, pt:subdomain/product-engineering, tech:capability/standards-publication-and-guidance]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-032, tech3-047)"]
 ---
 
 # Technical standards to Product engineering, technical standards: cross-domain contract
@@ -36,13 +36,17 @@ Source capability: `tech:capability/standards-publication-and-guidance`. Receivi
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with and the testable checks (steward survey, Architecture & Standards 5) | no | Once Standards has approved and published the standard (capability contract, precondition 1 and guarantee 1) |
-| A proposal marked as advice | A proposed standard Standards has not decided, shown as advice that binds nobody; marked "returned", with the reason, when Standards has returned it (Architecture & Standards 5) | no | When a proposal is shown to teams. Open: when (capability contract, precondition 2) |
+| A proposal marked as advice | A proposed standard Standards has not decided, shown as advice that binds nobody; marked "returned", with the reason, when Standards has returned it (Architecture & Standards 5) | no | From the proposal's submission to Standards until Standards decides (capability contract, precondition 2; third open register, tech3-047) |
 
 The approved text is not exposed here: Standards publishes it, on its own row (Architecture & Standards 5).
 
 ## Required
 
 Nothing for guidance or advice: the team does not need to ask to receive them. A team's question on meeting a standard has no row into Technical standards (Open questions 3).
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| A request for a standard, a revision or a retirement | That the Product Team asks for one, and why, into the one intake in Technical standards (`tech:operation/standards-proposal-drafting/record-standard-request`). A request channel, never an approval gate | no | When the team asks (third open register, tech3-032: this row is widened to two-way to carry it; the cartographer draws the wording on both maps) |
 
 ## Permitted interactions
 
@@ -51,7 +55,7 @@ Kind of interface: help with a published constraint, open to every Product Team 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Technical standards | Publish guidance to meet an approved standard; show a proposal marked as advice | Show a proposal as binding; add a requirement the approved standard does not hold; approve, refuse or gate a team's choice; decide an exception |
-| Product engineering | Use the guidance and the advice as it chooses; work within the approved standards; ask Standards for an exception on the separate link | Treat a proposal or guidance as binding beyond the approved standard (Technical context map, "Proposals that aren't approved stay advice") |
+| Product engineering | Use the guidance and the advice as it chooses; work within the approved standards; ask Standards for an exception on the separate link; ask Technical standards for a standard, a revision or a retirement (tech3-032) | Treat a proposal or guidance as binding beyond the approved standard (Technical context map, "Proposals that aren't approved stay advice") |
 
 ## Shared meaning
 

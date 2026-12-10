@@ -32,14 +32,16 @@ operations:
     when_to_use: >-
       Use it when a Product Team has asked what a service credit or refund does financially
       and has stated the credit or refund. It gives the effect on the team's revenue and
-      product P&L as advice. What it issues is advice, never a credit or a refund.
+      product P&L as advice, and the effect on profit participation through the P&L: lower
+      revenue in the period the books record it, so lower profit and participation for that
+      period, with no closed period reopened (third open register, P-20). What it issues is
+      advice, never a credit, a refund or a participation figure.
     when_not_to_use: >-
       Do not use it when the team has not asked. It never decides, approves or refuses a
       credit or refund; that is the team's, in Customer success & accounts. It never issues
       one or records one in the books; that is Revenue collection & billing operations. For
       what the contract obliges, use Contract obligation advice. Where there are no product
-      results, give partial advice naming the missing inputs; where the effect on profit
-      participation is asked for, stop and raise the question.
+      results, give partial advice naming the missing inputs.
     inputs:
       - fact: "Request for advice: that a team asks for advice on the financial effect of a service credit or refund"
         from: "pt:subdomain/customer-success-accounts"
@@ -59,8 +61,13 @@ operations:
       - fact: "The team pricing limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
-        required: open
-        note: "The limit has no value, and what it measures for a credit or refund is not recorded (contract open question 5)."
+        required: conditional
+        note: "When the team asks whether the credit or refund is within the limit. Values decided (third open register, P-31): up to one month's fees, under a dollar cap set at the first operating budget; not yet published (contract open question 5)."
+      - fact: "The customer's other discretionary credits and refunds in the last 12 months"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "The measure against the limit is the amount plus these, leaving out credits promised in the signed contract (P-64). Where the history comes from (the team's request, or Revenue collection & billing operations) is open (contract open question 5)."
       - fact: "The team's budget"
         from: "open"
         personal_data: false
@@ -70,24 +77,20 @@ operations:
       - fact: "Advice on the financial effect: what the service credit or refund does to the team's revenue and product P&L"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
-      - fact: "Advice on the effect on profit participation (open: no rule says how a credit or refund enters the amount)"
+      - fact: "Advice on the effect on profit participation: lower revenue in the period the books record the credit or refund, so lower profit and participation for that period; no closed period reopened (P-20)"
         to: "pt:subdomain/customer-success-accounts"
-        personal_data: false
-      - fact: "The effect, for product results and profit participation (open: how it is shown is not recorded)"
-        to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
       - "bss.not-ready.credit-or-refund-not-stated"
       - "bss.declined.financial-effect-advice-decides-nothing"
       - "bss.not-permitted.credit-or-refund-issued-through-central-billing"
       - "bss.declined.contract-obligation-advised-in-contract-support"
       - "bss.undecided.delegated-limit-values"
-      - "bss.undecided.credit-and-refund-effect-on-profit-participation"
     permission: "bss:permission/credit-and-refund-advice/issue-financial-effect-advice"
     callers:
       roles:
