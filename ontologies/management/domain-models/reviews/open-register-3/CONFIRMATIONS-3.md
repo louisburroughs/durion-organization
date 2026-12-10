@@ -1,0 +1,25 @@
+---
+id: mgmt:review/open-register-3-confirmations
+status: draft
+owner: Management Team (Strategy & Governance, Governance)
+sources: [LEFT-OPEN-3.md]
+---
+
+# The Board's answers to the third register's points to confirm
+
+The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) Part 1 on 10 December 2026, one form at a time. Each answer is The Board's decision.
+
+| Point | Question | The Board's answer |
+|---|---|---|
+| K-01 | What "mediation" in E-0 means | (a) Facilitation: a Coaching & Advice member, outside the debate, helps the team reach consensus; Business Support carries no messages between sides (recommended). |
+| K-02 | Business Support's own Consensus facilitator (E-3) | (a) Business Support's consensus steward (R-12, rotating) sends the matter and records the decision (recommended). |
+| K-03 | E-2 against reserved matters | The Board's own answer: "In cases where a decision belongs to a team and they cannot reach consensus and the matter has gone to arbitration and also failed to reach consensus, only then is the management teams decision binding (with the exception of hiring decisions where management will give input and send it back to the team)." So the Management Team's decision binds only on a decision that belongs to a team, after the team and Business Support's facilitation have both failed to reach consensus; on hiring it is input and the matter goes back to the team. A matter that does not belong to a team (a reserved matter) is not decided this way. Replaces Strategy & Governance 6 for team decisions. |
+| K-04 | A hiring decision still without consensus after the Management Team's input | (a) No vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need (recommended). |
+| K-05 | A binding decision and a member's TMLU | (a) No: a Management decision cannot stand in for a member's own agreement to a TMLU; the TMLU is not agreed until the member agrees (recommended). |
+| K-06 | A binding decision on the profit-share allocation | (a) The Management Team decides only when the team and facilitation cannot agree; an allocation the team agrees needs no outside approval (recommended). |
+| K-07 | Who records a referral to The Board on the Management side | (a) The Management Team's Consensus facilitator (recommended). |
+| K-08 | R-16 against mgmt-081 | (a) R-16 stands: the owning function's role approves payroll, finance or billing access changes; Identity & access management still checks and grants them as a separate step (recommended). |
+| K-09 | R-17 safeguards | (a) Reads only for the team's work, every read logged, no AI agent reads, no copies (recommended). |
+| K-10 | R-13 against Finance & Investor Relations 4 and 9 | (a) R-13 replaces them on releasing the payment run; the bank mandate stays as set (recommended). |
+| K-11 | R-27 against Risk & Compliance 10 and mgmt2-034 | (a) Both: Compliance requests a hold; on finance records the R-27 roles place it (recommended). |
+| K-12 | R-03 against Finance & Investor Relations 2 | (a) Read together: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support (recommended). |
