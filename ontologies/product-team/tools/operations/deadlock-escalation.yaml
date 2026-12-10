@@ -183,7 +183,66 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7). Settled: on any matter the outcome is direction that returns it to the team, binding only on a reserved matter (Strategy & Governance 6; open register 2, pt2-039); a team that still cannot agree after the return sends it to The Board with each member's position (tech-066), and no operation here records that hand-over yet."
+    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7). Settled: on any matter the outcome is direction that returns it to the team, binding only on a reserved matter (Strategy & Governance 6; open register 2, pt2-039); a team that still cannot agree after the return sends it to the board through Governance (hand-over-unresolved-matter), and the board's answer binds the team (C-02). The answer is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
+
+  # Proposal of pt-management (Q-087, consent round 2), confirmed by The Board 10 December 2026 (C-06, item 2).
+  - id: "pt:operation/deadlock-escalation/hand-over-unresolved-matter"
+    purpose: "Send to Governance a matter the team still cannot agree after an escalation's outcome has returned it, with each member's position, for Governance to put to the board."
+    kind: command
+    when_to_use: >-
+      Use it when an escalation's outcome has returned a matter to the team as direction, the outcome is
+      recorded, and the team has sought consensus on it again and still not reached it. The team's step is only
+      the sending to Governance; putting the matter to the board is Governance's step (second-register
+      confirmation 6; Q-087). The status quo stands meanwhile.
+    when_not_to_use: >-
+      Never before an escalation has returned the matter and its outcome is recorded, and never as a second
+      escalation. It decides nothing for the team and records no position on a member's behalf: each member
+      states their own. It records nothing of the board's answer (record-escalation-outcome does). Business
+      Support's consensus facilitation may still be offered again. Never by an AI agent.
+    inputs:
+      - fact: "The matter the escalation returned to the team, still undecided"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "The escalation outcome already recorded, as direction to the team"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Recorded by record-escalation-outcome."
+      - fact: "That the team has sought consensus on the matter again and still not reached it"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "From Consensus decision-making (pt.declined.consensus-not-reached)."
+      - fact: "Each member's position on the matter"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Each member states their own position; the graph has no role for a team member as such."
+    outputs:
+      - fact: "The matter, with each member's position, for the board"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "Status quo stands, matter with the board through Governance"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [2, 9]
+    errors:
+      - "pt.not-found.no-escalated-issue"
+      - "pt.not-ready.consensus-not-sought"
+      - "pt.undecided.escalation-content"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "pt:permission/deadlock-escalation/hand-over-unresolved-matter"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What the matter holds beyond each member's position is open (contract open questions 5 and 12). The callers are candidate roles; which role sends the matter is a role question (Management domain map open question 13). The cross-domain contract was written in the second confirmation cycle for row 284 (pt-management notes)."
 
   - id: "pt:operation/deadlock-escalation/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
@@ -226,11 +285,18 @@ events:
     cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
     counterpart: "mgmt:subdomain/governance"
     operation: "pt:operation/deadlock-escalation/hand-over-escalation"
+  - id: "pt:event/deadlock-escalation/unresolved-matter-handed-over"
+    direction: emits
+    fact: "A matter the team still cannot agree after an escalation's outcome has returned it, with each member's position, for the board"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-matters-for-the-board"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/deadlock-escalation/hand-over-unresolved-matter"
 
 open_questions:
   - "The outcome coming back is named as an input fact of record-escalation-outcome, not as a consumed event; the emitting side is Governance (mgmt:capability/escalated-deadlock-resolution)."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: the request goes through pt:capability/facilitation-and-mediation-requests (steward survey, Management 11); that facilitation was tried is an input fact, carried on the row 'Requests for consensus facilitation on any matter ...'."
   - "Any member may decide to escalate (Strategy & Governance 7), but the graph has no role id for a team member as such; the callers are the candidate Consensus facilitator and Team governance liaison roles only."
-  - "No operation records a matter sent to The Board with each member's position after an escalation has returned it (tech-066); the route is through Governance, which puts the matter to the board (second-register confirmation 6). No decision names an operation for it on the Product Team side (notes file, open points)."
+  - "Settled (Q-087; C-06, 10 December 2026): hand-over-unresolved-matter sends a matter the team still cannot agree after an escalation's return to Governance, which puts it to the board (mgmt:operation/board-reporting/propose-board-pack); the board's answer comes back through Governance and is recorded by record-escalation-outcome, and it binds the team (Q-086; C-02)."
   - "Whether the event carries personal data depends on what an escalation holds, which is open (contract open question 5); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 7)."

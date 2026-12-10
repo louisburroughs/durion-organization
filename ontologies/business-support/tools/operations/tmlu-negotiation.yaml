@@ -225,6 +225,6 @@ events: []
 
 open_questions:
   - "No event is written and no operation asks TMLU facilitation for facilitation: no context-map row or cross-domain contract links the Business Support Team's own Responsibilities & TMLUs with TMLU facilitation (contract open question 3)."
-  - "No operation reads the TMLU procedures: they are not in a catalog and no context-map row brings them to Responsibilities & TMLUs (contract open question 4)."
+  - "record-negotiation-opened reads the TMLU procedures (Q-051 option B: the one Governance event tmlu-procedures-in-force gets this second consumer). The events entry (direction consumes, counterpart mgmt:subdomain/governance, operation record-negotiation-opened) is written once Governance's cross-domain contract for Responsibilities & TMLUs exists; then bss.undecided.own-tmlu-procedures-not-available is reviewed for retirement (contract open question 4)."
   - "No operation receives a transferred member or the Technical Team's hand-over: no context-map row carries either to the Business Support Team (contract open question 7)."
   - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

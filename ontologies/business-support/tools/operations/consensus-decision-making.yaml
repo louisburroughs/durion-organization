@@ -62,6 +62,11 @@ operations:
         personal_data: true
         required: conditional
         note: "At stage 6 of the hiring journey. Held in the team's own records, in Membership & hiring."
+      - fact: "The code of conduct and the conflict-of-interest rule in force"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Consumes mgmt:event/code-of-conduct-stewardship/code-in-force-for-business-support and mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-business-support (open register 2 confirm-apply, Q-051 common ground 1). Open: their content is not in a catalog and how a personal stake changes a decision is not recorded (contract open question 3)."
     outputs:
       - fact: "A question the team must decide collectively"
         to: "bss:role/bss-consensus-steward"

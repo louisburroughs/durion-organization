@@ -3,11 +3,12 @@
 # Written from tech:catalog/contract/migration-method-development, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: mgmt:journey/mandatory-cross-team-change, stage 3, and the capability contract only.
+# Scope: the capability contract only (first written for mgmt:journey/mandatory-cross-team-change,
+# which no longer uses this capability: Q-126, J5, confirmed by The Board on 10 December 2026).
 # Kept visible: no operation here does work in a product, runs anything in production, sets a date,
-# selects a vendor, supplies tooling, recommends a method or requires a team to follow it. Supplying the
-# method of a declared mandatory change to Shared services management is Cross-team migration method's
-# operation, not one of these. An AI agent helps only in a session a person is driving.
+# selects a vendor, supplies tooling, recommends a method or requires a team to follow it. Drafting and
+# supplying the method of a declared mandatory change is Cross-team migration method's, not one of these
+# (contract guarantee 6). An AI agent helps only in a session a person is driving.
 
 id: "tech:tools/operations/migration-method-development"
 status: draft
@@ -32,19 +33,15 @@ operations:
       being outgrown, or a gap in portability methods is found. An AI agent may help analyse and draft in
       a session the Portability method steward is driving.
     when_not_to_use: >-
-      A draft is not a migration method. Do not use it to draft the method of a declared mandatory change
-      while it is open which capability does that, and never to carry out a transfer in a product.
+      A draft is not a migration method. Do not use it to draft the method of a declared mandatory change:
+      Cross-team migration method drafts and supplies that one. Never use it to carry out a transfer in a
+      product.
     inputs:
       - fact: "The portability need"
         from: "tech:subdomain/packaging-dissemination"
         personal_data: false
         required: always
         note: "Also from Technology transfer support in the same subdomain. Open: needs from Model provider watch and Recommended component watch have no context-map row (contract open question 4)."
-      - fact: "The declared mandatory change and its fixed date"
-        from: "mgmt:subdomain/shared-services-management"
-        personal_data: false
-        required: open
-        note: "An input fact, never a request to approve. Open: no row carries it to the Technical Team, and whether this capability drafts the method for it (contract open questions 1 and 4)."
       - fact: "Experimental evidence on transfer approaches"
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false

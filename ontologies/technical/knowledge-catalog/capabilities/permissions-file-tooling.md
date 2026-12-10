@@ -13,6 +13,9 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/openapi-specification-generation
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Permissions file tooling

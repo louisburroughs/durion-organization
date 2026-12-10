@@ -82,7 +82,6 @@ operations:
       - "mgmt.not-found.vendor-not-managed"
       - "mgmt.not-permitted.personal-data-in-vendor-management"
       - "mgmt.undecided.vendor-matter-about-a-person"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
     permission: "mgmt:permission/corporate-vendor-management/record-vendor-experience"
     callers:
       roles:

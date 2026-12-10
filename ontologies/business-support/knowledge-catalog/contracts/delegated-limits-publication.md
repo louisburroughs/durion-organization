@@ -31,7 +31,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The limit as set | A limit for outside buying, delegated contract signature or team pricing, as the Management Team set it | Governance, Management Team (`mgmt:capability/delegated-limit-setting`; context-map row "limits: outside buying, signature, pricing") | no | always, to publish. Open: no limit has a value |
+| The limit as set | A limit for outside buying, delegated contract signature or team pricing, as the Management Team set it | Governance, Management Team (`mgmt:capability/delegated-limit-setting`; context-map row "limits: outside buying, signature, pricing"); arrives as `mgmt:event/delegated-limit-setting/limits-set` on `mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits` (Q-051 (4)) | no | always, to publish. Open: no limit has a value |
 | Explanatory wording | Words that explain a limit to those who rely on it | Open: the graph says "a person checks explanatory wording"; no source says who writes or checks it (open question 3) | no | Open |
 | A wish to read a published limit | That a role checking a contract, a purchase or a price wants the limit. An input fact, not a request Business Support approves | In this journey: Delegated contract signatory (`bss:role/delegated-contract-signatory`) and Contract counsel (`bss:role/contract-counsel`), Contract support | no | when a limit is read |
 
@@ -44,7 +44,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 ## Preconditions
 
 1. The Management Team has set the limit to be published (`mgmt:capability/delegated-limit-setting`; policy, point 1; specification, first scenario). Open: no limit has a value.
-2. The limit as set has reached Service catalog & service levels (context-map row "limits: outside buying, signature, pricing | Into Business Support"). No cross-domain contract realizes the row yet (open question 2).
+2. The limit as set has reached Service catalog & service levels (context-map row "limits: outside buying, signature, pricing | Into Business Support"), as the event `limits-set` under `mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits` (Q-051 (4); open question 2, closed).
 3. A limit has been published before it is read (specification, second scenario).
 
 ## Guarantees
@@ -100,7 +100,7 @@ No edge to Contract signature routing (`pt:capability/contract-signature-routing
 - Specification: [`../specifications/delegated-limits-publication.feature`](../specifications/delegated-limits-publication.feature)
 - Rules: [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md), [`../policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)
 - Decisions: Business Support domain map, Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" and "Is there a separate delegated limit for service credits and refunds?"; Scope decisions, "Contract signature" and "Buying services from outside".
-- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft), which lists the published limits as exposed to a Product Team. None exists for the row from Governance, which the Management Team owns.
+- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft), which lists the published limits as exposed to a Product Team. For the row from Governance, which the Management Team owns: [`mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits`](../../../management/knowledge-catalog/contracts/governance-to-service-catalog-service-levels-delegated-limits.md) (Management side; its event `limits-set` is consumed by `publish-limits`, Q-051 (4)).
 
 ## Open questions
 

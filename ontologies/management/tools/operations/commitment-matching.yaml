@@ -68,7 +68,6 @@ operations:
       - "mgmt.declined.commitment-matching-allocates-no-responsibility"
       - "mgmt.undecided.matching-and-plan-approval-order"
       - "mgmt.undecided.overcommitment-measure"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/commitment-matching/propose-commitment-match"
     callers:
       roles:

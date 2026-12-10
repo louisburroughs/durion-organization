@@ -64,3 +64,11 @@ Feature: Corrective outcome decisions
     And Human Resources does not re-investigate the same facts
     And Human Resources does not instruct or join the outside investigator
     And the outside investigator decides nothing about employment
+
+  # Confirmation 20; Q-025 (second confirmation cycle, 10 December 2026)
+  Scenario: Findings of the main-branch fraud investigation are acted on without re-investigating
+    Given an investigation of suspected fraud in which nobody in Accounting & financial reporting is implicated has closed
+    And Accounting & financial reporting has passed the findings that concern an employee to Employment & separation
+    When the conduct outcome is decided
+    Then Employment & separation decides an outcome short of termination on those findings, or refers the case to the Management Team's reserved termination decision
+    And Human Resources does not re-investigate the same facts

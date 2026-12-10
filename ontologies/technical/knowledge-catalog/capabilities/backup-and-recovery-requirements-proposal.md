@@ -73,7 +73,7 @@ Not settled; each is an open question:
 
 - What "a form each Product Team can test against" requires (Open questions 1).
 - How the corporate continuity plan reaches the draft (Open questions 2).
-- What the requirements hold, and consultation before submission (Open questions 4 and 5).
+- What the requirements hold (Open questions 4). Consultation before submission is settled: it sits in Standards proposal drafting (Open questions 5).
 
 ## Rules it depends on
 
@@ -105,6 +105,6 @@ None. Requirements describe how products are backed up and recovered; they name 
 2. **The corporate continuity plan.** The Product Team journey drafts the requirements "beside the corporate continuity plan", but no context-map row carries the plan from Enterprise risk to Technical standards (`mgmt.undecided.continuity-input-link-not-agreed` covers the other direction). Needs agreement from `mgmt-risk-compliance`.
 3. **Which specialist subdomain drafts, and reliability practice.** Decided (tech-042, 9 December 2026): Reliability & observability practices drafts the backup and recovery requirements, through `tech:capability/backup-and-recovery-practice`; this capability only submits them. A Technical-internal context-map row from Reliability & observability practices to Technical standards carries the draft. Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards. Carried as a merge (open register 2, tech2-030): this capability's own drafting operation is removed; `tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements` is the only drafting and takes the patterns, the security and privacy policies and the requirements in force as inputs, and this capability's approve operation reads the draft from Reliability & observability practices after Business Support's review.
 4. **What the requirements hold.** Nothing is recorded ("Approved backup and recovery requirements", Product Team glossary: "Their content is not written").
-5. **Consultation before submission** of the Product Teams is not decided.
+5. **Consultation before submission.** Settled (Q-004, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the hearing of the Product Teams the requirements would bind sits in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034). `tech.undecided.standards-consultation-before-submission` is removed here with no replacement.
 6. **Which Management capability decides.** Decided in principle: Standards decides every kind in its one approval capability (steward survey, Architecture & Standards 4). The graph still has Backup and recovery requirements approval at stage 2 and Technical standards approval at stage 4 of `mgmt:journey/technical-standard-approval`; which node remains is for `mgmt-shared-operations`.
 7. **Role question, parked:** who holds the Standards proposer role is for the Management domain map's open questions.

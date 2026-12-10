@@ -185,7 +185,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No operation selects a firm, agrees its engagement or tests its fee: who buys outside legal services, from which budget and against which limit is not decided (contract open question 2)."
+  - "No operation selects a firm, agrees its engagement or tests its fee, by design: Business Support buys outside counsel from its own team budget through the purchase stage (sourcing advice on request, contract drafting, signature routing), before this capability briefs the firm (Q-105). Which role buys is role question bss-014."
   - "The external-party rows for external law firms have no contract, and no cross-domain contract carries the chosen remedy from Team Management, so no event is defined."
   - "Whether an external law firm is the third-party expert service is open; if it is, the hand-over operations of the other Legal capabilities and this one describe the same link."
   - "Facts are marked personal data because a brief may identify a person; to be reviewed by Data Management & Security."

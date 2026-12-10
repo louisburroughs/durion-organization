@@ -8,7 +8,10 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065; Board answer 10),
-#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036, Q-050),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-051)
 # rules: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance,
 #        pt:catalog/policy/team-keeps-its-own-tmlu-records
 # Not covered, because undecided: the content of the procedures beyond the interim points; a case that does not

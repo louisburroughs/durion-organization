@@ -53,7 +53,7 @@ Vendor management advice (Business Support Team, Procurement Advisory) owns the 
 | --- | --- | --- | --- |
 | Supplier-risk guidance | Advice on the supplier risk of a vendor the team contracts with itself, approved by the Vendor relationship advisor before the team receives it (`vendor-dependency-advice` contract, guarantees 2 and 9) | no. Whether a vendor can be one person is not recorded (Open question 4) | When the team has asked and stated which vendor it asks about (`vendor-dependency-advice` contract, preconditions 1 and 2) |
 | Supplier-risk checklist | A checklist the team may use to make its own supplier-risk result (`vendor-dependency-advice` contract, guarantee 9) | no | Open: whether it is published for self-service or given with each request is not recorded (Open question 3) |
-| The security part of the guidance | An explanation of the published vendor security requirements that apply to the vendor, and, where the team asks for a check, the approved result of the check against them (`vendor-security-requirements-guidance` contract) | no (subject to that contract's open question on a vendor's evidence) | An explanation when asked; a check result only once a role has approved it (that entry, "How it is done") |
+| The security part of the guidance | An explanation of the published vendor security requirements that apply to the vendor, which evidence they ask for, and, once Security policy & risk has signed off a check result, an explanation of it (`vendor-security-requirements-guidance` contract, guarantees 1, 3 and 4). The check itself, the vendor's evidence and the signed-off result travel on the two-way row Purchasing & outside services to Security policy & risk, not on this row (second confirmation cycle, Q-100 option (a); C-27 A) | no (subject to that contract's open question on a vendor's evidence) | An explanation when asked; a result is explained only once signed off in Security policy & risk |
 
 ## Required
 
@@ -62,7 +62,6 @@ Vendor management advice (Business Support Team, Procurement Advisory) owns the 
 | A request for the guidance | That the team wants it | no | Only when the team wants the guidance; nothing requires a team to ask |
 | The vendor and the contract | Which team vendor it is, as the team states it | no (subject to Open question 4) | Always, for the guidance |
 | That the vendor is the team's own | That the vendor is not one every product depends on, whose supplier risk sits in Procurement (Management Team) | no | Always. How it is known is open (`vendor-dependency-advice` contract, open question 5) |
-| The vendor's evidence | What the vendor provides against the security requirements | Open (that contract) | Only for a security check |
 
 ## Permitted interactions
 
@@ -71,7 +70,7 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Purchasing & outside services (Product Team) | Ask for the guidance and the checklist, or not; make and keep its own supplier-risk result; contract with its own vendors within its limits, whatever the guidance says | Go beyond the limits the Management Team sets on the strength of the guidance; treat the guidance as a waiver of a published security or privacy requirement |
-| Vendor management advice | Give supplier-risk guidance and the checklist as advice; explain the published vendor security requirements and give an approved check result | Make, approve or refuse the team's supplier-risk result; approve or refuse the vendor or the contract; set, change or waive a security requirement; charge the team for the guidance |
+| Vendor management advice | Give supplier-risk guidance and the checklist as advice; explain the published vendor security requirements, which evidence they ask for, and a check result signed off in Security policy & risk | Make, approve or refuse the team's supplier-risk result; make, approve, decline or relay a vendor check result (Q-100); approve or refuse the vendor or the contract; set, change or waive a security requirement; charge the team for the guidance |
 
 ## Shared meaning
 

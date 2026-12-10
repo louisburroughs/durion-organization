@@ -34,7 +34,7 @@ operations:
       Do not use it to fill a gap in the rules: a case no rule covers is not calculated and
       stops with the undecided error. Do not use it for a product that has no profit, such as
       one still running on a funding envelope: no figure is given until there is profit. Do
-      not use it on a period that is not closed. It never allocates a team's share, pays
+      not use it on a period that is not closed, or on the interim cost allocation method. It never allocates a team's share, pays
       anything or records anything in the books, and it does not explain a figure to a team.
     inputs:
       - fact: "The profit participation rules in force, with the period from which each applies"
@@ -81,6 +81,7 @@ operations:
       - "mgmt.undecided.profit-definitions-not-set"
       - "bss.undecided.profit-rule-does-not-cover-case"
       - "bss.not-found.no-p-l-view-built"
+      - "bss.not-ready.cost-allocation-method-not-in-force"
     permission: "bss:permission/profit-participation-calculation/propose-profit-participation"
     callers:
       roles:
@@ -303,5 +304,5 @@ open_questions:
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."
   - "The profit participation statement is not defined (contract open question 5): the issued fact is named by kind only."
   - "Teams without a product, and the Business Support and Management Teams' own shares (contract open question 7): no operation or event is designed for them. The Technical Team's share is issued on the same event, `profit-participation-issued`, one per team per period, under bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation (second confirmation cycle, Q-054); until the format point (one event naming more than one contract) is settled, the event's fields keep naming the Product Team contract and counterpart."
-  - "A participation that feeds pay is never calculated on the interim cost allocation method (second confirmation cycle, Q-091): once `bss.not-ready.cost-allocation-method-not-in-force` is defined in errors.md, add it to `propose-profit-participation`'s errors."
+  - "A participation that feeds pay is never calculated on the interim cost allocation method (second confirmation cycle, Q-091): `propose-profit-participation` stops with `bss.not-ready.cost-allocation-method-not-in-force` (to be defined in errors.md by the Business Support steward, replacing `bss.undecided.cost-allocation-method-not-defined`)."
   - "The secondary mode (deterministic) would let the calculation run by rule with no approval; nothing decides when it applies, and the reason for the mode says each result is approved before issue."

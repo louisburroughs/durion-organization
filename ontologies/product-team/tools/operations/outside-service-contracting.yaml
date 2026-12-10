@@ -242,7 +242,7 @@ events:
     fact: "Guidance on the criteria and steps for the team's choice of vendor, as advice"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
-    counterpart: "bss:subdomain/sourcing-purchasing"
+    counterpart: "bss:subdomain/vendor-management"
     operation: "pt:operation/outside-service-contracting/request-contract"
 
 open_questions:

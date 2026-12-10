@@ -98,7 +98,7 @@ None. The contract was first written for `mgmt:journey/mandatory-cross-team-chan
 - Specification: [`../specifications/migration-method-development.feature`](../specifications/migration-method-development.feature)
 - Rules: [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md); [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, Decisions from review, "Which Technical Team subdomain supplies the method and tooling ...?" and "Does the Technical Team run a mandatory cross-team change ...?"
-- Cross-domain contracts it relies on: none directly. The method of a declared mandatory change crosses to Shared services management on [`technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change`](technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md), emitted by Cross-team migration method.
+- Cross-domain contracts it relies on: none. The method of a declared mandatory change is drafted and supplied by Cross-team migration method, which crosses to Shared services management on [`technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change`](technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md).
 
 ## Open questions
 

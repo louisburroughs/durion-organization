@@ -58,7 +58,7 @@ operations:
         from: "bss:subdomain/vendor-management"
         personal_data: false
         required: conditional
-        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice."
+        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice. Consumed as bss:event/vendor-dependency-advice/vendor-dependency-advice and, for the exit side only, bss:event/renewal-and-exit-advice/renewal-and-exit-advice (Q-052 and Q-053, second confirmation cycle, 10 December 2026). The renewal side has no consumer until pt.undecided.vendor-renewal-decision-route (a role question) is settled."
       - fact: "That an AI model provider the product depends on changes a model or ends its support"
         from: "pt:subdomain/product-engineering"
         personal_data: false
@@ -216,9 +216,24 @@ operations:
     open: true
     open_note: "Contract open question 4: who outside the team may read the plan or receive supplier risk is not agreed, so only Product Team roles are callers."
 
-events: []
+events:
+  - id: "bss:event/vendor-dependency-advice/vendor-dependency-advice"
+    direction: consumes
+    fact: "Approved advice on a vendor dependency: a fallback source, the return of the team's data and a planned way out (advice only, never a drafted plan)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
+  - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    direction: consumes
+    fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship; consumed here for the exit side only"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
 
 open_questions:
-  - "No event is written: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
+  - "Consumed (Q-052 and Q-053, 10 December 2026): vendor dependency advice and the exit side of renewal and exit advice, both on the conditional input \"Business Support's advice on the vendor\"."
+  - "No event is emitted: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
   - "No operation carries out an exit: who gives notice, ends the contract and sees data returned is for the steward (contract open question 3)."
   - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal; Data Management & Security has not reviewed them."

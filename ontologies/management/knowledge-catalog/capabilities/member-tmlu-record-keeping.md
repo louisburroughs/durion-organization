@@ -63,6 +63,8 @@ Settled by a source:
 - **Nothing is recorded as a member's TMLU before it is agreed** between the member and the team ([Member TMLU agreement](member-tmlu-agreement.md), guarantee 2).
 - **The content stays in the team's own records.** Only a fact about a record leaves it.
 - **Originals for termination cases are kept in Governance** (`mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`, point 4). Decided 10 December 2026 (open register mgmt2-065, amended by Board answer 10): custody of the original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, by the same route as the other teams'; the team keeps a copy and records only the fact of the hand-over. Governance is a subdomain of the Management Team, not a team, so the Management Team keeps both. Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original; the record is never kept by the person it concerns.
+- **The team's copy of a handed-over original** (second confirmation cycle, Q-033, 10 December 2026): kept in the team's own TMLU records, marked as a copy, with the fact and date of the hand-over; never sent elsewhere and never offered in place of the original; a termination case never rests on it. How long it is kept is policy content for Records management & retention.
+- **The start of a termination case** reaches the team as Employment & separation's own notice, after the member has been told and apart from any departure notice; it names no grounds, and Governance sends no routine request (Q-036; The Board, C-01).
 - **An AI agent reads facts only** (open register mgmt2-064, 10 December 2026): that a TMLU exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts (capacity and availability); never the content, only with a person accountable, and only to prepare a disposal list a person approves or a commitment match. Every other operation is closed to AI agents. Mirrors Business Support's decision for its own records (Team Management 8).
 - **Retention and legal holds reach these records and the team carries them out** (Management domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 - **A disposal is approved by a person** before it takes effect (secondary mode).
@@ -94,9 +96,9 @@ A member's TMLU and its earlier versions are personal to the member and confiden
 
 ## Open questions
 
-1. **Ratification.** Whether Management Team members have TMLUs (domain map, open question 2). Everything here waits on it.
-2. **Retention period.** How long a TMLU record is kept and from when the period runs; the retention schedule has no catalog entry.
-3. **Context-map rows.** None carries the retention schedule or a legal hold to Responsibilities & TMLUs, or the TMLU procedures from Governance to it (Member TMLU agreement, open question 4).
+1. *Settled (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026):* Management Team members have TMLUs.
+2. **Retention period.** How long a TMLU record, and the copy of a handed-over original (Q-033), is kept and from when the period runs; the retention schedule has no catalog entry.
+3. **Context-map rows.** None carries the retention schedule or a legal hold to Responsibilities & TMLUs. The row from Governance bringing the TMLU procedures waits for `mgmt-strategy-governance`'s agreement (Q-050; Member TMLU agreement, open question 4); the operations here consume no event.
 4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads the facts of a record only, never its content (Exceptions).
 5. **Who reads.** The member, the affected colleagues and whoever holds the record (as decided for the Technical Team; not recorded for the Management Team).
 6. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* see Exceptions. Still open: who covers the governance role, a role question (domain map, open question 7).

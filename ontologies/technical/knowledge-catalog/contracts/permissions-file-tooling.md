@@ -36,14 +36,14 @@ Promises MCP tool generation a release of the permissions file tooling that says
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A release of the permissions file tooling | The tooling, with what it checks and the file format it expects | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: open, no row (entry, open question 1) | no |
+| A release of the permissions file tooling | The tooling, with what it checks and the file format it expects | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: only on the row "pipeline tooling, CI checks", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline (guarantee 6) | no |
 | Permissions file findings | Each operation with no permission entry, and each entry for no operation | The Product Team using it (Contract and tool curator, Product engineer); they stay with the team | no |
 | Proposed entries | For each operation with no entry, a proposed entry for the team to complete and approve | The Product Team's Contract and tool curator, for Permissions catalog maintenance | no. Open: what an entry holds (entry, open question 3) |
 
 ## Preconditions
 
 1. For a release: the tooling has been developed and tested in a tools-development sandbox (scenario "The permissions file tooling is released only after it is tested in a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
-2. For a team's use: the team has taken a release into its own pipeline. Open: by which row (entry, open question 1).
+2. For a team's use: the team's DevOps has taken a release, received on the row "pipeline tooling, CI checks", into the team's own pipeline (open register 2, Q-126, extending tech2-032).
 3. For a team's use: the product's OpenAPI document is given (scenario "A Product Team finds where its permissions file and its OpenAPI document are out of step"; graph description "alongside the OpenAPI document").
 4. For a proposed entry: the OpenAPI document holds an operation with no entry in the permissions file (scenario "Entries proposed for new operations wait for the team's own approval").
 
@@ -54,6 +54,7 @@ Promises MCP tool generation a release of the permissions file tooling that says
 3. A proposed entry goes to the Contract and tool curator, and no permission is recorded until the team approves it in its own Permissions catalog maintenance (scenario "Entries proposed for new operations wait for the team's own approval"; Product Team graph, candidate mode of `pt:capability/permissions-catalog-maintenance`).
 4. The Technical Team decides no permission and approves or blocks nothing; the team stays accountable for its permissions file (scenario "The tooling decides no permission"; Technical context map, design principle 2).
 5. The same release gives the same findings on unchanged files (scenario "The same files give the same findings"). Rests on the graph's candidate mode.
+6. A release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`); DevOps takes it into the team's pipeline, the findings stay with the team, and no row is drawn from API documentation & contract tooling to a Product Team (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026; no scenario states it).
 
 Not promised, because nothing recorded supports it: that an out-of-step file is rejected in the team's pipeline (entry, open question 4); that the permission mapping is checked against Business Support's security policy (entry, open question 5); that access capabilities or a lexicon are assembled (entry, open question 7).
 
@@ -69,7 +70,6 @@ Codes marked (generation run) are proposed in this run's notes for OpenAPI speci
 | A release is to say what format the MCP generators expect and that format is not agreed | `tech.undecided.permissions-file-format-not-agreed` | No format is stated on an assumption | Stops and raises the open question (entry, open question 2) |
 | An entry is to be proposed with a permission filled in | `tech.undecided.proposed-permission-entry-content` | The entry is proposed without a permission; nothing is recorded | Stops and raises the open question (entry, open question 3) |
 | An out-of-step permissions file is to be rejected | `tech.undecided.out-of-step-permissions-file-rejection` | The findings stand as findings; nothing is rejected on an unratified rule | Stops and raises the open question (entry, open question 4) |
-| The tooling is to reach a Product Team and no context-map row carries it | `tech.undecided.api-contract-tooling-route-to-teams` (generation run) | It stays available to MCP tool generation | Stops and raises the open question (entry, open question 1) |
 | The Technical Team is asked to decide which permission an operation requires, record or approve a team's permissions, run a team's pipeline, or require a team to adopt the tooling | `tech.declined.outside-api-contract-tooling` (generation run) | Nothing of it is done (guarantees 3 and 4) | The team decides and approves its permissions in its own Permissions catalog maintenance |
 
 ## Rules enforced
@@ -94,7 +94,7 @@ The pair with OpenAPI specification generation (`parallel_with`) is reported in 
 - Specification: [`../specifications/permissions-file-tooling.feature`](../specifications/permissions-file-tooling.feature)
 - Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); guide 5 (`guidelines/product-ontology/05-contracts-and-tools.md`)
 - Decisions: Technical domain map, purpose; Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability", "Security, identity & compliance" and "Production operations"
-- Cross-domain contracts it relies on: [`api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml`](api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml.md) (written in this run). To Product Teams and to Business Support: none (entry, open questions 1 and 6).
+- Cross-domain contracts it relies on: [`api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml`](api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml.md) (written in this run). To Product Teams: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md), the only route (guarantee 6); it does not list this tooling yet. To Business Support: none (entry, open question 6).
 
 ## Open questions
 

@@ -45,7 +45,7 @@ Promises Disputes & claims and the corporation that a claim made against the cor
 | The insurer's position, for the defence | Whether the insurer accepts the claim and what it covers or asks for | Disputes and claims coordinator (Disputes & claims; same domain) | no |
 | The coverage in force | As the input | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no |
 | The consent check for an insured claim | What the policy's consent terms require of counsel and of a settlement on this claim | Disputes and claims coordinator (Disputes & claims; same domain), for `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` | no |
-| The conditions insurers require of hires | Insurers' conditions for conditions of employment | Talent acquisition (context-map row "Enterprise risk to Talent acquisition"; `enterprise-risk-to-talent-acquisition-conditions-required`), with the conditions the risk position requires supplied by `mgmt:capability/risk-assessment-and-treatment` | no |
+| The conditions insurers require of hires | Insurers' conditions for conditions of employment | Talent acquisition (context-map row "Enterprise risk to Talent acquisition"; `enterprise-risk-to-talent-acquisition-conditions-required`), each with its source, by `hand-over-condition-required`; the conditions the risk position requires go on the same event from `mgmt:capability/risk-assessment-and-treatment` (second confirmation cycle, Q-031) | no |
 
 ## Preconditions
 
