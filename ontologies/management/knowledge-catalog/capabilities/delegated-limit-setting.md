@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05, P-07, P-31, P-62, P-63, P-64, mgmt3-062)
 ---
 
 # Delegated limit setting

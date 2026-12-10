@@ -124,7 +124,7 @@ operations:
         to: "mgmt:role/employee-relations-investigator"
         personal_data: true
     preconditions: [4]
-    guarantees: [2, 7, 8]
+    guarantees: [2, 7, 8, 13]
     errors:
       - "mgmt.not-ready.complaint-not-received"
       - "mgmt.undecided.complaint-withdrawn"

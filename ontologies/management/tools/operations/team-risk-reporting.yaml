@@ -102,18 +102,17 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. The cycle's length is Enterprise risk's policy content."
+        note: "An input fact, not a request to approve. The cycle is quarterly; the report is due within 15 working days of the quarter's end (third open register P-32; contract guarantee 9)."
     outputs:
       - fact: "A drafted team risk report, awaiting the team's agreement"
         to: "mgmt:role/management-work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4, 5, 8]
+    guarantees: [1, 2, 4, 5, 8, 9, 10]
     errors:
       - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.declined.event-risk-not-carried-in-team-risk-report"
       - "mgmt.undecided.team-risk-not-defined"
-      - "mgmt.undecided.team-risk-reporting-cycle-not-defined"
     permission: "mgmt:permission/team-risk-reporting/propose-team-risk-report"
     callers:
       roles:

@@ -72,7 +72,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 
 ## Error behaviour
 
-`tech.declined.data-not-allowed-in-tools-development-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.declined.data-not-allowed-in-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | A trial is to start before the stage 2 checks and the Agent tooling engineer finds the licence terms unclear (R-52) | `tech.not-ready.trial-awaits-licence-clearance` (widening proposed, third open register) | No trial starts until Contract counsel has answered (guarantee 9) | Sends the terms to Contract counsel (Business Support Legal) and waits |
 | Customer data is to be used in a trial that starts before the stage 2 checks | `tech.declined.customer-data-in-early-trial` | No customer data is used (guarantee 6) | Runs the trial without customer data |
 | A recommendation is to be decided and the stage 2 checks are not all done | `tech.not-ready.recommendation-awaits-stage-two-checks` | No recommendation is decided (guarantee 7) | Waits for the checks |
-| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used in a trial, before or after the checks (P-78) | `tech.declined.data-not-allowed-in-tools-development-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is trialled with it (guarantee 10) | Uses synthetic or made-up data or the Technical Team's own test accounts |
+| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used in a trial, before or after the checks (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is trialled with it (guarantee 10) | Uses synthetic or made-up data or the Technical Team's own test accounts |
 | The reasons for not recommending a candidate are to be published, and no rule says where or by which capability | `tech.undecided.unrecommended-candidate-reasons-publication` | The reasons stay with the evaluation (guarantee 3); nothing is published on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30, mgmt3-014)
 ---
 
 # Team risk reporting: capability contract
@@ -71,7 +72,7 @@ Codes marked (exists) are in the Management Team's [`errors.md`](errors.md); the
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The report is to be sent, or read as reported, and the team has not agreed it | `mgmt.not-ready.team-risk-report-not-agreed` | Nothing is sent (guarantee 1) | Puts the draft to the team; if consensus fails, the Management Team's own route (Business Support's coaching, then the CEO or the CTO) |
+| The report is to be sent, or read as reported, and the team has not agreed it | `mgmt.not-ready.team-risk-report-not-agreed` | Nothing is sent (guarantee 1) | Puts the draft to the team; if consensus fails, the Management Team's own route (Business Support's coaching, then the CEO or the CTO, then The Board) |
 | The report is to be agreed and none has been assembled | `mgmt.not-ready.team-risk-report-not-assembled` | Nothing is agreed or sent | Assembles the report from the inputs |
 | A report is asked about and none exists for that cycle | `mgmt.not-found.team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which cycle is meant |
 | A draft or report names a member or holds a fact about one person, or a group is too small to hide one | `mgmt.not-permitted.fact-identifies-a-person` (exists; "Raised by" to be widened) | Nothing identifying a person is sent (guarantee 5) | Puts the risk as a responsibility without cover; merges or withholds the group, giving the reason |

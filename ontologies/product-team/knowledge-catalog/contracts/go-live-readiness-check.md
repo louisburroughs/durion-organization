@@ -69,7 +69,7 @@ Codes marked existing are in `contracts/errors.md`; the others are new and are l
 | No rehearsal is recorded as met (precondition 1) | `pt.not-ready.go-live-recovery-rehearsal-not-passed` (existing) | The product does not serve its first customers | Rehearses recovery and corrects any shortfall |
 | Monitoring is not working (precondition 2) | `pt.not-ready.go-live-monitoring-not-working` (existing) | The product does not serve its first customers | Sets up or repairs the monitoring |
 | No requirements are approved and no targets recorded (precondition 3) | `pt.not-ready.go-live-targets-not-recorded` (new) | The product does not serve its first customers | Has the team record its targets, or asks Standards for the approved requirements |
-| The go-live is to take effect and the role has not approved it (precondition 4) | `pt.not-ready.go-live-not-approved` (new) | The product does not serve its first customers | Takes the result to the approving role |
+| The go-live is to take effect and the Delivery engineer has not approved it (precondition 4) | `pt.not-ready.go-live-not-approved` (new) | The product does not serve its first customers | Takes the result to the Delivery engineer |
 | The role declines the go-live | `pt.declined.go-live-not-accepted` (new) | The product does not serve its first customers | Changes what the role asked for and checks again |
 | A check result is looked for and none exists | `pt.not-found.go-live-check-not-found` (new) | Nothing is changed | Has the check run |
 
@@ -89,6 +89,6 @@ Edges in the Product Team graph: `go-live-readiness-check` `requires` `recovery-
 
 ## Open questions
 
-1. **The approving role and the accountable role** (open register, pt-044). The accountable role was answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Site reliability engineer (`pt:role/site-reliability-engineer`), a candidate role (open register 2, pt2-042). The approving role is still a role question, parked (open register 2, pt2-041).
+1. **The approving role and the accountable role** (open register, pt-044). The accountable role was answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Site reliability engineer (`pt:role/site-reliability-engineer`), a candidate role (open register 2, pt2-042). The approving role is answered (third open register, R-35, pt3-075, 10 December 2026): the Delivery engineer (`pt:role/delivery-engineer`), not the role that ran the check. The graph needs a `relates_to` edge from the Delivery engineer to this capability (for the steward).
 2. **The approved requirements are not written**; where the team's own targets are recorded is open.
 3. **Realization** is for Component sourcing to propose.

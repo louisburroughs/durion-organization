@@ -65,7 +65,7 @@ operations:
       - "tech.not-ready.no-evaluation-call-stated"
       - "tech.declined.draft-requirements-not-evaluation-criteria"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.evaluation-tooling-for-replacement-model"
       - "tech.declined.outside-agent-evaluation-tooling"
     permission: "tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling"
