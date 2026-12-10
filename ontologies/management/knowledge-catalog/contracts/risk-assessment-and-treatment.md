@@ -95,11 +95,12 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 
 ## Related capabilities
 
-Only edges to capabilities of `mgmt:journey/delegated-limit-setting`.
+Edges to capabilities of `mgmt:journey/delegated-limit-setting`, and the edge to conditions of employment of the third open register (mgmt3-027).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Risk assessment and treatment | precedes | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | Stage 2 ("Risk and capital input") before stage 3 ("Drafting of the limits"). Not `requires`: no source says the drafting waits for the input, and what the input is is open |
+| Risk assessment and treatment | precedes | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | Condition: only where an insurer or the risk position requires a condition of employment. The agreed treatment's condition is published before a hire is approved (third open register, mgmt3-027 and mgmt3-064 A). The `relates_to` edge stays. Edge for the steward |
 
 No edge is reported to `mgmt:capability/capital-allocation` (same stage): no source says whether the two inputs are given together or in an order.
 

@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52, P-57, pt3-046 code 7)
 ---
 
 # Customer discovery research: capability contract

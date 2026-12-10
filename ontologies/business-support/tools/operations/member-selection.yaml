@@ -60,6 +60,71 @@ operations:
     open: false
     open_note: "Closed by the steward survey, Team Management 3 (7 December 2026): the team interviews the candidates before it selects (contract precondition 2)."
 
+  # Third open register, bss3-028 (10 December 2026): the team asks from its own selection
+  # capability, as the Product Team does (Q-112). Business Support approves nothing about the request.
+  - id: "bss:operation/member-selection/request-screening"
+    purpose: "Ask Candidate screening support for preliminary screening of the candidates for the team's own open vacancy."
+    kind: command
+    when_to_use: >-
+      Use it when the team decides it wants preliminary screening for a vacancy it has opened. Screening
+      starts only on this request.
+    when_not_to_use: >-
+      Screening is never a condition of the selection; a team that does not ask is not held up. The request
+      asks for no ranking or selection, and a screening result never decides. Nobody approves the request.
+    inputs:
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Screening request"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 8]
+    errors:
+      - "bss.not-ready.own-vacancy-not-opened"
+    permission: "bss:permission/member-selection/request-screening"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row Membership & hiring to Candidate screening support for the team's own hiring is drawn in the third open register's apply (bss3-028); no cross-domain contract or event id yet, so no events entry (contract open question 1)."
+
+  - id: "bss:operation/member-selection/request-training"
+    purpose: "Ask People-practice training & materials for hiring and interviewing training before the team interviews."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants hiring and interviewing training or materials, for example before it
+      interviews for an open vacancy.
+    when_not_to_use: >-
+      Training is offered, never a condition of the selection or of the hand-over. It carries nothing about
+      candidates. Nobody approves the request.
+    inputs:
+      - fact: "Which members want training, and for which vacancy, if any"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Names only the members who ask; no candidate data."
+    outputs:
+      - fact: "Request for training"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors: []
+    permission: "bss:permission/member-selection/request-training"
+    callers:
+      roles:
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row Membership & hiring to People-practice training & materials for the team's own hiring is drawn in the third open register's apply (bss3-028); no cross-domain contract or event id yet, so no events entry (contract open question 1)."
+
   - id: "bss:operation/member-selection/list-candidates"
     purpose: "List the candidates for the vacancy with what the team learned of them and any requested screening result, for the members' own deliberation."
     kind: query
@@ -105,7 +170,7 @@ operations:
       Use it once the team's consensus decision on the candidates has ended, in a selection or in no decision.
     when_not_to_use: >-
       Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected.
-      Never use it to record the outcome of consensus facilitation or of an escalation as the team's selection: that outcome only returns the matter to the team, which must then reach consensus on a candidate itself.
+      Never use it to record the outcome of consensus facilitation, or the Management Team's decision on an escalated selection, as the team's selection: on a hiring decision that decision is direction, and the team must then reach consensus on a candidate itself (The Board, E-2, 10 December 2026).
       It makes no offer, employs nobody and hands nobody over; the hand-over is Hiring under corporate procedures.
     inputs:
       - fact: "A vacancy opened within corporate hiring procedures, for a published role"
@@ -140,12 +205,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: whether the team may keep looking or give up the vacancy after no consensus on any candidate (the route, consensus facilitation then escalation, is decided). Open question 9: what happens if the team still cannot reach consensus after an escalation returns the matter. Open question 6: who tells the candidates not selected, and what record is kept."
+    open_note: "Contract open question 4: whether the team may keep looking or give up the vacancy after no consensus on any candidate (the route, mediation then the Management Team, is decided; E-0 to E-3). Open question 9: what happens if the team still cannot reach consensus after the Management Team's direction. Open question 6: who tells the candidates not selected, and what record is kept."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries screened candidates, training or candidates' applications into the Business Support Team's own Membership & hiring (contract open question 1). The existing cross-domain contracts realize rows with Product Teams."
-  - "Asking for screening or training is not an operation here: the requests belong to the People Enablement capabilities' own designs."
+  - "No event is written: no cross-domain contract carries the requests out of, or screened candidates, training or candidates' applications into, the Business Support Team's own Membership & hiring (contract open question 1). The rows for the requests are drawn in the third open register's apply (bss3-028). The existing cross-domain contracts realize rows with Product Teams."
+  - "Settled (third open register, bss3-028): asking for screening or training is an operation here (request-screening, request-training), as in the Product Team (Q-112). Their events wait for the cross-domain contracts on the new rows."
   - "The recorded selection passes to Hiring under corporate procedures in the same subdomain; no event is defined."
   - "Mode human-only closes the two queries to AI agents as well; whether a query could be opened is a mode question for the graph."

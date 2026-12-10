@@ -5,9 +5,10 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/contract/contract-ending-and-transfer-support; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
 # Roles are candidates from the graphs. "Vendor dependency assessment" and "vendor exit plan" are proposed names
 # for what the capability produces.
-# The approval by the Team purchasing coordinator rests on the graph's candidate mode (AI-led and human-approved),
-# the graph's accountable role, and the steward survey decisions Finance 15 (the team drafts and approves its own plan;
-# Business Support advises only) and Finance 7 (plans stand on the accountable role's approval).
+# The plan stands on the team's consensus: The Board's role answer R-37 (third open register, 10 December 2026;
+# ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md) replaces the Team purchasing coordinator's
+# approval drawn from Finance 15 and Finance 7. Finance 15 still holds that the team drafts its own plan and Business
+# Support advises only. The Team purchasing coordinator prepares the draft; the Consensus facilitator records the decision (R-34).
 # Not specified because undecided: what the plan holds when the product ends and no vendor is replaced;
 #          who carries out the exit; what a dependency assessment tests.
 # Decided 9 December 2026 (open point 2; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md):
@@ -16,18 +17,20 @@ Feature: Team vendor exit planning
   Assessing how far the product depends on each of the team's own vendors and
   preparing how to replace one, including a second source and the return of data.
 
-  # Graph description and mode; journeys pt:journey/team-vendor-review-and-renewal stage 2, pt:journey/team-vendor-exit stage 2
-  Scenario: An exit plan for a team vendor stands once it is approved
+  # Graph description and mode; journeys pt:journey/team-vendor-review-and-renewal stage 2, pt:journey/team-vendor-exit stage 2;
+  # role answer R-37 (third open register)
+  Scenario: An exit plan for a team vendor stands once the team agrees it
     Given a provider is a team vendor
     And a vendor dependency assessment and a vendor exit plan have been drafted for it
     And the plan says how the vendor would be replaced, with a second source and the return of data
-    When the Team purchasing coordinator approves the plan
+    When the Product Team agrees the plan by consensus
     Then the vendor dependency assessment and the vendor exit plan stand for that team vendor
+    And the Team purchasing coordinator's approval alone does not make the plan stand
 
-  # Graph mode (candidate)
-  Scenario: A drafted exit plan that is not approved does not stand
+  # Graph mode (candidate); role answer R-37
+  Scenario: A drafted exit plan that the team does not agree does not stand
     Given a vendor exit plan has been drafted for a team vendor
-    When the Team purchasing coordinator declines the plan
+    When the Product Team declines the plan, or does not reach consensus on it
     Then the plan does not stand
     And no risk is recorded as accepted
 
@@ -43,7 +46,7 @@ Feature: Team vendor exit planning
     Given the Vendor relationship advisor of the Business Support Team has given advice on a team vendor's dependency or exit
     Then the Business Support Team neither approves nor refuses anything about the plan
     And the Business Support Team drafts no dependency assessment or exit plan for the team
-    And the vendor exit plan changes only on the Team purchasing coordinator's approval
+    And the vendor exit plan changes only on the team's consensus
 
   # Decision: Finance 15.
   Scenario: A vendor already failing is met with renewal and exit advice

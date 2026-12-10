@@ -246,6 +246,7 @@ operations:
     permission: "pt:permission/production-ai-agent-oversight/issue-agent-risk-report"
     callers:
       roles:
+        - "pt:role/work-coordinator"
         - "pt:role/site-reliability-engineer"
       ai_agent: with_person
       on_behalf_of: required

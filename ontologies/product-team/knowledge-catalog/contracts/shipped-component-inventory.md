@@ -39,7 +39,8 @@ Promises the Product Team, and whoever needs to know what a product ships, that 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The shipped component inventory | The third-party and open-source components and versions the product ships, as of its last build | Product engineering; the team | no |
-| Whether the product ships a component | That the product ships a named component or version, or does not | The team. Security operations & incident response, to find the adopters of a shared component for its single vulnerability notice (Data Management & Security 6; its context-map row is still to be added). The Technical Team's register: Open, no row (open question 2) | no |
+| Whether the product ships a component | That the product ships a named component or version, or does not | The team. Security operations & incident response, to find the adopters of a shared component for its single vulnerability notice (Data Management & Security 6). The Technical Team's register, for the team's adoption record, which the Product engineer records (third open register, R-28). Both rows are drawn (Product Team context map; third open register, pt3-047) | no |
+| Whether licence advice is on record | For each component, licence advice on record, or "no licence advice on record" | The team; Product engineering | no |
 
 ## Preconditions
 
@@ -52,8 +53,9 @@ Promises the Product Team, and whoever needs to know what a product ships, that 
 3. What the product ships is answered from the team's own inventory; neither the Technical Team's register of recommendations and adoptions nor a licence clearance record is used in its place (scenario "No other record stands in for the team's inventory"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
 4. Adopters of a shared component are found from the team's own inventory: Security operations & incident response asks whether the product ships the component, and the answer comes from the inventory (scenario "Adopters of a shared component are found from the team's own inventory"; Data Management & Security 6).
 5. It gives no licence advice, records no licence clearance and decides nothing about whether a component may be used (`bss:catalog/contract/open-source-licence-advice`; capability entry, Exceptions; no scenario).
+6. Licence advice is an optional input, never a gate on shipping: a component may ship without it, and the inventory then marks it "no licence advice on record". The component's licence stays a legal obligation either way (third open register, pt3-047 `licence-advice-before-shipping`, replaced by this guarantee, 10 December 2026, with `bss-legal`'s consent; *draft*, no scenario yet).
 
-It promises nothing about whether licence advice must be on record before a component ships, or about who outside the team may read the inventory (open questions 1 and 2).
+It promises nothing about who outside the team may read the inventory beyond the two drawn rows (open question 2).
 
 ## Error behaviour
 
@@ -64,9 +66,7 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | The inventory is asked for and none has been generated for the product | `pt.not-ready.shipped-component-inventory-not-generated` | Nothing is stated about what the product ships | Build the product with the inventory tooling |
 | The inventory tooling is not available to the team (precondition 1) | `pt.not-ready.component-inventory-tooling-not-available` | No inventory is generated; the last one stands | Ask the Technical Team for the tooling |
 | A component or version asked about is not in the inventory | `pt.not-found.shipped-component-not-found` | It is stated that the product, as last built, does not ship it | Check the name and version, or build the product again |
-| The inventory, or an answer from it, is to cross to Security operations & incident response or the Technical Team's register and no context-map row carries it | `pt.undecided.shipped-component-inventory-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 2) |
 | A request for licence advice, or the advice, is to pass between the team and Intellectual property support and no agreed message carries it | `bss.undecided.licence-advice-handover-message` (existing) | Nothing crosses | Stop and raise the open question (open question 2) |
-| It must be said whether a component may be shipped before licence advice is on record | `pt.undecided.licence-advice-before-shipping` | The inventory still records what the build contains (guarantee 1) | Stop and raise the open question (open question 1) |
 | The inventory is to be disposed of and the retention schedule sets no period for it | `pt.undecided.product-records-retention-period` | Nothing is disposed of | Stop and raise the open question with Records management & retention |
 
 ## Rules enforced
@@ -98,8 +98,8 @@ Edges within `bss:journey/open-source-licence-clearance` only.
 
 Question 1 is for the steward; the rest are parked.
 
-1. Whether a component may be shipped before licence advice is on record. Would add a scenario and a precondition, and could change the order of stages 1 and 4.
-2. Security operations & incident response finds adopters from the inventory (settled, Data Management & Security 6; its context-map row is still to be added). No context-map row carries the inventory to the Technical Team's register, nor a request for licence advice to Intellectual property support.
+1. Whether a component may be shipped before licence advice is on record. Settled (third open register, pt3-047, 10 December 2026): yes; licence advice is optional, never a gate, and the inventory marks "no licence advice on record" (guarantee 6). `pt.undecided.licence-advice-before-shipping` is replaced by this guarantee and retires. No precondition is added, so stages 1 and 4 keep their order.
+2. Security operations & incident response finds adopters from the inventory (settled, Data Management & Security 6). Both rows, to Security operations & incident response and to the Technical Team's register, are drawn (Product Team context map lines 325 and 389), so `pt.undecided.shipped-component-inventory-handover-not-agreed` retires (third open register, pt3-047). The Product engineer records the team's adoptions in the Technical Team's register (third open register, R-28, mgmt3-105). No row carries a request for licence advice to Intellectual property support (`bss.undecided.licence-advice-handover-message`).
 3. Which Technical Team tooling generates the inventory, and on which row it reaches the team.
 4. What an entry holds beyond component and version (for instance licence or clearance status).
 5. How long the inventory is kept: the retention schedule sets no period.

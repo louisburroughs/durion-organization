@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-14, bss3-061; tech3-051)
 ---
 
 # Generator fault notification

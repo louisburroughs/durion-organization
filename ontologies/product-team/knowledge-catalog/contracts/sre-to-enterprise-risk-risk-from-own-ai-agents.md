@@ -79,6 +79,6 @@ An **agreed message** out of the Product Team, not an approval gate.
 
 ## Open questions
 
-1. What the report contains and how often it is sent (`mgmt:catalog/capability/enterprise-risk-register`, open question 3).
-2. Which Product Team role sends it (Management domain map, open question 7, as cited by the enterprise risk register entry).
+1. What the report contains and how often it is sent (`mgmt:catalog/capability/enterprise-risk-register`, open question 3). The periodic part is settled (third open register, P-32, 10 December 2026): AI agent risk goes in the team's quarterly risk report through Project management, not on this link. What an event report on this link contains, and when, is still open.
+2. Which Product Team role sends it. The Board answered (third open register, R-26, mgmt3-103, 10 December 2026): the Work coordinator sends the risk report and SRE contributes. In the tool design the Work coordinator is added as a caller of `issue-agent-risk-report`, and the Site reliability engineer's approval of the content stays. Whether R-26 meant this event report or only the quarterly report is not said; listed as a point to confirm.
 3. Whether an agent's wrong action that became an incident is reported here, as delivery risk, or both.

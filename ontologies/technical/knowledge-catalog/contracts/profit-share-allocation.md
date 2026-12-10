@@ -50,7 +50,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The agreed allocation | What each member is allocated from the team's share, as the team agreed by consensus | The team's members; Team budget & profit-share allocation (the team's own records) | yes; a member's allocation, held in Team budget & profit-share allocation |
-| The agreed allocation, for payout | The same fact, stating the person, the amount and the allocating team, with the team's recorded decision | Bonus payout in Payroll & benefits (Management Team), which takes every team's allocation by one route (Human Resources 13). Open: no context-map row carries it from the Technical Team (open question 5) | yes; held in Payroll & benefits once received |
+| The agreed allocation, for payout | The same fact, stating the person, the amount and the allocating team, with the team's recorded decision | Bonus payout in Payroll & benefits (Management Team), which takes every team's allocation by one route (Human Resources 13). The row is drawn (tech3-040); no cross-domain contract or event carries it yet (open question 5) | yes; held in Payroll & benefits once received |
 | That no allocation is agreed | That the matter is undecided in the team | Team budget steward; Consensus facilitator | no |
 
 ## Preconditions

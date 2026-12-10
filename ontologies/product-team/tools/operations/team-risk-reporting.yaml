@@ -10,6 +10,7 @@
 
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028, pt-029, pt-030, pt-031, pt-038)
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
+# Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32; R-26; R-34)
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD
@@ -142,7 +143,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before it is put to the team for consensus."
     open: true
-    open_note: "What a team risk is, and the cycle's length, are open (contract open questions 1 and 2)."
+    open_note: "What a team risk is, is open (contract open question 2). The cycle and the report's content are set by P-32 (quarterly; within 15 working days of quarter end; third open register), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it."
 
   - id: "pt:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Record that the team has agreed the drafted report by consensus, so that it may be sent."
@@ -163,7 +164,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Which role records it is a parked role question."
+        note: "Recorded by the Consensus facilitator (R-34, The Board's choice, third open register)."
     outputs:
       - fact: "The agreed team risk report"
         to: "pt:subdomain/project-management"
@@ -177,16 +178,16 @@ operations:
     permission: "pt:permission/team-risk-reporting/approve-team-risk-report"
     callers:
       roles:
-        - "pt:role/work-coordinator"
+        - "pt:role/consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/work-coordinator"
+      approver_role: "pt:role/consensus-facilitator"
       moment: before_effect
       what_is_approved: "That the team's consensus on the report is recorded and the report may be sent."
-    open: true
-    open_note: "Which role records the team's consensus is a parked role question (contract open question 3)."
+    open: false
+    open_note: "Settled (R-34, The Board's choice, 10 December 2026): the Consensus facilitator records the team's consensus on the report; the Work coordinator sends it (hand-over-team-risk-report; R-26)."
 
   - id: "pt:operation/team-risk-reporting/hand-over-team-risk-report"
     purpose: "Send the team's agreed risk report to Enterprise risk, for the enterprise risk register."

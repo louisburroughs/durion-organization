@@ -66,7 +66,7 @@ Candidate, from the graph:
 - **Provider:** in-house.
 - **Reason given in the graph:** "AI can assess dependency and draft exit plans from contracts and usage; the team approves which risks to accept."
 
-The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. This capability drafts and approves the team's own dependency assessment and exit plan; Business Support hands over advice only (Finance 15). Plans that shape spending stand on the accountable role's approval, and only the budget is agreed by consensus (Finance 7), so this entry and its contract keep the accountable role as approver.
+The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. This capability drafts and approves the team's own dependency assessment and exit plan; Business Support hands over advice only (Finance 15). Changed by The Board's role answer R-37 (third open register, 10 December 2026): the exit plan is approved by the team's consensus, as are a renegotiation and an exit; the Team purchasing coordinator prepares the plan and the Consensus facilitator records the decision (R-34). This replaces the reading of Finance 7 (plans stand on the accountable role's approval) for exit plans, and the collision is listed for The Board's confirmation.
 
 ## Starts when
 
@@ -124,7 +124,7 @@ No legal point is stated. What a vendor must return or delete when a contract en
 
 For the steward:
 
-1. Settled (Finance 15, with Finance 7): the plan is drafted and approved in this capability, by its accountable role; Business Support hands over advice only. `bss:journey/vendor-dependency-preparation`, stage 5, still uses Consensus decision-making; that journey is Business Support's.
+1. Settled (Finance 15; R-37, third open register, 10 December 2026): the plan is drafted in this capability and approved by the team's consensus; Business Support hands over advice only. `bss:journey/vendor-dependency-preparation`, stage 5, still uses Consensus decision-making; that journey is Business Support's.
 2. **What the capability does when the product ends.** The description is about replacing a vendor. At stage 3 of the wind-down nothing is replaced: suppliers are settled and cards withdrawn. A product's end leaves shared vendors untouched (Finance 13). Whether ending every team vendor at a product's end is this capability, Team vendor management or Product retirement execution, and what it hands to Payables and Company card administration, is not recorded.
 3. **Who carries out the exit** (gives notice, ends the contract, sees the data returned). Contract support prepares documents "for the Product Team or the Management Team to carry out"; no source says which, or where in the Product Team. Settled in part (pt2-051, 10 December 2026): the return of data at stage 4 of `pt:journey/team-vendor-exit` ("Return of data and closure of the contract") sits in `pt:capability/vendor-data-recovery` (DevOps), alongside `bss:capability/contract-ending-and-transfer-support`, which passes it what the vendor contract obliges on data return. Who decides renewals and exits inside Purchasing & outside services stays a role question (register row pt2-071).
 

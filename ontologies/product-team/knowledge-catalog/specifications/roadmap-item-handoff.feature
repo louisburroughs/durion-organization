@@ -5,11 +5,22 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/work-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3 and 18)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted roadmap item" is a proposed name (shape only).
-# Not specified because undecided: what else a defined item holds, and the form of a measurable intended result; what
+# The form of the intended result: third open register P-55 (pt3-060), 10 December 2026
+#          (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md).
+# Not specified because undecided: what else a defined item holds; what
 #          happens to items already handed on when a new order is agreed; what follows when a draft cannot be made to say
 #          what the team meant.
 Feature: Roadmap item handoff
   Turning agreed roadmap items into defined items the team can plan into work.
+
+  # Third open register, P-55 (pt3-060).
+  Scenario: An intended result states its five parts
+    Given the Roadmap steward has confirmed a drafted roadmap item of the agreed roadmap
+    When the item's intended result is stated
+    Then it names one measure and where the measure is read from
+    And it gives the measure's value at hand-off, the target, and when after release it is checked
+    And it holds no personal data, only aggregates
+    And an intended result that lacks any of these is treated as not stated
 
   # Decisions from the steward survey, Product Evolution 18.
   Scenario: An item is handed on only with a measurable intended result

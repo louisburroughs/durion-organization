@@ -185,16 +185,24 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the Corporate buyer, with the subdomain that has the need, raises a performance or contract
-      issue with a vendor of the corporation, and when the vendor's answer comes back.
+      issue with a vendor of the corporation, and when the vendor's answer comes back. For a vendor every product
+      depends on, or any vendor used more widely, the escalation is decided by Management Team consensus: the
+      Corporate buyer prepares it and the CTO takes part (C-18, extended by the third open register, mgmt3-037).
     when_not_to_use: >-
       It decides no exit and pursues no claim: an issue that becomes a claim is handed to Disputes & claims by
       hand-over-contract-facts. It records no fact about an employee. Do not use it for a Product Team's own vendor.
+      Do not record an escalation with a vendor every product depends on before the Management Team's consensus.
     inputs:
       - fact: "Experience of the vendor's service"
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: always
         note: "As recorded, including the issue raised by the subdomain that has the need."
+      - fact: "The Management Team's decision on the escalation"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For a vendor every product depends on or used more widely: Management Team consensus, prepared by the Corporate buyer, with the CTO taking part (mgmt3-037). The CTO's part needs durion-cto's consent, not yet given."
       - fact: "What was agreed with the vendor"
         from: "open"
         personal_data: false

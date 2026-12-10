@@ -118,9 +118,9 @@ Edges proposed in the notes file for the knowledge steward.
 
 ## Open questions
 
-1. The cycle's length and the report's content are Enterprise risk's policy content (L3).
-2. What a team risk is; the enterprise risk taxonomy is not defined.
-3. Which role records the team's consensus and sends the report (role question, parked).
+1. Set by The Board (P-32, third open register, 10 December 2026; Enterprise risk's policy content, draft, from mgmt3-076): the report is quarterly, due within 15 working days of quarter end, and holds top risks, AI-agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments. A reminder comes on the due date; after 10 more working days the register marks "not reported". It is never a gate on work. `pt.undecided.team-risk-reporting-cycle-not-defined` can retire once Enterprise risk writes P-32 into its policy entry (for the steward); the reminder and "not reported" marking are the register's, not this capability's.
+2. What a team risk is; the enterprise risk taxonomy is not defined. P-32 lists what the report holds, not what makes something a team risk.
+3. Settled (R-34, The Board's choice; R-26, 10 December 2026): the Consensus facilitator records the team's consensus on the report, and the Work coordinator sends it (SRE contributes for AI-agent risk). No new role.
 4. Closed (pt-029): delivery risk and AI-agent risk join the periodic report; what the report holds stays Enterprise risk's policy content (mgmt-103). Closed (open register 2, pt2-017 and pt2-036): delivery risk comes from `pt:capability/release-planning-and-rollback` by a new row DevOps to Project management, and both inputs reach this capability by `precedes` edges.
 5. What comes back from Enterprise risk (risk insight) and how it reaches the team.
 6. Closed (pt-030): Key dependency tracking `precedes` this capability.

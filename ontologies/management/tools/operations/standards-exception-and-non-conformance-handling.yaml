@@ -278,6 +278,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
     counterpart: "pt:subdomain/product-engineering"
     operation: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-risk-reported"
+    direction: emits
+    fact: "The risk of an accepted exception or an open shortfall"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-lapse-reviewed"
+    direction: emits
+    fact: "The outcome of the review at lapse"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
   - id: "tech:event/standards-exception-advice/exception-advice-given"
     direction: consumes
     fact: "The Technical Team's advice"
@@ -289,4 +303,4 @@ events:
 open_questions:
   - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
   - "The Technical Team's advice arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "The row Standards to Enterprise risk exists (Shared Operations 3), but no cross-domain contract realizes it yet, so no event carries the accepted risk (second confirmation cycle, C-07, 10 December 2026)."
+  - "The row Standards to Enterprise risk (Shared Operations 3; C-07) is realized by mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018): exception-risk-reported and exception-lapse-reviewed are consumed by mgmt:operation/enterprise-risk-register/record-risk-report, for mgmt-risk-compliance to add."

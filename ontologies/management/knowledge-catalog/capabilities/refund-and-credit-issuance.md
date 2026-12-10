@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Financial wind-down of a retired, sold or transferred product, stage 2; issue through central billing)
   - ontologies/product-team/domain-models/context-map.md (Customer success & accounts, service credits and refunds the team has decided)
   - ontologies/management/knowledge-catalog/glossary.md (Team pricing limit, Standard billing service, Finance system)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-047, P-31, P-36, P-64)
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/contract/central-revenue-collection
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
@@ -50,13 +51,14 @@ Settled by a decision or a map:
 
 - Nothing is issued that a Product Team has not decided: the decision sits in Customer success & accounts (Decisions from review).
 - Issuing never weighs, approves or refuses the team's decision: an interface to a Product Team is never a routine approval gate (context-map design rule).
-- There is no separate limit for credits and refunds: they fall under the team pricing limit (Decisions from review). The value of the limit is not defined.
+- There is no separate limit for credits and refunds: they fall under the team pricing limit (Decisions from review). Its value is The Board's P-31 (third open register, draft): a credit or refund up to one month's fees, measured as a 12-month total per customer (P-64), until Governance writes it into the limit.
 - A chargeback is not a refund decided by a team; it is handled in payment dispute handling.
+- Above the team pricing limit (Q-093; third open register, mgmt3-047): a credit or refund is issued only with Governance's recorded exception approving it, which comes with the team's decision from Customer success & accounts, never straight from Governance; without it nothing is issued (`pt.not-ready.above-limit-item-not-decided`).
+- A refund "by rule" of an unused prepayment at a wind-down (The Board, P-36, draft, "needs evidence"): the unused part pro rata, with no minimum amount, to the original payment method within 30 days after the end date.
 
 Not settled; each is an open question:
 
-- A credit or refund decided above the team pricing limit, or while the limit has no value.
-- How a refund "by rule" of an unused prepayment is worked out at a wind-down (the rule is settled; its computation is not recorded).
+- A check against the team pricing limit while the limit has no value (`mgmt.undecided.credit-or-refund-above-pricing-limit`, narrowed).
 - The billing provider does not confirm a refund, or a refund fails or is returned.
 - How the credit or refund reaches the finance system, which is separate from the billing service.
 
@@ -90,8 +92,8 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. What happens to a credit or refund decided above the team pricing limit, and whether issuance checks the limit at all; the limit has no value.
-2. **Settled (Finance & Investor Relations 7, 7 December 2026):** at a wind-down, unused prepayments are refunded by rule under the retirement decision; discretionary credits stay with Customer success & accounts, or Product portfolio management once the team is gone; billing ends after the refunds. Still open: how the refund by rule is computed, and how a credit decided in Product portfolio management reaches here (no context-map row).
+1. *Settled* (Q-093; third open register, mgmt3-047): above the limit, issued only with the recorded exception that comes with the team's decision. Still open: the limit's value until Governance writes P-31 into it; the narrowed code retires then.
+2. **Settled (Finance & Investor Relations 7, 7 December 2026):** at a wind-down, unused prepayments are refunded by rule under the retirement decision; discretionary credits stay with Customer success & accounts, or Product portfolio management once the team is gone; billing ends after the refunds. The refund by rule is computed pro rata, no minimum, paid within 30 days after the end date (P-36, draft). Still open: how a credit decided in Product portfolio management reaches here (no context-map row).
 3. What a decided credit or refund carries when it is passed on (the customer, the amount, credit against future fees or refund of money paid), and whether a team's consensus or one role's decision stands behind it.
 4. A refund the billing provider does not confirm, or that fails or is returned.
 5. How a credit or refund reaches the finance system (the same gap as revenue by team: *subscription billing to cash*, stage 5), and how it enters the profit participation amount (profit participation calculation contract, open question 8).
