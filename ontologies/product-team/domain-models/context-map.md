@@ -24,6 +24,33 @@ Every interface with another Durion team here mirrors a link in that team's own 
 Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
 <!-- generated-diagrams:subdomain-links -->
+**Product Development**
+
+<a href="diagrams/subdomain-links-product-development.svg"><img src="diagrams/subdomain-links-product-development.svg" alt="Product Team subdomain links of Product Development: 4 links among its 4 subdomains and 26 links with 15 subdomains of other domains" width="100%"></a>
+
+**Go-to-Market**
+
+<a href="diagrams/subdomain-links-go-to-market.svg"><img src="diagrams/subdomain-links-go-to-market.svg" alt="Product Team subdomain links of Go-to-Market: 4 links among its 4 subdomains and 16 links with 10 subdomains of other domains" width="100%"></a>
+
+**Customer Experience**
+
+<a href="diagrams/subdomain-links-customer-experience.svg"><img src="diagrams/subdomain-links-customer-experience.svg" alt="Product Team subdomain links of Customer Experience: 2 links among its 4 subdomains and 20 links with 11 subdomains of other domains" width="100%"></a>
+
+**Product Ontology**
+
+<a href="diagrams/subdomain-links-product-ontology.svg"><img src="diagrams/subdomain-links-product-ontology.svg" alt="Product Team subdomain links of Product Ontology: 3 links among its 4 subdomains and 17 links with 10 subdomains of other domains" width="100%"></a>
+
+**Management**
+
+<a href="diagrams/subdomain-links-management.svg"><img src="diagrams/subdomain-links-management.svg" alt="Product Team subdomain links of Management: 4 links among its 4 subdomains and 17 links with 13 subdomains of other domains" width="100%"></a>
+
+**Finance**
+
+<a href="diagrams/subdomain-links-finance.svg"><img src="diagrams/subdomain-links-finance.svg" alt="Product Team subdomain links of Finance: 1 link among its 3 subdomains and 17 links with 11 subdomains of other domains" width="100%"></a>
+
+**Product Evolution**
+
+<a href="diagrams/subdomain-links-product-evolution.svg"><img src="diagrams/subdomain-links-product-evolution.svg" alt="Product Team subdomain links of Product Evolution: 2 links among its 4 subdomains and 23 links with 13 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -158,6 +185,7 @@ Click the diagram to open it full size.
 Every external interface goes through an anti-corruption layer: a customer's terms, a channel's formats or a provider's API are translated at the edge, and never become the product's model.
 
 <!-- generated-diagrams:external -->
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Product Team external parties: 10 external parties with 14 interfaces to 11 subdomains" width="100%"></a>
 <!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
@@ -184,6 +212,17 @@ Click the diagram to open it full size.
 Click a diagram to open it full size. There is one diagram per team.
 
 <!-- generated-diagrams:teams -->
+**Business Support Team**
+
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 57 interfaces with 21 subdomains (1 more in the table not drawn)" width="100%"></a>
+
+**Technical Team**
+
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Product Team interfaces with the Technical Team: 30 interfaces with 13 subdomains" width="100%"></a>
+
+**Management Team**
+
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 50 interfaces with 17 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Management Team
@@ -350,6 +389,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Product Team candidate roles by domain: 31 roles, 71 links to the domains they work in; none agreed" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams

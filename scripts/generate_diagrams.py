@@ -52,7 +52,8 @@ EXT_CLUSTER = ('subgraph cluster_ext { label="External parties"; fontsize=26; fo
 # ---------------------------------------------------------------- helpers
 
 def q(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    """Quote a DOT string; a backslash is kept, so "\\n" in s is a line break."""
+    return '"' + s.replace('"', '\\"') + '"'
 
 
 def plain(text):
@@ -218,21 +219,41 @@ class Team:
         inside = [s for s in self.subs if self.domain_of[s["id"]] == d["id"]]
         ids = {s["id"] for s in inside}
         rows = [r for r in self.links if r[0]["id"] in ids or r[1]["id"] in ids]
-        stubs = sorted({s["id"] for a, b, _, _ in rows for s in (a, b) if s["id"] not in ids},
-                       key=lambda i: (self.nodes[self.domain_of[i]]["label"], self.nodes[i]["label"]))
+        order = lambda i: (self.nodes[self.domain_of[i]]["label"], self.nodes[i]["label"])
+        stubs = sorted({s["id"] for a, b, _, _ in rows for s in (a, b) if s["id"] not in ids}, key=order)
+        # A stub that only provides goes on the left; every other stub on the right. Each edge is
+        # written left to right (dir keeps the arrow true), so the domain stays one column.
+        left = [i for i in stubs if all(a["id"] == i and dirn == "forward" for a, b, _, dirn in rows if i in (a["id"], b["id"]))]
+        right = [i for i in stubs if i not in left]
         internal = sum(1 for a, b, _, _ in rows if a["id"] in ids and b["id"] in ids)
         title = f"{self.label}: subdomain links of {d['label']}"
         out = HEADER.format("context-map.md (Subdomain connections) and ../knowledge-graph/graph.yaml")
-        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.5, ranksep=2.0, title=title)
+        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.35, ranksep=2.4, title=title)
         out += "  " + CLUSTER.format(cid=nid("d", dslug), label=wrap(d["label"], 28))
         out += "".join("    " + node(self.sid(s), s["label"]) for s in inside)
-        out += "  }\n"
-        for i in stubs:
-            label = self.nodes[i]["label"] + "\n(" + self.nodes[self.domain_of[i]]["label"] + ")"
-            text = "\\n".join(wrap(p, NODE_WRAP) for p in label.split("\n"))
-            out += f'  {nid("s", i.split("/", 1)[1])} [label={q(text)}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];\n'
-        for a, b, what, dirn in rows:
-            out += edge(self.sid(a), self.sid(b), edge_label(what), BLUE, NAVY, dirn)
+        out += "    { rank=same; " + " ".join(self.sid(s) for s in inside) + " }\n  }\n"
+        for side, members, title in (("l", left, "Other domains: providers"), ("r", right, "Other domains: consumers and partners")):
+            if not members:
+                continue
+            out += f'  subgraph cluster_{side} {{ label="{title}"; fontsize=20; fontcolor="#4a4f59"; style="rounded,dashed"; color="#b4b8c0"; margin=18;\n'
+            for i in members:
+                text = wrap(self.nodes[i]["label"], NODE_WRAP) + "\\n(" + wrap(self.nodes[self.domain_of[i]]["label"], NODE_WRAP) + ")"
+                out += f'    {nid("s", i.split("/", 1)[1])} [label={q(text)}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];\n'
+            out += "  }\n"
+        sid = lambda n: nid("s", n["id"].split("/", 1)[1])
+        flip = {"forward": "back", "both": "both"}
+        keyed = []
+        for k, (a, b, what, dirn) in enumerate(rows):
+            if a["id"] in ids and b["id"] in ids:
+                keyed.append(((1, k), sid(a), sid(b), what, dirn))
+            elif a["id"] in left:
+                keyed.append(((0, stubs.index(a["id"]), k), sid(a), sid(b), what, dirn))
+            elif b["id"] in right:
+                keyed.append(((2, stubs.index(b["id"]), k), sid(a), sid(b), what, dirn))
+            else:   # a right-hand stub that provides to the domain: write domain -> stub, arrow back
+                keyed.append(((2, stubs.index(a["id"]), k), sid(b), sid(a), what, flip[dirn]))
+        for _, a, b, what, dirn in sorted(keyed):
+            out += edge(a, b, edge_label(what), BLUE, NAVY, dirn)
         out += legend([(BLUE, f"━━  Link between subdomains (table: Subdomain connections in context-map.md)"),
                        ("#727986", "Grey dashed boxes: subdomains of other " + html(self.label) + " domains"),
                        ("#3a3a3e", "Arrow points from provider to consumer; two heads = two-way"),
@@ -282,7 +303,7 @@ class Team:
                      ("#3a3a3e", "Long labels are shortened (…); the full text is in the table")]
             skipped = len(rows) - len(drawn)
             if skipped:
-                lines.append(("#a33", f"{skipped} row(s) not drawn: the subdomain column names no single subdomain (see the table)"))
+                lines.append(("#a33333", f"{skipped} row(s) not drawn: the subdomain column names no single subdomain (see the table)"))
             out += legend(lines) + "}\n"
             result.append((f"context-map-team-{oslug}.dot", out,
                            dict(team=olabel, links=len(drawn), rows=len(rows), skipped=skipped, subs=len(keep))))
@@ -375,11 +396,11 @@ def blocks(t, made):
 def fill_markdown(t, b):
     text = t.md
     for kind, body in b.items():
-        pat = re.compile(rf"(<!-- generated-diagrams:{kind} -->\n).*?(\n<!-- /generated-diagrams:{kind} -->)", re.S)
+        pat = re.compile(rf"(<!-- generated-diagrams:{kind} -->\n)(?:.*?\n)?(<!-- /generated-diagrams:{kind} -->)", re.S)
         if not pat.search(text):
             t.problems.append(f"{t.md_path.relative_to(ROOT)}: no <!-- generated-diagrams:{kind} --> block")
             continue
-        text = pat.sub(lambda m: m.group(1) + body + m.group(2), text)
+        text = pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), text)
     return text
 
 

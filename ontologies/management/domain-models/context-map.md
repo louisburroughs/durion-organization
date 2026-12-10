@@ -17,6 +17,29 @@ Arrows point from the subdomain that provides something (upstream) to the one th
 Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
 <!-- generated-diagrams:subdomain-links -->
+**Human Resources**
+
+<a href="diagrams/subdomain-links-human-resources.svg"><img src="diagrams/subdomain-links-human-resources.svg" alt="Management Team subdomain links of Human Resources: 3 links among its 5 subdomains and 36 links with 16 subdomains of other domains" width="100%"></a>
+
+**Strategy & Governance**
+
+<a href="diagrams/subdomain-links-strategy-governance.svg"><img src="diagrams/subdomain-links-strategy-governance.svg" alt="Management Team subdomain links of Strategy & Governance: 2 links among its 4 subdomains and 33 links with 17 subdomains of other domains" width="100%"></a>
+
+**Risk & Compliance**
+
+<a href="diagrams/subdomain-links-risk-compliance.svg"><img src="diagrams/subdomain-links-risk-compliance.svg" alt="Management Team subdomain links of Risk & Compliance: 1 link among its 3 subdomains and 40 links with 18 subdomains of other domains" width="100%"></a>
+
+**Finance & Investor Relations**
+
+<a href="diagrams/subdomain-links-finance-investor-relations.svg"><img src="diagrams/subdomain-links-finance-investor-relations.svg" alt="Management Team subdomain links of Finance & Investor Relations: 10 links among its 7 subdomains and 41 links with 11 subdomains of other domains" width="100%"></a>
+
+**Shared Operations**
+
+<a href="diagrams/subdomain-links-shared-operations.svg"><img src="diagrams/subdomain-links-shared-operations.svg" alt="Management Team subdomain links of Shared Operations: 2 links among its 4 subdomains and 24 links with 16 subdomains of other domains" width="100%"></a>
+
+**Team Management**
+
+<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Management Team subdomain links of Team Management: 0 links among its 5 subdomains and 18 links with 8 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -181,6 +204,7 @@ There is one diagram for the external parties and one for each other Durion team
 Every external interface goes through an anti-corruption layer. Outside models (a bank's covenant terms, a regulator's filing schema, a client's contract language) are translated at the edge and never become Management Team terms. Anything leaving the company passes the disclosure gate in Governance and Compliance.
 
 <!-- generated-diagrams:external -->
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Management Team external parties: 26 external parties with 45 interfaces to 22 subdomains" width="100%"></a>
 <!-- /generated-diagrams:external -->
 
 | External party | Subdomain | What flows | Direction |
@@ -236,6 +260,17 @@ Every external interface goes through an anti-corruption layer. Outside models (
 The Management Team publishes stable services and messages for the other teams. Each team translates them into its own ontology at the team boundary, so no team's model leaks into another's.
 
 <!-- generated-diagrams:teams -->
+**Product Teams**
+
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 46 interfaces with 17 subdomains" width="100%"></a>
+
+**Business Support Team**
+
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Management Team interfaces with the Business Support Team: 72 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
+
+**Technical Team**
+
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Management Team interfaces with the Technical Team: 37 interfaces with 12 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 | Team | Subdomain | What flows | Direction |
@@ -402,6 +437,7 @@ The Management Team publishes stable services and messages for the other teams. 
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Management Team candidate roles by domain: 36 roles, 51 links to the domains they work in; none agreed" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams

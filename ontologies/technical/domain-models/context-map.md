@@ -21,6 +21,33 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
 <!-- generated-diagrams:subdomain-links -->
+**Experimentation & Innovation**
+
+<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 7 links with 5 subdomains of other domains" width="100%"></a>
+
+**Knowledge Engineering**
+
+<a href="diagrams/subdomain-links-knowledge-engineering.svg"><img src="diagrams/subdomain-links-knowledge-engineering.svg" alt="Technical Team subdomain links of Knowledge Engineering: 4 links among its 5 subdomains and 7 links with 6 subdomains of other domains" width="100%"></a>
+
+**AI & Agent Engineering**
+
+<a href="diagrams/subdomain-links-ai-agent-engineering.svg"><img src="diagrams/subdomain-links-ai-agent-engineering.svg" alt="Technical Team subdomain links of AI & Agent Engineering: 1 link among its 3 subdomains and 14 links with 11 subdomains of other domains" width="100%"></a>
+
+**Architecture & Standards**
+
+<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 13 links with 9 subdomains of other domains" width="100%"></a>
+
+**Delivery Practices & Tooling**
+
+<a href="diagrams/subdomain-links-delivery-practices-tooling.svg"><img src="diagrams/subdomain-links-delivery-practices-tooling.svg" alt="Technical Team subdomain links of Delivery Practices & Tooling: 0 links among its 3 subdomains and 10 links with 6 subdomains of other domains" width="100%"></a>
+
+**Talent Development**
+
+<a href="diagrams/subdomain-links-talent-development.svg"><img src="diagrams/subdomain-links-talent-development.svg" alt="Technical Team subdomain links of Talent Development: 2 links among its 3 subdomains and 7 links with 5 subdomains of other domains" width="100%"></a>
+
+**Team Management**
+
+<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Technical Team subdomain links of Team Management: 0 links among its 5 subdomains and 6 links with 3 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -112,6 +139,7 @@ Click the diagram to open it full size.
 Every external interface goes through an anti-corruption layer. A vendor's product model or a specification's own vocabulary is translated into Durion's reusable assets and standards at the edge.
 
 <!-- generated-diagrams:external -->
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Technical Team external parties: 7 external parties with 12 interfaces to 10 subdomains" width="100%"></a>
 <!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
@@ -136,6 +164,17 @@ Click the diagram to open it full size.
 Click a diagram to open it full size. There is one diagram per team.
 
 <!-- generated-diagrams:teams -->
+**Product Teams**
+
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 29 interfaces with 22 subdomains" width="100%"></a>
+
+**Business Support Team**
+
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 26 interfaces with 18 subdomains" width="100%"></a>
+
+**Management Team**
+
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 37 interfaces with 15 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -256,6 +295,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Technical Team candidate roles by domain: 33 roles, 43 links to the domains they work in; none agreed" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams

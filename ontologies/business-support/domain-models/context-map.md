@@ -23,6 +23,41 @@ Arrows point from the subdomain that provides something to the one that relies o
 Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
 <!-- generated-diagrams:subdomain-links -->
+**Service Management**
+
+<a href="diagrams/subdomain-links-service-management.svg"><img src="diagrams/subdomain-links-service-management.svg" alt="Business Support Team subdomain links of Service Management: 2 links among its 2 subdomains and 10 links with 8 subdomains of other domains" width="100%"></a>
+
+**Financial Advisory**
+
+<a href="diagrams/subdomain-links-financial-advisory.svg"><img src="diagrams/subdomain-links-financial-advisory.svg" alt="Business Support Team subdomain links of Financial Advisory: 1 link among its 2 subdomains and 3 links with 3 subdomains of other domains" width="100%"></a>
+
+**Legal**
+
+<a href="diagrams/subdomain-links-legal.svg"><img src="diagrams/subdomain-links-legal.svg" alt="Business Support Team subdomain links of Legal: 2 links among its 3 subdomains and 17 links with 13 subdomains of other domains" width="100%"></a>
+
+**Coaching & Advice**
+
+<a href="diagrams/subdomain-links-coaching-mediation.svg"><img src="diagrams/subdomain-links-coaching-mediation.svg" alt="Business Support Team subdomain links of Coaching & Advice: 3 links among its 4 subdomains and 17 links with 11 subdomains of other domains" width="100%"></a>
+
+**People Enablement**
+
+<a href="diagrams/subdomain-links-people-enablement.svg"><img src="diagrams/subdomain-links-people-enablement.svg" alt="Business Support Team subdomain links of People Enablement: 1 link among its 3 subdomains and 12 links with 11 subdomains of other domains" width="100%"></a>
+
+**Marketing & Analytics Enablement**
+
+<a href="diagrams/subdomain-links-marketing-analytics-enablement.svg"><img src="diagrams/subdomain-links-marketing-analytics-enablement.svg" alt="Business Support Team subdomain links of Marketing & Analytics Enablement: 0 links among its 2 subdomains and 10 links with 6 subdomains of other domains" width="100%"></a>
+
+**Procurement Advisory**
+
+<a href="diagrams/subdomain-links-procurement-vendors.svg"><img src="diagrams/subdomain-links-procurement-vendors.svg" alt="Business Support Team subdomain links of Procurement Advisory: 1 link among its 2 subdomains and 10 links with 8 subdomains of other domains" width="100%"></a>
+
+**Data Management & Security**
+
+<a href="diagrams/subdomain-links-data-management-security.svg"><img src="diagrams/subdomain-links-data-management-security.svg" alt="Business Support Team subdomain links of Data Management & Security: 6 links among its 6 subdomains and 17 links with 10 subdomains of other domains" width="100%"></a>
+
+**Team Management**
+
+<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Business Support Team subdomain links of Team Management: 0 links among its 5 subdomains and 14 links with 9 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -142,6 +177,7 @@ Click the diagram to open it full size.
 Every external interface goes through an anti-corruption layer: an outside party's terms (a law firm's templates, a vendor's contract, a regulator's notice) are translated at the edge and never become Business Support's model.
 
 <!-- generated-diagrams:external -->
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Business Support Team external parties: 7 external parties with 12 interfaces to 10 subdomains" width="100%"></a>
 <!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
@@ -166,6 +202,17 @@ Click the diagram to open it full size.
 Click a diagram to open it full size. There is one diagram per team.
 
 <!-- generated-diagrams:teams -->
+**Product Teams**
+
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 52 interfaces with 24 subdomains (1 more in the table not drawn)" width="100%"></a>
+
+**Technical Team**
+
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 27 interfaces with 16 subdomains" width="100%"></a>
+
+**Management Team**
+
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 72 interfaces with 22 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -346,6 +393,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Business Support Team candidate roles by domain: 38 roles, 41 links to the domains they work in; none agreed" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams
