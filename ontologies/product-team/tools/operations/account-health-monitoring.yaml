@@ -154,9 +154,16 @@ operations:
     open: true
     open_note: "No context-map row carries account health to Product succession & continuity (contract open question 3). Account health goes to Product roadmap & improvement only aggregated, without personal data (steward survey, Product Evolution 19)."
 
-events: []
+events:
+  - id: "pt:event/new-account-handover/new-account-handed-over"
+    direction: consumes
+    fact: "The new account and its agreed terms"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-customer-success-accounts-new-accounts"
+    counterpart: "pt:subdomain/sales-customer-contracts"
+    operation: "pt:operation/account-health-monitoring/record-account-health"
 
 open_questions:
-  - "No event is written: account health would cross to Product succession & continuity, and evidence would come from Business analytics, on no context-map row."
+  - "The new account is consumed from New account handover's event (open register 2, confirmation 23): an account is monitored once it has been handed to Customer success & accounts. No event is emitted: account health would cross to Product succession & continuity, and evidence would come from Business analytics, on no context-map row."
   - "The Continuity steward and the Business analyst read account health on the journeys' evidence; the graph gives neither role an edge to this capability."
   - "The personal-data flags assume account health may name a customer contact; not reviewed by Data Management & Security."

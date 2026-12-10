@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/team-work-planning
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management),
-#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 5;
+#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 6, stage 5 before open register 2, bss2-001;
 #          team-work-planning-cycle), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode and mode reason of the capability);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4, 7, 8, 10)

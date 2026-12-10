@@ -42,11 +42,10 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "pt.not-permitted.on-call-duty-without-members-agreement"
       - "pt.undecided.nobody-takes-on-call-duty"
-      - "pt.undecided.on-call-cover-during-product-transfer"
       - "pt.undecided.on-call-terms-not-defined"
     permission: "pt:permission/on-call-and-operating-procedures/record-on-call-duty"
     callers:
@@ -56,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 4: cover during a transfer, what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs."
+    open_note: "Contract open questions 2 to 4: what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs. Cover during a transfer is settled: both teams hold on-call for an overlap (Product Evolution 14 and 15, guarantee 6)."
 
   - id: "pt:operation/on-call-and-operating-procedures/propose-runbook"
     purpose: "Draft or update a runbook for running the product or handling an incident."

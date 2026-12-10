@@ -22,6 +22,11 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 18; open register bss-067)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-104)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-104)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
 ---
 
 # Hiring under corporate procedures: capability contract
@@ -35,7 +40,8 @@ Promises the Business Support Team that the person it selected for itself, and n
 | The team's selection | The selected person's identity, as the team's consensus decision | Membership & hiring (Member selection); the decision is made in Consensus decisions & escalation. Held in Membership & hiring, the team's own records | yes | always |
 | The vacancy and its published role | A vacancy opened within corporate hiring procedures, for a published role | Membership & hiring (Vacancy definition); the role is published in Talent acquisition, Management Team | no | always |
 | The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team | no | always; Open while none is published |
-| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary); never the findings of a check | Talent acquisition, Management Team (New-hire intake) | yes; held in Talent acquisition | after the hand-over |
+| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary); never the findings of a check | Talent acquisition, Management Team (New-hire intake: `approve-hire`, `decline-hire`), on the row "Talent acquisition \| The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring" (open register 2 confirm-apply, Q-104) | yes; held in Talent acquisition | after the hand-over |
+| The selected person's withdrawal | Only that the selected person withdrew; no reason and no other personal data | Talent acquisition, Management Team (New-hire intake: `record-withdrawal`, confirmed by The Board, C-06 A), on the same row | yes | when the person withdraws after the hand-over |
 | The employee, handed back to the team | That the person is employed by Durion | Talent acquisition, Management Team (New-hire intake) | yes; held in Human Resources | when intake is complete |
 
 ## Outputs
@@ -70,8 +76,9 @@ Promises the Business Support Team that the person it selected for itself, and n
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the Management Team's role and pay frameworks contract |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
 | After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | The team decides what to do with its vacancy; Open |
-| After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | Open | Open (entry, open question 6) |
-| The hand-over or the hand-back has no agreed message to travel by | `bss.undecided.own-hire-handover-message` | Open: no context-map row and no cross-domain contract carries the Business Support Team's own hire | Stops and raises the open question (Open questions, 1) |
+| After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | The person is not placed in the team; the team is told only that the person withdrew | What the team does next (reopen selection or close the vacancy) sits in Membership & hiring and is Open (open question 5) |
+
+`bss.undecided.own-hire-handover-message` is no longer used here: the approval, a decline and a withdrawal come back on their own row, each with an emitting operation (open register 2 confirm-apply, Q-104; The Board, C-06 A, 10 December 2026).
 
 ## Rules enforced
 
@@ -99,11 +106,11 @@ Dependencies on Member selection, Consensus decision-making and Vacancy definiti
 - Rules: [`hiring-within-corporate-procedures`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md), [`hire-approval-on-published-conditions`](../../../management/knowledge-catalog/policies/hire-approval-on-published-conditions.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?"; Management domain map, Decisions from review, "Does new-hire intake approve the hire a team has selected?" and "Who makes the offer to the person a team has selected: the team or the Management Team?" (4 December 2026); "Is a budget confirmation a condition of opening a vacancy or of handing a selected hire over?" and "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?" (5 December 2026).
 - Common version: [`common-hiring-within-corporate-procedures`](../../../management/knowledge-catalog/contracts/common-hiring-within-corporate-procedures.md) (Management catalog), the slot this capability fills.
-- Cross-domain contracts it relies on: none exists. [`talent-acquisition-to-membership-hiring-procedures-and-hires`](../../../management/knowledge-catalog/contracts/talent-acquisition-to-membership-hiring-procedures-and-hires.md) covers Product Teams only. The other side's capability contract is [`new-hire-intake`](../../../management/knowledge-catalog/contracts/new-hire-intake.md).
+- Cross-domain contracts it relies on: none exists, although the context-map rows for the hand-over, the outcome coming back and the first-day hand-back now exist (open question 1). [`talent-acquisition-to-membership-hiring-procedures-and-hires`](../../../management/knowledge-catalog/contracts/talent-acquisition-to-membership-hiring-procedures-and-hires.md) covers Product Teams only. The other side's capability contract is [`new-hire-intake`](../../../management/knowledge-catalog/contracts/new-hire-intake.md).
 
 ## Open questions
 
-1. No context-map row carries the selected hire from Membership & hiring (Business Support Team) to Talent acquisition, or the hire approval and the employee back. No cross-domain contract was written and the tool design has no event.
+1. Settled in part: the selected hire goes from the team to Talent acquisition (steward survey, Team Management other 18 and open register bss-067 (b); context map, Management Team table, "Membership & hiring | The team's selected hire, handed over by the team only, by the Product Team's route, to Talent acquisition" and "Candidate screening support | The selected person's applicant record, sent by the team after it has selected"), and the employee comes back on the first day ("Membership & hiring | The hire handed over on the first day, from Talent acquisition"). Settled since: the hire approval, a decline and the selected person's withdrawal come back on their own row, "Talent acquisition | The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring | Into Business Support", from `approve-hire`, `decline-hire` and `record-withdrawal` (open register 2 confirm-apply, Q-104; The Board, C-06 A), so `bss.undecided.own-hire-handover-message` retires. Still open: no cross-domain contract covers the Business Support Team's own hire, so the tool design names the events in input notes and has no events entry.
 2. Settled; no longer open: there is no budget confirmation to carry (decision of 5 December 2026, Management domain map, Decisions from review). The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: no budget confirmation is a condition of the hand-over (same decision; precondition 3 was removed). The number is kept so that references to the questions below still hold.
 4. Settled; no longer open as an error of this capability: corporate procedures bind at intake only once published as conditions, and a hire that fails one is declined there (`mgmt.declined.published-condition-not-met`, above). The code `bss.undecided.own-hire-outside-corporate-procedures` is withdrawn here, as the Product Team's mirror is (steward survey, Product Team Management 2, carried by `pt-management`). The number is kept so that references still hold.

@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-021)
 ---
 
 # Ontology check integration
@@ -69,7 +70,7 @@ Settled by a recorded decision, a domain or context map, a catalog rule or the g
 - **The steps bind no team.** They change nothing in a team's ontology, no team is required to adopt them, and the Technical Team approves or blocks nothing in a team's release; only a standard approved in the Management Team's Standards subdomain binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md); Technical context map, Domain coupling, "Tooling the teams run themselves").
 - **Both routes.** Packaged steps reach DevOps on "pipeline tooling, CI checks"; the tools reach Catalog stewardship & change control on "ontology validation tooling" (decision, Knowledge Engineering 3).
 - **A failed step is a finding; the team sets whether it blocks.** A failed packaged ontology check is a finding the Product Team weighs, and the team sets whether it blocks its own pipeline. Once the team adopts a step, it is one of Delivery pipeline operation's checks in DevOps, enforced by the team's own pipeline, and Catalog stewardship & change control reads the ontology results. A failure is a non-conformance only where an approved standard requires the check (decisions, Knowledge Engineering 2; Product Development 8).
-- **Faults are warned about from here.** A fault in packaged steps supplied here, not being a packaged innovation, is handled by this subdomain, which warns its adopters using the one register (decision, Experimentation & Innovation 4).
+- **Faults are warned about from here.** A fault in packaged steps supplied here, not being a packaged innovation, is handled by this subdomain, which warns its adopters using the one register (decision, Experimentation & Innovation 4). The warning is its own command, `issue-fault-warning`, modelled on Pipeline tooling provision's, approved before effect by the Pipeline tooling engineer (contract guarantee 9; open register 2, tech2-021).
 
 Not settled; each is an open question:
 
@@ -106,6 +107,6 @@ None is needed. Packaged steps hold checks and automation, not records of people
 2. *Closed* (Knowledge Engineering 2; Product Development 8): a failed step is a finding the team weighs; the team sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check.
 3. **The line with Pipeline ontology checks.** That capability "packages the measurements as checks"; this one packages "checks ... so they run as pipeline steps". Nothing beyond the graph descriptions draws the line (`tech:catalog/capability/pipeline-ontology-checks`, open question 3). Needs agreement from `tech-knowledge-engineering`.
 4. **Agent automation.** The row "automation" from Automation & agent tooling has no cross-domain contract, and what makes automation ready to package (Pipeline automation, `tech:capability/pipeline-automation`, no entry) is not recorded. Not used in this journey.
-5. **Fault and correction.** *Partly closed* (Experimentation & Innovation 4): the subdomain that supplied the faulty tooling warns its adopters using the one register. How a corrected version is given (`tech:journey/ontology-quality-tool-fault`; Responding to a fault in delivery tooling) is outside this entry.
+5. **Fault and correction.** *Partly closed* (Experimentation & Innovation 4): the subdomain that supplied the faulty tooling warns its adopters using the one register; here by the command `issue-fault-warning` (contract guarantee 9; open register 2, tech2-021). How a corrected version is given (`tech:journey/ontology-quality-tool-fault`; Responding to a fault in delivery tooling) is outside this entry.
 6. **The approving role.** The graph's mode reason says "a role approves the packaging" without naming it; this entry takes the owner. Role question, parked for the Management domain map's open questions.
 7. **Shared register.** Whether packaged steps are listed in the register of recommendations and adoptions (stage 6 gap: needs agreement from `tech-architecture-standards`).

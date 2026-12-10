@@ -29,7 +29,7 @@ Subdomain **Domain agent methods**, in the Technical Team's **AI & Agent Enginee
 
 - **Ontology engineering methods** (Knowledge Engineering, partnership "Domain agents apply the knowledge-engineering methods"): the context map carries "Ontology engineering methods | Domain agent methods | knowledge-engineering method | Domain agents follow the knowledge-engineering lifecycle". The four kinds of rule a proposal is classified into come from that lifecycle (guide 3).
 - **Same domain** (shared kernel "Agent, tool, generator, permission mapping"): Agent-led domain research and Ambiguity detection sit beside it in Domain agent methods; *Agent tooling from methods* in Automation & agent tooling turns a published method into tooling ("agent tooling" row).
-- **Product Teams:** the method goes out on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). The graph instead relates this capability to **Catalog stewardship & change control** ("decision by human stewards on which proposals become accepted meaning"). The two do not name the same receiving subdomain (Open questions 3). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md).
+- **Product Teams:** the method goes out on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). The graph also relates this capability to **Catalog stewardship & change control** ("decision by human stewards on which proposals become accepted meaning"), which says where proposals are used, not where the method crosses: both subdomains sit in the Product Team's Product Ontology domain and may share a model (Open questions 3). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md).
 - **External party:** AI model providers ("AI model providers | Domain agent methods | models, APIs | Two-way"), reached only through an anti-corruption layer (Technical context map, section 3). The method names no model or provider.
 
 ## Roles
@@ -74,7 +74,7 @@ Not settled; each is an open question:
 
 ## Trial and test
 
-A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for rule proposal (open-register tech-041).
+A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved; a version put for approval before its trial has run is not approved (`tech.not-ready.method-version-not-trialled`, second confirmation cycle, Q-120). The missed-ambiguity test applies to Ambiguity detection only; no test is invented for rule proposal (open-register tech-041).
 
 ## Rules it depends on
 
@@ -102,9 +102,9 @@ None is needed to define the method. A team applying it may draft proposals from
 
 ## Open questions
 
-1. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use" (gap, `tech:journey/domain-agent-method-release`, stage 5).
+1. **Testing the method.** Decided: no separate test is defined for keeping proposals labelled and leaving decisions to human stewards; the version's sandbox trial (stage 4 of `tech:journey/domain-agent-method-release`) and the Agent methods engineer's approval are the check (open-register tech-041). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). The graph no longer carries the earlier stage 5 gap (checked 10 December 2026).
 2. **Decision behind a rule.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, this journey, stage 13). Whether a rule proposal must name where its decision is recorded depends on it. Needs agreement from `pt-product-ontology`.
-3. **Receiving subdomain.** The context maps carry the method to Knowledge acquisition & practitioner research; the graph relates this capability to Catalog stewardship & change control. Needs agreement from `pt-product-ontology`.
+3. **Receiving subdomain.** Decided (second confirmation cycle, 10 December 2026, Q-055, agreed with `pt-product-ontology`): the method goes to Knowledge acquisition & practitioner research on the "domain agent methods" row, and no row goes to Catalog stewardship & change control; Rule classification and state modeling uses the method inside the Product Ontology domain. The graph edge to Catalog stewardship & change control stays. `tech.undecided.rule-proposal-method-receiver-not-agreed` is retired with no replacement.
 4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
 5. **Stage 13 roles.** The stage names no Technical Team role although it uses two Technical Team method capabilities beside this one.
 6. **Revision.** Whether proposals drafted under an earlier version of the method are re-checked when the method is revised is not recorded.

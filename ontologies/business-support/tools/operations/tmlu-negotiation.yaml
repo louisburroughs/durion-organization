@@ -100,6 +100,11 @@ operations:
         personal_data: true
         required: open
         note: "Whether anything of it comes with the member is not decided (contract open question 1)."
+      - fact: "The TMLU procedures in force and their changes"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force, the one event published once and sent to TMLU facilitation and here (open register 2 confirm-apply, Q-051 option B). No events entry yet: Governance's cross-domain contract for Responsibilities & TMLUs is not written. Open until the procedures' content is recorded (contract open question 4)."
     outputs:
       - fact: "That the negotiation is open"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -166,11 +171,10 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 9, 10, 11]
+    guarantees: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
     errors:
       - "bss.not-permitted.own-tmlu-negotiation-by-ai-agent"
       - "bss.declined.own-consensus-not-reached"
-      - "bss.undecided.own-tmlu-negotiation-not-concluded"
     permission: "bss:permission/tmlu-negotiation/record-negotiation-concluded"
     callers:
       roles:
@@ -178,7 +182,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed follows the Team Management 6 route (mediation, then Governance, then back to the team). Still open: a new hire's first TMLU that is not agreed (contract open question 6)."
+    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed follows the Team Management 6 route (mediation, then Governance, then back to the team). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
 
   - id: "bss:operation/tmlu-negotiation/record-first-tmlu-pending"
     purpose: "Record that a transferred member's first TMLU is not yet agreed and is pending, so that the transfer can be reported with the TMLU marked pending."
@@ -221,6 +225,6 @@ events: []
 
 open_questions:
   - "No event is written and no operation asks TMLU facilitation for facilitation: no context-map row or cross-domain contract links the Business Support Team's own Responsibilities & TMLUs with TMLU facilitation (contract open question 3)."
-  - "No operation reads the TMLU procedures: they are not in a catalog and no context-map row brings them to Responsibilities & TMLUs (contract open question 4)."
+  - "record-negotiation-opened reads the TMLU procedures (Q-051 option B: the one Governance event tmlu-procedures-in-force gets this second consumer). The events entry (direction consumes, counterpart mgmt:subdomain/governance, operation record-negotiation-opened) is written once Governance's cross-domain contract for Responsibilities & TMLUs exists; then bss.undecided.own-tmlu-procedures-not-available is reviewed for retirement (contract open question 4)."
   - "No operation receives a transferred member or the Technical Team's hand-over: no context-map row carries either to the Business Support Team (contract open question 7)."
   - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

@@ -228,8 +228,22 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/gherkin-acceptance-criteria-method/gherkin-practice-approved"
+    direction: consumes
+    fact: "The Gherkin acceptance criteria practice and templates"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates"
+    counterpart: "tech:subdomain/specification-contract-methods"
+    operation: "pt:operation/capability-and-specification-writing/propose-specification"
+  - id: "tech:event/story-to-capability-decomposition-method/method-revision-offered"
+    direction: consumes
+    fact: "That an approved revision of the method and templates for turning user stories into capabilities is available"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates"
+    counterpart: "tech:subdomain/specification-contract-methods"
+    operation: "pt:operation/capability-and-specification-writing/propose-capability-record"
 
 open_questions:
-  - "No event: no context-map row carries stories in from, or specifications out to, Product engineering (contract open question 1); the row to Catalog stewardship is inside the Product Ontology domain."
+  - "No event is emitted: no context-map row carries stories in from, or specifications out to, Product engineering (contract open question 1); the row to Catalog stewardship is inside the Product Ontology domain. Two Technical Team method releases are consumed (added 10 December 2026 under point 23 of The Board's confirmations); both are optional inputs (Product Development 3)."
   - "Where Gherkin files sit for a product (one file per capability, or under specifications/<slug>/) is not decided (entry open question 6)."

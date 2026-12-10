@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
@@ -37,7 +38,7 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
 | A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome); or, for a vendor every product depends on, that it stands as "returned: checks failed" with the failed check named, until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation (L4, 9 December 2026) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
-| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
+| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`), on the row Product engineering to Reusable frameworks & components, "Shipped-component records, read for adoption" (Technical context map); a team's own purchase of a recommended component reaches the register on this row too, and on no other (open register 2, pt2-018) | no | always, to record an adoption |
 | A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
@@ -73,7 +74,7 @@ The register names teams, never a person.
 11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
 12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
 13. Ontology quality tooling is entered as a component, and its adoption is shown by the adopting team's own dependency record, with no report asked of the team ("Ontology quality tooling is entered as a component"; Technical steward-survey decisions, Knowledge Engineering 4).
-15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026).
+15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026). The adoption is read from the product's shipped-component record on the row "Shipped-component records, read for adoption"; the team's purchase order sends no adoption to Component sourcing, and no row from Purchasing & outside services carries one, so an adoption is never counted twice (open register 2, pt2-018).
 14. The register owns only what the Technical Team recommended and who adopted it. It refers to, and does not own, a product's shipped-component record, a shared semantic model or a data asset; for a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Business Support steward-survey decisions, Data Management & Security 6 and 17). No scenario states it.
 
 It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).
@@ -128,7 +129,7 @@ The order-only edge from Component maintenance and release is reported in that c
 ## Open questions
 
 1. What counts as a recommendation (entry, open question 1).
-2. Decided: adoption counts from shipped-component records, and no team is asked to report (Architecture & Standards 9). Precondition 3 can be checked by rule once a context-map row carries the records in (entry, open question 5).
+2. Decided: adoption counts from shipped-component records, and no team is asked to report (Architecture & Standards 9). The records come in on the row "Shipped-component records, read for adoption" (Technical context map; open register 2, pt2-018), so precondition 3 can be checked by rule.
 3. When and against what the register is reconciled (entry, open question 3).
 4. Who outside the Technical Team may read the register (entry, open question 4).
 5. The hand-overs with no context-map row (entry, open question 5).

@@ -32,8 +32,8 @@ operations:
       is approved.
     when_not_to_use: >-
       Do not use it to install or operate anything in a product: that is the Product Team's
-      Reliability monitoring. Do not use it to set what is fitted for an agent's trail while the
-      line with Agent action observability is open.
+      Reliability monitoring. Do not use it to build practices, dashboards or alerts for an
+      agent's actions: that is Agent action observability, on top of the fitted trail component.
     inputs:
       - fact: "The call for a version"
         from: "open"
@@ -59,7 +59,6 @@ operations:
     errors:
       - "tech.not-ready.no-monitoring-tooling-call-stated"
       - "tech.undecided.observability-tooling-split"
-      - "tech.undecided.monitoring-and-agent-observability-split"
       - "tech.undecided.monitoring-need-from-product-team-no-link"
       - "tech.undecided.telemetry-personal-data-handling"
     permission: "tech:permission/monitoring-tooling-provision/propose-monitoring-tooling-version"
@@ -75,7 +74,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built version, before any team is offered it."
     open: true
-    open_note: "The lines with Observability pattern adoption and Agent action observability, a team's need and personal data are open (contract open questions 1, 2, 3 and 5)."
+    open_note: "The line with Observability pattern adoption, a team's need and personal data are open (contract open questions 1, 3 and 5)."
 
   - id: "tech:operation/monitoring-tooling-provision/approve-monitoring-tooling-version"
     purpose: "Approve a built version of the monitoring tooling, so that it is offered to every Product Team's SRE."
@@ -170,6 +169,8 @@ operations:
     when_to_use: >-
       Use it when a fault is found in a version of the monitoring tooling offered here. The warning says
       what is affected and what teams can do; a corrected version follows through the approve operation.
+      When the fault is security-relevant, the finding goes once to Security operations & incident
+      response for vulnerability tracking, and the warning does not repeat the security notice.
     when_not_to_use: >-
       Not for a packaged innovation (that goes through Adopter fault notification) and not for a fault in
       the agent action trail component, which Automation & agent tooling warns about. It repairs nothing
@@ -183,8 +184,12 @@ operations:
       - fact: "A warning of a fault in delivery tooling"
         to: "pt:subdomain/sre"
         personal_data: false
+      - fact: "A security-relevant finding about recommended observability or monitoring tooling"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        # Once, for vulnerability tracking; only when the fault is security-relevant (contract guarantee 10; open register 2, Q-085).
     preconditions: []
-    guarantees: [8]
+    guarantees: [8, 10]
     errors:
       - "tech.not-found.monitoring-tooling-version-not-found"
     permission: "tech:permission/monitoring-tooling-provision/issue-fault-warning"
@@ -254,3 +259,4 @@ open_questions:
   - "No operation retires a version or moves adopters off it: no capability covers retiring monitoring tooling (contract open question 6)."
   - "The output to Automation & agent tooling rides on no subdomain row (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
+  - "issue-fault-warning sends a security-relevant finding once to Security operations & incident response on the finding row decided by open register 2, Q-085 (contract guarantee 10). No event carries it: no cross-domain contract exists for the row yet, and what counts as security-relevant is not recorded."

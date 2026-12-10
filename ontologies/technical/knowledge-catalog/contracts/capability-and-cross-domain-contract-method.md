@@ -63,7 +63,7 @@ Not promised, because nothing recorded supports it: that a team must follow the 
 
 ## Error behaviour
 
-Codes are new and reported in the run notes, except `pt.undecided.contract-template-binding` (existing, Product Team).
+Codes are new and reported in the run notes. Whether the template binds a team raises no code: it binds only once Standards approves it (Product Team Product Development 3; open register 2, confirmation 16).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -72,7 +72,6 @@ Codes are new and reported in the run notes, except `pt.undecided.contract-templ
 | A draft is to be approved or declined and none exists | `tech.not-found.specification-method-draft-not-found` | Nothing changes | Has the method drafted first |
 | The method is asked for and none has been approved | `tech.not-found.specification-method-not-found` | No draft is given in its place | Works from the product-ontology guidelines |
 | The method is asked to write, approve or reject a team's contract, or to be required of a team | `tech.declined.outside-specification-contract-methods` | Nothing of it is done (guarantee 5) | The team writes and approves its own contracts; Standards for anything binding |
-| A team needs to know whether the template binds it | `pt.undecided.contract-template-binding` (existing, Product Team) | Nothing is required on the template's own authority (guarantee 5) | Stops and raises the open question (entry, open question 1) |
 | Teams or contract tooling are to be told that the method changed | `tech.undecided.specification-method-change-notice-not-defined` | The approved method can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced

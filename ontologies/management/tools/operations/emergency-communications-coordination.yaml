@@ -155,12 +155,11 @@ operations:
         to: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 7]
+    guarantees: [2, 3, 4, 7, 8]
     errors:
       - "mgmt.not-ready.communication-not-approved"
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
       - "mgmt.not-permitted.emergency-delivery-in-team-place"
-      - "mgmt.undecided.emergency-message-adaptation"
       - "mgmt.undecided.communication-correction-or-withdrawal"
     permission: "mgmt:permission/emergency-communications-coordination/publish-emergency-message"
     callers:
@@ -213,8 +212,14 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
     counterpart: "pt:subdomain/customer-support"
     operation: "mgmt:operation/emergency-communications-coordination/publish-emergency-message"
-
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-communications"
+    direction: consumes
+    fact: "That an emergency is declared"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"
 open_questions:
-  - "Corporate communications already emits the same fact on the same cross-domain contract (mgmt:event/corporate-communications/emergency-message-approved); which capability carries emergency messages is open (contract open question 4)."
+  - "Settled (The Board, second confirmation cycle, C-24; Q-141): this capability is the one emitter of the approved emergency message; corporate communications no longer emits it. It is consumed by pt:operation/incident-intake-and-reporting/issue-emergency-message; support-request-handling no longer delivers it."
   - "No event carries messages to and from Compliance's check: no context-map row. Breach notices are approved in Privacy & data protection (Data Management & Security 7)."
   - "No operation receives the declaration as an event: the row from Enterprise risk is owned on that side and has no contract yet."

@@ -39,7 +39,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "An input fact, not something approved. It reaches Business Support through Service request intake (steward survey, Coaching & Advice 4); the context-map rows are not yet recorded (contract open question 2)."
+        note: "An input fact, not something approved. It reaches Business Support through Service request intake (steward survey, Coaching & Advice 4); the Product Team row carries it, and no row names it for the Technical Team, the Management Team or the Business Support Team itself (contract open question 2)."
       - fact: "The kind of matter"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -54,7 +54,7 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "Consensus facilitation before escalation to Governance for every matter; other steps information only (steward survey, Coaching & Advice 1). The escalation procedure is still to define (contract open question 1)."
+        note: "Consensus facilitation before escalation to Governance for every matter; other steps information only, and nothing beyond that route is required (steward survey, Coaching & Advice 1; Conflict 4). No persistent-deadlock criterion applies (contract open question 1, closed; Q-045)."
     outputs:
       - fact: "The steps that remain"
         to: "pt:subdomain/consensus-decisions-escalation"
@@ -68,8 +68,6 @@ operations:
       - "bss.not-ready.escalation-readiness-check-not-requested"
       - "bss.declined.escalation-decision-stays-with-team"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
-      - "bss.undecided.escalation-path-not-published"
-      - "pt.undecided.persistent-deadlock-criteria"
       - "bss.undecided.escalation-readiness-guidance-for-team-without-link"
       - "bss.undecided.escalation-readiness-guidance-record-and-review"
     permission: "bss:permission/escalation-readiness-guidance/issue-remaining-steps"
@@ -84,7 +82,7 @@ operations:
       moment: after_effect
       what_is_approved: "The guidance given, reviewed afterwards against the named steps; never the team's decision whether to escalate."
     open: true
-    open_note: "The escalation procedure beyond the decided route is still to define (contract open question 1); the context-map rows are decided but not yet recorded (contract open question 2); whether guidance may reach a team before a person has seen it is open (contract open question 4)."
+    open_note: "Nothing beyond the decided route is required and no persistent-deadlock criterion applies (Coaching & Advice 1; Conflict 4; contract open question 1, closed); no context-map row names the guidance for the Technical Team, the Management Team or the Business Support Team itself (contract open question 2); whether guidance may reach a team before a person has seen it is open (contract open question 4)."
 
   - id: "bss:operation/escalation-readiness-guidance/request-facilitator-conversation"
     purpose: "Pass a team that wants to talk its remaining steps through with a person to the Consensus facilitator."
@@ -170,7 +168,7 @@ operations:
 events: []
 
 open_questions:
-  - "The route is decided for every matter (consensus facilitation, then escalation to Governance; steward survey, Coaching & Advice 1); the escalation procedure and the criteria for persistent deadlock are still to define (contract open question 1)."
-  - "The context-map rows that carry this guidance through Service request intake are decided (steward survey, Coaching & Advice 4) but not yet recorded, so no cross-domain contract and no event exist (contract open question 2)."
+  - "The route is decided for every matter (consensus facilitation, then escalation to Governance; steward survey, Coaching & Advice 1), and nothing beyond it is required (Conflict 4), so bss.undecided.escalation-path-not-published is no longer raised (open register 2, CONFIRMATIONS point 16), and no criteria for persistent deadlock are needed, so pt.undecided.persistent-deadlock-criteria is no longer raised (Q-045; contract open question 1)."
+  - "The Product Team row carries this guidance with consensus facilitation through Service request intake (steward survey, Coaching & Advice 4); no row names it for the Technical Team, the Management Team or the Business Support Team itself, and no cross-domain contract and no event exist (contract open question 2)."
   - "The Consensus facilitator's own conversation with the team has no operation: the mode makes every command unattended, and the secondary mode (AI-assisted) cannot be expressed in this file."
   - "Callers in the Technical, Business Support and Management Teams are not defined; their journeys are not covered (contract open question 6)."

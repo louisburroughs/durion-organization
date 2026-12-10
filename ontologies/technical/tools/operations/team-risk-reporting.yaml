@@ -154,7 +154,6 @@ operations:
       - "tech.declined.team-risk-report-not-accepted"
       - "tech.declined.outside-team-risk-reporting"
       - "tech.not-permitted.member-named-in-team-risk-report"
-      - "tech.undecided.team-risk-report-link-not-agreed"
       - "tech.not-ready.team-risk-report-not-agreed"
     permission: "tech:permission/team-risk-reporting/approve-team-risk-report"
     callers:
@@ -168,7 +167,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted report is reported to the Management Team as it stands."
     open: true
-    open_note: "No context-map row carries the report to Enterprise risk, (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written."
+    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written."
 
   - id: "tech:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read an approved report of the risks to the Technical Team's own work, commitments and budget."
@@ -194,7 +193,6 @@ operations:
     errors:
       - "tech.not-ready.team-risk-report-not-approved"
       - "tech.not-found.no-team-risk-report"
-      - "tech.undecided.team-risk-report-link-not-agreed"
     permission: "tech:permission/team-risk-reporting/read-team-risk-report"
     callers:
       roles:
@@ -204,12 +202,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The Enterprise risk officer is a caller on the graph edge and the Management domain map only; no context-map row carries the report (contract open question 1)."
+    open_note: "The Enterprise risk officer is a caller on the graph edge, the Management domain map and the context-map row for the report (open register tech-068); no cross-domain contract is written yet (contract open question 1)."
 
 events: []
 
 open_questions:
-  - "No event is emitted: no cross-domain contract exists, because no context-map row carries the team's delivery and financial risk from Project management to Enterprise risk (contract open question 1)."
+  - "No event is emitted: the context-map row for the report now exists (open register tech-068), but no cross-domain contract is written for it yet (contract open question 1)."
   - "No operation takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6) or an agreed treatment from the Management Team; no context-map row carries either to Project management (contract open question 7)."
   - "tech:journey/sandbox-isolation-breach (stage 3), tech:journey/mandatory-change-work-planning (stage 4) and tech:journey/budget-tracking-and-adjustment (stage 4) use this capability and were not examined; the propose operation stops on tech.undecided.team-risk-scope-not-defined where their risk is put forward (contract open question 5)."
   - "Whether the Team budget steward approves the financial part of a report is open (contract open question 8); the role is a caller, not an approver."

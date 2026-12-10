@@ -9,9 +9,10 @@
 #          ontologies/business-support/domain-models/journey-map.md (Advising a team on its budget, stage 2),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1;
 #          Finance & Investor Relations other 17),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5; conflict 6)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5; conflict 6),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-047)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team
-# Not covered, because undecided: how the team's budget reaches the report; the schedule and the
+# Not covered, because undecided: the schedule and the
 # period, and spend of a period that is not closed; whether the minimum personal data in a report
 # ever includes who claimed or spent; the Management Team's own report (no context-map row).
 # See Open questions in capabilities/team-spend-reporting.md.
@@ -36,6 +37,15 @@ Feature: Team spend reporting
     When the spend report for the team is issued
     Then the spend is set against the budget held in the books
     And Payables holds no register of the team's budget
+
+  # Proposal, resting on Finance & Investor Relations 1 and conflict 6 (second confirmation cycle, Q-047)
+  Scenario: A team with no registered budget is reported its spend only
+    Given a team has its accounts in the books and spend that belongs to it is recorded there
+    And the team has not yet registered an agreed budget in the books
+    When the spend report for the team is issued
+    Then the report carries the team's spend only
+    And it states that no agreed budget is registered
+    And nothing is shown as a budget the team has not set
 
   Scenario: The spend report passes on only aggregates or the minimum needed
     Given spend that belongs to a team includes employee expense claims and company-card spend

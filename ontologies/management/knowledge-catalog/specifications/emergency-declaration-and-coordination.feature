@@ -11,11 +11,12 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
 # Not covered, because undecided: the criteria for declaring; what the binding decisions may cover beyond their duration;
-# where the review afterwards sits; what a notice of a loss must hold.
+# who reviews the binding decisions afterwards (a role question); what a notice of a loss must hold.
 # See Open questions in capabilities/emergency-declaration-and-coordination.md.
 Feature: Emergency declaration and coordination
 
@@ -91,6 +92,18 @@ Feature: Emergency declaration and coordination
     And the binding decisions taken during it stop binding
     And the teams are told that the emergency is closed and the matter is back with them
     And the binding decisions are marked for review afterwards
+
+  Scenario: The binding decisions are reviewed in Enterprise risk after closure and the result goes to Governance for the board
+    Given an emergency has been closed in Enterprise risk
+    When the binding decisions taken during it are reviewed
+    Then the review is recorded with the emergency in Enterprise risk
+    And its result goes to Governance for the board through board reporting
+    And no binding decision is changed by the review
+
+  Scenario: The binding decisions are not reviewed before the emergency is closed
+    Given an emergency is declared and not yet closed
+    When the review of its binding decisions is to be recorded
+    Then nothing is reviewed or sent to Governance
 
   Scenario: A member holding the incident role refers without waiting for the team's consensus
     Given a situation crosses teams or cannot wait for consensus

@@ -156,8 +156,15 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning"
+    direction: consumes
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "pt:operation/product-positioning/propose-positioning"
 
 open_questions:
-  - "No event is written: the team's positioning stays inside Go-to-Market, and no context-map row links Marketing with Brand & corporate communications (contract open question 1)."
+  - "No event is emitted: the team's positioning stays inside Go-to-Market, and no context-map row links Marketing with Brand & corporate communications (contract open question 1). The published language is consumed on the row 'Catalog stewardship & change control / Marketing / accurate positioning' (open register 2, confirmation 23)."
   - "The Consensus facilitator is given the record permission from the journey stage, not from a graph edge to this capability."

@@ -11,6 +11,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033)
 ---
 
 # The Business Support Team keeps its own TMLU records
@@ -22,7 +24,7 @@ Each Business Support Team member's Team Member Letter of Understanding (TMLU) i
 ## Statement
 
 1. The Business Support Team keeps its own TMLU records.
-2. The Management Team holds the original copy for cases that lead to termination.
+2. The Management Team holds the original copy for cases that lead to termination: the Business Support Team keeps its members' originals and hands one to Governance only when a termination case concerning that member starts; the person covering the governance role stores it (The Board, open register 2, confirmation point 2, 10 December 2026). The team keeps a copy of an original it hands over, in its own TMLU records, marked as a copy with the fact and date of the hand-over, never sent elsewhere and never offered in place of the original (open register 2 confirm-apply, Q-033, confirmed by The Board on 10 December 2026).
 3. The team's own TMLU records are not held in TMLU facilitation: Business Support, as a service to teams, does not hold TMLU records, and that includes its own team's.
 4. A capability that is not TMLU negotiation, TMLU review or TMLU record keeping handles a TMLU only as a fact about it, never its content. *Proposed:* this is the shape point 1 takes in a contract, as point 4 of the Product Team's entry is there; no source states it in one sentence.
 
@@ -49,7 +51,7 @@ Draft. A policy, not an invariant: a choice a recorded decision could change. It
 
 ## Open questions
 
-1. When an original passes to the Management Team, what "a case that leads to termination" covers, and what stays with the team, are not recorded.
+1. Settled; no longer open: an original passes to Governance when a termination case starts, and the team keeps a marked copy (point 2; open register 2, confirmation point 2; Q-033). Still not recorded: how long the copy is kept (policy content for Records management & retention).
 2. Who in the team may see the content of another member's TMLU is not recorded.
 3. Which law applies to a TMLU as an employment record (US federal and the states involved, which are not listed; Canada by province) is not in the RAG.
 4. Whether one entry for all four teams, held in the Management catalog, should replace the per-team entries.

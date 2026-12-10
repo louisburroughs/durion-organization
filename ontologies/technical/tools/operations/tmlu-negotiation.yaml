@@ -100,6 +100,8 @@ operations:
       - "tech.not-ready.person-not-a-team-member"
       - "tech.not-ready.first-responsibilities-not-allocated"
       - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.not-ready.member-has-no-mentor"
     permission: "tech:permission/tmlu-negotiation/record-negotiation-opened"
     callers:
       roles:
@@ -107,7 +109,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched has no error code yet."
+    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched raises the reused codes of Mentoring & skill growth (open register 2, tech2-034)."
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
     purpose: "Record that the member and the team have negotiated the member's commitments, ready for the agreement of the member and the affected colleagues."
@@ -145,10 +147,10 @@ operations:
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
-      - "tech.undecided.tmlu-negotiation-not-concluded"
+      - "tech.not-ready.tmlu-not-agreed-by-team"
     permission: "tech:permission/tmlu-negotiation/record-negotiation-concluded"
     callers:
       roles:
@@ -156,7 +158,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: what the TMLU procedures require of a negotiation, and what happens when a dispute is not settled by the team's consensus. Who agrees is settled: the member and affected colleagues (Team Management 1)."
+    open_note: "Contract open question 4: what the TMLU procedures require of a negotiation. Who agrees is settled: the member and affected colleagues, whole-team consensus only for a dispute (Team Management 1; conflict 20). Open question 5 is closed (open register 2, tech2-017): a dispute the team cannot settle follows the Technical route (Business Support's consensus facilitation, then Governance, back to the team, then The Board with each member's position); the Technical Team keeps its own rule, not bss-118 (Board answer 8). tech.undecided.tmlu-negotiation-not-concluded is retired; the operation raises tech.not-ready.tmlu-not-agreed-by-team instead (second confirmation cycle, Q-005)."
 
 open_questions:
   - "No event is written and no operation asks Business Support for facilitation: the row is decided (Team Management 9) but not yet on the context maps, and no cross-domain contract links Responsibilities & TMLUs (Technical Team) with TMLU facilitation (contract open question 3)."

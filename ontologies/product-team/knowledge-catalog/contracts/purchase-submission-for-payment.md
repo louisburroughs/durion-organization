@@ -18,6 +18,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
 ---
 
 # Purchase submission for payment: capability contract
@@ -69,7 +72,7 @@ Codes marked *new* are proposed in this run's notes for the team's `contracts/er
 | What was received falls short of the order, or the delivery is disputed | `pt.undecided.partial-or-disputed-delivery` (*new*) | Open | Stop and raise the open question (entry, open question 3) |
 | It must be known whether the supplier's invoice is matched in the team before the purchase is passed on | `pt.undecided.invoice-matching-place` (*new*) | Nothing is matched on an assumption | Stop and raise the open question (question 2) |
 | A submission is looked for and none is recorded | `pt.not-found.purchase-submission-not-found` (*new*) | Nothing is returned | Check whether the purchase was submitted |
-| The purchase passed on was above the outside-buying limit | `mgmt.undecided.team-purchase-above-limit` (raised by Payables) | As Payables' contract states | Stop and raise the open question |
+| The purchase passed on was above the outside-buying limit and no recorded decision of the Management Team comes with it | `mgmt.not-ready.above-limit-purchase-not-decided` (raised by Payables; replaces the retired `mgmt.undecided.team-purchase-above-limit`, open register 2, Q-024, 10 December 2026) | Payables does not pay it; Payables never weighs the purchase itself (`mgmt:catalog/contract/team-purchase-payment`, guarantee 2) | Pass it on again with Governance's recorded decision from `mgmt:capability/above-limit-purchase-decision` (C-15) |
 
 Failures of payment are defined by `mgmt:catalog/contract/team-purchase-payment`, not here.
 

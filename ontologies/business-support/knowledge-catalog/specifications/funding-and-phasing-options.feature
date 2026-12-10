@@ -7,13 +7,14 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (candidate capability and roles),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 # rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario is written for a newly authorized product's needs set against its funding envelope, for a product
-# with no product results, or for an alternative that needs more funding: see the capability entry's open
-# questions 1 to 6.
+# No scenario is written for a newly authorized product's needs set against its funding envelope: see the
+# capability entry's open questions 1, 2 and 4.
 Feature: Funding and phasing options
   Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget,
   so the team has a viable path forward. The team chooses; the alternatives never become approval.
@@ -47,6 +48,16 @@ Feature: Funding and phasing options
     Then the team receives partial advice on the effect on its budget alone
     And the advice names the missing inputs
     And the choice among the alternatives stays with the team
+
+  # Open register 2, bss2-023 (10 December 2026); Product Team decisions, Finance 9.
+  Scenario: When no alternative fits, the advice says so and names what is missing
+    Given no funding, phasing or lower-cost alternative makes the plan fit
+    When the Pricing and budget advisor completes the advice
+    Then the team receives advice stating that no option fits
+    And the advice names what is missing: the remaining shortfall, or the inputs, funding or scope it lacked
+    And the advice names a separate funding request to Product portfolio management as the route for more funding
+    And nothing is refused
+    And the team decides by its own consensus what to do next
 
   Scenario: The team is not charged for the alternatives
     When the team receives the alternatives

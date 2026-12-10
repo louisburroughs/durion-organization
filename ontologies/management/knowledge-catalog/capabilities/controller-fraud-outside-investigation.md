@@ -16,25 +16,33 @@ sources:
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 21)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-008)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (4, 5, 20)
 ---
 
-# Outside investigation of fraud implicating the Financial controller
+# Outside investigation of fraud implicating someone in Accounting & financial reporting
 
-Has fraud that implicates the Financial controller investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves.
+Has fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves.
 
-Candidate capability, proposed by the open register decision mgmt-065 (9 December 2026). Nothing here is agreed.
+Candidate capability, proposed by the open register decision mgmt-065 (9 December 2026) and widened by the second open register, mgmt2-032 (10 December 2026). Nothing here is agreed. The widened graph label was confirmed by The Board on 10 December 2026 (confirmations, point 4; graph id unchanged).
 
 ## Where it sits
 
-Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The decision of 7 December 2026 (steward survey Risk & Compliance 15; Finance & Investor Relations 9): fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, is not investigated in Accounting & financial reporting. It is investigated under Compliance by an outside investigator. The outside investigator is an external party that connects to Compliance through an anti-corruption layer (Management context map). The engagement is bought through Corporate purchasing in Procurement (Procurement's Suppliers row, `mgmt-shared-operations`).
+Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The capability reaches its domain through `part_of` Compliance; no `relates_to` edge from the Risk & Compliance domain is drawn (second open register, mgmt2-008). The decision of 7 December 2026 (steward survey Risk & Compliance 15; Finance & Investor Relations 9, as amended in review): fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, is not investigated in Accounting & financial reporting. It passes to Compliance by named hand-over and is investigated under Compliance by an outside investigator; the route covers anyone in Accounting & financial reporting, not only the Financial controller (second open register, mgmt2-032). The outside investigator is an external party that connects to Compliance through an anti-corruption layer (Management context map). The engagement is bought through Corporate purchasing in Procurement (Procurement's Suppliers row, `mgmt-shared-operations`).
 
-Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`, Accounting & financial reporting) keeps every other case. In `mgmt:journey/suspected-financial-fraud` this capability replaces it at stage 4 where the suspected person is the Financial controller.
+Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`, Accounting & financial reporting) keeps every other case. In `mgmt:journey/suspected-financial-fraud` this capability replaces it at stages 4 and 5 on the branch `controller-implicated` (open register mgmt-065; second open register mgmt2-097).
 
 ## Roles
 
 Candidates; none is agreed.
 
-- Accountable: Compliance officer (`mgmt:role/compliance-officer`). Where the suspected person is the Financial controller, the Compliance officer takes the stages (4 to 6) that the Financial controller holds in any other case.
+- Accountable: Compliance officer (`mgmt:role/compliance-officer`). On the branch, the Compliance officer takes the stages (4 to 6) that the Financial controller holds in any other case.
 - The Corporate buyer (`mgmt:role/corporate-buyer`) holds the engagement as a corporate purchase; that is Procurement's capability, not this one.
 
 ## How it is done
@@ -43,37 +51,42 @@ Candidate. Mode: human-only. Provider: third-party (the outside investigator). R
 
 ## Starts when
 
-A suspicion of financial fraud implicates the Financial controller (reported by someone, or found through a fraud control), and it has been handed to Compliance by name (Finance & Investor Relations 9). In `mgmt:journey/suspected-financial-fraud` that is stage 4 ("Investigation of the facts and loss") in the branch for the Financial controller.
+A suspicion of financial fraud implicates the Financial controller or anyone else in Accounting & financial reporting (reported by someone, or found through a fraud control), and it has been handed to Compliance by name (Finance & Investor Relations 9). In `mgmt:journey/suspected-financial-fraud` that is stage 4 ("Investigation of the facts and loss") on the branch `controller-implicated`, after Compliance has requested a legal hold at stage 3 (mgmt2-034).
 
 ## Ends when
 
-The outside investigator has established the facts and the loss, the Compliance officer has recorded the findings, and they have been handed to those who must act: Employment & separation for any conduct outcome, Disputes & claims where the loss becomes a claim, Enterprise risk for the loss, with the correction of the controls following in stage 6 under the Compliance officer.
+The outside investigator has established the facts and the loss, the Compliance officer has recorded the findings, and each reader has received only what it must act on (second open register, mgmt2-031): Employment & separation the findings that concern an employee, for any conduct outcome; Disputes & claims what it needs for a claim or an insurance claim; Enterprise risk the loss and the risk entry; Accounting & financial reporting only the established loss amount and the control failures it must correct, for stage 6, never the findings in full; and Governance the result (the established loss and the control failures found) for the board through board reporting. The correction of the controls follows in stage 6 under the Compliance officer.
 
 ## Exceptions
 
 Settled by a recorded decision:
 
-- A suspicion that implicates the Financial controller is not investigated in Accounting & financial reporting, and the Financial controller takes no part in it, in any stage of the branch (open register, mgmt-065).
+- A suspicion that implicates the Financial controller, or anyone else in Accounting & financial reporting, is not investigated in Accounting & financial reporting, and the person implicated takes no part in it, in any stage of the branch (open register, mgmt-065; Finance & Investor Relations 9; second open register, mgmt2-032).
 - The Compliance officer instructs the outside investigator; the engagement is bought through Corporate purchasing (open register, mgmt-065).
-- The investigation decides nothing about the Financial controller's employment: conduct outcomes sit in Employment & separation, as for any case (`mgmt:capability/financial-fraud-investigation`, exceptions).
+- Records are preserved by the legal hold route: when the outside investigation starts, Compliance requests a legal hold directly through `bss:capability/legal-hold-handling` (stage 3 of the journey), before the investigator is instructed. The capability has no preservation rule of its own (second open register, mgmt2-034).
+- The outside investigation stays apart from Human Resources' investigation. Its findings that concern an employee go to Employment & separation, which decides any conduct outcome on them (`mgmt:capability/corrective-outcome-decisions`; an outcome short of termination, or a referral to the reserved termination decision through `mgmt:journey/termination`). Human Resources does not re-investigate the same facts and does not instruct or join the outside investigator, and the investigator does not decide employment (second open register, mgmt2-033).
+- Who reads the findings (second open register, mgmt2-031): Compliance; Employment & separation (conduct outcome), Disputes & claims (a claim or an insurance claim) and Enterprise risk (the loss and the risk entry), each receiving only what it must act on; Accounting & financial reporting only the established loss amount and the control failures it must correct, never the findings in full. Governance is told through `mgmt:capability/board-reporting` whenever someone in Accounting & financial reporting is investigated that the investigation is open (confirmations of 10 December 2026, point 20) and, when it closes, the result goes to the board through board reporting; Governance acts on none of the findings and does not investigate. Existing investor relations gets only what Governance releases under the disclosure policy.
+- The findings reach Employment & separation over the Management context-map row "Compliance -> Employment & separation: findings of an outside fraud investigation that concern an employee, for any conduct outcome (controller-implicated branch of suspected-financial-fraud)" (second open register, mgmt2-022); a row is drawn for each other reader of the findings (Accounting & financial reporting, Disputes & claims, Enterprise risk) (confirmations of 10 December 2026, point 20).
+- Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve, since someone there may be implicated (confirmations of 10 December 2026, point 5).
+- The investigation decides nothing about the employment of the person implicated: conduct outcomes sit in Employment & separation, as for any case (`mgmt:capability/financial-fraud-investigation`, exceptions; mgmt2-033).
 - The capability does not take in or pursue a claim: that is Disputes & claims' ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md)).
 - It does not set or change the fraud-prevention strategy or the controls: that is Compliance's strategy and Finance's operation ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)).
 
 Not settled; each is an open question:
 
-- Whether and by whom suspected fraud is reported to an authority (no source in the repository; same point as in `mgmt:capability/financial-fraud-investigation`, open question 6).
-- How records are preserved for this case: the legal hold is requested by Compliance, which may do so directly (`mgmt:capability/government-inquiry-response` is a different case).
-- How the investigation joins HR's investigation where the Financial controller is an employee under investigation.
+- Whether and by whom suspected fraud is reported to an authority (needs evidence, second open register mgmt2-035; same point as in `mgmt:capability/financial-fraud-investigation`, open question 6).
+- What qualifies an outside investigator (policy content, second open register mgmt2-030).
 
 ## Rules it depends on
 
 - [Finance operates the fraud controls under Compliance's strategy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md) (Management Team, draft).
 - [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft).
+- Business Support's rule on who may request a legal hold: Compliance may request one directly (domain map, Compliance); the hold itself is handled in `bss:capability/legal-hold-handling` (`bss-data-management-security`).
 - No external constraint is linked: no law on investigating an officer, on the independence of an investigator or on reporting fraud is in the RAG (US federal and the states involved, which are not listed; Canada). No law is stated here.
 
 ## Used by
 
-- `mgmt:journey/suspected-financial-fraud`, stage 4, in the branch where the suspected person is the Financial controller; and, in that branch, stages 5 and 6 with the Compliance officer in place of the Financial controller (graph changes proposed in the apply notes of the open register).
+- `mgmt:journey/suspected-financial-fraud`, on the branch `controller-implicated`: stage 4 (replacing `mgmt:capability/financial-fraud-investigation`; open register mgmt-065) and stage 5 (replacing it again; second open register mgmt2-097, which also removes the stage 5 gap); in that branch, stage 6 with the Compliance officer in place of the Financial controller. The branch condition's widening to anyone in Accounting & financial reporting (mgmt2-032) is listed in the second open register's apply notes.
 
 ## Specification
 
@@ -85,7 +98,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-Yes, flagged. The investigation concerns a named officer and the records it draws on may identify employees, card holders or suppliers' staff. Which security, privacy and retention rules bind the investigation record is for Business Support's Data Management & Security to say.
+Yes, flagged. The investigation concerns a named person in Accounting & financial reporting and the records it draws on may identify employees, card holders or suppliers' staff. Which security, privacy and retention rules bind the investigation record is for Business Support's Data Management & Security to say. **Proposal** of `bss-data-management-security`, not adopted (second open register, mgmt2-034): the investigator works from copies in a restricted repository (`bss:capability/restricted-repository-management`) with access through Identity & access management, and for the hold's duration Accounting & financial reporting withdraws the implicated person's ability to change or dispose of records through Identity & access management.
 
 ## Evidence
 
@@ -93,8 +106,10 @@ No outside evidence is in the RAG for this capability. See the legal points abov
 
 ## Open questions
 
-1. What qualifies an outside investigator (independence from Durion and from the person concerned), and how Compliance chooses one. No source.
-2. Whether the Compliance officer alone may read the findings, and who else (the board, the CEO) is told and when, since the Financial controller is excluded.
-3. Whether suspicion about someone else in Accounting & financial reporting follows the same route (the decision of 7 December 2026 says "anyone in Accounting & financial reporting"; the open register names the Financial controller).
-4. Reporting to an authority; preservation of records; joining HR's investigation (see Exceptions).
-5. The context-map rows: from Accounting & financial reporting to Compliance (the named hand-over) and from Compliance to Employment & separation (conduct outcome) are not in the Management context map.
+1. What qualifies an outside investigator (independence from Durion and from the person concerned), and how Compliance chooses one. Policy content (second open register, mgmt2-030).
+2. *Decided 10 December 2026 (second open register, mgmt2-031):* the readers of the findings and what each receives (Exceptions). Which person reads them in each subdomain is a role question.
+3. *Decided 10 December 2026 (second open register, mgmt2-032):* the route covers anyone in Accounting & financial reporting.
+4. Reporting to an authority: needs evidence (mgmt2-035). *Decided 10 December 2026:* preservation by the legal hold route (mgmt2-034); the investigation stays apart from Human Resources' (mgmt2-033).
+5. *Decided 10 December 2026 (second open register, mgmt2-022):* the row Compliance to Employment & separation is drawn; the named hand-over from Accounting & financial reporting to Compliance is row 117 of the Management context map.
+6. *Decided 10 December 2026 (The Board's confirmations, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve. The Proposal under Personal data stays not adopted.
+7. *Decided 10 December 2026 (The Board's confirmations, points 4 and 20):* the wording "anyone in Accounting & financial reporting" is confirmed for the label, branch condition and error text; Governance is told whenever someone in Accounting & financial reporting is investigated; a context-map row is drawn for each reader of the findings.

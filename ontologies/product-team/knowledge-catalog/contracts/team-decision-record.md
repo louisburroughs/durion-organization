@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-048)
 ---
 
 # Team decision record: capability contract
@@ -41,7 +43,7 @@ Promises the members of a Product Team that what the team decision record shows 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20) | depends on the decision; none for a bonus structure and split |
+| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20); the Technical Team's `tech:capability/research-method-piloting`, which reads the hosting team's acceptance or refusal of a pilot invitation (open register 2, tech2-048; which context-map row carries it is open, question 11) | depends on the decision; none for a bonus structure and split |
 | That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions
@@ -60,6 +62,7 @@ Promises the members of a Product Team that what the team decision record shows 
 7. For a bonus decision the record holds only the bonus structure and the split, never a member's allocation; per-member allocations are kept in Profit participation allocation's own record, which sends them to Payroll & benefits (scenario "The record holds the bonus structure and the split, never a member's allocation"; steward survey, Finance 4).
 8. The team's consensus on a launch (go or no-go) and on a product brand is held here, and Marketing can read it; a product brand stands as the team's once that consensus is recorded (scenario "A launch or product brand decision is readable by Marketing"; steward survey, Go-to-Market 10 and 12).
 9. The record is the business-decision record an architecture decision record links to: each entry's stable id is in a form a check can resolve (steward survey, Go-to-Market 20). No scenario.
+10. The team's acceptance or refusal of a Technical Team pilot invitation is held here, reached by the team's consensus in `pt:capability/consensus-decision-making`, with no gate and no obligation; `tech:capability/research-method-piloting` reads the accept or decline from this record (open register, tech-055; open register 2, tech2-048). No scenario.
 
 It promises nothing about whether the recorded decision fits the corporate rules for bonuses, which this capability does not check (capability entry, Rules it depends on).
 
@@ -111,4 +114,5 @@ Edges to capabilities of `pt:journey/bonus-structure-and-payout` only.
 7. Whether Records management & retention is told that a record was disposed of or kept under a hold.
 8. Settled: Bonus payout relies on the allocations Profit participation allocation sends from its own record, not on this record (steward survey, Finance 4).
 9. Whether the record shows a declared personal stake or a member standing aside (journey gap at stage 3; the conflict-of-interest rule's content is not in a catalog).
-10. Whether an undecided, escalated or returned matter is shown, and whether an entry states the limit set by the Management Team that a decision was taken within.
+10. Whether an undecided, escalated or returned matter is shown, and whether an entry states the limit set by the Management Team that a decision was taken within. Settled for what a returned matter is: the Management Team's outcome is direction that returns the matter to the team, binding only on a reserved matter, so it is not recorded as the team's decision (Management Strategy & Governance 6; open register 2, pt2-039).
+11. Which context-map row carries the team's accept or decline of a pilot invitation to Practitioner research methods (Technical Team): the nearest existing row is Knowledge acquisition & practitioner research to Practitioner research methods ("method pilots run in the team's research"), which starts in another subdomain (open register 2, tech2-048; for `context-map-cartographer`).

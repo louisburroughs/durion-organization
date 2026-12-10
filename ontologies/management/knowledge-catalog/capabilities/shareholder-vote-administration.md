@@ -50,7 +50,7 @@ None of these is settled by a recorded decision; each is an open question.
 
 - Whether the matter needs a vote at all is not established (Open questions 1).
 - The rules of the vote (who may vote, notice, quorum, the majority needed, consent in writing) are not recorded (Open questions 2).
-- Who is entitled to vote cannot be established: where the share register is kept is not stated (Open questions 3).
+- Who is entitled to vote: *settled* in where it is read; the shareholder register sits with the corporate records in Governance (Strategy & Governance 8; Open questions 3).
 - The vote does not approve the matter: what then happens to the transaction sits with its lead, not here.
 - A shareholder or investor disputes the count or the outcome.
 - The matter is withdrawn before the vote is held.
@@ -77,7 +77,7 @@ None of these is settled by a recorded decision; each is an open question.
 
 ## Personal data
 
-Yes. Who is entitled to vote, what each holds and how each voted are facts about investors and shareholders, who may be persons. They are held in Existing investor relations; where the share register itself is kept is not stated. The contract flags them. Whether a recorded outcome shows how a named investor voted is open.
+Yes. Who is entitled to vote, what each holds and how each voted are facts about investors and shareholders, who may be persons. They are held in Existing investor relations; the share register itself sits with the corporate records in Governance (Strategy & Governance 8). The contract flags them. Whether a recorded outcome shows how a named investor voted is open.
 
 ## Evidence
 
@@ -87,7 +87,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **Which matters need a shareholder or investor vote**, and who establishes that for a given matter (journey gap, stage 5; transaction entry, open question 1). Delaware (US) law and the corporate documents are not in the RAG.
 2. **The rules of a vote**: who may vote, how much notice, what counts as a quorum, which majority, whether consent may be given in writing instead of at a meeting, and whether classes of investors vote apart. None is recorded, so no scenario states how a count decides.
-3. **Where the share register is kept.** "Governance keeps directors and officers, but the share register is not named" (gap in `mgmt:journey/capital-raise`, stage 8). Without it, who is entitled to vote has no recorded source.
+3. **Where the share register is kept: settled** (Strategy & Governance 8, 7 December 2026; open register 2, Confirmation 16): with the corporate records in Governance. `mgmt.undecided.share-register-not-located` is no longer raised. Still open: no context-map row is named for Existing investor relations to read it, and the stage 8 gap of `mgmt:journey/capital-raise` still says the register is not named.
 4. No context-map row carries the matter needing a vote from Governance or Strategy to Existing investor relations, or the certified outcome from Existing investor relations to Governance for the corporate records. The only row from Existing investor relations to Governance carries "the investors' board nominations".
 5. What "certifies" means and whether the Corporate secretary, not the Investor relations officer, certifies an outcome for the corporate record. The graph gives the capability one accountable role.
 6. What happens when the vote does not approve the matter, or when the count is disputed.

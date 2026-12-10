@@ -17,6 +17,10 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-043)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-063)
 ---
 
 # Vendor data recovery: capability contract
@@ -71,7 +75,15 @@ None in the catalog.
 
 ## Related capabilities
 
-Not in a graph: the capability has no `uses` edge from a journey stage yet (capability entry, open question 1). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation), `pt:capability/team-vendor-exit-planning`.
+Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is in the graph since 10 December 2026). Typed edges confirmed in the second confirmation cycle (10 December 2026):
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/vendor-data-recovery` | requires | `pt:capability/team-vendor-exit-planning` | A recovery starts only once the team is leaving the vendor (precondition 2; Q-065; The Board, C-26 item 4) |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/vendor-data-recovery` | Stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract (Q-063, option A) |
+| `pt:capability/vendor-data-recovery` | requires | `bss:capability/contract-ending-and-transfer-support` | Precondition 1 holds only because the contract's data-return terms were passed on (Legal 11; guarantee 7 of `bss:catalog/contract/contract-ending-and-transfer-support`), after the team asked for support. It approves nothing about the recovery. Replaces the old `customer-environment-and-data-migration` `parallel_with` edge (Q-064; The Board, C-26 item 3; `bss-legal` agreed on 10 December 2026) |
+
+The `requires` edge to `bss:capability/contract-ending-and-transfer-support` was held until `bss-legal` agreed; it agreed on 10 December 2026 and the edge is drawn (condition: only the data-return terms, passed on after the team asked for support).
 
 ## Links
 
@@ -81,6 +93,6 @@ Not in a graph: the capability has no `uses` edge from a journey stage yet (capa
 
 ## Open questions
 
-1. **Stage 4 of `pt:journey/team-vendor-exit`** does not use this capability in the graph.
-2. **Accountable role and approver role** (open register, pt-047): parked.
+1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, in place of `pt:capability/customer-environment-and-data-migration`; the graph edge is drawn.
+2. **Accountable role and approver role** (open register, pt-047): answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Delivery engineer (`pt:role/delivery-engineer`), a candidate role (open register 2, pt2-042).
 3. **Personal data** in the recovered data: flags not reviewed by Data Management & Security.

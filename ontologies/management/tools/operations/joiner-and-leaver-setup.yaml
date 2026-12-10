@@ -5,6 +5,7 @@ id: "mgmt:tools/operations/joiner-and-leaver-setup"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-23).
 
 capability: "mgmt:capability/joiner-and-leaver-setup"
 contract: "mgmt:catalog/contract/joiner-and-leaver-setup"
@@ -215,6 +216,50 @@ operations:
     open: true
     open_note: "Only the order of steps from Shared Operations 14 and the triggers from Human Resources 2 and Data Management & Security 8 are designed. The signal for a move or a hire not going ahead, the legal hold check and the cross-domain contract for revoking access are open (contract open question 6); the new code `mgmt.not-ready.legal-hold-check-not-cleared` is to be defined in errors.md. The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
 
+  - id: "mgmt:operation/joiner-and-leaver-setup/record-leaver-account-closure"
+    purpose: "Close the accounts made for a leaver, after revocation, preservation and the legal hold check, checking holds again when the closure takes effect."
+    kind: command
+    when_to_use: >-
+      Use it for a departure once access has been revoked, the records have been preserved and the
+      legal hold check has cleared (Shared Operations 14; conflict 25).
+    when_not_to_use: >-
+      Never before the legal hold check has cleared, and not if a hold is found when the closure takes
+      effect. It revokes no access (Identity & access management does), releases no licence (Renewal and
+      licence tracking) and wipes no device.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:capability/offboarding"
+        personal_data: true
+        required: always
+        note: "On the context-map row from Employment & separation, 'Leaver signal (device and account recovery)' (Human Resources 2); which facts it carries is open (contract open question 6)."
+      - fact: "That the legal hold check has cleared"
+        from: "bss:capability/legal-hold-handling"
+        personal_data: false
+        required: always
+        note: "Checked again when the closure takes effect (conflict 25). On the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'."
+    outputs:
+      - fact: "That a leaver's accounts are closed"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: []
+    guarantees: [6, 11]
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.not-ready.legal-hold-check-not-cleared"
+    permission: "mgmt:permission/joiner-and-leaver-setup/record-leaver-account-closure"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-administrator"
+      moment: before_effect
+      what_is_approved: "That the leaver's accounts are closed, after revocation, preservation and the cleared legal hold check. Closing an account cannot be undone (Shared Operations 15)."
+    open: true
+    open_note: "Added by open register 2 (mgmt2-051) from guarantees 6 and 11. Closing a leaver's account counts as irreversible, so the Workplace technology administrator approves before it takes effect (The Board, C-23, 10 December 2026; Shared Operations 15). Recovering a leaver's device sits in Device provisioning and lifecycle (record-device-recovery, C-20); wiping and disposal in Equipment disposal."
+
   - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
     purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."
     kind: query
@@ -251,7 +296,7 @@ operations:
 events: []
 
 open_questions:
-  - "Of the leaver side only the order of steps from Shared Operations 14 is designed (request-leaver-access-revocation). Recovering devices, closing accounts after the legal hold check and the role holder's confirmation in the graph's secondary mode have no operation yet. The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
+  - "Of the leaver side the order of steps from Shared Operations 14 (request-leaver-access-revocation) and the closing of accounts after the legal hold check (record-leaver-account-closure, open register 2 mgmt2-051) are designed. The role holder's confirmation of a leaver's account closure is an approval before effect (The Board, C-23, 10 December 2026); recovering devices is in Device provisioning and lifecycle (C-20). The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
   - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. A context-map row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (contract open question 3). The joiner signal and the policies still have no context-map row."
   - "The decision of 4 December 2026 places creating the new employee's accounts in this capability. No operation is defined for it: the contract has no separate guarantee for creating the accounts."
   - "The joiner signal is an input fact from Talent acquisition, not a command with an approval: the setup never gates the hire."

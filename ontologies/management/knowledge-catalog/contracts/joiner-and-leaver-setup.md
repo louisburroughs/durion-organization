@@ -27,6 +27,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+  - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-23)
 ---
 
 # Joiner and leaver setup: capability contract
@@ -59,6 +62,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | The need for a purchase of a missing licence | Which licence the standard bundle lacks; never a fact about the joiner | Corporate purchasing (Procurement, same domain) (Shared Operations 13) | no |
 | The request to revoke a leaver's access | That the access of a leaver, of a person moving between teams, or of a hire that does not go ahead is to be revoked (Shared Operations 14; Data Management & Security 8); for a leaver, at once | Access revocation (`bss:capability/access-revocation`, Identity & access management, Business Support Team). Open: no cross-domain contract | yes |
 | A sole-held account for custody | An account only the leaver held, to be taken into break-glass custody (Shared Operations 14) | Break-glass access custody (Workplace technology & support, same subdomain) | no |
+| That a leaver's accounts are closed | That the accounts made for a leaver in this capability are closed, after revocation, preservation and the legal hold check, with holds checked again when the closure takes effect, and approved by the Workplace technology administrator before it takes effect (guarantees 6, 11 and 12) | Workplace technology administrator (Workplace technology & support) | yes |
 
 ## Preconditions
 
@@ -79,6 +83,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 9. The request to revoke access reaches Identity & access management from this capability alone: Human Resources publishes the leaver fact here, this capability sends the one signal, and no other sender is drawn for the same request. The identity-before-accounts order is kept (conflict 1; "The one signal to Identity & access management comes from the leaver setup").
 10. Neither the team's handover nor the legal hold check delays revocation. The handover is planned to finish before the departure; if it is unfinished then, revocation still runs and the team continues from preserved records and break-glass custody (conflict 2; "An unfinished handover does not delay revocation").
 11. On a departure the order is: revocation first and it does not move; then preservation of the records on the equipment, then the legal hold check, then each disposal. Each disposal (account closure, licence release, device wipe) checks holds again when it takes effect (conflict 25; "Each disposal checks holds again when it takes effect").
+12. Closing a leaver's account counts as irreversible: the Workplace technology administrator approves the closure before it takes effect (The Board, C-23, 10 December 2026; Shared Operations 15; "Closing a leaver's account is approved before it takes effect").
 
 ## Error behaviour
 

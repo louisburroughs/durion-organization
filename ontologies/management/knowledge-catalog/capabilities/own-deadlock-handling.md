@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-060)
 ---
 
 # Own-deadlock handling
@@ -77,7 +78,7 @@ Settled by a source:
 - **Never a vote.** A deadlock is not settled by a majority or a tie-breaker inside the team (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
 - **Another team's deadlock is not handled here.** It is resolved in Governance by the Management Team's consensus (Management context map, "escalated deadlocks in"; steward survey decision, Strategy & Governance 6). Only when the Management Team cannot agree on it does this route apply; a CEO or CTO who is party to the matter then steps aside for the other, and the escalating team is told that the matter has stalled (same decision).
 
-- **Which matter falls under which subject** (The Board, 9 December 2026, open register mgmt-085): *technical matters* (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; *strategy and product direction* (the CEO settles), *people and hiring* (direction only) and the reserved *debt, equity and sale of the company* (both, no tie-breaker) are as the Decisions from review say; *finance and sales* (direction only) include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team. Governance keeps the classification on the executive decision list and the board approves a change to it. What the reserved list holds may be policy content, owned by Governance.
+- **Which matter falls under which subject** (The Board, 9 December 2026, open register mgmt-085): *technical matters* (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; *strategy and product direction* (the CEO settles), *people and hiring* (direction only) and the reserved *debt, equity and sale of the company* (both, no tie-breaker) are as the Decisions from review say; *finance and sales* (direction only) include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team. Governance keeps the classification on the executive decision list and the board approves a change to it. The reserved set is a decision list on the executive decision list (`mgmt:capability/executive-decision-list`), not separate policy content (open register mgmt2-060, 10 December 2026); which matters are "weighty enough" stays policy content (mgmt2-061) and is not answered here.
 
 Not settled; each is an open question:
 

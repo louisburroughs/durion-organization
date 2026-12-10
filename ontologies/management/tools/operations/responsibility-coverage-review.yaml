@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: true
         required: open
-        note: "A TMLU for Management Team members is not ratified (contract open question 3)."
+        note: "Management Team members have TMLUs (Q-001); whether the commitment facts are read from member-tmlu-record-keeping is not yet recorded (contract open question 3)."
     outputs:
       - fact: "The drafted coverage findings, awaiting confirmation"
         to: "mgmt:role/management-responsibilities-steward"
@@ -64,7 +64,6 @@ operations:
     errors:
       - "mgmt.not-ready.allocation-of-responsibilities-missing"
       - "mgmt.undecided.overcommitment-measure"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/responsibility-coverage-review/propose-coverage-findings"
     callers:
       roles:
@@ -175,4 +174,4 @@ open_questions:
   - "A finding that a member is overcommitted is not an output of any operation: no measure of overcommitment is defined (contract open question 2). When one is, that output is personal data and the read operation would need to be reviewed for who may see it."
   - "The member concerned confirms a finding (steward survey decision, Team Management 6); the graph has no role id for the team's members as such, so the approver named is the capability's candidate owner, recording the member's confirmation."
   - "No operation schedules a review: no period is recorded (contract open question 6)."
-  - "mgmt.undecided.management-tmlu-not-ratified is reused; its meaning in errors.md is worded for onboarding and would need widening."
+  - "mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026: Management Team members have TMLUs, Coaching & Advice 13)."

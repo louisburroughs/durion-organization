@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
 ---
 
 # Profit participation rule-setting: capability contract
@@ -70,14 +71,14 @@ No fact about a person is an input or an output: the capability is asked about a
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The rule for the year of a move is asked for before Accounting & financial reporting has published the time-split rule | `mgmt.undecided.profit-share-apportionment-in-year-of-move` | No apportionment is supplied; guarantees 4 and 6 still hold for later periods | Stops until the rule is published (Human Resources 14 decides that it splits by time; its wording is not yet published) |
-| Calculated figures are to be issued before they are confirmed against the books | Code to be added (see the knock-on notes for this domain) | The figures are not issued (guarantee 10) | Business Support holds them until Accounting & financial reporting confirms them |
+| The rule for the year of a move is asked for before Accounting & financial reporting has published the time-split rule | `mgmt.not-ready.profit-participation-rules-not-in-force` (replaces the retired `mgmt.undecided.profit-share-apportionment-in-year-of-move`: Human Resources 14 decides the split by time; open register 2, Confirmation 16) | No apportionment is supplied; guarantees 4 and 6 still hold for later periods | Waits until the time-split rule is published |
+| Calculated figures are to be issued before they are confirmed against the books | `mgmt.not-ready.calculated-allocation-not-confirmed` | The figures are not issued (guarantee 10) | Business Support holds them until Accounting & financial reporting confirms them |
 | The rules in force are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Nothing is made known as a rule | Waits for rules to be set; Open (entry, open question 4) |
 | A rule the Management Team is paid under is to be put in force without the board's approval | `mgmt.not-ready.profit-rule-not-approved-by-board` | The rule is not in force (guarantee 3) | Takes the rule to the board |
 | A rule for the Product, Business Support or Technical Team shares is to be put in force and nothing says who approves it | `mgmt.undecided.profit-rule-approval-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | A proposed rule would give Product Team members a share in corporate profits, or would change base pay | `mgmt.not-permitted.profit-rule-outside-recorded-decisions` | The rule is not put in force (guarantees 4 and 5) | Changes the proposal, or takes the decision itself back for review |
 | A rule turns on what profit is distributable, or on losses, reserves or a product that is not yet profitable | `mgmt.undecided.profit-definitions-not-set` | No definition is supplied in its place | Stops and raises the open question (Product Team domain map, open question 4) |
-| The Management Team's own share of corporate profits has to be set | `mgmt.undecided.management-profit-share-not-set` | Open; tabled | Stops and raises the open question (Management domain map, open question 5) |
+| The Management Team's own share of corporate profits has to be set, and how it is set (its method or size) is needed | `mgmt.undecided.management-profit-share-not-set` | Open; tabled. Who agrees it is decided: the Management Team sets the rules it is paid under and the board approves them (guarantee 3; Management domain map, Decisions from review) | Stops and raises the open question (Management domain map, open question 5) |
 
 ## Rules enforced
 
@@ -105,7 +106,7 @@ The eligibility set-up requires the published time-split rule (Human Resources 1
 
 ## Open questions
 
-1. The year of a move: *settled in principle* (Human Resources 14): profit share is split by time in each team, product-to-product moves included, under a rule Accounting & financial reporting publishes. The rule's wording (how time is measured, partial periods) is not yet published.
+1. The year of a move: *settled in principle* (Human Resources 14): profit share is split by time in each team, product-to-product moves included, under a rule Accounting & financial reporting publishes. The rule's wording (how time is measured, partial periods) is not yet published; until it is, a request for it returns `mgmt.not-ready.profit-participation-rules-not-in-force` (the undecided code is retired, open register 2, Confirmation 16).
 2. How the kind of move reaches this capability, and how the rule reaches Payroll & benefits: no context-map row links Accounting & financial reporting and Payroll & benefits on profit participation, so no cross-domain contract could be written. The eligibility set-up requires the published rule (Human Resources 14).
 3. The board's approval of the rules the Management Team is paid under is decided, but no context-map row names it: the board's rows are "Oversight, approvals, board reporting" with Governance and the corporation's larger capital items with Team budget & profit-share allocation.
 4. Guarantee 7 and precondition 2 rest on the capability's candidate mode (AI-assisted), not on a recorded decision.

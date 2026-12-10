@@ -52,6 +52,7 @@ Settled by a recorded decision or a map:
 - The corporation's own capital spending is put forward for allocation: it is not allocated here. It is planned in Team budget & profit-share allocation (Management domain map, Decisions from review, "Who plans the corporation's own capital spending?").
 - Funding is asked for a product by any route other than the investment case: nothing is allocated on it. The one published investment case is the only message from Product portfolio management (Management context map, section 2).
 - The Management Team does not reach consensus, or the board does not approve: no funding envelope is set and nothing passes to Product portfolio management (Finance & Investor Relations 2).
+- A Product Team asks for extra funding beyond its agreed budget: the request goes to Product portfolio management, which answers with Capital planning; Capital planning gives its part (whether, and how much, the envelopes allow) to Product portfolio management only, and the decision goes back to the requesting team's Team budget & P&L (Product Team Finance 9; Confirmation 9, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md`).
 
 Not settled; each is an open question:
 

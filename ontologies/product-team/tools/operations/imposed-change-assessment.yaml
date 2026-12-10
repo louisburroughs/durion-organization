@@ -87,7 +87,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: the row that carries the assessment to Product roadmap & improvement is not recorded."
+    open_note: "Contract open question 2: what an assessment holds. The row is decided (open register 2, pt2-050): the existing row Product engineering -> Product roadmap & improvement, Assessment of an imposed change (Product Evolution 3)."
 
   - id: "pt:operation/imposed-change-assessment/read-imposed-change-assessment"
     purpose: "Read the recorded assessment of an imposed change."
@@ -123,4 +123,4 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries the assessment to Product roadmap & improvement."
+  - "No event is written. The assessment reaches Product roadmap & improvement on the existing row (Product Evolution 3; open register 2, pt2-050), inside the Product Team; whether it needs an event is not decided."

@@ -30,7 +30,9 @@ operations:
       input fact; making it is not a call that anyone here approves.
     when_not_to_use: >-
       Do not use it to release anything: a drafted answer leaves nothing. Do not use it for
-      diligence Durion performs on a target, or to negotiate terms. For a request from the
+      diligence Durion performs on a counterparty, which Strategy leads with this capability's
+      support (Strategy & Governance 9) and for which no operation is designed yet, or to
+      negotiate terms. For a request from the
       other party to a company-level transaction it stops, because that is not decided.
     inputs:
       - fact: "The due diligence request"
@@ -67,7 +69,6 @@ operations:
     errors:
       - "mgmt.not-found.due-diligence-information-not-held"
       - "mgmt.undecided.due-diligence-for-transaction-counterparty"
-      - "mgmt.undecided.acquirer-due-diligence"
       - "mgmt.undecided.personal-data-in-due-diligence"
       - "mgmt.undecided.disclosure-clearance-for-due-diligence"
     permission: "mgmt:permission/due-diligence-support/propose-due-diligence-answer"

@@ -25,6 +25,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 19)
 ---
 
 # Profit-share allocation: capability contract
@@ -46,7 +48,7 @@ Promises the Management Team's members that how their share of corporate profits
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The allocation put forward for approval | How the team decided its share is used | The board of directors. Open: by which route (open question 2) | yes, where it names members; held in Team budget & profit-share allocation |
-| The bonuses allocated to members, with the recorded decision | Which member is allocated which bonus, from the Management Team's share, with the team's recorded consensus decision and the board's approval | Payroll & benefits (`mgmt:capability/bonus-payout`), by the one route Bonus payout takes for every team's allocation (steward survey decision, Human Resources 13). No context-map row yet (open question 3) | yes; held in Payroll & benefits once received |
+| The bonuses allocated to members, with the recorded decision | Which member is allocated which bonus, from the Management Team's share, with the team's recorded consensus decision and the board's approval | Payroll & benefits (`mgmt:capability/bonus-payout`), by the one route Bonus payout takes for every team's allocation (steward survey decision, Human Resources 13), on the context-map row "Team budget & profit-share allocation -> Payroll & benefits: Bonus allocations". No cross-domain contract yet (open question 3) | yes; held in Payroll & benefits once received |
 | The part allocated to other uses | A use and an amount | Open: no named path beyond team spending (open question 5) | no |
 | That the allocation is not decided, awaiting the board, approved or not approved | A fact about the allocation | Management Team budget steward; the team's members | no |
 
@@ -67,6 +69,7 @@ Promises the Management Team's members that how their share of corporate profits
 8. Approved bonuses go to Bonus payout by the one route it takes for every team's allocation, with the recorded decision; the allocation itself stays with the team, and the Management Team's bonuses are paid only under board-approved profit rules ("Approved bonuses go to Bonus payout by the one route, with the recorded decision"; steward survey decision, Human Resources 13).
 9. A deadlock on the allocation follows the Management Team's own route: Business Support's coaching, then the CEO or the CTO; because the allocation is a finance matter, what the CEO or the CTO says is direction back to the team, and the team must still reach consensus ("A deadlock on the allocation gets direction only"; Management steward survey decision, Team Management 2, Board decision; `mgmt:catalog/capability/own-deadlock-handling`).
 10. When a profit rule changes, the team is told the effect before the effective date, on a modelled figure that states the date ("The team is told the effect of a profit-rule change before it applies"; steward survey decision, Financial Advisory 11); the explanation binds nothing in the team's allocation.
+11. A member with a personal stake in the allocation declares it and stands aside, in Decision conflict handling (`mgmt:capability/decision-conflict-handling`); anyone may raise a stake, and it is judged only if disputed, outside the team (steward survey decision, Team Management 10; second open register, Confirmation 16). A stake every member shares is not settled by that shape and stays open (Confirmation 19).
 
 ## Error behaviour
 
@@ -77,12 +80,11 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The share for the period has not been calculated | `mgmt.not-ready.management-profit-share-not-calculated` | Nothing is allocated | Waits for the calculation |
 | How the Management Team's share is set is needed and is tabled | `mgmt.undecided.management-profit-share-not-set` (exists; raised by profit participation rule-setting, passed on) | Open | Stops and raises the open question |
 | The team does not reach consensus on the allocation | `mgmt.declined.consensus-not-reached` (exists) | Nothing is put to the board | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO, whose answer is direction only (guarantee 9). Nothing is passed to Payroll & benefits (guarantee 7) |
-| A member's personal stake in the allocation is raised | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance (open question 4) |
+| Every member has a personal stake in the allocation, so no member can stand aside without leaving no one to decide (a stake of one or some members is declared and they stand aside in Decision conflict handling; guarantee 11) | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance (open question 4; parked as open by the second open register, Confirmation 19) |
 | The allocation is to be put to the board and no route is modelled | `mgmt.undecided.profit-share-allocation-route-to-board` | Open; the allocation does not stand meanwhile (guarantee 2) | Stops and raises the open question (open question 2) |
 | The board has not yet decided | `mgmt.not-ready.board-decision-not-given` (exists; raised by board reporting, passed on) | Guarantee 2 | Waits for the board's decision |
 | The board does not approve | `mgmt.declined.board-approval-not-given` (exists; passed on) | Guarantee 2. Open: what the team may then do | Open (open question 6) |
 | A payout or an application is asked for and the board has not approved the allocation | `mgmt.not-ready.profit-share-allocation-not-approved-by-board` | Nothing is passed to Payroll & benefits or applied | Takes the allocation to the board |
-| Approved bonuses are to be passed to Payroll & benefits and no agreed message carries them | `mgmt.undecided.profit-share-allocation-route-to-payroll` | The route is Bonus payout's one route (guarantee 8); the context-map row and message are not yet written | Stops and raises the open question (open question 3) |
 | An approved part is allocated to a use other than payments to members and no path carries it out | `mgmt.undecided.profit-share-use-other-than-payments` | Guarantee 3 holds: the use is not refused. How it is carried out is open | Stops and raises the open question (open question 5) |
 | An AI agent is to decide or record the allocation or the board's decision | `mgmt.not-permitted.profit-share-allocation-by-ai-agent` | Nothing is decided or recorded | The members act themselves |
 | Another team's share is put forward to be allocated here | `mgmt.not-permitted.another-teams-profit-share` | Nothing is allocated | The share's own team allocates it |
@@ -115,14 +117,14 @@ Not reported: an edge to profit participation rule-setting (`mgmt:capability/pro
 - Specification: [`../specifications/profit-share-allocation.feature`](../specifications/profit-share-allocation.feature)
 - Rules: [`../policies/profit-sharing-follows-team-membership.md`](../policies/profit-sharing-follows-team-membership.md), [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
 - Decisions: Management domain map, Decisions from review: "Is the Management Team included in corporate profit sharing?"; "What may the Management Team's profit share be used for?"; "The Management Team sets the profit rules it is paid under. Is there a check?"; "How can team members earn more than base pay?"
-- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links Team budget & profit-share allocation with Payroll & benefits, with Accounting & financial reporting or with Business Support's Product economics & profit participation; the row with the board names capital spending only.
+- Cross-domain contracts it relies on: none exists, and none was written. The context-map row "Team budget & profit-share allocation -> Payroll & benefits: Bonus allocations" (Human Resources 13) has no cross-domain contract yet. No context-map row links Team budget & profit-share allocation with Accounting & financial reporting or with Business Support's Product economics & profit participation; the row with the board names capital spending only.
 
 ## Open questions
 
 1. How the calculated share reaches this subdomain: the context map returns calculated allocations to Accounting & financial reporting, and no row carries the Management Team's share on to Team budget & profit-share allocation.
 2. How the allocation is put to the board and how its decision comes back (entry, open question 2). Until decided, input 4 and output 1 have no route.
-3. *Partly settled (steward survey decision, Human Resources 13):* Bonus payout covers the Management Team's allocations by the same one route as every team's, with the recorded decision (guarantee 8). No context-map row or cross-domain contract carries it yet (entry, open question 3).
-4. How the conflict-of-interest rule applies when every member has a stake (entry, open question 4).
+3. *Settled (steward survey decision, Human Resources 13; second open register, Confirmation 16):* Bonus payout covers the Management Team's allocations by the same one route as every team's, with the recorded decision (guarantee 8), on the context-map row "Team budget & profit-share allocation -> Payroll & benefits: Bonus allocations"; `mgmt.undecided.profit-share-allocation-route-to-payroll` is no longer raised. Still open: no cross-domain contract and no event carry it (entry, open question 3).
+4. How the conflict-of-interest rule applies when every member has a stake (entry, open question 4). Parked as open by the second open register, Confirmation 19; a stake of one or some members follows Team Management 10 (guarantee 11).
 5. The path for uses other than payments to members (entry, open question 5).
 6. What the team may do after the board declines (entry, open question 6).
 7. How the share is set and who agrees it (Management domain map, open question 5): precondition 1 assumes a share exists to be calculated.

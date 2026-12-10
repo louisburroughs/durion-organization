@@ -89,13 +89,13 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). No context-map row carries it in yet."
+        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). Carried in on the row 'Shipped-component records, read for adoption'; an adoption from a team's own purchase of a recommended component comes this way too, never from the purchase order (open register 2, pt2-018)."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 5, 7, 8, 9, 11, 13, 14]
+    guarantees: [2, 5, 7, 8, 9, 11, 13, 14, 15]
     errors:
       - "tech.not-ready.adoption-report-incomplete"
       - "tech.not-found.recommendation-not-in-register"
@@ -109,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), but no context-map row carries the records in (contract open question 5), and the mode is deterministic while a role still calls the operation."
+    open_note: "A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), and the records come in on the row 'Shipped-component records, read for adoption' (open register 2, pt2-018); the mode is deterministic while a role still calls the operation."
 
   - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
     purpose: "List the teams the register shows as having adopted a recommended item."

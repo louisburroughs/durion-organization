@@ -21,6 +21,8 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
 ---
 
 # Production infrastructure operation: capability contract
@@ -65,8 +67,9 @@ Promises a Product Team, and a team that receives its product, that production h
 6. It decides no transfer, chooses no receiver, buys nothing from a provider and signs no contract with one (capability entry, Exceptions and Rules it depends on; no scenario).
 7. A retired product is not switched off while a customer environment closure is neither confirmed nor recorded as an exception, nor before data under a legal hold is preserved (scenarios "A retired product is switched off only once every customer environment closure is settled" and "Data under a legal hold is preserved before the product is switched off"; Product Development 12).
 8. The switch-off of a retired product is carried out here, and only on Product retirement execution's order; this capability decides no retirement, holds no retirement plan and schedules no retirement step (scenario "The switch-off is carried out on Product retirement execution's order"; Product Evolution 13).
+9. During a transfer both teams hold production access for an overlap: the receiving members' access is asked for while the handing-over members' access stands, and Identity & access management grants and revokes it under Business Support's policy (Product Evolution 14 and 15; no scenario). Nothing here removes the handing-over members' access.
 
-It promises nothing about when access asked for is granted, when the handing-over members' access is removed, whether provider accounts and arrangements pass with the product, or what happens while a provider is unavailable (open questions 1, 3 and 4).
+It promises nothing about when access asked for is granted, when the overlap ends and the handing-over members' access is removed, which team's Delivery engineer approves the receiving members' requests, whether provider accounts and arrangements pass with the product, or what happens while a provider is unavailable (open questions 1, 3 and 4).
 
 ## Error behaviour
 
@@ -82,7 +85,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | Access is asked for because of a transfer and the Management Team has not decided one (precondition 3) | `pt.not-ready.product-handover-not-decided` (existing) | No access request is passed on for the transfer | Wait for the Management Team's decision |
 | A cloud or technology provider the product runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No approved change is recorded as in effect. Open: what the team does meanwhile (open question 4) | Try again; a failing product is handled as a product incident |
 | It must be said which access to production a role carries, or what counts as privileged | `bss.undecided.access-policy-not-defined` (existing, Business Support) | Open: the access policy is not written | Stop and raise the open question (open question 5) |
-| It must be said when the handing-over members' access is removed in a transfer, whether both teams hold access for a time, which team's Delivery engineer approves, or whether provider accounts pass with the product | `pt.undecided.production-access-and-accounts-on-product-transfer` | Open; nobody's access is removed by this capability | Stop and raise the open question (open questions 1 and 3) |
+| It must be said when the overlap ends and the handing-over members' access is removed in a transfer, which team's Delivery engineer approves, or whether provider accounts pass with the product (that both teams hold access for an overlap is settled, guarantee 9) | `pt.undecided.production-access-and-accounts-on-product-transfer` | Open; nobody's access is removed by this capability | Stop and raise the open question (open questions 1 and 3) |
 | It must be said whether an automatic adjustment of production is a change that needs approval | `pt.undecided.production-change-approval-scope` | Open | Stop and raise the open question (open question 2) |
 | A retired product is to be switched off and a customer environment closure is neither confirmed nor recorded as an exception, or data under a legal hold is not yet preserved (precondition 4) | `pt.not-ready.switch-off-before-closures-settled` | The product keeps running (guarantee 7) | Have each closure confirmed or recorded as an exception, and the held data preserved |
 | A product is to be switched off and Product retirement execution has not ordered it (precondition 5) | `pt.not-ready.product-retirement-not-decided` (existing) | The product keeps running (guarantee 8) | Wait for the order from Product retirement execution |
@@ -120,7 +123,7 @@ Not reported: an edge to `bss:capability/access-provisioning` or `bss:capability
 
 Questions 1 and 6 are for the steward; the rest are parked.
 
-1. **Access during a transfer:** when the handing-over members' access is removed, whether both teams hold access for a time, and which team's Delivery engineer approves the receiving members' requests. Would add scenarios and change precondition 2 and guarantee 4.
+1. **Access during a transfer:** *partly settled* (Product Evolution 14 and 15): both teams hold access for an overlap, and Identity & access management grants and revokes it under Business Support's policy (guarantee 9). Still open: when the overlap ends and the handing-over members' access is removed, and which team's Delivery engineer approves the receiving members' requests (open register 2, confirmation 16: kept open by `pt-product-development`, so `pt.undecided.production-access-and-accounts-on-product-transfer` stays, narrowed). Would add scenarios and change precondition 2 and guarantee 4.
 2. **Which changes need the role's approval** when infrastructure "runs itself", in particular automatic adjustment of capacity.
 3. **Whether provider accounts and arrangements pass with the product**, and by which capability (this one, Team vendor management or Product handover).
 4. **What happens while a cloud or technology provider is unavailable**, beyond handling a failing product as an incident.

@@ -59,13 +59,13 @@ None of these is settled by a recorded decision; each is an open question.
 - The departing member is still available. The capability is described as used "when the holder is unavailable"; a member who has resigned can hand an account over directly until the departure. Whether emergency access is used at all in a resignation, or only kept ready, is not recorded.
 - The critical account was never registered for emergency access.
 - Nobody is named as the authorised holder to receive the recovered account.
-- Somebody asks to use emergency access: who may ask and who authorises its use is not set (Management journey map, stage 3 gap).
 
 Settled by a recorded decision:
 
 - A request for emergency access that reaches Identity & access management is not granted there: emergency access is held in Workplace technology & support (both domain maps, Decisions from review). How such a request is passed on is open.
 - A person leaves holding an account alone: on the departure the account goes into custody here first, while access is revoked at once, and no account is closed, licence released or device wiped until the legal hold check clears (decisions-steward-survey.md, Shared Operations 14). Whether emergency access is used before the departure, while the member is still available, stays open (first bullet above).
 - A departing Management Team member's handover names access that nobody else holds: Workplace technology & support receives it, and it is treated as a sole-held account in the same way (Team Management 5).
+- Somebody asks to use emergency access: two people are needed. The team that depends on the account asks (for a corporate system, the owning function), a holder of a different role authorises, and the Workplace technology administrator who carries out the use never authorises their own request (The Board, C-17, 10 December 2026). Which roles ask and authorise is a role question (Q-070, Management open question 13).
 
 ## Rules it depends on
 
@@ -89,7 +89,7 @@ Settled by a recorded decision:
 
 ## Open questions
 
-1. **Who may ask for emergency access and who authorises its use.** Not set (Management journey map, *Holding and using emergency access to critical accounts*, stage 3 gap). No scenario covers a request or its authorisation.
+1. **Who may ask for emergency access and who authorises its use.** Decided in principle (The Board, C-17, 10 December 2026): the two-person rule (scenarios "A use of emergency access needs two people" and "Nobody authorises their own request"). Still open: which roles ask and authorise (Q-070, a role question); the stage 3 gap of *Holding and using emergency access to critical accounts* narrows to that.
 2. **What break-glass custody does in a resignation.** The capability is used "when the holder is unavailable", and a member who resigns is available until the departure. The Technical journey lists the capability in the hand-over stage; the Management journey *Recovering technology from a leaver* has a stage "Transfer of critical accounts the leaver held alone". Whether the custody recovers the account, only checks that it is registered, or receives the access from the departing member is not recorded.
 3. **What makes an account critical** is not defined (Product Team glossary, "Critical account"). The Technical Team runs nothing in production, so its critical accounts would be tool or sandbox accounts; no source says which of those count.
 4. **Who registers a Technical Team critical account, and with what.** The Management graph relates the capability to the Product Team's DevOps only; the Technical graph relates Responsibilities & TMLUs to Workplace technology & support, and its stage "Lodging of break-glass access for critical accounts" sits in another journey. No context-map row carries the registration from any team.

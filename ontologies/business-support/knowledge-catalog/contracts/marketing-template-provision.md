@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/marketing-template-provision
 graph_nodes: [bss:capability/marketing-template-provision]
-sources: [bss:catalog/capability/marketing-template-provision, bss:catalog/specification/marketing-template-provision, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)]
+sources: [bss:catalog/capability/marketing-template-provision, bss:catalog/specification/marketing-template-provision, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)]
 ---
 
 # Marketing template provision: capability contract
@@ -62,7 +62,6 @@ Promises Product Teams and the Management Team that reusable marketing templates
 | The Marketing methods steward declines the proposed marks of a scheduled review | `bss.declined.marketing-template-review-not-accepted` | The marks do not stand; what was published stays | Changes the marks and proposes them again |
 | The review marks are to be proposed and the usage and satisfaction evidence has not been gathered | `bss.not-ready.method-review-evidence-not-gathered` | No mark is proposed | Gathers the evidence, then proposes the marks |
 | A retired template is looked for after its notice period has ended | `bss.not-found.no-marketing-template-published` | Nothing is presented as a shared template | Raises the method need if one is still wanted |
-| A template has been flagged or updated and the teams using it are to be told by a route that is not recorded | `bss.undecided.template-update-notice-to-teams` | The flag shows on the published template; no other notice is sent on an assumed route | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -97,6 +96,6 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 ## Open questions
 
 1. The notice period of a retired template and who marks a template to retire (entry, open question 2).
-2. By which route teams using a flagged or updated template are told, and the missing register of obligations a template carries (entry, open question 3).
-3. The context-map rows "marketing methods, training" do not yet name templates, and no row carries the review marks to Service catalog & service levels (entry, open question 4).
+2. Settled: teams using a flagged or updated template are told on the published-once row "marketing methods, templates, training", Out to the team, and each re-checks its own material (Marketing & Analytics Enablement 3 and 5); `bss.undecided.template-update-notice-to-teams` is retired (second open register, points confirmed, point 16; reading confirmed by The Board, second confirmation cycle, C-11 item 6). Still open: the missing register of obligations a template carries (entry, open question 3).
+3. Settled: the context-map rows now name templates (Business Support, Product Team and Management maps), and the review marks reach Service catalog & service levels on the row "Marketing methods & training → Service catalog & service levels, review marks (keep, revise, retire)" (entry, open question 4).
 4. How the template need reaches this subdomain from Service request intake (entry, open question 8).

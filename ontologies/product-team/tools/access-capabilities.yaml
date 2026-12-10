@@ -190,6 +190,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/billing-service-configuration/record-handover-acceptance
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/billing-setup-approval
   label: Set up agreed plans and prices in billing
   description: Propose, approve or decline the setup of agreed plans and prices in the billing service, and see the setup.
@@ -260,6 +269,7 @@ access_capabilities:
   permissions:
   - pt:permission/budget-tracking-and-variance/record-need-deferral
   - pt:permission/budget-tracking-and-variance/request-extra-funding
+  - pt:permission/budget-tracking-and-variance/record-funding-decision
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
@@ -1187,15 +1197,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-insight-steward
-- id: pt:access/customer-notice-delivery
-  label: Deliver notices to the team's customers
-  description: Deliver an approved emergency message, or a breach notice once decided, to the team's own customers.
-  described: true
-  permissions:
-  - pt:permission/support-request-handling/issue-emergency-message
-  basis: owned_by
-  roles:
-  - pt:role/support-specialist
 - id: pt:access/customer-onboarding-follow
   label: Follow a customer's onboarding
   description: See where a customer's onboarding stands, to take over the relationship, answer for the agreed terms or prepare training.
@@ -1295,6 +1296,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/deadlock-escalation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/deadlock-escalation/hand-over-unresolved-matter
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -2381,6 +2391,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/member-selection-and-hiring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-selection-and-hiring/request-screening
+  - pt:permission/member-selection-and-hiring/request-training
+  - pt:permission/member-selection-and-hiring/record-hire-outcome
+  - pt:permission/member-selection-and-hiring/record-hiring-ended
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/member-selection-coordination
   label: Coordinating the team's selection of a new member
   description: Checking that selection may start, gathering the candidates for the team's deliberation, recording the team's selection by consensus and handing the selected hire over for employment.
@@ -3043,6 +3065,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/product-purchasing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-purchasing/request-order-under-shared-contract
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -3438,8 +3469,16 @@ access_capabilities:
   - pt:permission/release-deployment/check-release-ready
   - pt:permission/release-deployment/publish-release-to-production
   - pt:permission/release-deployment/notify-deployment
-  - pt:permission/release-deployment/issue-delivery-risk-report
   - pt:permission/release-deployment/read-deployment-record
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
@@ -3561,6 +3600,7 @@ access_capabilities:
   described: false
   permissions:
   - pt:permission/research-privacy-safeguards/record-practitioner-consent
+  - pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
   basis: owned_by
   roles:
   - pt:role/practitioner-researcher
@@ -4577,6 +4617,7 @@ access_capabilities:
   described: false
   permissions:
   - pt:permission/team-vendor-management/record-vendor-incident-summary
+  - pt:permission/team-vendor-management/record-vendor-review
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
@@ -4642,6 +4683,15 @@ access_capabilities:
   - pt:role/work-coordinator
   - pt:role/membership-coordinator
   - pt:role/consensus-facilitator
+- id: pt:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/tmlu-record-keeping/hand-over-tmlu-original
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/tmlu-record-stewardship
   label: Keeping the team's TMLU records
   description: Recording, reading, holding and disposing of the team's own TMLU records under the retention schedule and any legal hold.

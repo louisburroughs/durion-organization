@@ -30,7 +30,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "How a first agreement is drafted is open (service-agreement-management, open question 7)."
+        note: "A first agreement is drafted by service-agreement-management's propose-service-agreement (Q-111, second confirmation cycle, 10 December 2026)."
       - fact: "The published service standards"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -185,7 +185,7 @@ operations:
     open_note: "What follows a declined amendment when the gap remains is open (contract open question 2)."
 
 open_questions:
-  - "Written for bss:journey/new-service-introduction only; re-alignment when a service standard changes or is retired, and the check before a renewal, have no operation yet."
+  - "Written for bss:journey/new-service-introduction only. Re-alignment when a service standard changes is recorded at once in service-agreement-management (record-agreement-realignment; The Board, C-22, 10 December 2026); whether this capability checks it, a standard's retirement, and the check before a fixed-term renewal (C-21) have no operation here."
   - "The decision to offer the new service is an input fact from Business Support, not a command Business Support calls here."
   - "The standards alignment result is not exposed by the Service agreements cross-domain contract, so no event carries it to Business Support."
   - "Standards is in the same domain, so the published service standards are an input fact with no cross-domain event."

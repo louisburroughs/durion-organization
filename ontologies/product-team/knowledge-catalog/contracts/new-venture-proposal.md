@@ -99,7 +99,7 @@ The Management Team's consensus decision-making at stage 3 of `mgmt:journey/new-
 - Specification: [`../specifications/new-venture-proposal.feature`](../specifications/new-venture-proposal.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: none recorded for this capability. Domain map, Product Evolution row "New product & ontology proposals" and "What the team decides, and what is reserved".
-- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md)
+- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md); for the venture decision coming back, the Management Team's [`product-portfolio-management-to-new-product-ontology-proposals-venture-decisions`](../../../management/knowledge-catalog/contracts/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions.md) (event `mgmt:event/new-venture-authorization/venture-decision-returned`, consumed by `record-venture-decision`; open register 2, Q-052)
 
 ## Open questions
 

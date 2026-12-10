@@ -43,7 +43,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the signing authority and the bank mandate. Capital planning (Finance & Investor Relations domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/signing-authority-register` (graph edge to Capital planning, "operation of the bank controls under that authority"). Receiving capabilities: `mgmt:capability/treasury-controls-administration` (graph edge to Governance, "the list of who may sign for the company and the bank mandate the controls operate under"; no catalog entry yet) and `mgmt:capability/credit-facility-management` (its contract's precondition 1).
+Source capability: `mgmt:capability/signing-authority-register` (graph edge to Capital planning, "operation of the bank controls under that authority"). Receiving capabilities: `mgmt:capability/treasury-controls-administration` (graph edge to Governance, "the list of who may sign for the company and the bank mandate the controls operate under"; no catalog entry yet) and `mgmt:capability/credit-facility-management` (its contract's precondition 1). The event `signing-authority-changed` is consumed by `mgmt:operation/treasury-controls-administration/propose-control-change`, not by `capital-allocation` (Q-050, second confirmation cycle).
 
 ## Exposed
 

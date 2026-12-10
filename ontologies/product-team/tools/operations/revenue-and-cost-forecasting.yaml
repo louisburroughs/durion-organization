@@ -219,10 +219,17 @@ operations:
     open: true
     open_note: "Contract open question 4: no context-map row carries the forecast outside Team budget & P&L except with a request for budget advice. Settled (Financial Advisory 5 and 7): the team shares its forecast, when it has one, with its request (guarantee 7); Business Support reads nothing directly, so only Product Team roles are callers."
 
-events: []
+events:
+  - id: "pt:event/revenue-expectation-forecasting/revenue-expectations-approved"
+    direction: consumes
+    fact: "The approved revenue expectations: what the product is expected to earn, with the assumptions it rests on"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations"
+    counterpart: "pt:subdomain/pricing-subscriptions"
+    operation: "pt:operation/revenue-and-cost-forecasting/propose-forecast"
 
 open_questions:
-  - "No event is written: the cross-domain contract for the advice row (Business Support's) does not yet name the forecast among what the team hands over, though it is now decided that the team shares it with its request (Financial Advisory 5 and 7; contract open question 5), and no cross-domain contract exists for the row that carries revenue expectations in from Pricing & subscriptions."
+  - "One event is consumed (confirmation 23): the approved revenue expectations, under the cross-domain contract on the row Pricing & subscriptions to Team budget & P&L. No event is emitted: Business Support's cross-domain contract for the advice row does not yet name the forecast among what the team hands over, though it is decided that the team shares it with its request (Financial Advisory 5 and 7; contract open question 5)."
   - "The approver is the capability's owning role, and the forecast stands on that approval alone (steward survey, Finance 7)."
   - "The periods a forecast covers and what it must contain are not recorded (contract open questions 2 and 3); a builder cannot fix the projection's shape until they are."
   - "If a forecast includes people costs in a form that shows a member's own pay, its outputs are personal data and the flags above change (contract open question 3)."

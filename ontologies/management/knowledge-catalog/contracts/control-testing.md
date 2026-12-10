@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Control testing: capability contract
@@ -42,7 +44,7 @@ Promises Enterprise risk that what it receives as control status rests on a test
 | The drafted test result | Whether the control works, not yet approved | Compliance officer | no |
 | Control status | The approved state of a tested control | Enterprise risk (context map, "Obligations; control status") | no |
 | A shortfall | That an approved result shows a control does not work | Compliance (`mgmt:capability/control-remediation-follow-up`) | no |
-| The control findings | Findings on controls for the board's reporting | Governance. Open: no context-map row (entry, open question 4) | no |
+| The control findings | Findings on controls for the board's reporting, carried as control status (steward survey Risk & Compliance 9) | Governance, over the Management context-map row Compliance to Governance ("control status, for the board"; Risk & Compliance 8 and 9) | no |
 
 ## Preconditions
 
@@ -75,8 +77,6 @@ All codes are new in this run and are reported for `errors.md`.
 | An approval or a decline is given for a result that was never drafted | `mgmt.not-found.control-test-result-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a result was drafted |
 | It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
 | Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
-| Findings are to go to Governance for the board's reporting | `mgmt.undecided.control-findings-to-governance-link-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
-| It must be known whether a test belongs to the outside financial audit or to control testing (certification audits stay in Standards, guarantee 8) | `mgmt.undecided.audit-and-control-testing-split-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
 | The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
 
 ## Rules enforced
@@ -103,13 +103,13 @@ No edge is reported to the enterprise risk register (stage 2): its contract list
 - Specification: [`../specifications/control-testing.feature`](../specifications/control-testing.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
 - Decisions: Management domain map, Decisions from review, "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"; "Can someone outside Durion hold a role...?"
-- Cross-domain contracts it relies on: none. Control status passes inside the Risk & Compliance domain (shared kernel), so no cross-domain contract is written. The findings to Governance have no context-map row.
+- Cross-domain contracts it relies on: none. Control status passes inside the Risk & Compliance domain (shared kernel), so no cross-domain contract is written. The findings reach Governance as control status over the row Compliance to Governance; no cross-domain contract is written for that row yet.
 
 ## Open questions
 
 1. What a test consists of, its frequency and the statuses a control can have (entry, open question 1).
 2. Who defines and who operates a required control, and how evidence reaches Compliance (entry, open questions 2 and 3).
-3. The link that carries control findings to Governance (entry, open question 4). Its answer decides whether board reporting `requires` this capability. Decided (steward survey Risk & Compliance 9): control status carries findings, certification shortfalls included, to the register and the board; the row from Compliance to Governance for board reporting is still to be added.
-4. The split between the kinds of audit and control testing (entry, open question 5). *Decided for certification (steward survey Risk & Compliance 9):* certification stays in Standards (guarantee 8). Still open: the line with the outside financial audit in Governance.
+3. *Settled (steward survey Risk & Compliance 9; confirmations of 10 December 2026, point 16):* control status carries findings, certification shortfalls included, to the register and the board, over the context-map row Compliance to Governance ("control status, for the board"); `mgmt.undecided.control-findings-to-governance-link-not-agreed` is no longer raised here. Still open: whether board reporting `requires` this capability (no decision names the edge).
+4. *Settled (steward survey Risk & Compliance 8 and 9, Strategy & Governance 8; confirmations of 10 December 2026, point 16):* certification audits stay in Standards (guarantee 8); the outside auditor, chosen in Governance, tests and its result is taken in here as given (guarantees 4 and 7), and Governance passes its findings to Compliance. `mgmt.undecided.audit-and-control-testing-split-not-defined` is no longer raised here.
 5. What the approval tests (entry, open question 6). *Decided (steward survey Risk & Compliance 8):* the outside auditor's result needs no approval here and stands as given (guarantee 7).
 6. The outside auditor's testing being late (entry, open question 7).

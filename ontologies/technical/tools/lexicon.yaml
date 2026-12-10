@@ -2288,7 +2288,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   related: []
 - key: tech:term/progress-finding
   terms:

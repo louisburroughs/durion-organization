@@ -15,6 +15,8 @@ sources:
   - mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
   - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
   - mgmt:catalog/capability/executive-decision-list
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
 ---
 
 # Management member complaint intake
@@ -22,6 +24,8 @@ sources:
 Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive.
 
 Intake receives and routes. It does not investigate, protect the complainant, decide an outcome or record that outcome; each of those is another capability (see Used by).
+
+A referral from the Management Team's own conduct journey (`mgmt:journey/mgmt-code-of-conduct-in-team`) follows the routes decided in open register 2, mgmt2-013: a complaint, or a conduct concern the members have not settled, comes to this intake; one about someone working in Governance, a disputed personal stake of someone working in Governance, or one about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject, or a mixed complaint, goes to the board; investigation is in Employment & separation.
 
 ## Where it sits
 

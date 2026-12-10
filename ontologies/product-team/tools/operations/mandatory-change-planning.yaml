@@ -255,9 +255,17 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates"
     counterpart: "mgmt:subdomain/shared-services-management"
     operation: "pt:operation/mandatory-change-planning/approve-progress-report"
+  # Open register 2, second confirmation cycle, Q-052 (consent round 3; confirmed by The Board 10 December 2026).
+  - id: "mgmt:event/mandatory-cross-team-change-coordination/mandatory-change-published"
+    direction: consumes
+    fact: "The declared mandatory change and its fixed date"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates"
+    counterpart: "mgmt:subdomain/shared-services-management"
+    operation: "pt:operation/mandatory-change-planning/propose-plan"
 
 open_questions:
-  - "The declared change and its fixed date are named as input facts of propose-plan, not as a consumed event; the emitting side is Shared services management (mgmt:event/mandatory-cross-team-change-coordination/mandatory-change-published)."
+  - "Settled (Q-052, second confirmation cycle, 10 December 2026): propose-plan consumes mgmt:event/mandatory-cross-team-change-coordination/mandatory-change-published, which carries the declared change and its fixed date (its two required inputs); a declared change enters through Mandatory change planning (Product Team steward survey, Management 17)."
   - "The graph has no role id for a team member as such, so 'members approve the plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal shared with Work planning."
   - "No operation asks for a later date or an exception, or handles a missed date: both are open (contract open questions 2 and 4)."
   - "Whether a progress report needs approval at all rests only on the capability's candidate mode; the mode reason speaks of approving the plan."

@@ -8,9 +8,10 @@
 # first TMLUs and the Business Support Team's own case follow the steward survey, Coaching &
 # Advice 1 to 6. A first TMLU not agreed after a transfer follows Team Management 6, a data
 # owner's request follows Data Management & Security 16, and the offer of a check of remaining
-# steps follows the Product Team's Management 11. No scenario covers what counts as consensus, when a failed consensus is a
-# persistent deadlock, what else is kept of a facilitation, or what AI may be given of what the
-# team says: all are open questions in the capability entry.
+# steps follows the Product Team's Management 11. No scenario covers what counts as consensus,
+# what else is kept of a facilitation, or what AI may be given of what the team says: all are
+# open questions in the capability entry. No persistent-deadlock criterion applies: any member
+# may escalate once facilitation has failed (Conflict 4; second confirmation cycle, Q-045).
 Feature: Consensus facilitation
   A team's discussion is facilitated, at its request,
   so that it can reach its own consensus decision.

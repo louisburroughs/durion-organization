@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-006)
 ---
 
 # Catalog error correction: capability contract
@@ -107,6 +108,8 @@ Edges to capabilities of `pt:journey/ai-agent-misbehaviour` only. Proposed; not 
 Proposed from the steward survey (Product Ontology 13), outside this journey; graph not yet changed: `pt:capability/catalog-error-correction` triggers `pt:capability/support-request-handling` (the customers given a wrong answer are told there).
 
 Outside this journey, Catalog version history establishes "since when" (precondition 4); that edge belongs to `pt:journey/catalog-error-correction` and is not reported here.
+
+Decided 10 December 2026 (open register 2, pt2-006; basis FINAL-SET pt-007 and `tech:catalog/contract/ontology-rule-correction-method`), in `pt:journey/catalog-error-correction`: `tech:capability/ontology-rule-correction-method` `parallel_with` `pt:capability/catalog-error-correction`, both at stage 5, "Correction of the entry"; the method is optional coaching during the correction (guarantee 8). The edge is held in the Technical graph only (The Board's confirmations of 10 December 2026, point 11).
 
 ## Links
 

@@ -28,7 +28,7 @@ Promises Service agreement management, and through it both sides of a service ag
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The decision to offer the new service | That Business Support has decided by consensus to offer the service, and recorded it | Business Support (Team Management, Team decision log; journey stage 2) | no | always |
-| The service agreement to check | The draft first agreement for the new service, or the agreement in force | Shared services management (Service agreement management) | no | always. Open: how a first agreement is drafted (`mgmt:catalog/capability/service-agreement-management`, open question 7) |
+| The service agreement to check | The draft first agreement for the new service, or the agreement in force | Shared services management (Service agreement management; a first agreement is drafted by `propose-service-agreement`, Q-111) | no | always |
 | The described service and its service level | The service, its request route and its service level as Business Support defined them | Business Support (Service catalog & service levels; journey stages 3 and 4) | no | Open: whether the check needs them beyond the agreement (entry, open question 3) |
 | The published service standards | The approved standards, with their versions, that shared services must meet | Standards (Standards publication and versioning, guarantee 5; Standards steward) | no | always |
 | The agreement owner's approval | That the Shared services agreement owner approves or declines a drafted alignment amendment | Shared services agreement owner | no | when an amendment is drafted |
@@ -46,7 +46,7 @@ No fact about a person is an input or an output.
 ## Preconditions
 
 1. Business Support has decided by consensus to offer the new service and recorded the decision (journey stage 2 before stage 5; scenario "Alignment waits for Business Support's decision to offer the service").
-2. The agreement for the service is in Shared services management, as a draft first agreement or the agreement in force (scenarios "A new service's agreement is brought in step with the service standards", "An agreement already in step is not amended", Given). How a first agreement is drafted is open.
+2. The agreement for the service is in Shared services management, as a draft first agreement or the agreement in force (scenarios "A new service's agreement is brought in step with the service standards", "An agreement already in step is not amended", Given). A first agreement is drafted in service agreement management (Q-111, 10 December 2026).
 3. Every standard applied is approved and published by Standards publication and versioning (its guarantee 5; domain map, "Only approved standards bind teams"; scenario "Only approved service standards are applied").
 4. For approving or declining: an alignment amendment has been drafted from the standards alignment result (scenario "A new service's agreement is brought in step with the service standards").
 
@@ -66,7 +66,7 @@ No fact about a person is an input or an output.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Alignment is asked for a service Business Support has not decided by consensus to offer and recorded | `mgmt.not-ready.new-service-not-decided` (new) | Nothing is checked or amended (guarantee 6) | Take the service through Business Support's consensus first |
-| No agreement, drafted or in force, is in Shared services management for the service | `mgmt.not-found.service-agreement-not-found` (existing) | Nothing is checked or amended | Check which service is meant; how a first agreement is drafted is open |
+| No agreement, drafted or in force, is in Shared services management for the service | `mgmt.not-found.service-agreement-not-found` (existing) | Nothing is checked or amended | Check which service is meant; a first agreement is drafted in service agreement management |
 | A standard to be applied is not published | `mgmt.not-found.standard-not-published` (existing) | It is not applied | Check which standard is meant |
 | A standard to be applied has not been approved by Standards | `mgmt.not-ready.standard-not-approved` (existing) | It is not applied; nothing is amended on it (guarantee 3) | Take it through Standards; until then it is advice |
 | An alignment amendment is to pass on before the Shared services agreement owner has approved it | `mgmt.not-ready.alignment-amendment-not-approved` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Put the drafted amendment to the Shared services agreement owner |

@@ -1,6 +1,6 @@
 ---
 id: mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
-status: draft
+status: retired
 steward: TBD
 version: 0.1.0
 supersedes:
@@ -30,6 +30,8 @@ sources:
 ---
 
 # Trade screening for a Product Team: cross-domain contract
+
+> **Retired (second confirmation cycle, Q-032, 10 December 2026).** The screening went to Sales & customer contracts: it is governed by [`compliance-to-sales-customer-contracts-trade-screening`](compliance-to-sales-customer-contracts-trade-screening.md), on the row Compliance to Sales & customer contracts. Q-032 says this contract "then covers the programme only"; the programme and the classification already have their own contract on the Product engineering row ([`compliance-to-product-engineering-trade-compliance-programme-and-classification`](compliance-to-product-engineering-trade-compliance-programme-and-classification.md)), so nothing is left for this one and it is retired rather than duplicated. The id is kept. The text below is kept as it stood, for the record; whether to retire it or keep it narrowed to the programme is for the Management steward to confirm.
 
 What a Product Team may expect of the screening Compliance carries out on a prospective customer the team refers: a result it can act on, decided only in Compliance. This contract covers the **screening** half of the row. The programme and the classification that comes back belong to the trade-compliance programme (`mgmt:capability/trade-compliance-programme`), which has no entry yet, and are not governed here.
 

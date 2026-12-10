@@ -97,7 +97,7 @@ No edge is reported to the stage 1 capabilities (`bss:capability/vacancy-definit
 ## Open questions
 
 1. Settled (guarantee 6; steward survey Human Resources 12): competencies are part of the frameworks. The policy `published-roles-and-base-pay` and the cross-domain contract to People-practice training & materials do not yet name them.
-7. `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here; a code for a skills framework that does not fit the competencies is needed (knock-on notes).
+7. `mgmt.undecided.competencies-and-technical-skills-framework` is retired with no replacement (Talent Development 5, Human Resources 9 and 12; Q-043, second confirmation cycle, 10 December 2026), and no Management code is added for a skills framework that does not fit the competencies. Whether the Management Team must agree the Technical Team's skills framework stays open on the Technical side (`tech.undecided.skills-framework-agreement-not-defined`; Technical `technical-skills-framework` open question 1).
 2. No context-map row carries the competencies out of Talent acquisition, the technical skills framework in, or a team's request for a role in (entry, open question 9). No cross-domain contract was written and no event is defined.
 3. How fast a team's request is answered, and how its need is matched (entry, open questions 1 and 2).
 4. Settled for a newly published role (guarantee 6). `mgmt.not-found.role-competencies-not-defined` can still occur for a role published before competencies were defined.

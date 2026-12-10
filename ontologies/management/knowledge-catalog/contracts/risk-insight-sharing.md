@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-047, Q-078, Q-083)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-047)
 ---
 
 # Risk insight sharing: capability contract
@@ -35,14 +37,14 @@ Promises a domain or team that reported risk that it receives the insight from t
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over the agreed context-map rows ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6). Open: the rows still missing (for example to Procurement and Accounting & financial reporting) and the receiving role (entry, open questions 1 and 4) | no |
+| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over its own context-map row ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, the Management Team's Project management, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6; second confirmation cycle, Q-047, Q-078 and Q-083). Open: the receiving role (entry, open question 4), and the rows from Procurement, Standards and Accounting & financial reporting, which do not name "risk insight back" (open question 1) | no |
 | Insight awaiting review | What was shared and not yet reviewed | Enterprise risk officer | no |
 
 ## Preconditions
 
 1. The enterprise risk register holds the risks the domains and teams have reported (scenario "A domain or team that reported receives the insight that concerns it"; `mgmt:capability/enterprise-risk-register`).
 2. The limits the sharing runs within are set (graph mode reason, "within set limits"; entry, open question 2). Not set today, so sharing stops on `mgmt.undecided.risk-insight-limits-not-set`.
-3. An agreed link carries insight to the recipient (context-map design rule: between domains only agreed messages cross; entry, open question 1). Insight goes back to every reporter over agreed rows (steward survey Risk & Compliance 6); the context maps now carry "risk insight back" on the rows from Organizational well-being, Product portfolio management, Capital planning, the Product Teams, the Business Support Team and the Technical Team. For a reporter with no such row, sharing stops on `mgmt.undecided.risk-insight-link-not-agreed`.
+3. An agreed link carries insight to the recipient (context-map design rule: between domains only agreed messages cross; entry, open question 1). Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); the context maps carry "risk insight back" on the rows from Organizational well-being, Product portfolio management, Capital planning, the Management Team's Project management, the Product Teams (the team report and the AI-agent risk rows), the Business Support Team and the Technical Team. `mgmt.undecided.risk-insight-link-not-agreed` is no longer raised here (second confirmation cycle, Q-047: retired once Q-078 removed the separate delivery-risk rows).
 
 ## Guarantees
 
@@ -59,7 +61,6 @@ Codes are new in this run and reported for `errors.md`, except where marked.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Insight is to go to a reporter whose row into Enterprise risk does not yet carry "risk insight back" | `mgmt.undecided.risk-insight-link-not-agreed` | Nothing is shared on an assumed link | Stops and raises the open question (entry, open question 1) |
 | The limits the sharing runs within are needed and not set | `mgmt.undecided.risk-insight-limits-not-set` | Nothing is shared within assumed limits | Stops and raises the open question (entry, open question 2) |
 | A risk one domain or team reported would be shown to another, and it must be known whether it may be | `mgmt.undecided.risk-insight-across-teams-not-decided` | The risk is not shown | Stops and raises the open question (entry, open question 3) |
 | The register holds no risks for the period to share from | `mgmt.not-ready.enterprise-risk-picture-missing` | Nothing is shared. *Proposed shape:* no scenario covers it | Waits for the register to hold the reported risks |
@@ -93,7 +94,7 @@ Only edges to capabilities of `mgmt:journey/enterprise-risk-reporting-cycle`.
 
 ## Open questions
 
-1. The links that carry insight to each domain or team (entry, open question 1). *Decided 7 December 2026 (steward survey Risk & Compliance 6):* to every reporter over agreed rows; the rows for the teams' own approved reports (steward survey Risk & Compliance 5), Procurement, Accounting & financial reporting and other reporters are still to be added.
+1. The links that carry insight to each domain or team (entry, open question 1). *Decided 7 December 2026 (steward survey Risk & Compliance 6):* to every reporter over agreed rows. *Carried through 10 December 2026 (second confirmation cycle, Q-047, Q-078, Q-083):* every team's report row carries it, the Management Team's own included, and `mgmt.undecided.risk-insight-link-not-agreed` is no longer raised here. Still open: the rows from Procurement (Enterprise risk and Procurement, both ways), Standards (Standards to Enterprise risk) and Accounting & financial reporting (the fraud row of Q-026) do not name "risk insight back"; whether they are widened under Risk & Compliance 6 is for the cartographer and the steward.
 2. The limits of sharing (entry, open question 2); until then precondition 2 cannot hold.
 3. Sharing one team's reported risk with another, and naming a customer or supplier (entry, open question 3).
 4. The receiving role, and recipients that did not report (entry, open questions 4 and 5).

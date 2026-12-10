@@ -16,6 +16,12 @@ sources:
   - tech:catalog/capability/cross-team-migration-method
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9; open register tech-053)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126, J5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-30 item 4)
 ---
 
 # Migration method development
@@ -28,7 +34,7 @@ Subdomain **Technology portability & migration methods**, in the Technical Team'
 
 Inside Experimentation & Innovation the subdomains share a model (Technical context map, section 2). The one recorded link into this subdomain is "Technology research & experiments | Technology portability & migration methods | transfer experiments" ("Experiments test moving applications between technologies"); the one out of it inside the team is "portability patterns" to Reference architectures & patterns, which sits with Portability pattern capture, not here.
 
-The same subdomain holds three neighbouring candidate capabilities: **Cross-team migration method** (supplying the method for a declared mandatory change to Shared services management, with a cross-domain contract), **Technology transfer experiments** (trying transfers in a sandbox) and **Technology transfer support** (supporting a Product Team that moves its own application). Where this capability ends and Cross-team migration method begins, for a mandatory change, is not recorded (open question 1).
+The same subdomain holds three neighbouring candidate capabilities: **Cross-team migration method** (supplying the method for a declared mandatory change to Shared services management, with a cross-domain contract), **Technology transfer experiments** (trying transfers in a sandbox) and **Technology transfer support** (supporting a Product Team that moves its own application). For a declared mandatory change, Cross-team migration method drafts and supplies the method; this capability keeps portability needs that are not tied to a declared change (open question 1, decided).
 
 ## Roles
 
@@ -36,7 +42,6 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Experimental evidence on which transfer approaches preserve the ontology"; Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`): "Checks that an application's ontology survives the transfer". The Ontology quality toolsmith sits in Knowledge Engineering, another domain (open question 4).
-- Named with it in `mgmt:journey/mandatory-cross-team-change`, stage 3: the Portability method steward and the Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`, Delivery Practices & Tooling).
 
 ## How it is done
 
@@ -44,13 +49,12 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Starts when
 
-- In `mgmt:journey/mandatory-cross-team-change` (stage 3, "Supply of method and tooling"): the Management Team has declared a change every Product Team must make by a fixed date (stage 2) and a method is needed for it.
 - In `tech:journey/migration-method-development` (trigger and stage 2, "Drafting of the method"): a technology a product depends on is likely to change, end or be outgrown, or a gap in portability methods is found.
 - In `tech:journey/product-technology-transfer-support` (stage 2, "Matching of a migration method"): a Product Team has decided to move its application to another technology and asks for help.
 
 ## Ends when
 
-*Proposed* boundary, drawn from the candidate journeys and not from a decision: the Portability method steward has decided a **migration method** for the stated portability need, recorded with the need it answers and whether it has yet been tried. What follows is not this capability: trying it in a sandbox sits in Technology transfer experiments (`tech:journey/migration-method-development`, stage 3); the check that the ontology survived in Ontology consistency checking and Ontology coverage measurement (stage 4); capture as a portability pattern in Portability pattern capture (stage 5); supplying it as the method of a declared mandatory change in Cross-team migration method; supporting a Product Team's own transfer in Technology transfer support.
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: the Portability method steward has decided a **migration method** for the stated portability need, recorded with the need it answers and whether it has yet been tried. What follows is not this capability: trying it in a sandbox sits in Technology transfer experiments (`tech:journey/migration-method-development`, stage 3); the check that the ontology survived in Ontology consistency checking and Ontology coverage measurement (stage 4); capture as a portability pattern in Portability pattern capture (stage 5); drafting and supplying the method of a declared mandatory change in Cross-team migration method; supporting a Product Team's own transfer in Technology transfer support.
 
 ## Exceptions
 
@@ -60,13 +64,12 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 - **A method developed here asks nothing of any team by itself.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Supplying a method as the method of a declared mandatory change sits in Cross-team migration method; whether even that method binds a team is that capability's open question 1.
 - **It sets no date, selects no vendor and supplies no tooling.** The date is declared in Shared services management (Management contract `mandatory-cross-team-change-coordination`); the replacement vendor is selected in Component sourcing; the tooling comes from CI/CD practices & pipeline tooling (Technical domain map, Decisions from review).
 - **A person decides.** A draft prepared with AI help is not a method (graph mode reason; candidate).
+- **A method tried only on a sample application is not shown as preserving the ontology.** "Without losing its ontology" is measured against the product's catalog and graph before the transfer (Technical `decisions-steward-survey.md`, Experimentation & Innovation 9); a trial on a sample application has no product catalog, so its result is marked "ontology check missing" (open register tech-053; `tech.not-ready.ontology-check-missing`). Where a catalog exists, the check is run in Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering), not here (open register 2, FINAL-SET tech2-041).
+- **The method of a declared mandatory change is not drafted here.** Cross-team migration method drafts and supplies it (`tech:journey/mandatory-change-method-supply`, stage 3); the trial before supply runs through Technology transfer experiments (Experimentation & Innovation 8). A request to draft it here is declined with `tech.declined.outside-migration-method-development` (Q-126; confirmed by The Board on 10 December 2026, with the removal of this capability from stage 4 of `mgmt:journey/mandatory-cross-team-change`, C-30 item 4).
 - **A drafted method is not shown as tried.** The method is drafted (stage 2) before transfer experiments try it (stage 3) and before the ontology check (stage 4); the journey's outcome is "a tried migration method" (`tech:journey/migration-method-development`; candidate).
 
 Not settled; each is an open question:
 
-- Which capability drafts the method of a mandatory change (open question 1).
-- What "without losing its ontology" is measured against (open question 2).
-- Whether a method for a mandatory change must be tried before it is supplied (open question 3).
 - How the portability need and the ontology checks reach this subdomain (open questions 4 and 5).
 
 ## Rules it depends on
@@ -78,8 +81,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `mgmt:journey/mandatory-cross-team-change`, "Running a mandatory cross-team change", stage 3, Supply of method and tooling. The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/migration-method-development` (stage 2), `tech:journey/product-technology-transfer-support` (stage 2) and `pt:journey/mandatory-change-implementation` (stage 3).
+- In the graphs: `tech:journey/migration-method-development` (stage 2), `tech:journey/product-technology-transfer-support` (stage 2) and `pt:journey/mandatory-change-implementation` (stage 3; see open question 6).
+- The specification and contract were first written for `mgmt:journey/mandatory-cross-team-change`; its stage 4 `uses` edge to this capability is removed (Q-126, J5; The Board, C-30 item 4, 10 December 2026).
 
 ## Specification
 
@@ -95,10 +98,10 @@ None. A migration method describes how an application is moved between technolog
 
 ## Open questions
 
-1. **Division with Cross-team migration method.** In `mgmt:journey/mandatory-cross-team-change` stage 3 uses both this capability and Cross-team migration method; in `tech:journey/mandatory-change-method-supply` stage 3, "Development and trial of the method", uses Cross-team migration method only, and its tool design drafts the method itself. In `pt:journey/mandatory-change-implementation` stage 3 the Product Team uses this capability, not Cross-team migration method. Whether this capability drafts the method of a mandatory change (and Cross-team migration method supplies it), or Cross-team migration method does both and this capability has no place in that stage, is not recorded. Until it is, a method is not drafted here as the method of a declared mandatory change (`tech.undecided.migration-method-development-for-mandatory-change`).
-2. **What "without losing its ontology" means.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). No method is recorded as preserving the ontology until it is.
-3. **Tried before supplied.** Whether a method for a mandatory change must be tried first (Cross-team migration method, open question 6); `mgmt:journey/mandatory-cross-team-change` has no trial stage.
+1. **Division with Cross-team migration method. Decided** (Q-126; The Board, 10 December 2026): Cross-team migration method drafts and supplies the method of a declared mandatory change, as `tech:journey/mandatory-change-method-supply` stage 3 and its `propose-migration-method` operation have it; this capability keeps portability needs not tied to a declared change. `tech.undecided.migration-method-development-for-mandatory-change` retires, and the stage 4 `uses` edge of `mgmt:journey/mandatory-cross-team-change` to this capability is removed. Still open: `pt:journey/mandatory-change-implementation` stage 3 still uses this capability, not Cross-team migration method, for the method of a declared change; no source names a change to that stage (for `pt-management`).
+2. **What "without losing its ontology" means.** Closed: measured against the product's catalog and graph before the transfer (Experimentation & Innovation 9); a method tried only on a sample application is marked "ontology check missing" and raises `tech.not-ready.ontology-check-missing` (open register tech-053; open register 2, tech2-010); the check runs in Ontology consistency checking and Ontology coverage measurement (FINAL-SET tech2-041). The stage 4 gap of `tech:journey/migration-method-development` was removed (open register 2, tech2-010; confirmed by The Board on 10 December 2026, point 12). Which role runs the check is a role question (parked).
+3. **Tried before supplied. Closed** by Experimentation & Innovation 8: a method for a mandatory change is supplied only after a trial (through Technology transfer experiments); the supply sits in Cross-team migration method.
 4. **Ontology checks.** The Ontology quality toolsmith contributes checks; no context-map row links Ontology quality & validation tooling (Knowledge Engineering) to this subdomain. Needs agreement from `tech-knowledge-engineering`.
 5. **The portability need.** Stage 1 of `tech:journey/migration-method-development` uses Model provider watch (AI & Agent Engineering), Recommended component watch (Architecture & Standards) and Tooling needs gathering (same domain); no context-map row carries a portability need from the first two to this subdomain, and no row carries the declared mandatory change into the Technical Team (Cross-team migration method, open question 3). Needs agreement from `tech-ai-agent-engineering` and `tech-architecture-standards`.
-6. **Order against the Product Team's planning.** `mgmt:journey/mandatory-cross-team-change` puts the method (stage 3) before each team's planning (stage 4); `pt:journey/mandatory-change-implementation` puts the team's planning (stages 1 and 2) before its use of the method (stage 3). Needs agreement from `pt-management`.
+6. **Order against the Product Team's planning.** `pt:journey/mandatory-change-implementation` puts the team's planning (stages 1 and 2) before its use of the method (stage 3), and uses this capability there rather than Cross-team migration method (open question 1). Needs agreement from `pt-management`.
 7. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

@@ -37,7 +37,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "Anyone may raise it; a referral from the Management Team has no context-map row. What else it holds is open (contract open question 2)."
+        note: "Anyone may raise it; a referral from the Management Team has no context-map row. A referral of a concern about someone working in Governance, a Governance member's disputed personal stake or the whole Management Team goes to Employment & separation, and a C-level or mixed one to the board, not here (open register 2, mgmt2-013; contract guarantee 8). What else it holds is open (contract open question 2)."
     outputs:
       - fact: "Where a received complaint stands in Governance"
         to: "mgmt:role/corporate-secretary"

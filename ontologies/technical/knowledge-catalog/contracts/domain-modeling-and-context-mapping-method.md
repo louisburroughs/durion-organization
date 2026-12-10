@@ -18,7 +18,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/02-lifecycle.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1, 11 and 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
 ---
 
 # Domain modeling and context mapping method: capability contract
@@ -59,8 +61,9 @@ Promises every Product Team, and the Technical Team's Domain agent methods, a do
 6. The method holds no personal data (entry, Personal data).
 7. A revision the methodologist has set reaches Domain agent methods as a "method revised" message on the row "knowledge-engineering method"; no other hand-off step or capability is used ("A revised method reaches Domain agent methods as a message"; Knowledge Engineering 11).
 8. The method covers drawing the context map as well as the domain map, and journeys that build or move an ontology use it for both ("The method is used to draw the context map"; Knowledge Engineering 12).
+9. A version the methodologist sets, including one that withdraws the method, is made known to Product Teams by the method event on the existing row "ontology methods, coaching" (`tech:event/domain-modeling-and-context-mapping-method/ontology-method-set`); that notice binds no team, and no other notice is sent ("Teams learn of a revised or withdrawn method from the method event"; second confirmation cycle, 10 December 2026, Q-126; Knowledge Engineering 1; entry, open question 1).
 
-Not promised, because nothing recorded supports it: that Product Teams are told when the method changes or is retired (entry, open question 1).
+Not promised, because nothing recorded supports it: that a team acts on a revised or withdrawn method by any date (the team decides; guarantee 4).
 
 ## Error behaviour
 
@@ -70,9 +73,7 @@ All codes are new and reported in the run notes.
 | --- | --- | --- | --- |
 | A drafted revision is to be offered or read as the method and the methodologist has not set it | `tech.not-ready.ontology-method-not-set` | Nothing is offered; the method set before stands (guarantee 2) | Puts the draft to the Ontology methodologist |
 | The method is asked for and none has been set | `tech.not-found.ontology-method-not-found` | No draft is given in its place | Waits for, or asks for, the method; the team's own modeling is unaffected |
-| The method is asked to model a team's domain, approve or change a team's domain map or context map, or be required of a team | `tech.declined.outside-domain-modeling-method` | Nothing of it is done (guarantees 3 and 4) | The team models and agrees its own maps; a requirement comes only from Standards |
-| Teams are to be told that the method was revised or retired | `tech.undecided.ontology-method-change-notice-not-defined` | The set method can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 1) |
-| A revision that the methodologist has not set is to be sent to Domain agent methods as "method revised" | `tech.not-ready.ontology-method-not-set` | No message is sent; the method set before stands (guarantees 2 and 7) | Puts the draft to the Ontology methodologist |
+| The method is asked to model a team's domain, approve or change a team's domain map or context map, or be required of a team | `tech.declined.outside-domain-modeling-method` | Nothing of it is done (guarantees 3 and 4) | The team models and agrees its own maps; a requirement comes only from Standards || A revision that the methodologist has not set is to be sent to Domain agent methods as "method revised" | `tech.not-ready.ontology-method-not-set` | No message is sent; the method set before stands (guarantees 2 and 7) | Puts the draft to the Ontology methodologist |
 
 ## Rules enforced
 
@@ -100,7 +101,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. How Product Teams learn that the method was revised or retired (entry, open question 1).
+1. How Product Teams learn that the method was revised or retired: settled 10 December 2026 (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): from the method event on the existing row, binding no team (guarantee 9). `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement (entry, open question 1).
 2. Settled 7 December 2026 (Knowledge Engineering 11): "method revised" on the row "knowledge-engineering method" (precondition 3; guarantee 7).
 3. Settled 7 December 2026 (Knowledge Engineering 12): stage 8 uses the method (guarantee 8).
 4. Guarantees 1 to 5 rest on the graph's candidate mode, draft maps, a draft policy and guidelines not shown to be approved; none is ratified.

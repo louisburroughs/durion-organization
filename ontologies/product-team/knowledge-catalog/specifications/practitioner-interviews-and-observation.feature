@@ -12,8 +12,12 @@
 # recorded in Research privacy safeguards before the method choice, and recruitment and any incentive sit here
 # (Product Ontology 5); a person is always present in an AI-run session, only a piloted method version is offered, and
 # a round finishes on its chosen version unless the safeguards change, with the team told (Product Ontology 6).
+# Decided 10 December 2026 (open register 2, tech2-049): in a pilot the team hosts, it recruits here after the
+# safeguards and consent are recorded; a withdrawal is recorded in Research privacy safeguards and nothing more is
+# recorded from the practitioner. Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 # Not covered, because undecided: in what form consent is obtained; the rules for any incentive; which US state or
-# Canadian law applies; too few participants or a withdrawal.
+# Canadian law applies; too few participants in a round that is not a pilot; records already made when a practitioner
+# withdraws.
 # See Open questions in capabilities/practitioner-interviews-and-observation.md.
 Feature: Practitioner interviews and observation
 
@@ -60,6 +64,18 @@ Feature: Practitioner interviews and observation
     When practitioners are found and recruited, with any incentive offered
     Then the recruitment is part of this round of interviews and observation
     And no recruited practitioner is recorded before the practitioner's consent is recorded in Research privacy safeguards
+
+  Scenario: Practitioners for a hosted pilot are recruited here
+    Given the team hosts a pilot of a Technical Team research method
+    And the safeguards and consent have been recorded in Research privacy safeguards
+    When practitioners are found for the pilot
+    Then the team recruits them in this capability
+    And the Technical Team's Practitioner research methods recruits nobody
+
+  Scenario: Nothing more is recorded from a practitioner who has withdrawn
+    Given a practitioner's withdrawal has been recorded in Research privacy safeguards
+    When a session with that practitioner is to be recorded
+    Then nothing more is recorded from the practitioner
 
   Scenario: An AI-run session always has a person present
     Given a session is to be run with an AI interviewer or observer

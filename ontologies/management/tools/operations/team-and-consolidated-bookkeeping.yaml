@@ -131,7 +131,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, at the close, that the registered budget is the one the team agreed."
     open: true
-    open_note: "Decided that the budget is registered (Finance 8; Team Management 11; Talent Development other 16). Open: no context-map row yet carries the budget from the Business Support, Technical and Management Teams' budget subdomains, and no code yet names a budget sent without a recorded consensus decision."
+    open_note: "Decided that the budget is registered (Finance 8; Team Management 11; Talent Development other 16). A Product Team's agreed budget arrives on the event pt:event/operating-budget-planning/agreed-budget-handed-over, emitted by pt:operation/operating-budget-planning/hand-over-agreed-budget, under the cross-domain contract on the row 'The team's agreed budget, registered' (second open register, pt2-027). Open: no context-map row yet carries the budget from the Business Support, Technical and Management Teams' budget subdomains, and no code yet names a budget sent without a recorded consensus decision."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/read-team-books"
     purpose: "Read a team's books and actuals for a period."
@@ -234,8 +234,15 @@ events:
     personal_data: true
     cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals"
     counterpart: "bss:subdomain/product-economics-profit-participation"
+  - id: "pt:event/operating-budget-planning/agreed-budget-handed-over"
+    direction: consumes
+    fact: "A Product Team's operating budget, agreed by consensus and recorded, handed over to be registered in its books"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "mgmt:operation/team-and-consolidated-bookkeeping/record-agreed-budget"
 
 open_questions:
   - "No operation opens a team's accounts; which capability does is not recorded."
   - "Payroll costs cross from Human Resources; the cross-domain contract for that row is Human Resources' to write, so no event is defined for it here."
-  - "Each team's budget steward now reads its own team's actuals (Finance 8), but no context-map row or cross-domain contract carries the actuals or the agreed budget between the books and a team's budget subdomain, so no event is defined for them."
+  - "Settled for a Product Team's agreed budget (second open register, pt2-027): it arrives on pt:event/operating-budget-planning/agreed-budget-handed-over under the cross-domain contract on the existing row 'The team's agreed budget, registered' (Product Team context map; Management context map). Still open: no cross-domain contract carries the actuals back to a team's budget subdomain, or the agreed budget from the Business Support, Technical and Management Teams' budget subdomains, so no event is defined for them."

@@ -56,6 +56,16 @@ operations:
         personal_data: false
         required: conditional
         note: "When the contract is for hosting or a provider chosen there (steward survey, Product Development 16). No context-map row yet."
+      - fact: "Vendor selection guidance: the criteria and steps for the team's choice of vendor"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it; advice, never an approval (bss:catalog/policy/procurement-advice-is-advisory). The vendor is chosen before the decision to engage it. Consumed as bss:event/vendor-selection-guidance/vendor-selection-guidance (Q-052 and Q-053, second confirmation cycle, 10 December 2026)."
+      - fact: "The signed-off result of a vendor check"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When the team asked Security policy & risk for a vendor check: advice before the team's choice, never an approval of the purchase and never a precondition (Data Management & Security 12; Q-100 option (a), The Board's answer C-27 A, 10 December 2026). The check is held in bss:capability/vendor-security-requirements (approve-vendor-assessment-result); the guidance capability no longer emits a check result. The new two-way row Purchasing & outside services to Security policy & risk is to be drawn by the cartographer. No event is consumed yet: the emitting operation names no event id (for bss-data-management-security)."
     outputs:
       - fact: "The request for a contract, with the deal facts"
         to: "open"
@@ -226,12 +236,19 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "bss:event/vendor-selection-guidance/vendor-selection-guidance"
+    direction: consumes
+    fact: "Guidance on the criteria and steps for the team's choice of vendor, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/outside-service-contracting/request-contract"
 
 open_questions:
   - "Decided 9 December 2026 (conflict 10, OUTCOME.md): the capability requires bss:capability/signature-routing for the one limit check and keeps none; the within-limit signer is a Contract support role on Governance's list. The operations stay open for the other questions."
   - "Decided 9 December 2026 (open point 2, open-points/OUTCOME.md): a team's own vendor contract within its limits needs no supplier risk result from Procurement; check-signature-limit and hand-over-contract-for-signature test only the limit, and the signature routing check only that the results that apply to the route are on record, without judging them. No operation here produces or judges a supplier risk result."
-  - "No event is written: no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3)."
+  - "No event is emitted: no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3). Consumed (Q-053, 10 December 2026): vendor selection guidance. The signed-off vendor check result from Security policy & risk (Q-100 (a), C-27) is a conditional input of request-contract with no event until its emitter names one."
   - "A builder cannot fix where a contract goes for signature until the routing subdomain and the holder of the delegated authority are decided (contract open question 1)."
   - "The personal-data flags are set true wherever a provider or signatory may be a person; Data Management & Security has not reviewed them."
   - "The signature result (signed, or returned with reasons) comes back to this capability (steward survey, Finance 12; contract guarantee 6), but no operation records it yet: a record-signature-result operation, with its permission, is to be added when permissions are reassembled and a context-map row carries the result back."

@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-057)
 ---
 
 # RAG source curation: capability contract
@@ -70,7 +71,7 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | A source is to be used as a rule of the product | `pt.not-permitted.rag-source-is-not-a-rule` | Nothing is treated as a rule (guarantee 3) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
 | A licence for non-software reference material is to be cleared and who clears it is not recorded | `pt.undecided.reference-material-licence-clearance` | The source is not held on an assumed clearance | Stop and raise the open question (open question 2) |
 | A review is due and no review period is set | `pt.undecided.rag-review-period` | Nothing is assumed about currency | Stop and raise the open question (open question 3) |
-| A source is withdrawn and approved catalog entries rest on it | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 7) | The source is removed; evidence handed over and entries are unchanged here (guarantee 7) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
+| A source is withdrawn and approved catalog entries rest on it | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 7; id kept unchanged, decided 10 December 2026, open register 2, pt2-057) | The source is removed; evidence handed over and entries are unchanged here (guarantee 7) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
 | Curation is asked for adopted agent tooling and what it must do is not recorded | `pt.undecided.rag-curation-for-adopted-agent-tooling` | Nothing is held or scoped on an assumption | Stop and raise the open question (open question 1) |
 
 ## Rules enforced

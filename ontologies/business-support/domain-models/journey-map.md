@@ -9,7 +9,7 @@ sources: [bss:model/domain-map]
 
 # Business Support Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 136 journeys with 688 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 136 journeys with 689 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -207,7 +207,7 @@ Takes a team's complaint about how a Business Support service was delivered (lat
 | 1 | Receipt of the complaint<br>*Gap:* No capability covers receiving and tracking complaints about Business Support services. | Service request intake | Service request coordinator |
 | 2 | Investigation with the providing domain<br>*Gap:* No capability covers investigating a service complaint. Complaints about conduct or pay go elsewhere (bss:capability/complaint-route-signposting); this journey is about service quality only. | – | Service catalog owner |
 | 3 | Remedy agreed with the team | Team work planning | Business Support work coordinator, Service catalog owner |
-| 4 | Escalation when no remedy is agreed<br>*Gap:* Whether an unresolved service complaint between teams goes to conflict coaching, to the Management Team's shared services management or to escalated deadlock resolution is not decided. | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
+| 4 | Escalation when no remedy is agreed<br>*Gap:* An unresolved service complaint between teams uses the same route as any escalation: direct discussion and consensus facilitation, then escalation to Governance (Management Strategy & Governance 7; open-register-2 pt2-039). | Escalation to Management Team, Escalated deadlock resolution (Management Team) | Business Support consensus steward |
 | 5 | Recording for performance review | Service level performance reporting, Service satisfaction measurement | Service demand analyst |
 
 ### Introducing a new team to Business Support services
@@ -296,7 +296,7 @@ Applies the Management Team's profit rules to the period's results so that every
 | 1 | Receipt of the profit rules in force<br>*Gap:* The profit rules themselves are not yet in any knowledge catalog. | Profit participation rule-setting (Management Team) | Financial controller (Management Team), Profit participation calculator |
 | 2 | Gathering of product results and team books | Product P&L reporting, Team and consolidated bookkeeping (Management Team) | Product economics analyst, Profit participation calculator |
 | 3 | Calculation of each team's participation | Profit participation calculation | Profit participation calculator, Product economics analyst |
-| 4 | Return of the calculated allocations to the Management Team<br>*Gap:* Whether the Management Team confirms the figures before they are issued is not stated in the domain maps; the context map shows only a two-way exchange of rules and allocations. | Profit participation calculation, Profit participation rule-setting (Management Team) | Profit participation calculator, Financial controller (Management Team) |
+| 4 | Return of the calculated allocations to the Management Team | Profit participation calculation, Profit participation rule-setting (Management Team), Calculated allocation confirmation (Management Team) | Profit participation calculator, Financial controller (Management Team) |
 | 5 | Issue of the profit participation statement to each team<br>*Gap:* The profit participation statement is listed as a message to define in the knowledge catalog (context-map.md, Next steps) and does not exist yet. | Profit participation calculation | Profit participation calculator |
 | 6 | Explanation of the derivation to each team | Product results explanation | Profit participation calculator, Profit participation steward (Product Team), Team budget steward (Technical Team), Business Support budget steward, Management Team budget steward (Management Team) |
 
@@ -928,7 +928,7 @@ Facilitates a team's discussion so it can reach its own consensus decision.
 | --- | --- | --- | --- |
 | 1 | Request for facilitation | Facilitation, coaching and advice requests (Product Team), Service request intake | Consensus facilitator (Product Team), Service request coordinator |
 | 2 | Preparation of the discussion | Consensus facilitation | Consensus facilitator |
-| 3 | Facilitated discussion<br>*Gap:* When Business Support facilitates its own team's decision, independence of the facilitator is not addressed. | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
+| 3 | Facilitated discussion | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 4 | Handling of conflicts of interest raised | Conflict of interest handling (Product Team), Conflict-of-interest rule setting (Management Team) | Consensus facilitator (Product Team), Governance rules steward (Management Team) |
 | 5 | Recording of the decision by the team<br>*Gap:* Only Business Support has a decision-log capability; where other teams record decisions is not modelled. | Team decision log | Business Support consensus steward |
 | 6 | Check of remaining steps when deadlocked<br>*Gap:* Proposal. | Escalation readiness guidance | Consensus facilitator |
@@ -939,7 +939,7 @@ Gives the Management Team the history of which steps were taken on an escalated 
 
 - **Kind:** event
 - **Trigger:** A team escalates an unresolved issue to the Management Team
-- **Outcome:** The Management Team knows which earlier steps (direct discussion, renegotiation, conflict coaching) were taken and can decide its next step
+- **Outcome:** Governance (Management Team) knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can take up the escalation
 - **Comes from:** Consensus facilitation (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Governance (Management Team): escalated deadlock resolution
 
@@ -1212,7 +1212,7 @@ A team that wants outside recruiting help is shown suitable partners and helped 
 | --- | --- | --- | --- |
 | 1 | Intake of the request and the hiring need | Service request intake | Service request coordinator, Recruiting partner liaison, Membership coordinator (Product Team) |
 | 2 | Search for suitable recruiting partners | Recruiting partner search, Sourcing options advice, Recruiting partner performance review | Recruiting partner liaison, Sourcing advisor |
-| 3 | Vendor security and privacy check of candidate-data handling | Vendor security requirements guidance, Data protection impact checks | Vendor security liaison, Privacy officer |
+| 3 | Vendor security and privacy check of candidate-data handling | Vendor security requirements guidance, Vendor security requirements, Data protection impact checks | Vendor security liaison, Privacy officer |
 | 4 | Choice of partner by the team | Vendor selection guidance | Team purchasing coordinator (Product Team), Membership coordinator (Product Team), Vendor relationship advisor |
 | 5 | Negotiation and signature of the partner contract | Recruiting partner engagement support, Contract drafting, Signature routing, Outside service contracting (Product Team) | Recruiting partner liaison, Contract counsel, Delegated contract signatory, Team purchasing coordinator (Product Team) |
 | 6 | Purchase and payment set-up | Team vendor management (Product Team), Product purchasing (Product Team), Purchase submission for payment (Product Team), Team purchase payment (Management Team) | Team purchasing coordinator (Product Team), Payables specialist (Management Team) |
@@ -1287,7 +1287,7 @@ Takes a shared marketing method or template (including market and competitor res
 | 4 | Alignment with corporate brand usage rules | Brand usage rules (Management Team) | Brand and communications steward (Management Team), Marketing methods steward |
 | 5 | Publication of the method in the shared library | Marketing method library, Service catalog publication, Marketing template provision | Marketing methods steward, Service catalog owner |
 | 6 | Use of the method by teams for their own marketing | Product positioning (Product Team), Marketing materials production (Product Team), Campaign management (Product Team), Market and competitor analysis (Product Team), Corporate communications (Management Team) | Product marketer (Product Team), Brand and communications steward (Management Team) |
-| 7 | Revision or retirement of the method<br>*Gap:* A retired method stays readable, marked retired, for a notice period; how long the notice period is and how teams still using a retired template are told are open. | Marketing method library | Marketing methods steward |
+| 7 | Revision or retirement of the method<br>*Gap:* A retired method stays readable, marked retired, for a notice period; how long the notice period is is open (bss2-036). | Marketing method library | Marketing methods steward |
 
 ### Analytics method from identified need to retirement
 
@@ -1424,7 +1424,7 @@ Carries a change in advertising, marketing-consent or privacy law (US federal or
 | 1 | Identification of the change and its obligations | Legal obligation tracking, Regulatory requirements translation (Management Team), Obligations register publication (Management Team) | Regulatory advisor, Compliance officer (Management Team), Privacy officer |
 | 2 | Assessment of affected methods and templates<br>*Gap:* No register links methods and templates to the obligations they carry. | Marketing compliance guidance | Marketing methods steward |
 | 3 | Update of methods and templates | Marketing compliance guidance, Marketing template provision | Marketing methods steward, Regulatory advisor |
-| 4 | Notice to teams and refresher training<br>*Gap:* How teams using a template are reached is not set out. | Marketing training delivery | Marketing and analytics trainer, Product marketer (Product Team) |
+| 4 | Notice to teams and refresher training | Marketing training delivery | Marketing and analytics trainer, Product marketer (Product Team) |
 
 ### Updating analytics guidance after a data-governance or privacy policy change
 
@@ -1454,7 +1454,7 @@ Brings a marketing or analytics programme from an outside training provider into
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Search for a provider and programme | External training programme sourcing, Sourcing options advice | Marketing and analytics trainer, People-practice trainer, Sourcing advisor |
-| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance | Contract counsel, Delegated contract signatory, Vendor security liaison, People-practice trainer |
+| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance, Vendor security requirements | Contract counsel, Delegated contract signatory, Vendor security liaison, People-practice trainer |
 | 3 | Adaptation of the programme to Durion's methods | Marketing training delivery, Analytics training delivery | Marketing and analytics trainer, Marketing methods steward, Analytics methods steward |
 | 4 | Review of the provider's results<br>*Gap:* Renewal or ending of the provider arrangement has no capability on the Business Support side for its own vendors. | Vendor performance review guidance, Service satisfaction measurement | Marketing and analytics trainer, Vendor relationship advisor |
 
@@ -1562,7 +1562,7 @@ Helps a team check a new or existing vendor against Business Support's published
 | 1 | Explanation of the requirements that apply | Vendor security requirements guidance, Vendor security requirements | Vendor security liaison |
 | 2 | Gathering of the vendor's evidence<br>*Gap:* Which evidence is acceptable (for example an independent assurance report) is not recorded in the catalog. | Vendor security requirements guidance | Vendor security liaison, Team purchasing coordinator (Product Team) |
 | 3 | Assessment of gaps and residual risk | Security risk assessment, Data protection impact checks | Security risk architect, Privacy officer, Vendor security liaison |
-| 4 | Handling of a vendor that does not conform<br>*Gap:* What follows when a vendor cannot meet a requirement (exception, compensating control, or not buying) is not decided. | Policy non-conformance handling | Security risk architect, Vendor security liaison |
+| 4 | Handling of a vendor that does not conform | Policy non-conformance handling | Security risk architect, Vendor security liaison |
 | 5 | Team decision on the vendor | Team vendor management (Product Team) | Team purchasing coordinator (Product Team) |
 
 ### Supporting a team's review of its vendors' performance
@@ -1647,7 +1647,7 @@ Applies standard sourcing and vendor advice when People Enablement and a team lo
 | --- | --- | --- | --- |
 | 1 | Receipt of the partner requirements | Recruiting partner search, Sourcing options advice | Recruiting partner liaison, Sourcing advisor |
 | 2 | Comparison of partner offers | Quote comparison | Sourcing advisor, Recruiting partner liaison |
-| 3 | Vendor checks on the partner, including candidate-data security | Vendor selection guidance, Vendor security requirements guidance, Data protection impact checks | Vendor relationship advisor, Vendor security liaison, Privacy officer |
+| 3 | Vendor checks on the partner, including candidate-data security | Vendor selection guidance, Vendor security requirements guidance, Vendor security requirements, Data protection impact checks | Vendor relationship advisor, Vendor security liaison, Privacy officer |
 | 4 | Hand-back for engagement | Recruiting partner engagement support | Recruiting partner liaison |
 
 ### Advising a team when a vendor fails to deliver
@@ -1830,7 +1830,7 @@ Takes a published vulnerability or threat advisory to the products and systems i
 | 2 | Finding of affected products and systems | Vulnerability tracking, Shipped component inventory (Product Team), Recommendation and adoption register (Technical Team) | Security incident responder, Product engineer (Product Team) |
 | 3 | Rating and notice to owning teams | Vulnerability tracking, Security risk assessment, Component advisory and withdrawal (Technical Team) | Security incident responder, Security risk architect, Component maintainer (Technical Team) |
 | 4 | Fixing by the owning team | Live product maintenance (Product Team), Release deployment (Product Team), Component maintenance and release (Technical Team) | Product engineer (Product Team), Delivery engineer (Product Team), Component maintainer (Technical Team) |
-| 5 | Confirmation of closure or handling as an incident<br>*Gap:* If the vulnerability has been exploited, the journey continues as a security incident. | Vulnerability tracking, Security incident response | Security incident responder |
+| 5 | Confirmation of closure or handling as an incident<br>*Gap:* If the vulnerability has been exploited, the journey hands to `bss:journey/security-incident-response`. | Vulnerability tracking, Security incident response | Security incident responder |
 
 ### Handling a team that cannot yet meet a security or privacy policy
 
@@ -2130,9 +2130,10 @@ Brings a newly hired member into the team's ways of working, first responsibilit
 | --- | --- | --- | --- |
 | 1 | Set-up of workplace equipment, accounts and access | Joiner and leaver setup (Management Team), Device provisioning and lifecycle (Management Team), Access provisioning, Identity lifecycle management | Workplace technology administrator (Management Team), Access administrator |
 | 2 | Introduction to the team's ways of working | New member onboarding, Onboarding and feedback training and materials | Business Support membership coordinator, People-practice trainer, Self-management coach |
-| 3 | Allocation of first responsibilities | Responsibility allocation, TMLU needs identification, Consensus decision-making | Business Support TMLU record keeper, Business Support work coordinator |
-| 4 | Negotiation and recording of the first TMLU | TMLU negotiation, TMLU record keeping, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
-| 5 | Inclusion of the member in the team's work plan | Work-to-commitment matching, Team work planning | Business Support work coordinator |
+| 3 | Identification of the needs the member's TMLU must cover | TMLU needs identification | TMLU facilitator |
+| 4 | Allocation of first responsibilities | Responsibility allocation, Consensus decision-making | Business Support TMLU record keeper, Business Support work coordinator |
+| 5 | Negotiation and recording of the first TMLU | TMLU negotiation, TMLU record keeping, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
+| 6 | Inclusion of the member in the team's work plan | Work-to-commitment matching, Team work planning | Business Support work coordinator |
 
 ### Reviewing members' TMLUs
 
@@ -2164,9 +2165,9 @@ Takes a member's unmet TMLU commitment through direct discussion, renegotiation,
 | --- | --- | --- | --- |
 | 1 | Direct discussion within the team | TMLU review | Business Support TMLU record keeper |
 | 2 | Renegotiation of the commitment | TMLU negotiation, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
-| 3 | Conflict coaching over the unfulfilled commitment<br>*Gap:* When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided. | Conflict coaching suitability check, Conflict coaching | Conflict coach |
+| 3 | Conflict coaching over the unfulfilled commitment | Conflict coaching suitability check, Conflict coaching | Conflict coach |
 | 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Consensus facilitator, Chief executive officer (CEO) (Management Team) |
-| 5 | Recording of the outcome in the TMLU record<br>*Gap:* How the team passes the original TMLU to the Management Team in a case that leads to termination is not described. | TMLU record keeping | Business Support TMLU record keeper |
+| 5 | Recording of the outcome in the TMLU record | TMLU record keeping | Business Support TMLU record keeper |
 
 ### Making a team decision by consensus
 
@@ -2190,13 +2191,13 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus
-- **Outcome:** The Management Team has resolved the issue, and the team has recorded and applied the resolution
+- **Outcome:** The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Recognition that consensus has failed<br>*Gap:* The point at which the team treats consensus as failed is not defined. | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Consensus facilitator |
+| 1 | Recognition that consensus has failed | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Consensus facilitator |
 | 2 | Hand-over of the issue with the steps already taken | Escalation to Management Team, Unresolved issue handover, Escalation process history | Business Support consensus steward, Consensus facilitator |
 | 3 | Resolution by the Management Team | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 | 4 | Recording and application of the resolution | Team decision log | Business Support consensus steward |

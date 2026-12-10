@@ -103,7 +103,7 @@ Outside this journey, and so not reported as edges: Capability assessment (`tech
 
 ## Open questions
 
-1. *Partly closed (Human Resources 12):* the framework must fit the published role competencies, so the competencies prevail where they differ (precondition 3, guarantee 6); `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here. Still open: whether the Management Team must agree the framework or only be informed (entry, open question 1).
+1. *Partly closed (Human Resources 12):* the framework must fit the published role competencies, so the competencies prevail where they differ (precondition 3, guarantee 6); `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here and is retired with no replacement (Q-043, second confirmation cycle, 10 December 2026). Still open: whether the Management Team must agree the framework or only be informed (entry, open question 1).
 2. No context-map row carries the framework out to Talent acquisition, or the role frameworks and competencies and the lab's new practices in (entry, open question 6). No cross-domain contract was written and no event is defined. The hand-overs to Advancement & transfer pathways and Mentoring & skill growth stay inside Talent Development, whose subdomains may share a model.
 3. Whether the accountable role's approval is enough or the team's consensus is needed first (entry, open question 3). Guarantee 1 and `tech.undecided.skills-framework-agreement-not-defined` stand in for the answer.
 4. Whether stage 2 of *Defining and publishing roles and base pay* only reads the framework or starts a revision (entry, open question 2). Guarantee 3 covers reading only.

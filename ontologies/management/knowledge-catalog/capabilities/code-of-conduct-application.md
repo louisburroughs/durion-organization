@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/management-member-complaint-intake
   - mgmt:catalog/capability/decision-conflict-handling
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8, 9, 11)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
 ---
 
 # Code of conduct application
@@ -59,7 +60,10 @@ One of (same journey, outcome; steward survey decision, Team Management 8, as am
 
 - a concern that is not a complaint is settled by the members concerned in conversation, with Business Support coaching if they ask for it, and only the fact that it is closed is recorded;
 - a complaint, or a concern not settled, goes to Governance's intake;
-- a complaint or concern about someone working in Governance goes to complaint intake in Employment & separation instead.
+- a complaint or concern about someone working in Governance, a disputed personal stake of someone working in Governance, or a complaint or concern about the whole Management Team, goes to complaint intake in Employment & separation instead;
+- a C-level subject, or a mixed complaint, goes to the board; investigation sits in Employment & separation.
+
+The journey's hand-over text states these routes (`mgmt:journey/mgmt-code-of-conduct-in-team`, `hands_to`; open register mgmt2-013, 10 December 2026).
 
 ## Exceptions
 
@@ -73,6 +77,7 @@ Settled by a source:
 - **Nobody receives a complaint about their own domain.** A complaint, or a concern not settled, about someone working in Governance goes to complaint intake in Employment & separation, not to Governance's intake (Team Management 8, as amended in review; built on "Who handles a complaint about a Management Team member?" and "Nobody investigates a complaint about themselves").
 - **The facilitator as subject.** When the concern is about the holder of the consensus facilitator role, another member holds that role for the case (steward survey decision, Team Management 9).
 - **The whole team as subject.** A concern about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject goes to the board, as already recorded (Team Management 9, as amended in review).
+- **A mixed complaint goes to the board** (open register mgmt2-013, 10 December 2026), as a C-level subject does. What makes a complaint mixed, and whether it reaches the board directly or through Governance's intake, are not recorded (open question 10).
 - **While a complaint is investigated** the team is told only that the member's responsibilities need cover for a time, with no complaint content, by Employment & separation; this capability passes nothing of the complaint to the team (steward survey decision, Team Management 11).
 
 Not settled; each is an open question:
@@ -114,3 +119,4 @@ A conduct concern about a member names that member and usually the person who ra
 7. *Settled (steward survey decision, Team Management 11):* this capability tells the team nothing of the complaint; Employment & separation tells the team only that the member's responsibilities need cover for a time.
 8. **Law.** Any protection for a person who raises a concern, or rule on keeping a record of it (United States federal and state, states not listed; Canada federal and provincial), is not in the RAG.
 9. **Role question, parked:** who holds the consensus facilitator role and whether it rotates (Management domain map, open question 7).
+10. **Mixed complaint.** The hand-over text (open register mgmt2-013) sends a mixed complaint to the board; no source defines a mixed complaint, or says whether it reaches the board directly or through Governance's intake (the policy on complaints received in Governance has Governance take a C-level complaint to the board).

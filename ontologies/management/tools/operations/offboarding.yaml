@@ -291,9 +291,77 @@ operations:
     open: true
     open_note: "The output names the Product Team's Membership & hiring; the same notice goes to the Business Support, Technical or Management Team's Membership & hiring for their members. No context-map row carries it yet (listed in the knock-on notes)."
 
+  - id: "mgmt:operation/offboarding/record-device-not-returned-decision"
+    purpose: "Record Employment & separation's decision on what follows with the person when a leaver's device is not returned."
+    kind: command
+    when_to_use: >-
+      Use it when Workplace technology & support has recorded that a leaver's device is not returned, so that
+      Employment & separation decides what follows with the person (contract guarantee 14; The Board, C-20, 10
+      December 2026; D-05, 10 December 2026).
+    when_not_to_use: >-
+      Do not use it to lock or wipe a device: both are carried out in Workplace technology & support, a remote
+      wipe only after the legal hold check clears. It does not decide when a device counts as not returned.
+    inputs:
+      - fact: "That a leaver's device is not returned"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned; no event id is named on that side yet."
+    outputs:
+      - fact: "The decision on what follows with the person"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: []
+    guarantees: [14]
+    errors: []
+    permission: "mgmt:permission/offboarding/record-device-not-returned-decision"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "What follows with the person for the device not returned."
+    open: true
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is policy content (Q-074). No cross-domain contract carries the fact in this direction, so no event is consumed; the context-map row is listed in the apply-2 notes. Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
+
+events:
+  - id: "pt:event/member-departure-handling/team-members-resignation"
+    direction: consumes
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/offboarding/record-departure"
+  - id: "bss:event/resignation-receipt/team-members-resignation"
+    direction: consumes
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/offboarding/record-departure"
+  - id: "tech:event/membership-change-handling/team-members-resignation"
+    direction: consumes
+    fact: "A team member's resignation, passed on for the employment side"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/offboarding/record-departure"
+  - id: "mgmt:event/member-resignation-intake/management-team-members-resignation"
+    direction: consumes
+    fact: "A Management Team member's resignation"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/membership-hiring-to-employment-separation-management-team-members-resignation"
+    counterpart: "mgmt:subdomain/membership-hiring"
+    operation: "mgmt:operation/offboarding/record-departure"
+
 open_questions:
-  - "No event is defined. The rows that carry a resignation into Employment & separation have no cross-domain contract (the member's team owns what is exposed), and the leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2)."
+  - "A resignation reaches record-departure from the member's own team under that team's cross-domain contract; the four consumed events are the teams' own ids (second open register, Confirmation 23, 10 December 2026). The leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2), so no event is written for them."
   - "The mode's rule puts an approval block on record-departure. A resignation passed on by a team is an input fact; the approval must not become a gate on it. Whether this step is better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
   - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
   - "issue-departure-notice-to-team tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open)."
   - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."
+  - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); its event id is not yet named on that side, and no source names the operation here that records Employment & separation's decision, so no consumed event is written; the operation record-device-not-returned-decision was added by The Board's answer D-05 (10 December 2026)."

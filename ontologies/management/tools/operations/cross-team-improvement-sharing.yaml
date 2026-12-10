@@ -172,8 +172,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
-
+events:
+  - id: "bss:event/kaizen-and-gemba-walk-organization/walk-invitation"
+    direction: consumes
+    fact: "Walk invitation"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks"
+    counterpart: "bss:subdomain/team-individual-coaching"
+    operation: "mgmt:operation/cross-team-improvement-sharing/hand-over-improvement-to-walk"
 open_questions:
   - "No event is written: the row 'Kaizen and gemba walks for sharing process improvements between teams' has no cross-domain contract, and the walk is Team & individual coaching's to expose (contract open question 6)."
   - "No operation shares directly with another team's Project management: no context-map row carries it (contract open question 5)."

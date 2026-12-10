@@ -91,7 +91,7 @@ Following from the journey's outcome (not a decision of its own):
 Not settled; each is an open question:
 
 - What makes a vendor one "every product depends on".
-- The vendor fails to perform, or a matter becomes a claim.
+- The vendor fails to perform, and the point at which that becomes a claim. Once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19, 10 December 2026).
 - A contract with a vendor the corporation itself uses (not every product): it sits with corporate vendor management, and where its signed copy is held is not recorded.
 
 ## Rules it depends on
@@ -123,7 +123,7 @@ Not settled; each is an open question:
 3. Which register holds the signed copy. Stage 8 of *Contract from request to signature* names this capability beside Corporate records keeping (Governance), Customer contract register and Team vendor management (Product Team); whether a shared vendor contract is also a corporate record, and which copy is the one relied on, is not recorded.
 4. Who signs a contract Procurement holds, and whether the delegated signature limits apply to it. The limits are not defined (the same question as `mgmt.undecided.purchase-contract-and-signature`).
 5. What the Product Teams receive on the context-map row "Contracts with vendors every product depends on" (out to the team): the whole contract, its terms of use, or only that it is in force. The Product Team map receives it in Purchasing & outside services; the graph relates this capability to the Product Team's DevOps instead.
-6. No context-map row carries the contract facts from Procurement to Disputes & claims, or the billing provider's performance matters from Revenue collection & billing operations to Procurement (decided to pass there: Shared Operations 8); the graph has both as edges. The point at which a vendor issue becomes a claim is a recorded gap.
+6. The contract facts go from Procurement to Disputes & claims on a row decided by The Board (C-19, 10 December 2026; "Contract facts for a vendor claim"). No context-map row carries the billing provider's performance matters from Revenue collection & billing operations to Procurement (decided to pass there: Shared Operations 8); the graph has it as an edge. The point at which a vendor issue becomes a claim is a recorded gap.
 7. Who decides to exit a shared vendor: decided (Shared Operations 5), the Management Team by consensus after Enterprise risk checks the continuity plan. Getting Durion's data back or destroyed at exit has no Procurement-side capability (gap, *Managing a corporate vendor from selection to exit*, stage 5).
 8. How this capability, corporate vendor management and supplier risk and exit planning divide the work on one shared vendor: *Resolving a vendor performance issue* uses the first two in the same stage.
 9. Whether a signed contract names a person as signatory, so that the contract held carries personal data. Business Support's cross-domain contract leaves the same point open.

@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-095)
 ---
 
 # Product results explanation: capability contract
@@ -40,7 +41,7 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 | The team's profit participation and its derivation | The team's share as calculated, approved and confirmed against the books by Accounting & financial reporting under the rules in force (Profit participation calculation contract, guarantees 1 and 2; Financial Advisory 9) | Product economics & profit participation (Profit participation calculation, same subdomain) | no: per team. Open whether it can ever name a member (Open question 7) | when the participation is explained; for a change, only when a profit rule changed (Financial Advisory 11) |
 | The changed rule or limit, with its effective date | The profit participation rule as the Management Team set it, or the team pricing limit as published in the service catalog, and the date from which it applies (Financial Advisory 11) | Rules: Accounting & financial reporting (Management Team), over the row "profit rules ⇄ allocations". Limits: Service catalog & service levels (Business Support) | no | in this journey: always. The limits have no values yet |
 | The modelled effect of the change | What the change does to the team's participation, pricing or budget, as a modelled figure before the effective date (Financial Advisory 11) | Product economics & profit participation and Pricing, budgeting & expense advisory (same domain). What each capability of stage 2 hands over is Open (Open question 1) | no | in this journey: always |
-| A team's question or dispute | That a team asks about or disputes a figure; a dispute comes first to Product economics & profit participation (Financial Advisory 9) | The team (Product Team, or any affected team); a question arrives through Service request intake in `bss:journey/profit-participation-query` | no | when a team asks or disputes |
+| A team's question or dispute | That a team asks about or disputes a figure, any figure of an explained P&L (second confirmation cycle, Q-095); a dispute comes first to Product economics & profit participation (Financial Advisory 9) | The team (Product Team, or any affected team); a Product Team's dispute arrives from Team budget & P&L (Q-095); a question arrives through Service request intake in `bss:journey/profit-participation-query` | no | when a team asks or disputes |
 
 ## Outputs
 
@@ -89,7 +90,7 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | The explanation of a period's results (not of a change) is for a team that is not a Product Team | `bss.undecided.results-explanation-for-other-teams` | Open: no context-map row carries such an explanation to that team | Open: waits on Open question 3. A change is explained to every affected team (guarantee 7) |
 | The review afterwards finds an explanation that was wrong (explanations with no pay-related figure, while the mode stays AI-autonomous for them) | `bss.undecided.results-explanation-found-wrong-at-review` | Open | Open: whether such explanations are reviewed before issue is not stated |
 
-A team's dispute is no longer an error: it follows the route in guarantee 9 (Financial Advisory 9), and the figure stays as reported until the route ends. The destination is settled (Financial Advisory 3). `bss.undecided.disputed-figure-route` and `bss.undecided.results-explanation-destination` are no longer raised here.
+A team's dispute is no longer an error: it follows the route in guarantee 9 (Financial Advisory 9), and the figure stays as reported until the route ends. The destination is settled (Financial Advisory 3). `bss.undecided.disputed-figure-route` and `bss.undecided.results-explanation-destination` are no longer raised here. Under the wide reading confirmed on 10 December 2026 (second confirmation cycle, Q-095), Financial Advisory 9 covers every figure of an explained P&L, not only one that feeds pay, so `bss.undecided.disputed-figure-route` retires; the dispute arrives on the row "Dispute of a figure in an explained P&L, from Team budget & P&L" (to be widened in both maps by the cartographer).
 | Explanations given are asked for and none has been given | `bss.not-found.no-results-explanation-given` | Nothing is returned | Nothing to review |
 
 ## Rules enforced

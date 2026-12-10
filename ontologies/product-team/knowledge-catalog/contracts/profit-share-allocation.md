@@ -28,6 +28,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
 ---
 
 # Profit share allocation: capability contract
@@ -38,7 +39,7 @@ Promises a Product Team, and those who pay out or spend what it allocates, that 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The calculated profit participation | The team's share of net subscription profits for the period, calculated under the Management Team's rules, with the explanation of the team P&L | Product economics & profit participation (Business Support Team), as the message "team P&L explained", which lands in Team budget & P&L and is read there (Financial Advisory 3) | no | always |
+| The calculated profit participation | The team's share of net subscription profits for the period, calculated under the Management Team's rules, with the explanation of the team P&L | Product economics & profit participation (Business Support Team), as the message "team P&L explained", which lands in Team budget & P&L and is read there (Financial Advisory 3). Decided 10 December 2026 (bss2-021): the issued profit participation itself, not only the explanation, lands in Team budget & P&L, where this capability reads it (Pricing & subscriptions too); it is issued only after Accounting & financial reporting confirms the shares (`mgmt:capability/calculated-allocation-confirmation`) | no | always |
 | Budget and P&L context | What the team's budget and results mean for the options | Team budget & P&L; Team finance steward (same domain) | no | Open: the graph names the contribution; nothing requires it |
 | Proposals for the marketing share | What the marketing portion would be used for | Product marketer (Marketing). Open: no context-map row carries a proposal into this subdomain | no | Open, as above |
 | The proposed split | The portions proposed for marketing, bonuses and R&D, with the options modelled | Profit participation steward | no | always, before the team decides |
@@ -120,7 +121,7 @@ Not reported: edges to the other teams' profit-share allocation capabilities in 
 - Specification: [`../specifications/profit-share-allocation.feature`](../specifications/profit-share-allocation.feature)
 - Rules: [`../policies/team-allocates-its-own-profit-participation.md`](../policies/team-allocates-its-own-profit-participation.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`../policies/bonus-structure-within-corporate-rules.md`](../policies/bonus-structure-within-corporate-rules.md); [`profit-participation-rules-set-by-management-applied-by-business-support`](../../../management/knowledge-catalog/policies/profit-participation-rules-set-by-management-applied-by-business-support.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "What the team decides, and what is reserved" (delegated column). Management domain map, "Who owns the profit participation rules?" and "Do Product Team members share in corporate profits?".
-- Cross-domain contracts it relies on: none exists yet for the row "Profit participation allocation | team P&L explained, profit participation | Into the Product Team"; Business Support owns what is exposed there, so the contract is `bss-financial-advisory`'s to write. [`profit-participation-allocation-to-payroll-benefits-bonus-allocations`](profit-participation-allocation-to-payroll-benefits-bonus-allocations.md) carries the bonus allocations and belongs to Bonus structure design. None is written here: the rows "marketing fund" and "R&D fund" are carried by Marketing fund allocation and R&D fund allocation, which are not part of this journey.
+- Cross-domain contracts it relies on: [`product-economics-profit-participation-to-profit-participation-allocation-profit-participation`](../../../business-support/knowledge-catalog/contracts/product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md) (Business Support's; its link ends in Team budget & P&L and carries "team P&L explained, profit participation", which includes the issued profit participation itself, bss2-021). [`profit-participation-allocation-to-payroll-benefits-bonus-allocations`](profit-participation-allocation-to-payroll-benefits-bonus-allocations.md) carries the bonus allocations and belongs to Bonus structure design. None is written here: the rows "marketing fund" and "R&D fund" are carried by Marketing fund allocation and R&D fund allocation, which are not part of this journey.
 
 ## Open questions
 
@@ -134,6 +135,6 @@ Parked:
 3. **Uses other than marketing, bonuses and R&D, and what is left unallocated or unspent.**
 4. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed split. The team decision record holds the split (Finance 4). Needs agreement from `pt-management`.
 5. **Changing an agreed split after bonuses are paid or funds committed.** Before payment, guarantee 7 applies (Finance 4).
-6. **The cross-domain contract for the calculated profit participation**, and whether a team can question a calculation before allocating. Needs agreement from `bss-financial-advisory` and `mgmt-finance-investor-relations`.
+6. Settled in part (bss2-021, 10 December 2026): the issued profit participation lands in Team budget & P&L under Business Support's cross-domain contract, and this capability reads it there; the Product Team context-map row "team P&L explained" is to be reworded to include it (cartographer). A team's dispute of a confirmed share follows the Financial Advisory 9 route (mgmt2-003). Still open: whether a team can question a calculation before allocating, beyond that route.
 7. Settled (Finance 2; Management other 18): a stake every member shares does not stop the split; a member with a stake particular to them declares it and stands aside.
 8. **The stage's name.** Stage 2 of the Management journey is "Allocation of bonuses by the team"; this capability agrees the bonus *portion*, and the allocations to members come from Bonus structure design.

@@ -33,7 +33,7 @@ operations:
       The proposal sets the limits within which AI answers support requests and what makes a case escalated, disputed or sensitive, designed against the promised service levels.
     when_not_to_use: >-
       It puts nothing into effect and buys nothing.
-      It assumes no promised service level while the read link from the contract register is not recorded.
+      It assumes no promised service level: they are read from the contract register.
     inputs:
       - fact: "Support performance results"
         from: "pt:subdomain/customer-support"
@@ -74,7 +74,7 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: always
-        note: "Read from the contract register (steward survey, Customer Experience 6); the read link needs agreement from pt-go-to-market and has no context-map row yet (contract open question 1)."
+        note: "Read from the contract register (steward survey, Customer Experience 6) on the row Sales & customer contracts to Customer support, kept with pt-go-to-market's agreement (open register 2, pt2-023)."
     outputs:
       - fact: "Proposed support service design"
         to: "open"
@@ -82,7 +82,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 5, 6, 7]
     errors:
-      - "pt.undecided.promised-service-levels-to-customer-support-not-agreed"
       - "pt.undecided.support-escalation-alignment-with-sre-not-agreed"
       - "pt.undecided.support-service-design-content-undefined"
       - "pt.undecided.support-design-to-team-decision-handover-not-agreed"
@@ -96,7 +95,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The proposal goes to the team's consensus over no recorded row; the read link for service levels, escalation alignment and the rest of a design's content are open (contract open questions 1, 3, 4 and 7). AI limits and the self-service channel are settled (steward survey, Customer Experience 6; Shared Operations other 19)."
+    open_note: "The proposal goes to the team's consensus over no recorded row; escalation alignment and the rest of a design's content are open (contract open questions 3, 4 and 7). AI limits and the self-service channel are settled (steward survey, Customer Experience 6; Shared Operations other 19), and the read of promised service levels is settled (open register 2, pt2-023)."
 
   - id: "pt:operation/support-service-design/record-agreed-design"
     purpose: "Record a support service design the team has agreed by consensus as the way the product's support works."

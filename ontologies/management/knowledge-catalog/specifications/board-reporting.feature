@@ -7,7 +7,11 @@
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance; External parties),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1;
-#          Finance & Investor Relations 2)
+#          Finance & Investor Relations 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031, mgmt2-042, mgmt2-043),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, Q-086, Q-087)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Not covered, because undecided: what follows when the board does not approve; a matter between
 # meetings; whether the board pack passes the disclosure gate.
@@ -58,3 +62,61 @@ Feature: Board reporting
     When the matter is put to the board for approval
     Then it is not put for approval
     And the board may see it in its reporting for oversight
+
+  Scenario: The board is told at once of a shared emergency decision the executives cannot agree
+    Given Enterprise risk has declared an emergency that touches both the CEO's and the CTO's domains
+    And the CEO and the CTO cannot agree the shared part in the time the emergency allows
+    When the notice to the board has been approved
+    Then the board is told at once, outside the board-pack cycle, that the shared part is the board's to decide
+    And board reporting decides nothing on the shared part
+
+  Scenario: No notice goes to the board while the executives have not said they cannot agree
+    Given Enterprise risk has declared an emergency that touches both the CEO's and the CTO's domains
+    And the CEO and the CTO have not said they cannot agree the shared part
+    When a notice to the board is asked for
+    Then nothing is sent to the board as a shared emergency decision
+
+  Scenario: The result of an outside fraud investigation reaches the board
+    Given Compliance has told Governance that an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting is open
+    When the investigation closes
+    Then the established loss and the control failures found go to the board in the board pack
+    And Governance neither investigates nor decides any outcome on them
+
+  Scenario: The review of an emergency's binding decisions reaches the board
+    Given an emergency has been closed and Enterprise risk has reviewed its binding decisions
+    When the review's result comes to Governance as Enterprise risk's reporting
+    Then the result goes to the board in the board pack
+    And board reporting does not review the decisions
+
+  # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (1)
+  Scenario: The board appoints a successor CEO or CTO on the Management Team's proposal
+    Given a founder in the CEO or CTO role is leaving
+    And the Management Team has stated the need, described the role, and screened and proposed candidates, giving its view by consensus
+    When the matter is put to the board through Board reporting
+    Then the board chooses and appoints the successor, and Governance records the appointment
+    And the appointee joins through the usual new-hire intake
+    And the Management Team does not appoint
+
+  # confirm-apply/ROUND-2-OUTCOME.md (Q-018, Q-019)
+  Scenario: Only a board appointee is passed to new-hire intake by board reporting
+    Given the board has appointed a successor CEO or CTO
+    When the appointment is brought back
+    Then board reporting passes the appointee to new-hire intake
+    And a "does not fit" result of the team's budget check, shown in its view, did not bind the board's choice
+    And no other hire reaches new-hire intake through board reporting
+
+  # confirm-apply/ROUND-2-OUTCOME.md (Q-087)
+  Scenario: A team's unresolved matter is put to the board by Governance
+    Given an escalation's outcome returned a matter to a team and the team still cannot agree
+    And the team has sent the matter to Governance with each member's position
+    When the next board pack is assembled
+    Then the matter is put to the board for its answer
+    And it is not refused as a matter outside the reserved set
+    And Governance adds nothing to the members' positions and decides nothing on it
+
+  # confirm-apply/BOARD-ANSWERS.md (C-02); confirm-apply/ROUND-2-OUTCOME.md (Q-086 option B)
+  Scenario: The board's answer on a team's unresolved matter comes back through Governance
+    Given the board has answered a team's unresolved matter
+    When the answer is recorded
+    Then it is brought back to Governance as the board gave it
+    And escalated deadlock resolution returns it to the team, where it binds

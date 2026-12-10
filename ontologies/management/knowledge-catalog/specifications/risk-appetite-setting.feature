@@ -3,7 +3,8 @@
 # steward: TBD
 # capability: mgmt:capability/risk-appetite-setting
 # sources: ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037, mgmt2-038)
 # Not covered, because undecided: what the appetite states; its review interval; who accepts a residual
 # risk above it.
 # See Open questions in capabilities/risk-appetite-setting.md.
@@ -17,9 +18,17 @@ Feature: Risk appetite setting
 
   Scenario: A risk that cannot be brought within the appetite leads to a new draft
     Given a risk cannot be brought within the risk appetite in force
-    When Enterprise risk reports it
+    When Enterprise risk reports it to Governance as its risk appetite reporting
     Then Governance drafts the risk appetite again and submits it for the board's approval
+    And the new draft is made at the risk and capital input of delegated limit setting, or as a separate act of risk appetite setting
+    And it is not drafted inside Enterprise risk's assessment against the appetite
     And the appetite in force stands until the board approves the new one
+
+  Scenario: The approved appetite and each revision reach Enterprise risk
+    Given the board has approved a risk appetite, or a revision of it
+    When the approval is recorded
+    Then Enterprise risk receives the appetite in force from Governance
+    And Enterprise risk reads it when it assesses and ranks risks against the appetite
 
   Scenario: Only the board's approval makes a risk appetite the one in force
     Given a risk appetite has been drafted

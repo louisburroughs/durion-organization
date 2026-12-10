@@ -26,6 +26,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # TMLU negotiation: capability contract
@@ -67,18 +70,20 @@ Promises a Technical Team member and the team that the member's commitments are 
 5. Only a fact about the negotiation leaves Responsibilities & TMLUs, never its content (capability entry, Exceptions; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4, which is *Proposed* there).
 6. A first TMLU may be negotiated and agreed while no TMLU procedures are in force; Governance takes no part in it ("A first TMLU is negotiated before the TMLU procedures are in force"; Team Management 9 and 10).
 7. A first TMLU is negotiated with the development plan as an input: the member and affected colleagues weigh the plan's goals, which limit the first commitments, and the matched mentor may advise; the mentor agrees nothing on the team's behalf (Talent Development 9).
+8. The Technical Team keeps its own rule for a renegotiation: a renegotiation after a held TMLU review needs the agreement of those affected (the member and affected colleagues), recorded in `tech:capability/tmlu-record-keeping`, with whole-team consensus only for a dispute; a dispute the team cannot settle follows the Technical route: Business Support's consensus facilitation, then Governance (a subdomain of the Management Team), back to the team, which must then agree itself, then The Board with each member's position ("A renegotiation after a held review needs the agreement of those affected"; "A dispute the team cannot settle follows the Technical route"; open register 2, tech2-017; conflict 20; Team Management 1 and 3; open register tech-066). Business Support's own rule for its members (FINAL-SET bss-118) does not apply to the Technical Team (Board answer 8).
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` is new with the Responsibility allocation contract and used here; the other three are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.development-plan-and-first-tmlu-relation` is no longer used here.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` is new with the Responsibility allocation contract and used here; `tech.not-ready.development-plan-not-agreed` and `tech.not-ready.member-has-no-mentor` are reused from Mentoring & skill growth, widened to a first TMLU (open register 2, tech2-034); the other three are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.development-plan-and-first-tmlu-relation` is no longer used here. What follows when no negotiated commitments are reached is decided (open register 2, tech2-017); `tech.undecided.tmlu-negotiation-not-concluded` is retired and the row reuses `tech.not-ready.tmlu-not-agreed-by-team` (second confirmation cycle, 10 December 2026, Q-005).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The person is not a member of the Technical Team, including a person the Management Team has placed and the team has not yet admitted by consensus | `tech.not-ready.person-not-a-team-member` | No negotiation is opened | Wait until the person has joined the team as a member (Talent Development 7) |
 | A first TMLU is to be negotiated and the member's first responsibilities have not been allocated | `tech.not-ready.first-responsibilities-not-allocated` | No negotiation is opened | Have the first responsibilities allocated (Responsibility allocation), then start again |
 | An AI agent is to propose, negotiate or accept a commitment, or to open or conclude a negotiation | `tech.not-permitted.tmlu-negotiation-by-ai-agent` | Nothing is proposed, negotiated, accepted or recorded | The member and the team's members act themselves |
-| A first TMLU is to be negotiated and the member's development plan is not agreed, or no mentor is matched | No code is defined | No negotiation is opened | Have the mentor matched and the plan agreed in Mentoring & skill growth, then start again (Talent Development 9) |
-| The member and the team do not reach negotiated commitments | `tech.undecided.tmlu-negotiation-not-concluded` | Open; nothing stands as the member's TMLU | Take the dispute to the team's consensus (Team Management 1); if that fails, raise the open question (open question 5) |
+| A first TMLU is to be negotiated and the member's development plan is not agreed | `tech.not-ready.development-plan-not-agreed` (open register 2, tech2-034) | No negotiation is opened | Have the plan agreed in Mentoring & skill growth, then start again (Talent Development 9) |
+| A first TMLU is to be negotiated and no mentor is matched to the member | `tech.not-ready.member-has-no-mentor` (open register 2, tech2-034) | No negotiation is opened | Have the mentor matched in Mentoring & skill growth, then start again (Talent Development 9) |
+| The member and the team do not reach negotiated commitments | `tech.not-ready.tmlu-not-agreed-by-team` (second confirmation cycle, Q-005; replaces `tech.undecided.tmlu-negotiation-not-concluded`) | Nothing stands as the member's TMLU; a current TMLU stands (guarantee 2) | Take the dispute to the team's consensus (Team Management 1); a dispute the team cannot settle follows the Technical route: Business Support's consensus facilitation, then Governance, back to the team, then The Board with each member's position (guarantee 8; open register 2, tech2-017) |
 
 Facilitation that is not asked for, or not available, is not an error: the negotiation is the member's and the team's.
 
@@ -117,7 +122,7 @@ Edges to capabilities of `tech:journey/new-hire-onboarding-and-assessment` only.
 2. *Closed (Talent Development 9):* the development plan is an input to the first TMLU, its goals limit the first commitments, the mentor may advise, and the stage requires the plan and mentor matching. No context-map row inside the team carries the plan and the match here yet.
 3. No context-map row yet carries Business Support's TMLU facilitation to the Technical Team; the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only. The row is decided (Team Management 9) and waits for the maps; how the team asks for facilitation is not in this contract until then.
 4. The TMLU procedures are not in a catalog yet; Governance will tell the team directly (Team Management 10). What they require of a negotiation (who takes part, how commitments are accepted) is Open.
-5. What happens when the member and the team do not reach negotiated commitments. A dispute goes to the team's consensus (Team Management 1); beyond that, Open.
+5. *Closed (open register 2, tech2-017; Board answer 8):* when the member and the team do not reach negotiated commitments, nothing stands as the member's TMLU; a dispute goes to the team's consensus (Team Management 1), and one the team cannot settle follows the Technical route: Business Support's consensus facilitation, then Governance, back to the team, then The Board with each member's position (guarantee 8). A renegotiation after a held review needs the agreement of those affected, with whole-team consensus only for a dispute; the Technical Team keeps this rule and does not take Business Support's (bss-118).
 6. *Closed (Team Management 1, 7 December 2026):* a TMLU needs the agreement of those affected (the member and affected colleagues); whole-team consensus is kept for a dispute.
 7. Guarantee 5 has no scenario of its own in the specification.
 8. Employment-record and employment-agreement law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

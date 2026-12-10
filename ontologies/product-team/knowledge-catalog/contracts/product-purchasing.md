@@ -30,6 +30,10 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-084)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024, Q-053)
 ---
 
 # Product purchasing: capability contract
@@ -43,9 +47,10 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | The need | The good or outside service the product needs, and from which supplier the team wants it | The Product Team; Team purchasing coordinator | Open: yes where the supplier or its contact is a person; held in Purchasing & outside services (question 7) | always |
 | The confirmation of budget headroom | Whether the purchase fits the team budget (fits / does not fit) | Team budget & P&L; Team finance steward (row "spend within budget"; graph, contributing role) | no | always |
 | The outside-buying limit | The published limit an order is tested against, by the one check of that limit against the value in the service catalog, which this capability calls (steward survey, Finance 11) | Governance sets it (Management Team); Business Support publishes it in the service catalog (row "service catalog, service levels"). Open: it has no value, and which capability holds the one check is not recorded (questions 2 and 4) | no | always |
-| The Management Team's decision on an above-limit purchase | Whether a purchase above the limit, which the team may plan, goes ahead (Finance 11) | Management Team, as for signature above the limit. Open: which subdomain decides it and by which route | no | when the purchase is above the limit |
+| The Management Team's decision on an above-limit purchase | Whether a purchase above the limit, which the team may plan, goes ahead: a recorded exception, or declined; the limit itself never changes (Finance 11) | Governance (Management Team), in `mgmt:capability/above-limit-purchase-decision` (The Board's answer C-15, 10 December 2026; open register 2, Q-024), on the row "Purchasing & outside services \| Above-limit purchases for decision and signature; the signature result back" (Management row "Product Teams \| Governance") | no | when the purchase is above the limit |
 | The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), row "Contracts with vendors every product depends on" | no | before a supplier is chosen |
-| Sourcing and vendor advice | Business Support's advice on options and suppliers; defined by `bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice` | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | when the team asked for it |
+| Sourcing and vendor advice | Business Support's advice on options and suppliers; defined by `bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`. Consumed as the sourcing routes (`bss:event/sourcing-options-advice/sourcing-options`), the quote comparison (`bss:event/quote-comparison/quote-comparison`) and draft purchase requirements (`bss:event/purchase-requirements-definition/purchase-requirements-drafts`) (open register 2, Q-053, 10 December 2026) | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | when the team asked for it; never a precondition |
+| Budget and limit guidance | How the team's planned buying fits its budget and the published outside-buying limits, as advice; never the check of the limit (Finance 11) | Sourcing & purchasing advice (Business Support Team; `bss:capability/budget-and-limit-guidance`), row "sourcing and vendor advice", as `bss:event/budget-and-limit-guidance/budget-and-limit-guidance` (Q-053) | no | when the team asked for it; never a precondition |
 | A quote-comparison correction notice | That a quote comparison the team relied on was found wrong, and the corrected comparison (Procurement Advisory 3) | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | whenever a comparison is corrected, even after the order is placed |
 | The hosting or provider chosen as an architecture choice | The hosting or provider Product engineering chose, to be bought here (Product Development 16) | Product engineering (`pt:capability/architecture-and-framework-selection`). Open: no context-map row yet | no | when the purchase is for hosting or a provider chosen there |
 | The vendor failure notice and the published vendor services | That a vendor has failed or is failing, and which vendor services the product relies on (Product Development 11) | SRE (Product Team). Open: no context-map row inside the team carries it | no | when a vendor fails |
@@ -60,7 +65,9 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | The order | What the team orders, from which supplier, for what amount | External party: outside service provider (row "services within limits", two-way). Open: suppliers of goods have no row (question 6) | Open, as the need |
 | The record of the order | That the order was placed, with the supplier, the amount and the team | Purchasing & outside services, for `pt:capability/purchase-submission-for-payment`; Team purchasing coordinator | Open, as the need |
 | The expected spend | What the order commits against the team budget | Team budget & P&L; Team finance steward (same domain) | no |
-| The adoption of a recommended component | That the team bought a component Durion has recommended (pt-085) | Technical Team, `recommendation-and-adoption-register` (Component sourcing). Open: no context-map row yet | no |
+| The order under a shared contract | The order the Team purchasing coordinator approved, for a need the shared vendor's contract covers, for Procurement to place under that contract (pt-085; pt2-026). No approval gate is added on Procurement's side | Procurement (Management Team), row "Contracts with vendors every product depends on ... a team orders under a shared vendor's contract through Procurement" | Open, as the need |
+
+No adoption output is sent from here: a team's own purchase of a recommended component reaches the Technical Team's `recommendation-and-adoption-register` from the product's shipped-component record, on the existing row Product engineering to Reusable frameworks & components (pt2-018).
 
 ## Preconditions
 
@@ -81,8 +88,8 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 8. The team reads Procurement's list of shared vendors and considers a shared vendor that covers the need first, but is not bound to it (scenario "Shared vendors are considered first but do not bind the team's purchase"; Finance 13).
 9. A corrected quote comparison reaches the team even after an order is placed, and the team decides what follows (scenario "A corrected quote comparison reaches the team after ordering"; Procurement Advisory 3).
 10. Procurement's spend overview, built from Payables' records, puts no new reporting duty on the team: the team reports nothing more because of it (no scenario; Shared Operations 8; agreed with `mgmt-shared-operations`, pt-083).
-11. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; a purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits. Ordering under the shared contract adds no approval gate on the team's purchase (pt-085; Finance 13).
-12. A team's own purchase of a component Durion has recommended is recorded in the Technical Team's `recommendation-and-adoption-register` as an adoption, as for any adopter (pt-085; `tech-architecture-standards`).
+11. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement: the order the Team purchasing coordinator approved is passed to Procurement to place under the shared contract. A purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits. Ordering under the shared contract adds no approval gate on the team's purchase (pt-085; Finance 13; pt2-026).
+12. A team's own purchase of a component Durion has recommended is recorded in the Technical Team's `recommendation-and-adoption-register` as an adoption, as for any adopter (pt-085; `tech-architecture-standards`). The adoption is read from the product's shipped-component record on the existing row Product engineering to Reusable frameworks & components; this capability sends no adoption output of its own (pt2-018).
 
 It promises nothing about the supplier's delivery or about signature of a contract. Licence advice never makes an order wait (pt-084).
 
@@ -104,6 +111,7 @@ Codes marked *new* are proposed in this run's notes for the team's `contracts/er
 | An order is to be placed with no person present, as a small routine buy | `pt.undecided.unattended-routine-buy` (*new*) | Nothing is placed without a person's approval | Stop and raise the open question (question 3) |
 | It must be known whether the purchase needs a signed contract before the order | `pt.undecided.purchase-contract-before-order` (*new*) | Open | Stop and raise the open question (question 5) |
 | The team is to hold its own separate contract with a vendor every product depends on, for what the shared contract covers | `pt.not-permitted.shared-vendor-stays-with-procurement` (existing; replaces `pt.undecided.order-under-shared-vendor-contract`, retired by pt-085) | No separate contract is held and nothing is ordered on it (guarantee 11) | Order under the shared contract through Procurement, or choose another vendor |
+| An approved order is to be passed to Procurement under a shared contract and the shared contract does not cover the need | `pt.not-permitted.need-outside-shared-contract` (*new*, pt2-026) | Nothing is passed to Procurement; the purchase stays the team's own within its limits (guarantee 11) | Place it as the team's own order with the supplier |
 | The build-or-buy position is to reach this subdomain from the Technical Team | `pt.undecided.vendor-contract-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 5) |
 
 Failures of the advice are defined by Business Support's contracts, not here.
@@ -145,7 +153,7 @@ For the steward:
 
 Parked:
 
-2. **The outside-buying limit has no value.** What follows above it is settled (Finance 11): the team may plan the purchase and the Management Team decides it, as for signature; which Management subdomain decides, and by which route, is not recorded.
+2. **The outside-buying limit has no value.** What follows above it is settled (Finance 11): the team may plan the purchase and the Management Team decides it, as for signature. Settled (The Board's answer C-15, 10 December 2026; Q-024): Governance decides it in `mgmt:capability/above-limit-purchase-decision`, as a recorded exception or a decline, never changing the limit; the request goes and the decision comes back on the drawn two-way row "Above-limit purchases for decision and signature" (Management row "Product Teams | Governance"); Payables pays an above-limit purchase only with that recorded decision. The accountable role in Governance is a role question (Management open question 13). Still open: the code this contract raises while the decision is awaited (error table, "New code needed").
 3. **What a "small routine buy" is**, and whether such an order may be placed with no person present (graph, secondary mode).
 4. **How the limit reaches this subdomain**: settled in part (Finance 11): one check of each limit against the value published in the service catalog, which this capability calls. Which capability holds the check is not recorded. Needs agreement from `mgmt-strategy-governance` and `bss-service-management`.
 5. **Whether an order needs a signed contract first, and when.**

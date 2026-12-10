@@ -7,7 +7,8 @@
 #          tech:catalog/contract/experiment-based-learning (guarantee 5),
 #          graph mode, secondary mode, mode reason and role edges of tech:capability/learning-effectiveness-review (candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
 # rules: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what counts as showing the planned growth and
@@ -48,6 +49,14 @@ Feature: Learning effectiveness review
     Then Learning effectiveness review collects it
     And no capability of Business Support collects it for the team
     And collecting it records no progress finding and changes no plan
+
+  Scenario: Feedback on Business Support's materials is handed over aggregated
+    Given members' collected feedback includes feedback on Business Support's people-practice materials and training
+    When the Talent pathway steward hands that feedback to People-practice training and materials
+    Then only feedback on those materials and that training is handed over, aggregated
+    And it names no member and carries no assessment, development-plan or coaching content
+    And feedback on a member's own development stays in the Technical Team
+    And the hand-over asks Business Support for no approval
 
   Scenario: What a member says in Business Support coaching is not used in the review
     Given a member has had coaching from Business Support

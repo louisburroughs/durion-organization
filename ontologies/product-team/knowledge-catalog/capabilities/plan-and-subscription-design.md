@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 ---
 
 # Plan and subscription design
@@ -45,7 +47,7 @@ A new product, a market or cost change, analysis findings or a launch calls for 
 
 ## Ends when
 
-SRE has confirmed that the service levels each plan offers can be kept, the team has agreed the plans by consensus (stage 5, "Team agreement of prices and plans"), and they stand as the product's plans, each stating what it includes and the service levels and guarantees it offers; or the draft is dropped. Agreed plans are priced ([Price setting](price-setting.md)), handed over for configuration in the billing service ([Billing service configuration](billing-service-configuration.md); Revenue collection & billing operations configures them, steward survey, Go-to-Market 5) and sold by Sales & customer contracts.
+SRE has confirmed that the service levels each plan offers can be kept, the team has agreed the plans by consensus (stage 5, "Team agreement of prices and plans"), and they stand as the product's plans, each stating what it includes and the service levels and guarantees it offers; or the draft is dropped. Agreed plans are priced ([Price setting](price-setting.md)), handed over for configuration in the billing service ([Agreed price and plan handover](billing-service-configuration.md); Revenue collection & billing operations configures them, steward survey, Go-to-Market 5) and sold by Sales & customer contracts.
 
 ## Exceptions
 
@@ -56,9 +58,10 @@ Settled by a recorded rule or decision:
 - Every new plan and every plan change is agreed by the team's consensus, and SRE confirms that a plan's service levels can be kept before the team agrees it (steward survey, Go-to-Market 6).
 - A plan changed or withdrawn while customers subscribe to it does not move them at once: they keep their terms until renewal, and Customer success & accounts tells them and moves them then (steward survey, Go-to-Market 14).
 
+- SRE's confirmation (`pt:capability/plan-service-level-confirmation`, open register pt-052) records the drafted plan it refers to and, for each service level the plan offers, the level, whether SRE confirms it can be met, its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured), approved or declined by the Site reliability engineer, and the date. Pricing & subscriptions reads the same fields through the `requires` edge, with no new row (open register 2 pt2-032).
+
 Not settled; each is an open question:
 
-- What SRE's confirmation consists of in detail (its capability is `pt:capability/plan-service-level-confirmation`, open register pt-052; it rests on the team's recorded targets where there are no measurements).
 - The team cannot reach consensus on the plans: the general route applies ([Consensus decision-making](consensus-decision-making.md)).
 
 ## Rules it depends on

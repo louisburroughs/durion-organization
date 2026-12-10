@@ -107,6 +107,11 @@ operations:
         from: "pt:role/customer-success-partner"
         personal_data: false
         required: always
+      - fact: "Governance's answer on an above-limit credit or refund"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Only for a credit or refund above the team pricing limit: Governance's recorded exception (or decline) from Above-limit price decision, before anything is passed on (open register pt-022; open register 2, Q-093). No context-map row carries it yet (contract open question 3)."
     outputs:
       - fact: "The decided credit or refund"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -135,7 +140,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this customer receives the credit or refund the case states, or receives none."
     open: true
-    open_note: "Whether the decision is one role's or the team's by consensus, what the decided credit or refund carries and how the customer is told are open (contract open questions 2, 6 and 7); precondition 3 cannot be checked while the limit has no value (open question 1). Settled: above the limit the Management Team decides (Finance 11); the cost reaches the team from the books, not from this decision (Finance 10); nothing commits spend the agreed budget does not hold (Finance 7); at a wind-down unused prepayments are refunded by rule, not decided here (Finance & Investor Relations 7). The code for an above-limit item, `pt.not-ready.above-limit-item-not-decided`, is defined in errors.md."
+    open_note: "Whether the decision is one role's or the team's by consensus, what the decided credit or refund carries and how the customer is told are open (contract open questions 2, 6 and 7); precondition 3 cannot be checked while the limit has no value (open question 1). Settled: above the limit the Management Team decides (Finance 11), on a request to Governance decided in Above-limit price decision as a recorded exception (open register pt-022; open register 2, Q-093); no operation here sends that request yet (tool-design open question); the cost reaches the team from the books, not from this decision (Finance 10); nothing commits spend the agreed budget does not hold (Finance 7); at a wind-down unused prepayments are refunded by rule, not decided here (Finance & Investor Relations 7). The code for an above-limit item, `pt.not-ready.above-limit-item-not-decided`, is defined in errors.md."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
@@ -221,11 +226,27 @@ events:
     cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+  - id: "bss:event/contract-obligation-advice/approved-obligation-advice"
+    direction: consumes
+    fact: "Advice on what the contract obliges"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+  - id: "bss:event/credit-and-refund-advice/financial-effect-advice"
+    direction: consumes
+    fact: "Advice on the financial effect"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
 
 open_questions:
+  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
   - "The team pricing limit has no value and no stated measure, so no operation can check a credit or refund against it (contract open question 1)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
+  - "No operation sends an above-limit credit or refund to Governance as a request, and no event carries it or Governance's answer: open register 2, Q-093 names the route (Above-limit price decision), the edge, the contract input row and a context-map row, but no command. Whether propose-credit-or-refund-decision or a new command sends it is for this domain to propose and The Board to confirm."
   - "The personal-data flags have not been reviewed by Data Management & Security."

@@ -65,7 +65,6 @@ This is a **published language**: the requirements are published once and Vendor
 | --- | --- | --- |
 | Vendor management advice relies on a requirement that is not approved | `bss.not-ready.vendor-security-requirements-not-approved` | Uses what is published; waits for the approval |
 | Its guidance needs a requirement and none is published for the matter | `bss.not-found.no-vendor-security-requirement-published` | Raises the need with the Security risk architect |
-| A team asks it what to do about a vendor that does not meet a requirement | `bss.undecided.vendor-non-conformance-handling` | Raises the open question |
 | An assessment request or result is to cross by this link | `bss.undecided.vendor-security-requirements-handover-message` | Raises the open question (open question 1) |
 
 ## Links
@@ -73,7 +72,7 @@ This is a **published language**: the requirements are published once and Vendor
 - Capability contracts on each side: [`vendor-security-requirements.md`](vendor-security-requirements.md). Vendor management advice side: none written yet for Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`).
 - Specifications: [`../specifications/vendor-security-requirements.feature`](../specifications/vendor-security-requirements.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
-- Decisions: none recorded on this link.
+- Decisions: Business Support decisions from the steward survey, Legal 3: a vendor's "not met" is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying; nobody accepts it above appetite. Vendor management advice can give that answer itself, so `bss.undecided.vendor-non-conformance-handling` no longer crosses this link (retired 10 December 2026 under The Board's point 16).
 
 ## Open questions
 

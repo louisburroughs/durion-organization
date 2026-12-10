@@ -68,7 +68,7 @@ Settled by a source:
 - **A proposed match is a proposal.** The mode is AI-led and human-approved: nothing stands until the member confirms it.
 - **Matching waits for the new allocation.** After a departure, work is matched only once Responsibility allocation has recorded the new allocation; unmatched work goes back to Responsibility allocation, and then, if reallocation does not close it, to Membership & hiring (steward survey decision, Team Management 5).
 - **Matching allocates no responsibility.** Allocating responsibilities sits in Responsibilities & TMLUs and planning in Project management (domain map); the plan "allocates no responsibility" (`mgmt:catalog/contract/team-work-planning`, guarantee 5), and matching is the same.
-- **Matching reads no TMLU.** Whether Management Team members have TMLUs is not ratified (domain map, open question 2); until then the recorded source of a member's commitments is the allocation of responsibilities and the work plan (Management glossary, "Open commitment").
+- **Matching reads no TMLU content.** Management Team members have TMLUs (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026). The recorded source of a member's commitments here is still the allocation of responsibilities and the work plan (Management glossary, "Open commitment"); [Member TMLU record keeping](member-tmlu-record-keeping.md) gives only the commitment facts (capacity and availability) for a commitment match, never the content (open register mgmt2-064).
 - **Matching holds no reason for an absence or a departure.** It works from the fact that a member is not available, as the handover and leave administration pass it on (`mgmt:catalog/contract/leave-administration`, guarantee 4).
 
 Not settled; each is an open question:
@@ -80,7 +80,7 @@ Not settled; each is an open question:
 
 No rule in a catalog governs this capability, and none was written.
 
-- Management domain map, Team Management: Project management ("matching it to members' commitments") and Responsibilities & TMLUs (the TMLU for Management Team members is not ratified). No catalog policy states them.
+- Management domain map, Team Management: Project management ("matching it to members' commitments") and Responsibilities & TMLUs (Management Team members have TMLUs: Coaching & Advice 13). No catalog policy states them.
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): not enforced here; a match is a member's own confirmation, not a collective decision (steward survey decision, Team Management 3). Whether a disputed match goes to the team's consensus is open (open question 6).
 
 ## Used by
@@ -102,7 +102,7 @@ Which planned work is matched to which member, a member's confirmation, and the 
 
 ## Open questions
 
-1. **Where commitments are read from.** The graph description says "the commitments members have made"; a TMLU for Management Team members is not ratified (domain map, open question 2), so the recorded source is the allocation of responsibilities and the work plan. The Technical Team's capability of the same name matches to TMLU commitments.
+1. **Where commitments are read from.** The graph description says "the commitments members have made"; Management Team members have TMLUs (Coaching & Advice 13; Q-001), but whether matching reads the commitment facts from Member TMLU record keeping is not recorded as an input, so the recorded source is still the allocation of responsibilities and the work plan. The Technical Team's capability of the same name matches to TMLU commitments.
 2. *Settled (steward survey decision, Team Management 3):* the member's confirmation is the only approval of a match.
 3. *Settled (steward survey decision, Team Management 5):* unmatched work goes back to Responsibility allocation, then, if reallocation does not close it, to Membership & hiring.
 4. **Order against plan approval.** Whether planned work is matched before the plan is approved or after is not recorded (`mgmt:catalog/contract/team-work-planning`, open question 5).

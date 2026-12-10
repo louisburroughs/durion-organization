@@ -19,6 +19,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, Hand-over)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29)
 ---
 
 # Member transfer handover
@@ -70,6 +72,7 @@ Settled by a recorded decision:
 - **The hand-over ends no employment and decides no transfer.** The decision to end employment is reserved to the Management Team ([invariant](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)); the transfer is decided by the receiving team's selection.
 - **No TMLU is handed over.** On a transfer out the Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; it does not move with the member, and the receiving team negotiates a new one (Technical steward survey, Talent Development 4).
 - **The hand-over tells the Management Team nothing.** The named transfer outcome is reported in Advancement and transfer reporting, once the TMLU is closed (Talent Development 4 and 5).
+- **Every agreed move the member consents to.** The hand-over runs for every agreed move the member consents to, including a member exchange, a team rebuilt by Product portfolio management and a move to the Management Team, and its receiver is the team the member joins (C-29, The Board, 10 December 2026). Nothing is handed over for a move the member has not consented to.
 
 From the graph (candidate), not from a decision:
 
@@ -77,8 +80,8 @@ From the graph (candidate), not from a decision:
 
 Not settled; each is an open question:
 
-- The member does not agree with the summary, or does not agree to the move (Open questions 3).
-- The move is not a selection by a Product Team or the Business Support Team: a member exchange, a team rebuilt by Product portfolio management, or a move to the Management Team (Open questions 5).
+- The member does not agree with the summary, or what follows when the member does not consent to the move (Open questions 3).
+- For a move to the Management Team, which Management subdomain receives the hand-over (Open questions 5).
 - The selection is withdrawn, or the member leaves, before the hand-over (Open questions 7).
 
 ## Rules it depends on
@@ -112,9 +115,9 @@ No law is stated here. Which rules apply to passing an employee's assessment and
 
 1. *Closed (Talent Development 5):* the hand-over does not tell the Management Team of the agreed move; Advancement and transfer reporting reports the named transfer outcome, and is added before Advancement outcome intake in stage 1 of `mgmt:journey/employee-transfer-between-teams`. Whether this capability should then leave that stage is for the Management graph.
 2. **No context-map row carries the hand-over.** Nothing carries the summary of skills and remaining development needs to Membership & hiring of a Product Team or of the Business Support Team; nothing carries a receiving team's selection back to Advancement & transfer pathways (also open question 2 of `pt:catalog/contract/technical-team-member-selection`); nothing links Advancement & transfer pathways and the Technical Team's own Membership & hiring (the context map records no links for the Team Management subdomains inside the team). No cross-domain contract was written.
-3. **The member's say.** Whether the member may object to what is handed over, or decline the move after being selected, and what follows, is not recorded.
+3. **The member's say.** Decided only that the hand-over runs for a move the member consents to (C-29). Whether the member may object to what is handed over, and what follows when the member declines the move, is not recorded.
 4. **The accountable role.** The graph makes the Mentor accountable and gives the Talent pathway steward "Coordination with the selecting team"; the journeys' stage roles name the Talent pathway steward first, and stage 1 of `mgmt:journey/employee-transfer-between-teams` does not name the Mentor at all. Who holds either role is a role question, parked in the Management domain map's open questions.
-5. **Moves that are not a selection by a Product Team or the Business Support Team.** The journey's description includes "a member exchange" (Member exchange, Product Team, is in the same stage); `mgmt:journey/product-team-rebuild`, stage 3, uses this capability for people chosen when Product portfolio management rebuilds a team; the decision "Who decides a transfer?" names two receiving teams only. Whether a hand-over is made in these cases, and to whom, is not recorded.
+5. **Moves that are not a selection by a Product Team or the Business Support Team.** *Decided (C-29, 10 December 2026):* a hand-over is made for every agreed move the member consents to (a member exchange; people chosen when Product portfolio management rebuilds a team, `mgmt:journey/product-team-rebuild`, stage 3; a move to the Management Team), and its receiver is the team the member joins; `tech.undecided.hand-over-outside-receiving-teams` is retired. Still open: which Management subdomain receives the hand-over for a move to the Management Team, where the fact of an exchange or of a move to the Management Team comes from, and whether an edge to `pt:capability/member-exchange` is wanted (no source names its type).
 6. **What is handed over.** What the receiving team "needs to know", whether anything from the member's development record is held back, who in the receiving team may see it and for how long.
 7. **A selection withdrawn, or a member who leaves, before the hand-over.** The handling is not recorded.
 8. **Order against the membership adjustment.** `tech:journey/transfer-to-product-team` puts the hand-over (stage 4) before Membership change handling (stage 5); `tech:journey/membership-adjustment-after-transfer` and `mgmt:journey/employee-transfer-between-teams` put the two in one stage. Whether the move date is agreed before, with or after the hand-over is not recorded. Decided only that closing the TMLU (stage 5) finishes before the outcome is reported (stage 7) (Talent Development 4).

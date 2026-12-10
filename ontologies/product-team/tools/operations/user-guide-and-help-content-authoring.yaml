@@ -229,9 +229,17 @@ operations:
     open: true
     open_note: "Contract open question 2: what ready means, and the context-map row for the answer. The answer reaches the launch through the result of release education readiness (steward survey, Customer Experience 10); education confirms its own readiness explicitly (Go-to-Market 10)."
 
-events: []
+events:
+  - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    direction: consumes
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "pt:operation/user-guide-and-help-content-authoring/propose-content"
 
 open_questions:
+  - "The published language is consumed from Approved knowledge publishing's event on the approved-knowledge contract (open register 2, confirmation 23)."
   - "No operation delivers content to customers: no context-map row or channel is recorded (contract open question 4)."
   - "No operation checks accessibility: no capability covers it (contract open question 1)."
   - "The personal-data flags assume content names and shows no person and no customer data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 7)."

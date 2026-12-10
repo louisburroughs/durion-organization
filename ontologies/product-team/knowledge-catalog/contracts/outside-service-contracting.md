@@ -27,6 +27,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-27)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-063, Q-100)
 ---
 
 # Outside service contracting: capability contract
@@ -45,6 +48,8 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 | The signature result | Signed, or returned unsigned with reasons (Finance 12) | The signer: within the limit, a Contract support role on Governance's list of signatories; above it, the Management Team (Legal 1). Open: no context-map row carries it back to this subdomain | Open, as above | after the contract is passed on for signature |
 | The chosen hosting or provider | The hosting or provider Product engineering chose as an architecture choice, to be bought here (Product Development 16) | Product engineering (`pt:capability/architecture-and-framework-selection`). Open: no context-map row yet | no | when the contract is for hosting or a provider chosen there |
 | The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), over the row "Contracts with vendors every product depends on" | no | before a provider is chosen |
+| Vendor selection guidance | The criteria and steps for the team's choice of vendor, as advice (`bss:catalog/policy/procurement-advice-is-advisory`) | Vendor management (Business Support Team; `bss:capability/vendor-selection-guidance`), row "sourcing and vendor advice", as the event `bss:event/vendor-selection-guidance/vendor-selection-guidance` (open register 2, Q-053, 10 December 2026) | no | when the team asked for it; never a precondition |
+| The signed-off result of a vendor check | The result of the vendor security check Security policy & risk signed off, as advice before the team's choice; not an approval of the purchase (Data Management & Security 12) | Security policy & risk (Business Support Team; `bss:capability/vendor-security-requirements`, which holds the check: Q-100 option (a), The Board's answer C-27, 10 December 2026), on the new two-way row "Purchasing & outside services \| Security policy & risk" (to be drawn). No event id is named yet on the emitting side | no | when the team asked for a check; conditional, never a precondition |
 
 ## Outputs
 
@@ -100,7 +105,7 @@ Failures of the drafting, the negotiation support and the signature are defined 
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team` (Business Support's rule; honoured from the team's side): guarantees 2, 3 and 4.
 - `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: guarantee 3.
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2: the team contracts for itself, within its limits; the shared-vendor error.
-- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 1.
+- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 1; vendor selection guidance and the signed-off vendor check result are conditional inputs, never preconditions.
 - Guarantees 6 to 8 rest on the steward survey decisions Finance 11 to 13 (Product Team, Decisions from review).
 
 ## Related capabilities
@@ -112,6 +117,7 @@ Edges within `bss:journey/contract-request-to-signature` only.
 | `pt:capability/outside-service-contracting` | triggers | `bss:capability/service-request-intake` | Stage 1: the journey's trigger is a Product Team asking for a contract; the team's request is what intake receives |
 | `pt:capability/outside-service-contracting` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 2. Mere order |
 | `pt:capability/outside-service-contracting` | requires | `bss:capability/signature-routing` | The one delegated-limit check sits there; this capability calls it and keeps none of its own (conflict 10). Not in this journey's adjacent stages; listed for the graph |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/vendor-data-recovery` | In `pt:journey/team-vendor-exit`, stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract; what the vendor's contract obliges on the return of data reaches Vendor data recovery from Contract support, not from here. Replaces `outside-service-contracting` `precedes` `customer-environment-and-data-migration` (open register 2, Q-063 option A, consented 10 December 2026; pt2-051). Not in this journey; listed for the graph |
 
 Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `pt:capability/team-vendor-management` (stages not adjacent in this journey; the edges Finance 12 implies are listed for the graph).
 

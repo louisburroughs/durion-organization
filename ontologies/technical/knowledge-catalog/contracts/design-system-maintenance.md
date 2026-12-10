@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-028)
 ---
 
 # Design system maintenance: capability contract
@@ -43,7 +44,8 @@ Promises every Product Team that a released design system version contains only 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted design system change | A change prepared with AI help; in no release until approved | Design system steward | no |
-| A released design system version | A design system version containing only approved changes | Design systems & UX practices; Product design & UX (Product Team), on the row "design methods & systems" | no |
+| The design quality check of a drafted change | The Design system steward's check of the drafted change for design quality and consistency, recorded before the release approval (guarantee 7; open register 2, tech2-028) | Component maintenance and release (`tech:capability/component-maintenance-and-release`, Reusable frameworks & components) | no |
+| A released design system version | A design system version containing only approved changes. It is released, and the event `design-system-released` emitted, in Component maintenance and release, not here (guarantee 7; open register 2, tech2-028) | Design systems & UX practices; Product design & UX (Product Team), on the row "design methods & systems" | no |
 | That nothing is released | That the drafted change is not approved, with reasons; the released version is unchanged | Whoever proposed the change | no |
 
 ## Preconditions
@@ -107,7 +109,7 @@ No `requires` edge is reported: no precondition here holds because another capab
 
 1. What stage 5 of `mgmt:journey/corporate-brand-change` asks of this capability, and how the corporate design system relates to the Technical Team's design systems (entry, open question 1); precondition 3 and the third input rest on it.
 2. No context-map row brings proven patterns in from Product design & UX (entry, open question 2).
-3. Decided (tech-048, 9 December 2026): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval; this capability prepares it and checks design quality before then (guarantee 7). The undecided code for co-approval of a release is no longer used here (see the notes' error-code rows).
+3. Decided (tech-048, 9 December 2026): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval; this capability prepares it and checks design quality before then (guarantee 7). In the tool design the check is the operation `record-design-quality-check`, and the release and its event are in Component maintenance and release (open register 2, tech2-028). The undecided code for co-approval of a release is no longer used here (see the notes' error-code rows).
 4. Whether a released design system is in the one register (entry, open question 4).
 5. Withdrawing or superseding a released version, and telling adopting teams (entry, open question 5).
 6. The existing cross-domain contract lists "A design system" as open; its Exposed row should be completed from guarantees 1, 2 and 6 here, by its owner.

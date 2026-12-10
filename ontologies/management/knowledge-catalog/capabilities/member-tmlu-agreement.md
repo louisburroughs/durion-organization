@@ -16,13 +16,18 @@ sources:
   - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-067)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-050)
 ---
 
 # Member TMLU agreement
 
-Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified.
+Agreeing and keeping current a TMLU for each Management Team member.
 
-**Proposal, and conditional.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. Whether Management Team members have TMLUs at all is not ratified (Management domain map, Responsibilities & TMLUs row and open question 2). Until it is, nothing in this entry is practised: every statement below about how a TMLU is agreed holds only if the proposal is ratified.
+**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. That Management Team members have TMLUs is decided: they have TMLUs agreed by consensus, with a record-keeping capability in Responsibilities & TMLUs as in the other teams (steward survey decision, Coaching & Advice 13; Management domain map, open question 2, resolved 7 December 2026). The earlier condition of ratification is met (second confirmation cycle, Q-001, 10 December 2026).
 
 ## Where it sits
 
@@ -53,9 +58,7 @@ The member has an agreed, current TMLU kept by the team, with originals for term
 
 ## Exceptions
 
-Settled by the sources:
-
-- **Not ratified.** While the proposal that Management Team members have TMLUs is not ratified, no TMLU is agreed here as established practice; the request stops and the open question is raised (domain map, open question 2; the same handling as `mgmt.undecided.management-tmlu-not-ratified` in the new member onboarding contract).
+No longer an exception: a request for a TMLU no longer stops on ratification; `mgmt.undecided.management-tmlu-not-ratified` is removed with no replacement (second confirmation cycle, Q-001).
 
 Open, each an open question below:
 
@@ -92,13 +95,13 @@ A TMLU is about a named member: its commitments are personal data and stay in th
 
 ## Open questions
 
-1. **Ratification.** Whether Management Team members have TMLUs (Management domain map, open question 2). Everything else here waits on it.
+1. *Settled (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026):* Management Team members have TMLUs, agreed by consensus.
 2. *Settled (The Board, 9 December 2026, open register bss-035):* the record is kept by a new candidate capability, [Member TMLU record keeping](member-tmlu-record-keeping.md) (`mgmt:capability/member-tmlu-record-keeping`, Responsibilities & TMLUs, mode deterministic with secondary ai-led-human-approved, provider in-house). This capability agrees the TMLU; it does not keep the record. Business Support, the Technical Team and the Product Team each have their own.
-3. *Settled (The Board, 9 December 2026, open register bss-065):* the row is drawn: Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs (customer-supplier, between domains), in both teams' maps and diagrams. The row carries advice only and no approval. The context-map step is the cartographer's; until it is done the row is not yet in the map.
-4. **The procedures.** The TMLU procedures are not in a catalog, and the only context-map row carries them from Governance to Business Support's TMLU facilitation, not to the Management Team's own Responsibilities & TMLUs.
-5. **With whom the member agrees.** Whether a TMLU is agreed between the member and the rest of the team in conversation, or is a consensus decision of the team, is not recorded.
+3. *Settled (The Board, 9 December 2026, open register bss-065):* the row is drawn: Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs (customer-supplier, between domains), in both teams' maps and diagrams. The row carries advice only and no approval. The cartographer has drawn it; it is in the Management context map (open register mgmt2-067).
+4. **The procedures.** The TMLU procedures are not in a catalog. They reach this capability by the event `tmlu-procedures-in-force`, consumed at `propose-tmlu-draft` (second confirmation cycle, Q-050); the context-map row from Governance to the Management Team's own Responsibilities & TMLUs waits for `mgmt-strategy-governance`'s agreement, and no cross-domain contract carries it.
+5. **With whom the member agrees.** Coaching & Advice 13 says Management Team members' TMLUs are agreed by consensus; the contract's guarantee 2 still follows the journeys (the member and the rest of the team), and is not yet reworded to name the team's consensus.
 6. **Disagreement.** What happens when no agreement is reached; whether it follows the route for the Management Team's own deadlocks (Business Support's coaching, then the CEO or the CTO) is not recorded.
 7. **Review.** How often a TMLU is reviewed is not recorded for the Management Team. The operating model proposes quarterly reviews; it is evidence, not policy.
-8. **Originals.** When an original passes to Governance and what the team keeps then is open in the Governance policy; for the Management Team the holder of the team's record and the holder of the original may be the same people.
+8. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody of the original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`; the team keeps a copy and records only the fact of the hand-over ([Member TMLU record keeping](member-tmlu-record-keeping.md), guarantee 6). Governance is a subdomain of the Management Team, so the Management Team keeps both; where the member concerned holds the governance role, the person newly covering that role collects and stores the original, and the record is never kept by the person it concerns. Who covers the role is a role question and stays open.
 9. **Law.** Which law applies to a TMLU as an employment record (US federal and the states involved, which are not listed; Canada by province) is not in the RAG; no law is stated here.
 10. **Role question, parked:** who holds the responsibilities steward role (Management domain map, open question 7).

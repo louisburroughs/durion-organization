@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "No context-map row carries them to SRE (contract open question 1)."
+        note: "Inside the Product Team, on the requires edge from plan-and-subscription-design; no context-map row is drawn (FINAL-SET pt-052; open register 2, pt2-032)."
       - fact: "Reliability measurements"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -48,7 +48,7 @@ operations:
         required: conditional
         note: "Where there are no measurements."
     outputs:
-      - fact: "A drafted plan service level confirmation, awaiting approval"
+      - fact: "A drafted plan service level confirmation, awaiting approval: the drafted plan it refers to and, for each service level the plan offers, the level, whether it can be met and its basis (measured reliability with the period measured, or the team's recorded target)"
         to: "pt:role/site-reliability-engineer"
         personal_data: false
     preconditions: [1]
@@ -66,8 +66,8 @@ operations:
       approver_role: "pt:role/site-reliability-engineer"
       moment: before_effect
       what_is_approved: "The drafted confirmation, before it counts as the plan's confirmation."
-    open: true
-    open_note: "Mode and approver role confirmed by The Board (point 19). Contract open question 1: no context-map row from Pricing & subscriptions to SRE."
+    open: false
+    open_note: "Mode and approver role confirmed by The Board (point 19). Route and content decided 10 December 2026 (open register 2, pt2-032): the confirmation reaches Pricing & subscriptions on the requires edge, with no context-map row."
 
   - id: "pt:operation/plan-service-level-confirmation/approve-plan-service-level-confirmation"
     purpose: "Approve a drafted confirmation so that the plan's service levels count as confirmed."
@@ -84,7 +84,7 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "A plan service level confirmation, approved"
+      - fact: "A plan service level confirmation, approved, with the approval and its date"
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [2]
@@ -103,8 +103,8 @@ operations:
       approver_role: "pt:role/site-reliability-engineer"
       moment: before_effect
       what_is_approved: "The drafted confirmation."
-    open: true
-    open_note: "Approver role confirmed by The Board (point 19)."
+    open: false
+    open_note: "Approver role confirmed by The Board (point 19); what the confirmation holds decided in open register 2, pt2-032."
 
   - id: "pt:operation/plan-service-level-confirmation/decline-plan-service-level-confirmation"
     purpose: "Decline a drafted confirmation so that the plan's service levels are not confirmed."
@@ -177,5 +177,5 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries the confirmation from SRE to Pricing & subscriptions (option B was not chosen)."
+  - "No event is written: the confirmation reaches Pricing & subscriptions on the requires edge inside the Product Team, with no context-map row (FINAL-SET pt-052; open register 2, pt2-032)."
   - "Mode, provider and roles confirmed by The Board on 9 December 2026 (point 19)."

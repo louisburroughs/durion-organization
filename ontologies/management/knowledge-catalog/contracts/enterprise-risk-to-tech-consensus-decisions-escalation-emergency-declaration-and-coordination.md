@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?")
   - mgmt:catalog/contract/emergency-declaration-and-coordination
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency declaration and coordination for the Technical Team: cross-domain contract
@@ -47,7 +49,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, for what g
 | The declaration | That the referred matter is declared an emergency, coordinated from Enterprise risk | no | When it is declared and recorded (capability contract, guarantee 2) |
 | The decision not to declare | That the matter stays with the team | no | When a person decides not to declare (guarantee 3) |
 | Binding decisions that bind the team | What was decided and that it binds the team | Open | When recorded (guarantee 6) |
-| The closure | That the emergency is closed and the matter returned | no | Open (capability contract, open question 3) |
+| The closure | Enterprise risk closes the emergency (`mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure`; Management contract guarantee 9) and tells the team over this row: the binding decisions stop binding and the matter is the team's again. Until the closure arrives the emergency stays declared for the team; no code stands in for it (steward survey Risk & Compliance 1; second open register, mgmt2-046, as worded for Product Teams in pt2-011) | no | When Enterprise risk closes the emergency |
 
 ## Required
 

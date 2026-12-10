@@ -7,7 +7,8 @@
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason), tech:catalog/contract/standards-proposal-drafting,
 #          bss:catalog/policy/security-policies-published-once-for-every-team,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-053, mgmt2-098)
 # Not covered, because undecided: whether a security standard binds only once approved here; resubmission after a return;
 # how a refused retirement reaches the Technical Team; when an approved standard starts to bind.
 # See Open questions in capabilities/technical-standards-approval.md.
@@ -66,6 +67,13 @@ Feature: Technical standards approval
     Then each is decided separately, by Management Team consensus with the CTO's agreement
     And each is decided only after the check against Business Support's security policies and Compliance's obligations
     And until a proposal is decided it is a proposal and not an approved standard
+
+  Scenario: The graph-types decision covers the node and edge types only
+    Given the Technical Team's graph types are put to Standards for decision
+    When the Management Team decides them by consensus with the CTO's agreement
+    Then the decision covers the 11 node types and 11 edge types of the schema
+    And the props conventions (mode, abstract journeys and deviations, branches) are not part of it
+    And those conventions stay Technical Team proposals
 
   Scenario: Approval changes no published security policy
     Given a proposed standard carries a security policy Security policy & risk has published

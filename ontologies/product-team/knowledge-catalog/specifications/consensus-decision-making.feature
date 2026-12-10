@@ -7,9 +7,15 @@
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-consensus-decision-making (the common version this capability fills)
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
-#          how facilitation and escalation work, what happens if the team still cannot reach consensus after an
-#          escalation has returned the matter to it, and what the team does after a budget result of "does not fit".
+# Not specified because undecided: what counts as consensus, who must take part, how facilitation works.
+# Decided 7 December 2026 (ontologies/management/domain-models/decisions-steward-survey.md, Strategy & Governance 7;
+#          carried through 10 December 2026, open-register-2/CONFIRMATIONS.md point 16): for every matter, direct
+#          discussion and consensus facilitation come before escalation, and any member may escalate once
+#          facilitation has failed; no scenario here depends on criteria for a "persistent deadlock".
+#          A team that still cannot agree after an escalation returns the matter sends it to The Board (tech-066).
+# Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-024):
+#          a revised draft budget never opens the vacancy in the journey that gave "does not fit"; "fits" comes only in
+#          a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the team's own budget check, and only on a result of "fits".
 # Decided 5 December 2026: a hiring decision the team cannot reach by consensus goes to Business Support's consensus
@@ -80,6 +86,15 @@ Feature: Consensus decision-making
     Then opening the vacancy is not a decision of the team
     And the members' agreement to open it anyway does not make it one
     And no vacancy is defined or opened
+
+  # Open register 2, pt2-024 (Board answer 5, 10 December 2026).
+  Scenario: A revised budget does not open the vacancy in the journey that gave "does not fit"
+    Given the team's own check gave "does not fit" for a planned hire
+    And the team has since agreed a revised budget by consensus
+    When opening the vacancy for that hire is brought to the team in the same hiring journey
+    Then opening the vacancy is not a decision of the team
+    And a result of "fits" can come only in a new hiring journey restarted from the need
+    And that check is made against the agreed budget in force at the time of the check
 
   Scenario: The team selects a candidate by consensus
     Given the team has interviewed the candidates for a vacancy

@@ -95,7 +95,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "mgmt.not-ready.member-not-employed"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/new-member-onboarding/record-onboarding-start"
     callers:
       roles:
@@ -150,5 +149,5 @@ events: []
 open_questions:
   - "No event is defined: no context-map row or cross-domain contract carries the employee, the joiner's set-up or Business Support's onboarding materials to the Management Team's Membership & hiring."
   - "Asking Business Support for onboarding training or materials is not an operation here; the request belongs to Business Support's own design."
-  - "Whether Management Team members have TMLUs is not ratified, so no TMLU operation is written."
+  - "No TMLU operation is written here: Management Team members have TMLUs (Coaching & Advice 13; second confirmation cycle, Q-001), agreed in mgmt:capability/member-tmlu-agreement and kept in mgmt:capability/member-tmlu-record-keeping. mgmt.undecided.management-tmlu-not-ratified is no longer raised."
   - "From when the new member takes part in the team's consensus decisions is not recorded; no operation marks it."

@@ -289,7 +289,7 @@ events:
     operation: "pt:operation/product-results-reporting/hand-over-product-results-report"
 
 open_questions:
-  - "No operation sends a request for funding beyond the team's budget: it is a separate funding request to Product portfolio management, which decides with Capital planning, and this capability leaves stage 4 of the budget revision journey (Finance 9). Which Product Team capability sends it is not named."
+  - "No operation sends a request for funding beyond the team's budget: it is a separate funding request to Product portfolio management, which decides with Capital planning, and this capability leaves stage 4 of the budget revision journey (Finance 9). Which Product Team capability sends it is not named here; Team budget & P&L emits extra-funding-requested. Confirmation 9 (10 December 2026): Product portfolio management answers with Capital planning, by an event to a named Product Team receiver, which pt-finance names; no operation here consumes it."
   - "Portfolio decisions, funding and capacity are named as an input fact; their event belongs to the Management Team's side of the cross-domain contract, where no capability is yet recorded as passing them."
   - "The Team governance liaison is a caller because journey stages name the role for submission; the graph gives it no edge to this capability."
   - "The approval on record-portfolio-decisions-received follows the capability's mode; it covers the faithfulness of the record, never the Management Team's decision."

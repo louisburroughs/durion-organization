@@ -84,7 +84,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
 | Sourcing options are looked for and none has been given | `bss.not-found.no-sourcing-options-given` | Nothing is returned as advice | Asks for the advice |
 
-A need that is a technical component is no longer an error: it is pointed to a service request to the Technical Team (guarantee 7; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here.
+A need that is a technical component is no longer an error: it is pointed to a service request to the Technical Team (guarantee 7; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here; it is retired (second open register, point 16, confirmed 10 December 2026).
 
 ## Rules enforced
 

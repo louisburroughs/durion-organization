@@ -32,7 +32,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the reporting domain or team, in its own terms. Open: which links are agreed (contract open question 5)."
+        note: "From the reporting domain or team, in its own terms, over its context-map row into Enterprise risk (contract open question 5)."
       - fact: "The report after customer data loss without a security breach"
         from: "pt:subdomain/sre"
         personal_data: true
@@ -42,7 +42,12 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The rows are not yet in the context maps."
+        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The Management Team's own report is assembled by mgmt:capability/team-risk-reporting in its Project management and agreed by consensus (The Board, second confirmation cycle, C-14). Each team's report comes from its Project management on its own context-map row (Management context map: Product Teams, Business Support Team and Technical Team tables, and the row Project management to Enterprise risk)."
+      - fact: "From a fraud investigation where nobody in Accounting & financial reporting is implicated, the loss and the risk entry"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "Only what Enterprise risk must act on, never the findings in full, on the row Accounting & financial reporting to Enterprise risk (second confirmation cycle, Q-026). The same facts from an outside investigation come from Compliance (row Compliance to Enterprise risk, CONFIRMATIONS point 20). A loss that may be insured is also notice to Insurance programme management."
       - fact: "Financial exposure"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
@@ -76,7 +81,6 @@ operations:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
-      - "mgmt.undecided.risk-report-link-not-agreed"
       - "mgmt.undecided.risk-register-review-not-defined"
       - "mgmt.undecided.financial-exposure-content-not-defined"
     permission: "mgmt:permission/enterprise-risk-register/record-risk-report"
@@ -89,6 +93,7 @@ operations:
         - "mgmt:role/portfolio-steward"
         - "mgmt:role/treasurer"
         - "mgmt:role/corporate-buyer"
+        - "mgmt:role/financial-controller"
         - "bss:role/security-risk-architect"
         - "tech:role/reference-architect"
         - "pt:role/team-finance-steward"
@@ -110,8 +115,7 @@ operations:
       Use it in Enterprise risk for assessment, treatment and reporting, and in Compliance for
       the obligations that arise from risks.
     when_not_to_use: >-
-      It is not the risk appetite reporting. It gives no risk signals to the portfolio review:
-      no agreed link carries them. An absent risk is not a finding that there is none.
+      It is not the risk appetite reporting. An absent risk is not a finding that there is none.
     inputs: []
     outputs:
       - fact: "The risk entry"
@@ -120,11 +124,14 @@ operations:
       - fact: "The risk entry"
         to: "mgmt:subdomain/compliance"
         personal_data: false
+      - fact: "The register summary"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        note: "For the portfolio review and a team failure determination, on its own row (steward survey Strategy & Governance 11; confirmations of 10 December 2026, point 16). What the summary holds and how often are open."
     preconditions: []
     guarantees: [4, 7]
     errors:
       - "mgmt.not-found.risk-not-in-register"
-      - "mgmt.undecided.risk-signals-to-portfolio-not-agreed"
     permission: "mgmt:permission/enterprise-risk-register/read-risk-register"
     callers:
       roles:
@@ -134,7 +141,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who else may read the register, and whether the portfolio review reads risk signals from it, are open (contract open questions 2 and 6)."
+    open_note: "Who else may read the register is open (contract open question 6). The register summary reaches the portfolio review on its own row (Strategy & Governance 11); its content and frequency are open (contract open question 2)."
 
   - id: "mgmt:operation/enterprise-risk-register/list-entries-awaiting-review"
     purpose: "List what was recorded in the register and has not yet been reviewed by the Enterprise risk officer."
@@ -161,7 +168,64 @@ operations:
     open: true
     open_note: "What the review tests, and what happens to an entry found wrong, are open (contract open question 4)."
 
+events:
+  - id: "pt:event/customer-data-loss-handling/report-of-actions-taken"
+    direction: consumes
+    fact: "The report of the actions taken after customer data was lost or corrupted without a security breach"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss"
+    counterpart: "pt:subdomain/sre"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "pt:event/production-ai-agent-oversight/ai-agent-risk-reported"
+    direction: consumes
+    fact: "A Product Team's report of its own AI agent's risk"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents"
+    counterpart: "pt:subdomain/sre"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "tech:event/technical-risk-reporting/technical-risk-reported"
+    direction: consumes
+    fact: "The Technical Team's technical risk, reported"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"
+    counterpart: "tech:subdomain/architecture-decision-practice-adrs"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
+    direction: consumes
+    fact: "Financial exposure"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/aggregate-people-risk-reporting/aggregate-people-risk-reported"
+    direction: consumes
+    fact: "The approved people-risk report"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk"
+    counterpart: "mgmt:subdomain/organizational-well-being"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/team-failure-determination/product-and-delivery-risk-passed"
+    direction: consumes
+    fact: "The product and delivery risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/policy-non-conformance-handling/open-risk-reported"
+    direction: consumes
+    fact: "The risk a team's shortfall against a security or privacy policy leaves open, as rated in an approved assessment"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/security-risk-assessment/security-risk-rated"
+    direction: consumes
+    fact: "That a security risk has been rated and its assessment approved"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
-  - "No event is defined: this capability receives reports and emits nothing across a domain boundary over an agreed row. Risk signals to Product portfolio management have no context-map row (contract open question 2)."
+  - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."
   - "Whether a risk entry may name a customer or a supplier is open; the personal-data flags need review by Data Management & Security (Business Support)."

@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-014)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-015)
 ---
 
 # Offboarding
@@ -68,7 +70,7 @@ Not settled; each is an open question:
 
 - From whom a death reaches offboarding.
 - After a death: "Who tells the team and how is not decided" (gap in `mgmt:journey/death-in-service`, stage 1), and payment to estates and beneficiaries (gap in stage 3).
-- Company equipment is not returned.
+- What the close-out does while company equipment is not returned. Who decides what follows is settled: when a leaver's device is not returned, Employment & separation decides any step with the person; a remote lock may follow at once and a remote wipe only after the legal hold check clears, both in Workplace technology & support (Board answer C-20, second confirmation cycle, 10 December 2026). When a device counts as not returned is policy content, not set.
 - A close-out is asked for while pay, benefits or equipment are still outstanding.
 - A sensitive case: the graph says such cases "need human contact"; what counts as one is not recorded.
 
@@ -83,7 +85,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/collective-separation`, stage 8, "Offboarding of each person".
-- `mgmt:journey/termination`, stage 6; `mgmt:journey/voluntary-separation`, stage 2; `mgmt:journey/death-in-service`, stage 1.
+- `mgmt:journey/termination`, stage 6, "Offboarding: removal of access, then recovery of devices" (open register-2 mgmt2-014: the same order as stage 6 of `mgmt:journey/voluntary-separation`, with the hold re-checked when the disposal takes effect); `mgmt:journey/voluntary-separation`, stage 2; `mgmt:journey/death-in-service`, stage 1. Both the termination and the voluntary separation journeys hand to `mgmt:journey/workplace-leaver-recovery`, which alone holds the hold-check stage (stage 5, "Check for legal holds before any disposal"; open register-2 mgmt2-015).
 - `mgmt:journey/workplace-leaver-recovery`, stage 1, "Signal of offboarding"; `mgmt:journey/signing-authority-change`, stage 1, "Signal of the change"; `mgmt:journey/company-card-lifecycle`, stage 5; `mgmt:journey/mgmt-member-departure-handover`, stage 2.
 - The other teams' journey maps: the passing of a resignation to Employment & separation (Product Team, Business Support Team, Technical Team) and the leaver signal and revocation in Business Support's person access lifecycle.
 

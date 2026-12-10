@@ -201,6 +201,15 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/marketing-training-delivery/marketing-training-approved"
+    direction: consumes
+    fact: "Approved marketing training"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training"
+    counterpart: "bss:subdomain/marketing-methods-training"
+    operation: "mgmt:operation/corporate-brand-stewardship/propose-brand-change"
+
 open_questions:
   - "No event is emitted: no cross-domain contract carries the corporate brand out to the teams, or a registration proposal to Business Support's IP work."
   - "The mode's rule puts an approval block on propose-brand-change and publish-brand as well as on the decision itself."

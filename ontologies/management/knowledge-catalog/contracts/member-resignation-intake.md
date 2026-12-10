@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
 ---
 
 # Member resignation intake: capability contract
@@ -53,7 +54,7 @@ Promises a Management Team member who resigns, and Employment & separation, that
 5. The intake is not an approval: no source gives the team or Employment & separation a decision on whether a member may resign (invariant wording, "the member's own act"; no scenario).
 6. The resignation is received by a person; no AI agent receives, records or passes it on (entry, "How it is done"; no scenario; rests on the candidate mode).
 7. A retirement is received and passed on as a resignation is ("A retirement follows the resignation route"; steward survey decision, Human Resources 2).
-8. A C-suite member's resignation is received in the team and passed to Employment & separation like any other; for the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles. This capability does not take it to the board ("A C-suite member's resignation starts in the team"; same decision, as amended in review). How it reaches Governance is Open.
+8. A C-suite member's resignation is received in the team and passed to Employment & separation like any other; for the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles. This capability does not take it to the board ("A C-suite member's resignation starts in the team"; same decision, as amended in review). How it reaches Governance is Open. A founder is not hired: the board then chooses and appoints the successor (Governance), the Management Team's hiring journey assisting by stating the need, describing the role, and screening and proposing candidates with its view by consensus (Board answer 1, open register mgmt2-011; second open register, Confirmation 1, 10 December 2026); none of that is this capability's.
 
 ## Error behaviour
 

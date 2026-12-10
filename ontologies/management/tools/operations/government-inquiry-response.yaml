@@ -340,6 +340,21 @@ operations:
     open: true
     open_note: "Which roles may read an inquiry's record is not recorded; the callers are the graph's accountable and contributing roles."
 
+events:
+  - id: "mgmt:event/tax-assessment-handling/facts-and-records-for-a-government-inquiry"
+    direction: consumes
+    fact: "Facts and records for a government inquiry"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry"
+    counterpart: "mgmt:subdomain/tax-statutory-filings"
+    operation: "mgmt:operation/government-inquiry-response/request-facts-and-records"
+  - id: "mgmt:event/tax-assessment-handling/need-for-a-legal-hold"
+    direction: consumes
+    fact: "The need for a legal hold"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold"
+    counterpart: "mgmt:subdomain/tax-statutory-filings"
+    operation: "mgmt:operation/government-inquiry-response/request-legal-hold"
 open_questions:
   - "No operation instructs outside counsel or agrees a penalty or settlement: both are decided in Disputes & claims (contract guarantees 10 and 11). `request-inquiry-counsel`, `request-legal-hold-widening` and `request-legal-hold-release` were added on 9 December 2026 (open register, mgmt-041)."
   - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open (contract open question 7)."

@@ -186,6 +186,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "bss:operation/security-incident-escalation/record-emergency-referral"
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-security-operations"
+    direction: consumes
+    fact: "That the referred incident is declared an emergency, coordinated from Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "bss:operation/security-incident-escalation/record-emergency-coordination"
 
 open_questions:
   - "No escalation criteria are set, so the check can only prompt a person's judgement (contract open question 1)."

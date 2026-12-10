@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-022)
 ---
 
 # Capital allocation: capability contract
@@ -34,6 +36,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 | The corporation's own capital spending plan and retained funds | Open: what the liaison carries (graph, candidate role edge; no context-map row) | Team budget & profit-share allocation | no | Open |
 | The Management Team's agreement of the allocation | That the Management Team has agreed it by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | always |
 | The board's approval of the allocation | That the board approved it, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | always |
+| A team's funding request, as passed on for Capital planning's part | The need, its cost and, for a running team, the shortfall against its agreed budget (Product Team Finance 9) | Product portfolio management (`mgmt:capability/investment-case-management`, operation `record-funding-request-decision`) | no | when Product portfolio management asks for Capital planning's part in the answer (Confirmation 9, 10 December 2026) |
 
 ## Outputs
 
@@ -44,6 +47,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 | Funding needs | What the plan cannot fund from available capital (context map: "Funding needs") | New investor relations (same domain) | no |
 | Use of capital | How capital is used (context map: "Use of capital, returns") | Existing investor relations (same domain; only disclosed figures leave the domain) | no |
 | The allocation, for the board | The agreed allocation put to the board (Finance & Investor Relations 2) | Governance (Board reporting) | no |
+| Capital planning's part in the answer on a funding request | Whether, and how much, the funding envelopes allow for the request; event `mgmt:event/capital-allocation/funding-request-part-given` (draft name, Confirmation 17). It decides nothing: Product portfolio management decides and sends the decision back to the requesting team's Team budget & P&L (Confirmation 9) | Product portfolio management (on the funding envelopes link) | no |
 | The funding envelope, to Human Resources | Open: no context-map row carries it (entry, open question 2). Teams and Financial Advisory receive it through Product portfolio management, not from here (Finance & Investor Relations 1) | Open | no |
 
 ## Preconditions
@@ -62,7 +66,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 5. No funding envelope is set until the Management Team has agreed the allocation by consensus and the board has approved it; prepared scenarios and figures decide nothing ("Scenarios and figures do not decide the allocation"; "An allocation the board has not approved sets no envelope"; "An allocation without the Management Team's consensus does not go to the board"; Finance & Investor Relations 2).
 6. The allocation is set against the actuals supplied from the books ("The allocation is drawn up against actuals from the books").
 7. Funding envelopes leave Capital planning only to Product portfolio management, which carries them to teams and Financial Advisory ("A funding envelope reaches a team only through Product portfolio management"; Finance & Investor Relations 1).
-8. A team's separate request for further funding goes to Product portfolio management, which decides it together with Capital planning ("A team's request for further funding is decided with Capital planning"; Product Team decision Finance 9).
+8. A team's separate request for further funding goes to Product portfolio management, which decides it together with Capital planning ("A team's request for further funding is decided with Capital planning"; Product Team decision Finance 9). Capital planning gives its part in the answer, whether and how much the funding envelopes allow, only to Product portfolio management; it sends nothing to the team, and its part changes no envelope and no team budget (Confirmation 9, 10 December 2026; guarantee 7).
 
 ## Error behaviour
 
@@ -76,8 +80,9 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 | A funding envelope is asked for a product or team that has none | `mgmt.not-found.funding-envelope-not-set` | Nothing is returned as an envelope | Ask Product portfolio management whether an investment case exists |
 | The allocation is to be recorded and the board has not decided it | `mgmt.not-ready.board-decision-not-given` | No funding envelope is set (guarantee 5) | Wait for the board's decision through Board reporting |
 | The board did not approve the allocation | `mgmt.declined.board-approval-not-given` | No funding envelope is set (guarantee 5) | Open: what follows a refusal is not recorded |
-| The allocation is to be put to the board and the Management Team has not agreed it by consensus | Code to be added (see the knock-on notes for this domain) | Nothing is put to the board and no funding envelope is set (guarantee 5) | Take it to the Management Team's consensus |
+| The allocation is to be put to the board and the Management Team has not agreed it by consensus | `mgmt.not-ready.management-consensus-not-reached` | Nothing is put to the board and no funding envelope is set (guarantee 5) | Take it to the Management Team's consensus |
 | The capital available does not cover the investment cases received | `mgmt.undecided.capital-short-of-investment-cases` | Open: no rule ranks the cases beyond "capital follows the priorities" | Stops and raises the open question (entry, open question 5) |
+| Capital planning's part on a funding request is asked for a product or team that has no funding envelope | `mgmt.not-found.funding-envelope-not-set` | No part is given | Product portfolio management checks whether an investment case exists for it |
 | An envelope is to be changed, released or transferred between planning rounds | `mgmt.undecided.funding-envelope-change-between-rounds` | Open | Stops and raises the open question (entry, open question 6) |
 | A funding envelope is asked for from a subdomain or team that no context-map row names as receiving it | `mgmt.undecided.funding-envelope-recipient-not-agreed` | Nothing leaves the domain on an unrecorded link (guarantee 7) | A team or Financial Advisory asks Product portfolio management; for Human Resources, stops and raises the open question (entry, open question 2) |
 
@@ -98,6 +103,8 @@ Edges to other capabilities of the journey *Setting the people strategy and work
 | Capital allocation | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 4: the Management Team agrees the allocation by consensus (Finance & Investor Relations 2). Proposed; not yet in the graph |
 | Capital allocation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 4: the board approves through Board reporting (Finance & Investor Relations 2). Proposed; not yet in the graph |
 
+No `requires` edge runs from Investment case management to Capital allocation: it would make a cycle with the `requires` edge above (Strategy & Governance 12), and the proposed row is withdrawn (second confirmation cycle, Q-022, 10 December 2026). The decision back on a funding request waits for Capital planning's part only between operations: `mgmt:operation/investment-case-management/record-funding-request-decision` consumes `mgmt:event/capital-allocation/funding-request-part-given`, carried by precondition 4 of the investment case management contract and `mgmt.not-ready.funding-request-capital-planning-part-missing`.
+
 ## Links
 
 - Capability entry: [`../capabilities/capital-allocation.md`](../capabilities/capital-allocation.md)
@@ -113,3 +120,4 @@ Edges to other capabilities of the journey *Setting the people strategy and work
 3. What a funding envelope contains, and whether the Business Support, Technical and Management Teams have one (entry, open question 4).
 4. The inputs from cash flow and treasury management and the outputs to the investor relations subdomains and to the books stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
 5. Whether this capability reports financial exposure to Enterprise risk (entry, open question 10).
+6. Capital planning's part in the answer on a funding request (Confirmation 9): what it holds beyond "whether, and how much, the envelopes allow", and whether granting extra funding changes an envelope between planning rounds (which `mgmt.undecided.funding-envelope-change-between-rounds` still covers), are not recorded.

@@ -29,7 +29,7 @@ operations:
       An AI agent may draft the mapping; it goes nowhere until the Standards proposer confirms it.
     when_not_to_use: >-
       Do not use it for a draft policy, to change or restate a policy, or to check an MCP generator's
-      permission mapping (that check is undecided).
+      permission mapping (that check sits in MCP tool generation, AI & Agent Engineering 3).
     inputs:
       - fact: "The published security policy"
         from: "bss:subdomain/security-policy-risk"
@@ -49,13 +49,13 @@ operations:
         to: "tech:role/standards-proposer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "bss.not-ready.security-policy-not-approved"
       - "bss.not-found.no-security-policy-covers-question"
       - "tech.declined.security-policy-changed-only-by-security-policy-risk"
       - "tech.undecided.privacy-requirements-route-to-technical-standards"
-      - "tech.undecided.generator-security-check-not-defined"
+      - "tech.declined.generator-check-sits-in-mcp-tool-generation"
     permission: "tech:permission/security-policy-incorporation/propose-security-policy-incorporation"
     callers:
       roles:
@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That nothing in the published policy was lost or altered in the mapping, before the draft goes on as a proposal."
     open: true
-    open_note: "Privacy requirements and the permission-mapping check in the generator release are open (contract open questions 1 and 2)."
+    open_note: "Privacy requirements are open (contract open question 2). The permission-mapping check in the generator release is decided to sit in MCP tool generation (AI & Agent Engineering 3); a request for it here is refused with the proposed code tech.declined.generator-check-sits-in-mcp-tool-generation (open register 2, confirmations point 16)."
 
   - id: "tech:operation/security-policy-incorporation/approve-security-policy-incorporation"
     purpose: "Confirm that a mapped draft carries the published policy with nothing lost or altered, so that the proposal can go on to Standards."
@@ -186,10 +186,17 @@ operations:
     open: true
     open_note: "Whether the Security risk architect, the MCP generator maintainer or the Standards steward may read an incorporation is open; none is a caller (contract open questions 1 and 5)."
 
-events: []
+events:
+  - id: "bss:event/security-policy-and-standards/security-policy-published-to-technical-standards"
+    direction: consumes
+    fact: "That a security policy, or its revision, has been published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "tech:operation/security-policy-incorporation/propose-security-policy-incorporation"
 
 open_questions:
-  - "No operation checks an MCP generator's permission mapping against security policy: what tech:journey/mcp-generator-release stage 3 checks, and where, is undecided (contract open question 1)."
-  - "No event is emitted: the only cross-domain contract on this capability's side is owned by Business Support, and the proposal to Standards is submitted by Standards proposal drafting."
+  - "No operation checks an MCP generator's permission mapping: the check sits in MCP tool generation against an approved permission-mapping standard (AI & Agent Engineering 3), and this capability leaves stage 3 of tech:journey/mcp-generator-release (Q-119 option B, confirmed 10 December 2026, C-30 item 3; contract open question 1)."
+  - "No event is emitted: the only cross-domain contract on this capability's side is owned by Business Support (its event security-policy-published-to-technical-standards is consumed here, open register 2, confirmation 23), and the proposal to Standards is submitted by Standards proposal drafting."
   - "No operation acts on a notice that an incorporated policy was revised or retired (contract open question 3)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that a policy and a proposed standard state rules only."

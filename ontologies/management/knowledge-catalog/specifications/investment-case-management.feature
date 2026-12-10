@@ -48,6 +48,14 @@ Feature: Investment case management
     Then the request goes to Product portfolio management as a funding request
     And Product portfolio management decides it with Capital planning
 
+  # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
+  Scenario: The decision back on a funding request returns to the requesting team
+    Given a Product Team's Team budget & P&L has sent a funding request
+    And Capital planning has given its part of the answer
+    When Product portfolio management decides the request
+    Then the decision back goes to the team's Team budget & P&L on the same row
+    And the team's agreed budget is unchanged until the team agrees a revision by its own consensus
+
   Scenario: A team's health and financial risk reach the portfolio review inside its results report
     Given a Product Team sends its results report
     When the portfolio review is prepared

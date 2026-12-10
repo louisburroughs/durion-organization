@@ -1135,20 +1135,20 @@ nodes:
       status: candidate
       basis: map
       mode: ai-led-human-approved
+      mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can analyse terms, spend and options, but renegotiating or ending a relationship carries commercial and contractual consequences a role should check."
     sources: ["bss:catalog/capability/renewal-and-exit-advice", "bss:catalog/contract/renewal-and-exit-advice"]
   - id: bss:capability/vendor-security-requirements-guidance
     type: Capability
     label: "Vendor security requirements guidance"
-    description: "Explaining the security requirements vendors must meet and helping a team check a vendor against them."
+    description: "Explaining the security requirements vendors must meet and the vendor security checklist, helping a team work out which evidence to gather, and pointing it to the vendor check in Security policy & risk, whose signed-off result it can explain."
     props:
       status: candidate
       basis: map
-      mode: ai-led-human-approved
-      mode_secondary: [ai-autonomous]
+      mode: ai-autonomous
       provider: in-house
-      mode_reason: "Explaining requirements can be autonomous, but a vendor check that wrongly passes creates security risk, so a role approves each assessment."
+      mode_reason: "Only explanation and reads are left; the vendor check and its sign-off are held in Security policy & risk (Q-100 option (a); BOARD-ANSWERS C-27 A and C-28 A, 10 December 2026)."
     sources: ["bss:catalog/capability/vendor-security-requirements-guidance", "bss:catalog/contract/vendor-security-requirements-guidance"]
   - id: bss:capability/vendor-dependency-advice
     type: Capability
@@ -1182,7 +1182,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can discover and describe data assets within a set catalog format; a role samples entries afterwards."
     sources: ["bss:catalog/capability/data-catalog-maintenance", "bss:catalog/contract/data-catalog-maintenance"]
@@ -2341,7 +2341,6 @@ nodes:
           roles: ["bss:role/consensus-facilitator"]
         - name: "Facilitated discussion"
           roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
-          gap: "When Business Support facilitates its own team's decision, independence of the facilitator is not addressed."
         - name: "Handling of conflicts of interest raised"
           roles: ["pt:role/consensus-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Recording of the decision by the team"
@@ -2359,7 +2358,7 @@ nodes:
       basis: proposal
       kind: event
       trigger: "A team escalates an unresolved issue to the Management Team"
-      outcome: "The Management Team knows which earlier steps (direct discussion, renegotiation, conflict coaching) were taken and can decide its next step"
+      outcome: "Governance (Management Team) knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can take up the escalation"
       hands_from: ["Consensus facilitation (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
       hands_to: ["Governance (Management Team): escalated deadlock resolution"]
       stages:
@@ -2682,7 +2681,7 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer", "tech:role/component-maintainer"]
         - name: "Confirmation of closure or handling as an incident"
           roles: ["bss:role/security-incident-responder"]
-          gap: "If the vulnerability has been exploited, the journey continues as a security incident."
+          gap: "If the vulnerability has been exploited, the journey hands to `bss:journey/security-incident-response`."
   - id: bss:journey/policy-non-conformance
     type: Journey
     label: "Handling a team that cannot yet meet a security or privacy policy"
@@ -3111,7 +3110,6 @@ nodes:
           roles: ["bss:role/profit-participation-calculator", "bss:role/product-economics-analyst"]
         - name: "Return of the calculated allocations to the Management Team"
           roles: ["bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
-          gap: "Whether the Management Team confirms the figures before they are issued is not stated in the domain maps; the context map shows only a two-way exchange of rules and allocations."
         - name: "Issue of the profit participation statement to each team"
           roles: ["bss:role/profit-participation-calculator"]
           gap: "The profit participation statement is listed as a message to define in the knowledge catalog (context-map.md, Next steps) and does not exist yet."
@@ -3830,7 +3828,7 @@ nodes:
           roles: ["pt:role/product-marketer", "mgmt:role/brand-communications-steward"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/marketing-methods-steward"]
-          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is and how teams still using a retired template are told are open."
+          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is is open (bss2-036)."
   - id: bss:journey/analytics-method-lifecycle
     type: Journey
     label: "Analytics method from identified need to retirement"
@@ -4012,7 +4010,6 @@ nodes:
           roles: ["bss:role/marketing-methods-steward", "bss:role/regulatory-advisor"]
         - name: "Notice to teams and refresher training"
           roles: ["bss:role/marketing-analytics-trainer", "pt:role/product-marketer"]
-          gap: "How teams using a template are reached is not set out."
   - id: bss:journey/data-policy-change-update
     type: Journey
     label: "Updating analytics guidance after a data-governance or privacy policy change"
@@ -4588,7 +4585,6 @@ nodes:
           roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer", "bss:role/vendor-security-liaison"]
         - name: "Handling of a vendor that does not conform"
           roles: ["bss:role/security-risk-architect", "bss:role/vendor-security-liaison"]
-          gap: "What follows when a vendor cannot meet a requirement (exception, compensating control, or not buying) is not decided."
         - name: "Team decision on the vendor"
           roles: ["pt:role/team-purchasing-coordinator"]
   - id: bss:journey/vendor-performance-review
@@ -5084,7 +5080,7 @@ nodes:
           roles: ["bss:role/bss-work-coordinator", "bss:role/service-catalog-owner"]
         - name: "Escalation when no remedy is agreed"
           roles: ["bss:role/bss-consensus-steward"]
-          gap: "Whether an unresolved service complaint between teams goes to conflict coaching, to the Management Team's shared services management or to escalated deadlock resolution is not decided."
+          gap: "An unresolved service complaint between teams uses the same route as any escalation: direct discussion and consensus facilitation, then escalation to Governance (Management Strategy & Governance 7; open-register-2 pt2-039)."
         - name: "Recording for performance review"
           roles: ["bss:role/service-demand-analyst"]
   - id: bss:journey/new-team-service-onboarding
@@ -5224,6 +5220,8 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Introduction to the team's ways of working"
           roles: ["bss:role/bss-membership-coordinator", "bss:role/people-practice-trainer", "bss:role/self-management-coach"]
+        - name: "Identification of the needs the member's TMLU must cover"
+          roles: ["bss:role/tmlu-facilitator"]
         - name: "Allocation of first responsibilities"
           roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/bss-work-coordinator"]
         - name: "Negotiation and recording of the first TMLU"
@@ -5276,7 +5274,6 @@ nodes:
         - name: Conflict coaching over the unfulfilled commitment
           roles:
             - bss:role/mediator
-          gap: When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided.
         - name: Escalation to the Management Team
           roles:
             - bss:role/bss-consensus-steward
@@ -5285,7 +5282,6 @@ nodes:
         - name: Recording of the outcome in the TMLU record
           roles:
             - bss:role/bss-tmlu-record-keeper
-          gap: How the team passes the original TMLU to the Management Team in a case that leads to termination is not described.
   - id: bss:journey/consensus-decision
     type: Journey
     label: "Making a team decision by consensus"
@@ -5316,13 +5312,12 @@ nodes:
       basis: proposal
       kind: event
       trigger: "The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus"
-      outcome: "The Management Team has resolved the issue, and the team has recorded and applied the resolution"
+      outcome: "The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)"
       hands_from: ["Making a team decision by consensus (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
       hands_to: ["Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait"]
       stages:
         - name: "Recognition that consensus has failed"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
-          gap: "The point at which the team treats consensus as failed is not defined."
         - name: "Hand-over of the issue with the steps already taken"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
         - name: "Resolution by the Management Team"
@@ -7429,6 +7424,22 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"]
+  - id: bss:contract/contract-support-to-sales-customer-contracts-signed-contract-within-limit
+    type: Document
+    label: "Contract support to Sales & customer contracts, signed contract within the limit: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-sales-customer-contracts-signed-contract-within-limit"]
+  - id: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    type: Document
+    label: "Vendor management advice to Purchasing & outside services, supplier-risk guidance and checklist: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice"]
   - id: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
     type: Document
     label: "Contract support to Procurement, contract drafting for vendors every product depends on: cross-domain contract"
@@ -7991,6 +8002,14 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation"]
+  - id: bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
+    type: Document
+    label: "Profit participation to the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation"]
   - id: bss:contract/profit-participation-calculation
     type: Document
     label: "Profit participation calculation: capability contract"
@@ -12182,7 +12201,7 @@ edges:
     to: mgmt:subdomain/compliance
     type: relates_to
     props:
-      role: "direct requests for a hold on the records a government inquiry or audit needs preserved; passing on of requests from Tax & statutory filings"
+      role: "direct requests for a hold on the records a government inquiry or audit needs preserved; passing on of requests from Tax & statutory filings; receiving the notice to suspend disposal in the outside investigation of suspected financial fraud, which Compliance holds (Confirmation 5)"
   - from: bss:capability/legal-hold-handling
     to: mgmt:subdomain/tax-statutory-filings
     type: relates_to
@@ -18671,6 +18690,11 @@ edges:
     props:
       stage: 2
   - from: bss:journey/external-programme-adoption
+    to: bss:capability/vendor-security-requirements
+    type: uses
+    props:
+      stage: 2
+  - from: bss:journey/external-programme-adoption
     to: bss:capability/marketing-training-delivery
     type: uses
     props:
@@ -19321,6 +19345,11 @@ edges:
     props:
       stage: 3
   - from: bss:journey/recruiting-partner-engagement
+    to: bss:capability/vendor-security-requirements
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/recruiting-partner-engagement
     to: bss:capability/data-protection-impact-checks
     type: uses
     props:
@@ -19862,6 +19891,11 @@ edges:
       stage: 3
   - from: bss:journey/recruiting-partner-sourcing-advice
     to: bss:capability/vendor-security-requirements-guidance
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/recruiting-partner-sourcing-advice
+    to: bss:capability/vendor-security-requirements
     type: uses
     props:
       stage: 3
@@ -20747,17 +20781,17 @@ edges:
     to: bss:capability/responsibility-allocation
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/new-member-onboarding
     to: bss:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-member-onboarding
     to: bss:capability/tmlu-record-keeping
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-member-onboarding
     to: bss:capability/tmlu-needs-identification
     type: uses
@@ -20767,17 +20801,17 @@ edges:
     to: bss:capability/tmlu-commitment-negotiation-support
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-member-onboarding
     to: bss:capability/work-to-commitment-matching
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/new-member-onboarding
     to: bss:capability/team-work-planning
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/new-member-onboarding
     to: bss:domain/team-management
     type: relates_to
@@ -23199,13 +23233,20 @@ edges:
     type: precedes
     props:
       basis: "bss:catalog/contract/new-member-onboarding guarantees 1 and 2; ontologies/business-support/domain-models/journey-map.md, 'Onboarding a new Business Support Team member'"
-      note: "Onboarding introduces the new member and passes the member on for the first TMLU; both are in stage 6 of the transfer journey, and bss:journey/new-member-onboarding puts onboarding at stage 2 and negotiation at stage 4. Not requires: the precondition holds for a first TMLU only."
+      note: "Onboarding introduces the new member and passes the member on for the first TMLU; both are in stage 6 of the transfer journey, and bss:journey/new-member-onboarding puts onboarding at stage 2 and negotiation at stage 5. Not requires: the precondition holds for a first TMLU only."
   - from: bss:subdomain/responsibilities-tmlus
     to: bss:policy/business-support-team-keeps-its-own-tmlu-records
     type: governed_by
   - from: bss:capability/tmlu-record-keeping
     to: bss:policy/business-support-team-keeps-its-own-tmlu-records
     type: governed_by
+  - from: bss:capability/tmlu-record-keeping
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: precedes
+    props:
+      condition: "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"
+      basis: "open-register-2 CONFIRMATIONS.md (2)"
+      note: "bss:operation/tmlu-record-keeping/hand-over-tmlu-original (a draft Proposal, BOARD-ANSWERS C-05 A), then mgmt:operation/tmlu-procedure-stewardship/record-original-custody. Same text as the pt: and tech: edges (Q-038)."
   - from: bss:domain/coaching-mediation
     to: bss:policy/coaching-content-stays-behind-confidentiality-wall
     type: governed_by
@@ -23386,6 +23427,12 @@ edges:
   - from: bss:subdomain/contract-support
     to: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
     type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-sales-customer-contracts-signed-contract-within-limit
+    type: documented_by
+  - from: bss:subdomain/vendor-management
+    to: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    type: documented_by
   - from: bss:capability/team-work-planning
     to: bss:contract/team-work-planning
     type: documented_by
@@ -23493,37 +23540,37 @@ edges:
     type: precedes
     props:
       basis: "Business Support domain map, TMLU facilitation; operating model (evidence, not a decision)"
-      note: "Same order; both in stage 4. Mere order, and only where the team asks for the support."
+      note: "Same order; stage 3 before stage 5 of bss:journey/new-member-onboarding. Mere order, and only where the team asks for the support."
   - from: bss:capability/new-member-onboarding
     to: bss:capability/responsibility-allocation
     type: precedes
     props:
       basis: "bss:catalog/contract/new-member-onboarding guarantee 1; bss:catalog/contract/responsibility-allocation"
-      note: "Onboarding passes the new member on for the allocation of first responsibilities; stage 2 before stage 3. Not requires: the precondition holds for first responsibilities only."
+      note: "Onboarding passes the new member on for the allocation of first responsibilities; stage 2 before stage 4. Not requires: the precondition holds for first responsibilities only."
   - from: bss:capability/responsibility-allocation
     to: bss:capability/tmlu-negotiation
     type: precedes
     props:
       basis: "bss:catalog/contract/tmlu-negotiation (note under Preconditions); bss:catalog/contract/responsibility-allocation"
-      note: "Stage 3 before stage 4; the allocation is an input of the negotiation, which declines to make it a precondition."
+      note: "Stage 4 before stage 5; the allocation is an input of the negotiation, which declines to make it a precondition."
   - from: bss:capability/responsibility-allocation
     to: bss:capability/team-work-planning
     type: precedes
     props:
       basis: "graph (contributing role of bss:capability/responsibility-allocation); bss:catalog/contract/responsibility-allocation"
-      note: "Stage 3 before stage 5; the work coordinator matches allocated responsibilities to the team's planned work."
+      note: "Stage 4 before stage 6; the work coordinator matches allocated responsibilities to the team's planned work."
   - from: bss:capability/tmlu-negotiation
     to: bss:capability/tmlu-record-keeping
     type: precedes
     props:
       basis: "bss:catalog/contract/tmlu-negotiation guarantee 1; bss:catalog/contract/tmlu-record-keeping precondition 1"
-      note: "The negotiated commitments are passed on to be recorded; both in stage 4. Not requires: record keeping is also used for closing, holds and disposal without a negotiation."
+      note: "The negotiated commitments are passed on to be recorded; both in stage 5. Not requires: record keeping is also used for closing, holds and disposal without a negotiation."
   - from: bss:capability/tmlu-negotiation
     to: bss:capability/team-work-planning
     type: precedes
     props:
       basis: "bss:catalog/contract/tmlu-negotiation (second output); bss:catalog/contract/team-work-planning"
-      note: "Stage 4 before stage 5; the fact that the negotiation has concluded goes to the work coordinator. Mere order."
+      note: "Stage 5 before stage 6; the fact that the negotiation has concluded goes to the work coordinator. Mere order."
   - from: bss:capability/work-to-commitment-matching
     to: bss:capability/tmlu-record-keeping
     type: requires
@@ -23535,7 +23582,7 @@ edges:
     type: requires
     props:
       basis: "bss:catalog/contract/work-to-commitment-matching precondition 1; bss:journey/team-work-planning-cycle stages 2 and 3"
-      note: "The work to be matched is set out only because planning set it out. The onboarding journey puts both in stage 5; whether a draft plan is enough is open."
+      note: "The work to be matched is set out only because planning set it out. The onboarding journey puts both in stage 6; matching runs on the plan the team agreed (steward survey, Team Management 8)."
   - from: bss:capability/budget-and-limit-guidance
     to: bss:capability/budget-planning-advice
     type: parallel_with
@@ -23674,6 +23721,26 @@ edges:
       role: "shared-meaning"
   - from: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
     to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    to: mgmt:term/shared-vendor
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+    to: bss:term/vendor-dependency
     type: relates_to
     props:
       role: "shared-meaning"
@@ -23880,6 +23947,9 @@ edges:
   - from: bss:subdomain/product-economics-profit-participation
     to: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
     type: documented_by
+  - from: bss:subdomain/product-economics-profit-participation
+    to: bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
+    type: documented_by
   - from: bss:capability/profit-participation-calculation
     to: bss:contract/profit-participation-calculation
     type: documented_by
@@ -24078,6 +24148,21 @@ edges:
     props:
       role: "shared-meaning"
   - from: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    to: mgmt:term/profit-participation-rules
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
+    to: bss:term/calculated-allocation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
+    to: tech:term/profit-share-technical-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
     to: mgmt:term/profit-participation-rules
     type: relates_to
     props:
@@ -24581,12 +24666,12 @@ edges:
     props:
       basis: "bss:catalog/contract/vendor-security-requirements-guidance; bss:catalog/contract/vendor-selection-guidance"
       note: "Stage 3 before stage 4; whether the check must come before the choice is open, so not requires."
-  - from: bss:capability/vendor-security-requirements-guidance
+  - from: bss:capability/vendor-security-requirements
     to: pt:capability/team-vendor-management
     type: precedes
     props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
-      note: "Stage 3 before stage 4, the team's choice of partner."
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement; pt:journey/product-purchase-to-payment); BOARD-ANSWERS C-27"
+      note: "The check before the team's choice; the result is advice, so not requires. Stage 3 before stage 4, the team's choice of partner. Re-pointed from vendor-security-requirements-guidance (second confirmation cycle, 10 December 2026)."
   - from: bss:capability/recruiting-partner-search
     to: bss:capability/vendor-selection-guidance
     type: precedes
@@ -25061,24 +25146,30 @@ edges:
     props:
       basis: "Business Support context map, section 1"
       note: "Unresolved collective issues 'need consensus facilitation, then escalation'; not triggers, because facilitation waits for the team's request. The journey's stage numbers run the other way (stage 4 and stage 1)."
+  - from: bss:journey/profit-participation-calculation
+    to: mgmt:capability/calculated-allocation-confirmation
+    type: uses
+    props:
+      stage: 4
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018)"
+  - from: bss:capability/profit-participation-calculation
+    to: mgmt:capability/calculated-allocation-confirmation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018); bss:catalog/contract/profit-participation-calculation, precondition 5"
+      note: "Issue runs only after Accounting & financial reporting has confirmed the returned allocation against the books."
   - from: bss:capability/consensus-facilitation
     to: bss:capability/escalation-to-management-team
     type: precedes
     props:
-      basis: "Business Support domain map, Decisions from review, 5 December 2026; bss:catalog/contract/escalation-to-management-team precondition 3"
-      note: "For a hiring decision, consensus facilitation comes before escalation; not requires, since other matters are open and facilitation of the team's own disagreement is parked."
+      basis: "Business Support domain map, Decisions from review, 5 December 2026; bss:catalog/contract/escalation-to-management-team precondition 3; ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7); open-register-2 FINAL-SET pt2-039"
+      note: "Direct discussion and consensus facilitation come before escalation on every matter (Strategy & Governance 7); the team's own disagreement is facilitated by a Coaching & Advice member not party to it (Coaching & Advice 6). Not requires: an emergency referral, which this capability also makes, does not wait for facilitation."
   - from: bss:capability/escalation-to-management-team
     to: mgmt:capability/escalated-deadlock-resolution
     type: precedes
     props:
       basis: "Management domain map, Governance, 'resolving escalated deadlocks'; bss:catalog/contract/escalation-to-management-team guarantees 1 and 8"
       note: "The issue is taken to Governance, where the resolution sits (stage 3 before stage 6)."
-  - from: bss:capability/consensus-facilitation
-    to: pt:capability/deadlock-escalation
-    type: precedes
-    props:
-      basis: "Management domain map, Decisions from review, 5 December 2026"
-      note: "For a hiring decision, facilitation is tried before escalation; for other matters whether it must come first is open, so not requires."
   - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
     to: bss:term/steps-already-taken
     type: relates_to
@@ -25424,7 +25515,19 @@ edges:
     type: precedes
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Search and comparison at stage 2 before the provider's check at stage 3."
+      note: "Search and comparison at stage 2 before the explanation of the check at stage 3."
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:capability/vendor-security-requirements
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/external-training-programme-adoption, stage 2 before 3; bss:journey/external-programme-adoption, stage 1 before 2); ROUND-3-OUTCOME.md (Q-067); BOARD-ANSWERS C-31"
+      note: "A judgment that no provider fits needs no check (Q-101), so this is not requires."
+  - from: bss:capability/recruiting-partner-search
+    to: bss:capability/vendor-security-requirements
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement, bss:journey/recruiting-partner-sourcing-advice); ROUND-3-OUTCOME.md (Q-067); BOARD-ANSWERS C-31"
+      note: "Stage 2 before stage 3. The partners to check come from the search, but a team may name a vendor itself, so this is not `requires`."
   - from: bss:capability/external-training-programme-sourcing
     to: bss:capability/role-and-pay-framework-alignment
     type: parallel_with
@@ -26270,12 +26373,6 @@ edges:
     props:
       basis: "bss:journey/personal-data-breach-notification stages 2 to 4; graph relations of both capabilities"
       note: "Notices are prepared after the Privacy officer's decision and approved here when the breach is part of a declared emergency; not requires, since the approval also covers messages that are not breach notices."
-  - from: bss:capability/breach-notification
-    to: pt:capability/support-request-handling
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach, stages 2 and 3); pt:catalog/contract/support-request-handling, Related capabilities"
-      note: "Stage 2 (assessment of notification duties) comes before stage 3 (notification of customers whose data it is). Mere order: no recorded hand-over makes a precondition of Support request handling rest on Breach notification's output, so requires is not reported."
   - from: bss:capability/legal-hold-requests
     to: bss:capability/legal-hold-handling
     type: triggers
@@ -27675,12 +27772,12 @@ edges:
     to: bss:capability/consensus-decision-making
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:capability/responsibility-allocation
     to: bss:capability/consensus-decision-making
     type: requires
     props:
-      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4 and 5, every allocation is agreed by the team's consensus); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md"
       note: A new or transferred member's first responsibilities are allocated by the team's consensus.
   - from: bss:capability/tmlu-negotiation
     to: bss:subdomain/consensus-facilitation-escalation-support

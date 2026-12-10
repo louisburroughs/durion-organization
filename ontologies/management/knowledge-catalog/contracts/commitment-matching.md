@@ -31,7 +31,7 @@ Promises the Management Team that planned work is matched to a member only when 
 | --- | --- | --- | --- | --- |
 | The planned work | The drafted, revised or current plan of the team's work, including the departing or absent member's open commitments to replan | Project management (`mgmt:capability/team-work-planning`, outputs "The draft or revised plan" and "The team's current work plan"); Management Team work coordinator | yes; held in Project management | always. Open: whether the draft or only the approved plan is matched (entry, open question 4) |
 | The allocation of responsibilities | Which member holds which responsibility, after any reallocation | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`, output "The allocation of responsibilities"), same domain; Management Team responsibilities steward | yes; held in Responsibilities & TMLUs | always |
-| Members' commitments | What each member has committed to. Open: a TMLU for Management Team members is not ratified (entry, open question 1) | Open (Responsibilities & TMLUs) | yes | Open |
+| Members' commitments | What each member has committed to. Management Team members have TMLUs (Coaching & Advice 13; Q-001); whether the facts are read from Member TMLU record keeping is open (entry, open question 1) | Open (Responsibilities & TMLUs) | yes | Open |
 | That a member is not available | That a member has left, is absent or is on leave, and when; never the reason | Responsibilities & TMLUs (departure handover; deputy cover), same domain. Open for leave: no context-map row carries the notice from Payroll & benefits (entry, open question 7) | yes | when a member is not available |
 | The member's confirmation | That the member confirms taking on the matched work. It is the only approval of the match (steward survey decision, Team Management 3) | The member; the graph has no role for a member as such, so the work coordinator records it | yes | always, before a match stands (graph mode reason, candidate) |
 
@@ -73,11 +73,12 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | Whether matching comes before or after the plan is approved has to be known | `mgmt.undecided.matching-and-plan-approval-order` (new) | Nothing is matched on the caller's assumption about the order | Stops and raises the open question (entry, open question 4) |
 | A match would leave a member overcommitted and a measure is needed | `mgmt.undecided.overcommitment-measure` (existing) | No member is reported as overcommitted | Stops and raises the open question (entry, open question 5) |
 | A member declines a proposed match and the disagreement is to be settled | `mgmt.undecided.declined-commitment-match` (new) | The match does not stand | Stops and raises the open question (entry, open question 6) |
-| Members' commitments are to be read from their TMLUs | `mgmt.undecided.management-tmlu-not-ratified` (existing; worded for onboarding, would need widening) | No TMLU is read | Stops and raises the open question (Management domain map, open question 2) |
+
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
 
 ## Rules enforced
 
-- No policy or invariant in a catalog governs this capability. Precondition 3 and guarantees 1 and 2 rest on the graph's mode and mode reason, candidates, and on the steward survey decision (Team Management 3). Guarantee 3 rests on the journey, the departure handover contract and the steward survey decision (Team Management 5). Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs, and on the non-ratification of the TMLU for Management Team members (domain map, open question 2).
+- No policy or invariant in a catalog governs this capability. Precondition 3 and guarantees 1 and 2 rest on the graph's mode and mode reason, candidates, and on the steward survey decision (Team Management 3). Guarantee 3 rests on the journey, the departure handover contract and the steward survey decision (Team Management 5). Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs.
 
 ## Related capabilities
 
@@ -102,7 +103,7 @@ No edge to Member departure handover: its open commitments reach this capability
 
 ## Open questions
 
-1. Where members' commitments are read from while a TMLU for Management Team members is not ratified (entry, open question 1).
+1. Where members' commitments are read from (entry, open question 1). Management Team members now have TMLUs (Coaching & Advice 13; Q-001), and [Member TMLU record keeping](member-tmlu-record-keeping.md) gives the commitment facts (capacity and availability) for a commitment match (open register mgmt2-064); whether this capability reads them there is not yet recorded as an input.
 2. *Settled (steward survey decision, Team Management 3):* nobody besides the member approves a match.
 3. *Settled (steward survey decision, Team Management 5):* unmatched work goes back to Responsibility allocation, then to Membership & hiring.
 4. Whether matching comes before or after the plan is approved (entry, open question 4).

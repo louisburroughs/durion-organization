@@ -16,26 +16,27 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
 ---
 
 # Team usage reporting: capability contract
 
-Promises each Product Team a usage report, drawn from its recorded service usage, that it can read beside its own budget and P&L; and promises every team that a usage report is never a basis for charging and carries no coaching or TMLU content. In the journey *Reviewing team capacity against demand* (`bss:journey/capacity-and-staffing-review`, stage 1) it promises that the reports issued are to hand for the comparison of demand with capacity.
+Promises every team (each Product Team, the Technical Team, the Management Team and the Business Support Team itself) a usage report, drawn from its recorded service usage, that it can read beside its own budget and P&L, and that every team may read (Team Management other 17); and promises every team that a usage report is never a basis for charging, counts usage per team and per service only with no named individuals, and carries no coaching or TMLU content. In the journey *Reviewing team capacity against demand* (`bss:journey/capacity-and-staffing-review`, stage 1) it promises that the reports issued are to hand for the comparison of demand with capacity.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Recorded service usage | What a team has requested and used of Business Support's services (context map: "Requests are recorded as usage") | Service usage & demand reporting (Service usage recording); Service request coordinator supplies "the recorded requests behind each report" (graph) | no. Open: whether a usage record names the person who asked (entry, Personal data) | always |
+| Recorded service usage | What a team has requested and used of Business Support's services (context map: "Requests are recorded as usage") | Service usage & demand reporting (Service usage recording); Service request coordinator supplies "the recorded requests behind each report" (graph) | no: a usage record and a usage report keep only the team and the service and name no individual; the requester's name and the request as the team worded it are never copied into them (Team Management other 17; Q-110) | always |
 | The reporting period | The period a usage report covers | Open: no reporting period is defined (entry, open question 3) | no | always |
-| A team's wish to read its usage report | That a role of the team the report is about asks for it. An input fact, not a request Business Support approves | Team finance steward (`pt:role/team-finance-steward`), Team budget & P&L, Product Team | no | when a report is read |
+| A wish to read a usage report | That a role of any team asks for a team's usage report, its own or another team's (Team Management other 17). An input fact, not a request Business Support approves | Team finance steward (`pt:role/team-finance-steward`), Team budget & P&L, Product Team; the roles of the other teams are not named (open question 1) | no | when a report is read |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The usage report | What one team requested and used of Business Support's services in a reporting period, as information and never as a charge | Team budget & P&L, Product Team (context-map row "usage reports"; cross-domain contract below) | no |
-| The usage reports issued | The same reports, to hand for the comparison of demand with capacity | Service demand analyst, Service usage & demand reporting (journey stage 1). Open: Project management in Team Management, where no context-map row reaches (open question 1) | no |
+| The usage report | What one team requested and used of Business Support's services in a reporting period, counted per team and per service, as information and never as a charge | Every team (Team Management other 17): Team budget & P&L, Product Team (context-map row "usage reports"; cross-domain contract below); Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team (context-map rows drawn, receiving subdomain confirmed: C-11 item 5, Q-081; no cross-domain contract yet, open question 2) | no |
+| The usage reports issued | The same reports, to hand for the comparison of demand with capacity | Service demand analyst, Service usage & demand reporting (journey stage 1). Open: Project management in Team Management, where no context-map row reaches (open question 2) | no |
 
 ## Preconditions
 
@@ -45,11 +46,13 @@ Promises each Product Team a usage report, drawn from its recorded service usage
 ## Guarantees
 
 1. A usage report shows what the team requested and used of Business Support's services and rests on the recorded service usage only ("A team's usage report is drawn from its recorded service usage").
-2. An issued usage report is available to the team it is about, to read beside its own budget and P&L; reading it asks the team to approve nothing ("The usage report reaches the team it is about"; both context maps, row "usage reports").
+2. An issued usage report is available to the team it is about, to read beside its own budget and P&L, and to every other team; reading it asks nobody to approve anything ("The usage report reaches the team it is about", "Every team may read every team's usage report"; both context maps, row "usage reports"; Team Management other 17).
 3. A usage report is never provided as a basis for charging a team, and no team is charged for its use of Business Support services ("A usage report is never a basis for charging a team").
 4. A usage report carries no content of any coaching and no content of any TMLU ("Coaching and TMLU content does not appear in a usage report"; context map, design principle 3).
 5. The usage reports issued are to hand for the Service demand analyst beside the demand view when Business Support compares demand with its capacity ("Usage reports are to hand when Business Support compares demand with its capacity"; journey stage 1).
 6. A usage report never decides how a gap between demand and capacity is closed; that remains the team's decision by consensus (same scenario; journey stage 3).
+7. Every team receives a usage report: each Product Team, the Technical Team, the Management Team and the Business Support Team itself ("Every team receives a usage report"; Team Management other 17).
+8. A usage report counts usage per team and per service only and names no individual, so it holds no personal data; the requester's name and the request as the team worded it are never copied into it ("A usage report counts per team and per service and names no one"; Team Management other 17; confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
 
 ## Error behaviour
 
@@ -59,9 +62,9 @@ Promises each Product Team a usage report, drawn from its recorded service usage
 | A usage report is asked for and none has been issued for that team and reporting period | `bss.not-found.usage-report-not-issued` | Nothing is returned in its place | Ask again once the report has been issued |
 | A usage report is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The report is not provided for that purpose; no team is charged (guarantee 3) | Nothing; teams are not charged for Business Support's services |
 | A report is to be issued and no reporting period is defined | `bss.undecided.usage-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
-| The use of a confidential service is to be shown in a usage report | `bss.undecided.confidential-service-use-in-usage-report` | No coaching or TMLU content is shown (guarantee 4); how the use itself is shown is open | Stops and raises the open question (entry, open question 6) |
-| A team's usage report is asked for by someone outside that team and outside the Service demand analyst role | `bss.undecided.usage-report-readers` | The report stays available to the team it is about (guarantee 2) | Stops and raises the open question (entry, open question 1) |
-| A usage report is to be issued to the Technical Team, the Management Team or the Business Support Team itself | `bss.undecided.usage-report-for-non-product-team` | Open: no context-map row carries it | Stops and raises the open question (entry, open question 2) |
+| The use of a confidential service is to be shown in a usage report | `bss.undecided.confidential-service-use-in-usage-report` | No coaching or TMLU content is shown (guarantee 4) and no individual is named (guarantee 8); whether a count per team and per service is enough to keep a confidential service's use from pointing at a person in a small team is open until the rule on small-team counts exists (Business Support's data classification, Data Management & Security 18; Q-110) | Stops and raises the open question (entry, open question 6) |
+
+Settled and no longer raised: who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are retired in `errors.md` with no replacement (Confirmation 16; for the readers code, also Q-110, 10 December 2026).
 
 ## Rules enforced
 
@@ -89,9 +92,9 @@ No edge to Team capacity planning is reported: its contract takes the view of ex
 
 ## Open questions
 
-1. Who besides the team a report is about may read it, and whether usage reports reach Project management in Team Management for the capacity review: no context-map row, so no cross-domain contract and no agreed message (entry, open questions 1 and 2). Guarantee 5 names only the Service demand analyst.
-2. Usage reports for the Technical Team, the Management Team and the Business Support Team itself: the domain map says "each team"; the context maps carry the row for Product Teams only.
+1. Every team may read every team's usage report (Team Management other 17); which roles of the Technical, Management and Business Support Teams read them is a role question, parked in the Management domain map's open questions, so the tool design lists only the roles already named.
+2. Every team receives a usage report (Team Management other 17). The rows to Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081, 10 December 2026); no cross-domain contract and no agreed message exist for them yet. A row to Project management for the capacity review is not drawn.
 3. The reporting period, the rule a report is generated by, and whether usage reports follow the reporting standards (entry, open questions 3 and 4).
 4. The plain-language summary AI may add: whether and how it is reviewed (entry, open question 5). No guarantee is written for it.
-5. Whether a usage record holds personal data (entry, Personal data). If it does, the Inputs and Outputs tables change and Data Management & Security must review them.
+5. Closed (Q-110, second confirmation cycle, 10 December 2026): a usage record and a usage report hold no personal data when they keep only the team and the service and name no individual, and the requester's name and the request as the team worded it are never copied into either. Still open (policy content, P): how counts of services that could point to one person in a small team are shown, which follows Business Support's data classification (Data Management & Security 18).
 6. A team with no usage in the period, and how the use of a confidential service is shown (entry, open question 6).

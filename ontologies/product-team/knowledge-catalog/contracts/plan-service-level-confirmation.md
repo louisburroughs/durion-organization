@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
 ---
 
 # Plan service level confirmation: capability contract
@@ -25,7 +26,7 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The drafted plan's service levels | What service levels a drafted plan offers | Pricing & subscriptions, through the team (`pt:capability/plan-and-subscription-design`). No context-map row (open question 1) | no | always |
+| The drafted plan's service levels | What service levels a drafted plan offers | Pricing & subscriptions, through the team (`pt:capability/plan-and-subscription-design`). Inside the Product Team, on the `requires` edge; no context-map row is drawn (FINAL-SET pt-052; open register 2, pt2-032) | no | always |
 | Reliability measurements | How reliable the product has been | Reliability monitoring (SRE) | no | when measured |
 | The team's own reliability targets | What the team has set itself | SRE (place open) | no | where there are no measurements |
 | The approval | That the role approves or declines the drafted confirmation | Site reliability engineer (*Proposal*) | no | always |
@@ -34,7 +35,7 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A plan service level confirmation, approved or declined | Whether a plan's service levels can be kept, and on what basis | Pricing & subscriptions, through the team (no context-map row yet) | no |
+| A plan service level confirmation, approved or declined | The drafted plan it refers to and, for each service level the plan offers: the level; whether SRE confirms it can be met; its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured); approved or declined by the Site reliability engineer; and the date (open register 2, pt2-032) | Pricing & subscriptions, through the team, on the `requires` edge from `plan-and-subscription-design`; no context-map row (FINAL-SET pt-052; pt2-032) | no |
 
 ## Preconditions
 
@@ -47,6 +48,7 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 2. Where there are no measurements, the confirmation states that it rests on the team's recorded targets; with neither, nothing is confirmed (scenarios in precondition 1; open register, pt-052).
 3. A drafted confirmation is not a confirmation until approved; a declined one leaves the plan not the product's plan (scenarios "A drafted confirmation that is not approved is not a confirmation", "A declined confirmation does not stand").
 4. Reliability monitoring confirms nothing (scenario "Reliability monitoring confirms nothing").
+5. A confirmation records the drafted plan, and for each service level the level, whether it can be met and its basis, with the approval or decline and the date (scenario "A confirmation records each service level with its basis"; open register 2, pt2-032).
 
 ## Error behaviour
 
@@ -75,6 +77,6 @@ Graph edge decided in the open register (pt-052): `pt:capability/plan-and-subscr
 
 ## Open questions
 
-1. **How the confirmation reaches Pricing & subscriptions** (no context-map row). Needs agreement from `pt-go-to-market`.
-2. **What a confirmation holds.**
+1. **How the confirmation reaches Pricing & subscriptions.** *Decided 10 December 2026 (open register 2, pt2-032, as FINAL-SET pt-052 settled):* on the `requires` edge from `pt:capability/plan-and-subscription-design`; no context-map row is drawn. The stale context-map row "SRE -> Pricing & subscriptions" is for the cartographer to remove.
+2. **What a confirmation holds.** *Decided 10 December 2026 (open register 2, pt2-032):* the drafted plan it refers to and, for each service level the plan offers, the level, whether SRE confirms it can be met, its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured), approved or declined by the Site reliability engineer, and the date (output row).
 3. **Roles and mode** are Proposals.

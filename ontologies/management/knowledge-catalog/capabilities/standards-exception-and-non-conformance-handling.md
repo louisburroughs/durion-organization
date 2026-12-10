@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
 ---
 
 # Standards exception and non-conformance handling
@@ -48,6 +49,7 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 
 - For a request: Standards has decided it after the Technical Team's advice, and the team is told the decision.
 - For a shortfall: Standards has decided what follows, after the Technical Team's advice.
+- For a granted exception: the review at its lapse has been recorded, and the exception has ended, been renewed, or been turned into a change to the standard (open register 2, mgmt2-054).
 
 ## Exceptions
 
@@ -59,7 +61,14 @@ Settled by Shared Operations 3 (decisions-steward-survey.md):
 - A certification finding: it goes to Compliance.
 - A failed packaged ontology check or a stale catalog entry is a finding the Product Team weighs, and the team sets whether it blocks its own pipeline; it is a non-conformance here only where an approved standard requires the check (Technical decisions, Knowledge Engineering 2).
 
+Settled by open register 2, mgmt2-054 (10 December 2026):
+
+- No exception is open-ended. Every exception granted here records its conditions (or "none beyond the stated scope"), an end date, and a review at lapse.
+- At lapse the exception ends unless it is renewed, or the review turns it into a change to the standard. Enterprise risk's risk entry for the exception is closed or reassessed with it.
+
 Open:
+
+- The maximum length of an exception and the review interval: policy content, not decided (mgmt2-054).
 
 - The request comes from the Business Support or Technical Team: the domain map says "a team"; the context map carries requests from Product Teams only.
 
@@ -88,8 +97,8 @@ No catalog rule yet. Recorded, not yet as catalog entries:
 
 1. **What follows an uncorrected shortfall.** Decided (Shared Operations 3): the team asks for an exception, the risk is entered in the enterprise risk register and the standard applies meanwhile; there is no gate and no escalation.
 2. **Exceptions to a security policy or a legal obligation.** Decided (Shared Operations 3): a security-policy shortfall is an exception request to Business Support's Security policy & risk; a legal obligation cannot be excepted. Still open: no context-map row carries such a request from Standards (or from the team) to Security policy & risk.
-3. **Register of exceptions.** Decided (9 December 2026, mgmt-068): no new capability. The exceptions register is the record kept by this capability (each decision, granted or declined, with its reasons: Shared Operations 1), and Enterprise risk's register holds only the risk entry each exception creates. Still open: whether an exception has conditions or an end date, and a review when one lapses (journey gap); not recorded.
-4. **Risk to Enterprise risk.** Decided (Shared Operations 3): the risk is entered in the enterprise risk register. Still open: no context-map row carries it from Standards to Enterprise risk.
+3. **Register of exceptions.** Decided (9 December 2026, mgmt-068): no new capability. The exceptions register is the record kept by this capability (each decision, granted or declined, with its reasons: Shared Operations 1), and Enterprise risk's register holds only the risk entry each exception creates. Decided (10 December 2026, mgmt2-054): every exception records its conditions (or "none beyond the stated scope"), an end date and a review at lapse; at lapse it ends unless renewed, or the review turns it into a change to the standard; Enterprise risk's risk entry is closed or reassessed with it; no exception is open-ended. Still open: the maximum length and the review interval, which are policy content (`mgmt.undecided.exception-register-and-review`, narrowed to those two points).
+4. **Risk to Enterprise risk.** Decided (Shared Operations 3): the risk is entered in the enterprise risk register, on the context-map row Standards to Enterprise risk ("Risk of an accepted exception or an open shortfall"). `mgmt.undecided.exception-risk-link-not-agreed` is retired (The Board, C-07, 10 December 2026). Still open: no cross-domain contract realizes the row, so no event carries it.
 5. Checks are offered, not forced into pipelines (Shared Operations 3). No context-map row carries shortfall reports from the Technical Team's checks or from Compliance's control testing to Standards.
 6. Requests from the Business Support and Technical Teams have no context-map row.
 7. **Certification findings.** Decided (Shared Operations 3): they go to Compliance. The edge from Certification and external audits to this capability is no longer supported.

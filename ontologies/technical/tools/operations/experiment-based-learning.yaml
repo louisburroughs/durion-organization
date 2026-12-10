@@ -115,8 +115,9 @@ operations:
       - "tech.not-ready.learning-experiment-not-chosen-by-mentor"
       - "tech.not-found.experiment-not-found"
       - "tech.not-ready.experiment-sandbox-not-ready"
+      - "tech.not-ready.researcher-has-not-agreed-to-host"
       - "tech.not-ready.member-has-not-agreed-to-join-experiment"
-      - "tech.undecided.sandbox-access-for-a-person"
+      - "tech.not-ready.lab-access-not-granted"
       - "tech.declined.outside-experiment-based-learning"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/experiment-based-learning/record-learning-experiment"
@@ -126,7 +127,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The researcher agrees to host (Talent Development 8); the member's own agreement is needed (tech-061, FINAL-SET.md; the code `tech.not-ready.member-has-not-agreed-to-join-experiment` is to be defined). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary."
+    open_note: "The researcher agrees to host (Talent Development 8); the member's own agreement is needed (tech-061, FINAL-SET.md; the code `tech.not-ready.member-has-not-agreed-to-join-experiment` is to be defined). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary. Access to the sandbox is requested through Sandbox provisioning and granted in Identity & access management (Talent Development other 14; CONFIRMATIONS.md point 16); until granted the operation stops on `tech.not-ready.lab-access-not-granted`."
 
   - id: "tech:operation/experiment-based-learning/record-evidence-of-growth"
     purpose: "Record the Mentor's evidence of the member's growth from the work on a learning experiment, for the check of progress against the plan."

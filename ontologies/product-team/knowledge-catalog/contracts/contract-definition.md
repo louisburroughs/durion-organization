@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Contract definition: capability contract
@@ -30,7 +32,7 @@ Promises the team, and Product engineering in particular, that every capability 
 | The approved rules to enforce | The approved catalog entries (rules, scenarios) for a capability or a link | Catalog stewardship & change control (row "rules to enforce"); Catalog steward (graph contributing role) | no | always |
 | That approved meaning has changed | The catalog entries changed, and the impact report | Catalog change control and Change impact tracing (`pt:capability/change-impact-tracing`) | no | when an existing contract is maintained |
 | The context-map link | The row a cross-domain contract realizes, as both maps state it | The team's context map (and the other team's, when the link crosses teams) | no | for a cross-domain contract |
-| The contract template | The form a contract follows | Specification & contract methods (Technical Team). Open: the row lands in Catalog stewardship & change control, and whether the template binds is open (open questions 1 and 2) | no | open |
+| The contract template | The form a contract follows | Specification & contract methods (Technical Team). An optional input the team fits to its own choices; it binds only once approved as a standard in Standards (Product Development 3; open question 1). Open: the row lands in Catalog stewardship & change control (open question 2) | no | when the team adopts it |
 | The approval or decline | That the Contract and tool curator approves or declines a drafted contract | Contract and tool curator | no | always, before a contract stands |
 
 ## Outputs
@@ -68,7 +70,6 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | A contract is looked for and none exists | `pt.not-found.contract-not-found` | Nothing is changed | Check which capability or link is meant, or have one drafted |
 | A contract is to state a rule the catalog does not hold | `pt.not-permitted.contract-adds-no-rule` | No rule is added (guarantee 1) | Take the rule to the catalog first |
 | A cross-domain contract is asked for a hand-over no context-map row carries | `pt.undecided.cross-domain-link-not-in-context-map` | None is written (guarantee 5) | Stop and raise the open question with the owners of the maps |
-| Whether the Technical Team's template must be followed is needed | `pt.undecided.contract-template-binding` | Nothing is required on the template's own authority | Stop and raise the open question (open question 1) |
 | A contract change is incompatible with what Product engineering has built | `pt.undecided.incompatible-contract-change` | The change stands as approved; nothing else is assumed | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
@@ -98,7 +99,7 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 
 ## Open questions
 
-1. Whether the Technical Team's contract template binds the team (entry, open question 1).
+1. *Decided* (Product Development 3, confirmed as settling this question on 10 December 2026, point 16): the Technical Team's contract template is an optional input the team fits to its own choices; it binds only once approved as a standard in Standards. Nothing is required on the template's own authority. `pt.undecided.contract-template-binding` is no longer raised.
 2. The template's route: graph to this capability, context-map row to Catalog stewardship & change control (entry, open question 2).
 3. What follows an incompatible contract change (entry, open question 3).
 4. Whether a contract binding another domain needs more than the curator's approval (entry, open question 4).

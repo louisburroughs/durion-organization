@@ -59,7 +59,7 @@ operations:
         from: "mgmt:subdomain/project-management"
         personal_data: true
         required: always
-        note: "From the work plan. The member's TMLU is not ratified (contract open question 7)."
+        note: "From the work plan. Management Team members have TMLUs (Q-001); whether the member's TMLU record is read too is open (contract open question 7)."
       - fact: "What the member knows that the responsibilities need, documented or passed on in person"
         from: "open"
         personal_data: true
@@ -76,7 +76,6 @@ operations:
       - "mgmt.not-ready.allocation-of-responsibilities-missing"
       - "mgmt.undecided.long-absence-not-defined"
       - "mgmt.undecided.team-notification-of-departure"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/member-departure-handover/propose-handover-inventory"
     callers:
       roles:
@@ -135,12 +134,11 @@ operations:
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.handover-not-confirmed"
       - "mgmt.not-found.departure-handover-not-started"
       - "mgmt.not-permitted.employment-leave-or-access-outside-handover"
-      - "mgmt.undecided.access-and-shared-secrets-in-handover"
     permission: "mgmt:permission/member-departure-handover/record-handover"
     callers:
       roles:
@@ -148,7 +146,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the report of access nobody else holds to Workplace technology & support (needs agreement from mgmt-shared-operations); a shared secret the member can still hand over and the order against access removal; who confirms."
+    open_note: "Contract open questions 2 and 6: the report of access nobody else holds now has a context-map row to Workplace technology & support (Team Management 5) but no cross-domain contract or event; who confirms. Settled (Conflict 2; Shared Operations 14; second open register, Confirmation 16): the handover is planned before the departure takes effect and does not delay access revocation; a sole-held secret goes to break-glass custody (contract guarantee 9); mgmt.undecided.access-and-shared-secrets-in-handover removed."
 
   - id: "mgmt:operation/member-departure-handover/read-handover"
     purpose: "Read where a member's handover stands: what is listed, which responsibilities are held or covered, which are gaps."
@@ -196,5 +194,5 @@ open_questions:
   - "No event is written: what passes to Membership & hiring and Project management stays inside the Team Management domain, and no context-map row or cross-domain contract carries anything between Responsibilities & TMLUs and another domain, including the report of access nobody else holds to Workplace technology & support that the steward survey decision (Team Management 5) requires."
   - "No operation tells Business Support's Identity & access management about a shared secret the member can still hand over: what the handover does there is open (contract open question 3)."
   - "No operation hands responsibilities back on the return from a long absence: no capability names the return (contract open question 5)."
-  - "Two existing codes are reused with a wider meaning than errors.md gives them: mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified."
+  - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026)."
   - "The handover inventory is personal data about a member; no review of the personal-data flags by Data Management & Security has been done."

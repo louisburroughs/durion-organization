@@ -38,7 +38,8 @@ operations:
       credit or refund; that is the team's, in Customer success & accounts. It never issues
       one or records one in the books; that is Revenue collection & billing operations. For
       what the contract obliges, use Contract obligation advice. Where there are no product
-      results, or the effect on profit participation is asked for, stop and raise the question.
+      results, give partial advice naming the missing inputs; where the effect on profit
+      participation is asked for, stop and raise the question.
     inputs:
       - fact: "Request for advice: that a team asks for advice on the financial effect of a service credit or refund"
         from: "pt:subdomain/customer-success-accounts"
@@ -53,8 +54,8 @@ operations:
       - fact: "Product results: the product's actual figures"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
-        required: always
-        note: "When none exist, the operation stops with the undecided error."
+        required: conditional
+        note: "Used when the team has them. Without them, partial advice on the effect of the credit or refund itself on the team's revenue and budget goes out, naming the missing inputs (contract guarantee 8; second confirmation cycle, Q-090)."
       - fact: "The team pricing limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -78,16 +79,14 @@ operations:
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.credit-or-refund-not-stated"
-      - "bss.undecided.no-product-results-baseline"
       - "bss.declined.financial-effect-advice-decides-nothing"
       - "bss.not-permitted.credit-or-refund-issued-through-central-billing"
       - "bss.declined.contract-obligation-advised-in-contract-support"
       - "bss.undecided.delegated-limit-values"
-      - "bss.undecided.credit-or-refund-outside-pricing-limit"
       - "bss.undecided.credit-and-refund-effect-on-profit-participation"
     permission: "bss:permission/credit-and-refund-advice/issue-financial-effect-advice"
     callers:
@@ -101,7 +100,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the advice given on the financial effect was sound; never the team's credit, refund or decision."
     open: true
-    open_note: "Contract open questions 2 and 3: whether the review comes before or after the team receives the advice, and how a credit or refund enters profit participation, are not decided. What it supplies to the team's budget tracking is decided: nothing (survey decision, Product Team Finance 10)."
+    open_note: "Contract open questions 2 and 3: whether the review comes before or after the team receives the advice, and how a credit or refund enters profit participation, are not decided. Decided: what it supplies to the team's budget tracking is nothing (survey decision, Product Team Finance 10); without product results partial advice goes out (Q-090); above the team pricing limit the advice states the effect and that it is above the limit, and the team's request goes to Governance, never from here (Q-093; Go-to-Market 7). Second confirmation cycle, 10 December 2026."
 
   - id: "bss:operation/credit-and-refund-advice/read-financial-effect-advice"
     purpose: "Read the advice given on the financial effect of a service credit or refund."
@@ -186,6 +185,7 @@ open_questions:
   - "No operation or event passes anything to Team budget & P&L for the team's budget tracking, and none is needed: the capability leaves stage 2 of pt:journey/budget-tracking-and-variance, and an issued credit or refund reaches the team from the books (survey decision, Product Team Finance 10)."
   - "The mode's rule puts a review after the effect on the one command. It must not be built as a step the team waits on. Whether the advice should instead be reviewed before the team receives it is for the steward (contract open question 2)."
   - "No operation corrects advice that the review finds wrong: no source says what follows."
+  - "No operation or event sends a credit or refund above the team pricing limit to Governance: the request goes from the team's Service credit and refund decisions to `mgmt:capability/above-limit-price-decision` (Q-093), not from this advice."
   - "The effect shown in product results and contributed to the profit participation calculation stays inside the Financial Advisory domain, so no event is designed; how it is passed is open (contract open question 3)."
   - "Facts from the team are marked personal data because a request may name a customer who is a person; to be reviewed by Data Management & Security. If only the amount and the product are needed, the flags change."
   - "Other journeys use this capability (a service credit or refund from request to issue, a contract obligation question, a product's ending); those uses are outside this design."

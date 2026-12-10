@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-054)
 ---
 
 # Product Team innovation intake: capability contract
@@ -39,6 +41,9 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 | Whether the innovation is recorded as Durion intellectual property | Open: when a local innovation needs recording is not decided (entry, open question 10) | Open: Intellectual property support (Business Support Team); no context-map row carries it to the Technical Team | no | Open |
 | An early view of how far the innovation could be generalized | A person's first judgement of how general the innovation could become | Innovation generalizer (`tech:role/innovation-generalizer`), contributing role in the graph | no | when the Innovation generalizer gives one |
 | The outcome of generalization and validation | That the innovation was generalized and validated, or not, with the result | Innovation generalization (`tech:capability/innovation-generalization`), Generalization & validation | no | for the reply to the origin team |
+| The experiment's findings | What an experiment on the received innovation showed, as confirmed by the Technology researcher | Practical experimentation, same subdomain (`tech:journey/innovation-intake-and-experiment`, stage 6; open register 2, tech2-044) | no | for the findings to be sent to the origin team |
+| The meaning query | The Innovation generalizer's question to the origin team about what its innovation means, before a draft generalization is approved | Innovation generalizer (`tech:role/innovation-generalizer`), Innovation generalization (open register 2, tech2-044) | no | when the Innovation generalizer asks one |
+| The origin team's advice on meaning | The origin team's answer to the meaning query; advice only | Local innovation (`pt:subdomain/local-innovation`). Who answers for the team is a role question (`pt:role/innovation-liaison` is a candidate only) | no | when the origin team answers |
 
 ## Outputs
 
@@ -48,6 +53,9 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 | A candidate topic for the research agenda | That a received innovation is available to be chosen for investigation | Research agenda setting, same subdomain (`tech:journey/research-agenda-cycle`, stage 1) | no |
 | The early view of generalization | How far the received innovation could be generalized, as first judged | Generalization & validation (`tech:subdomain/generalization-validation`), same domain | no |
 | The outcome and credit back | The outcome of generalization and validation of the innovation, and the credit back to Local innovation | Local innovation (`pt:subdomain/local-innovation`), the origin team's side; row from Generalization & validation to Local innovation (open register, tech-079 and pt-075) | no |
+| The experiment's findings | What an experiment on the innovation showed, sent to the origin team | Local innovation (`pt:subdomain/local-innovation`), on the same row from Generalization & validation to Local innovation (open register 2, tech2-044) | no |
+| The meaning query | The Innovation generalizer's question about the meaning of the innovation | Local innovation (`pt:subdomain/local-innovation`), on the same row (open register 2, tech2-044) | no |
+| The origin team's advice on meaning | The answer, recorded as advice | Innovation generalization (`tech:capability/innovation-generalization`), same domain | no |
 | Promising results | What the investigation showed, where it holds up | Generalization & validation (context-map link "promising results", same domain). Open: whether intake or Practical experimentation records them (entry, open question 1) | no |
 
 ## Preconditions
@@ -67,8 +75,10 @@ Promises a Product Team that an innovation it shares is recorded as received wit
 7. A post-incident finding is not received as an innovation: it is not recorded here and goes to Incident practice guidance ("A post-incident finding is not received through intake"; steward survey decision, Delivery Practices & Tooling 3).
 
 8. The origin team is sent the outcome of generalization and validation and the credit back to Local innovation, by this capability and by no other ("The origin team is told the outcome and given credit"; open register, tech-079 and pt-075). The reply is a report: it asks the team for no approval and changes nothing in its product.
+9. The origin team is sent an experiment's findings on the received innovation, once the Technology researcher has confirmed them, by this capability and on the same row ("The origin team is sent an experiment's findings"; open register 2, tech2-044, stage 6 of `tech:journey/innovation-intake-and-experiment`). It is a report and asks the team for no approval.
+10. A meaning query from the Innovation generalizer reaches the origin team through this capability, and the origin team's answer is recorded as advice and passed to Innovation generalization; the approval of a draft does not wait for it, and "The origin team's advice does not bind it to adopt the generalized result (FINAL-SET pt-076: an offer, not an obligation)" ("The origin team's answer on meaning is advice"; open register 2, tech2-044).
 
-Not promised, because nothing recorded supports it: a reply with the findings of an experiment (entry, open question 2); that a received innovation is investigated, or when (ranking on the research agenda is undecided; entry, open question 12); that reusable knowledge other than an innovation is taken in (entry, open question 3); any assignment or recording of intellectual property (entry, Exceptions and open question 10).
+Not promised, because nothing recorded supports it: how long experiment records are kept (policy content; stage 6 gap of `tech:journey/innovation-intake-and-experiment`); that a received innovation is investigated, or when (ranking on the research agenda is undecided; entry, open question 12); that reusable knowledge other than an innovation is taken in (entry, open question 3); any assignment or recording of intellectual property (entry, Exceptions and open question 10).
 
 ## Error behaviour
 
@@ -85,6 +95,7 @@ Every code is new and is reported in the run notes for `errors.md`.
 | What is shared holds customer data or personal data, or an experiment would need data from the product | `tech.undecided.innovation-material-data-rules-not-stated` | Nothing of that data is taken in | Stops and raises the open question (entry, open question 6) |
 | The investigation needs the origin team and the team no longer exists after its product's retirement | `tech.undecided.origin-team-after-retirement-not-defined` | The record of the received innovation stands; guarantees 3 to 5 still hold | Stops and raises the open question (entry, open question 5) |
 | The outcome is to be reported to the origin team and generalization and validation has reported none | `tech.not-ready.innovation-outcome-not-reported` (new) | Nothing is sent to the origin team (guarantee 8) | Waits for Innovation generalization to report the outcome |
+| An experiment's findings are to be sent to the origin team and the Technology researcher has not confirmed them | `tech.not-ready.experiment-findings-not-confirmed` (existing) | Nothing is sent to the origin team (guarantee 9) | Waits for the Technology researcher to confirm the findings in Practical experimentation |
 | The origin team withdraws what it shared | `tech.withdrawn.innovation-withdrawn-by-origin-team` | Open; guarantees 3 to 5 still hold | Open (entry, open question 7) |
 
 ## Rules enforced
@@ -110,12 +121,12 @@ No edge is reported to the capabilities of stages 6, 7 and 9. The journey puts t
 - Specification: [`../specifications/product-team-innovation-intake.feature`](../specifications/product-team-innovation-intake.feature)
 - Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md) (point 1); [`ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (the record of a received innovation)
 - Decisions: Technical domain map, scope decision "Production operations" and Decisions from review "Lab environments"
-- Cross-domain contracts it relies on: none exists. The row "Local innovation to Technology research & experiments, innovations discovered locally" has no cross-domain contract; Local innovation owns what is exposed, so it is the Product Team's to write (open question 1).
+- Cross-domain contracts it relies on: [`pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally`](../../../product-team/knowledge-catalog/contracts/local-innovation-to-technology-research-experiments-innovations-discovered-locally.md) (owned by Local innovation, Product Team), for the row "innovations discovered locally".
 
 ## Open questions
 
-1. No cross-domain contract carries the row "innovations discovered locally". Until one exists, the shared innovation is named here as an input fact, and this capability's tool design defines no event.
-2. Settled (open register, tech-079 and pt-075): the reply and credit back are sent by this capability, used at stage 5 of `tech:journey/innovation-generalization-and-validation`; the row from Generalization & validation to Local innovation is drawn. The code `tech.undecided.findings-reply-to-origin-team-not-defined` is no longer used here. Open: the findings of an experiment (entry, open question 2).
+1. Settled: the Product Team's cross-domain contract for the row "innovations discovered locally" now exists, and this capability's tool design consumes the event `pt:event/innovation-sharing/innovation-shared` at `record-innovation-received` (open register 2, confirmation point 23). What goes back to Local innovation (outcome and credit, findings, meaning query) has no event that a Product Team operation consumes.
+2. Settled (open register, tech-079 and pt-075): the reply and credit back are sent by this capability, used at stage 5 of `tech:journey/innovation-generalization-and-validation`; the row from Generalization & validation to Local innovation is drawn. The code `tech.undecided.findings-reply-to-origin-team-not-defined` is no longer used here. Settled (open register 2, tech2-044, Board choice C): the findings of an experiment and the meaning query are sent by this capability on the same row (guarantees 9 and 10); the stage 6 gap keeps only the retention of experiment records (policy content). The outcome of `pt:journey/local-innovation-sharing` is the one adopted in open register 2, pt2-054.
 3. Decided in part (Product Evolution 10): in a retirement the harvest comes before records are disposed of and the product is switched off, covers innovations and reusable knowledge, and is received through this intake or the Shared semantic model registry. The journey's stage order in the graph is not yet changed (survey knock-on notes). Which route takes which kind, and with whom the conversation is held once the team is gone, are open (entry, open questions 3, 5 and 6).
 4. Where intake ends and Practical experimentation begins (entry, open question 1): the fourth output is open, and guarantee 4 is promised for the investigation whichever capability runs it.
 5. Guarantee 2 rests on the graph's candidate mode and mode reason; preconditions 1 and 3 and guarantees 1 and 5 on candidate journeys and the draft context maps, not on a recorded decision.

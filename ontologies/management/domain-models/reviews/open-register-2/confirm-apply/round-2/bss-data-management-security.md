@@ -1,0 +1,34 @@
+---
+id: mgmt:review/open-register-2-confirm-round-2-bss-data-management-security
+status: draft
+owner: bss-data-management-security
+---
+
+# Round 2: bss-data-management-security (10 December 2026)
+
+Responses to the items [`../ROUND-2.md`](../ROUND-2.md) lists for this agent: Q-003, Q-014, Q-028, Q-047, Q-067, Q-082, Q-085, Q-100, Q-101, Q-102, Q-109, Q-110, Q-115, Q-126, Q-130, Q-140. Checked again: Business Support `decisions-steward-survey.md` (Data Management & Security 1, 12, 14; Legal 2 and 3), Technical `decisions-steward-survey.md` (Experimentation & Innovation 5, tech-076), the Business Support graph (`legal-hold-handling` edges) and context map (lines 345 and 396), and the round 1 files of `bss-coaching-advice`, `bss-people-enablement` and `tech-delivery-practices-tooling`. No policy content is given here.
+
+**Objections: none.**
+
+| Item | Status in ROUND-2 | Response |
+| --- | --- | --- |
+| Q-003 | Agreed | **Can live with** the candidate wording (replace the retired code in `bss-emergency-01` with guarantee 9 of `emergency-declaration-and-coordination` and `record-emergency-closure`; flag for a retest). |
+| Q-014 | Not a team question | **Stand aside.** No Data Management & Security code. |
+| Q-028 | Agreed | **Can live with** the candidate wording. Compliance tells Accounting & financial reporting what to preserve on the drawn row; Records management & retention's notice goes only to Compliance (Business Support `context-map.md` line 396); no Business Support row is needed. The receiving capability (`finance-system-configuration`) is `mgmt-finance-investor-relations`'s choice. A disposal there still checks `check-legal-hold` when it takes effect (Data Management & Security 14). |
+| Q-047 | Agreed | **Stand aside.** No Data Management & Security code. |
+| Q-067 | Agreed | **Can live with** the candidate wording (follows Q-100 option (a); nothing applied until Q-100 is agreed). |
+| Q-082 | Agreed | **Can live with** the candidate wording: both rows agreed as worded; remove "to be confirmed by `bss-data-management-security`" from both. |
+| Q-085 | Differ | **Can live with B, and with A.** tech-076 (Technical `decisions-steward-survey.md` line 231) does settle the question asked: the row is drawn, carries the security-event format as a published constraint, and Technical tooling forwards nothing at run time (Data Management & Security 1). My finding row (A) is an addition, not a correction, so I do not hold to it in this item. Under B, the route for a security-relevant finding about recommended observability tooling (Experimentation & Innovation 5: "once, from the Technical side to Vulnerability tracking") is simply not drawn for that subdomain; I ask that it be parked as a context-map work item for `tech-delivery-practices-tooling` and the cartographer, not reopened here. |
+| Q-100 | Agreed | **Can live with** option (a) as the candidate states it, including the read-only `read-vendor-check-result` and the row Product Team Purchasing & outside services to Security policy & risk (needs `pt-finance`). |
+| Q-101 | Differ | **Can live with A or B.** Both keep the security and privacy checks before the decision to adopt, which is all Data Management & Security 12 requires. Under B the stage 2 output becomes "the provider to be checked" and adoption happens only after the checks pass and the trainer buys at stage 4; that meets "before the team's choice". To `bss-people-enablement`'s condition: Data Management & Security 12 is not limited to Product Teams' vendor choices; it covers the Business Support Team's own purchases too (a training provider is a vendor, Legal 2). On what B leaves open under `bss.undecided.vendor-check-required`: whether a provider that receives no personal or restricted data needs a check, and whether a renewal needs a re-check, are policy content (P) for Security policy & risk (the data classification sets which requirements apply, Data Management & Security 12), not a team design choice. The code can be narrowed to that P point and parked with Management open question 13. |
+| Q-102 | Differ | **Can live with A, and with B.** I accept `bss-coaching-advice`'s point that whether a check is required before a pattern is shared inside Business Support is policy content for Privacy & data protection, so A is the cleaner choice and my B (which states the answer) need not be adopted. One reading of A that I rely on: only the vendor and recruiting-partner half retires. In `data-protection-impact-checks` the code keeps its other meaning, whether a planned feature or process may go ahead without a check (contract line 65), which Data Management & Security 12 does not settle; it is narrowed in `errors.md`, not removed. If A were read to remove the code from `data-protection-impact-checks` altogether, that would be an objection, and that reading would change it back. |
+| Q-109 | Agreed | **Can live with** the candidate wording (`errors: []` stays). Who tells individuals under a business customer's contract stays open (E). |
+| Q-110 | Agreed | **Can live with** the candidate wording. The small-team count point in my round 1 file (condition 2) is policy content (P) under the data classification (Data Management & Security 18) and stays open; it does not block removing "subject to confirmation by Data Management & Security". |
+| Q-115 | Agreed | **Can live with** the candidate. On the edge (answering for its owner): `bss:capability/legal-hold-handling` `relates_to` `mgmt:subdomain/compliance` already exists (Business Support `graph.yaml` line 12194) and matches the drawn row at Business Support `context-map.md` line 345; keep it. Proposal (wording only): widen its `role` to add "receiving the notice to suspend disposal in the outside investigation of suspected financial fraud, which Compliance holds (Confirmation 5)", matching line 396. On the `escalation-support` outcome wording: stand aside (`bss-coaching-advice`'s journey). |
+| Q-126 | Agreed | **Can live with** the candidate wording where it touches this domain: retiring `tech.undecided.agent-activity-route-to-security-monitoring` is consistent with Data Management & Security 1 and tech-076. Stand aside on the other Technical codes. |
+| Q-130 | Agreed | **Stand aside.** No Data Management & Security code. |
+| Q-140 | Agreed | **Can live with** the candidate (consolidated feedback crosses only through stated needs; the emitter drops the event and the output "The body of feedback, for the roadmap"). From Privacy & data protection's side this removes a personal-data flow across domains, which is the safer design. If `improvement-outcome-review` later consumes feedback, what it reads should name no person unless a privacy check has been done; what that check requires is policy content (P). |
+
+## For The Board
+
+No position added. Q-069 and Q-073 (B items needing this agent's agreement) are still to be put to it.

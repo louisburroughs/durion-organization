@@ -50,7 +50,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "The TMLU procedures are not in a catalog and no context-map row brings them to the team (contract open question 4)."
+        note: "The TMLU procedures are not in a catalog (contract open question 4). They reach Responsibilities & TMLUs on the contract Governance adds for its 'TMLU procedures, out to the team' row, read at tmlu-negotiation/record-negotiation-opened (open register 2 confirm-apply, Q-051 B)."
     outputs:
       - fact: "The content of the member's TMLU, as the member's current TMLU"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -170,7 +170,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: matching reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8; contract guarantee 8). Still open: which facts beyond capacity and availability count (contract open question 8), and Data Management & Security's agreement that an AI agent proposing matches reads these facts only."
+    open_note: "Settled: matching reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8; contract guarantee 8). Decided by Business Support with Data Management & Security's agreement (open register 2, bss2-060): an AI agent that proposes matches in Work-to-commitment matching reads only these facts, through this operation, under an access grant limited to this operation and recorded in Identity & access management. Still open: which facts beyond capacity and availability count (contract open question 8; policy content, bss2-059)."
 
   - id: "bss:operation/tmlu-record-keeping/record-delivered-work-evidence"
     purpose: "Record, with the team's own TMLU records, evidence of work a member has delivered, for the member's TMLU review."
@@ -238,6 +238,47 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "What closing does to the record, and what becomes of the record of a member who transfers, are not decided (contract open question 6)."
+
+  - id: "bss:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    purpose: "Hand the original of a member's TMLU to Governance once a termination case concerning that member has started, and record the fact of the hand-over."
+    kind: command
+    when_to_use: >-
+      Use it when the team learns that a termination case concerning one of its members has started and the
+      original of the member's TMLU is needed (open register 2, CONFIRMATIONS point 2: each team keeps its own
+      originals; Governance receives an original only when a termination case starts, from the member's team).
+    when_not_to_use: >-
+      Never before a termination case concerning the member has started: the original stays in the team. It passes
+      the original to Governance only, never to another team or capability, and changes nothing of the member's
+      employment. Who stores it in Governance (the person covering the governance role) is Governance's side.
+    inputs:
+      - fact: "That a termination case under the TMLU procedures concerning a Business Support Team member has started and that the original of the member's TMLU is to be handed to Governance; never the grounds"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Employment & separation's own notice, sent when the case starts and after the member has been told, separate from the departure notice; Governance sends no routine request (The Board, C-01 A; open register 2 confirm-apply, Q-036). Its row, Employment & separation to Responsibilities & TMLUs, is drawn in this apply; no cross-domain contract or event id yet."
+    outputs:
+      - fact: "The original TMLU record of the member concerned"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the original went to Governance for a termination case, and when"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "A copy of the original, marked as a copy, kept in the team's own TMLU records with the fact and date of the hand-over"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2, 7, 10, 11]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
+    permission: "bss:permission/tmlu-record-keeping/hand-over-tmlu-original"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The rule is settled (contract guarantee 10; open register 2, CONFIRMATIONS point 2), and so are who tells the team (Employment & separation, after the member; The Board, C-01 A; Q-036) and the marked copy the team keeps (guarantee 11; Q-033). Open: no cross-domain contract or event for the notice in or the original out, and how long the copy is kept (policy content for Records management & retention). The operation stays a draft Proposal (The Board, C-05 A); its name was chosen by bss-team-management."
 
   - id: "bss:operation/tmlu-record-keeping/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
@@ -315,8 +356,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
-  - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 7); the contract stops on bss.undecided.own-original-tmlu-custody."
+  - "No event is written: no context-map row links the team's own Responsibilities & TMLUs with Records management & retention, and no cross-domain contract carries the case notice from Employment & separation or the original to Governance (contract open question 1)."
+  - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts) and kept as a draft Proposal by The Board (C-05 A, 10 December 2026); bss.undecided.own-original-tmlu-custody is no longer raised. Governance's receiving side is mgmt:operation/tmlu-procedure-stewardship/record-original-custody (open register 2 confirm-apply, Q-038: bss:capability/tmlu-record-keeping precedes mgmt:capability/tmlu-procedure-stewardship, for the steward to draw)."
   - "Two operations were added by the open register (bss-092): read-commitment-facts (capacity and availability to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). Which facts beyond capacity and availability count is still not listed (contract open question 8). Their permissions, access capabilities and lexicon entries need generate_tools.py."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."

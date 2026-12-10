@@ -9,6 +9,7 @@
 # the report by consensus; nobody outside the team approves it.
 
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028, pt-029, pt-030, pt-031, pt-038)
+# Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD
@@ -53,7 +54,7 @@ operations:
         from: "pt:subdomain/devops"
         personal_data: false
         required: conditional
-        note: "A periodic input through the existing DevOps row (open register, pt-029)."
+        note: "A periodic input from pt:capability/release-planning-and-rollback, by the row DevOps to Project management (open register, pt-029; open register 2, pt2-017, pt2-036)."
       - fact: "The team's AI-agent risk"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -107,7 +108,7 @@ operations:
         from: "pt:subdomain/devops"
         personal_data: false
         required: conditional
-        note: "A periodic input (open register, pt-029)."
+        note: "A periodic input from pt:capability/release-planning-and-rollback, by the row DevOps to Project management (open register, pt-029; open register 2, pt2-017, pt2-036)."
       - fact: "The team's AI-agent risk"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -264,6 +265,7 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract carries the report until the context-map row from Project management to Enterprise risk is drawn."
+  - "Delivery risk and AI-agent risk arrive as input facts on the rows DevOps to Project management and SRE to Project management (open register 2, pt2-017, pt2-036), not as consumed events: this design names no cross-domain contract for either row, and an event keeps its own route."
   - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."

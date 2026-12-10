@@ -6,7 +6,7 @@
 # Scope: bss:journey/business-data-asset-onboarding, stage 4, and the capability contract only.
 # Kept visible: no operation makes or changes a data catalog entry, changes a registered model's
 # meaning, or sets an asset's owner, steward or classification. The data catalog entry is an input
-# fact. No events: the row "data catalog, stewardship" has no cross-domain contract yet.
+# fact. Events on the row "data catalog, stewardship" follow its cross-domain contract (open-register-2 tech2-051).
 
 id: "tech:tools/operations/registry-and-data-catalog-alignment"
 status: draft
@@ -33,8 +33,8 @@ operations:
       agent may run the comparison with no person present; it changes nothing.
     when_not_to_use: >-
       It settles no difference and changes neither side: neither the registry nor the data catalog
-      changes the other automatically (Knowledge Engineering 5). Do not report anything as conforming
-      to a format that is not recorded.
+      changes the other automatically (Knowledge Engineering 5). Do not report a field as agreeing
+      when one side does not expose it.
     inputs:
       - fact: "The registry entry"
         from: "tech:subdomain/shared-semantic-model-registry"
@@ -44,22 +44,17 @@ operations:
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
         required: always
-        note: "An input fact from Data catalog maintenance; row data catalog, stewardship has no cross-domain contract (contract open question 5)."
-      - fact: "The registry's knowledge format"
-        from: "tech:subdomain/ontology-engineering-methods"
+        note: "An input fact from Data catalog maintenance, on the row data catalog, stewardship (cross-domain contract data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship)."
+      - fact: "The fields the comparison uses"
+        from: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
-        required: open
-        note: "Not recorded (contract open question 2)."
-      - fact: "The data catalog format"
-        from: "bss:subdomain/data-governance-stewardship"
-        personal_data: false
-        required: open
-        note: "Not recorded (contract open question 2)."
+        required: always
+        note: "Identifier, label, meaning, owner and status, exposed by both sides; no storage format is set (open-register-2 tech2-052)."
       - fact: "That a data asset was retired"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
         required: conditional
-        note: "Triggers a comparison (Knowledge Engineering 5). Carried on the row data catalog, stewardship, which has no cross-domain contract (contract open question 5)."
+        note: "Triggers a comparison (Knowledge Engineering 5). Arrives as the event bss:event/data-catalog-maintenance/data-asset-retired on the row data catalog, stewardship (open-register-2 tech2-051)."
     outputs:
       - fact: "The comparison"
         to: "tech:role/semantic-registry-curator"
@@ -76,8 +71,7 @@ operations:
     errors:
       - "tech.not-found.registered-model-not-found"
       - "bss.not-found.data-asset-not-in-catalog"
-      - "tech.undecided.registry-knowledge-format-not-defined"
-      - "bss.undecided.data-catalog-format"
+      - "tech.not-ready.alignment-fields-not-exposed"
     permission: "tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
     callers:
       roles:
@@ -86,8 +80,8 @@ operations:
         - "bss:role/data-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The knowledge formats of both sides are not recorded (contract open question 2)."
+    open: false
+    open_note: "Formats settled: no storage format is set; the comparison uses the fields both sides share (open-register-2 tech2-052)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/propose-registry-alignment"
     purpose: "Draft a change to a registry entry that would bring it in step with the data catalog; it changes nothing until approved."
@@ -117,7 +111,7 @@ operations:
     guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-found.registered-model-not-found"
-      - "tech.undecided.registry-knowledge-format-not-defined"
+      - "tech.not-ready.alignment-fields-not-exposed"
       - "tech.declined.outside-registry-and-data-catalog-alignment"
     permission: "tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment"
     callers:
@@ -130,8 +124,8 @@ operations:
       approver_role: "tech:role/semantic-registry-curator"
       moment: before_effect
       what_is_approved: "The proposed change to the registry entry, before the entry is changed."
-    open: true
-    open_note: "The registry's knowledge format is not recorded (contract open question 2). Which side changes is settled: neither automatically (Knowledge Engineering 5)."
+    open: false
+    open_note: "Settled: no storage format is set, the comparison uses the shared fields (open-register-2 tech2-052); neither side changes automatically (Knowledge Engineering 5)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment"
     purpose: "Approve a proposed alignment, so that the registry entry is aligned and the approval recorded with it."
@@ -171,8 +165,8 @@ operations:
       approver_role: "tech:role/semantic-registry-curator"
       moment: before_effect
       what_is_approved: "That the registry entry is aligned as proposed."
-    open: true
-    open_note: "Whether the Data steward must also agree when the change touches the data catalog is open (contract open question 3)."
+    open: false
+    open_note: "Settled (bss-078; open-register-2 tech2-052): the Data steward approves only catalog-side changes that settle a disagreement between two records, or change an asset's owner, classification or meaning; an alignment of the registry entry is the curator's alone and touches no catalog entry."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/decline-registry-alignment"
     purpose: "Decline a proposed alignment, so that the registry entry is unchanged and the difference stays listed."
@@ -248,8 +242,24 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/data-catalog-maintenance/data-asset-retired"
+    direction: consumes
+    fact: "That an asset the data catalog recorded has been retired; it triggers a comparison for the models registered for it"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "bss:subdomain/data-governance-stewardship"
+    operation: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+  - id: "tech:event/registry-and-data-catalog-alignment/alignment-difference-listed"
+    direction: emits
+    fact: "That a comparison found a difference between a registry entry and a data catalog entry, with the side it lies on"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "bss:subdomain/data-governance-stewardship"
+    operation: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+
 open_questions:
-  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability. The contract names no event ids yet, so none is emitted here."
-  - "The knowledge formats of the registry and the data catalog are not recorded (contract open question 2)."
-  - "The cross-domain contract for the row data catalog, stewardship is written (draft, FINAL-SET.md tech-056); it names no event ids, so no event is emitted (contract open question 5)."
+  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability; that row has no cross-domain contract of its own, so no event is named for the notice here."
+  - "Settled 10 December 2026 (open-register-2 tech2-052): no storage format is set; the comparison uses the fields both sides share."
+  - "Event ids on the row data catalog, stewardship are named on this side (open-register-2 tech2-051); Business Support's emitting operation for data-asset-retired and its consumer of alignment-difference-listed are its own to add, so the tool check warns until then."
   - "Other journeys use this capability; their review points are outside this design."

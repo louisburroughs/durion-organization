@@ -41,7 +41,7 @@ operations:
         from: "pt:role/domain-modeler"
         personal_data: false
         required: always
-        note: "The product, or the new product idea taken up in New product & ontology proposals."
+        note: "The product, or the new product idea taken up in New product & ontology proposals. For a new product, the approved outline arrives as the event pt:event/proposed-ontology-drafting/proposed-ontology-approved under the 'proposed ontology' cross-domain contract."
       - fact: "Ontology methods and coaching"
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
@@ -167,9 +167,25 @@ operations:
     open: true
     open_note: "Contract open question 4: the Venture proposer reads a draft division across a domain boundary that no context-map row carries. Whether roles of the Technical Team read the model while coaching is not recorded."
 
+events:
+  - id: "pt:event/proposed-ontology-drafting/proposed-ontology-approved"
+    direction: consumes
+    fact: "The proposed ontology: the approved outline of the ontology a new product would start from"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology"
+    counterpart: "pt:subdomain/new-product-ontology-proposals"
+    operation: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
+  - id: "tech:event/domain-modeling-and-context-mapping-method/ontology-method-set"
+    direction: consumes
+    fact: "The domain modeling and context mapping method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "tech:subdomain/ontology-engineering-methods"
+    operation: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
+
 open_questions:
   - "Decided 7 December 2026 (Product Evolution 2): stage 3 of pt:journey/new-product-proposal uses this capability; Scope change modeling stays for changes to an existing product."
   - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
   - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
-  - "No event is declared: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side."
+  - "No event is emitted: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side. Two events are consumed (added 10 December 2026 under point 23 of The Board's confirmations): the approved proposed ontology, where what Domain modeling does with it before a venture is authorized stays open (cross-domain contract, question 1); and the Technical Team's domain modeling and context mapping method, an optional input (Product Development 3)."
   - "No operation covers a model whose proposal is declined or withdrawn: nothing is recorded about it (contract open question 7)."

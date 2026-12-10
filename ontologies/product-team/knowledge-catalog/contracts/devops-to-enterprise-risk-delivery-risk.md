@@ -1,6 +1,6 @@
 ---
 id: pt:catalog/contract/devops-to-enterprise-risk-delivery-risk
-status: draft
+status: retired
 steward: TBD
 version: 0.1.0
 supersedes:
@@ -17,9 +17,13 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - pt:catalog/contract/release-deployment
   - mgmt:catalog/capability/enterprise-risk-register
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 10)
 ---
 
 # DevOps to Enterprise risk, delivery risk: cross-domain contract
+
+> **Retired on 10 December 2026** (open register 2, confirmation 10; `pt2-036`, `mgmt2-048`). The Board confirmed that `pt:capability/release-deployment` `relates_to` `mgmt:subdomain/enterprise-risk` is removed and this contract retired: delivery risk reaches Enterprise risk only inside the team's risk report, from the periodic delivery-risk input of Release planning and rollback (`pt:catalog/contract/release-planning-and-rollback`, guarantee 10; open register, pt-029). Nothing below is in force; the text is kept as history. Release deployment no longer raises or emits anything on this link.
 
 Promises Enterprise risk (Management Team) that a Product Team's delivery risk reaches it from DevOps, in the team's own terms. An agreed message out of the team; it gives Enterprise risk no approval over a release.
 

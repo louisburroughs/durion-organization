@@ -8,9 +8,13 @@
 #          "How far do legal holds and the retention schedule reach?"; open question 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035),
-#          tech:catalog/specification/tmlu-record-keeping (the model)
-# Not specified because undecided: whether Management Team members' TMLUs are ratified; how long a TMLU record is kept;
-# whether an AI agent may read TMLU records; how custody of an original passes to Governance.
+#          tech:catalog/specification/tmlu-record-keeping (the model),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001, Q-033),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036; C-01)
+# Not specified because undecided: how long a TMLU record, or the copy of a handed-over original, is kept;
+# who covers the governance role (a role question).
 # See Open questions in capabilities/member-tmlu-record-keeping.md.
 Feature: Member TMLU record keeping
   Keeping the Management Team's own TMLU records current and held in the team, and carrying out the retention
@@ -57,6 +61,35 @@ Feature: Member TMLU record keeping
     When the original is asked for
     Then nothing passes to Governance
     And the record stays in the team's own TMLU records
+
+  # Open register mgmt2-065, amended by Board answer 10 (10 December 2026); second confirmation cycle, Q-036 and C-01.
+  Scenario: The original passes to Governance when a termination case opens and the team keeps a copy
+    Given a member has a current TMLU in the Management Team's own TMLU records
+    And Employment & separation has told the team, after telling the member, that a termination case concerning the member has started
+    When the original is handed over
+    Then the original is kept in Governance, within the Management Team
+    And the team keeps a copy and records only the fact of the hand-over
+
+  # Second confirmation cycle, Q-033 (10 December 2026).
+  Scenario: The copy of a handed-over original is marked as a copy and stays in the team
+    Given the team has handed a member's original TMLU to Governance for a termination case
+    When the team's own TMLU records are read
+    Then the team's copy is marked as a copy
+    And the record shows the fact and date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
+
+  Scenario: The original is never kept by the person it concerns
+    Given a termination case has opened concerning a member who holds the governance role
+    When the original is handed over
+    Then the person newly covering the governance role collects and stores the original
+    And the member it concerns does not keep it
+
+  # Open register mgmt2-064 (10 December 2026).
+  Scenario: An AI agent reads only the facts of a TMLU record
+    Given an AI agent, with a person accountable, prepares a disposal list or a commitment match
+    When it reads a member's TMLU record
+    Then it reads only that a TMLU exists, its status and dates, whether it is closed, its retention status, any legal hold, and the member's capacity and availability
+    And it does not read the content of the TMLU
 
   Scenario: The TMLU of a member who leaves the team is closed
     Given a member has left, or is leaving, the Management Team's membership

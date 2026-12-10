@@ -5,7 +5,7 @@
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/invariant/only-management-ends-employment
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Membership & hiring", "Responsibilities & TMLUs";
 #          Decisions from review, "Who keeps TMLU records?");
-#          ontologies/business-support/domain-models/journey-map.md ("Onboarding a new Business Support Team member", stages 1 to 4);
+#          ontologies/business-support/domain-models/journey-map.md ("Onboarding a new Business Support Team member", stages 1 to 5, stages 1 to 4 before open register 2, bss2-001);
 #          ontologies/management/domain-models/journey-map.md ("Employing a person a team has selected", stages 6 to 9);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 16)
 # Decided 7 December 2026 (steward survey, Team Management 5): first responsibilities are allocated by the team's

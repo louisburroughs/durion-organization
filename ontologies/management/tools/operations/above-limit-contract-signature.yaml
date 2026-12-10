@@ -197,6 +197,15 @@ operations:
     open: true
     open_note: "Which Product Team role reads the decision for its own contract is a role question, not answered here."
 
+events:
+  - id: "bss:event/signature-routing/contract-above-delegated-limit"
+    direction: consumes
+    fact: "The contract for signature"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "mgmt:operation/above-limit-contract-signature/propose-contract-review"
+
 open_questions:
   - "No cross-domain contract exists for either context-map row that brings a contract to Governance, so no event is defined (contract open question 1)."
   - "The arrival of a contract for signature is an input fact, not an operation: a team's request is not a command with an approval."

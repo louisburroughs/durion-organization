@@ -6,6 +6,8 @@ id: "mgmt:tools/operations/shared-vendor-contract-ownership"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19).
 
 capability: "mgmt:capability/shared-vendor-contract-ownership"
 contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"
@@ -105,6 +107,47 @@ operations:
     open: true
     open_note: "What of the contract the Product Teams receive, and in which subdomain, is open (contract open question 3)."
 
+  - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract-end"
+    purpose: "Record that the contract with a shared vendor has ended, once the Management Team has decided the exit and, for a replacement, every product has switched or has an agreed fallback."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has decided by consensus to exit a vendor every product depends on,
+      after Enterprise risk checked the continuity plan, and, where the vendor is replaced, every product
+      has switched to the new vendor or has an agreed fallback.
+    when_not_to_use: >-
+      Never before the exit is decided, and never while a product has neither switched nor an agreed
+      fallback. It decides no exit, signs no replacement contract and runs no switch-over.
+    inputs:
+      - fact: "The exit decision"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The Management Team's consensus to exit, after Enterprise risk checked the continuity plan (Shared Operations 5; guarantee 8)."
+      - fact: "That every product has switched or has an agreed fallback"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: conditional
+        note: "For a replacement (Architecture & Standards 15; guarantee 12): each team's progress to the date is tracked in Mandatory cross-team change coordination, same domain."
+    outputs:
+      - fact: "That the contract has ended"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [8, 12]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+      - "mgmt.not-ready.vendor-exit-not-decided"
+      - "mgmt.not-ready.products-not-switched-to-replacement"
+      - "mgmt.undecided.vendor-exit-data-return"
+    permission: "mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by open register 2 (mgmt2-051) from guarantees 8 and 12. The code `mgmt.not-ready.products-not-switched-to-replacement` is to be defined in errors.md. How Durion's data comes back, and whether the Product Teams are told of the end on the row 'Contracts with vendors every product depends on', are open (contract open questions 3 and 6)."
+
   - id: "mgmt:operation/shared-vendor-contract-ownership/read-shared-vendor-contract"
     purpose: "Tell whether a signed contract with a named shared vendor is held in Procurement, and where the work around it sits."
     kind: query
@@ -129,7 +172,6 @@ operations:
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-not-defined"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.vendor-exit-data-return"
     permission: "mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract"
     callers:
@@ -146,6 +188,43 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/shared-vendor-contract-ownership/hand-over-contract-facts"
+    purpose: "Hand the contract with a shared vendor, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim."
+    kind: command
+    when_to_use: >-
+      Use it when an issue with a vendor every product depends on becomes a claim, on the context-map row
+      Procurement to Disputes & claims, "Contract facts for a vendor claim" (The Board, C-19).
+    when_not_to_use: >-
+      Procurement decides nothing about the claim: whether and how it is pursued sits in Disputes & claims. Do not
+      pass any fact about an employee, and do not use it to end the contract.
+    inputs:
+      - fact: "The contract with a vendor every product depends on"
+        from: "mgmt:subdomain/procurement"
+        personal_data: true
+        required: always
+        note: "As held; flagged as personal data while a named signatory may be a person (open question)."
+      - fact: "Experience of the vendor's service"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The record of the issue; for the billing provider, from Revenue collection & billing operations (Shared Operations 8), with no context-map row yet."
+    outputs:
+      - fact: "Contract facts for a vendor claim"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 15]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+    permission: "mgmt:permission/shared-vendor-contract-ownership/hand-over-contract-facts"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The point at which an issue becomes a claim is not recorded. No cross-domain contract realizes the row, so no event is emitted."
+
 events:
   - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held"
     direction: emits
@@ -154,10 +233,23 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
-
+  - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
+    direction: consumes
+    fact: "The selection of the vendor"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"
+    counterpart: "tech:subdomain/component-sourcing-build-or-buy"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
+  - id: "bss:event/contract-drafting/shared-vendor-contract-draft"
+    direction: consumes
+    fact: "The approved draft contract"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
 open_questions:
   - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."
-  - "No operation hands contract facts to Disputes & claims, escalates with the vendor or ends the contract: no context-map row exists to write them from (contract open questions 2 and 6). For a replacement, the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15, guarantee 12); an end-contract operation and its error code are still to be written."
+  - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026). No operation escalates with a shared vendor: no rule exists to write it from (contract open question 6). The end of the contract is recorded by record-shared-vendor-contract-end (open register 2, mgmt2-051; guarantees 8 and 12)."
   - "Accounts per team under a shared AI model provider contract (AI & Agent Engineering 7, guarantee 10) have no operation: no context-map row carries them."
   - "The draft comes from Business Support on bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors; it is consumed as an input fact upstream of this capability and is not an operation here."
   - "Whether the signed contract carries personal data (a named signatory) is open; the record operation is flagged as touching personal data until it is settled."

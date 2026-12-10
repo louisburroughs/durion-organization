@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-044)
 ---
 
 # Obligations register publication: capability contract
@@ -55,6 +56,7 @@ No fact about a person is an input. Human Resources sends Risk & Compliance aggr
 | Legal obligations | The published version, which Regulatory & compliance advisory explains and never keeps a version of | Regulatory & compliance advisory (Business Support) | no |
 | Privacy obligations | The part that concerns privacy, read directly from the register (steward survey, Business Support, Legal 14) | Privacy & data protection (Business Support) | no |
 | Employment obligations | The part that bears on hiring and onboarding materials, read directly from the register; explanation is asked of Regulatory & compliance advisory only when needed (steward survey, Business Support, People Enablement 3) | People-practice training & materials (Business Support; `bss:capability/hiring-and-interviewing-training`, `bss:capability/onboarding-and-feedback-materials`) | no |
+| Marketing obligations | The obligations that apply to marketing, advertising, consent and privacy, read directly from the register for marketing methods and training; explanation is asked of Regulatory & compliance advisory only on request, with no second channel (second confirmation cycle, Q-097, option a; Legal 6 and 14; People Enablement 3) | Marketing methods & training (Business Support; `bss:capability/marketing-compliance-guidance`), on the row Compliance to Marketing methods & training | no |
 | Declaration of a mandatory change | A change that comes from a legal obligation, declared mandatory with its date | Shared services management (publishes it to the teams, tracks progress, takes requests for a later date; conflict 13) | no |
 | A legally required condition of employment | The register entry of a condition of employment the law requires, which Talent acquisition cites when it publishes the condition (open register, mgmt-089) | Talent acquisition (`mgmt:capability/conditions-of-employment-publication`) | no |
 
@@ -75,7 +77,7 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 5. The publication never advises a team on how to meet an obligation and never approves or stops a team's work: explanation and help sit in Business Support (entry; policy, point 4; graph edge to Regulatory & compliance advisory, "advice to Product Teams on them").
 6. A published version holds no personal data (Inputs; context map, section 2, "HR sends aggregates only").
 7. Translation of an obligation into working standards starts only after the obligation is published: Standards takes the published version, never a draft ("Translation into standards starts only after publication"; steward survey Risk & Compliance 12). In `mgmt:journey/obligation-adoption`, publication (stage 5) comes before translation (stage 4 today).
-8. The published register is the single source of the obligations that bind the corporation: no Business Support view stands beside it, Regulatory & compliance advisory's obligation tracking only feeds it, and Privacy & data protection and People-practice training & materials read it directly ("The register is the single source and is read directly"; steward survey, Business Support, Legal 14 and People Enablement 3).
+8. The published register is the single source of the obligations that bind the corporation: no Business Support view stands beside it, Regulatory & compliance advisory's obligation tracking only feeds it, and Privacy & data protection, People-practice training & materials and Marketing methods & training (second confirmation cycle, Q-097) read it directly ("The register is the single source and is read directly"; steward survey, Business Support, Legal 14 and People Enablement 3).
 9. Compliance declares a mandatory change that comes from a legal obligation and fixes its date; it does not publish to the teams or track delivery, which Shared services management does, with requests for a later date ("Compliance declares a legal change and Shared services management carries it to the teams"; conflicts outcome, conflict 13).
 
 10. The register is the single source of any condition of employment that the law requires; the legal text is held only in the register entry, and the published condition cites that entry without restating it. A condition Durion sets itself is not in the register ("A condition of employment required by law is held once, in the register"; open register, mgmt-089).
@@ -119,10 +121,10 @@ No edge is reported to Hiring procedures or Role and pay frameworks: in this jou
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly (guarantee 8). The context-map row for that reading is not yet added. How a changed role and pay framework or hiring procedure reaches People Enablement is not this capability's question.
+1. *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly (guarantee 8). The context-map row for that reading is drawn (Management context map, Business Support Team, "The obligations register (employment obligations), read directly"). *Decided 10 December 2026 (second confirmation cycle, Q-097):* Marketing methods & training reads it directly in the same way, on a new row Compliance to Marketing methods & training. How a changed role and pay framework or hiring procedure reaches People Enablement is not this capability's question.
 7. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source (guarantee 8); `mgmt.undecided.register-and-advisory-view-differ` is no longer raised here.
 2. Precondition 2 and guarantee 4 (counsel's identification; a role holder's approval) rest on the graph's candidate mode and provider, not on a decision.
 3. What the approval covers (entry, open question 9), and who defines the required controls (entry, open question 7).
 4. Outputs to Organizational well-being and Enterprise risk have a context-map row and no `relates_to` edge from this capability in the graph; the outputs follow the context map.
 5. The existing code `mgmt.not-ready.payroll-rules-not-published-for-work-location` (payroll tax withholding) is the payroll-side view of `mgmt.not-found.obligation-not-in-register`; they are not merged here.
-6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed.
+6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed. The tool design gives Talent acquisition the entry to cite through the query `read-required-condition-entry` (second open register, mgmt2-044).

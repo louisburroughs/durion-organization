@@ -136,11 +136,11 @@ operations:
     purpose: "Release an approved communication that has passed the disclosure gate to its outside audience."
     kind: command
     when_to_use: >-
-      Use it when the communication is approved and has passed the disclosure gate. In a declared
-      emergency it also passes the approved outside message to the Product Team that delivers it.
+      Use it when the communication is approved and has passed the disclosure gate.
     when_not_to_use: >-
       Do not use it for a draft, or for a communication the gate has not cleared. It does not
-      deliver to a Product Team's customers; the team does that.
+      pass an emergency message to a Product Team: emergency communications coordination does
+      that, and the team delivers it.
     inputs:
       - fact: "The approval of the communication"
         from: "mgmt:subdomain/brand-corporate-communications"
@@ -155,9 +155,6 @@ operations:
       - fact: "The released communication"
         to: "external party: outside audience"
         personal_data: true
-      - fact: "The approved outside message in a declared emergency"
-        to: "pt:subdomain/customer-support"
-        personal_data: false
     preconditions: [2, 3, 4]
     guarantees: [1, 2, 3, 5]
     errors:
@@ -210,16 +207,10 @@ operations:
     open: false
     open_note: ""
 
-events:
-  - id: "mgmt:event/corporate-communications/emergency-message-approved"
-    direction: emits
-    fact: "The approved outside message in a declared emergency"
-    personal_data: false
-    cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
-    counterpart: "pt:subdomain/customer-support"
-    operation: "mgmt:operation/corporate-communications/publish-communication"
+events: []
 
 open_questions:
+  - "One emitter only for the approved emergency message (The Board, second confirmation cycle, C-24; Q-141): mgmt:event/emergency-communications-coordination/emergency-message-approved, delivered by pt:capability/incident-intake-and-reporting. This capability no longer emits mgmt:event/corporate-communications/emergency-message-approved and passes no emergency message to a Product Team."
   - "No operation corrects or withdraws a released communication: how that is done is open (mgmt.undecided.communication-correction-or-withdrawal)."
   - "The disclosure gate's outcome is an input fact from Governance and Compliance, which sit in different domains; no cross-domain contract carries Compliance's half."
   - "The mode's rule puts an approval block on propose-communication and publish-communication; the journey names one approval (stage 3)."

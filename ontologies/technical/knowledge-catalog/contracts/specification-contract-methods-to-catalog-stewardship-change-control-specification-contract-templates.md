@@ -51,7 +51,7 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Specification & contract methods | Make approved templates and practices available; say which product-ontology guideline each follows | Write, approve or reject a team's specification, contract or decision record; require a team to use a template; offer a draft as a template |
-| Catalog stewardship & change control | Take up the templates, or not; write and approve its own specifications, contracts and decision records under its own decision rights | Treat a template as a binding standard: only a standard approved in Standards binds (Technical context map, design principle 2). Whether a template binds is the Product Team's open question too (`pt.undecided.contract-template-binding`) |
+| Catalog stewardship & change control | Take up the templates, or not; write and approve its own specifications, contracts and decision records under its own decision rights | Treat a template as a binding standard: only a standard approved in Standards binds (Technical context map, design principle 2). Whether a template binds is decided: only once Standards approves it (Product Team Product Development 3; open register 2, confirmation 16) |
 
 ## Shared meaning
 

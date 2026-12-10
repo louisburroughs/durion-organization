@@ -5,8 +5,11 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for mgmt:journey/product-team-rebuild, stage 5. A negotiation without agreement
 # follows the steward survey, Coaching & Advice 1 and 12, and the Business Support Team's own
-# case Coaching & Advice 6. Who must agree follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20). No scenario covers a request from the Technical or Management
-# Teams: an open question in the capability entry.
+# case Coaching & Advice 6. Who must agree follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
+# except a Business Support Team member's renegotiation after a held review, which follows the first
+# open register's FINAL-SET bss-118 (both rules stand: Board answer 8, open register 2, tech2-017).
+# A request from the Technical or Management Teams is served as a Product Team's, on the row drawn
+# under decisions row bss-065 (open register 2, bss2-008).
 Feature: TMLU commitment negotiation support
   The negotiation of TMLU commitments between a member and the team is facilitated
   at the team's request. The team keeps the record.
@@ -40,10 +43,19 @@ Feature: TMLU commitment negotiation support
 
   Scenario: A negotiation without agreement of those affected records nothing and goes to consensus facilitation
     Given a facilitated TMLU negotiation is under way
+    And it is not a Business Support Team member's renegotiation after a held TMLU review
     When the member and the colleagues the TMLU affects do not reach agreement
     Then nothing is recorded, since a TMLU is recorded only after agreement of those affected
     And whole-team consensus applies only to a dispute
     And the matter goes to consensus facilitation, then to escalation to Governance
+    And neither the facilitator nor AI decides the commitments
+
+  Scenario: A Business Support Team member's renegotiation after a held review needs the consensus of the member and the team
+    Given a TMLU review of a Business Support Team member has been held
+    And a renegotiation of the member's commitments is facilitated
+    When the member and the team do not reach consensus
+    Then nothing is recorded in Responsibilities & TMLUs
+    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance, then back to the team
     And neither the facilitator nor AI decides the commitments
 
   Scenario: The Business Support Team's own negotiation is facilitated

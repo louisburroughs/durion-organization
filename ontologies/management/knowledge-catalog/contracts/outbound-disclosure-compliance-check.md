@@ -39,7 +39,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The prepared result, for approval | What the check found; a finding, not the outcome | Compliance officer | no |
-| The outcome of the check against obligations | Cleared against obligations, or returned for change or stopped with the obligation it rests on. Compliance's half of the gate only | The subdomain that brought the material; Governance (the other half of the gate). Open: how the two halves combine, and which of them tells the one who brought the material | no |
+| The outcome of the check against obligations | Cleared against obligations, or returned for change or stopped with the obligation it rests on. An input to the one decision of the disclosure gate, not a decision of its own | Governance (Disclosure policy), which gives the gate's one decision and tells the one who brought the material (steward survey Strategy & Governance 10) | no |
 
 ## Preconditions
 
@@ -51,7 +51,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 1. Material is shown as cleared against obligations only when it was checked against the published version of the obligations register and found to meet it ("Material that meets the published obligations passes Compliance's half of the gate"; "The check uses the obligations as published").
 2. Material that does not meet a published obligation is returned for change or stopped, and the one who brought it is told which obligation the result rests on ("Material that does not meet an obligation is not cleared").
 3. No result is given out until the accountable role holder has approved it; a prepared result clears nothing ("A result is not given out until a role holder has approved it"; rests on the capability's candidate mode).
-4. The outcome is Compliance's half of the gate only: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2).
+4. The outcome is an input to the one decision the disclosure gate gives in Disclosure policy (Governance), which tells the one who brought the material: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2; steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16).
 5. The check changes nothing in the material and releases nothing: the material stays with the subdomain that prepared it, which releases it. No scenario; it mirrors guarantee 6 of the disclosure policy contract.
 6. The outcome names an obligation and gives no advice on how to meet it: explanation and help sit in Business Support (obligations policy, point 4). No scenario.
 7. The outcome rests on legal obligations, so the step that relies on it waits for it. In a product's sale or spin-off (`mgmt:journey/product-sale-or-spin-off`), the check is a step of stage 7, and material for the buyer or the public does not leave before it ("In a product's sale, the check is a step of stage 7 and release waits for it"; steward survey Risk & Compliance 12).
@@ -69,7 +69,6 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | No obligation is published for the subject and place of the material | `mgmt.undecided.compliance-check-without-published-obligations` (*new*) | Nothing is cleared, and the absence is not a statement that no obligation exists (see `mgmt.not-found.obligation-not-in-register`) | Stops and raises the open question (entry, open question 3) |
 | An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 | It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| Compliance's and Governance's halves are to be combined into one decision, or disagree | `mgmt.undecided.disclosure-gate-two-halves` | Compliance's outcome stands as its half only (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | The material was changed after it was cleared against obligations | `mgmt.undecided.material-changed-after-compliance-clearance` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
 | Material is found to have left the company without passing the gate | `mgmt.undecided.material-left-without-passing-gate` | Open | Stops and raises the open question |
 
@@ -95,13 +94,13 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 - Capability entry: [`../capabilities/outbound-disclosure-compliance-check.md`](../capabilities/outbound-disclosure-compliance-check.md)
 - Specification: [`../specifications/outbound-disclosure-compliance-check.feature`](../specifications/outbound-disclosure-compliance-check.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: steward survey Risk & Compliance 12 (`ontologies/management/domain-models/decisions-steward-survey.md`): the check is a step of a sale's stage 7, and a step that relies on a Compliance result resting on a legal obligation waits for it. Otherwise the gate rests on the context map's design text and the graph's candidate capability.
+- Decisions: steward survey Strategy & Governance 10 (one gate, one decision in Disclosure policy, this check an input); steward survey Risk & Compliance 12 (`ontologies/management/domain-models/decisions-steward-survey.md`): the check is a step of a sale's stage 7, and a step that relies on a Compliance result resting on a legal obligation waits for it. Otherwise the gate rests on the context map's design text and the graph's candidate capability.
 - Cross-domain contracts it relies on: none written. The row "Compliance to New investor relations, Securities and offering rules" carries rules, not material or a check result; it belongs with the obligations register's outputs and no contract for it exists yet.
 
 ## Open questions
 
 1. No context-map row carries material to Compliance for the check, or the outcome back, for any subdomain, and none links Governance and Compliance for the shared gate (entry, open question 8). The same gap is recorded on Governance's side (disclosure policy contract, open question 1).
-2. How the two halves combine (entry, open question 1). Until it is decided, guarantee 4 is all this contract can say about the gate as a whole.
+2. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy gives one decision with Compliance's check as an input and tells the submitter (guarantee 4); `mgmt.undecided.disclosure-gate-two-halves` is no longer raised here. The capability entry's open question 1 is closed with it.
 3. Precondition 2 cannot be met today for a capital raise: nothing on securities and offering rules is published in the register (entry, open question 3).
 4. Guarantees 5 and 6 have no scenario; guarantee 3 rests on a candidate mode.
 5. The Management glossary's "Disclosure gate" and "Cleared for release" are marked to be confirmed by this domain and by Strategy & Governance. As used here they are consistent with the glossary; "cleared against obligations" (this half only) is narrower than "cleared for release" (both halves) and is a new term in this run's notes.

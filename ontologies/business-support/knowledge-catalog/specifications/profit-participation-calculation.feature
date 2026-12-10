@@ -8,7 +8,11 @@
 #          ontologies/product-team/domain-models/domain-map.md (Profit participation allocation),
 #          mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Written for bss:journey/new-product-economics, stage 5, which leaves that journey by the decision of
 # 7 December 2026 (Financial Advisory 10). Roles named here are candidates from the knowledge graph.
@@ -27,6 +31,7 @@ Feature: Profit participation calculation
     Then the calculation applies the profit participation rules in force to the product-level P&L view
     And the calculated allocation is returned to Accounting & financial reporting
     And the team is issued its profit participation once Accounting & financial reporting has confirmed it
+    And the issued profit participation lands in the team's Team budget & P&L
 
   Scenario: A figure that feeds pay is reviewed and confirmed before issue
     Given the team's profit participation has been calculated
@@ -38,7 +43,8 @@ Feature: Profit participation calculation
     Given the calculated allocation has been returned to Accounting & financial reporting
     When Accounting & financial reporting does not confirm it against the books
     Then nothing is issued to the team
-    And the profit participation is calculated again
+    And the decline comes with a reason saying which team's figure or which total does not agree with the books
+    And the profit participation is calculated again from that reason
 
   Scenario: A disputed figure goes first to Financial Advisory, then to Accounting on the rules
     Given the team has been issued its profit participation

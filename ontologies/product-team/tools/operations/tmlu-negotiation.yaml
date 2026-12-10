@@ -121,6 +121,11 @@ operations:
         from: "pt:role/tmlu-steward"
         personal_data: false
         required: always
+      - fact: "That the facilitation has ended"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: true
+        required: conditional
+        note: "Closes the team's own request record when Business Support's facilitation ends (bss:event/tmlu-commitment-negotiation-support/facilitation-ended; open register 2, Q-052, named by bss-coaching-advice). Never an input or precondition of record-negotiated-commitments."
     outputs:
       - fact: "That the team asks for facilitation of a TMLU negotiation"
         to: "bss:subdomain/tmlu-facilitation"
@@ -189,8 +194,25 @@ operations:
     open: true
     open_note: "Contract open questions 3 (the TMLU procedures) and 10 (what is done with the bonus structure). Settled by the steward survey, Management 8 (7 December 2026): a negotiated TMLU is agreed by team consensus with the member as a decider and recorded only after; a member's disagreement follows the consensus-failure route."
 
+events:
+  - id: "pt:event/bonus-structure-design/bonus-structure-agreed"
+    direction: consumes
+    fact: "The team's bonus structure: the structure the team agreed by consensus"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure"
+    counterpart: "pt:subdomain/profit-participation-allocation"
+    operation: "pt:operation/tmlu-negotiation/record-negotiated-commitments"
+  # Open register 2, Q-052 (consent round 2; confirmed by The Board 10 December 2026).
+  - id: "bss:event/tmlu-commitment-negotiation-support/facilitation-ended"
+    direction: consumes
+    fact: "That the facilitation has ended"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews"
+    counterpart: "bss:subdomain/tmlu-facilitation"
+    operation: "pt:operation/tmlu-negotiation/request-facilitation"
+
 open_questions:
-  - "No event is written: the row 'TMLU negotiation & reviews' is in both context maps, but no cross-domain contract for it exists yet, and it is the Business Support Team's to write (it owns the service exposed)."
-  - "The team's bonus structure is a consumed fact under pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure; the emitting side is Profit participation allocation."
+  - "Settled in part (Q-052, 10 December 2026): Business Support's cross-domain contract for the row 'TMLU negotiation & reviews' now exists, and facilitation-ended is consumed where the team closes its own request record (request-facilitation), never by record-negotiated-commitments. The request itself is still written as an output with no event: no emitted event id is agreed with Business Support."
+  - "The team's bonus structure is consumed (event bonus-structure-agreed, open register 2, confirmation 23) by record-negotiated-commitments; the emitting side is Profit participation allocation. What the negotiation does with it stays open (contract open question 10)."
   - "No operation here records the team's agreement to a TMLU: that is Consensus decision-making (team consensus with the member as a decider, steward survey Management 8) and then TMLU record keeping, in pt:journey/tmlu-agreement; neither is yet a stage of the rebuild journeys (listed for the graph)."
   - "The graph's secondary mode (ai-assisted: AI may draft wording) is not designed here: every operation has ai_agent none until it is decided what an agent may see of a member's commitments (capability entry, open question 8)."

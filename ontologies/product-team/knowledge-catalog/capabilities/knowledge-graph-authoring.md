@@ -56,12 +56,12 @@ Settled by a source:
 - A concept the catalog does not hold gets no concept node: each concept node's id is its catalog entry's id, "so every node resolves to a file" (guide 8, step 18, item 1).
 - A graph-only node names, in its sources, the concept or asset that defines it (guide 8, step 18, item 2).
 - A concept whose meaning is not approved gets no concept node: concept nodes wait for approved meaning (steward survey, Product Ontology 2, decided 7 December 2026).
+- A fault the validation tooling finds is a finding the Domain modeler weighs; it stops the merge only where an approved standard, or a check the team adopted into its own pipeline, makes it blocking (steward survey, Product Development other 17 and Product Ontology 10 as amended; confirmed as settling this question on 10 December 2026).
 
 Not settled (open questions):
 
 - The node and edge types guide 8 proposes for product graphs (`State`, `Event`, `Operation`, `Permission` and others) are not agreed with the Technical Team or added to the schema (journey gap, stage 17); until they are, whether graph-only nodes can be added at all is open.
 - Whether candidate capabilities and roles may be nodes before agreement (the decision covers concept nodes only).
-- What follows when the validation tooling finds a fault in a graph change.
 
 ## Rules it depends on
 
@@ -90,6 +90,6 @@ No catalog policy or invariant governs it yet. It rests on:
 
 1. The node and edge types for product graphs are not agreed with the Technical Team or in the schema (journey gap on stage 17); graph-only nodes for states, operations, permissions and events wait on that.
 2. *Decided for concept nodes (Product Ontology 2):* they wait for approved meaning. Still open: whether candidate capabilities and roles may be nodes before agreement, as guide 9 places them.
-3. What follows when the validation tooling finds a fault in a graph change: whether it cannot stand, or may be approved with the fault recorded (the same question as Catalog change control's open question 2).
+3. *Decided* (Product Development other 17; Product Ontology 10 as amended; confirmed 10 December 2026): a change with a fault may be approved with the fault recorded, unless an approved standard or a check the team adopted into its own pipeline makes it blocking (as in Catalog change control).
 4. Guide 8 says an edge "should" have a link between the two files and a link "should usually" have an edge; whether a mismatch stops a change or is reported only is not decided.
 5. The capability sits in Catalog stewardship & change control while its accountable role works mainly in Domain modeling & context mapping; whether that placement is intended is not recorded.

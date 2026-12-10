@@ -135,7 +135,6 @@ operations:
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.declined.path-choice-stays-with-team"
       - "bss.declined.compliant-path-carried-out-by-team"
-      - "bss.undecided.compliant-path-handover-message"
     permission: "bss:permission/compliant-path-design/propose-compliant-alternatives"
     callers:
       roles:
@@ -143,8 +142,8 @@ operations:
         - "bss:role/contract-counsel"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the context-map row's subdomain; in this journey the asker may be the team's Marketing or Business analytics, or the Management Team, which no row connects yet (contract open question 1)."
+    open: false
+    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the compliant-path design row's subdomain; in method help the asker is the team's Marketing or Business analytics, or a Management Team subdomain, reached on the one team-level row that names the asking subdomain in the message (open register bss-064; bss.undecided.compliant-path-handover-message retired, second open register confirmation 16)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
     purpose: "Read the compliant alternatives given to a team."
@@ -191,6 +190,7 @@ events:
 
 open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "The context-map row names Product roadmap & improvement; in this journey the asker is Marketing or Business analytics (or the Management Team), so the event's counterpart may not be the subdomain that receives the alternatives here."
+  - "The context-map row names Product roadmap & improvement; in method help the asker is Marketing or Business analytics (or a Management Team subdomain), reached on the team-level row of open register bss-064, which has no cross-domain contract yet, so no event is defined for it."
+  - "The emitted event compliant-alternatives-given has no consumer (second open register, confirmation 23): the consumer is a tool design in the Product Team's Product roadmap & improvement, under the existing cross-domain contract; it is the Product Team's to add."
   - "No operation refers a reserved matter to the Management Team's Compliance; no capability covers that referral."
   - "Facts are marked not personal data for this journey; to be reviewed by Data Management & Security for journeys where a plan concerns a named customer or person."

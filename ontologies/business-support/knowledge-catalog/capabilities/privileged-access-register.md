@@ -31,7 +31,7 @@ The capability is a proposal in the graph (`basis: proposal`); no domain map nam
 
 Identity & access management subdomain, Data Management & Security domain, Business Support Team: "Granting, reviewing and revoking access across Durion" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.) The access policy for privileged accounts is set in Security policy & risk, in the same domain (graph: "source of the access policy for privileged accounts"; context map: "access policies").
 
-The register is a record. It holds no emergency (break-glass) access: that is held in the Management Team's Workplace technology & support ([emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md)). The graph relates the register to that subdomain for "break-glass access for the accounts the register flags".
+The register is a record. It holds no emergency (break-glass) access: that is held in the Management Team's Workplace technology & support ([emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md)). The graph relates the register to that subdomain for "break-glass access for the accounts the register flags". A break-glass use there follows a two-person rule (The Board, 10 December 2026, C-17): the team that depends on the account asks, a holder of a different role approves, and the administrator who carries it out never approves their own request; which roles ask and approve is a role question (Management open question 13). The rule is applied in `mgmt:capability/break-glass-access-custody`, not in the register.
 
 ## Roles
 

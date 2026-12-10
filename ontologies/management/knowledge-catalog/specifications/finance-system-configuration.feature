@@ -9,10 +9,13 @@
 #          ontologies/management/domain-models/journey-map.md (Allocating capital and funding envelopes
 #          across the product portfolio, stage 6; Changing the finance system's configuration),
 #          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 5),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-028; C-06)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
-# Covers only a configuration change needed for funding envelopes to be held in the books
-# (mgmt:journey/portfolio-capital-allocation, stage 6).
+# Covers a configuration change needed for funding envelopes to be held in the books
+# (mgmt:journey/portfolio-capital-allocation, stage 6), and preserving the records Compliance names
+# under a legal hold on the outside fraud investigation (who carries it out is a role question, mgmt2-091).
 # Not covered, because undecided: what is configured for an envelope (its content is not defined);
 # what a change does while it waits for platform work; notice to teams; how a test is run and recorded.
 # See Open questions in capabilities/finance-system-configuration.md.
@@ -73,3 +76,16 @@ Feature: Finance system configuration
     When it is put forward as a configuration change in Accounting & financial reporting
     Then it is not made there
     And it is a matter for platform administration in Workplace technology & support
+
+  Scenario: Records Compliance names are preserved
+    Given Compliance has requested a legal hold on the outside fraud investigation
+    And it has said which records in the finance system are to be preserved
+    When the instruction is recorded in Accounting & financial reporting
+    Then those records are kept from change and disposal while the hold lasts
+    And a disposal of any record still checks the legal hold when it takes effect
+
+  Scenario: Only which records to preserve is taken in from Compliance
+    Given Compliance sends an instruction on the outside fraud investigation
+    When the instruction would carry the hold notice or say who is implicated
+    Then only which records to preserve is taken in
+    And the hold notice stays with Compliance

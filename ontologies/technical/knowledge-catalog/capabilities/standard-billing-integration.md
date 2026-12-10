@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
 ---
 
 # Standard billing integration
@@ -39,7 +40,7 @@ The graph relates the capability to:
 
 Candidates from the graph; none is agreed.
 
-- **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each change (graph mode reason).
+- **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each change through the one release approval given in Component maintenance and release, and may decline a drafted change here; this capability gives no approval of its own (graph mode reason; tech-048; open register 2, tech2-029).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Integration design for the selected billing service".
 - **On the embedding side:** Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), named in `tech:journey/billing-service-sourcing-and-integration`, stage 7; in the Product Team's catalog the Delivery engineer approves each change to the embedded integration ([Billing integration operation](../../../product-team/knowledge-catalog/capabilities/billing-integration-operation.md), Product Team, draft).
 
@@ -108,4 +109,4 @@ None is held here. The integration is a component; the Technical Team runs it no
 6. **A faulty release.** Component advisory and withdrawal (same subdomain, no entry yet) warns adopting teams and corrects or withdraws a component; how it applies to the billing integration, which every product embeds, is not written.
 7. **Configuration.** "Billing service configuration exists in both Management and Product Team graphs; the split is not stated" (gap, `tech:journey/billing-service-sourcing-and-integration`, stage 6). What of the configuration the integration fixes for every product is not recorded.
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.
-9. **Where the one approval is given.** Decided (steward survey, Architecture & Standards 10; tech-048, 9 December 2026): the integration is released through Component maintenance and release with one approval, and it is the release approval there. This capability's approve operation is removed. Whether the publish operation here is folded into the release operation there is for the tool design (see the Technical tool design's note).
+9. **Where the one approval is given.** Decided (steward survey, Architecture & Standards 10; tech-048, 9 December 2026): the integration is released through Component maintenance and release with one approval, and it is the release approval there. This capability's approve operation is removed. Decided (Q-122, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the publish operation and its event are folded into Component maintenance and release, which emits `tech:event/component-maintenance-and-release/billing-integration-released` for a release of the integration, so a Product Team gets one event for one release.

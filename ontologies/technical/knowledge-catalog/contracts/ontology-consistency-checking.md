@@ -24,6 +24,7 @@ sources:
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/README.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 9 and 12)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-010)
 ---
 
 # Ontology consistency checking: capability contract
@@ -87,7 +88,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | A team's report or results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-consistency-checking` | Nothing crosses; the report stays with the team (guarantee 7) | The team shares it on "ontology validation tooling" if it chooses |
 | The check after a technology transfer is to run before the transfer has been released | `tech.declined.outside-ontology-consistency-checking` | Nothing is checked as the transfer's result (precondition 6) | Waits for the transfer to be released |
 | Check results are to be passed to Technology portability & migration methods (Portability pattern capture, Technology transfer support) | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 3) |
-| The report is to be read or given as showing that the ontology was preserved by a transfer | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The report shows consistency only; nothing is shown as preserved | Stops and raises the open question (entry, open question 2) |
+| The report of a trial or pattern on a sample application, which has no product catalog, is to be read or given as showing that the ontology was preserved by a transfer | `tech.not-ready.ontology-check-missing` (existing; open register 2, tech2-010) | The report shows consistency only; the result is marked "ontology check missing" and nothing is shown as preserved | Has the check run against a product's catalog and graph where one exists (Experimentation & Innovation 9) |
 
 ## Rules enforced
 

@@ -109,7 +109,6 @@ operations:
       - "tech.not-found.agent-observability-tooling-not-found"
       - "tech.not-ready.agent-observability-tooling-not-approved"
       - "tech.declined.agent-observability-tooling-is-not-a-requirement"
-      - "tech.undecided.agent-activity-route-to-security-monitoring"
     permission: "tech:permission/agent-action-observability/approve-agent-observability-tooling"
     callers:
       roles:
@@ -122,7 +121,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling is offered to every Product Team."
     open: true
-    open_note: "What the approval checks ('a complete trail') is open (contract open question 7). The tooling includes an export to Security monitoring (decision, Delivery Practices & Tooling 7); whether Security monitoring takes it is Business Support's decision (contract open question 2)."
+    open_note: "What the approval checks ('a complete trail') is open (contract open question 7). The tooling includes an export to Security monitoring (decision, Delivery Practices & Tooling 7); whether Security monitoring takes it is Business Support's decision (contract open question 2). The route is settled: each holder forwards through its own observability, in the published security-event format; nothing is forwarded from here at run time (contract guarantee 8; open register 2, Q-126)."
 
   - id: "tech:operation/agent-action-observability/decline-agent-observability-tooling"
     purpose: "Decline built agent observability tooling, so that no team is offered it."
@@ -213,7 +212,7 @@ events:
 
 open_questions:
   - "The cross-domain contract's tooling half is open (its open question 1); the event rides on the row 'observability practices & tooling' and promises only that approved tooling is offered."
-  - "No operation here passes agent activity to Security monitoring: the team exports it with the offered tooling (decision, Delivery Practices & Tooling 7), whether Security monitoring takes it is Business Support's decision, and no row links the two (contract open question 2)."
+  - "No operation here passes agent activity to Security monitoring: the team exports it with the offered tooling (decision, Delivery Practices & Tooling 7), whether Security monitoring takes it is Business Support's decision, and agent activity reaches it through each holder's own observability, never over a Technical row (contract guarantee 8; open register tech-076; open register 2, Q-126)."
   - "No operation supports legal holds or retention: no row brings the rules here, and the holder carries them out (contract open question 8)."
   - "No operation withdraws superseded tooling: no capability covers retiring monitoring tooling."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."

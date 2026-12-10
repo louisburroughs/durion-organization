@@ -13,6 +13,7 @@ sources:
   - pt:catalog/capability/roadmap-prioritization
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-050)
 ---
 
 # Imposed change assessment
@@ -54,10 +55,10 @@ Settled by a recorded decision:
 - **The assessment orders nothing.** The order is the team's collective decision (`pt:capability/roadmap-prioritization`).
 - **A change of meaning is traced in Change impact tracing**, not here.
 - **No re-prioritization without the assessment** (Product Evolution 3; `pt.not-ready.imposed-change-not-assessed` in Roadmap prioritization).
+- **The row is the existing one** (open register 2, pt2-050, decided 10 December 2026): the assessment reaches Product roadmap & improvement on the context-map row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" (Product Evolution 3); no new row is drawn. Product Development holds this entry set, because the capability is `part_of` Product engineering.
 
-Not settled; each is an open question:
+Not settled; an open question:
 
-- The context-map row that carries the assessment from Product engineering to Product roadmap & improvement is not recorded.
 - Whether the Site reliability engineer's view of the running product reaches the assessment: `pt-product-evolution` adds a use of `pt:capability/production-ai-agent-oversight` at stage 2, which is in SRE.
 
 ## Rules it depends on
@@ -80,6 +81,6 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **The row to Product roadmap & improvement** that carries the assessment (Roadmap prioritization, open question 9).
+1. **The row to Product roadmap & improvement** that carries the assessment. *Decided 10 December 2026 (open register 2, pt2-050):* the existing row (Product Evolution 3); see Exceptions.
 2. **What the assessment holds.**
 3. **Realization** is for Component sourcing to propose.

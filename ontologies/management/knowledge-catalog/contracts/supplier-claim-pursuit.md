@@ -22,6 +22,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
 ---
 
 # Claim pursuit: capability contract
@@ -33,9 +34,9 @@ Promises the corporation that a claim it has against a supplier or any other par
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The claim record | Who claims what against whom, how it arrived and where its handling stands | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`) | yes where the other party is a person; held in Disputes & claims | always |
-| The vendor relationship and performance record, for a claim | The record a claim against a vendor of the corporation rests on | Procurement (`mgmt:capability/corporate-vendor-management`, Outputs; graph edge). Open: no context-map row carries it | Open (that contract) | for a claim against a corporate vendor |
+| The contract facts for a vendor claim | The contract, its terms and the record of the issue (the vendor relationship and performance record) a claim against a vendor of the corporation rests on | Procurement, handed over by the Corporate buyer (`hand-over-contract-facts` in `mgmt:capability/corporate-vendor-management` and `mgmt:capability/shared-vendor-contract-ownership`), on the row Procurement to Disputes & claims, "Contract facts for a vendor claim" (The Board, second confirmation cycle, C-19, 10 December 2026); kept with the claim record at intake | no, unless a vendor is one person (open) | for a claim against a corporate or shared vendor |
 | A team's report of a supplier failure | That a supplier a Product Team bought from has failed it | A Product Team's Purchasing & outside services (graph edge). Open: no context-map row carries it | Open | for such a claim. Open: whether the team pursues it itself (entry, open question 5) |
-| A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`; journey stage 1), straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open | for such a claim |
+| A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`; journey stage 1), straight to Disputes & claims (steward survey Risk & Compliance 15), on the row Accounting & financial reporting to Disputes & claims | Open | for such a claim |
 | Legal advice and case support | The supplier contract and its history, legal analysis and earlier advice the claim needs | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:capability/dispute-case-support`; graph edge to Contract support) | Open | when supplied |
 | The assessment of the claim | What the claim rests on and what it may recover, prepared with AI help; never a decision | Disputes & claims (this capability) | as the claim record | before a decision |
 | The decision to pursue | Whether a person has decided to pursue the claim, and how hard | Within delegated limits, a Disputes and claims lead in Disputes & claims (the graph's candidate owner is the Disputes and claims coordinator); above a limit, the CEO once Governance lists it; a material matter, the board (steward survey Risk & Compliance 13) | no | before any pursuit |
@@ -69,7 +70,7 @@ Promises the corporation that a claim it has against a supplier or any other par
 
 ## Error behaviour
 
-Codes are *new* unless marked; new ones are proposed in this run's notes and are not yet in the Management Team's [`errors.md`](errors.md). No scenario covers the `undecided` ones; they stop and raise the open question.
+Codes are *new* unless marked; new ones are proposed in this run's notes and are not yet in the Management Team's [`errors.md`](errors.md). No scenario covers the `undecided` ones; they stop and raise the open question. `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here (The Board, second confirmation cycle, C-19, 10 December 2026): a supplier failure is pursued only once it is recorded as a claim (precondition 1), and the contract facts reach Disputes & claims on the row Procurement to Disputes & claims.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -81,7 +82,6 @@ Codes are *new* unless marked; new ones are proposed in this run's notes and are
 | Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (existing) | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
 | The delegated limit a pursuit is measured against is needed and not set, or the CEO's decision on it is not yet on Governance's list | `mgmt.undecided.claim-pursuit-decision-authority` | Nothing is pursued on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
 | It must be known whether outside counsel is needed for this pursuit | `mgmt.undecided.counsel-need-for-claim-pursuit` | Nothing is assumed about counsel | Stops and raises the open question (entry, open question 2) |
-| A supplier failure is brought and it is not defined whether it has become a claim | `mgmt.undecided.vendor-issue-to-claim-handover` (existing) | It is not pursued on an assumption | Stops and raises the open question (entry, open question 3) |
 | What must be done by when depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
 
 ## Rules enforced
@@ -101,7 +101,7 @@ Edges inside `mgmt:journey/supplier-or-third-party-claim`, and only what the sou
 | Claim pursuit | parallel_with | Outside counsel instruction (`mgmt:capability/outside-counsel-instruction`) | Both are used at stage 4; counsel is engaged "where needed", so not every pursuit requires it (open question 2) |
 | Claim pursuit | precedes | Dispute settlement and resolution (`mgmt:capability/dispute-settlement-and-resolution`) | The matter is passed on for its end (guarantee 5; stage 4 before stage 5). Not `requires`: that capability also takes matters from Defence direction |
 
-No edge to the stage 1 capabilities (Corporate vendor management, Team vendor management, Financial fraud investigation): what they report reaches Lawsuit and claim intake, and no context-map row carries it. No edge to Contract obligation advice: which Legal capability supplies the "legal advice" on the row is not recorded.
+No edge to the stage 1 capabilities (Corporate vendor management, Team vendor management, Financial fraud investigation): what they report reaches Lawsuit and claim intake (the contract facts from Procurement and the fraud finding from Accounting & financial reporting on their rows; a team's report on no row). No edge to Contract obligation advice: which Legal capability supplies the "legal advice" on the row is not recorded.
 
 ## Links
 
@@ -109,13 +109,13 @@ No edge to the stage 1 capabilities (Corporate vendor management, Team vendor ma
 - Specification: [`../specifications/supplier-claim-pursuit.feature`](../specifications/supplier-claim-pursuit.feature)
 - Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, Decisions from review, "Who owns disputes and litigation ...?", "Which Management subdomain holds disputes and litigation?", "Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers?" and "Does the Management Team get its legal advice in-house or from an outside expert service?"
-- Cross-domain contracts it relies on: [`regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`](../../../business-support/knowledge-catalog/contracts/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md) (Business Support Team, draft); Business Support owns what is exposed. External legal counsel is an external party, not a domain. No context-map row carries anything from Procurement, a Product Team or Accounting & financial reporting to Disputes & claims, so none was written.
+- Cross-domain contracts it relies on: [`regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`](../../../business-support/knowledge-catalog/contracts/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md) (Business Support Team, draft); Business Support owns what is exposed. External legal counsel is an external party, not a domain. The rows from Procurement (C-19) and Accounting & financial reporting to Disputes & claims have no cross-domain contract yet; each is the exposing side's to write. No row carries a Product Team's report.
 
 ## Open questions
 
 1. *Decided (steward survey Risk & Compliance 13):* by delegated limits (guarantee 6). The limits and what makes a matter material are not set (entry, open question 1).
 2. When outside counsel is needed (entry, open question 2).
-3. No context-map rows for the reports that start a claim (entry, open question 3). Steward survey Risk & Compliance 15 decides a row from Accounting & financial reporting straight to Disputes & claims; it is not yet in the context map.
+3. The reports that start a claim (entry, open question 3). *Decided:* the row from Accounting & financial reporting (steward survey Risk & Compliance 15) is drawn, and the contract facts for a vendor claim come on the row Procurement to Disputes & claims (The Board, second confirmation cycle, C-19). Still no row for a Product Team's report of a supplier failure.
 4. The Business Support row is one-way, and which Legal subdomain supplies the supplier contract is not recorded (entry, open question 4).
 5. Whether a team's own supplier claim is pursued here (entry, open question 5).
 6. No context-map row carries the outcome to Procurement for supplier risk (entry, open question 6).

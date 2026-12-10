@@ -15,8 +15,10 @@ sources:
   - tech:catalog/contract/ontology-coverage-measurement
   - tech:catalog/contract/ontology-consistency-checking
   - pt:catalog/contract/automated-testing
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4 and 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3 and 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
 ---
 
 # Pipeline ontology checks
@@ -57,11 +59,12 @@ Settled by recorded decisions:
 - **Both routes are intended.** The tools reach Catalog stewardship & change control on the row "ontology validation tooling"; the packaged pipeline steps reach DevOps through CI/CD practices & pipeline tooling on the row "pipeline tooling, CI checks" (decided 7 December 2026, Knowledge Engineering 3).
 - **Findings come back only by the team's choice.** A team's findings feed the Technical Team's practice assessment only when the team chooses to share them, on the row "ontology validation tooling" (decided 7 December 2026, Knowledge Engineering 9).
 - **An adopted check is an optional input the team's pipeline enforces.** The checks are an optional input the team fits to its own choices, with help on request and a way back for shortfalls (decided 7 December 2026, Product Team survey decisions, Product Development 3). A check the team adopts into its pipeline becomes one of Delivery pipeline operation's checks in DevOps, and a failure there returns the change; it arrives on the row "pipeline tooling, CI checks", and Catalog stewardship & change control reads the ontology results (Product Development 8). The team's pipeline enforces it; the Technical Team does not.
+- **What a coverage check states.** Coverage states domain coverage and guide 6 completeness (decided 7 December 2026, Technical survey decisions, Experimentation & Innovation 9), so a coverage check no longer stops on `tech.undecided.coverage-meaning-not-agreed` (open-register-2 `CONFIRMATIONS.md` point 16).
 - **A fault in the checks is warned about here.** A fault in the checks goes to Ontology quality & validation tooling, the subdomain that supplied them, which warns its adopters using the one register; a team's failed change caused by the checks is reported here as a tooling fault, with help through Technology transfer support (decided 7 December 2026, Technical survey decisions, Experimentation & Innovation 4). No capability of this subdomain yet carries the warning (open point; the graph's stage 3 of `tech:journey/ontology-quality-tool-fault` still uses Adopter fault notification).
 
 Not settled; each is an open question:
 
-- What coverage means, which the coverage checks depend on (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
+- What the coverage definition holds, which the coverage checks depend on (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
 
 ## Rules it depends on
 
@@ -89,7 +92,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The route to Product Teams. Decided 7 December 2026 (Knowledge Engineering 3): both routes, the tools on "ontology validation tooling" to Catalog stewardship & change control and the packaged pipeline steps on "pipeline tooling, CI checks" to DevOps (Exceptions).
+1. The route to Product Teams. Decided 7 December 2026 (Knowledge Engineering 3): both routes, the tools on "ontology validation tooling" to Catalog stewardship & change control and the packaged pipeline steps on "pipeline tooling, CI checks" to DevOps (Exceptions). This capability keeps only the CI/CD route; the direct route to Catalog stewardship & change control is carried by `tech:operation/ontology-coverage-measurement/publish-coverage-tooling`, `tech:operation/ontology-freshness-measurement/publish-freshness-tooling` and `tech:operation/ontology-consistency-checking/publish-consistency-checks` (decided 10 December 2026, open-register-2 `FINAL-SET.md` tech2-022).
 2. How a failed check bears on a team's release decision. Decided 7 December 2026 (Knowledge Engineering 2): a finding the team weighs; the team sets whether it blocks its own pipeline; a non-conformance only where an approved standard requires the check (Exceptions).
 3. The line between this capability (packaging the measurements as checks) and Ontology check integration (packaging checks as pipeline steps, AI-led and human-approved, in CI/CD practices & pipeline tooling) is not drawn beyond the graph descriptions. Needs agreement from `tech-delivery-practices-tooling`.
 4. Whether the Product Team's Automated testing includes the pipeline ontology checks (`pt:catalog/contract/automated-testing`, open question 5). Product Development 8 places an adopted check among Delivery pipeline operation's checks in DevOps (Exceptions); whether Automated testing also includes it is still open. Needs agreement from `pt-product-development`.

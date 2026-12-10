@@ -97,7 +97,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: no context-map row carries the referral to Governance or to Employment & separation, so no event is written; who decides that a concern has not been settled, or has become a complaint, is not recorded."
+    open_note: "Contract open question 3: no context-map row carries the referral to Governance or to Employment & separation, so no event is written; who decides that a concern has not been settled, or has become a complaint, is not recorded. A C-level subject or a mixed complaint goes to the board (open register mgmt2-013); no output to the board is written because the route (directly or through Governance's intake) is not recorded (contract open question 8)."
 
   - id: "mgmt:operation/code-of-conduct-application/record-in-team-handling"
     purpose: "Record only that a conduct concern that was not a complaint has been settled by the members concerned in conversation and is closed."

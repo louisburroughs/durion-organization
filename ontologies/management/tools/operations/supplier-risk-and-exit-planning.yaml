@@ -172,7 +172,6 @@ operations:
     guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "mgmt.not-found.supplier-risk-position-not-found"
-      - "mgmt.undecided.risk-report-link-not-agreed"
     permission: "mgmt:permission/supplier-risk-and-exit-planning/approve-assessment-or-plan"
     callers:
       roles:

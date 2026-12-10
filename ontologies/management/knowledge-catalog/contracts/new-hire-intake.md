@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-096)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # New-hire intake: capability contract
@@ -51,7 +52,8 @@ Promises a team that the person it has selected is approved against the publishe
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring (Product Team); Employment & separation | yes |
+| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring of the handing-over team (Product Team; Business Support Team for its own hire, on the row "Talent acquisition: the outcome of a hire the team handed over", Q-104, second confirmation cycle, 10 December 2026); Employment & separation | yes |
+| That the selected person withdrew | The fact of the withdrawal only: no reason and no other personal data (guarantee 12; Q-104, Board answer C-06, 10 December 2026) | Membership & hiring of the handing-over team (Product Team or Business Support Team), on the same row | yes |
 | The employee, handed back to the team | That the person is employed by Durion and is a member of the team, on the first day after eligibility is verified (steward survey Human Resources 6) | Membership & hiring of the selecting team | yes |
 | The joiner signal | That a new hire has signed and is to be equipped; access follows by rule (steward survey Human Resources 6) | Workplace technology & support (joiner and leaver setup) only; joiner and leaver setup sends the one signal to Identity & access management, identity before accounts (conflict 1) | yes |
 | The new-hire handover | That a hire has become an employee to keep (context map) | Talent retention | yes |
@@ -74,15 +76,16 @@ Promises a team that the person it has selected is approved against the publishe
 7. When intake is complete the new-hire handover has passed to Talent retention ("The new hire is handed over to be kept").
 8. The joiner signal goes when the employment agreement is signed, and access follows by rule ("The joiner signal goes when the employment agreement is signed"; steward survey Human Resources 6).
 9. The person is handed to the team on the first day and never before eligibility is verified; benefits enrolment may finish later and devices are not a condition ("The team receives the new hire on the first day, after eligibility is verified"; "No new hire is handed to the team before eligibility is verified").
-10. Every team's selected hire reaches intake by the same route, with no approver between selection and intake; a hire for the CEO or CTO founder role is handled by the board, and any other C-suite role is filled through the Management Team's own hiring ("Every team's selected hire reaches intake by the same route"; "A hire for a CEO or CTO founder role is not taken in through a team's hiring"; steward survey Human Resources 8).
+10. Every team's selected hire reaches intake by the same route, with no approver between selection and intake; a founder is not hired: when a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints the successor CEO or CTO (Governance), not the team; the appointee then joins through this usual intake; any other C-suite role is filled through the Management Team's own hiring ("Every team's selected hire reaches intake by the same route"; "A founder is not hired; the board appoints a successor CEO or CTO"; steward survey Human Resources 8; Board answer 1, open register mgmt2-011; second open register, Confirmation 1, 10 December 2026). The appointment reaches Talent acquisition from Governance on the drawn row "Governance to Talent acquisition: the board's appointee as successor CEO or CTO" (`board-reporting` `precedes` this capability, only for a successor CEO or CTO appointed by the board; Q-018, second confirmation cycle, 10 December 2026); `team-hiring-within-procedures` does not pass the appointee. To be checked against the founding documents once they are in the RAG.
 11. A Business Support Team hire is received only from the Business Support Team itself, which alone hands its selected hire over; a screened person put forward by anyone else is not taken in ("A Business Support hire is received only from the team"; Business Support Team Management 3).
+12. When the selected person withdraws before employment starts (declining the offer included), the handing-over team's Membership & hiring is told that the person withdrew, and nothing else: no reason and no other personal data. What the team does next (reopen selection or close the vacancy) stays in its own Membership & hiring and is not part of the message; intake puts no other candidate in the person's place (guarantee 3) (Q-104, `mgmt-human-resources` Proposal confirmed by Board answer C-06, 10 December 2026).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A published condition of employment is not met | `mgmt.declined.published-condition-not-met` | The hire is declined on that condition and no employment agreement is prepared. Open: what happens to the vacancy and the selection | The team decides what to do with its vacancy; Open |
-| The selected person withdraws or declines before employment starts, including declining the offer | `mgmt.withdrawn.selected-person-withdrew` | Open | Open (entry, Exceptions) |
+| The selected person withdraws or declines before employment starts, including declining the offer | `mgmt.withdrawn.selected-person-withdrew` | Intake stops for the person; the handing-over team's Membership & hiring is told only that the person withdrew (guarantee 12). Open: what happens to an agreement or eligibility record already started | The handing-over team decides in its own Membership & hiring whether to reopen selection or close the vacancy |
 | The selection does not fit the hiring procedures, the team budget or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | The hire is not declined on it unless it is a published condition (guarantee 2). Open: whether these count as conditions | Stops and raises the open question (entry, open question 1) |
 | No condition has been published to test against | `mgmt.undecided.conditions-not-defined` | See [conditions of employment publication](conditions-of-employment-publication.md) | Stops and raises the open question |
 | A check cannot be completed | the check's own code, passed on | See the two check contracts | See the two check contracts |
@@ -106,7 +109,7 @@ Promises a team that the person it has selected is approved against the publishe
 | New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 3). The check starts once the offer is accepted (open register mgmt-094); it runs in Employment & separation and intake receives only the result, met or not met (mgmt-092) |
 | New-hire intake | precedes | Non-hire record disposal (`bss:capability/non-hire-record-disposal`) | Disposal follows the hand-over of the selected hire (hiring journey, stages 6 and 7) |
 
-Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts.
+Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts. The edge Board reporting (`mgmt:capability/board-reporting`) `precedes` New-hire intake, condition "only for a successor CEO or CTO appointed by the board" (not `requires`; Q-018, second confirmation cycle, 10 December 2026), is Governance's and is listed for the graph.
 
 ## Links
 
@@ -123,4 +126,5 @@ Edges from Employment agreements and Employment eligibility verification to inta
 3. When a person counts as a team member is settled (guarantee 9: the first day, after eligibility is verified); when a person counts as employed is not (entry, open question 7).
 4. Settled (Product Team Management 3; open register mgmt-078): the team's hand-over triggers a direct transfer of the selected person's applicant record from Candidate screening support to Human Resources (Inputs), received in Talent acquisition through this capability. The context-map row is for the cartographer to draw (mgmt-096); the Human Resources half of the parked point (Management domain map, open question 8, second item) on "personal data stays inside this domain" stays open.
 5. Settled (open register mgmt-093): every journey that reaches intake for a person new to Durion as an employee uses the published conditions and eligibility verification; the background check runs only where a published condition calls for it. A transfer or member exchange does not come here (steward survey Human Resources 10).
-6. Non-Product teams' hires reaching intake have no context-map row of their own (steward survey Human Resources 8 sends them by the Product Team's route); listed in the knock-on notes.
+6. Non-Product teams' hires reaching intake have no context-map row of their own (steward survey Human Resources 8 sends them by the Product Team's route); listed in the knock-on notes. For the Business Support Team, the outcome coming back (approval, decline or withdrawal) has its own row, "Talent acquisition: the outcome of a hire the team handed over ... to Membership & hiring" (Q-104, second confirmation cycle, 10 December 2026; drawn by the cartographer).
+7. Settled (Q-104; Board answer C-06, 10 December 2026): the selected person's withdrawal is recorded by `record-withdrawal` and only its fact is passed to the handing-over team (guarantee 12). What happens to an employment agreement or an eligibility record already started for the person is not recorded.

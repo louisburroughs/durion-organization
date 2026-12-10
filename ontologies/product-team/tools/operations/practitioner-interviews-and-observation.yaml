@@ -86,7 +86,7 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [3]
-    guarantees: [6]
+    guarantees: [6, 7, 10]
     errors:
       - "pt.not-ready.research-safeguards-not-applied"
       - "pt.undecided.practitioner-recruitment"
@@ -97,7 +97,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 9 December 2026 (open register pt-102). Open: any rule for incentives (pt-103, policy content) and the personal-data flag review."
+    open_note: "Added 9 December 2026 (open register pt-102). Also used for a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). Open: any rule for incentives (pt-103, policy content) and the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-session"
     purpose: "Record what was said and observed in an interview or observation session, as a research record held in Knowledge acquisition & practitioner research."
@@ -118,16 +118,22 @@ operations:
         personal_data: true
         required: always
         note: "Recorded in Research privacy safeguards (Product Ontology 5); the form in which consent is obtained is open (contract open question 1)."
+      - fact: "The withdrawal record"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: conditional
+        note: "When the practitioner has withdrawn; recorded in Research privacy safeguards (open register 2, tech2-049)."
     outputs:
       - fact: "The research records"
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [4, 5, 8, 9]
+    guarantees: [4, 5, 8, 9, 10]
     errors:
       - "pt.not-ready.practitioner-research-question-not-framed"
       - "pt.not-ready.research-safeguards-not-applied"
       - "pt.undecided.practitioner-consent-recording"
+      - "pt.not-permitted.practitioner-withdrawn"
       - "pt.undecided.practitioner-participation-shortfall-or-withdrawal"
     permission: "pt:permission/practitioner-interviews-and-observation/record-session"
     callers:
@@ -136,7 +142,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where consent is recorded, a person present and piloted versions are decided (Product Ontology 5 and 6). Still open: the form of consent and what follows a withdrawal (contract open questions 1 and 4). The error codes for a missing consent record (`pt.not-ready.practitioner-consent-not-recorded`), a session with no person present (`pt.not-permitted.ai-session-without-person`) and an unpiloted version (`pt.not-ready.research-method-version-not-piloted`) are defined in errors.md."
+    open_note: "Where consent is recorded, a person present and piloted versions are decided (Product Ontology 5 and 6). A withdrawal is decided (open register 2, tech2-049): nothing more is recorded from the practitioner. Still open: the form of consent, a shortfall in a round that is not a pilot and what happens to records already made (contract open questions 1 and 4). The error codes for a missing consent record (`pt.not-ready.practitioner-consent-not-recorded`), a session with no person present (`pt.not-permitted.ai-session-without-person`) and an unpiloted version (`pt.not-ready.research-method-version-not-piloted`) are defined in errors.md."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-findings"
     purpose: "Record the findings drawn from research records (goal, value, decisions, inputs, outcomes, exceptions, constraints, and differences between what is said and done), with provenance and no practitioner's personal details."
@@ -212,7 +218,30 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/ai-assisted-interview-method/interview-method-set"
+    direction: consumes
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+  - id: "tech:event/practitioner-observation-method/observation-method-approved"
+    direction: consumes
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+  - id: "tech:event/agent-conducted-practitioner-interviews/agent-interview-method-published"
+    direction: consumes
+    fact: "The agent-conducted interview method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+
 open_questions:
-  - "No event: findings pass to Catalog stewardship & change control inside the Product Ontology domain, and the Technical Team's method rows have no cross-domain contract."
-  - "No operation recruits practitioners yet, though recruitment now sits here (Product Ontology 5); consent is recorded in Research privacy safeguards, whose form is not defined (contract open questions 1 and 2)."
-  - "The personal-data flags on research records and practitioners' accounts have not been reviewed by Data Management & Security."
+  - "Findings pass to Catalog stewardship & change control inside the Product Ontology domain, so no event is emitted. Three method releases from the Technical Team are consumed (added 10 December 2026 under point 23 of The Board's confirmations); taking a method version stays the team's choice, and only a piloted version is used (Product Ontology 6, contract guarantee 9)."
+  - "Recruitment is recorded by record-practitioner-recruitment (Product Ontology 5; also for a hosted pilot, open register 2, tech2-049); consent is recorded in Research privacy safeguards, whose form is not defined (contract open questions 1 and 2)."
+  - "The personal-data flags on research records, recruitment and practitioners' accounts have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."

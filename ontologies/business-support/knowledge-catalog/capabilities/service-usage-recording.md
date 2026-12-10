@@ -59,7 +59,7 @@ Settled by a recorded source:
 - **Charging.** The record is never a basis for charging a team ([usage is not a basis for charging](../policies/usage-is-not-a-basis-for-charging.md), whose scope names this capability).
 - **Nothing to record.** Usage is captured "from request records" (graph, reason for the mode): where no request has been recorded at intake, no usage is recorded, except a delivered screening (next point).
 - **A screening.** Recorded after delivery, from Candidate screening support's report, as that a screening was delivered to a team; the record holds no candidate data, and the service desk holds none (People Enablement 1).
-- **Named people.** Usage is counted per team and per service only, with no named individuals and so no personal data, subject to confirmation by Data Management & Security (Team Management other 17).
+- **Named people.** Usage is counted per team and per service only, with no named individuals and so no personal data (Team Management other 17); the requester's name and the request as the team worded it are never copied into the usage record (confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
 - **The team's hiring.** The record says that a team asked for training. It says nothing about the team's vacancy, candidates or hiring decision, which stay with the team (journey outcome: "the team runs its own hiring").
 
 Not settled; each is an open question:
@@ -93,7 +93,7 @@ No rule is recorded for what a usage record holds, when it is made, how long it 
 
 ## Personal data
 
-Usage is counted per team and per service only, with no named individuals and so no personal data, subject to confirmation by Data Management & Security (Team Management other 17). A usage record does not name the person who asked or the members who were trained, and a screening's record holds no candidate data (People Enablement 1). Nothing about a person is stored in this repository.
+Usage is counted per team and per service only, with no named individuals and so no personal data (Team Management other 17; confirmed with Data Management & Security, Q-110, 10 December 2026): the requester's name and the request as the team worded it are never copied into the usage record. A usage record does not name the person who asked or the members who were trained, and a screening's record holds no candidate data (People Enablement 1). Nothing about a person is stored in this repository.
 
 ## Open questions
 
@@ -104,5 +104,5 @@ Usage is counted per team and per service only, with no named individuals and so
 5. **Confidential services, unlisted requests, and a request withdrawn or changed** after it was recorded: see Exceptions.
 6. **Who may read the record of service usage.** Inside the subdomain, reporting, planning and satisfaction measurement draw on it. `mgmt:journey/service-performance-review` uses this capability at stage 1, and no context-map row carries service usage to the Management Team (the row with Shared services management carries "Service agreements").
 7. **Retention.** "Whether service usage records are company records under the retention schedule is not stated" (gap in the journey *Closing a team's service relationship*, stage 3). No period is recorded.
-8. **Personal data** (see above): decided as none, per team and per service only (Team Management other 17), subject to confirmation by Data Management & Security.
+8. *(Closed, Q-110, 10 December 2026.)* **Personal data** (see above): none, per team and per service only (Team Management other 17), confirmed with Data Management & Security. How small-team counts are shown follows Business Support's data classification (Data Management & Security 18), policy content still open.
 9. **Role question, parked:** who holds the Service request coordinator role is a role question for the Management domain map's open questions.

@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/contract/emergency-declaration-and-coordination
   - mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
   - tech:catalog/capability/escalation-to-management
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency referral and response
@@ -58,7 +59,7 @@ So an AI agent may draft a referral and track the actions that carry out a bindi
 ## Ends when
 
 - For the referral: the matter has been referred to Enterprise risk, and what comes back (a declaration, or a decision not to declare) is recorded in the team.
-- For the response: the team has carried out the Management Team's binding decisions and returned to normal consensus decision-making with the episode recorded (`tech:journey/emergency-referral-and-response`, outcome). How a declared emergency is closed and returned to the teams is not defined (`mgmt:journey/cross-team-emergency`, stage 6, gap), so when the response ends is open (Open questions 4).
+- For the response: the team has carried out the Management Team's binding decisions and returned to normal consensus decision-making with the episode recorded (`tech:journey/emergency-referral-and-response`, outcome). Decided 10 December 2026 (open register 2, mgmt2-046): the closure is an input from Enterprise risk (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9) and the emergency stays declared for the team until it arrives (Open questions 4).
 
 ## Exceptions
 
@@ -78,7 +79,6 @@ Not settled; each is an open question:
 - What kind of matter the Technical Team refers, given that it runs nothing in production (Technical domain map, scope decision "Production operations": "None").
 - The criteria for "crosses teams or cannot wait for consensus".
 - How a binding decision sits with the team's consensus, and what happens if it would have the team operate something in production.
-- How the emergency is closed and the team returns to consensus decision-making.
 
 ## Rules it depends on
 
@@ -111,7 +111,7 @@ A referred matter may concern people (cross-domain contract, Required: "Open: ma
 1. **What the Technical Team refers.** It runs nothing in production, and the triggers speak of incidents; which of its matters can cross teams or fail to wait for consensus is not recorded (cross-domain contract, open question 1; `mgmt:journey/cross-team-emergency`, stage 1).
 2. **Which Technical Team role refers** (gap, `mgmt:journey/cross-team-emergency`, stage 1). The graph makes the Consensus facilitator accountable; the Technical journey names the Consensus facilitator and the Work coordinator. Role question, parked for the Management domain map.
 3. **The criteria for "crosses teams or cannot wait for consensus"**, and how the team judges a matter meets them without consensus (`mgmt:catalog/contract/emergency-declaration-and-coordination`, open question 2).
-4. **How the emergency is closed** and the team returns to consensus decision-making (gap, `mgmt:journey/cross-team-emergency`, stage 6).
+4. **Closed** (open register 2, mgmt2-046): the closure is an input from Enterprise risk (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`); the emergency stays declared for the team until it arrives; no code replaces `mgmt.undecided.emergency-closure`.
 5. **What a binding decision may cover** and how it sits with the team's consensus (`mgmt:catalog/capability/emergency-declaration-and-coordination`, open question 4); in particular whether a binding decision may have the Technical Team operate something in production, against the scope decision "Production operations: None".
 6. **Whether a referral can be withdrawn** when the matter falls away before Enterprise risk decides. Not recorded.
 7. **Personal data** in a referral (above).

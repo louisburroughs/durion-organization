@@ -5,22 +5,23 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Product Teams, row "Advice on the financial effect of a service credit or refund"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (bss:journey/credit-refund-financial-effect),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10; Go-to-Market 7),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario is written for: a credit or refund outside the team pricing limit; how the effect on profit participation
-# is worked out; the review after the effect. Each is an open question in the capability entry.
+# No scenario is written for: how the effect on profit participation is worked out; the review after the effect;
+# what the team pricing limit measures for a credit or refund. Each is an open question in the capability entry.
 Feature: Credit and refund advice
-  Advises a team on the financial effect of the service credits and refunds it is considering or has promised
-  within the team pricing limit. The team decides; advice never becomes approval.
+  Advises a team on the financial effect of the service credits and refunds it is considering or has promised.
+  The team decides; advice never becomes approval.
 
   Background:
     Given a Product Team whose Customer success & accounts handles a customer's service credit or refund
-    And product results for the team's product are available from Product economics & profit participation
 
   Scenario Outline: A team is told the financial effect of a service credit or refund
-    Given the team <position> a service credit or refund to a customer
+    Given product results for the team's product are available from Product economics & profit participation
+    And the team <position> a service credit or refund to a customer
     When the team asks the Business Support Team for advice on its financial effect
     Then the Customer success partner receives advice on what the service credit or refund does to the team's revenue and product P&L
     And the decision on the service credit or refund stays with the team
@@ -58,3 +59,19 @@ Feature: Credit and refund advice
     When the team compares its actuals with its budget
     Then the cost of the credit or refund reaches the team from the books as a cost that reduces net subscription profit
     And nothing for the comparison comes from the Business Support Team's advice
+
+  # Second confirmation cycle, Q-090 (10 December 2026); an extension of Financial Advisory 5.
+  Scenario: Without product results, partial advice still goes out
+    Given the team's product has no product results yet
+    When the team asks for advice on the financial effect of a service credit or refund
+    Then the Customer success partner receives partial advice on the effect the credit or refund itself has on the team's revenue and budget
+    And the advice names the missing inputs
+    And the decision on the service credit or refund stays with the team
+
+  # Second confirmation cycle, Q-093 (10 December 2026); Go-to-Market 7; Strategy & Governance 5; FINAL-SET pt-022; mgmt2-010.
+  Scenario: A credit or refund above the limit is advised on and goes to Governance as a request
+    Given the service credit or refund the team is considering would fall above the team pricing limit
+    When the team receives advice on its financial effect
+    Then the advice states the effect and that the credit or refund is above the limit
+    And the advice does not make a request to Governance on the team's behalf
+    And a credit or refund the team still wants goes to Governance as a request for a recorded exception

@@ -1,0 +1,256 @@
+# Tool design for the capability "Team risk reporting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/team-risk-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14)
+#
+# Kept visible: no operation here assesses, ranks, treats or accepts a risk for the enterprise,
+# changes a budget, plan or TMLU, translates a risk into the enterprise risk taxonomy, or names a
+# member. Nothing is sent to Enterprise risk until the Management Team has agreed the report by
+# consensus; nobody outside the team approves it. The accountable role is a role question (Q-083,
+# kind R): the candidate caller below is the work coordinator, and the approver is the team's
+# consensus, stated in words with no role id.
+
+id: "mgmt:tools/operations/team-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-risk-reporting"
+contract: "mgmt:catalog/contract/team-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Not reviewed by the Technical Team's Component sourcing. The other teams' designs propose use of the one enterprise risk register application proposed for Enterprise risk (Product Team, pt-038); no proposal is made here."
+
+operations:
+  - id: "mgmt:operation/team-risk-reporting/list-team-risk-inputs"
+    purpose: "List the risk inputs the Management Team holds for the cycle: the residual key-person dependency and continuity input, and any risks to its own work or budget."
+    kind: query
+    when_to_use: >-
+      Use it before assembling the report, to see what the team's other capabilities already hold
+      for the cycle.
+    when_not_to_use: >-
+      It changes nothing and sends nothing to Enterprise risk. It is not an assessment or ranking,
+      it lists no event-driven report, and it names no member.
+    inputs:
+      - fact: "The residual key-person dependency and continuity input"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "From key-person-dependency-management, by responsibility. May point to one member in a small team; the output carries aggregates only (Risk & Compliance 5 and 7)."
+      - fact: "Risks to the team's own work"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: open
+        note: "Proposed, mirroring the other teams; no decision lists it (contract open question 4)."
+      - fact: "Risks to the team's own operating budget"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: open
+        note: "Proposed, mirroring the other teams; no decision names it (contract open question 4)."
+    outputs:
+      - fact: "The inputs for the cycle, as aggregates"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 5, 8]
+    errors:
+      - "mgmt.undecided.team-risk-not-defined"
+      - "mgmt.not-permitted.fact-identifies-a-person"
+    permission: "mgmt:permission/team-risk-reporting/list-team-risk-inputs"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-budget-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What a team risk is, and whether the work and budget inputs belong in the report, are open (contract open questions 2 and 4)."
+
+  - id: "mgmt:operation/team-risk-reporting/propose-team-risk-report"
+    purpose: "Draft the Management Team's one risk report for the cycle from its inputs, saying no risk when there is none, for the team to agree."
+    kind: command
+    when_to_use: >-
+      Use it when a reporting cycle for enterprise risk has opened, or when the team's residual
+      key-person dependency is to be reported (mgmt:journey/mgmt-key-person-dependency, stage 5).
+      The draft reports nothing: nothing is sent until the team has agreed it.
+    when_not_to_use: >-
+      Do not use it to carry an event-driven report, to name a member, or to assess anything for the
+      enterprise. It changes no budget, plan or TMLU.
+    inputs:
+      - fact: "The residual key-person dependency and continuity input"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "Aggregates only in the draft; a group too small to hide a person is merged or withheld, with the reason given."
+      - fact: "Risks to the team's own work"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: open
+        note: "Proposed (contract open question 4)."
+      - fact: "Risks to the team's own operating budget"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: open
+        note: "Proposed (contract open question 4)."
+      - fact: "That a reporting cycle for enterprise risk has opened"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. The cycle's length is Enterprise risk's policy content."
+    outputs:
+      - fact: "A drafted team risk report, awaiting the team's agreement"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4, 5, 8]
+    errors:
+      - "mgmt.not-permitted.fact-identifies-a-person"
+      - "mgmt.declined.event-risk-not-carried-in-team-risk-report"
+      - "mgmt.undecided.team-risk-not-defined"
+      - "mgmt.undecided.team-risk-reporting-cycle-not-defined"
+    permission: "mgmt:permission/team-risk-reporting/propose-team-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The Management Team, by consensus, before the draft is treated as the report (which role records the consensus is a role question, Management domain map open question 13)"
+      moment: before_effect
+      what_is_approved: "The drafted report, before anything in it is sent to Enterprise risk."
+    open: true
+    open_note: "What a team risk is, and the cycle's length, are open (contract open questions 1 and 2); the accountable role is a role question (open question 3)."
+
+  - id: "mgmt:operation/team-risk-reporting/record-team-agreement"
+    purpose: "Record that the Management Team has agreed the drafted report by consensus, so that it may be sent."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on the drafted report (Consensus decision-making).
+      If consensus fails, the Management Team's own route applies (Business Support's coaching, then
+      the CEO or the CTO) and nothing is sent.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not a vote, approves no treatment of a risk, and nobody
+      outside the team may stand in for the team's agreement.
+    inputs:
+      - fact: "The drafted team risk report"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the Management Team has agreed the report by consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Which role records it is a role question (contract open question 3)."
+    outputs:
+      - fact: "The agreed team risk report"
+        to: "mgmt:subdomain/project-management"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-ready.team-risk-report-not-assembled"
+      - "mgmt.not-ready.team-risk-report-not-agreed"
+      - "mgmt.not-permitted.fact-identifies-a-person"
+    permission: "mgmt:permission/team-risk-reporting/record-team-agreement"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The Management Team, by consensus (the record is of that consensus; no single role approves)"
+      moment: before_effect
+      what_is_approved: "That the team's consensus on the report is recorded and the report may be sent."
+    open: true
+    open_note: "Which role records the team's consensus is a role question (contract open question 3)."
+
+  - id: "mgmt:operation/team-risk-reporting/hand-over-team-risk-report"
+    purpose: "Send the Management Team's agreed risk report to Enterprise risk, for the enterprise risk register."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed the report for the cycle. It sends one report per cycle, on the
+      row Project management to Enterprise risk (Q-083).
+    when_not_to_use: >-
+      Never for a draft. It writes nothing to the enterprise risk register itself and asks Enterprise
+      risk for no approval.
+    inputs:
+      - fact: "The agreed team risk report"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The Management Team's risk report for the cycle, for the enterprise risk register"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 6, 7]
+    errors:
+      - "mgmt.not-ready.team-risk-report-not-agreed"
+      - "mgmt.not-found.team-risk-report-not-found"
+      - "mgmt.declined.outside-team-risk-reporting"
+      - "mgmt.declined.team-risk-report-already-received"
+    permission: "mgmt:permission/team-risk-reporting/hand-over-team-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The Management Team, by its recorded consensus on the report (no single role approves)"
+      moment: before_effect
+      what_is_approved: "That the agreed report is sent to Enterprise risk."
+    open: true
+    open_note: "The row Project management to Enterprise risk (Q-083) is for the cartographer to draw; the operation stays open until the map shows it. No event is written: no cross-domain contract carries the row."
+
+  - id: "mgmt:operation/team-risk-reporting/read-team-risk-report"
+    purpose: "Read the Management Team's agreed risk report for a cycle."
+    kind: query
+    when_to_use: >-
+      Use it to see what the team reported for a cycle, or when Enterprise risk collects risk reports.
+    when_not_to_use: >-
+      It never returns a draft the team has not agreed. It gives no assessment or ranking and nothing
+      about one person.
+    inputs:
+      - fact: "Which cycle's report is asked for"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed team risk report"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-ready.team-risk-report-not-agreed"
+      - "mgmt.not-found.team-risk-report-not-found"
+    permission: "mgmt:permission/team-risk-reporting/read-team-risk-report"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+
+events: []
+
+open_questions:
+  - "No event is written: the row Project management to Enterprise risk (Q-083) runs between two domains of the Management Team and no cross-domain contract carries it; record-risk-report in enterprise-risk-register takes the report as an input fact."
+  - "No operation takes in risk insight coming back from Enterprise risk (the two-way half of the row; contract open question 5)."
+  - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
+  - "The accountable role is a role question (Q-083, kind R); the approvals name the team's consensus in words, with no role id."
+  - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true."

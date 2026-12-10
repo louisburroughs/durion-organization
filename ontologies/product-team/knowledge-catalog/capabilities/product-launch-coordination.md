@@ -21,6 +21,8 @@ sources:
   - pt:catalog/contract/release-deployment
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
 ---
 
 # Product launch coordination
@@ -47,7 +49,8 @@ Post-launch results arrive from Business analytics on the row "Business analytic
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Product marketer (`pt:role/product-marketer`).
-- **Contributing:** Account executive (`pt:role/account-executive`): "Sales readiness for the release". Roadmap steward (`pt:role/roadmap-steward`): "Content and timing of the release from the roadmap". Business analyst (`pt:role/business-analyst`): "Post-launch results for the launch review".
+- **Contributing:** Roadmap steward (`pt:role/roadmap-steward`): "Content and timing of the release from the roadmap". Business analyst (`pt:role/business-analyst`): "Post-launch results for the launch review".
+- **The Account executive** (`pt:role/account-executive`) no longer contributes to this capability: its part in a launch is as the accountable role of `pt:capability/sales-readiness-confirmation`, which this capability `requires` (open register 2 pt2-003).
 - **Named on stage 4 of the journey, with no graph edge to this capability:** Support specialist (`pt:role/support-specialist`) and Education content author (`pt:role/education-content-author`).
 
 ## How it is done
@@ -73,6 +76,7 @@ Settled by decision (steward survey, Go-to-Market 10):
 - **The launch decision** is the team's: it decides go or no-go by consensus, recorded in the Team decision record.
 - **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly. Sales readiness is confirmed by `pt:capability/sales-readiness-confirmation`, which this capability `requires`; for a launch that sells it is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans (open register pt-109). Support readiness is confirmed by `pt:capability/support-launch-readiness-confirmation` in Customer Experience, reached through `pt:journey/release-education-readiness`.
 - **An area is not ready.** The team decides by consensus to wait or to go without it.
+- **Proposal** (open register 2 pt2-030, part 3; not a decision): a launch "sells" when its release puts a new or changed plan or price on sale, and this capability marks it so when it takes the launch in; any other launch has no billing condition on sales readiness.
 - **The launch review** is run by this capability, on stage 6 of the journey.
 
 Settled by decision (steward survey, Customer Experience 10):
@@ -82,7 +86,7 @@ Settled by decision (steward survey, Customer Experience 10):
 Settled by the graph, the maps or the catalog:
 
 - **The judgement is a person's.** AI tracks the checklists and drafts the review; it does not decide that the launch goes (graph mode reason, candidate).
-- **Each area confirms its own readiness.** Readiness of support and education is confirmed by Customer Experience back to launch coordination (`pt:journey/release-education-readiness`, stage 4); sales readiness sits with the Account executive (graph edge). Marketing does not declare another area ready.
+- **Each area confirms its own readiness.** Readiness of support and education is confirmed by Customer Experience back to launch coordination (`pt:journey/release-education-readiness`, stage 4); sales readiness is confirmed in `pt:capability/sales-readiness-confirmation`, owned by the Account executive (open register 2 pt2-003). Marketing does not declare another area ready.
 - **What is launched comes from the roadmap.** Launch coordination takes the content and timing of the release from Product roadmap & improvement (graph relation) and changes neither; the roadmap changes only by the team's consensus ([Consensus, never voting](../invariants/consensus-not-voting.md); `pt:catalog/contract/roadmap-item-handoff`, guarantees on handing on only agreed items).
 - **Nothing is deployed here.** An approved release is deployed in Release deployment (DevOps) and rolled back in Release planning and rollback (`pt:catalog/contract/release-deployment`; `pt:catalog/contract/release-planning-and-rollback`).
 - **The launch stands on the team's agreed positioning, approved material and agreed plans.** The journey outcome names "positioning, materials, plans and sales readiness in place"; each is the team's only once agreed or approved in its own capability (`pt:catalog/contract/product-positioning`; `pt:catalog/contract/marketing-materials-production`; `pt:catalog/contract/plan-and-subscription-design`).

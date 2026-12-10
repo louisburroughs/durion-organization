@@ -212,6 +212,15 @@ operations:
     open: true
     open_note: "How superseded records are shown is open (contract open question 3)."
 
+events:
+  - id: "tech:event/adr-and-ddr-practice/decision-record-practice-approved"
+    direction: consumes
+    fact: "The decision record practice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates"
+    counterpart: "tech:subdomain/specification-contract-methods"
+    operation: "pt:operation/model-decision-record/propose-record"
+
 open_questions:
-  - "No event: the record passes inside the Product Ontology domain, and no context-map row carries it to Product succession & continuity (contract open question 4)."
+  - "No event is emitted: the record passes inside the Product Ontology domain, and no context-map row carries it to Product succession & continuity (contract open question 4). The Technical Team's decision record practice is consumed by propose-record (added 10 December 2026 under point 23 of The Board's confirmations); it arrives on the row that lands in Catalog stewardship & change control, which shares a model with this subdomain inside the Product Ontology domain, and it is an optional input (Product Development 3)."
   - "How a record is revisited or superseded, and who confirms it once its authors have left, is open (contract open question 3)."

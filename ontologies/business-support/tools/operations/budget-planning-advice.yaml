@@ -133,9 +133,9 @@ operations:
     open_note: "Only the record of the advice is open, including its recipient and its personal-data status (contract, Outputs table and open question 4). The advice and the offer are not open."
 
 events:
-  - id: "pt:event/operating-budget-planning/budget-advice-request"
+  - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
     direction: consumes
-    fact: "That a team asks for budget planning advice, with its draft operating budget or the change to it"
+    fact: "That a team asks for budget planning advice, with its draft operating budget or the change to it, and the product results, forecast and recorded spend it has assembled (Financial Advisory 7)"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "pt:subdomain/team-budget-pl"
@@ -149,7 +149,7 @@ events:
     operation: "bss:operation/budget-planning-advice/approve-budget-advice"
 
 open_questions:
-  - "No operation for the team to make the request: under this mode's rule every command needs an approval before effect, which on a team's request would read as a gate, against the policy financial-advice-is-advisory. The request arrives as the consumed event. The id of that event is this file's guess at the Product Team's side; needs agreement from pt-finance."
+  - "No operation for the team to make the request: under this mode's rule every command needs an approval before effect, which on a team's request would read as a gate, against the policy financial-advice-is-advisory. The request arrives as the consumed event, which uses the id the Product Team's operating-budget-planning emits (pt:event/operating-budget-planning/draft-budget-for-advice; second open register confirmations, point 23, 10 December 2026). The advice goes back on bss:event/budget-planning-advice/budget-advice; the Product Team side still consumes its own id pt:event/operating-budget-planning/budget-advice-received, to be changed by pt-finance."
   - "Whether asking for the advice is required before a hire (contract open question 1); if it is, a later stage needs a way to check that advice was given, and no such operation is designed here."
   - "No actual product results or forecast: the propose operation prepares partial advice on the budget effect alone, naming the missing inputs (survey decision, Financial Advisory 5)."
   - "Product results, forecast and recorded spend arrive with the team's request; no operation reads the team's forecast or Payables' spend report directly (survey decision, Financial Advisory 7)."

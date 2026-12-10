@@ -41,7 +41,6 @@ operations:
     guarantees: [1, 5, 6]
     errors:
       - "mgmt.not-found.employee-record-not-opened"
-      - "mgmt.undecided.time-recording-coverage"
       - "mgmt.undecided.time-record-source-and-confirmation"
       - "mgmt.undecided.time-record-correction"
     permission: "mgmt:permission/time-recording/record-time-worked"
@@ -120,7 +119,6 @@ operations:
       - "mgmt.not-ready.pay-period-not-closed"
       - "mgmt.undecided.pay-period-not-defined"
       - "mgmt.not-found.time-record-not-found"
-      - "mgmt.undecided.time-recording-coverage"
     permission: "mgmt:permission/time-recording/hand-over-time-worked-for-pay-period"
     callers:
       roles:

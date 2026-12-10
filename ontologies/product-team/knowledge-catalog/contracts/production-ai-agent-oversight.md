@@ -25,6 +25,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
 ---
 
 # Production AI agent oversight: capability contract
@@ -52,10 +54,10 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 | --- | --- | --- | --- |
 | The action trail | The recorded actions of the agent | SRE; the Site reliability engineer and the Incident coordinator | Open (open question 7) |
 | The agent's state | That the agent runs, is restricted or halted, as last approved | SRE; Product engineering | no |
-| The disposal of trail entries | That entries past their published period, with no hold, have been disposed of | SRE | Open: kinds of entry, not content |
-| Evidence of disposal | That disposal took place, of which entries, when | Records management & retention. Open (open question 5) | no |
+| The disposal of trail entries | That entries past their published period, with no hold, have been disposed of. Agent-log entries are disposed of here, not in `pt:capability/backup-and-restore-operation`, which covers trail entries only as part of a backup it disposes of (open register 2, pt2-047, Board answer 7) | SRE | Open: kinds of entry, not content |
+| Evidence of disposal | That disposal took place, of which entries, when | Records management & retention (`bss:capability/records-disposal`; open register 2, pt2-047). What the evidence holds is open (open question 5) | no |
 | The report of the agent's risk | The risk the team's own AI agent carries, reported as an event (an AI-agent incident, customer data loss, an emergency) | Enterprise risk (Management Team), through [`sre-to-enterprise-risk-risk-from-own-ai-agents`](sre-to-enterprise-risk-risk-from-own-ai-agents.md) | no |
-| The periodic agent-risk input | The risk the team's own AI agent carries, as a periodic input to the team's risk report (open register, pt-029) | Project management, for `pt:capability/team-risk-reporting`; the context-map row is not yet drawn | no |
+| The periodic agent-risk input | The risk the team's own AI agent carries, as a periodic input to the team's risk report (open register, pt-029) | Project management, for `pt:capability/team-risk-reporting`, on the row "SRE -> Project management: Periodic AI-agent risk" (open register pt-029) and the edge `precedes` `pt:capability/team-risk-reporting` (open register 2, pt2-036) | no |
 | Agent activity | The agreed security events from what the agent did, forwarded by the team as holder, for security watch | Security monitoring, Business Support Team (Product Development other 18; Data Management & Security 1: each holder sends agreed security events). Open: which events are agreed, and how they reach Security monitoring, are Business Support's to decide; no context-map row yet | Open (open question 7) |
 
 ## Preconditions
@@ -71,7 +73,7 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 
 1. Every action the agent takes in production is recorded in its action trail, available to the Site reliability engineer (scenario "The agent's actions in production are kept in its action trail").
 2. A drafted restriction never takes effect before the Site reliability engineer has approved it; a declined draft does not stand (scenario "A restriction of the agent takes effect only once the Site reliability engineer has approved it").
-3. Trail entries are disposed of only once their published period has passed, no hold covers them and the Site reliability engineer has approved (scenario "Trail entries are disposed of only once their published period has passed and no hold covers them").
+3. Trail entries are disposed of only once their published period has passed, no hold covers them and the Site reliability engineer has approved (scenario "Trail entries are disposed of only once their published period has passed and no hold covers them"). Agent-log entries are disposed of in this capability at the end of their retention period; `pt:capability/backup-and-restore-operation` covers them only as part of a backup it disposes of, and evidence of disposal goes to `bss:capability/records-disposal` (scenario "Agent-log entries are disposed of in AI agent oversight, not in backup operation"; open register 2, pt2-047, Board answer 7).
 4. No entry is disposed of while a legal hold covers it (scenario "A legal hold keeps the agent's action trail"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 5. No entry is disposed of on an assumed period; the need for a period is raised with Records management & retention (`bss:catalog/contract/records-disposal`, guarantee 4; no scenario of its own).
 6. The team's own event report of its agent's risk (an AI-agent incident, customer data loss, an emergency) goes to Enterprise risk on the Site reliability engineer's approval; the Technical Team's watch on model providers does not replace it (scenario "The team reports its own agent's risk to Enterprise risk"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 3).
@@ -101,7 +103,7 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | The published period has not passed for the entries (precondition 2) | `pt.not-ready.product-records-retention-period-not-passed` | The entries are kept (guarantee 3) | Wait |
 | A legal hold covers the entries (precondition 3) | `pt.declined.product-records-under-legal-hold` | The entries are kept while the hold applies (guarantee 4) | Wait for Records management & retention to lift the hold |
 | No period is published for AI agent logs | `pt.undecided.product-records-retention-period` | Nothing is disposed of (guarantee 5) | Stop and raise the open question with Records management & retention |
-| The schedule or a hold is to reach SRE and no context-map row carries it | `bss.undecided.retention-schedule-handover-message` (existing), `bss.undecided.legal-hold-notice-handover-message` (existing) | Open; nothing is disposed of on an unrecorded link | Stop and raise the open question (open question 4) |
+| The schedule is to reach SRE and no context-map row carries it | `bss.undecided.retention-schedule-handover-message` (existing) | Open; nothing is disposed of on an unrecorded link | Stop and raise the open question (open question 4) |
 | Evidence of disposal is to be returned | `bss.undecided.disposal-evidence-from-holder` (existing) | Open | Stop and raise the open question (open question 5) |
 | It must be said what an agent risk report contains, or when it is sent | `pt.undecided.agent-risk-report-content` | No report is sent on an assumed content | Stop and raise the open question (open question 6) |
 | The capability is asked to correct the catalog rule an agent acted on | `pt.not-permitted.agent-rule-corrected-in-catalog-stewardship` | No rule is changed here (guarantee 7) | Take it to Catalog stewardship & change control |
@@ -121,6 +123,7 @@ Edges within `bss:journey/retention-and-disposal-cycle` only. The `parallel_with
 | --- | --- | --- | --- |
 | `pt:capability/production-ai-agent-oversight` | requires | `bss:capability/retention-schedule-management` | Precondition 2: a disposal rests on the published period |
 | `pt:capability/production-ai-agent-oversight` | requires | `bss:capability/legal-hold-handling` | Precondition 3: that no hold covers the entries comes from the check (stage 4 before stage 5) |
+| `pt:capability/production-ai-agent-oversight` | precedes | `pt:capability/team-risk-reporting` | Guarantee 11: "An input to the team's risk report." (basis FINAL-SET pt-029; open register 2, pt2-036; not yet in the graph) |
 
 Not reported: an edge with `bss:capability/records-disposal` (stages 3, 5 and 6), for the same reason as in the Live product maintenance contract.
 
@@ -139,8 +142,8 @@ Question 1 is for the steward; the rest are parked.
 1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Product Development 5 (7 December 2026) settles what must be in place first (precondition 5); it names no approver beyond the Site reliability engineer of precondition 1. Data Management & Security 3 settles it for a halt in a security incident: the Security incident responder agrees (precondition 6). Open for any other halt.
 2. Which wrong actions halt the agent automatically, with no approval; no rule is written.
 3. The AI standards are not written, and the rows that carry standards land in Product engineering, not SRE.
-4. No context-map row carries the retention schedule or legal hold notices to SRE.
-5. No retention period is published for AI agent logs; what evidence of disposal is returned is not described.
+4. No context-map row carries the retention schedule to SRE. Legal hold notices are settled: Legal hold handling notifies every holder, with a list of holders per team (Business Support Data Management & Security 14; open register, bss-059), so SRE, as the holder of agent logs, is told; `bss.undecided.legal-hold-notice-handover-message` is no longer cited here (open register 2, confirmation 16; its retirement is for `bss-data-management-security` and `bss-legal`). Whether a row is drawn for it is the cartographer's.
+5. No retention period is published for AI agent logs; what evidence of disposal is returned is not described. Where agent logs are disposed of is decided (open register 2, pt2-047: here, with evidence to `bss:capability/records-disposal`).
 6. What an agent risk report contains, how often it is sent and which role sends it.
 7. Whether the trail holds personal data, and what privacy requirement applies; none is published to SRE.
 8. No context-map row links SRE with Catalog stewardship & change control for the correction of a rule an agent acted on.

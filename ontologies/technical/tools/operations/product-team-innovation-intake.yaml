@@ -131,7 +131,8 @@ operations:
       once Innovation generalization has reported the outcome of an innovation a Product Team shared
       (open register, tech-079 and pt-075). It is the one sender of the reply and the credit.
     when_not_to_use: >-
-      Do not use it before an outcome has been reported, or for the findings of an experiment. It asks the
+      Do not use it before an outcome has been reported, or for the findings of an experiment
+      (hand-over-experiment-findings). It asks the
       origin team for no approval, changes nothing in its product and offers nothing to other teams.
     inputs:
       - fact: "The received innovation"
@@ -161,6 +162,114 @@ operations:
       on_behalf_of: required
     open: false
     open_note: ""
+
+  - id: "tech:operation/product-team-innovation-intake/hand-over-experiment-findings"
+    purpose: "Hand the origin team the findings of an experiment on the innovation it shared, on the row to Local innovation."
+    kind: command
+    when_to_use: >-
+      Use it at stage 6 of tech:journey/innovation-intake-and-experiment, once the Technology researcher
+      has confirmed the findings of the experiment run in Practical experimentation (open register 2,
+      tech2-044). It is the one sender toward the origin team.
+    when_not_to_use: >-
+      Do not use it for findings the Technology researcher has not confirmed, or for the outcome of
+      generalization and validation (hand-over-outcome-and-credit). It asks the origin team for no
+      approval, changes nothing in its product and offers nothing to other teams.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "The experiment's findings"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The experiment's findings"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 5, 9]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+      - "tech.not-ready.experiment-findings-not-confirmed"
+      - "tech.withdrawn.innovation-withdrawn-by-origin-team"
+    permission: "tech:permission/product-team-innovation-intake/hand-over-experiment-findings"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/product-team-innovation-intake/hand-over-meaning-query"
+    purpose: "Hand the origin team the Innovation generalizer's question about what its innovation means, before a draft generalization is approved."
+    kind: command
+    when_to_use: >-
+      Use it when the Innovation generalizer wants the origin team's view of the meaning of its
+      innovation before approving a draft generalization (open register 2, tech2-044).
+    when_not_to_use: >-
+      It is not a request for approval: the approval of the draft does not wait for the answer, and the
+      answer does not bind the origin team to adopt the generalized result (FINAL-SET pt-076).
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "The meaning query"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The meaning query"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 10]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+      - "tech.withdrawn.innovation-withdrawn-by-origin-team"
+    permission: "tech:permission/product-team-innovation-intake/hand-over-meaning-query"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/product-team-innovation-intake/record-origin-team-advice"
+    purpose: "Record the origin team's answer to a meaning query as advice, for Innovation generalization."
+    kind: command
+    when_to_use: >-
+      Use it when the origin team answers a meaning query sent by hand-over-meaning-query (open register
+      2, tech2-044).
+    when_not_to_use: >-
+      The answer is advice: do not record it as an approval or a condition of the draft generalization,
+      and do not hold the approval for it. Who answers for the origin team is a role question.
+    inputs:
+      - fact: "The origin team's advice on meaning"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The origin team's advice on meaning"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 10]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+    permission: "tech:permission/product-team-innovation-intake/record-origin-team-advice"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who answers for the origin team is a role question (pt:role/innovation-liaison is a candidate only; open register 2, tech2-044)."
 
   - id: "tech:operation/product-team-innovation-intake/read-received-innovation"
     purpose: "Read one received innovation, with its origin team and any early view of generalization."
@@ -228,11 +337,18 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/innovation-sharing/innovation-shared"
+    direction: consumes
+    fact: "The shared innovation: the approved write-up of an innovation discovered in the team, in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally"
+    counterpart: "pt:subdomain/local-innovation"
+    operation: "tech:operation/product-team-innovation-intake/record-innovation-received"
 
 open_questions:
-  - "No event is defined: the shared innovation crosses on the context-map row 'innovations discovered locally', for which no cross-domain contract exists; Local innovation (Product Team) owns what is exposed and would emit. It is named here as an input fact only."
-  - "The outcome and credit back are handed over by hand-over-outcome-and-credit (open register, tech-079 and pt-075); no operation reports the findings of an experiment (contract open question 2)."
+  - "The shared innovation crosses on the context-map row 'innovations discovered locally' (cross-domain contract pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally, owned by Local innovation); this design consumes the event Innovation sharing emits (open register 2, confirmation point 23). The outcome, findings and meaning query going back to Local innovation have no event: no Product Team operation consumes one yet."
+  - "The outcome and credit back are handed over by hand-over-outcome-and-credit (open register, tech-079 and pt-075); an experiment's findings by hand-over-experiment-findings and the meaning query by hand-over-meaning-query, with the answer recorded as advice by record-origin-team-advice (open register 2, tech2-044). How long experiment records are kept is policy content and not stated."
   - "No operation runs or records an experiment: where intake ends and Practical experimentation begins is open (contract open question 4)."
   - "No operation handles a withdrawal by the origin team: what then happens is open (entry, open question 7)."
   - "No operation takes in reusable knowledge that is not an innovation (contract open question 3)."

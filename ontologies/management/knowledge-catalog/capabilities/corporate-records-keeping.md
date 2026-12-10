@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Corporate records keeping
@@ -60,6 +62,8 @@ Settled by a recorded decision or a map:
 - A change to the board's membership is kept in the register of directors (domain map, "Where do changes to the board's membership ... sit?" "**Governance**, which keeps the register of directors").
 - Official notices that create obligations or open an inquiry go to Compliance, and lawsuits and claims served on the corporation go to Disputes & claims (graph edges of this capability; no context-map row carries either, see Open questions).
 - The retention schedule and legal holds reach the corporate records, and are carried out in Governance on the records held there ([retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); graph edge).
+- **Corporate records keeping is a hold-notice holder** (open register 2, mgmt2-027, confirming the condition of FINAL-SET bss-059): Governance confirms that this capability is on the Management Team's list of holders for the records it keeps (the register of directors and officers, board minutes and resolutions, the shareholder register and official mail), and the hold notice from Records management & retention reaches Governance on that list.
+- **The record of a within-limit signing is not kept here** (open register 2, bss2-027): who signed, when, under which entry of the signing authority register and which limit is kept by Contract support in `bss:capability/delegated-contract-signing`, and the signed contract goes to the team. This capability holds the corporation's own records.
 - Official mail is received and routed by rule, with no approval (Strategy & Governance 8).
 - A matter about a person is recorded only as "a decision was made" (Strategy & Governance 8).
 - The shareholder register is kept here, with the corporate records in Governance; the Corporate secretary role certifies votes (Strategy & Governance 8).
@@ -99,7 +103,7 @@ Not settled; each is an open question:
 3. Settled on 7 December 2026 (Strategy & Governance 8) and closed on 9 December 2026 (open register item mgmt-083): official mail is received and routed by rule, with no approval. The capability keeps primary mode AI-led and human-approved and secondary mode deterministic; the tool design's operation that receives and routes official mail has no approval block and is the deterministic part, and officer approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record.
 4. Settled on 7 December 2026 (Strategy & Governance 8): only "a decision was made".
 5. Settled on 7 December 2026 (Strategy & Governance 8): the shareholder register is kept here. No capability of this run writes to it yet; how a share issue reaches it from `mgmt:journey/capital-raise` stage 8 is to be modelled.
-6. No context-map row carries official notices to Compliance, lawsuits and claims to Disputes & claims, the corporate records to Tax & statutory filings, or the retention rules and legal holds from Records management & retention to Governance; the graph edges are the only source. No capability tracks the owner's acknowledgement of a routed item, and no anti-corruption layer is named for a registered agent held by an outside provider (gap in `mgmt:journey/official-mail-and-service-routing`, stage 4).
+6. No context-map row carries official notices to Compliance, lawsuits and claims to Disputes & claims, or the corporate records to Tax & statutory filings; the graph edges are the only source. The hold notice from Records management & retention reaches Governance on the Management Team's list of holders, as this capability is a holder (open register 2, mgmt2-027); the row is the cartographer's to confirm. No capability tracks the owner's acknowledgement of a routed item, and no anti-corruption layer is named for a registered agent held by an outside provider (gap in `mgmt:journey/official-mail-and-service-routing`, stage 4).
 7. Who may read the corporate records, and what a prospective investor is shown in due diligence (`mgmt:journey/capital-raise`, stage 4), is not recorded.
 8. Whether the record of who the registered agent is (its appointment and contact details, context map) is changed by a board resolution or otherwise.
 9. The role of Corporate secretary is a candidate; whether an officer of the corporation must hold it is not recorded.

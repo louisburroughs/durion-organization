@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Standards proposal drafting: capability contract
@@ -37,7 +38,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 | --- | --- | --- | --- | --- |
 | A proven pattern as a candidate for a standard | A catalogued pattern offered as a candidate for a proposed standard | Reference architectures & patterns, same domain (row "proven patterns"; `tech:catalog/contract/pattern-catalog-curation`, Outputs) | no | when the draft starts from a proven pattern |
 | Recorded decisions that inform standards | Recurring or significant architecture decisions | Architecture decision practice (ADRs), same domain (row "decisions") | no | when the draft starts from them |
-| A team's request for a standard, a revision or a retirement | That a team asks for one, and why | The one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake, and the row a request from another team travels on, are not named (entry, open question 2) | no | when the draft starts from a request |
+| A team's request for a standard, a revision or a retirement | That a team asks for one, and why | The requesting team, through the one intake in Technical standards, which this capability holds (`record-standard-request`; Experimentation & Innovation 7; Q-123). The row a request from another team travels on is not named (entry, open question 2) | no | when the draft starts from a request |
 | Comments of the teams the proposal would bind | What each team says about the draft; for a product ontology guideline, what Product Teams' stewards say. A comment approves nothing | The teams concerned; Product Teams' stewards for a guideline (Shared Operations 2; Product Ontology 18; Experimentation & Innovation 7). No context-map row carries them yet | no | before a draft is submitted |
 | A drafted product ontology guideline proposal | A proposed product ontology guideline drafted by the specialist subdomain | Knowledge Engineering: `tech:capability/product-ontology-guideline-drafting` hands its draft to this capability (steward survey, Architecture & Standards 4; tech-043, 9 December 2026), on the row Ontology engineering methods to Technical standards (customer-supplier; Technical map only) | no | for a product ontology guideline |
 | The approved standard concerned | The standard and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision or a retirement |
@@ -49,6 +50,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
+| A team's request for a standard, a revision or a retirement | The request as recorded at the one intake, with the team's reasons; the start of a draft, not an approval (guarantee 11) | Technical standards, same subdomain (for drafting) | no |
 | A draft awaiting the Standards proposer | A standard, a revision or a retirement drafted with AI help | Standards proposer | no |
 | A proposed standard or revision | The Technical Team's proposal, as the Standards proposer approved it, with the comments of the teams it would bind recorded in it | Standards (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`) | no |
 | A proposal to retire a standard | That the Technical Team proposes an approved standard be retired | Standards (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`) | no |
@@ -75,6 +77,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 8. A proposal records the comments of the teams it would bind, and for a product ontology guideline those of Product Teams' stewards, heard before submission; a comment approves nothing, and Standards holds no separate consultation ("The teams a proposal would bind are heard before submission"; Management steward-survey decisions, Shared Operations 2; Product Team steward-survey decisions, Product Ontology 18; Technical steward-survey decisions, Experimentation & Innovation 7).
 9. A packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use; nothing is drafted from a packaged innovation directly ("A packaged innovation is drafted only as a proven pattern"; Experimentation & Innovation 7).
 10. The proposal is decided in Standards by Management Team consensus with the CTO's agreement, and Standards records the decision with its reasons; this capability decides nothing (Management steward-survey decisions, Shared Operations 1). No scenario states it.
+11. A team's request for a standard, a revision or a retirement is recorded here, at the one intake in Technical standards, with the team's reasons; a recorded request is the start of a draft, approves nothing and binds no team, and a packaged innovation is not taken as a request ("A team's request for a standard is recorded at the one intake"; Experimentation & Innovation 7; Q-123, open register 2 confirmation apply, confirmed by The Board on 10 December 2026; no capability is added).
 
 Not promised, because nothing recorded supports it: that a returned proposal is redrafted (entry, open question 5).
 
@@ -90,8 +93,8 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | A revision or retirement names a standard that is not approved and published | `mgmt.not-found.standard-not-published` (existing, Management) | Nothing is drafted or submitted (guarantee 5) | Checks which standard is meant |
 | A proposal is to be treated as binding, published, or applied to a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` | Nothing binds and nothing is published (guarantees 4 and 6) | Waits for Standards' decision; publication follows approval in Standards |
 | A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned; no draft is returned as a proposal | Checks which proposal is meant |
-| A packaged innovation is to go forward as a standard proposal other than as a proven pattern from the pattern catalog | Code to be defined (proposed in the survey knock-on notes) | Nothing is drafted from it (guarantee 9) | Offers it to Pattern catalog curation once proven in use |
-| A draft is to be submitted before the teams it would bind have been heard, or without their comments recorded | Code to be defined (proposed in the survey knock-on notes) | Nothing is submitted (precondition 6; guarantee 8) | Hears the teams, records their comments, then submits |
+| A packaged innovation is to go forward as a standard proposal, or be recorded as a request, other than as a proven pattern from the pattern catalog | `tech.declined.innovation-not-a-proven-pattern` (new, **Proposal**; open register 2, tech2-034) | Nothing is drafted or recorded from it (guarantees 9 and 11) | Offers it to Pattern catalog curation once proven in use |
+| A draft is to be submitted before the teams it would bind have been heard, or without their comments recorded | `tech.not-ready.binding-teams-not-heard` (new, **Proposal**; open register 2, tech2-034) | Nothing is submitted (precondition 6; guarantee 8) | Hears the teams, records their comments, then submits |
 | It is needed what a proposal must hold, including whether a retirement names a successor | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
 | A proposal Standards returned is to be redrafted and submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question (entry, open question 5) |
 | A working standard is to be drafted from a regulatory requirement and it is not decided whether Standards or the Technical Team drafts it | `mgmt.undecided.working-standard-drafting-route` (existing, Management) | Nothing is drafted on an assumed route | Stops and raises the open question (entry, open question 6) |
@@ -125,7 +128,7 @@ No edge to Innovation packaging, Licence clearance record keeping, Vendor and li
 ## Open questions
 
 1. Settled: a packaged innovation reaches a proposal only through the pattern catalog, once proven in use (Experimentation & Innovation 7; guarantee 9).
-2. Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake, and the row a request from another team travels on, are not named.
+2. Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7), held by this capability (`record-standard-request`; guarantee 11; Q-123, confirmed 10 December 2026; no capability is added). The row a request from another team travels on is not named (for `context-map-cartographer` with the requesting teams).
 3. Settled: the teams a proposal would bind comment on the draft without approving it, their comments are recorded in the proposal, and Standards holds no separate consultation; for a product ontology guideline, Product Teams' stewards are heard (Shared Operations 2; Product Ontology 18; guarantee 8). No context-map row carries the comments yet.
 4. What a proposal holds, including a successor (entry, open question 4).
 5. What follows a decline in Standards (entry, open question 5).

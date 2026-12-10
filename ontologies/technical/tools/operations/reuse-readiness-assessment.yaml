@@ -85,13 +85,16 @@ operations:
       - fact: "The readiness judgement"
         to: "tech:subdomain/packaging-dissemination"
         personal_data: false
+      - fact: "The outcome for the origin team"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        note: "For Product Team innovation intake, the one sender of the reply and the credit back to Local innovation (tech-079, with pt-075; operation hand-over-outcome-and-credit). Nothing is sent to the origin team from here."
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4, 5]
     errors:
       - "tech.not-ready.validation-evidence-missing"
       - "tech.undecided.readiness-evidence-not-defined"
       - "tech.undecided.not-ready-innovation-outcome-not-defined"
-      - "tech.undecided.readiness-outcome-to-origin-team-not-defined"
       - "tech.undecided.reuse-readiness-before-packaging"
       - "tech.declined.outside-reuse-readiness-assessment"
     permission: "tech:permission/reuse-readiness-assessment/record-readiness-judgement"
@@ -101,7 +104,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 4: no criterion for ready, nothing recorded about what follows not ready, and no route to tell the origin team."
+    open_note: "Contract open questions 2 and 3: no criterion for ready, and nothing recorded about what follows not ready. The origin team is told by Product Team innovation intake (contract open question 4, settled by tech-079)."
 
   - id: "tech:operation/reuse-readiness-assessment/read-readiness-judgement"
     purpose: "Find the recorded readiness judgement for a generalized innovation."
@@ -139,5 +142,5 @@ events: []
 
 open_questions:
   - "No event is defined: the judgement goes to Packaging & dissemination inside the same domain, and no cross-domain contract carries anything from this capability."
-  - "No operation tells the origin team the outcome: no capability and no context-map row carry it (contract open question 4)."
+  - "No operation here tells the origin team the outcome: Product Team innovation intake is the one sender (tech-079, with pt-075; its operation hand-over-outcome-and-credit)."
   - "No operation handles an innovation judged not ready beyond recording the judgement (contract open question 3)."

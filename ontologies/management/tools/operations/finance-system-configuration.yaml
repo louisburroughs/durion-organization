@@ -281,10 +281,48 @@ operations:
     open: true
     open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 3). Whether the approver may be the role holder who prepared the change is a role question, not recorded."
 
+  - id: "mgmt:operation/finance-system-configuration/record-preservation-instruction"
+    purpose: "Record which records in the finance system Compliance has said are to be preserved under a legal hold, so that they are kept from change and disposal while the hold lasts."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance, on the outside fraud investigation, says which records Accounting &
+      financial reporting must preserve under the legal hold it has requested.
+    when_not_to_use: >-
+      It accepts only which records to preserve: never the hold notice, which Compliance holds, and
+      never who is implicated. It does not request, lift or end a legal hold, and it changes no
+      record. A disposal of a record still checks the legal hold when it takes effect.
+    inputs:
+      - fact: "What to preserve"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Sent by mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction on the row Compliance to Accounting & financial reporting, widened with 'which records to preserve under the legal hold (never the hold notice, which Compliance holds)' (Confirmation 5; second confirmation cycle, Q-028 and C-06)."
+    outputs:
+      - fact: "The records under a preservation instruction"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [6]
+    guarantees: [9, 10]
+    errors:
+      - "mgmt.not-permitted.fraud-hold-notice-outside-compliance"
+    permission: "mgmt:permission/finance-system-configuration/record-preservation-instruction"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The role holder who carries out the preservation (a role question, mgmt2-091, parked in Management open question 13)"
+      moment: before_effect
+      what_is_approved: "That exactly the records Compliance named are kept from change and disposal, and nothing else is taken in."
+    open: true
+    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries out the preservation is a role question (mgmt2-091): the Financial controller is shown as the capability's candidate caller only, and because someone in Accounting & financial reporting may be implicated on this route, the role that acts must be settled there. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
+
 events: []
 
 open_questions:
-  - "Only a change that lets the finance system hold funding envelopes is designed. The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use) have no contract yet."
+  - "Besides the funding-envelope change, the capability receives Compliance's instruction on which records to preserve under a legal hold (record-preservation-instruction; Q-028, C-06). The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use) have no contract yet."
   - "The context-map row Workplace technology & support to Accounting & financial reporting has no cross-domain contract, so no event carries platform work; that contract belongs to Workplace technology & support."
   - "Every change is tested and reversible, and whoever configures does not post entries (Finance & Investor Relations 3). The test is recorded by record-configuration-change-test and a change in effect is reversed by withdraw-configuration-change (open register item mgmt-040); each needs a permission added through scripts/generate_tools.py, and how a test is run is open."
   - "The same candidate role prepares, approves and declines. Whether the approver may be the role holder the change was prepared for is a role question and is not recorded."

@@ -17,6 +17,7 @@ sources:
   - bss:catalog/policy/financial-advice-is-advisory
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-024)
 ---
 
 # Operating budget planning (common): capability contract
@@ -116,7 +117,7 @@ Removed by the decision of 5 December 2026 (no budget confirmation): the row in 
 6. Whether the budget must be the agreed one for the current period; the budget period is not recorded. Parked.
 7. No context-map row carries the cost of a planned hire from a team's Membership & hiring to its budget subdomain (Product Team contract, open question 4). Parked.
 8. Guarantee 6 has no scenario.
-9. What the team does after a result of "does not fit": whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget. Not recorded (entry, open question 9).
-10. What "the existing budget" covers: whether a budget the team later changes by consensus for another reason, or the agreed budget of a later period, counts for a new check. Not recorded (entry, open question 10; see also question 6).
-11. How the binding result is held to: where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Not recorded; nobody approves or confirms the check (entry, open question 11).
-12. Guarantee 7 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.
+9. What the team does after a result of "does not fit": whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget. Not recorded (entry, open question 9). *Narrowed (second open register, pt2-024, Board answer 5):* a revised draft budget never opens the vacancy for the hire that gave "does not fit"; a later check gives "fits" only in a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.
+10. *Settled (second open register, pt2-024, 10 December 2026):* "the existing budget" is the agreed budget in force at the time of the check (entry, open question 10). The number is kept so that references to the questions below still hold.
+11. *Closed in part (second open register, pt2-024):* guarantee 7 rests on point 6 of the application policy, changeable by decision and not an invariant (Confirmation 3, 10 December 2026; [point 6 of Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md)). Still open: where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one (entry, open question 11). **Proposal, not a decision:** the budget planning capability records each result with its date and the agreed-budget version; a "fits" result stands until the vacancy is opened or that budget changes; the consensus to open the vacancy cites it. How long a "fits" result stands is for Product Team Finance to say. Nobody approves or confirms the check.
+12. *Settled (second open register, pt2-024):* guarantee 7 is written as point 6 of the policy `mgmt:catalog/policy/hiring-within-corporate-procedures`, not as an invariant (Confirmation 3, 10 December 2026, which removed the separate invariant entry).

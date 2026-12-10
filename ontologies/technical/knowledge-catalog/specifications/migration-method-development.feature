@@ -13,10 +13,14 @@
 #        and 3); tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # "Migration method" and "portability need" are proposed names.
-# Not covered, because undecided: whether this capability or Cross-team migration method drafts the
-# method of a declared mandatory change; what "without losing its ontology" is measured against; whether
-# a method for a mandatory change must be tried before it is supplied; how the portability need and the
-# ontology checks reach this subdomain. See Open questions in capabilities/migration-method-development.md.
+#          ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-010, W row):
+#          the measure is a product's catalog and graph before the transfer (Experimentation & Innovation 9);
+#          a trial on a sample application is marked "ontology check missing" (open register tech-053)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126):
+#          Cross-team migration method drafts and supplies the method of a declared mandatory change
+#          (Experimentation & Innovation 8 for the trial before supply)
+# Not covered, because undecided: how the portability need and the ontology checks reach this subdomain.
+# See Open questions in capabilities/migration-method-development.md.
 Feature: Migration method development
 
   Scenario: A method drafted with AI help is not a migration method until the Portability method steward has decided it
@@ -33,14 +37,27 @@ Feature: Migration method development
     And it is shown as not yet tried
 
   Scenario: Developing a migration method does no work in a product and runs nothing in production
-    Given the Management Team has declared a change every Product Team must make by a fixed date
-    When a migration method is developed for the change
-    Then no work of the change is done in any product by the Technical Team
+    Given a technology a product depends on is likely to be outgrown
+    When a migration method is developed for that portability need
+    Then no work of a transfer is done in any product by the Technical Team
     And nothing of the method runs in production
     And no date is set, no vendor is selected and no tooling is supplied by it
+
+  Scenario: The method of a declared mandatory change is not drafted here
+    Given the Management Team has declared a change every Product Team must make by a fixed date
+    When Migration method development is asked to draft the method of that change
+    Then no method is drafted here as the method of the change
+    And Cross-team migration method drafts and supplies it
 
   Scenario: A migration method developed here asks nothing of any team by itself
     Given the Portability method steward has decided a migration method
     When a Product Team reads it
     Then the method is not shown as recommended by the Technical Team
     And the Product Team is not required to follow it on this capability's authority
+
+  Scenario: A method tried only on a sample application is marked "ontology check missing"
+    Given the Portability method steward has decided a migration method
+    And transfer experiments have tried it only on a sample application that has no product catalog
+    When the method is to be recorded as preserving the ontology
+    Then it is marked "ontology check missing"
+    And it is not recorded as preserving the ontology

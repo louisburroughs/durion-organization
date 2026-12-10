@@ -70,7 +70,7 @@ operations:
       - "pt.not-found.customer-contract-not-in-register"
       - "pt.not-ready.off-boarding-data-rules-not-available"
       - "pt.undecided.customer-data-return-terms"
-      - "pt.undecided.retirement-step-ownership"
+      - "pt.not-permitted.off-boarding-step-done-where-it-sits"
     permission: "pt:permission/customer-off-boarding/propose-off-boarding-case"
     callers:
       roles:
@@ -84,7 +84,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the case states the ending, what the contract obliges and how the process and the data rules apply to this customer."
     open: true
-    open_note: "The process and the data rules are not in the repository; data-return terms, the split with Product retirement execution and where a departure's reason is recorded are open (contract open questions 1, 4, 5 and 11). Proposed code bss.not-permitted.departure-from-binding-off-boarding-part is not yet in errors.md."
+    open_note: "The process and the data rules are not in the repository; data-return terms and where a departure's reason is recorded are open (contract open questions 1, 4 and 11). The split with Product retirement execution is settled (contract open question 5; Product Evolution 13, Customer Experience 9): a retirement step other than the per-customer case gives pt.not-permitted.off-boarding-step-done-where-it-sits. Proposed code bss.not-permitted.departure-from-binding-off-boarding-part is not yet in errors.md."
 
   - id: "pt:operation/customer-off-boarding/approve-off-boarding-case"
     purpose: "Approve a prepared off-boarding case, so that the ending of the subscription, the closure of the environment and the return or deletion of data are called for where each sits."
@@ -296,10 +296,31 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/customer-off-boarding-automation-tooling/off-boarding-tools-approved"
+    direction: consumes
+    fact: "That approved off-boarding tools are available, and which process they were built to"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding"
+    counterpart: "tech:subdomain/automation-agent-tooling"
+    operation: "pt:operation/customer-off-boarding/propose-off-boarding-case"
+  - id: "bss:event/off-boarding-process-development/published-off-boarding-process"
+    direction: consumes
+    fact: "The off-boarding process"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-customer-off-boarding-process"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "pt:operation/customer-off-boarding/propose-off-boarding-case"
+  - id: "bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding"
+    direction: consumes
+    fact: "The data rules"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding"
+    counterpart: "bss:subdomain/records-management-retention"
+    operation: "pt:operation/customer-off-boarding/propose-off-boarding-case"
 
 open_questions:
-  - "No event is written: the three context-map rows that end in Customer success & accounts (process, data rules, tools) are owned on the other side and have no cross-domain contract; no row carries the calls to DevOps, Pricing & subscriptions or billing."
+  - "The process, the data rules and the tools are consumed from Business Support's and the Technical Team's events on their cross-domain contracts (open register 2, confirmation 23); whether the tools are a condition of off-boarding stays open (contract open question 1). No row carries the calls to DevOps, Pricing & subscriptions or billing, so no event is emitted."
   - "The off-boarding process and the data rules are not in the repository, so the steps of a case cannot be designed further (contract open question 1)."
   - "The Pricing steward and the Delivery engineer read an off-boarding on the journeys' evidence; the graph gives those roles no edge to this capability."
   - "The personal-data flags have not been reviewed by Data Management & Security."

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
 ---
 
 # Standard billing integration: capability contract
@@ -35,14 +36,15 @@ Promises every Product Team, and Revenue collection & billing operations which c
 | Integration design for the selected billing service | How the integration is to reach the service | Sourcing analyst (`tech:role/sourcing-analyst`; graph, contributing role) | no | Open: when it is given is not recorded |
 | The billing requirements | What the integration must make possible for revenue collection | Open: they arrive in Component sourcing from Revenue collection & billing operations; no row brings them to Reusable frameworks & components (entry, open question 5) | no | Open |
 | A drafted change to the integration | What is to change in the integration, drafted with AI | Reusable frameworks & components, same subdomain | no | always |
-| The approval or the decline of the change | The Component maintainer's decision on the drafted change | Component maintainer (`tech:role/component-maintainer`) | no | always, before a change is in a release |
+| The release approval | The Component maintainer's release approval, given in Component maintenance and release; the one approval of the integration (guarantee 1; tech-048) | Component maintainer (`tech:role/component-maintainer`), in Component maintenance and release | no | always, before a change is in a release |
+| The decline of the change | The Component maintainer's decline of a drafted change, here; a decline only, since this capability gives no approval of its own (guarantee 3; open register 2, tech2-029) | Component maintainer (`tech:role/component-maintainer`) | no | when a drafted change is not accepted |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted change, awaiting approval | The draft | Component maintainer | no |
-| A release of the standard billing integration | The integration each product embeds, containing the approved changes | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
+| A release of the standard billing integration | The integration each product embeds, containing the approved changes; published, and its one event `billing-integration-released` emitted, by Component maintenance and release (`publish-component-release`; Q-122), and read here (`read-integration-release`) | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 | That a change is in no release | That the draft was declined or is not approved | Whoever drafted or asked for the change | no |
 
 Customers' billing and payment data are neither an input nor an output: the Technical Team runs the integration nowhere.
@@ -62,19 +64,18 @@ Customers' billing and payment data are neither an input nor an output: the Tech
 5. The integration is provided, not run: the Technical Team embeds, deploys and runs nothing in a product, configures nothing in the billing service and collects no revenue ("The integration is provided to Product Teams and run by them"; `tech:catalog/policy/one-standard-billing-service-for-every-product`, point 4).
 6. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario; `pt:catalog/contract/billing-integration-operation`, guarantee 4).
 7. No integration is provided to a billing service other than the one standard billing service ("No integration is provided to a billing service other than the one standard billing service"; same policy, point 1).
-8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval in `tech:capability/component-maintenance-and-release`; this capability builds and changes the integration and has no approval of its own, and its approve operation is removed (tech-048, 9 December 2026).
+8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval in `tech:capability/component-maintenance-and-release`; this capability builds and changes the integration and has no approval of its own, and its approve operation is removed (tech-048, 9 December 2026). This capability publishes no release and emits no release event: the publish operation and its event are folded into Component maintenance and release, which emits `tech:event/component-maintenance-and-release/billing-integration-released` for a release of the integration, so a Product Team gets one event for one release (Q-122, confirmed 10 December 2026; that contract's guarantee 14).
 
 It promises nothing about what was checked before approval, about when a Product Team takes a release, or about what data the integration handles once a product runs it (open questions 1, 2 and 4).
 
 ## Error behaviour
 
-The first two codes exist in the team's `errors.md` or are proposed by Billing service sourcing in this run; the rest are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows.
+The first two codes exist in the team's `errors.md` or are proposed by Billing service sourcing in this run; the rest are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows. Since the fold (Q-122), a release that is not approved is refused in Component maintenance and release with `tech.not-ready.component-release-not-approved`, and the rows for the provided-not-run decline, the checks before release and release uptake are raised there, at `publish-component-release`; they stay listed here because they state this capability's promises. `tech.not-ready.billing-integration-release-not-approved` is no longer raised (retirement proposed in the second confirmation cycle).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change is to be drafted or released and no billing provider has been selected | `tech.not-found.no-shared-vendor-selected` | Nothing is released (precondition 1) | Has the provider selected in Shared vendor selection |
 | An integration to a billing service other than the standard one is asked for | `tech.declined.one-standard-billing-service-only` | No such integration is provided (guarantee 7) | The product embeds the standard billing integration |
-| A change is to be in a release, or a release published, and the Component maintainer has not approved the change | `tech.not-ready.billing-integration-release-not-approved` | No release contains the change (guarantee 2) | Takes the draft to the Component maintainer |
 | The Component maintainer declines a drafted change | `tech.declined.billing-integration-release-change-not-accepted` | The change is in no release; the released integration is unchanged (guarantee 3) | Changes the draft and proposes it again |
 | A drafted change is asked about, approved or declined and none exists | `tech.not-found.billing-integration-draft-not-found` | Nothing is changed | Has the change drafted |
 | A release is asked for and none has been published | `tech.not-found.no-billing-integration-released` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
@@ -122,3 +123,4 @@ No edge to Billing provider management or Company software administration (same 
 6. What follows a faulty release (entry, open question 6).
 7. No law is stated. Card-data and sales-tax rules that bear on an integration (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.
 8. Decided (tech-048, 9 December 2026): the one approval is the release approval in Component maintenance and release; the approve operation of this capability's tool design is removed (entry, open question 9).
+9. Decided (Q-122, confirmed 10 December 2026): the publish operation and the event `tech:event/standard-billing-integration/billing-integration-released` are removed from this capability's tool design; the release is published, and `tech:event/component-maintenance-and-release/billing-integration-released` emitted, in Component maintenance and release.

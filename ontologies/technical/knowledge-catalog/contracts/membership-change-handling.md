@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Membership change handling: capability contract
@@ -69,7 +70,7 @@ Nothing is passed from here to the Management Team for a move between teams: eve
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the seven below are new with this contract.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); seven below were new with this contract. Of the two named in open register 2 (tech2-034), `tech.not-ready.transfer-handover-not-made` was proposed in the survey knock-on for its row and is defined; `tech.declined.move-not-agreed-by-member` is a *Proposal*, now defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -78,8 +79,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | The membership is to be adjusted for a transfer and no receiving team has selected the member | `tech.not-ready.transfer-selection-not-received` | The membership is unchanged; the member remains a member (guarantee 4) | Wait for a receiving team's selection; the Technical Team decides no transfer |
 | The capability is asked to end, settle or change the employment side (ending the employment, final pay, benefits, role, pay, the employment record, access) | `tech.not-permitted.employment-side-outside-the-team` | Nothing of the employment side is changed (guarantees 2 and 6) | Employment & separation for a resignation; the stages of `mgmt:journey/employee-transfer-between-teams` for a move |
 | A member withdraws a resignation that has been passed on | `tech.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 5) |
-| The membership is to be adjusted for a transfer and the hand-over has not been made, or has stopped | No code is defined (see the notes of the survey knock-on) | The membership is unchanged; the member remains a member (precondition 4) | Complete the hand-over in Member transfer handover first |
-| The membership is to be adjusted for a move the member has not agreed to, or that was withdrawn before it took effect | No code is defined (see the notes of the survey knock-on) | The membership is unchanged; the person remains a member (guarantee 8) | Nothing; a move the member agrees later starts again |
+| The membership is to be adjusted for a transfer and the hand-over has not been made, or has stopped | `tech.not-ready.transfer-handover-not-made` (open register 2, tech2-034) | The membership is unchanged; the member remains a member (precondition 4) | Complete the hand-over in Member transfer handover first |
+| The membership is to be adjusted for a move the member has not agreed to, or that was withdrawn before it took effect | `tech.declined.move-not-agreed-by-member` (open register 2, tech2-034; *Proposal*, defined in `errors.md`) | The membership is unchanged; the person remains a member (guarantee 8) | Nothing; a move the member agrees later starts again |
 | The membership is to be adjusted for a transfer and the move date is not agreed, or the team would delay or decline the move | `tech.undecided.transfer-move-date` | Open: no rule says how the date is agreed or whether the team can delay a move | Stop and raise the open question (open question 2) |
 | A member leaves, or a person joins, by a route no source describes (a departure other than by resignation or selection; an arrival from another team, including by a member exchange) | `tech.undecided.membership-change-route-not-defined` | Open; the membership is unchanged | Stop and raise the open question (open questions 5 and 7) |
 

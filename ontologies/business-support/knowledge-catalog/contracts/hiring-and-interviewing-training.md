@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/hiring-and-interviewing-training
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090)]
+sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
 
 # Hiring and interviewing training and materials: capability contract
@@ -18,7 +18,7 @@ Promises a team training in how to hire and interview, and the current materials
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for training or materials | That a team wants hiring and interviewing training, or picks up the published materials | Membership & hiring (Product Team) | no | always |
+| Request for training or materials | That a team wants hiring and interviewing training, or picks up the published materials; a Product Team's request for training is its own event `pt:event/member-selection-and-hiring/training-requested` (second confirmation cycle, Q-112) | Membership & hiring (Product Team) | no | always |
 | Published role and pay frameworks | The published roles and base pay rates the materials must match | Talent acquisition (Management Team) | no | always |
 | Outside programmes and materials | What training providers offer | Training & coaching providers (external party, through an anti-corruption layer) | no | when an outside programme is used |
 | Published obligations register | The employment obligations the materials rest on, and changes to them | Compliance (Management Team), read directly (People Enablement 3) | no | when an obligation changes |
@@ -47,7 +47,7 @@ Promises a team training in how to hire and interview, and the current materials
 3. What the materials say about roles and pay matches the frameworks, and each release is approved (scenario "The materials agree with the Management Team's frameworks").
 4. Screening guides follow the same practices as the materials (scenario "Screening follows the practices teams are trained in").
 5. People-practice training & materials publishes and versions each release itself; Service catalog publication lists the service and changes only if the service changes (scenario "A release is versioned and published by People-practice training & materials"; People Enablement 5).
-6. When an employment obligation a current release rests on changes in Compliance's published register, the release is marked "under revision" and stays available until the revised release is approved; revision starts from the register and does not wait for Legal's explanation (scenario "A changed obligation marks the release under revision and revision does not wait"; People Enablement 3 and 5).
+6. When an employment obligation a current release rests on changes in Compliance's published register, the release is marked "under revision" and stays available until the revised release is approved; revision starts from the register and does not wait for Legal's explanation (scenario "A changed obligation marks the release under revision and revision does not wait"; People Enablement 3 and 5). Every read of a release so marked succeeds and returns the release with its mark; `bss.not-ready.materials-release-under-revision` is returned as a notice, not a refusal (open register bss2-047).
 7. Teams and screeners are told what changed when a revised release is approved (scenario "Teams and screeners are told what changed"; People Enablement 5).
 8. Each release is checked against Privacy & data protection's published requirements at approval; while none is published, revision goes ahead (scenario "A release is checked against the published privacy requirements at approval"; People Enablement 4).
 
@@ -91,4 +91,4 @@ The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` 
 2. Whether training is required or offered (entry, open question 2). This contract treats it as offered.
 3. What the materials must say about lawful interviewing and selection: outside sources not in the RAG; depends on the US states involved, which are not listed; Canada after (entry, open question 3).
 4. The corporate hiring procedures the training must reflect are not defined (entry, open question 4).
-5. No error code says that a release is under revision when a team picks it up, or that a release was relied on without the privacy check at approval; both are listed for the error vocabulary. The operation `record-release-under-revision` now marks a release "under revision" (open register bss-090); none yet sends the notice of what changed, which approval carries (entry, open question 5).
+5. *Decided 10 December 2026 (open register bss2-047):* on every read of a release marked "under revision", `bss.not-ready.materials-release-under-revision` is returned as a notice, not a refusal; the read succeeds and returns the release with its mark (guarantee 6; `read-current-materials` lists the code as a notice). No error-behaviour row is written for it: the read is not refused (second open register, points confirmed, point 13). No error code says that a release was relied on without the privacy check at approval; that is listed for the error vocabulary. The operation `record-release-under-revision` now marks a release "under revision" (open register bss-090); none yet sends the notice of what changed, which approval carries (entry, open question 5).

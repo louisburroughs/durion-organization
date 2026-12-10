@@ -96,8 +96,9 @@ operations:
       - fact: "The risk appetite in force"
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
+        note: "On the context-map row Governance to Enterprise risk, the appetite and each revision (open register 2, mgmt2-037); stage 4 of enterprise-risk-reporting-cycle reads it."
     preconditions: [2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "mgmt.not-ready.risk-appetite-not-approved"
     permission: "mgmt:permission/risk-appetite-setting/record-approved-risk-appetite"
@@ -139,5 +140,5 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: the approved appetite reaches Enterprise risk and Delegated limit setting by input facts, and the Enterprise risk row is the existing context-map row 102 (open register item mgmt-071)."
+  - "No event is defined: the approved appetite reaches Delegated limit setting (same domain) by input facts, and Enterprise risk on the new context-map row Governance to Enterprise risk (open register 2, mgmt2-037); row 42 (Enterprise risk to Governance) carries the input. Used at stage 2 of delegated-limit-setting only (mgmt2-038)."
   - "Permissions, access capabilities and lexicon for the four operations need assembling (generate_tools.py)."

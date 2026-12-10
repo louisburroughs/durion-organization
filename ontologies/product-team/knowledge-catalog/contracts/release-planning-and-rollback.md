@@ -23,6 +23,11 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-052)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-25)
 ---
 
 # Release planning and rollback: capability contract
@@ -52,6 +57,7 @@ Promises the Product Team, and those who rely on its product running, that no re
 | Notice of what a release changes | What the release changes, for customer support | Customer support; Support specialist (graph edge). Open: no context-map row from DevOps (open question 4) | no |
 | The roll-back | That production has been returned to the version the way back leads to | DevOps; SRE (row "DevOps \| SRE \| operational signals"); in an incident, Incident response | no |
 | Notice of a roll-back | That a release has been rolled back, and whether the meaning it carried is withdrawn | Catalog stewardship & change control (Product Ontology 14): help content reverts with the release, and the catalog reverts only if the meaning is withdrawn | no |
+| The periodic delivery-risk input | The deployment risk weighed across the period's releases, as a periodic input to the team's risk report (open register, pt-029). What the report holds is Enterprise risk's policy content and is not fixed here | Project management, for `pt:capability/team-risk-reporting`, on the new row "DevOps -> Project management: periodic delivery risk (from release planning and rollback), an input to the team's risk report" (open register 2, pt2-017; to be drawn by the cartographer) and the edge `precedes` `pt:capability/team-risk-reporting` (pt2-036) | no |
 
 ## Preconditions
 
@@ -71,6 +77,7 @@ Promises the Product Team, and those who rely on its product running, that no re
 7. It deploys no release; deployment is Release deployment's (`pt:catalog/contract/release-deployment`, guarantee 5; capability entry, Exceptions; no scenario).
 8. The pre-release report is an input the team weighs when it plans the release; a finding in it blocks the release only if an approved standard makes that check blocking (scenario "The pre-release report is weighed in the release plan and blocks nothing by itself"; Product Ontology 10 and 11).
 9. Catalog stewardship & change control is told of a roll-back and whether the meaning it carried is withdrawn; the catalog reverts only if the meaning is withdrawn (scenario "A roll-back is reported to Catalog stewardship, which reverts the catalog only if the meaning is withdrawn"; Product Ontology 14).
+10. The periodic delivery risk joins the team's risk report as an input sent to Project management once the Delivery engineer has approved it; an event keeps its own route; nothing here sends a periodic report to Enterprise risk itself (scenario "Periodic delivery risk is an input to the team's risk report"; open register, pt-029; open register 2, pt2-017 and pt2-036).
 
 It promises nothing about how a higher-risk release is agreed, notice to customers themselves, when a roll-back is chosen over a fix, or the data written by a release that is rolled back (open questions 2, 3 and 6).
 
@@ -86,7 +93,9 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | The release to be planned or rolled back does not exist (precondition 1) | `pt.not-found.release-not-found` (existing) | Nothing is planned or rolled back | Check which release is meant |
 | A roll-back is asked for a release with no prepared way back (precondition 3) | `pt.not-ready.no-way-back-prepared` | Nothing is rolled back on an unprepared way back | Handle the failure through Incident response; prepare the way back for later releases |
 | A roll-back is to take effect and has not been approved (precondition 4) | `pt.not-ready.roll-back-not-approved` | Production is unchanged by the roll-back | Have the roll-back approved |
-| It must be said who approves a release, or how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` (existing) | No plan stands on an assumed approval | Stop and raise the open question (open question 2) |
+| The periodic delivery-risk input is to go to Project management and the Delivery engineer has not approved it | `pt.not-ready.delivery-risk-input-not-approved` (new) | Nothing goes to Project management (guarantee 10) | Take the drafted input to the Delivery engineer |
+| It must be said what the periodic delivery risk holds | `pt.undecided.delivery-risk-content` (existing) | No input is sent on an assumed content | Stop and raise the open question (Enterprise risk's policy content) |
+| It must be said how a higher-risk release is agreed (who approves a release is settled: the Product engineer, Product Development 7 and 9) | `pt.undecided.release-approval-not-defined` (existing) | No plan stands on an assumed approval | Stop and raise the open question (open question 2) |
 | A deployment has failed and it must be said what state production is in before the roll-back | `pt.undecided.failed-deployment-state` (existing) | Open | Stop and raise the open question |
 | Customers themselves are to be told what a release changes | `pt.undecided.release-notice-to-customers` | Only Customer support is told (guarantee 5) | Stop and raise the open question (open question 3) |
 | Notice of a release is to pass from DevOps to Customer support and no context-map row carries it | `pt.undecided.release-notice-handover-not-agreed` | Open | Stop and raise the open question (open question 4) |
@@ -107,6 +116,12 @@ Edges within `pt:journey/product-incident` only.
 | `pt:capability/release-planning-and-rollback` | parallel_with | `pt:capability/incident-response` | Both at stage 4, "Handling and resolution"; a roll-back is part of the team's handling, and no source makes either's output a precondition of the other |
 | `pt:capability/release-planning-and-rollback` | precedes | `pt:capability/post-incident-review` | Stage 4 before stage 7; mere order |
 
+Outside that journey (open register 2, pt2-036; in the graph). It is the edge behind stage 7 of `pt:journey/production-release`, "Periodic delivery-risk input to the team's risk report", which uses this capability with the Delivery engineer (approves the input, guarantee 10) and the Work coordinator (receives it for Team risk reporting), in place of Release deployment and Enterprise risk (The Board, 10 December 2026, C-25; Q-135):
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/release-planning-and-rollback` | precedes | `pt:capability/team-risk-reporting` | Guarantee 10: "An input to the team's risk report." (basis FINAL-SET pt-029) |
+
 Not reported: an edge with `tech:capability/incident-practice-guidance` (stage 4); its contract reports none, and a practice is used by choice. An edge with Release deployment (`pt:journey/production-release`, stages 1 and 4) belongs to that journey.
 
 ## Links
@@ -122,8 +137,9 @@ Not reported: an edge with `tech:capability/incident-practice-guidance` (stage 4
 Question 1 was for the steward; the rest are parked.
 
 1. Settled on 7 December 2026 (Product Development 1): during a product incident the Incident coordinator decides a roll-back and the Delivery engineer carries it out (precondition 4).
-2. Who approves a release and how a higher-risk release is agreed (gap, `pt:journey/production-release`, stage 1); whether accepting the deployment risk here is the approval Release deployment needs.
+2. How a higher-risk release is agreed (gap, `pt:journey/production-release`, stage 1); whether accepting the deployment risk here is the approval Release deployment needs. Who approves a release is settled: the Product engineer (Product Development 7 and 9); a switch-over release also needs the team's recorded consensus (conflict 14). `pt-product-development` kept `pt.undecided.release-approval-not-defined` open for the higher-risk part (open register 2, confirmation 16).
 3. Notice of a release to customers themselves (gap, `pt:journey/production-release`, stage 3).
 4. No context-map row carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps.
-5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks". Product Ontology 10, 11 and 14 add two Product Team hand-overs, the pre-release report in and the notice of a roll-back out, between Catalog stewardship & change control and DevOps; no context-map row for them is checked here, and who determines that a meaning is withdrawn is not recorded.
+5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks". Product Ontology 10, 11 and 14 add two Product Team hand-overs, the pre-release report in and the notice of a roll-back out, between Catalog stewardship & change control and DevOps; both rows are in the Product Team context map ("Catalog stewardship & change control -> DevOps: The pre-release report", Product Ontology 11; "DevOps -> Catalog stewardship & change control: A rollback, with whether its meaning is withdrawn", Product Ontology 14; checked 10 December 2026, open register 2, pt2-052). Who determines that a meaning is withdrawn is not recorded.
 6. When a roll-back is chosen over a fix, and what becomes of data written by a release that is rolled back.
+7. What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103); that it comes from here, on the row DevOps -> Project management, is decided (open register 2, pt2-017 and pt2-036), and stage 7 of `pt:journey/production-release` now shows it (C-25).

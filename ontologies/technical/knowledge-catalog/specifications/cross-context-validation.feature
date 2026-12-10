@@ -11,10 +11,10 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15),
 #          guidelines/product-ontology/README.md (rule 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11 and 12;
-#          Delivery Practices & Tooling 4)
+#          Delivery Practices & Tooling 4; Experimentation & Innovation 14),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: how many teams count as beyond the origin (parked as policy content); whether a
-# Product Team's own sandbox may be used; what happens to an item other than agent tooling that does not hold up;
+# Not covered, because undecided: how many teams count as beyond the origin (parked as policy content); what happens to an item other than agent tooling that does not hold up;
 # what Business Support's policy allows into a run; how the tooling reaches Generalization & validation.
 # See Open questions in capabilities/cross-context-validation.md.
 Feature: Cross-context validation
@@ -32,11 +32,19 @@ Feature: Cross-context validation
     Then the item is not a validated innovation
     And nothing passes to Packaging & dissemination on that result
 
-  Scenario: Validation runs only in the Technical Team's isolated tools-development sandboxes
+  Scenario: The Technical Team validates only in its isolated tools-development sandboxes, never in production
     Given an item is to be validated
-    When a validation run is asked for in production or in a product's environment
+    When a validation run is asked for in production or in a product's production environment
     Then no validation runs there
-    And validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes
+    And the Technical Team's validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes
+
+  Scenario: A validation run takes place in a Product Team's own sandbox only at that team's choice
+    Given a generalized innovation is to be validated beyond its origin
+    And a willing Product Team has chosen to host a validation run in its own product-development sandbox
+    When the run takes place there
+    Then the Product Team runs it and Generalization & validation supplies the item and the checks
+    And customer data is used only as Business Support's privacy rules allow
+    And the run adds no step before the team's innovation sharing
 
   Scenario: An item not shown to work beyond its origin is not handed on
     Given the Innovation generalizer has approved a validation result

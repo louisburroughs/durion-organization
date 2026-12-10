@@ -1,6 +1,6 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-asset-register.
-# Scope: the leaver side only (journey mgmt:journey/voluntary-separation, stage 5).
+# Scope: the leaver side only (journey mgmt:journey/voluntary-separation, stage 6, "Removal of access, then recovery of devices").
 id: "mgmt:tools/operations/workplace-asset-register"
 status: draft
 steward: TBD
@@ -69,7 +69,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "Open: who reports it in this journey, and which states exist."
+        note: "Reported by device-provisioning-and-lifecycle's record-device-recovery (The Board, C-20, 10 December 2026). Open: which states exist."
     outputs:
       - fact: "The register brought up to date"
         to: "mgmt:subdomain/workplace-technology-support"
@@ -89,7 +89,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which states an asset may be in, who reports a recovery in this journey, and what is recorded for a device that is not returned are open (contract open questions 1, 2 and 3)."
+    open_note: "Which states an asset may be in, and what is recorded for a device that is not returned, are open (contract open questions 1 and 3). The recovery and a device not returned are reported by device provisioning and lifecycle (record-device-recovery, record-device-not-returned; The Board, C-20, 10 December 2026)."
 
   - id: "mgmt:operation/workplace-asset-register/record-software-released"
     purpose: "Record that company software is no longer held by a departing employee."
@@ -136,5 +136,5 @@ open_questions:
   - "Only the leaver side is designed. Registration on purchase, issue to a joiner, loss, disposal, planning and the books have no contract yet, so no operation is defined for them."
   - "No event is defined: the leaver signal crosses from Human Resources to Shared Operations with no context-map row and no cross-domain contract, and who is told that the register is up to date is open (contract open questions 4 and 5)."
   - "The leaver signal is an input fact from Employment & separation, not a command with an approval: the register never gates a departure."
-  - "No operation is defined for a device that is not returned: nothing is decided (contract open question 1)."
+  - "No operation here records a device that is not returned: device provisioning and lifecycle records it (record-device-not-returned) and Employment & separation decides what follows (The Board, C-20, 10 December 2026); what the register shows for it is not decided (contract open question 1)."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the register is brought up to date on a report with nobody calling it is not expressible here."

@@ -19,6 +19,8 @@ sources:
   - pt:catalog/contract/innovation-sharing
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-042)
 ---
 
 # Innovation generalization
@@ -68,11 +70,12 @@ Settled by a domain map, a context map or a catalog rule:
 - **The origin team's product is untouched.** Generalizing approves, changes and stops nothing in the origin team's use of its innovation in its own product (context-map design rules: Product Teams are customers, never routine approval gates; Technical domain map, purpose, "Demonstrate, don't police").
 - **Nothing is run in production.** The Technical Team runs only its own tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
 - **No intellectual property is assigned.** Assigning Durion's intellectual property is reserved to the Management Team ([policy](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md), draft).
+- **The origin team's view of meaning is advice.** Before approving a draft, the Innovation generalizer asks the origin team about its meaning through Product Team innovation intake, on the row from Generalization & validation to Local innovation; the answer is recorded as advice and the approval does not wait for it. "The origin team's advice does not bind it to adopt the generalized result (FINAL-SET pt-076: an offer, not an obligation)" (open register 2, FINAL-SET tech2-044, Board choice C).
+- **It generalizes portability patterns too.** A portability pattern is generalized out of one team's terms here; the existing edge `portability-pattern-capture` `requires` this capability carries it (open register 2, FINAL-SET tech2-042).
 
 Not settled; each is an open question:
 
 - Generalizing a received innovation with no Technical Team experiment (Open questions 1).
-- Asking the origin team what its innovation means, when no context-map row runs back to it (Open questions 2).
 - Whether generalization waits for the recording of intellectual property (Open questions 3).
 - Material that holds customer data or personal data (Open questions 4).
 - The origin team withdrawing what it shared (Open questions 5).
@@ -91,6 +94,7 @@ No rule was written for this capability.
 ## Used by
 
 - `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 6, Generalization and packaging. The specification and contract are written for this journey.
+- Generalizing a portability pattern for `tech:capability/portability-pattern-capture` (open register 2, tech2-042).
 - Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 1) and `tech:journey/shared-model-registration` (stage 2, with the gap "Whether generalization changes the model, given that the building team governs it, is not decided").
 
 ## Specification
@@ -110,7 +114,7 @@ No law is stated here. Which rules bear on carrying customer data or personal da
 ## Open questions
 
 1. **Generalizing without a Technical Team experiment.** In `pt:journey/local-innovation-sharing`, generalization (stage 6) follows intake (stage 5) directly; in `tech:journey/innovation-generalization-and-validation` it follows "a promising result" of an experiment, and the row "promising results" says only results that hold up are generalized. Whether the origin team's own trial (`pt:capability/local-innovation-trials`, stage 3) is enough, and what makes a result promising ("not recorded", Technical glossary), is not decided. Needs agreement from `pt-product-evolution`.
-2. **Asking the origin team about meaning.** (The reply with the outcome and the credit back is settled, open register tech-079 and pt-075: `tech:capability/product-team-innovation-intake` sends it at stage 5 of `tech:journey/innovation-generalization-and-validation`; this capability sends nothing to the origin team.) The mode reason makes the check that "each result keeps the original meaning"; the only row with the origin team runs one way, into the Technical Team ("innovations discovered locally"). How the Innovation generalizer checks meaning with the origin team, and whether the origin team sees the general form, is not recorded. Needs agreement from `pt-product-evolution`.
+2. **Asking the origin team about meaning.** (The reply with the outcome and the credit back is settled, open register tech-079 and pt-075: `tech:capability/product-team-innovation-intake` sends it at stage 5 of `tech:journey/innovation-generalization-and-validation`; this capability sends nothing to the origin team.) **Closed** (open register 2, FINAL-SET tech2-044, Board choice C, with `pt-product-evolution`): before approving a draft, the Innovation generalizer asks the origin team about its meaning through `tech:capability/product-team-innovation-intake`; the answer is recorded as advice and the approval does not wait; the advice does not bind the origin team to adopt the result (FINAL-SET pt-076). `tech.undecided.meaning-check-with-origin-team-route` is retired. Who answers for the origin team is a role question (`pt:role/innovation-liaison` is a candidate only).
 3. **Intellectual property first.** "When a local innovation needs to be recorded as Durion IP is not decided" (gap, `pt:journey/local-innovation-sharing`, stage 4). Whether generalizing waits for it is not recorded. The recording sits in Business Support's Intellectual property support.
 4. **Data in the material.** Which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy, "Not settled"); the same is unstated for the material of an innovation. Needs agreement from `bss-data-management-security`.
 5. **Withdrawal.** Nothing says what happens to a draft or a generalized innovation when the origin team withdraws what it shared (`tech.withdrawn.innovation-withdrawn-by-origin-team`).

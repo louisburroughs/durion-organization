@@ -50,7 +50,7 @@ Promises the team, and the Management Team tracking a mandatory change, that eve
 | A failed change returned | A change that did not build or pass | Product engineering | no |
 | The pipeline as changed | An approved change to the pipeline, now in effect | DevOps | no |
 | Ontology check results | The results of adopted ontology checks | Catalog stewardship & change control, Product Ontology (Product Development 8; no context-map row yet) | no |
-| What the pipeline shows of the mandatory change | What the tooling lets the team show about its own product. Open: what counts as evidence, and how it reaches Shared services management (open question 2) | Open | no |
+| What the pipeline shows of the mandatory change | What the tooling lets the team show about its own product. Settled: the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16) (open question 2) | Settled | no |
 
 ## Preconditions
 
@@ -70,7 +70,7 @@ Promises the team, and the Management Team tracking a mandatory change, that eve
 7. A Technical Team check the team adopts into its pipeline, arriving on the row "pipeline tooling, CI checks", is one of this capability's checks: a change that fails it is returned to Product engineering and goes no further; ontology check results are readable by Catalog stewardship & change control (scenarios "A Technical Team check the team has adopted returns a change that fails it" and "Ontology check results are read by Catalog stewardship & change control"; Product Development 8).
 8. Tooling offered for a mandatory change is the team's to adopt or not; the change is still made by its fixed date (scenario "Tooling offered for a mandatory change is the team's to adopt"; Product Development 3).
 
-It promises nothing about what evidence of completion the pipeline produces or how it reaches Shared services management (open question 2).
+What evidence of completion the pipeline produces is settled: the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16) (open question 2).
 
 ## Error behaviour
 
@@ -85,7 +85,6 @@ It promises nothing about what evidence of completion the pipeline produces or h
 | A change is to be run as a mandatory change and none has been declared | `mgmt.not-ready.mandatory-change-not-declared` (existing) | Nothing is run as a mandatory change | It can still be run as an ordinary change |
 | The Technical Team is asked to run the team's pipeline or make the change in the product | `tech.not-permitted.mandatory-change-run-by-technical-team` (existing) | Nothing is run by the Technical Team (guarantees 3 and 4) | The team runs it; for cover, the Management Team arranges it |
 | A change fails a Technical Team check the team has adopted | `pt.declined.change-failed-pipeline` (as above) | The change is returned to Product engineering (guarantee 7) | Fix the change in Product engineering |
-| It is needed what the pipeline must show as completion, or how it reaches Shared services management | `tech.undecided.mandatory-change-completion-evidence` (existing) | What the pipeline records stays here; nothing is sent as evidence on an assumption | Stop and raise the open question (open question 2) |
 | The tooling for the mandatory change is to reach DevOps and no agreed link carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` (existing) | Nothing is taken over an assumed link | Stop and raise the open question (open question 3) |
 | Progress of the mandatory change is to reach Project management from DevOps | `pt.undecided.mandatory-change-progress-handover` (existing) | Nothing is reported on an unrecorded link | Stop and raise the open question (open question 5) |
 | The provider the pipeline runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No result is recorded for a run that did not finish | Try again |
@@ -120,7 +119,7 @@ Not reported: an edge with `tech:capability/adoption-support` or `tech:capabilit
 ## Open questions
 
 1. Settled on 7 December 2026 (Product Development 3): the tooling is an optional input. Needs agreement from `tech-delivery-practices-tooling`.
-2. What the pipeline must show as evidence that the change is done, and how it reaches Shared services management.
+2. *Settled:* the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16).
 3. Whether the tooling for a mandatory change travels on the row "pipeline tooling, CI checks" or through Shared services management.
 4. Who approves a pipeline change beyond the accountable role.
 5. No context-map row links DevOps with Project management for progress.

@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Conflict 2; Shared Operations 14; Human Resources 16)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Member departure handover: capability contract
@@ -32,9 +34,9 @@ Promises the Management Team that when a member leaves or is absent for a long p
 | --- | --- | --- | --- | --- |
 | That a member has resigned | That a Management Team member's resignation has been received in the team | Membership & hiring (`mgmt:capability/member-resignation-intake`); Management Team membership steward | yes; held in Membership & hiring | when the member leaves by resignation |
 | That a member's employment is ending otherwise | That the member is leaving for a reason other than resignation. Open: no capability and no context-map row carries it (entry, open questions 2 and 6) | Open (Employment & separation) | yes | when the member leaves that way |
-| That a member is or will be absent for a long period | The fact of the long absence and, where known, its expected length. Open: what makes an absence long; no context-map row carries it (entry, open questions 2 and 5) | Open (Payroll & benefits, Leave administration) | yes | when cover is planned for a long absence |
+| That a member is or will be absent for a long period | The fact of the long absence and of the return, fact only. Open: what makes an absence long; whether the expected length is told (entry, open question 5) | Payroll & benefits (Leave administration), at the start of the absence and at return, on the row "Payroll & benefits -> Responsibilities & TMLUs" (steward survey decision, Human Resources 16) | yes | when cover is planned for a long absence |
 | The allocation of responsibilities | Which responsibilities the member holds | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs | always |
-| The member's open commitments | What the member has under way or has promised | Project management (the work plan); Management Team work coordinator. Open: the member's TMLU, not ratified (entry, open question 8) | yes; held in Project management | always |
+| The member's open commitments | What the member has under way or has promised | Project management (the work plan); Management Team work coordinator. Open: whether the member's TMLU record is read too (entry, open question 8) | yes; held in Project management | always |
 | The member's knowledge | What the member knows that the responsibilities need, documented or passed on in person | The departing or absent member; where the member cannot hand over in person, what is documented (steward survey decision, Team Management 5) | yes | when the member can give it |
 | Who takes each responsibility | The allocation the team decided by consensus | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`), same subdomain (steward survey decision, Team Management 5) | yes | before the handover is carried out |
 | The confirmation of the handover | That a person has confirmed the handover is done | Management Team responsibilities steward (candidate owner) | yes | always, before the handover is recorded as done (rests on the candidate mode) |
@@ -48,7 +50,7 @@ Promises the Management Team that when a member leaves or is absent for a long p
 | The open commitments to replan | Which commitments of the member need replanning | Project management; Management Team work coordinator | yes; held in Project management |
 | A gap | Which responsibility nobody in the team takes on; it names no person | Responsibility allocation first; only a gap reallocation has not closed goes to Membership & hiring (Membership needs assessment); Management Team membership steward (steward survey decision, Team Management 5) | no |
 | Undocumented knowledge | That knowledge the responsibilities need is not documented, where the member cannot hand over in person | Membership & hiring, same domain (steward survey decision, Team Management 5) | no |
-| Access nobody else holds | That an account or access the member held is held by nobody else in the team | Workplace technology & support (Shared Operations). Open: no context-map row carries it; needs agreement from `mgmt-shared-operations` | yes |
+| Access nobody else holds | That an account or access the member held is held by nobody else in the team | Workplace technology & support (Shared Operations), on the context-map row "Responsibilities & TMLUs -> Workplace technology & support: access a departing member holds that nobody else holds" (Team Management 5). No cross-domain contract yet | yes |
 
 ## Preconditions
 
@@ -65,6 +67,7 @@ Promises the Management Team that when a member leaves or is absent for a long p
 6. The handover is recorded as done only when a person has confirmed it; an inventory drafted with AI help is not a handover (entry, "How it is done"; no scenario; rests on the candidate mode).
 7. The handover decides nothing about who takes a responsibility: it lists the responsibilities for Responsibility allocation and carries out the team's decision ("The handover lists the responsibilities and Responsibility allocation decides who takes them"; steward survey decision, Team Management 5).
 8. Where the member cannot hand over in person, undocumented knowledge is reported to Membership & hiring and access nobody else holds to Workplace technology & support; the handover itself still changes no access ("A member who cannot hand over in person"; same decision).
+9. The handover is planned to finish before the departure takes effect; the member's access is revoked when the departure takes effect and the handover does not delay it; an unfinished handover continues from preserved records and break-glass custody. A shared secret or account only the member holds is not passed to another member by the handover: it goes to break-glass custody in Workplace technology & support (steward survey decisions, Conflict 2, Shared Operations 14 and Team Management 5; second open register, Confirmation 16).
 
 ## Error behaviour
 
@@ -77,10 +80,10 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | The handover is to be recorded as done and no person has confirmed it | `mgmt.not-ready.handover-not-confirmed` | The handover is not recorded as done (guarantee 6) | Takes the handover to the responsibilities steward for confirmation |
 | A handover is asked about and none has been started for the member | `mgmt.not-found.departure-handover-not-started` | Nothing is returned | Starts the handover, if a departure or long absence is known |
 | The handover is asked to end or settle the member's employment, administer the leave, close an account or grant or revoke access | `mgmt.not-permitted.employment-leave-or-access-outside-handover` | Nothing of the employment, the leave or access changes (guarantees 4 and 5) | Takes it to Employment & separation, Payroll & benefits, Workplace technology & support or Business Support's Identity & access management |
-| What is done about a shared secret the member can still hand over, or whether the handover comes before access is removed, is asked | `mgmt.undecided.access-and-shared-secrets-in-handover` | Nothing about the member's access is changed; access nobody else holds is still reported (guarantee 8) | Stops and raises the open question (entry, open questions 3 and 4) |
 | Whether an absence counts as long is asked | `mgmt.undecided.long-absence-not-defined` | No cover is planned on an assumed length | Stops and raises the open question (entry, open question 5) |
 | How the team learns of a departure other than a resignation, or what it is told, is asked | `mgmt.undecided.team-notification-of-departure` (existing) | Nothing about the person is assumed | Stops and raises the open question (entry, open question 6) |
-| The member's commitments are to be read from the member's TMLU | `mgmt.undecided.management-tmlu-not-ratified` (existing; worded for onboarding, would need widening) | No TMLU is read | Stops and raises the open question (Management domain map, open question 2) |
+
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
 
 ## Rules enforced
 
@@ -107,8 +110,8 @@ None is reported. The journey places this capability at stage 6, after the leave
 
 1. *Settled (steward survey decision, Team Management 5):* Responsibility allocation decides; guarantee 7.
 2. The hand-overs with no context-map row: the notice of a departure other than a resignation, the notice of a long absence, and the report of access nobody else holds to Workplace technology & support (entry, open question 2). No cross-domain contract was written for them.
-3. What the handover does about a shared secret the member can still hand over, and whether it comes before or after access is removed (entry, open questions 3 and 4).
+3. *Settled (Conflict 2; Shared Operations 14; Team Management 5; second open register, Confirmation 16):* guarantee 9; `mgmt.undecided.access-and-shared-secrets-in-handover` is no longer raised. The order with access revocation in `bss:journey/person-access-lifecycle` (Related capabilities) now follows guarantee 9: the handover is planned before the departure takes effect and may continue after it.
 4. *Settled (steward survey decision, Team Management 5):* guarantee 8.
 5. What makes an absence long, and the return from it (entry, open questions 5 and 9).
 6. Who confirms the handover: the responsibilities steward is the candidate owner; whether the members who take the responsibilities on confirm too is not recorded.
-7. Where a member's open commitments are read from while a TMLU for Management Team members is not ratified (entry, open question 8).
+7. Where a member's open commitments are read from (entry, open question 8). Management Team members now have TMLUs (Coaching & Advice 13; Q-001); whether the handover reads the member's commitment facts from [Member TMLU record keeping](member-tmlu-record-keeping.md) as well as the work plan is not yet recorded as an input.

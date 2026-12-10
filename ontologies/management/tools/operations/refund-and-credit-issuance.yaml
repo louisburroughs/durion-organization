@@ -64,6 +64,7 @@ operations:
       - "mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team"
       - "mgmt.declined.no-separate-limit-for-credits-and-refunds"
       - "mgmt.undecided.credit-or-refund-above-pricing-limit"
+      - "mgmt.not-ready.retirement-decision-not-received"
     permission: "mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund"
     callers:
       roles:
@@ -71,7 +72,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule, discretionary credits as decided, billing ends after. What the decided credit or refund carries, the limit check and the computation of a refund by rule are open (contract open questions 1 to 3). The error for a wind-down refund without the retirement decision is to be added (knock-on notes). No Product Team role is a caller: the decision is an input fact."
+    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule, discretionary credits as decided, billing ends after. What the decided credit or refund carries, the limit check and the computation of a refund by rule are open (contract open questions 1 to 3). A wind-down refund without the retirement decision returns mgmt.not-ready.retirement-decision-not-received. No Product Team role is a caller: the decision is an input fact."
 
   - id: "mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued"
     purpose: "Record that the billing provider has carried out a credit or refund, and pass it on to be recorded against the team's revenue."
@@ -141,7 +142,16 @@ operations:
     open: true
     open_note: "Nothing carries the outcome back to the team; the output is Proposed shape (contract open question 6)."
 
+events:
+  - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    direction: consumes
+    fact: "The decided credit or refund"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund"
+
 open_questions:
-  - "No event is defined: the row 'Service credits and refunds the team has decided' has no cross-domain contract, and the Product Team is its emitting side."
+  - "The decided credit or refund arrives as the Product Team's event under its cross-domain contract (open register 2, Confirmation 23); the outcome back to the team still has no event."
   - "No operation receives the team's decision as a command: it is an input fact. How it arrives is the Product Team's contract to state."
   - "The personal-data flags are set where a customer may be an individual; Data Management & Security has not reviewed them."

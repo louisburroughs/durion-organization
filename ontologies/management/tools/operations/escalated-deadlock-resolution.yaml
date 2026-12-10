@@ -78,7 +78,6 @@ operations:
       - "mgmt.not-found.no-escalated-decision"
       - "mgmt.not-permitted.coaching-content-in-escalation"
       - "mgmt.not-ready.consensus-facilitation-not-tried"
-      - "mgmt.undecided.persistent-deadlock-criteria"
     permission: "mgmt:permission/escalated-deadlock-resolution/record-steps-already-taken"
     callers:
       roles:
@@ -120,7 +119,7 @@ operations:
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5, 6, 7]
+    guarantees: [1, 3, 4, 5, 6, 7, 14]
     errors:
       - "mgmt.not-found.no-escalated-decision"
       - "mgmt.not-ready.steps-already-taken-not-learned"
@@ -128,7 +127,6 @@ operations:
       - "mgmt.not-ready.escalation-conflict-of-interest-check-not-applied"
       - "mgmt.not-permitted.matter-reserved-outside-team"
       - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
-      - "mgmt.undecided.conflict-of-interest-in-escalated-resolution"
       - "mgmt.withdrawn.escalated-decision-resolved-in-team"
     permission: "mgmt:permission/escalated-deadlock-resolution/record-resolution"
     callers:
@@ -138,27 +136,45 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled (Strategy & Governance 6): the resolution is the Management Team's consensus and the outcome is direction, binding only on a reserved matter. Still open: what the conflict-of-interest rule requires of a person with a stake who is not a CEO or CTO party to the matter (entry, open question 4)."
+    open_note: "Settled (Strategy & Governance 6): the resolution is the Management Team's consensus and the outcome is direction, binding only on a reserved matter; a team that still cannot agree sends the matter to The Board with each member's position, recorded on the team's side (FINAL-SET tech-066; open register 2, pt2-039; contract guarantee 13). A person with a stake declares it and stands aside, and a disputed stake goes to Governance's intake (or, for someone in Governance, to Employment & separation) (Team Management 10 and 9 as amended; contract guarantee 14; Confirmation 16). Still open: the content of Governance's conflict-of-interest rule beyond that shape (entry, open question 4)."
 
   - id: "mgmt:operation/escalated-deadlock-resolution/hand-over-outcome"
-    purpose: "Return the outcome of an escalated decision to the team that escalated it."
+    purpose: "Return the outcome of an escalated decision, or the board's answer on a matter the team sent on, to the team that escalated it."
     kind: command
     when_to_use: >-
       Use it once a resolution has been recorded, to return the outcome to the team that escalated.
+      Use it also when Board reporting has brought in the board's answer on a matter the team sent
+      to Governance after the outcome; that answer goes back as the board's answer and binds the team (on a hiring decision it is direction only and the team must still reach consensus: The Board, C-32).
     when_not_to_use: >-
-      Never before a resolution is recorded. For a hiring decision the outcome goes back as
-      direction only; it opens no vacancy and hands nobody over for employment.
+      Never before a resolution is recorded or the board has answered. For a hiring decision the
+      Management Team's outcome goes back as direction only; it opens no vacancy and hands nobody
+      over for employment.
     inputs:
       - fact: "The resolution, for recording"
         from: "mgmt:subdomain/governance"
         personal_data: true
-        required: always
+        required: conditional
+        note: "For the Management Team's outcome (kind a)."
+      - fact: "The board's answer on a matter a team could not agree"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "For the board's answer (kind b), brought in by mgmt:operation/board-reporting/record-board-decision (Q-086 option B; The Board, second confirmation cycle, C-02: it binds the team; except on a hiring decision, where it is direction, C-32)."
     outputs:
       - fact: "The outcome, returned to the team"
-        to: open
+        to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
+        note: "Product Team row (line 284) made two-way; received by pt:operation/deadlock-escalation/record-escalation-outcome."
+      - fact: "The outcome, returned to the team"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        note: "Business Support row (line 394) made two-way; received by bss:operation/consensus-decision-making/record-consensus-outcome as the outcome kind 'the board's answer' where it is one."
+      - fact: "The outcome, returned to the team"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        note: "Technical row (line 294) made two-way; the board's answer is received by tech:operation/escalation-to-management/record-board-answer."
     preconditions: [1, 2]
-    guarantees: [1, 4, 5, 8]
+    guarantees: [1, 4, 5, 8, 15]
     errors:
       - "mgmt.not-found.no-escalated-decision"
       - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
@@ -173,12 +189,34 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the outcome back to a team (contract open question 1), so the receiving subdomain is open: Consensus decisions & escalation of the team that escalated."
+    open_note: "The outcome and the board's answer travel back on the rows that carried the matter out, made two-way (Q-086 option B; W-10); until the cartographer draws them no row carries the return (contract open question 1). No event or cross-domain contract is defined for the return."
 
-events: []
+events:
+  - id: "pt:event/deadlock-escalation/issue-escalated"
+    direction: consumes
+    fact: "That a Product Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
+  - id: "tech:event/escalation-to-management/hiring-decision-escalated"
+    direction: consumes
+    fact: "Hiring decisions the Technical Team escalated when consensus is still not reached after facilitation"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
+  - id: "bss:event/escalation-to-management-team/own-hiring-decision-escalated"
+    direction: consumes
+    fact: "Business Support's own hiring decisions escalated when consensus is still not reached after facilitation"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated"
+    counterpart: "bss:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
 
 open_questions:
-  - "No event is defined: the only cross-domain contract on this link is the Technical Team's, for the escalation coming in; nothing carries the outcome going out (contract open question 1)."
+  - "Escalations come in as the three teams' events (consumed by read-escalated-decision; confirm-apply of open register 2, point 23). The outcome going out, and the board's answer (Q-086 option B; C-02), have no event and no cross-domain contract yet (contract open question 1)."
+  - "A matter a team still cannot agree after the outcome goes from the team to Governance and is put to the board by mgmt:operation/board-reporting/propose-board-pack, not by this capability (Q-087; contract guarantee 13)."
   - "A team's escalation is an input fact, not a command of this capability: taking it up must not read as a gate on the team's decisions."
-  - "The escalation procedure and the criteria for persistent deadlock are not defined; no operation tests them."
+  - "Persistent deadlock means failed facilitation (Strategy & Governance 7; mgmt.undecided.persistent-deadlock-criteria retired under Confirmation 16); record-steps-already-taken tests it with mgmt.not-ready.consensus-facilitation-not-tried."
   - "What an escalation may hold, and so whether these operations touch personal data, depends on the matter and is open; the flags are set to true as the cautious reading."

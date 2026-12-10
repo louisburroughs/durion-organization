@@ -139,7 +139,7 @@ Carries the employment side of a move between teams, such as a Technical Team tr
 | --- | --- | --- | --- |
 | 1 | Receipt of the agreed move | Member transfer handover (Technical Team), Technical Team member selection (Product Team), Member exchange (Product Team), Membership change handling (Technical Team), Advancement and transfer reporting (Technical Team), Advancement outcome intake | Talent pathway steward (Technical Team), Membership coordinator (Product Team), Membership coordinator (Technical Team), Reward and retention specialist |
 | 2 | Update of role, pay and agreement | Advancement outcome intake, Pay and reward decisions, Employment agreements | Reward and retention specialist, Employment and separation officer |
-| 3 | Change of profit-share eligibility (corporate to product, or the reverse)<br>*Gap:* How profit share is apportioned in the year of a move is not decided in the profit participation rules. | HR/payroll system configuration, Profit participation rule-setting | Payroll and benefits administrator, Financial controller |
+| 3 | Change of profit-share eligibility (corporate to product, or the reverse)<br>*Gap:* Profit share is split by time in each team in the year of a move, under a rule Accounting & financial reporting publishes (Human Resources 14); the rule is not yet published. | HR/payroll system configuration, Profit participation rule-setting | Payroll and benefits administrator, Financial controller |
 | 4 | Update of the record and payroll | Employee record keeping, Payroll processing | Employment and separation officer, Payroll and benefits administrator |
 | 5 | Change of access for the new team | Access provisioning (Business Support Team), Access revocation (Business Support Team), Joiner and leaver setup | Access administrator (Business Support Team), Workplace technology administrator |
 
@@ -169,7 +169,7 @@ Applies the yearly inflation adjustment to the published base pay rates and to e
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Measurement of inflation for each reference market<br>*Gap:* Which inflation measure is used, and when, is not decided. | Role and pay frameworks | Reward and retention specialist, People and pay framework steward |
-| 2 | Costing of the adjustment against budgets and envelopes<br>*Gap:* How the adjustment reaches each team's budget and P&L is not decided. | Cash flow and treasury management | Treasurer, Product economics analyst (Business Support Team) |
+| 2 | Costing of the adjustment against budgets and envelopes<br>*Gap:* How the adjustment reaches each team's budget and P&L is not decided. | Cash flow and treasury management, Budget planning advice (Business Support Team) | Treasurer, Product economics analyst (Business Support Team) |
 | 3 | Agreement of the adjusted frameworks by Management Team consensus, once costed | Consensus decision-making, Role and pay frameworks | People and pay framework steward, Management Team consensus facilitator |
 | 4 | Publication of the adjusted rates | Role and pay frameworks, Internal corporate announcements | People and pay framework steward, Brand and communications steward |
 | 5 | Application in payroll | HR/payroll system configuration, Payroll processing | Payroll and benefits administrator |
@@ -443,7 +443,7 @@ Takes a case that may end in dismissal from referral through the Management Team
 - **Kind:** event
 - **Trigger:** An investigation outcome, a team's removal of a member, or another case raises termination
 - **Outcome:** The Management Team has decided, and if terminated the person's employment has ended lawfully and been closed out
-- **Leads to:** offboarding stages as in voluntary-separation (this domain); Disputes & claims if the person brings a claim (mgmt-risk-compliance)
+- **Leads to:** mgmt:journey/workplace-leaver-recovery: Recovering technology from a leaver: access, preservation, the hold check and disposal (mgmt-shared-operations); Disputes & claims if the person brings a claim (mgmt-risk-compliance)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -452,7 +452,7 @@ Takes a case that may end in dismissal from referral through the Management Team
 | 3 | Legal review of the case<br>*Gap:* Business Support's Legal advises Product Teams; whether it also advises the Management Team on terminations is not stated. | Obligations register publication, Legal constraint explanation (Business Support Team) | Compliance officer, Regulatory advisor (Business Support Team) |
 | 4 | Termination decision | Termination decision | Chief executive officer (CEO), Chief technology officer (CTO), Board member, Employment and separation officer |
 | 5 | Execution of the termination | Termination execution | Employment and separation officer |
-| 6 | Offboarding | Offboarding | Employment and separation officer, Payroll and benefits administrator, Workplace technology administrator |
+| 6 | Offboarding: removal of access, then recovery of devices<br>*Gap:* The hold is re-checked when the disposal takes effect (open register mgmt-032). | Offboarding | Employment and separation officer, Payroll and benefits administrator, Workplace technology administrator |
 
 ### Closing out a resignation or retirement
 
@@ -462,6 +462,7 @@ Carries the employment side of a resignation or retirement that starts in the me
 - **Trigger:** A member tells their team they are resigning or retiring
 - **Outcome:** Employment has ended, final pay and benefits are settled, equipment and access are recovered and exit feedback is captured
 - **Comes from:** Member resignation in each team (pt-management, bss-team-management, tech-team-management, mgmt-team-management)
+- **Leads to:** mgmt:journey/workplace-leaver-recovery: Recovering technology from a leaver: access, preservation, the hold check and disposal (mgmt-shared-operations)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -668,7 +669,7 @@ Sets or revises the limits for outside buying, delegated contract signature and 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Collection of evidence on current limits<br>*Gap:* The limits themselves are not yet defined (CLAUDE.md known gaps). | Team spend reporting, Budget and limit guidance (Business Support Team), Pricing advice (Business Support Team) | Governance rules steward, Pricing and budget advisor (Business Support Team), Payables specialist |
-| 2 | Risk and capital input | Risk assessment and treatment, Capital allocation | Enterprise risk officer, Treasurer |
+| 2 | Risk and capital input | Risk assessment and treatment, Capital allocation, Risk appetite setting | Enterprise risk officer, Treasurer |
 | 3 | Drafting of the limits | Delegated limit setting, Reserved authority definition | Governance rules steward, Chief executive officer (CEO) |
 | 4 | Decision on the limits<br>*Gap:* Whether the board must approve the limits is not decided. | Consensus decision-making | Chief executive officer (CEO), Chief technology officer (CTO), Management Team consensus facilitator |
 | 5 | Publication in the service catalog | Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team) | Service catalog owner (Business Support Team) |
@@ -735,7 +736,7 @@ Records the board's decision to create, change or fill a C-level role and update
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Board decision on the role<br>*Gap:* Hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here. | Board reporting | Corporate secretary, Board member |
+| 1 | Board decision on the role<br>*Gap:* A founder is not hired: when a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates through `mgmt:journey/mgmt-member-hiring`, giving its view by consensus; the board chooses and appoints (Governance), and the appointee joins through new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG). | Board reporting | Corporate secretary, Board member |
 | 2 | Recording of the resolution and officer register | Corporate records keeping | Corporate secretary |
 | 3 | Update of signing authority and bank mandate | Signing authority register, Treasury controls administration | Corporate secretary, Treasurer |
 | 4 | Update of the executive decision list | Executive decision list | Corporate secretary |
@@ -818,7 +819,7 @@ Secures the original TMLU when a case may lead to termination and supplies it to
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Request for the TMLU | Termination decision | Employment and separation officer |
-| 2 | Transfer of the original from the team<br>*Gap:* When custody passes from the team to Governance is not decided. | TMLU record keeping (Product Team), TMLU record keeping (Business Support Team), TMLU record keeping (Technical Team), TMLU procedure stewardship | TMLU steward (Product Team), Business Support TMLU record keeper (Business Support Team), TMLU steward (Technical Team), Governance rules steward |
+| 2 | Transfer of the original from the team | TMLU record keeping (Product Team), TMLU record keeping (Business Support Team), TMLU record keeping (Technical Team), TMLU procedure stewardship, Member TMLU record keeping | TMLU steward (Product Team), Business Support TMLU record keeper (Business Support Team), TMLU steward (Technical Team), Governance rules steward, Management Team responsibilities steward |
 | 3 | Custody and supply to the decision<br>*Gap:* Originals are held outside this repository; no personal data is recorded here. | TMLU procedure stewardship | Corporate secretary |
 | 4 | Retention or disposal under the records rules | Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Records manager (Business Support Team) |
 
@@ -1082,7 +1083,7 @@ Gathers risk from every domain and team, translates it into one register and rep
 | 1 | Collection of risk reports from domains and teams<br>*Gap:* Which Product Team role sends delivery and product risk is an open role question (domain map, open question 7). | Enterprise risk register, Aggregate people-risk reporting, Team failure determination, Cash flow and treasury management, Supplier risk and exit planning, Revenue concentration monitoring, Security risk assessment (Business Support Team), Team risk reporting (Business Support Team), Technical risk reporting (Technical Team), Team risk reporting (Technical Team), Team risk reporting (Product Team) | Enterprise risk officer, Well-being and safety coordinator, Portfolio steward, Treasurer, Corporate buyer, Security risk architect (Business Support Team), Business Support work coordinator (Business Support Team), Work coordinator (Technical Team), Team finance steward (Product Team) |
 | 2 | Translation into the enterprise risk taxonomy<br>*Gap:* The enterprise risk taxonomy itself is not yet defined or in the knowledge catalog (context-map.md next steps). | Enterprise risk register | Enterprise risk officer |
 | 3 | Intake of control status from Compliance | Control testing, Control remediation follow-up | Compliance officer, Enterprise risk officer |
-| 4 | Assessment and ranking against the risk appetite<br>*Gap:* The risk appetite is set and checked in Governance; no capability in Governance names the setting of risk appetite explicitly. | Risk assessment and treatment | Enterprise risk officer, Compliance officer |
+| 4 | Assessment and ranking against the risk appetite | Risk assessment and treatment | Enterprise risk officer, Compliance officer |
 | 5 | Risk appetite report to Governance | Risk appetite reporting, Board reporting | Enterprise risk officer, Corporate secretary, Chief executive officer (CEO) |
 | 6 | Return of risk insight to the reporting domains and teams | Risk insight sharing | Enterprise risk officer |
 
@@ -1173,7 +1174,7 @@ Handles an event that crosses teams or cannot wait for consensus, from referral 
 | 4 | Coordination of what is said outside | Emergency communications coordination, Outbound disclosure compliance check, Breach notification (Business Support Team) | Brand and communications steward, Compliance officer, Privacy officer (Business Support Team) |
 | 5 | Notification of regulators and insurers where required | Regulatory filings and inspections, Insurance programme management | Compliance officer, Enterprise risk officer |
 | 6 | Closure of the emergency and return to the teams | Emergency declaration and coordination | Continuity and emergency coordinator |
-| 7 | Review and feedback into the continuity plan and risk register<br>*Gap:* No capability names a corporate review of a declared emergency; the post-incident reviews belong to the teams. | Continuity plan exercising, Enterprise risk register, Post-incident review (Product Team), Post-incident review (Business Support Team) | Continuity and emergency coordinator, Enterprise risk officer, Incident coordinator (Product Team), Security incident responder (Business Support Team) |
+| 7 | Review and feedback into the continuity plan and risk register | Continuity plan exercising, Enterprise risk register, Post-incident review (Product Team), Post-incident review (Business Support Team), Emergency declaration and coordination | Continuity and emergency coordinator, Enterprise risk officer, Incident coordinator (Product Team), Security incident responder (Business Support Team) |
 
 ### Receiving a report of customer data loss without a security breach
 
@@ -1499,7 +1500,7 @@ Takes a funding need in the capital plan to committed capital from new investors
 | 5 | Negotiation of the term sheet<br>*Gap:* Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded. | Term sheet negotiation, Financing counsel instruction | Investor relations officer, Chief executive officer (CEO), Corporate buyer, Regulatory advisor (Business Support Team) |
 | 6 | Offering filing with securities regulators | Offering filings | Investor relations officer, Compliance officer |
 | 7 | Receipt and recording of the capital | Treasury controls administration, Team and consolidated bookkeeping | Treasurer, Financial controller |
-| 8 | Recording of new shareholders and handover to existing investor relations<br>*Gap:* Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named. | Corporate records keeping, Investor reporting, Board membership changes | Corporate secretary, Investor relations officer, Board member |
+| 8 | Recording of new shareholders and handover to existing investor relations | Corporate records keeping, Investor reporting, Board membership changes | Corporate secretary, Investor relations officer, Board member |
 
 ### Reporting to investors and shareholders
 
@@ -1654,7 +1655,7 @@ Closes the money side of a product that is retired, sold or spun off: final bill
 | 2 | Ending of billing and final credits or refunds | Billing service configuration, Refund and credit issuance, Product retirement execution (Product Team) | Billing operations specialist, Retirement coordinator (Product Team) |
 | 3 | Settlement of the product's suppliers and withdrawal of cards | Team purchase payment, Company card administration, Team vendor exit planning (Product Team) | Payables specialist, Team purchasing coordinator (Product Team) |
 | 4 | Provision for remaining obligations and disposal of assets | Provision and liability accounting, Fixed-asset accounting | Financial controller |
-| 5 | Final profit participation and closing of the team's accounts<br>*Gap:* How profit participation is settled for a product that ends mid-period is not defined in the rules. | Period close, Profit participation calculation (Business Support Team) | Financial controller, Profit participation calculator (Business Support Team) |
+| 5 | Final profit participation and closing of the team's accounts | Period close, Profit participation calculation (Business Support Team) | Financial controller, Profit participation calculator (Business Support Team) |
 | 6 | Release or transfer of the remaining envelope and proceeds | Capital allocation, Cash flow and treasury management | Treasurer |
 
 ### Closing the books for a period
@@ -1705,7 +1706,7 @@ Takes closed results through the profit participation rules to each team's confi
 | --- | --- | --- | --- |
 | 1 | Release of closed per-team and corporate results | Period close, Product P&L reporting (Business Support Team) | Financial controller, Product economics analyst (Business Support Team) |
 | 2 | Calculation of each team's share under the rules | Profit participation calculation (Business Support Team), Profit participation rule-setting | Profit participation calculator (Business Support Team) |
-| 3 | Confirmation of the shares and recording of the liability<br>*Gap:* Who confirms a calculated share before it is final, and how a team questions it, is not stated. | Team and consolidated bookkeeping, Provision and liability accounting, Calculated allocation confirmation | Financial controller |
+| 3 | Confirmation of the shares and recording of the liability<br>*Gap:* The shares are confirmed against the books in `mgmt:capability/calculated-allocation-confirmation` before Business Support issues them; a team's dispute of a confirmed share goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Financial Advisory 9). | Team and consolidated bookkeeping, Provision and liability accounting, Calculated allocation confirmation | Financial controller |
 | 4 | Board approval of the Management Team's corporate share<br>*Gap:* How the Management Team's share of corporate profits is set is tabled (domain map open question 5). | Board reporting, Profit-share allocation | Corporate secretary, Management Team budget steward, Board member |
 | 5 | Funding of the shares in the cash plan | Cash flow and treasury management, Payment run planning | Treasurer |
 
@@ -1739,7 +1740,7 @@ Takes a supplier invoice for a corporate or team purchase from receipt to paymen
 | --- | --- | --- | --- |
 | 1 | Purchase within limits<br>*Gap:* The limits for outside buying are not yet defined. | Corporate purchasing, Product purchasing (Product Team), Purchase submission for payment (Product Team) | Corporate buyer, Team purchasing coordinator (Product Team) |
 | 2 | Receipt and matching of the invoice | Supplier invoice processing | Payables specialist |
-| 3 | Approval for payment<br>*Gap:* Who confirms that goods or services were received before payment is not stated. | Supplier invoice processing, Financial fraud controls | Payables specialist, Team purchasing coordinator (Product Team), Corporate buyer |
+| 3 | Approval for payment | Supplier invoice processing, Financial fraud controls | Payables specialist, Team purchasing coordinator (Product Team), Corporate buyer |
 | 4 | Inclusion in a payment run | Payment run planning, Treasury controls administration | Treasurer |
 | 5 | Payment and recording | Supplier payment, Team purchase payment, Team and consolidated bookkeeping | Payables specialist, Financial controller |
 
@@ -1805,7 +1806,7 @@ Keeps the corporation's cash position forecast and controlled, and releases paym
 | 1 | Update of the cash forecast | Cash flow and treasury management, Central revenue collection | Treasurer, Billing operations specialist |
 | 2 | Assembly of payments due | Supplier payment, Team purchase payment, Employee expense reimbursement, Payroll processing | Payables specialist, Payroll and benefits administrator |
 | 3 | Scheduling of the payment run | Payment run planning | Treasurer |
-| 4 | Release under the bank mandate<br>*Gap:* Who may release a payment run (dual authorization and the signatories) is not recorded; Governance holds the bank mandate. | Treasury controls administration, Signing authority register | Treasurer, Corporate secretary |
+| 4 | Release under the bank mandate<br>*Gap:* Treasury controls administration releases a run under the bank mandate in a role separate from scheduling and paying (Finance & Investor Relations 4); who holds that role and the signatories are not recorded; Governance holds the bank mandate. | Treasury controls administration, Signing authority register | Treasurer, Corporate secretary |
 | 5 | Recording and reconciliation | Team and consolidated bookkeeping | Financial controller |
 | 6 | Escalation of a forecast shortfall | Credit facility management, Risk appetite reporting | Treasurer, Enterprise risk officer |
 
@@ -1885,12 +1886,12 @@ Takes a fraud alert or report in payments, expenses, cards, billing or the books
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-- **Branch** *controller-implicated*: the suspected person is the Financial controller (stages 4 to 6; decided: Management decisions-steward-survey.md, open register mgmt-065 (9 December 2026); branch shape adopted 9 December 2026 (open register confirmations, point 12)). Its route is shown in the stages as *controller-implicated:*.
+- **Branch** *controller-implicated*: the suspected person is the Financial controller or anyone else in Accounting & financial reporting (stages 4 to 6; decided: Management decisions-steward-survey.md, open register mgmt-065 (9 December 2026); branch shape adopted 9 December 2026 (open register confirmations, point 12); second open register mgmt2-032 (10 December 2026)). Its route is shown in the stages as *controller-implicated:*.
 | 1 | Detection or report of suspected fraud | Financial fraud controls | Financial controller, Payables specialist, Billing operations specialist |
 | 2 | Containment of the exposure | Company card administration, Treasury controls administration, Company software administration | Payables specialist, Treasurer, Workplace technology administrator |
-| 3 | Preservation of records<br>*Gap:* Accounting & financial reporting is not named among those who may request a legal hold; it would go through Compliance or Disputes & claims. | Legal hold handling (Business Support Team) | Records manager (Business Support Team), Compliance officer |
-| 4 | Investigation of the facts and loss<br>*Gap:* Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. | Financial fraud investigation<br>*controller-implicated:* Outside investigation of fraud implicating the Financial controller in place of Financial fraud investigation | Financial controller<br>*controller-implicated:* Compliance officer |
-| 5 | Reporting of findings and follow-on action<br>*Gap:* On the controller-implicated branch, whether mgmt:capability/financial-fraud-investigation is still used here or replaced by the outside investigation is not decided. | Financial fraud investigation, Corrective outcome decisions, Claim pursuit, Insurance programme management | Financial controller, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer<br>*controller-implicated:* Compliance officer, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer |
+| 3 | Preservation of records<br>*Gap:* Compliance holds the legal hold notice and Accounting & financial reporting is told only what to preserve (Confirmation 5 of open register 2, 10 December 2026); which Accounting & financial reporting capability receives it is not decided. | Legal hold handling (Business Support Team) | Records manager (Business Support Team), Compliance officer |
+| 4 | Investigation of the facts and loss<br>*Gap:* Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. On the branch controller-implicated it does not join it: the outside investigation stays apart and its findings go to Employment & separation (open register 2, mgmt2-033). | Financial fraud investigation<br>*controller-implicated:* Outside investigation of fraud implicating someone in Accounting & financial reporting in place of Financial fraud investigation | Financial controller<br>*controller-implicated:* Compliance officer |
+| 5 | Reporting of findings and follow-on action | Financial fraud investigation, Corrective outcome decisions, Claim pursuit, Insurance programme management<br>*controller-implicated:* Outside investigation of fraud implicating someone in Accounting & financial reporting in place of Financial fraud investigation | Financial controller, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer<br>*controller-implicated:* Compliance officer, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer |
 | 6 | Correction of controls and booking of the loss | Financial fraud controls, Fraud-prevention strategy, Provision and liability accounting | Financial controller, Compliance officer<br>*controller-implicated:* Compliance officer |
 
 ### Changing the finance system's configuration
@@ -1906,7 +1907,7 @@ Takes a needed change to the finance system, such as a new team, accounting poli
 | 1 | Statement of the change | Accounting policy maintenance | Financial controller |
 | 2 | Configuration change | Finance system configuration | Financial controller |
 | 3 | Platform, access and integration work | Company software administration, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
-| 4 | Test and release into use<br>*Gap:* No capability covers testing a finance system change or segregating who may change configuration from who posts entries. | Finance system configuration, Financial fraud controls | Financial controller |
+| 4 | Test and release into use<br>*Gap:* No capability covers testing a finance system change; whoever configures the finance system does not post entries (Finance & Investor Relations 3). | Finance system configuration, Financial fraud controls | Financial controller |
 
 ## Shared Operations
 
@@ -1943,7 +1944,7 @@ Takes a guideline the Technical Team proposes for every product ontology from Pr
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Drafting of the guideline | Product-ontology guideline drafting (Technical Team), Knowledge graph and catalog method (Technical Team), Ontology practice assessment (Technical Team), Standards proposal drafting (Technical Team) | Ontology methodologist (Technical Team), Semantic registry curator (Technical Team) |
-| 2 | Review against product ontology practice<br>*Gap:* How Product Teams' ontology stewards are heard before approval is not set. | Product-ontology guideline approval, Ontology consistency checking (Technical Team) | Standards steward, Chief technology officer (CTO), Ontology quality toolsmith (Technical Team) |
+| 2 | Review against product ontology practice | Product-ontology guideline approval, Ontology consistency checking (Technical Team) | Standards steward, Chief technology officer (CTO), Ontology quality toolsmith (Technical Team) |
 | 3 | Approval decision and recording<br>*Gap:* Recording the decision in a 'Decisions from review' table sits with Governance (this repository); the hand-off from Standards is not modelled. | Product-ontology guideline approval, Organization ontology stewardship | Standards steward, Governance rules steward |
 | 4 | Publication of the approved guideline | Standards publication and versioning | Standards steward |
 | 5 | Adoption in each product ontology | Catalog change control (Product Team), Ontology method coaching (Technical Team), Pipeline ontology checks (Technical Team) | Catalog steward (Product Team), Domain modeler (Product Team), Ontology methodologist (Technical Team) |
@@ -2091,7 +2092,7 @@ Gets every Product Team to make a required change in its own product by a fixed 
 | 1 | Recognition of the forcing change | Supplier risk and exit planning, Regulatory requirements translation, Model provider watch (Technical Team), Recommended component watch (Technical Team) | Corporate buyer, Standards steward, Model provider watcher (Technical Team) |
 | 2 | Declaration of the change as mandatory<br>*Gap:* Whether declaring a change mandatory is a consensus decision or on the CEO/CTO list is open (open question 6). | Mandatory cross-team change coordination | Shared services agreement owner, Chief technology officer (CTO) |
 | 3 | Trial of the migration method | Technology transfer experiments (Technical Team) | Portability method steward (Technical Team) |
-| 4 | Supply of method and tooling | Cross-team migration method (Technical Team), Migration method development (Technical Team), Mandatory change tooling (Technical Team) | Portability method steward (Technical Team), Pipeline tooling engineer (Technical Team) |
+| 4 | Supply of method and tooling | Cross-team migration method (Technical Team), Mandatory change tooling (Technical Team) | Portability method steward (Technical Team), Pipeline tooling engineer (Technical Team) |
 | 5 | Planning and doing of the work in each product | Mandatory change planning (Product Team), Release deployment (Product Team) | Work coordinator (Product Team), Delivery engineer (Product Team), Product engineer (Product Team) |
 | 6 | Tracking of progress to the date | Mandatory cross-team change coordination, Mandatory change tooling (Technical Team) | Shared services agreement owner |
 | 7 | Handling of teams that will miss the date<br>*Gap:* What happens when a team misses the date (cover, exception, escalation) is not set in the domain map. | Standards exception and non-conformance handling, Enterprise risk register | Standards steward, Enterprise risk officer |
@@ -2132,7 +2133,7 @@ Closes a departing person's accounts and recovers their devices and licences.
 | 3 | Transfer of critical accounts the leaver held alone | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 4 | Preservation of mailbox and chat under retention rules or legal hold | Company software administration, Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Workplace technology administrator, Records manager (Business Support Team) |
 | 5 | Check for legal holds before any disposal | Legal hold handling (Business Support Team) | – |
-| 6 | Recovery of devices from a remote location<br>*Gap:* What happens when a device is not returned is not set (who decides, whether a wipe is forced). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent |
+| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent |
 | 7 | Release of licences and update of the asset register<br>*Gap:* The hold is re-checked when the disposal takes effect (open register mgmt-032). | Renewal and licence tracking, Workplace asset register | Corporate buyer, Workplace technology administrator |
 
 ### Resolving a workplace support request
@@ -2247,7 +2248,7 @@ Registers critical single-holder accounts for emergency access and uses that acc
 | --- | --- | --- | --- |
 | 1 | Registration of the critical account | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Delivery engineer (Product Team), Access administrator (Business Support Team) |
 | 2 | Report of the single-holder dependency as risk | Enterprise risk register, Key dependency tracking (Product Team) | Enterprise risk officer, Continuity steward (Product Team) |
-| 3 | Request to use emergency access<br>*Gap:* Who may ask for emergency access and who authorises its use is not set. | Break-glass access custody | Workplace technology administrator |
+| 3 | Request to use emergency access<br>*Gap:* Two-person rule (The Board, C-17): the dependent team asks, a holder of a different role authorises; which roles is a role question (Q-070). | Break-glass access custody | Workplace technology administrator |
 | 4 | Recovery and hand-over to the authorised holder | Break-glass access custody, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 5 | Record and reset after use | Break-glass access custody, Security monitoring (Business Support Team) | Workplace technology administrator, Security incident responder (Business Support Team) |
 
@@ -2367,7 +2368,7 @@ Takes a corporate or shared vendor's failure to perform to correction or to a cl
 | 1 | Report and record of the failure | Corporate vendor management, Workplace user support | Corporate buyer, Workplace support agent |
 | 2 | Contract position | Contract obligation advice (Business Support Team) | Contract counsel (Business Support Team) |
 | 3 | Escalation with the vendor | Corporate vendor management, Shared vendor contract ownership | Corporate buyer, Chief technology officer (CTO) |
-| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks). | Claim pursuit, Lawsuit and claim intake | Disputes and claims coordinator |
+| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19). | Claim pursuit, Lawsuit and claim intake | Disputes and claims coordinator |
 
 ### Reviewing company-wide vendor spend
 
@@ -2401,7 +2402,7 @@ Takes the Management Team from a gap in its own membership to a selected person 
 | --- | --- | --- | --- | --- |
 | 1 | Identification of the membership need | Membership needs assessment, Responsibility coverage review, Responsibility allocation | Management Team membership steward, Management Team responsibilities steward | adds Responsibility coverage review (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's.<br>adds Responsibility allocation (*decided: Open register mgmt-069, confirmed by The Board 9 December 2026.*): The team considers how a new member's responsibilities would be allocated when it states the need; it informs the need and hands nothing on. |
 | 2 | Check of the hire against the team budget | Operating budget planning | Management Team budget steward, Management Team membership steward | – |
-| 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled. | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication, Vacancy definition | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | – |
+| 3 | Consensus to open, and opening of the search within corporate hiring procedures<br>*Gap:* For a successor CEO or CTO the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints in Governance; the appointee joins through the usual new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG). | Consensus decision-making, Hiring procedures, Role and pay frameworks, Conditions of employment publication, Vacancy definition | Management Team membership steward, Management Team consensus facilitator, People and pay framework steward | – |
 | 4 | Sourcing of candidates and application intake | Recruiting partner search (Business Support Team), Application intake (Business Support Team), Applicant record keeping (Business Support Team) | Management Team membership steward, Recruiting partner liaison (Business Support Team), Candidate screener (Business Support Team) | – |
 | 5 | Preliminary screening of candidates | Screening criteria definition (Business Support Team), Preliminary candidate screening (Business Support Team) | Candidate screener (Business Support Team), Management Team membership steward | – |
 | 6 | Selection of the new member by consensus | Member selection, Consensus decision-making, Decision conflict handling | Management Team membership steward, Management Team consensus facilitator | adds Decision conflict handling (*decided: Deliberate difference: Management domain map, Decisions from review, 5 December 2026.*): The team's own capability, used in this stage alongside the shape's. |
@@ -2420,7 +2421,7 @@ Takes a person the Management Team has hired from employment to working in the t
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) |
-| 2 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
+| 2 | Allocation of responsibilities to the new member | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
 
 ### Handing over a departing Management Team member's responsibilities
 
@@ -2495,7 +2496,7 @@ Regularly checks and resets who in the Management Team holds which responsibilit
 
 ### Agreeing and reviewing a Management Team member's TMLU
 
-Gives each Management Team member an agreed and current TMLU, if the proposal that Management Team members have TMLUs is ratified.
+Gives each Management Team member an agreed and current TMLU.
 
 - **Kind:** lifecycle
 - **Trigger:** A member joins the Management Team, their responsibilities change, or a TMLU review falls due
@@ -2505,9 +2506,9 @@ Gives each Management Team member an agreed and current TMLU, if the proposal th
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Identification of what the TMLU must cover<br>*Gap:* TMLUs for Management Team members are not ratified; the whole journey depends on that decision. | Member TMLU agreement, TMLU needs identification (Business Support Team), TMLU procedure guidance (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
+| 1 | Identification of what the TMLU must cover | Member TMLU agreement, TMLU needs identification (Business Support Team), TMLU procedure guidance (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
 | 2 | Negotiation of the commitments | Member TMLU agreement, TMLU commitment negotiation support (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
-| 3 | Agreement and keeping of the TMLU<br>*Gap:* Whether Management Team members have TMLUs is not ratified; until it is nothing is recorded as established practice. | Member TMLU agreement, TMLU procedure stewardship, Member TMLU record keeping | Management Team responsibilities steward, Governance rules steward |
+| 3 | Agreement and keeping of the TMLU | Member TMLU agreement, TMLU procedure stewardship, Member TMLU record keeping | Management Team responsibilities steward, Governance rules steward |
 | 4 | Periodic review of the TMLU | Member TMLU agreement, Quarterly TMLU review facilitation (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
 | 5 | Conflict coaching over a disputed commitment | Conflict coaching (Business Support Team), Conflict coaching suitability check (Business Support Team) | Conflict coach (Business Support Team), Management Team responsibilities steward |
 
@@ -2544,7 +2545,7 @@ Takes a Management Team decision that cannot reach consensus to coaching from Bu
 | 2 | Coaching through the deadlock by Business Support | Consensus facilitation (Business Support Team) | Consensus facilitator (Business Support Team), Management Team consensus facilitator |
 | 3 | Check of the steps taken and referral to the CEO or the CTO<br>*Gap:* Which subject a matter falls under follows the classification of open register mgmt-085; which matters count as weighty enough is not set. The referral carries the steps taken only, never coaching content. | Own-deadlock handling, Escalation readiness guidance (Business Support Team), Escalation process history (Business Support Team) | Management Team consensus facilitator, Consensus facilitator (Business Support Team) |
 | 4 | Decision by the CEO or the CTO<br>*Gap:* Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review). | Own-deadlock handling, Decision conflict handling | Chief executive officer (CEO), Chief technology officer (CTO) |
-| 5 | Recording of the outcome | Team decision recording | Management Team consensus facilitator |
+| 5 | Entry of the outcome in the record (the team's own consensus outcome is the entry; a CEO's or CTO's answer is entered as a received decision) | Team decision recording | Management Team consensus facilitator |
 | 6 | Carrying out of the outcome | Team work planning, Progress tracking | Management Team work coordinator |
 
 ### Planning and tracking the Management Team's own work
@@ -2654,7 +2655,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 - **Kind:** cycle
 - **Trigger:** A scheduled review, or a change in membership or responsibilities
 - **Outcome:** Single-person dependencies are known, reduced or covered, and the team's aggregate people-risk signal is reported
-- **Leads to:** Hiring a Management Team member (this domain); Enterprise risk register (mgmt-risk-compliance)
+- **Leads to:** Hiring a Management Team member (this domain); Team risk reporting (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -2662,7 +2663,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 | 2 | Reduction through shared knowledge and deputies | Key-person dependency management, Responsibility deputy cover | Management Team responsibilities steward |
 | 3 | Custody of emergency access to single-held accounts | Break-glass access custody | Workplace technology administrator |
 | 4 | Referral of dependencies only a new member can relieve | Membership needs assessment | Management Team membership steward |
-| 5 | Reporting of the aggregate people-risk signal<br>*Gap:* How a team's own aggregate signal reaches Enterprise risk alongside Human Resources' reporting is not defined. | Aggregate people-risk reporting, Enterprise risk register | Management Team responsibilities steward, Enterprise risk officer |
+| 5 | Input to the team's risk report<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Aggregate people-risk reporting, Team risk reporting | Management Team responsibilities steward |
 
 ### Applying the code of conduct within the Management Team
 
@@ -2671,7 +2672,7 @@ Keeps the Management Team's own decisions and members' conduct within the code o
 - **Kind:** event
 - **Trigger:** A member raises, or the team notices, a conduct concern in its own work or decisions
 - **Outcome:** The concern is settled by the members in conversation, with only the closing recorded, or the complaint or unsettled concern is referred to Governance's intake (or, for someone in Governance, to complaint intake in Employment & separation).
-- **Leads to:** Complaint about a Management Team member (mgmt-strategy-governance intake; mgmt-human-resources investigation; outcome by C-level or board)
+- **Leads to:** A complaint, or a conduct concern the members have not settled, to Governance's intake (mgmt-strategy-governance); a complaint or concern about someone working in Governance, a disputed personal stake of someone working in Governance, or about the whole Management Team, to complaint intake in Employment & separation (mgmt-human-resources); a C-level subject, or a mixed complaint, to the board; investigation in Employment & separation
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -2720,7 +2721,4 @@ The one shape of hiring a team member for every team: from a need for a new memb
 
 ## Capabilities in no journey
 
-2 of this team's 214 capabilities are used by no journey of any team:
-
-- **Risk appetite setting** (Governance)
-- **Above-limit price decision** (Governance)
+Every one of this team's 216 capabilities is used by at least one journey.

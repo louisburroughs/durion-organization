@@ -25,8 +25,8 @@ operations:
       until a person approves it.
     when_not_to_use: >-
       It never proposes a goal, a measure, a baseline or a target for any team, the
-      Management Team included. It does not retire the method: no rule covers that, so
-      stop and raise the open question.
+      Management Team included. It does not retire the method: retirement is an approved
+      mark at the scheduled method library review (Marketing & Analytics Enablement 4).
     inputs:
       - fact: "Method need"
         from: "open"
@@ -43,10 +43,9 @@ operations:
         to: "bss:role/analytics-methods-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 5]
     errors:
       - "bss.declined.goals-and-targets-stay-with-team"
-      - "bss.undecided.method-revision-or-retirement"
     permission: "bss:permission/goal-and-measure-setting-methods/propose-method"
     callers:
       roles:
@@ -59,7 +58,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised goal and measure-setting method, before any team can pick it up."
     open: true
-    open_note: "Revision and retirement are not covered by any capability (contract open question 3)."
+    open_note: "Revision is a new release through this operation and retirement an approved mark at the scheduled review (contract guarantee 5 and open question 3, settled; Marketing & Analytics Enablement 4; bss.undecided.method-revision-or-retirement retired). Which capability marks this method at the review is open (contract open question 2)."
 
   - id: "bss:operation/goal-and-measure-setting-methods/approve-method"
     purpose: "Approve a proposed goal and measure-setting method so that it is the method teams pick up."
@@ -156,6 +155,6 @@ events:
 
 open_questions:
   - "Whether this capability or the Analytics method library publishes the approved method is open (contract open question 2); the event above may belong to the library."
-  - "No operation revises or retires the method (contract open question 3)."
+  - "No operation here marks the method to retire: retirement is a mark at the scheduled review (Marketing & Analytics Enablement 4), and whether the Analytics method library's review carries it is open (contract open question 2)."
   - "No operation answers a team's question on applying the method: where that help stops is not defined (contract open question 4)."
   - "The Product Team row has no cross-domain contract, so no event to a Product Team subdomain is written."

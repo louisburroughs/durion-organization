@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
+  - bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
 ---
 
 # IP ownership and assignment approval: capability contract
@@ -40,7 +42,7 @@ Promises Business Support's Intellectual property support that an assignment or 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision on the assignment or registration | Approved, or declined with the decline recorded | Product portfolio management, which owns the IP; entered in the one IP record kept in Intellectual property support. Open: no context-map row carries the decision back (open question 1) | no |
+| The decision on the assignment or registration | Approved, or declined with the decline recorded | Product portfolio management, which owns the IP; entered in the one IP record kept in Intellectual property support. Back to Intellectual property support on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md` line 331; Management line 342), under the widened cross-domain contract (Q-107): events `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided` and `mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided` (draft names) | no |
 | The approved assignment, for signature | That the assignment is approved and awaits a listed signatory | Governance (a signatory on the list) | yes, where the other party is a person |
 | The IP record (the one record; no second register) | Durion's intellectual property, its approved and executed assignments and registrations, and the declines (Strategy & Governance 13; conflict 11) | Intellectual property support (Business Support) keeps it for Product portfolio management, which owns the IP and approves | yes, where the other party is a person |
 
@@ -60,8 +62,9 @@ Promises Business Support's Intellectual property support that an assignment or 
 5. A licence of Durion's intellectual property to others is never approved here ("Licensing is not approved here"; policy, point 5).
 6. It promises nothing about the validity of an assignment in law, or about which listed signatory signs it (entry, open questions 1 and 8; no scenario).
 7. Approval ends at "approved"; the assignment is signed afterwards by a signatory on Governance's list, outside this capability ("Approval ends at approved and a listed signatory signs").
-8. A registration is approved here, on Legal's advice, and shown in the one IP record ("A registration is approved on Legal's advice").
+8. A registration is approved here, on Legal's advice, and shown in the one IP record ("A registration is approved on Legal's advice"). A prepared registration application the approver declines does not go forward, the decline is recorded with its reason, and preparing it again stays with Intellectual property support; approval ends at "approved", and nothing is filed by it ("A declined registration goes back to be prepared again"; Q-107).
 9. A filing waits for an executed assignment ("A filing waits for an executed assignment"), and a venture's hand-over waits for the assignment of IP from outside Durion ("A venture's hand-over waits for the assignment of IP from outside Durion").
+10. Every decision on a prepared assignment or registration goes back to Intellectual property support on the two-way row, as one decision event; no separate report of the IP record is sent, the one record being read where it is kept ("The decision goes back to Intellectual property support"; Q-107; Legal 16).
 
 ## Error behaviour
 
@@ -80,6 +83,8 @@ Promises Business Support's Intellectual property support that an assignment or 
 | An assignment in a sale is handed over for approval before the decision to sell or without the draft IP clauses | `mgmt.not-ready.sale-decision-or-ip-clauses-missing` | It is not approved (precondition 4) | Waits for the decision to sell and the draft IP clauses |
 | What the approver must check, or what the law requires of the assignment, is needed | `mgmt.undecided.ip-assignment-approval-criteria` | Open | Stops and raises the open question (entry, open questions 7 and 8) |
 | The approver has a personal stake in the assignment | `mgmt.undecided.ip-approver-personal-stake` | Open | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
+| A registration decision is asked for and no prepared registration application has been handed over | `mgmt.not-ready.ip-registration-not-prepared` (*new*, second confirmation cycle notes) | Nothing is approved | Have Intellectual property support prepare the application |
+| The approver declines a prepared registration application | `mgmt.declined.ip-registration-not-approved` (*new*, second confirmation cycle notes) | It does not go forward; the decline is recorded (guarantee 8) | Intellectual property support prepares it again, or the need is dropped |
 
 ## Rules enforced
 
@@ -102,11 +107,11 @@ Edges in other journeys implied by Strategy & Governance 13, reported in the sur
 - Specification: [`../specifications/ip-ownership-and-assignment-approval.feature`](../specifications/ip-ownership-and-assignment-approval.feature)
 - Rules: [`../policies/ip-assignment-reserved-to-the-management-team.md`](../policies/ip-assignment-reserved-to-the-management-team.md)
 - Decisions: Management domain map, Decisions from review, "Who approves IP assignments and owns Durion's intellectual property?" and "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?"
-- Cross-domain contracts it relies on: none exists. The row "IP assignments for approval" is Business Support's to expose (Intellectual property support owns the prepared assignment); its cross-domain contract is not this domain's to write.
+- Cross-domain contracts it relies on: `bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval`, Business Support's (Intellectual property support owns the prepared assignment), widened to registrations and the decision back with its id kept (Q-107; `bss-legal` agrees).
 
 ## Open questions
 
-1. No context-map row carries the decision back to Intellectual property support: the row is one-way, "Into the Management Team". The decision is held here and no hand-over is written.
+1. *Settled* (Q-107, confirmed by The Board in the second confirmation cycle): the decision goes back on the two-way row "IP assignments and registrations for approval; the decision back" (Strategy & Governance 13) under the widened cross-domain contract. The two event ids are draft names, Governance's to give; Intellectual property support's consuming operations are `bss-legal`'s.
 2. Settled on 7 December 2026 (Strategy & Governance 13): signing sits with a listed signatory in Governance, after approval. Which signatory is open.
 3. Settled on 9 December 2026 (conflict 11): one IP record, no second register; Product portfolio management owns the IP and approves, Intellectual property support keeps the record (`bss:capability/ip-recording`). `mgmt.undecided.ip-record-holder` stays retired.
 4. Settled on 7 December 2026 (Strategy & Governance 13): registrations are approved here.

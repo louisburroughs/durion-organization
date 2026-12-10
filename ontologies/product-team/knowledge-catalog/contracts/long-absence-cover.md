@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-097)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-048)
 ---
 
 # Long-absence cover: capability contract
@@ -35,7 +36,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| That a member is on long absence | That a member is, or is expected to be, on long absence; the fact only, never the reason | Payroll & benefits, Management Team, at the start of the absence (Management steward survey, Human Resources 16). No context-map row carries it yet (open question 1) | yes; the leave record stays in Payroll & benefits | always |
+| That a member is on long absence | That a member is, or is expected to be, on long absence; the fact only, never the reason | Payroll & benefits, Management Team, at the start of the absence (Management steward survey, Human Resources 16); the Product Team context map carries it ("Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team") | yes; the leave record stays in Payroll & benefits | always |
 | The absent member's responsibilities | Which responsibilities the absent member holds | Responsibilities & TMLUs (the team's own allocation; [`responsibility-allocation`](responsibility-allocation.md), output "Who does what") | yes; the team's own record | always |
 | The members present and what each already holds | Who is in the team and what each already holds | Responsibilities & TMLUs | yes; the team's own record | always |
 | The covering colleague's agreement | Agreement given or not given | The member concerned (no role in the graph stands for a member) | yes; the team's own record | always, before a cover arrangement is recorded |
@@ -55,7 +56,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 
 ## Preconditions
 
-1. The team knows that a member is, or is expected to be, on long absence (specification, Background; trigger of `pt:journey/long-absence-cover`). Payroll & benefits tells the team the fact only, at the start of the absence (Management steward survey, Human Resources 16); which of its capabilities sends it is for `mgmt-human-resources` to name.
+1. The team knows that a member is, or is expected to be, on long absence (specification, Background; trigger of `pt:journey/long-absence-cover`). Payroll & benefits tells the team the fact only, at the start of the absence (Management steward survey, Human Resources 16); the sender is `mgmt:operation/leave-administration/record-long-absence`, as `mgmt-human-resources` confirmed (open register 2, Q-048).
 2. The absent member's responsibilities are set out in the team's own allocation (scenario "An absent member's responsibility is covered by a colleague who agrees to take it on", Given; made true in Responsibilities & TMLUs, `pt:capability/responsibility-allocation`).
 3. To record a cover arrangement: the colleague who would cover has agreed to take the responsibility on (same scenario, When; graph mode reason, a candidate).
 4. For the hand-back: the member has returned from the long absence and cover arrangements are recorded ("Responsibilities are handed back when the member returns").
@@ -107,7 +108,7 @@ Edges to capabilities of `mgmt:journey/long-absence` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/leave-administration` | precedes | `pt:capability/long-absence-cover` | Stages 1 and 2 (notice of the absence; determination of the leave rights) before stage 3. Order only: precondition 1 is not shown to be made true by leave administration, whose contract promises no notice to the team (its guarantee 5 and its code `mgmt.undecided.absence-notice-to-team`) |
+| `pt:capability/long-absence-cover` | requires | `mgmt:capability/leave-administration` | Precondition 1: the team learns of the long absence from Payroll & benefits (Human Resources 16); the sender is `mgmt:operation/leave-administration/record-long-absence`. Replaces `leave-administration` `precedes` this capability (open register 2, Q-048, consent round 2, confirmed by The Board on 10 December 2026). For the steward to put in the graph |
 | `pt:capability/consensus-decision-making` | precedes | `pt:capability/long-absence-cover` | Guarantee 8: on non-return the cover ends only on the team's consensus decision to reallocate (steward survey, Management 16). Only when the member does not return, so not `requires`. Not in the graph yet |
 
 Not reported: an edge to `bss:capability/responsibility-cover-planning`, `tech:capability/responsibility-cover-planning` or `mgmt:capability/responsibility-deputy-cover` (same stage): each is the same step in another team, used for that team's own member, so they are alternatives and not parallel work on one absence. No edge to `mgmt:capability/well-being-programmes`, `mgmt:capability/benefits-administration` or `mgmt:capability/payroll-processing` (stages 4 and 5): no source orders them against the cover or relates them to it. No edge to the other capabilities of stage 6 (return to work): the hand-back sits here and is the team's step at that stage (steward survey, Management 16; the graph does not yet use this capability there), but which capability makes the return known to the team is open (open question 1).
@@ -119,11 +120,11 @@ Not reported: an edge to `bss:capability/responsibility-cover-planning`, `tech:c
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md); [`../policies/team-manages-its-own-key-person-dependency.md`](../policies/team-manages-its-own-key-person-dependency.md); [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
 - Decisions: Product Team domain map, Decisions from review: "Where does a team member's long absence sit?"; "What is reserved to the Management Team in an emergency?" (cover when the team cannot run its product).
 - The Management side: [leave administration contract](../../../management/knowledge-catalog/contracts/leave-administration.md) (guarantees 4 and 5; open questions 4 and 6).
-- Cross-domain contracts it relies on: none exists, and none was written. No context-map row carries a notice of a long absence from Payroll & benefits, or the effect on continuity to Product succession & continuity; if either were added, the first would be owned on the Management side. The changed commitments pass to Project management inside the Management domain.
+- Cross-domain contracts it relies on: none exists, and none was written. The Product Team context map now carries the fact of a long absence and notice of return or non-return into Responsibilities & TMLUs from the Management Team; no cross-domain contract is written for it yet. No context-map row carries the effect on continuity to Product succession & continuity. A cross-domain contract for the notice would be owned on the Management side. The changed commitments pass to Project management inside the Management domain.
 
 ## Open questions
 
-1. Settled (Management steward survey, Human Resources 16; open register, mgmt-079): Payroll & benefits (leave administration) tells the team the fact only, at the start of a long absence and at the return, and sends the non-return notice; Employment & separation only records the non-return. The context-map row from Payroll & benefits to Responsibilities & TMLUs is drawn by the cartographer; the code `pt.undecided.absence-notice-route` is no longer used here and is retired in the Product Team's errors.md (notes file).
+1. Settled (Management steward survey, Human Resources 16; open register, mgmt-079): Payroll & benefits (leave administration) tells the team the fact only, at the start of a long absence and at the return, and sends the non-return notice; Employment & separation only records the non-return. The context-map row into Responsibilities & TMLUs is now in the Product Team context map (Management Team table); the code `pt.undecided.absence-notice-route` is no longer used here and is retired in the Product Team's errors.md (notes file).
 2. What counts as a long absence.
 3. Whether a cover arrangement changes the covering member's TMLU or the absent member's, and whether the TMLU review of `pt:journey/long-absence-cover`, stage 5, is a condition of the hand-back.
 4. Settled in part: the hand-back on return sits here (steward survey, Management 16). Still open: how it is agreed, and what happens when it is partial, contested or on changed duties.

@@ -7,8 +7,11 @@
 # Decided 7 December 2026 (steward survey, Finance 5 to 9 and 11): draft from the forecast, then Business Support's advice and
 #          limit guidance on the draft, then the team's consensus; the agreed budget goes to the books; extra funding is a
 #          separate request to Product portfolio management; an item above a limit may be planned, the Management Team decides it.
-# Not specified because undecided: what the team does after a result of "does not fit"; what "the existing budget" covers
-#          when the budget later changes; how a planned hire is costed;
+# Decided 10 December 2026 (open register 2, ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md,
+#          pt2-024, Board answer 5): the hiring journey that gave "does not fit" ends; a later check gives "fits" only in a
+#          new hiring journey restarted from the need, against the agreed budget in force at the time of that check.
+# Not specified because undecided: which alternatives may lead to "fits" in a new journey; how long a "fits" result stands
+#          (a Proposal, pt2-024 Q10); how a planned hire is costed;
 #          fit with corporate personnel and budget procedures (not defined).
 # Decided 5 December 2026: the need is stated, not agreed by a consensus of its own, before the check.
 # Decided 5 December 2026: the check is the team's own and gives a result only; nobody approves or confirms it.
@@ -112,6 +115,15 @@ Feature: Operating budget planning
     Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
     When the Product Team changes the budget by consensus first so that the hire would fit
     Then the vacancy is not opened
+
+  # Decision: pt2-024 (open register 2; Board answer 5).
+  Scenario: A revised budget never opens the vacancy in the hiring journey that gave "does not fit"
+    Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
+    And the Product Team later agrees a revised budget by consensus
+    When the Product Team wants to hire for the same need
+    Then the vacancy of the hiring journey that gave "does not fit" is not opened
+    And the team starts a new hiring journey from the need
+    And the new check is made against the agreed budget in force at the time of that check
 
   # Rules: none recorded in the catalog yet. Rests on the operating model, section 09 (evidence, working draft).
   Scenario: A planned hire does not fit the budget and Business Support helps find a path

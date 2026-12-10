@@ -91,7 +91,7 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 6, 7, 9, 10]
+    guarantees: [2, 3, 5, 6, 7, 9, 10, 11]
     errors:
       - "mgmt.not-ready.management-profit-share-not-calculated"
       - "mgmt.undecided.management-profit-share-not-set"
@@ -108,7 +108,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake."
+    open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake (parked as open, second open register, Confirmation 19). A stake of one or some members is declared and they stand aside in Decision conflict handling (Team Management 10; contract guarantee 11); mgmt.undecided.personal-stake-in-decision is raised here only when every member has a stake."
 
   - id: "mgmt:operation/profit-share-allocation/record-board-decision"
     purpose: "Record the board's decision on the allocation: approved or not approved."
@@ -173,7 +173,6 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.profit-share-allocation-not-approved-by-board"
-      - "mgmt.undecided.profit-share-allocation-route-to-payroll"
       - "mgmt.undecided.profit-share-use-other-than-payments"
       - "mgmt.not-permitted.profit-share-allocation-by-ai-agent"
     permission: "mgmt:permission/profit-share-allocation/hand-over-approved-allocation"
@@ -183,12 +182,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 5: Bonus payout's one route takes the Management Team's bonuses (steward survey decision, Human Resources 13), but no context-map row or message carries it yet; uses other than payments to members have no named path."
+    open_note: "Contract open questions 3 and 5: Bonus payout's one route takes the Management Team's bonuses (steward survey decision, Human Resources 13) on the context-map row 'Team budget & profit-share allocation -> Payroll & benefits: Bonus allocations', so mgmt.undecided.profit-share-allocation-route-to-payroll is no longer raised (second open register, Confirmation 16); no cross-domain contract or event carries it yet; uses other than payments to members have no named path."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Team budget & profit-share allocation with Payroll & benefits, and the row with the board names capital spending only."
+  - "No event is written: the context-map row from Team budget & profit-share allocation to Payroll & benefits (Bonus allocations, Human Resources 13) has no cross-domain contract yet, and the row with the board names capital spending only."
   - "Whether the board's decision is recorded here or only in Governance's board reporting and corporate records is not stated; record-board-decision is the smallest record this capability needs to uphold 'no approval, no payout'."
   - "The members' own decision must come from the members, but the graph has no role id for a team member as such; callers are the candidate roles only."
   - "Modelling of options with the help of AI (the secondary mode) is left without an operation: it changes nothing, and a human-only capability allows no AI caller."

@@ -36,7 +36,7 @@ Takes an innovation a Product Team found locally and investigates it in a Techni
 | 3 | Placing of the innovation on the research agenda<br>*Gap:* How the agenda ranks a Product Team innovation against scouting results and stated needs is not decided. | Research agenda setting, Team work planning | Technology researcher, Work coordinator |
 | 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
 | 5 | Running of the experiment | Practical experimentation, Experiment-based learning | Technology researcher, Mentor, Innovation liaison (Product Team) |
-| 6 | Recording of findings and reply to the origin team<br>*Gap:* No capability covers reporting the findings back to the origin team; where experiment records are kept and how long (retention rules from Records management & retention) is not stated. | Practical experimentation | Technology researcher, Innovation liaison (Product Team) |
+| 6 | Recording of findings and reply to the origin team<br>*Gap:* How long experiment records are kept is not stated. | Practical experimentation, Product Team innovation intake | Technology researcher, Innovation liaison (Product Team) |
 
 ### Scouting a new technology into an experiment
 
@@ -51,7 +51,7 @@ Finds a new technology, tool or method outside Durion and investigates it throug
 | --- | --- | --- | --- |
 | 1 | Scouting of the technology | Technology scouting, Model provider watch | Technology researcher, Model provider watcher, Agent tooling engineer |
 | 2 | Selection for the research agenda | Research agenda setting | Technology researcher, Innovation generalizer, Innovation disseminator |
-| 3 | Licence and vendor check for the trial<br>*Gap:* Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap). | Vendor and licence assessment, Licence clearance record keeping, Vendor security requirements guidance (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
+| 3 | Licence and vendor check for the trial | Vendor and licence assessment, Licence clearance record keeping, Vendor security requirements guidance (Business Support Team), Vendor security requirements (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
 | 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
 | 5 | Running of the experiment | Practical experimentation, Agent framework evaluation | Technology researcher, Agent tooling engineer, Mentor |
 | 6 | Recording of findings | Practical experimentation | Technology researcher |
@@ -156,7 +156,7 @@ Works with a university or the research community on a shared research question,
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Identification of the partner and question | Research partnership coordination, Research agenda setting | Technology researcher |
-| 2 | Alignment with strategic partnerships<br>*Gap:* Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided. | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
+| 2 | Alignment with strategic partnerships<br>*Gap:* Which Management subdomain agrees to a research partnership, and on which context-map row, is not decided (that Management Team agreement is needed is decided: Talent Development 11). | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
 | 3 | Research agreement<br>*Gap:* Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap). | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
 | 4 | Joint experiments | Practical experimentation, Sandbox provisioning, Non-production isolation | Technology researcher, Sandbox steward |
 | 5 | Recording of shared results<br>*Gap:* Publication of results and their review are not covered. | Research partnership coordination | Technology researcher |
@@ -175,7 +175,7 @@ Develops and proves a way to move an application between technologies without lo
 | 1 | Identification of the portability need | Model provider watch, Recommended component watch, Tooling needs gathering | Model provider watcher, Portability method steward |
 | 2 | Drafting of the method | Migration method development | Portability method steward, Technology researcher, Ontology quality toolsmith |
 | 3 | Transfer experiments in a sandbox | Technology transfer experiments, Sandbox provisioning | Portability method steward, Technology researcher, Sandbox steward |
-| 4 | Check that the ontology survived the transfer<br>*Gap:* What 'without losing its ontology' is measured against is not defined. | Ontology consistency checking, Ontology coverage measurement | Ontology quality toolsmith |
+| 4 | Check that the ontology survived the transfer | Ontology consistency checking, Ontology coverage measurement | Ontology quality toolsmith |
 | 5 | Capture as a portability pattern | Portability pattern capture, Pattern catalog curation | Portability method steward, Innovation disseminator, Reference architect |
 | 6 | Documentation for adopters | Adoption documentation | Innovation disseminator |
 
@@ -649,7 +649,7 @@ Takes a new or revised portable generator from design to a release Product Teams
 | --- | --- | --- | --- |
 | 1 | Intake of the input contracts | OpenAPI specification generation, Permissions file tooling | API contract steward, MCP generator maintainer |
 | 2 | Building of the generator | MCP tool catalog generation | MCP generator maintainer |
-| 3 | Check of the permission mapping against security policy | Security policy incorporation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
+| 3 | Check of the permission mapping against security policy | MCP tool catalog generation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
 | 4 | Testing of the generator in a sandbox | Sandbox provisioning, Cross-context validation | MCP generator maintainer, Sandbox steward, Innovation generalizer |
 | 5 | Release and registration of the generator version | Recommendation and adoption register | Component maintainer, MCP generator maintainer |
 | 6 | Generation of the product's MCP tool catalog | MCP catalog generation (Product Team), Agent tool exposure (Product Team) | Contract and tool curator (Product Team), Product engineer (Product Team) |
@@ -929,7 +929,7 @@ Takes what a Product Team's review of an incident involving its AI agent shows i
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Handling and review of the incident by the Product Team | Incident response (Product Team), Post-incident review (Product Team), Production AI agent oversight (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
-| 2 | Sharing of the findings with the Technical Team<br>*Gap:* No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route. | Incident practice guidance | Innovation liaison (Product Team), Technology researcher |
+| 2 | Sharing of the findings with the Technical Team<br>*Gap:* Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3. | Incident practice guidance | Innovation liaison (Product Team), Technology researcher |
 | 3 | Analysis against tooling, methods and integrations | Agent evaluation tooling, Agent-led domain research, Model integration | Agent tooling engineer, Agent methods engineer |
 | 4 | Hand-over of a confirmed fault to the correction of agent tooling | Agent tooling fault notification | Agent tooling engineer |
 | 5 | Input to revised AI agent requirements | Agent requirements drafting | Agent tooling engineer, Standards proposer |
@@ -1775,7 +1775,7 @@ Shows the Management Team that the Technical Team is neither second-class nor a 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Gathering of outcomes<br>*Gap:* When reporting happens is not decided. | Advancement and transfer reporting, Mentor capacity monitoring | Talent pathway steward |
-| 2 | Preparation of the aggregate report<br>*Gap:* The level of aggregation that keeps individual personnel data out of shared records is not defined. | Advancement and transfer reporting | Talent pathway steward |
+| 2 | Preparation of the aggregate report | Advancement and transfer reporting | Talent pathway steward |
 | 3 | Intake by the Management Team | Advancement outcome intake (Management Team), Aggregate people-risk reporting (Management Team) | Reward and retention specialist (Management Team), Well-being and safety coordinator (Management Team) |
 | 4 | Feedback into the team's talent practices | Learning effectiveness review, Team process improvement | Talent pathway steward, Capability assessor |
 
@@ -1929,7 +1929,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus on an issue after the steps available to it
-- **Outcome:** The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution
+- **Outcome:** The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving a TMLU commitment shortfall (this domain)
 
 | # | Stage | Capabilities | Roles |

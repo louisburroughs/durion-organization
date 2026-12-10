@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team risk reporting: capability contract
@@ -43,7 +44,7 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted team risk report, awaiting approval | The risks found to the team's work, commitments and budget; it reports nothing | Work coordinator | no |
-| The team's risks, reported | The approved report of the Technical Team's delivery and financial risk, in the team's own terms | Enterprise risk (Management Team), by the graph edge "destination of the team's delivery and financial risk"; taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`). Open: no context-map row carries it (entry, open question 1) | no |
+| The team's risks, reported | The approved report of the Technical Team's delivery and financial risk, in the team's own terms | Enterprise risk (Management Team), by the graph edge "destination of the team's delivery and financial risk"; taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`). Technical context map, Management Team, row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" (open register tech-068) | no |
 | That nothing was reported | That no team risk was found, or that the risk is not one this capability reports | Whoever asked | no |
 
 ## Preconditions
@@ -56,7 +57,7 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 ## Guarantees
 
 1. Nothing is reported to the Management Team until the Work coordinator has approved the report and the team has agreed it by consensus (precondition 4); a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
-2. An approved report of the team's risks reaches the Management Team, in Enterprise risk ("The team's risks are reported to the Management Team once the report is approved"). Open: over which agreed link (entry, open question 1).
+2. An approved report of the team's risks reaches the Management Team, in Enterprise risk ("The team's risks are reported to the Management Team once the report is approved"). It goes on the context-map row from Project management to the Management Team (open register tech-068; open register 2, confirmation 16).
 3. The report is in the Technical Team's own terms; the team does not translate it into the enterprise risk taxonomy (same scenario; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 4. A report agrees no treatment of any risk and changes no work plan, TMLU or operating budget ("Reporting agrees no treatment and changes no plan").
 5. Technical risk found in architecture decisions is not reported as team risk; it stays with Technical risk reporting ("Technical risk found in architecture decisions is not reported as team risk").
@@ -78,7 +79,6 @@ All codes are new in this run and are reported for `errors.md`.
 | The capability is asked to assess, rank, treat or accept a risk, or to change a work plan, a TMLU or the budget | `tech.declined.outside-team-risk-reporting` | Nothing changes (guarantee 4) | Enterprise risk for assessment and treatment; Team work planning, Responsibilities & TMLUs or Team budget & profit-share allocation for the change |
 | A technical risk found in architecture decisions is put forward to be reported as team risk | `tech.declined.technical-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 5) | Takes it to Technical risk reporting (`tech:capability/technical-risk-reporting`) |
 | A drafted report names a member | `tech.not-permitted.member-named-in-team-risk-report` | The draft is not approved or reported as it stands (guarantee 6) | Names the work or the commitment at risk instead and proposes again |
-| An approved report is to be carried to Enterprise risk, and no context-map row carries it | `tech.undecided.team-risk-report-link-not-agreed` | The approved report stands in the Technical Team; nothing is carried on an assumed link | Stops and raises the open question (entry, open question 1) |
 | It is needed what makes something a team risk, or how it is described or rated, and nothing is defined | `tech.undecided.team-risk-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.team-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | A breached sandbox isolation or a dependency on a single member is put forward, and no rule says whether or how it is reported here (a fixed date that cannot be met after replanning is taken in, guarantee 7) | `tech.undecided.team-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5 and 8) |
@@ -99,7 +99,7 @@ Edges to other capabilities of `mgmt:journey/enterprise-risk-reporting-cycle` on
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Team risk reporting | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 ("Collection of risk reports from domains and teams") before stage 2 ("Translation into the enterprise risk taxonomy"); the reported risk is what the register takes in (guarantee 2). Not `triggers` or `requires`: no context-map row carries the report, and the register draws risk from every domain and team |
+| Team risk reporting | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 ("Collection of risk reports from domains and teams") before stage 2 ("Translation into the enterprise risk taxonomy"); the reported risk is what the register takes in (guarantee 2). Not `triggers` or `requires`: the register draws risk from every domain and team, and does not wait on this team's report (the context-map row for the report now exists, open register tech-068) |
 
 No edge to the other stage 1 capabilities (Business Support's Team risk reporting, Technical risk reporting, Financial risk reporting, Security risk assessment, Aggregate people risk reporting, Cash flow and treasury management, Supplier risk and exit planning, Revenue concentration monitoring, Team failure determination) is reported: no source relates them to this capability. No edge to Control testing, Control remediation follow-up, Risk assessment and treatment, Risk appetite reporting, Board reporting or Risk insight sharing is reported: no source shows this report reaching them except through the register; an edge from Risk insight sharing back to this capability, if any, is that contract's to report.
 
@@ -108,12 +108,12 @@ No edge to the other stage 1 capabilities (Business Support's Team risk reportin
 - Capability entry: [`../capabilities/team-risk-reporting.md`](../capabilities/team-risk-reporting.md)
 - Specification: [`../specifications/team-risk-reporting.feature`](../specifications/team-risk-reporting.feature)
 - Rules: none in a catalog.
-- Decisions: none recorded on the Technical Team's own risk reporting.
-- Cross-domain contracts it relies on: none. No context-map row carries the report, so none was written (entry, open question 1).
+- Decisions: open register tech-068 (the team agrees its report by consensus and sends it to Enterprise risk); Team Management 14; Management Risk & Compliance 5.
+- Cross-domain contracts it relies on: none yet. The context-map row "One approved risk report per cycle ..." carries the report; a cross-domain contract for it is not written (open question 1).
 
 ## Open questions
 
-1. No context-map row carries the team's delivery and financial risk to Enterprise risk; guarantee 2 and the second output rest on a graph edge and the Management domain map only (entry, open question 1).
+1. *Narrowed (open register tech-068; open register 2, confirmation 16):* the Technical context map now has the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" from Project management to the Management Team, so `tech.undecided.team-risk-report-link-not-agreed` is no longer used. Left as work: no cross-domain contract and no event for the report (entry, open question 1).
 2. What a team risk is and how it is described (entry, open question 2).
 3. When reporting happens; precondition 1 rests on it (entry, open question 3). Settled (Risk & Compliance 5): one approved report is given each cycle, and it says "no risk" when there is none (guarantee 8).
 4. *Closed (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk; "the team's own rules" is read as the Technical Team's consensus (entry, open question 4).

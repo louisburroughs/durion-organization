@@ -12,7 +12,9 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8; AI & Agent Engineering 9, extended to every technology trial)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-118, Q-126)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-10)
 ---
 
 # Practical experimentation
@@ -59,14 +61,15 @@ Settled by a domain map, a context map or a catalog rule:
 - **Only results that hold up go on.** Promising results pass to Generalization & validation; nothing is offered to another team as tried (context-map link "promising results"; design principle 3, "Generalize at the boundary").
 - **A learning member joins an experiment only when its researcher agrees to host.** The researcher running the experiment agrees to host a learning member; the mentor is matched first and the member and mentor agree the plan in Development planning (steward survey decision, Talent Development 8; learning through experiments).
 - **Findings are not a recommendation and buy nothing.** A recommendation is recorded in the one register in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); the build-or-buy judgement is made in Component sourcing (`tech:journey/agent-framework-recommendation`, stage 4). Adoption is driven by demonstrated value; only Standards-approved standards bind (domain map, purpose).
+- **A trial starts early only where the licence allows evaluation use without signing.** A sandbox trial of any technology may start before the vendor and licence checks, without customer data, only where the technology's own licence allows evaluation use without anyone signing for Durion; otherwise it waits for licence clearance (AI & Agent Engineering 9, extended to every technology trial: Q-118, The Board's C-10, 10 December 2026). Who gives licence clearance is unchanged (Vendor and licence assessment, with Business Support's Open-source licence advice).
+- **A framework trial is recorded and decided in Agent framework evaluation** (AI & Agent Engineering 9); the Agent tooling engineer's trial work here feeds it.
 
 Not settled; each is an open question:
 
-- Whether a trial needs a trial licence or evaluation agreement, and who may accept one (Open questions 1).
+- Whether a given licence allows evaluation use without signing (evidence, Open questions 1).
 - Which data may enter an experiment's sandbox (Open questions 2).
 - Where experiment records are kept and for how long (Open questions 3).
-- How this capability and Agent framework evaluation divide a framework trial (Open questions 4).
-- How findings reach Build-or-buy evaluation (Open questions 5).
+- How findings reach Build-or-buy evaluation and Automation & agent tooling (Open questions 5).
 
 ## Rules it depends on
 
@@ -95,11 +98,11 @@ None intended. Findings describe a technology and what it did. A trial of an age
 
 ## Open questions
 
-1. **Trial licences.** "Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap)" (gap, `tech:journey/technology-scouting-to-experiment`, stage 3). Whether a trial may start before Vendor and licence assessment and Licence clearance record keeping have finished is not recorded. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+1. **Trial licences.** *Decided* (Q-118; The Board, C-10, 10 December 2026): the trial rule of AI & Agent Engineering 9 applies to every technology trial, `tech.undecided.trial-licence-terms-not-defined` is replaced by `tech.not-ready.trial-awaits-licence-clearance` (with `tech.declined.customer-data-in-early-trial`), and the stage 3 gap of `tech:journey/technology-scouting-to-experiment` goes. Still open, as evidence: whether a given licence allows evaluation use (licence text and governing law: US state contract law, state unknown; in Canada provincial law).
 2. **Data in the sandbox.** Which data, if any, from a product or a customer may be used in a trial (sandbox policy, "Not settled by this rule"). Needs agreement from `bss-data-management-security`.
 3. **Experiment records.** "Where experiment records are kept and how long (retention rules from Records management & retention) is not stated" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6).
-4. **Division with Agent framework evaluation.** Both sit in stage 3 of `tech:journey/agent-framework-recommendation`; the graph has the Agent tooling engineer contribute "trials of agent frameworks and automation tools as experiments" here, and Agent framework evaluation (Automation & agent tooling) "assesses and demonstrates" them. Which one records the findings of a framework trial is not recorded. Needs agreement from `tech-ai-agent-engineering`.
-5. **Findings to Component sourcing and to AI & Agent Engineering.** Stage 4 (Build-or-buy evaluation) follows the trial; no context-map row carries findings from Technology research & experiments to Component sourcing or to Automation & agent tooling. Needs agreement from `tech-architecture-standards` and `tech-ai-agent-engineering`.
+4. **Division with Agent framework evaluation.** *Settled* by AI & Agent Engineering 9: Agent framework evaluation records the findings of a framework trial and decides.
+5. **Findings to Component sourcing and to AI & Agent Engineering.** *Decided* (The Board, D-11, 10 December 2026): both rows inside the Technical context map are agreed and drawn, from Technology research & experiments "findings from an experiment on a candidate to buy or build" to Component sourcing (build or buy), and "experiment findings: findings from an experiment on agent tooling" to Automation & agent tooling. `tech.undecided.experiment-findings-handover-not-agreed` is retired, with no replacement: the hand-over is drawn.
 6. **Reply to an origin team.** "No capability covers reporting the findings back to the origin team" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6). Outside this journey; recorded for completeness.
 7. **What makes a result promising** is not recorded (Technical glossary, "Promising results").
 8. **The secondary mode.** Which part of an experiment is AI-led and human-approved, and who approves it, is not recorded.

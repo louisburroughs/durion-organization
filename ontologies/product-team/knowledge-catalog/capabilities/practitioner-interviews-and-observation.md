@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 ---
 
 # Practitioner interviews and observation
@@ -71,11 +72,16 @@ Decided 7 December 2026 (steward survey):
 - Research privacy safeguards, including recording each practitioner's consent, come before the research method is chosen; recruitment, and any incentive, sit in this capability (Product Ontology 5).
 - A person is always present in an AI-run session; a method version is piloted before it is offered; a round finishes on its chosen version unless the safeguards change, and the team is told (Product Ontology 6). Pilot records are for the Technical Team (`tech-knowledge-engineering`, Knowledge Engineering 7).
 
+Decided 10 December 2026 (open register 2, tech2-049):
+
+- In a pilot of a Technical Team research method that the team hosts, the team finds its practitioners here, after the safeguards and consent are recorded in Research privacy safeguards; the Technical Team's Practitioner research methods recruits nobody.
+- A practitioner who withdraws: the withdrawal is recorded in Research privacy safeguards and nothing more is recorded from them, so no further session is recorded with them. In a pilot, a pilot with too few practitioners, or one weakened by a withdrawal, is recorded by the Technical Team's Research method piloting as "pilot incomplete", a finding against its success criteria, never a result about the method.
+
 Not settled (open questions):
 
-- In what form a practitioner's consent is obtained, and the rules for any incentive.
+- In what form a practitioner's consent is obtained, and the rules for any incentive (policy content).
 - Which jurisdictions' law applies to interviewing and recording practitioners.
-- What follows when too few practitioners take part or one withdraws.
+- What follows when too few practitioners take part in a round that is not a pilot, and what happens to records already made when a practitioner withdraws (Business Support's privacy policy, policy content).
 
 ## Rules it depends on
 
@@ -101,7 +107,7 @@ Not settled (open questions):
 1. Consent is recorded in Research privacy safeguards, before the method choice (Product Ontology 5). In what form it is obtained is still open (`pt.undecided.practitioner-consent-recording`); until it is answered, no practitioner can be recorded.
 2. *Decided (Product Ontology 5):* recruitment and any incentive sit here (stage 4 of `pt:journey/practitioner-research-round` gains this capability). The rules for an incentive are not recorded.
 3. Which jurisdictions' law applies to interviewing, observing and recording practitioners: the US states where practitioners are, and whether Canadian federal or provincial law applies, are not recorded. The RAG holds no source on consent to record or on research participants' privacy, for the US or Canada.
-4. What follows when too few practitioners take part, or one withdraws or asks about the data held about them (`pt:journey/research-participant-data-request`, not examined).
+4. *Partly decided 10 December 2026 (open register 2, tech2-049):* a withdrawal is recorded in Research privacy safeguards and nothing more is recorded from the practitioner; in a hosted pilot, a shortfall or withdrawal makes the pilot "pilot incomplete" in the Technical Team's Research method piloting. Still open: a shortfall in a round that is not a pilot, what happens to records already made (policy content), and a practitioner who asks about the data held about them (`pt:journey/research-participant-data-request`, not examined).
 5. *Decided (Product Ontology 4):* a pseudonymous research record in the RAG.
 6. Whether a practitioner may be a customer's staff, a Durion member or anyone else (Product Team glossary, "Practitioner").
 7. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy.

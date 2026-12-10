@@ -14,8 +14,9 @@
 # Open register (9 December 2026): tech-075 (lessons from release incidents come in directly), tech-033 (Delivery
 #          Practices & Tooling 4: tooling released directly, Semantic Versioning, second approver).
 # Not covered, because undecided: whether the Reliability practice engineer must agree before a practice is offered;
-#          the route by which a practice (as distinct from its tooling) reaches DevOps; how a team agrees
-#          a higher-risk release; withdrawing a superseded practice.
+#          how a team agrees a higher-risk release; withdrawing a superseded practice. Settled since, with
+#          no scenario yet: a practice reaches DevOps on the row "pipeline tooling, CI checks", widened to
+#          "... and release practice" (open register 2, Q-126).
 # See Open questions in capabilities/release-and-roll-back-practice.md.
 Feature: Release and roll-back practice
   Defining and demonstrating practices and pipeline tooling for planning a release,

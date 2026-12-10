@@ -57,9 +57,17 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it into this subdomain (contract open question 4)."
+      - fact: "Pricing advice for the proposed product"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the team has asked for it; never a precondition of the outline or of the venture proposal (open register 2, Q-089 (a); bss:catalog/policy/financial-advice-is-advisory). The two-way row is still to be drawn."
     outputs:
       - fact: "The drafted business model outline, awaiting approval"
         to: "pt:role/venture-proposer"
+        personal_data: false
+      - fact: "A request for pricing advice for the proposed product, with the pricing question"
+        to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [3, 4, 5]
@@ -163,4 +171,5 @@ events: []
 
 open_questions:
   - "No event is written here: the outline crosses to Product portfolio management only as part of the proposal, which New venture proposal emits."
+  - "Pricing advice for a proposed product (open register 2, Q-089 (a)): the request is an output of propose-business-model-outline only when the team chooses to ask, and the advice is a conditional input. No consumes entry is written yet: bss:event/pricing-advice/pricing-options-given has a single counterpart (Team budget & P&L, to become Pricing & subscriptions under Q-053) and no cross-domain contract exists for the new row; both are for bss-financial-advisory and the cartographer."
   - "Whether the investment case at stage 2 is drawn from the outline is not recorded (contract open question 3)."

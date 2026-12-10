@@ -39,7 +39,7 @@ operations:
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
         required: always
-        note: "Row 'interview & observation agents'; its cross-domain contract was not found (contract open question 6)."
+        note: "Row 'interview & observation agents', cross-domain contract tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents; taken in through the two events consumed below."
       - fact: "The practitioner research safeguards"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
@@ -144,7 +144,7 @@ operations:
       - "tech.not-found.agent-interview-method-not-found"
       - "tech.not-found.research-safeguards-not-found"
       - "tech.not-ready.agent-interview-method-not-completed"
-      - "tech.not-ready.agent-interview-method-not-piloted"
+      - "tech.not-ready.method-version-not-trialled"
       - "tech.declined.outside-agent-conducted-practitioner-interviews"
     permission: "tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method"
     callers:
@@ -198,6 +198,20 @@ events:
     cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
     counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
     operation: "tech:operation/agent-conducted-practitioner-interviews/publish-agent-interview-method"
+  - id: "tech:event/ai-assisted-interview-method/interview-method-set-for-agents"
+    direction: consumes
+    fact: "The AI-assisted interview method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "tech:operation/agent-conducted-practitioner-interviews/propose-agent-interview-method"
+  - id: "tech:event/practitioner-observation-method/observation-method-approved-for-agents"
+    direction: consumes
+    fact: "The approved observation method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "tech:operation/agent-conducted-practitioner-interviews/propose-agent-interview-method"
 
 open_questions:
   - "No operation lets an agent conduct a session with no person present: not decided (contract open question 1)."

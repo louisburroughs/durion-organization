@@ -31,7 +31,7 @@ Promises the Security incident responder, and through Security incident response
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Security events | The agreed security events from Durion's products, corporate systems and AI agent activity | Each holder's own observability: Product Teams for their products and agents, Workplace technology & support for corporate systems and corporate agents; the Technical Team's trail tooling records the agent trail (decided, Data Management & Security 1). Agent activity comes from a Product Team's SRE, and the Technical Team's Agent action observability can export observed agent activity (Product Development 5; Delivery Practices & Tooling 7); Business Support decides which agent activity reaches monitoring, and only agreed events do (Product Ontology 20; AI Agent Engineering 6). Which events are agreed, and the rows that carry them, are open (open question 1) | Open: yes where events tie activity to a person's account (open question 4) | always |
+| Security events | The agreed security events from Durion's products, corporate systems and AI agent activity | Each holder's own observability: Product Teams for their products and agents, Workplace technology & support for corporate systems and corporate agents; the Technical Team's trail tooling records the agent trail (decided, Data Management & Security 1). Agent activity comes from a Product Team's SRE, and the Technical Team's Agent action observability can export observed agent activity (Product Development 5; Delivery Practices & Tooling 7); Business Support decides which agent activity reaches monitoring, and only agreed events do (Product Ontology 20; AI Agent Engineering 6). The rows that carry them are drawn: "Agreed security events and agent activity, forwarded from the team's SRE through its observability" (Product Teams) and "Agreed security events from corporate systems, from Workplace technology & support" (Management Team). Which events are agreed is open (open question 1) | Open: yes where events tie activity to a person's account (open question 4) | always |
 | The published security policies | The policies monitored against | Security policy & risk (graph relation; context-map row "security policies", same domain). None is written | no | always |
 | The monitoring limits | The detection rules and the limits AI triage applies | Security incident responder (mode reason) | no | always |
 
@@ -62,7 +62,6 @@ Promises the Security incident responder, and through Security incident response
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | It must be decided whether an event needs action, and no classification or severity rating exists | `bss.undecided.security-incident-classification` (existing) | The event is kept among the triage outcomes; it is not dropped as "no action" by an assumed rule | Raises the open question; the Security incident responder reviews the event |
-| Events are to be taken from a system or account whose source no row carries | `bss.undecided.security-monitoring-scope` (new) | Nothing is collected over an assumed link | Stops and raises the open question (entry, open question 1) |
 | Facts about a person are to be collected or kept by monitoring and no privacy requirement says what is allowed | `bss.undecided.personal-data-in-security-monitoring` (new) | Nothing more is collected or kept than the event needs as far as known | Stops and raises the open question (entry, open question 4) |
 | An alert or triage outcome asked for does not exist | `bss.not-found.no-security-alert-recorded` (new) | Nothing is changed | Checks which alert is meant |
 
@@ -89,11 +88,11 @@ Not reported as edges: Reliability monitoring and Incident intake and reporting 
 - Rules: [`../policies/security-incidents-coordinated-below-declared-emergency.md`](../policies/security-incidents-coordinated-below-declared-emergency.md)
 - Decisions: Business Support domain map, Scope decisions, "Data management & security": "In scope, all of it."
 - Decisions: Business Support decisions from the steward survey, Data Management & Security 1 (what is watched and how events arrive) and 5 (an alert starts triage).
-- Cross-domain contracts it relies on: none yet. The decision that holders forward agreed security events implies rows from the Product Teams and Workplace technology & support; they are not yet in the context maps (open question 1).
+- Cross-domain contracts it relies on: none yet. The rows from the Product Teams' SRE and from Workplace technology & support that carry agreed security events are drawn in the Business Support context map; no cross-domain contract is written for them (open question 1).
 
 ## Open questions
 
-1. Which security events each holder sends, and the rows that carry them; what is watched is decided (entry, open question 1).
+1. Which security events each holder sends (entry, open question 1). What is watched is decided (Data Management & Security 1) and the rows that carry the events are drawn, so `bss.undecided.security-monitoring-scope` is no longer raised (confirmed 10 December 2026 under The Board's point 16); only agreed events are collected (guarantee 5).
 2. What "needs action" means (entry, open question 2).
 3. Whether monitoring is bought from security vendors (entry, open question 3).
 4. Personal data in monitoring (entry, open question 4).

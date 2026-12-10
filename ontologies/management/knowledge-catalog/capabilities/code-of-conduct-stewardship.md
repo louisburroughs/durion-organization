@@ -79,7 +79,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The content of the code is not recorded.
-2. Who decides the code or a change to it: the Management Team's consensus (journey stage 4), with or without the board ("Which rules need board approval is not decided"). The graph gives the CEO "Agreement of the code within the Management Team"; it is not on a recorded list of decisions that belong to the CEO or the CTO (Management domain map, open question 6).
+2. *Settled* (Strategy & Governance 3, with Strategy & Governance 1; Confirmation 16 of the second open register, 10 December 2026): Governance drafts, the Management Team agrees a change by consensus, and it comes into force when Operating procedure documentation publishes it; the code is not in the board's reserved set. The graph gives the CEO "Agreement of the code within the Management Team"; it is not on Governance's CEO/CTO list. `mgmt.undecided.code-of-conduct-decision-authority` is retired.
 3. What a team or an investigation does while no code is in force, and which text applies when the code changes during an investigation.
 4. How Compliance's legal obligations reach the code: the graph has the edge, no context-map row from Compliance to Governance carries it.
 5. How the code reaches Business Support's People-practice training & materials: the Business Support row for the code names Consensus decisions & escalation only.

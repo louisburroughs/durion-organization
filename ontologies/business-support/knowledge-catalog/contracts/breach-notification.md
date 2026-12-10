@@ -21,6 +21,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Breach notification: capability contract
@@ -38,6 +40,7 @@ Promises Security operations & incident response, and through it the affected te
 | The terms of the contracts involved | Who notifies under the vendor's contract and any customer contract | Open: the team holds its vendor contracts; Contract obligation advice (Legal) is used at stage 3 of the breach journey (open question 3) | no | when a vendor or a customer is involved |
 | The facts of a breach at a team's vendor | What the vendor reported and what it touched | The team that holds the vendor contract (Procurement Advisory 9, answered with Data Management & Security 7) | Open | when the breach is at a team's vendor |
 | The emergency status | That the Management Team has declared an emergency the breach is part of | Enterprise risk (Management Team), through Security incident escalation | no | when there is one |
+| Notice delivered, per customer | For each customer told: "notice delivered", or a failed delivery after a retry on the account's other recorded contact | The affected Product Team's Customer success & accounts, `pt:capability/customer-breach-notice-delivery` (open register-2 pt2-019, decided 10 December 2026) | no (the customer, not an affected person; the record of delivery itself stays in Customer success & accounts) | when customers of a product were to be told |
 
 ## Outputs
 
@@ -47,7 +50,7 @@ Promises Security operations & incident response, and through it the affected te
 | The recorded decision | Notify or not, with the reasons and the outside assessment it rests on | Held in Privacy & data protection; Security incident responder informed | no, unless the reasons name a person (open question 7) |
 | The approved notices | Notices to authorities and to affected people, approved in Privacy & data protection | Privacy officer (Data Management & Security 7) | yes where a notice is addressed to an affected person |
 | The notice to an authority | The approved notice | External party: Data protection authorities, on the row "Data protection authorities | Privacy & data protection | notifications, inquiries", through an anti-corruption layer (Data Management & Security 7) | Open: as the notice |
-| The decision for the affected team | That customers of its product are to be told, and what of the breach they are told | The affected Product Team's Customer success & accounts (`pt:subdomain/customer-success-accounts`), on a new row not yet in the context maps (Data Management & Security 7) | Open |
+| The decision for the affected team | That customers of its product are to be told, and what of the breach they are told | The affected Product Team's Customer success & accounts (`pt:subdomain/customer-success-accounts`), on the row "Privacy & data protection | The breach decision for customers, to Customer success & accounts" in the Business Support context map (Data Management & Security 7; open register 2, pt2-019) | Open |
 | A public message for approval | What Durion says in public about a breach that is part of a declared emergency | Brand & corporate communications (Management Team), for approval (Data Management & Security 7) | no |
 | The facts for an authority's later inquiry | What Privacy & data protection knows of the breach and the notice | Compliance (Management Team), which leads the inquiry (Data Management & Security 7; `mgmt:catalog/policy/compliance-leads-every-government-inquiry`) | Open |
 | Summary of the notification decision | The notification decision, without the incident record (Business Support steward survey, Procurement Advisory 10). No context-map row carries it yet | Vendor management advice (Procurement Advisory), for stages 3 to 6 of `bss:journey/vendor-failure-advice` | no |
@@ -73,6 +76,7 @@ Promises Security operations & incident response, and through it the affected te
 9. Where customers of a product are to be told, the decision reaches the Product Team's Customer success & accounts, which tells its customers; Privacy & data protection does not tell a team's customers itself ("The affected team tells its customers").
 10. For a breach at a team's vendor, the facts come from the team that holds the vendor contract ("For a breach at a team's vendor, the team supplies the facts").
 11. For a breach at a team's vendor, a summary of the notification decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record does not ("Vendor failure advice receives the notification decision in summary"; Business Support steward survey, Procurement Advisory 10).
+12. Where customers of a product were told, the breach record shows, for each customer, "notice delivered" or a failed delivery, as returned by the team's Customer success & accounts; notification is recorded as completed only from those returns ("The breach record shows each customer's notice delivered or failed"; open register-2 pt2-019, decided 10 December 2026). Who tells individuals under a business customer's contract is not settled (open question 3).
 
 ## Error behaviour
 
@@ -86,7 +90,6 @@ Promises Security operations & incident response, and through it the affected te
 | It is not decided who notifies under the vendor's or a customer's contract | `bss.undecided.notifying-party-under-contract` | No notice is prepared for a party that may not be Durion's to notify | Stops and raises the open question (open question 3) |
 | A public message is to leave during a declared emergency without Brand & corporate communications' approval | `bss.not-permitted.outside-notice-in-declared-emergency-not-approved` | The public message does not leave (guarantee 4); notices to authorities and affected people are not held by this rule | Takes it to Brand & corporate communications |
 | A notice is to be delivered and has not been approved in Privacy & data protection | `bss.not-ready.breach-notice-not-approved` (*new*) | Nothing is delivered (guarantee 6) | The Privacy officer approves it, then it is delivered |
-| The decision for the affected team is to be passed on and the row to Customer success & accounts is not yet in the context maps | `bss.undecided.breach-decision-to-team-handover-message` (*new*) | The decision is recorded and the team is told directly, not over an assumed message | Raises the open question (open question 9) |
 | A recorded decision asked for does not exist | `bss.not-found.no-notification-decision-recorded` | Nothing is changed | Checks which incident is meant |
 
 ## Rules enforced
@@ -105,6 +108,7 @@ Edges to capabilities of this journey only.
 | --- | --- | --- | --- |
 | Breach notification | requires | Security incident response (`bss:capability/security-incident-response`) | Precondition 1 holds only because Security incident response handed on the triggers (context-map row "breach notification triggers"). Reported also, from the other side, as Security incident response `triggers` Breach notification |
 | Breach notification | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; who notifies under a contract (open question 3) is not shown to rest on that stage's advice in this journey |
+| Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`, Product Team) | requires | Breach notification | Delivery rests on the notice approved in Privacy & data protection (precondition 5; open register-2 pt2-001, decided 10 December 2026, drawn in the Product Team graph). It replaces the older Business Support edge Breach notification `precedes` `pt:capability/support-request-handling`, which is retired |
 
 ## Links
 
@@ -124,4 +128,4 @@ Edges to capabilities of this journey only.
 6. What may go to the outside expertise about people (entry, open question 6).
 7. What the record of the decision holds, who may read it, how long it is kept (entry, open question 7).
 8. What the law requires, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, Evidence).
-9. The row that carries the decision to the Product Team's Customer success & accounts is decided but not in the context maps; no cross-domain contract is written for it (entry, open question 9). Needs agreement from `pt-customer-experience`.
+9. The row that carries the decision to the Product Team's Customer success & accounts is decided (Data Management & Security 7) and now drawn in the Business Support context map (open register 2, pt2-019), so `bss.undecided.breach-decision-to-team-handover-message` is no longer raised (confirmed 10 December 2026 under The Board's point 16). Still open: no cross-domain contract is written for the row (entry, open question 9). Needs agreement from `pt-customer-experience`.

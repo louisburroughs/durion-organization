@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-016)
 ---
 
 # Budget tracking: capability contract
@@ -67,7 +69,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 6. Another team's spend is never tracked here ("Another team's spend is not tracked here"; graph description).
 7. Spending within an agreed budget line needs no new decision: checking a proposed spend against the budget is a check, not a confirmation or an approval ("Spending within an agreed budget line is checked, not confirmed"; Team Management 2).
 8. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to Governance, and the outcome returns the matter to the team, which must then agree itself ("An overspend the team cannot cover goes to facilitation, then Governance"; Team Management 3).
-9. The cost of a member's paid training is checked against the team's agreed budget: within an agreed line no new decision is needed; outside every line, nothing is committed and a change to the budget goes to the team's consensus (Talent Development 8).
+9. The cost of a member's paid training is checked against the team's agreed budget: within an agreed line no new decision is needed and the team makes the purchase without further approval, with Business Support's procurement advice available as advice and not a gate; outside every line, nothing is committed and a change to the budget goes to the team's consensus (Talent Development 8; open register tech-061).
 
 ## Error behaviour
 

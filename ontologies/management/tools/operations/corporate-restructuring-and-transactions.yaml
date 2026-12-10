@@ -70,7 +70,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: their content is not recorded."
+        note: "The Management Team plans and proposes by consensus; a company-level transaction is in the board's reserved set (Strategy & Governance 1 and 9; open register mgmt-088; Confirmation 16 of open register 2)."
       - fact: "The capital position and funding for a transaction"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
@@ -89,7 +89,6 @@ operations:
     guarantees: [1, 2, 3, 7]
     errors:
       - "mgmt.not-permitted.product-level-move-in-strategy"
-      - "mgmt.undecided.strategy-decision-rights-not-defined"
     permission: "mgmt:permission/corporate-restructuring-and-transactions/propose-corporate-transaction-plan"
     callers:
       roles:
@@ -99,7 +98,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The plan goes to the Management Team's consensus and then to the board through Governance (Strategy & Governance 1 and 9). The content of the decision rights Governance grants is not recorded."
+    open_note: "The plan goes to the Management Team's consensus and then to the board through Governance (Strategy & Governance 1 and 9). Open: the capital position has no context-map row, and the counterparty's approach comes from no named party."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-decision"
     purpose: "Record the decision on a company-level restructuring or transaction."

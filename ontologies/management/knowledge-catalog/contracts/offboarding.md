@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20)
 ---
 
 # Offboarding: capability contract
@@ -39,6 +40,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | That the person has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person has died |
 | The employment record | That a record is open for the person | Employee record keeping (Employment & separation); held there | yes | always |
 | That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
+| That a leaver's device is not returned | A fact about the device and the person, so that Employment & separation decides any step with the person (guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a leaver's device is not returned. When a device counts as not returned is policy content, not set |
 
 ## Outputs
 
@@ -72,6 +74,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 11. Access is revoked when the departure takes effect; neither an unfinished handover nor the hold check delays it. A handover still open then continues from preserved records and break-glass custody. No account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account first goes into break-glass custody in Workplace technology & support (Shared Operations 14; conflict 2). Offboarding asks for these; it carries out none of them (guarantee 3).
 12. The leaver signal also goes to Governance, so that the person's signing authority is removed at once (Strategy & Governance 8).
 13. The member's team is told of every departure by Employment & separation, the fact only; the team sends no leaver signal. In a termination the team is told when the member is told, never before (Product Team Management 15).
+14. When a leaver's device is not returned, Employment & separation decides what follows with the person. A remote lock may follow at once; a remote wipe only after the legal hold check clears. Both are carried out in Workplace technology & support, never here (Board answer C-20, second confirmation cycle, 10 December 2026; Shared Operations 14).
 
 ## Error behaviour
 
@@ -117,5 +120,5 @@ The edges from termination execution and from outplacement support to this capab
 2. Hand-overs cross a domain or team boundary with no context-map row: the leaver signal to Workplace technology & support and to Governance (settled by Human Resources 2 and Strategy & Governance 8; rows listed in the knock-on notes), the departure notice to the member's team (Product Team Management 15), and the signal to Payables (company card, still open). Reported, not invented.
 6. Settled (guarantee 13; Product Team Management 15): what the team is told and when. `mgmt.undecided.team-notification-of-departure` is no longer used here.
 3. Guarantee 6 rests on a draft external constraint that covers US federal and Canada federal law only; how long the record is kept is in that policy, not here.
-4. Whether the close-out waits for pay, benefits and equipment (Inputs; entry, open question 8).
+4. Whether the close-out waits for pay, benefits and equipment (Inputs; entry, open question 8). Who decides what follows a device not returned is settled (guarantee 14; Board answer C-20); whether the close-out may be approved while the device is still out is not, and `mgmt.undecided.close-out-with-items-outstanding` stays. No operation here yet records Employment & separation's decision on a device not returned (listed for the steward).
 5. Whether the employment record is "closed" and by which capability (entry, open question 4).

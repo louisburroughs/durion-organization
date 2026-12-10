@@ -99,12 +99,15 @@ operations:
     purpose: "Draft a change to how the product is connected to the standard billing service."
     kind: command
     when_to_use: >-
-      Use it when plans or prices change, when the standard billing
-      integration has a new release, or when the integration must be embedded
-      for the first time. The draft changes nothing until it is approved.
+      Use it when the standard billing integration has a new release, when
+      the integration must be embedded for the first time, or when a change
+      to the product needs a change in how it connects to the billing
+      service. The draft changes nothing until it is approved.
     when_not_to_use: >-
       Do not use it to change a plan, a price or a customer's subscription.
-      Do not use it to change configuration that sits with central billing.
+      Prices and plans are handed over from Pricing & subscriptions and
+      configured in the billing service by Revenue collection & billing
+      operations, without re-checking the price (Go-to-Market 5).
     inputs:
       - fact: "A drafted change to the integration"
         from: "pt:subdomain/devops"
@@ -121,9 +124,9 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: []
-    guarantees: [4]
+    guarantees: [4, 5]
     errors:
-      - "pt.undecided.billing-service-configuration-split"
+      - "pt.not-permitted.price-and-plan-configuration-sits-in-central-billing"
     permission: "pt:permission/billing-integration-operation/propose-integration-change"
     callers:
       roles:
@@ -137,7 +140,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted change to the integration, before the integration carries it."
     open: true
-    open_note: "Contract open questions 2 and 6: the split between the team's and central billing's configuration, and which changes need approval."
+    open_note: "Contract open question 6: which changes need approval. The configuration split was settled by Go-to-Market 5 (open register 2, confirmation 16)."
 
   - id: "pt:operation/billing-integration-operation/approve-integration-change"
     purpose: "Approve a drafted change so that the integration carries it."
@@ -224,10 +227,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/component-maintenance-and-release/billing-integration-released"
+    direction: consumes
+    fact: "A release of the standard billing integration"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"
+    counterpart: "tech:subdomain/reusable-frameworks-components"
+    operation: "pt:operation/billing-integration-operation/propose-integration-change"
 
 open_questions:
   - "The mode is deterministic, which needs no approval block. The three change operations carry one because the graph's secondary mode and its reason have a role approve each change; whether that holds is for the steward (contract open question 6)."
-  - "No event is written: billing data and the subscription in place are now carried by Subscription order handling (Go-to-Market 3); the stop or resumption from Revenue collection & billing operations has no event id agreed on both sides."
+  - "The only event is the consumed release of the standard billing integration (open register 2, confirmation 23), emitted since the second confirmation cycle in Component maintenance and release instead of component-release-published for this component, so one release gives one event (Q-122, the form pt-product-development preferred and tech-architecture-standards applied). Billing data and the subscription in place are carried by Subscription order handling (Go-to-Market 3); the stop or resumption from Revenue collection & billing operations has no event id agreed on both sides."
   - "Putting the subscription in the billing service belongs to Subscription order handling (Go-to-Market 3); the former record-subscription-in-billing-service operation was removed."
   - "Which facts about a customer's means of payment pass through the integration, and the policy they fall under, are not recorded (contract open question 4); the personal-data flags are provisional."

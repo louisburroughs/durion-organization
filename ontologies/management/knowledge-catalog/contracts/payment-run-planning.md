@@ -69,9 +69,9 @@ Promises Payables, and the rest of Finance & Investor Relations, that a payment 
 | The role holder declines a prepared run | `mgmt.declined.payment-run-not-approved` | The run does not stand; nothing is passed on | Has the run prepared again and proposes it |
 | Which payments wait when the payments due do not fit must be chosen | `mgmt.undecided.payments-held-outside-cash-plan` | Nothing is assumed; no payment is put ahead of another | Stops and raises the open question (entry, open question 4) |
 | The release of a run under the bank mandate is asked for here | None: the approved run is passed to Treasury controls administration (Finance & Investor Relations 4) | No cash is moved here (guarantee 5) | Asks Treasury controls administration to release it |
-| A payment due is offered from a subdomain other than Payables | Code to be added (see the knock-on notes for this domain) | It is not taken into the run (guarantee 6) | Routes it through Payables |
+| A payment due is offered from a subdomain other than Payables | `mgmt.not-permitted.payment-due-outside-payables` | It is not taken into the run (guarantee 6) | Routes it through Payables |
 | When a run is to be made, or what one run may carry, is needed and not defined | `mgmt.undecided.payment-run-schedule-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
-| A shortfall shows and something beyond the report to Enterprise risk is to follow | `mgmt.undecided.forecast-shortfall-escalation` | Nothing else follows | Stops and raises the open question (cash flow and treasury management entry, open question 4) |
+| A shortfall shows above the risk appetite | None: it is not an error of this contract. Cash flow and treasury management reports it, and a shortfall above appetite triggers the immediate report to Governance and the board (Finance & Investor Relations 4; Management domain map, Decisions from review, "What follows when the reported risk position goes above the appetite?"; `mgmt:catalog/contract/risk-appetite-reporting`, guarantee 6). `mgmt.undecided.forecast-shortfall-escalation` is retired (open register 2, Confirmation 16) | No run is scheduled outside the cash plan (guarantee 4) | Has the run prepared again so that it fits |
 
 ## Rules enforced
 

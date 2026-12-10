@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9; first open register mgmt-074)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
 ---
 
 # Supplier invoice processing: capability contract
@@ -68,7 +70,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The invoice cannot be matched to its purchase | `mgmt.declined.supplier-invoice-does-not-match-purchase` (*new*) | The invoice is not a matched invoice and has reached the Payables specialist (guarantee 3) | The Payables specialist takes it up; what may then be done is Open |
 | It must be settled what counts as a match, or within what tolerance an invoice may differ | `mgmt.undecided.invoice-match-tolerance-not-defined` (*new*) | Nothing is matched on an assumed tolerance (guarantee 6) | Stops and raises the open question (entry, open question 1) |
 | It must be settled what a person may do with a mismatched invoice | `mgmt.undecided.mismatched-invoice-resolution` (*new*) | The invoice stays unmatched | Stops and raises the open question (entry, open question 2) |
-| It is asked who confirms that what was bought was received before the invoice is approved for payment | `mgmt.undecided.receipt-confirmation-before-payment` | Open | Stops and raises the open question (entry, open question 3) |
+| A matched invoice is to be passed on for payment and the requester has not confirmed receipt (Shared Operations 9) | `mgmt.not-ready.receipt-not-confirmed` | The invoice may be matched but nothing is supplied for payment | Waits for the requester's confirmation of receipt on the row "Confirmation of receipt before an invoice is payable" (first open register mgmt-074) |
 | It must be settled whether a team's purchase is matched here or in team purchase payment | `mgmt.undecided.team-purchase-invoice-matching-owner` (*new*) | Nothing is assumed about where it is matched | Stops and raises the open question (entry, open question 4) |
 | The same invoice is received again | `mgmt.undecided.supplier-invoice-received-twice` (*new*) | Nothing is matched a second time by assumption | Stops and raises the open question (entry, open question 8) |
 | An invoice is asked about and none is held | `mgmt.not-found.supplier-invoice-not-found` (*new*) | Nothing is returned | Checks the purchase and the supplier |
@@ -103,7 +105,7 @@ Edges to other capabilities of the journey *Buying for the corporation* (`mgmt:j
 
 1. What counts as a match and the tolerances (entry, open question 1). Guarantee 6 holds until they are set.
 2. What a person does with a mismatched invoice (entry, open question 2).
-3. Confirmation of receipt before payment, and what "approval for payment" adds to the match (entry, open question 3).
+3. *Settled* (Shared Operations 9; first open register mgmt-074; open register 2, Confirmation 16): the requester confirms receipt before payment, and Payables pays only after; `mgmt.undecided.receipt-confirmation-before-payment` is retired and replaced here by `mgmt.not-ready.receipt-not-confirmed`. Still open: what "approval for payment" adds to the match (entry, open question 3).
 4. Whether a team's purchases are matched here (entry, open question 4); the third input is open for that reason.
 5. Which capability supplies the payment due (entry, open question 5): this contract hands the matched invoice to supplier payment and supplies nothing to a run.
 6. The output "What became of the invoice" is *Proposed* shape with no row behind it; nothing tells Procurement or the supplier.

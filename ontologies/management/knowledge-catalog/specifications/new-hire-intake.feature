@@ -7,10 +7,13 @@
 #          Talent acquisition and Talent retention, new-hire handover),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06; Q-104)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
-# published rate; a selected person who withdraws; identity checks other than eligibility.
+# published rate; what happens to an agreement or eligibility record already started for a person
+# who withdraws; identity checks other than eligibility.
 # Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
 # selection; its scenarios are in offer-of-employment.feature (proposed capability).
 # See Open questions in capabilities/new-hire-intake.md.
@@ -81,6 +84,21 @@ Feature: New-hire intake
     And nothing is handed to the team
     And the team's hiring journey returns to selection, then sourcing
 
+  # Q-104; Board answer C-06 (second confirmation cycle, 10 December 2026)
+  Scenario Outline: The handing-over team is told only that the selected person withdrew
+    Given the <team> has handed over the person it has selected
+    And the person withdraws before employment starts, or declines the offer
+    When intake records the withdrawal
+    Then the team's Membership & hiring is told that the person withdrew
+    And the message carries no reason and no other fact about the person
+    And intake puts no other candidate in the person's place
+    And whether to reopen selection or close the vacancy stays with the team
+
+    Examples:
+      | team                  |
+      | Product Team          |
+      | Business Support Team |
+
   Scenario: Intake waits until the conditions of employment are published
     Given a team hands over the person it has selected
     And the conditions of employment are not published
@@ -127,8 +145,27 @@ Feature: New-hire intake
     Then intake does not take the person in
     And intake waits for the team's own hand-over of its selected hire
 
-  Scenario: A hire for a CEO or CTO founder role is not taken in through a team's hiring
-    Given a hire is for the CEO or CTO founder role
-    When the hire is to be made
-    Then the board handles it
-    And any other C-suite role, once the board has set it, is filled through the Management Team's own hiring and reaches intake like any member
+  # Board answer 1, open register-2 mgmt2-011: a founder is not hired; founders found the company.
+  # Second open register, Confirmation 1 (10 December 2026): the team states the need, describes the
+  # role, and screens and proposes candidates, giving its view by consensus; the board chooses and
+  # appoints (Governance); the appointee joins through the usual new-hire intake. To be checked
+  # against the founding documents once they are in the RAG.
+  Scenario: A founder is not hired; the board appoints a successor CEO or CTO
+    Given a founder leaves the CEO or the CTO role
+    When the role is to be filled
+    Then the Management Team states the need, describes the role, and screens and proposes candidates
+    And the Management Team gives the board its view by consensus
+    And the board chooses and appoints the successor CEO or CTO, in Governance
+    And the team does not make the appointment
+
+  Scenario: An appointed successor CEO or CTO joins through the usual intake
+    Given the board has appointed a successor CEO or CTO
+    When the appointee is to be taken on as an employee
+    Then the appointee is taken in through new-hire intake like any hire
+    And intake does not weigh or replace the board's choice
+
+  Scenario: Any other C-suite role is filled through the Management Team's own hiring
+    Given the board has set a C-suite role other than the CEO or the CTO
+    When the role is to be filled
+    Then it is filled through the Management Team's own hiring
+    And the selected person reaches intake like any member

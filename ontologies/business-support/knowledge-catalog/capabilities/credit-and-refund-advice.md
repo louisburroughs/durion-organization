@@ -17,6 +17,8 @@ sources:
   - bss:catalog/capability/contract-obligation-advice
   - mgmt:catalog/capability/refund-and-credit-issuance
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Credit and refund advice
@@ -70,12 +72,12 @@ Settled by a recorded source:
 - **No separate limit.** Credits and refunds fall under the team pricing limit; there is no limit of their own ([policy](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md), point 3).
 - **No charge.** Teams are not charged for the advice (domain map, scope decision "Funding").
 - **A credit or refund already issued.** Its cost reaches the team's budget comparison from the books, as a cost that reduces net subscription profit; it does not come from this advice (Product Team decisions, Finance 10).
+- **No product results yet.** The advice still goes out, as partial advice on the effect the credit or refund itself has on the team's revenue and budget, naming the missing inputs; nothing about a credit's effect needs a results baseline (second confirmation cycle, Q-090, 10 December 2026; an extension of Financial Advisory 5).
+- **Above the team pricing limit.** The advice states the effect and that the credit or refund is above the limit, nothing more. The credit or refund takes the Go-to-Market 7 route, a request to Governance, which approves that one credit or refund as a recorded exception through `mgmt:capability/above-limit-price-decision` and does not change the limit (second confirmation cycle, Q-093; Strategy & Governance 5; `FINAL-SET.md` pt-022; mgmt2-010). The request goes from the team, never from this advice.
 
 Not settled; each is an open question:
 
-- The team pricing limit has no value, so whether a credit or refund is within it cannot be said (Management glossary, "Delegated limits").
-- The credit or refund would fall outside the team pricing limit. The graph description covers only those "within the team pricing limit".
-- There are no product results yet for the product.
+- The team pricing limit has no value, so whether a credit or refund is within it cannot be said (Management glossary, "Delegated limits"); what it measures for a credit or refund is the Product Team's open question (`pt.undecided.credit-or-refund-against-pricing-limit`, Q-130).
 - How a credit or refund enters the team's profit participation: no rule says (entry Profit participation calculation, open question 9).
 - The review afterwards finds the advice wrong.
 
@@ -113,7 +115,7 @@ The RAG holds no source on how a service credit or a refund is accounted for or 
 2. **What the "financial effect" is measured in.** The journey names revenue, product P&L and profit participation; the graph also names the team's budget. None is defined, and the product P&L depends on the cost allocation method, which is not defined (Product P&L reporting entry).
 3. **How a credit or refund enters profit participation.** The graph has this capability's role contribute it to the calculation; no rule says how (Profit participation calculation entry, open question 9). Depends on the Management Team's profit rules; needs agreement from `mgmt-finance-investor-relations`.
 4. **The review afterwards.** What the Service credit financial advisor reviews, how often, and what happens when the review finds advice wrong after the team has decided, or after the credit or refund has been issued, is not recorded.
-5. **Fit within the team pricing limit.** The limit has no value, and what it measures for a credit or refund (an amount, a share of the price, a period) is not recorded. What happens to a credit or refund outside the limit is not recorded either; the Management Team's issuance entry holds the same question (its open question 1).
+5. **Fit within the team pricing limit.** The limit has no value, and what it measures for a credit or refund (an amount, a share of the price, a period) is not recorded. *Decided 10 December 2026 (second confirmation cycle, Q-093):* a credit or refund above the limit goes to Governance as a request (Exceptions); the Management Team's issuance entry held the same question (its open question 1).
 6. **One answer or two.** Whether this advice and Contract support's advice reach the team as one joint answer (`bss:journey/contract-obligation-question`, stage 4) or as two (the cross-domain contract for Contract support's row, open question 3).
 7. **The team's budget as an input.** The Pricing and budget advisor contributes the "fit ... within the team pricing limit and budget"; the row for this advice carries no budget, and the budget is held in Team budget & P&L, not in Customer success & accounts.
 8. **Personal data.** A request may name a customer who is a person. Whether the advice needs the customer's identity at all, or only the amount and the product, is not recorded (Privacy & data protection).

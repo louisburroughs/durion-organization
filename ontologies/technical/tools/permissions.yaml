@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft criteria for ambiguous or conflicting terms and rules from the ontology engineering methods, and put them to the Ontology methodologist.
+  described: true
 - id: tech:permission/ambiguity-criteria-writing/approve-ambiguity-criteria
   capability: tech:capability/ambiguity-criteria-writing
   kind: command
@@ -894,8 +894,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted version of the criteria so that the ambiguity-detection method can be tested against it.
+  described: true
 - id: tech:permission/ambiguity-criteria-writing/decline-ambiguity-criteria
   capability: tech:capability/ambiguity-criteria-writing
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted version of the criteria, so that it goes nowhere.
+  described: true
 - id: tech:permission/ambiguity-criteria-writing/read-ambiguity-criteria
   capability: tech:capability/ambiguity-criteria-writing
   kind: query
@@ -914,8 +914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved version of the ambiguity criteria.
+  described: true
 - id: tech:permission/ambiguity-detection/propose-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -1064,8 +1064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the backup and recovery requirements a product must meet, for Backup and recovery requirements proposal to submit to Standards after Business Support's review.
+  described: true
 - id: tech:permission/backup-and-recovery-practice/record-recovery-demonstration
   capability: tech:capability/backup-and-recovery-practice
   kind: command
@@ -1105,16 +1105,6 @@ permissions:
   approval: false
   ai_agent: with_person
   description: See which backup and recovery practices and tooling are offered to Product Teams. Read only; no drafts.
-  described: true
-- id: tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
-  capability: tech:capability/backup-and-recovery-requirements-proposal
-  kind: command
-  operations:
-  - tech:operation/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: Draft, with AI, the backup and recovery requirements every product must meet, for the Standards proposer to approve before anything goes further.
   described: true
 - id: tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
   capability: tech:capability/backup-and-recovery-requirements-proposal
@@ -1576,6 +1566,16 @@ permissions:
   ai_agent: none
   description: Decline to take a candidate component into the maintained reusable set.
   described: true
+- id: tech:permission/component-intake/withdraw-pending-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/withdraw-pending-intake
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/component-intake/check-component-intake
   capability: tech:capability/component-intake
   kind: query
@@ -2006,16 +2006,16 @@ permissions:
   ai_agent: unattended
   description: Draft a change to the Technical Team's reusable design system and put it to the Design system steward; nothing is released by it.
   described: true
-- id: tech:permission/design-system-maintenance/approve-design-system-release
+- id: tech:permission/design-system-maintenance/record-design-quality-check
   capability: tech:capability/design-system-maintenance
   kind: command
   operations:
-  - tech:operation/design-system-maintenance/approve-design-system-release
+  - tech:operation/design-system-maintenance/record-design-quality-check
   personal_data: false
   approval: true
   ai_agent: none
-  description: Approve a drafted design system change for design quality and consistency, which releases a new version for Product Teams to adopt by choice.
-  described: true
+  description: TODO
+  described: false
 - id: tech:permission/design-system-maintenance/decline-design-system-change
   capability: tech:capability/design-system-maintenance
   kind: command
@@ -2216,6 +2216,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
   described: true
+- id: tech:permission/escalation-to-management/record-board-referral
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-board-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/escalation-to-management/record-board-answer
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-board-answer
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
   kind: query
@@ -2684,8 +2704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Put a correction of a packaged innovation outside the maintained reusable set to the Innovation disseminator for approval.
+  described: true
 - id: tech:permission/innovation-packaging/withdraw-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -2694,8 +2714,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw a packaged innovation outside the maintained reusable set, once the Innovation disseminator approves.
+  described: true
 - id: tech:permission/innovation-packaging/read-package
   capability: tech:capability/innovation-packaging
   kind: query
@@ -2804,6 +2824,16 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
+  description: Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices.
+  described: true
+- id: tech:permission/learning-effectiveness-review/hand-over-materials-feedback
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/hand-over-materials-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
@@ -2894,6 +2924,16 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
+  description: Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date.
+  described: true
+- id: tech:permission/mandatory-change-tooling/issue-fault-warning
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/issue-fault-warning
+  personal_data: false
+  approval: true
+  ai_agent: with_person
   description: TODO
   described: false
 - id: tech:permission/mandatory-change-tooling/read-tooling-check-result
@@ -2904,8 +2944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the result of the tooling's check on a team's own product, which is accepted evidence that a declared mandatory change is made.
+  described: true
 - id: tech:permission/mandatory-change-tooling/read-change-tooling
   capability: tech:capability/mandatory-change-tooling
   kind: query
@@ -3246,6 +3286,16 @@ permissions:
   ai_agent: unattended
   description: Record in the shared semantic model registry that a team has adopted a registered model, in a version, once the team has approved the adoption; names teams, never a person.
   described: true
+- id: tech:permission/model-adoption-record/record-shared-non-adoption
+  capability: tech:capability/model-adoption-record
+  kind: command
+  operations:
+  - tech:operation/model-adoption-record/record-shared-non-adoption
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/model-adoption-record/list-recorded-adopters
   capability: tech:capability/model-adoption-record
   kind: query
@@ -3444,8 +3494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters of a version of the monitoring tooling that it is faulty, using the one register of recommendations and adoptions.
+  described: true
 - id: tech:permission/monitoring-tooling-provision/list-monitoring-tooling
   capability: tech:capability/monitoring-tooling-provision
   kind: query
@@ -3596,6 +3646,16 @@ permissions:
   ai_agent: none
   description: Decline a drafted observability pattern so that it is made available to no one.
   described: true
+- id: tech:permission/observability-pattern-design/withdraw-observability-pattern
+  capability: tech:capability/observability-pattern-design
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-design/withdraw-observability-pattern
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/observability-pattern-design/read-observability-pattern
   capability: tech:capability/observability-pattern-design
   kind: query
@@ -3646,6 +3706,16 @@ permissions:
   ai_agent: with_person
   description: Offer approved pipeline steps to the Product Teams to run in their own pipelines by their own choice.
   described: true
+- id: tech:permission/ontology-check-integration/issue-fault-warning
+  capability: tech:capability/ontology-check-integration
+  kind: command
+  operations:
+  - tech:operation/ontology-check-integration/issue-fault-warning
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/ontology-check-integration/read-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: query
@@ -4134,8 +4204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters of a release of pipeline tooling that it is faulty, using the one register of recommendations and adoptions.
+  described: true
 - id: tech:permission/pipeline-tooling-provision/read-release
   capability: tech:capability/pipeline-tooling-provision
   kind: query
@@ -4414,6 +4484,36 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
+  description: Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation.
+  described: true
+- id: tech:permission/product-team-innovation-intake/hand-over-experiment-findings
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/hand-over-experiment-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/product-team-innovation-intake/hand-over-meaning-query
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/hand-over-meaning-query
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/product-team-innovation-intake/record-origin-team-advice
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/record-origin-team-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: tech:permission/product-team-innovation-intake/read-received-innovation
@@ -4676,6 +4776,16 @@ permissions:
   ai_agent: none
   description: Decline a drafted reference architecture so that it is not published.
   described: true
+- id: tech:permission/reference-architecture-publication/withdraw-reference-architecture
+  capability: tech:capability/reference-architecture-publication
+  kind: command
+  operations:
+  - tech:operation/reference-architecture-publication/withdraw-reference-architecture
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/reference-architecture-publication/list-reference-architectures
   capability: tech:capability/reference-architecture-publication
   kind: query
@@ -4884,8 +4994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an open invitation to host a pilot to Product Teams' Knowledge acquisition & practitioner research, with the method description, the success criteria and what is kept as de-identified findings.
+  described: true
 - id: tech:permission/research-method-piloting/record-pilot-observations
   capability: tech:capability/research-method-piloting
   kind: command
@@ -5496,16 +5606,6 @@ permissions:
   ai_agent: none
   description: Decline a drafted change so that no release contains it; held by a person, never an AI agent.
   described: true
-- id: tech:permission/standard-billing-integration/publish-integration-release
-  capability: tech:capability/standard-billing-integration
-  kind: command
-  operations:
-  - tech:operation/standard-billing-integration/publish-integration-release
-  personal_data: false
-  approval: true
-  ai_agent: with_person
-  description: Make a release of the standard billing integration, with approved changes only, available to every Product Team; changes no product.
-  described: true
 - id: tech:permission/standard-billing-integration/read-integration-release
   capability: tech:capability/standard-billing-integration
   kind: query
@@ -5586,6 +5686,16 @@ permissions:
   ai_agent: with_person
   description: Read the advice the Technical Team gave on a team's requested exception to an approved standard.
   described: true
+- id: tech:permission/standards-proposal-drafting/record-standard-request
+  capability: tech:capability/standards-proposal-drafting
+  kind: command
+  operations:
+  - tech:operation/standards-proposal-drafting/record-standard-request
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/standards-proposal-drafting/propose-standard-draft
   capability: tech:capability/standards-proposal-drafting
   kind: command
@@ -6176,6 +6286,16 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it; disposal cannot be undone.
   described: true
+- id: tech:permission/tmlu-record-keeping/hand-over-tmlu-original
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/hand-over-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/tmlu-review/check-commitment-evidence
   capability: tech:capability/tmlu-review
   kind: query

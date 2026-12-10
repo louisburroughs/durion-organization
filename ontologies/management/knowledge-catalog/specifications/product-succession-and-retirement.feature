@@ -5,7 +5,9 @@
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from review,
 #          "Who carries out a product retirement ...?", "Who owns employment termination?"),
 #          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),
-#          mgmt:rag/organizational-operating-model ("Product evolution and succession")
+#          mgmt:rag/organizational-operating-model ("Product evolution and succession"),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-139)
 # rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/invariant/only-management-ends-employment
 # Decided in Strategy & Governance 11 and other 20, Finance & Investor Relations 7 (decisions-steward-survey.md):
 # consensus; end date to the money side; per-customer steps in customer off-boarding.
@@ -61,3 +63,12 @@ Feature: Product succession and retirement
     When the change is signalled to Employment & separation
     Then the signal says which product and which decision
     And the signal names no person
+
+  # Business Support Legal 12; open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-139)
+  Scenario: Product portfolio management confirms a retirement complete
+    Given a product's team has carried out a decided retirement
+    And some of the product's data is kept under a legal hold or the retention schedule
+    When the team reports that the retirement is complete
+    Then Product portfolio management records its confirmation that the retirement is complete
+    And the data kept under the hold or the schedule counts as done
+    And the confirmation goes back to the team, whose retirement record takes it

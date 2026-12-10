@@ -228,7 +228,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/customer-onboarding/integration-request"
+    direction: consumes
+    fact: "The integration request"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work"
+    counterpart: "pt:subdomain/customer-onboarding-education"
+    operation: "pt:operation/customer-integration-building/propose-customer-integration"
 
 open_questions:
   - "No event is written: the row 'Customer onboarding & education | Product engineering | Integration work for a new customer's setup' has no cross-domain contract (contract open question 3)."

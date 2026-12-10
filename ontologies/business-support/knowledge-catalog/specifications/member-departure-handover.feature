@@ -13,10 +13,13 @@
 # Decided 7 December 2026 (steward survey, Data Management & Security 8; conflict 2, 9 December 2026): the team's handover is planned first, then
 #          access revocation when the departure takes effect; the team reallocates a departing member's responsibilities by consensus and records
 #          membership changes in Membership & hiring.
-# Not specified because undecided: what the team hands over at the "handover of shared secrets"; how the team
-#          learns of a departure it did not start or of a long absence; a responsibility no remaining member takes;
-#          a member who cannot take part in the handover; the return from a long absence. See Open questions in
-#          capabilities/member-departure-handover.md.
+# Settled, no scenario yet (contract guarantees 11 to 13; steward survey, Team Management 9, Data Management &
+#          Security 9 and Conflict 2; open register 2, CONFIRMATIONS point 16): a responsibility no present member
+#          takes goes to the team's consensus between a staffing need and outside help, after its budget check; the
+#          handover names sole-held access and shared secrets and a second holder is found before removal; a handover
+#          without the member continues from preserved records and break-glass custody.
+# Not specified because undecided: how the team learns of a departure it did not start or of a long absence; the
+#          return from a long absence. See Open questions in capabilities/member-departure-handover.md.
 Feature: Member departure handover
   Reallocating a departing or long-absent member's responsibilities and commitments among the remaining
   members, planning cover for a long absence and handing over the work in progress.

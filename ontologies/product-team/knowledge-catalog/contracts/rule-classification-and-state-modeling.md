@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-055, Q-057)
 ---
 
 # Rule classification and state modeling: capability contract
@@ -43,7 +44,7 @@ Promises the team that every rule found is classified as one of four kinds, that
 | A classified rule | The rule with its kind: external constraint, domain invariant, application policy or configurable policy | Catalog stewardship & change control | no |
 | A draft policy, invariant or state model | A draft catalog entry, accepted by the Catalog steward as fit to go forward, not yet approved meaning | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`), after the team's agreement of the model | no |
 | Rules needing evidence | The rules classified as external constraints or invariants that no held source supports | Practitioner researcher, Knowledge acquisition & practitioner research | no |
-| A technical choice set apart | A rule found that states how the software is built, with the business decision it implements | Product engineering's ADR set, linked both ways to the Domain Decision Record (Product Ontology 3). Open: no context-map row carries it to Product engineering (open question 4) | no |
+| A technical choice set apart | A rule found that states how the software is built, with the business decision it implements | Model decision record (`pt:capability/model-decision-record`, Domain modeling & context mapping, same domain), which links it to Product engineering's ADR set on the row "Domain modeling & context mapping \| Product engineering \| Links between Domain Decision Records and ADRs, both ways" (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057) | no |
 | The decision behind a business rule | The business decision a drafted rule rests on | Model decision record (`pt:capability/model-decision-record`), recorded as a Domain Decision Record (Product Ontology 3) | no |
 
 ## Preconditions
@@ -76,7 +77,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A draft is to be approved here, or used as a rule of the product | `pt.not-permitted.rule-draft-is-not-approved-meaning` (new) | Nothing is approved (guarantee 6) | Take the draft to Meaning approval |
 | A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
 | The product's documents, code or stories state the same rule differently | `pt.undecided.conflicting-rule-sources` (new) | No version of the rule is drafted on an assumption | Stop and raise the open question (open question 3) |
-| A technical choice set apart is to be passed on and no row carries it to Product engineering | `pt.undecided.technical-choice-destination` (new) | It stays set apart, not drafted as a rule; its destination is Product engineering's ADR set (Product Ontology 3) | Stop and raise the missing row (open question 4) |
 | A rule depends on the US state or the country involved and no rule says how it is drafted | `pt.undecided.location-dependent-rule-drafting` (new) | The location is left as an open question in the draft | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
@@ -103,14 +103,14 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 - Specification: [`../specifications/rule-classification-and-state-modeling.feature`](../specifications/rule-classification-and-state-modeling.feature)
 - Rules: [`rules-classified-by-kind`](../policies/rules-classified-by-kind.md), [`evidence-becomes-knowledge-only-through-the-catalog`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`catalog-updated-before-behavior-changes`](../policies/catalog-updated-before-behavior-changes.md)
 - Decisions: steward survey, Product Ontology 1 and 3 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none written. No context-map row carries technical choices from Catalog stewardship & change control to Product engineering, and the rows from Specification & contract methods and Domain agent methods do not name the decision-record practice or reach this subdomain (reported in the run's notes).
+- Cross-domain contracts it relies on: `tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods`, for the rule-proposal method release consumed by `propose-rule-classification` (the row lands in Knowledge acquisition & practitioner research, same domain; second confirmation cycle, Q-055). Technical choices pass inside the domain to Model decision record and reach Product engineering on the existing Domain Decision Record and ADR row (Q-057); no cross-domain contract for that row is written. The row from Specification & contract methods does not name the decision-record practice (open question 6).
 
 ## Open questions
 
 1. *Decided* (Product Ontology 3): yes, as a Domain Decision Record (guarantee 7).
 2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
 3. What follows when the documents, the code and the stories state a rule differently; guide 8 proposes putting a conflict to the steward only when its answer changes a journey, an owner or an outcome.
-4. *Partly decided* (Product Ontology 3): technical choices are recorded in Product engineering's ADR set. Still open: by which row they reach Product engineering.
+4. *Decided* (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057): technical choices are recorded in Product engineering's ADR set; a choice set apart here passes inside the domain to Model decision record and reaches Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways". `pt.undecided.technical-choice-destination` is retired with no replacement.
 5. How a rule that depends on the US state or the country involved is drafted (guide 7, *Proposed*).
-6. Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain.
+6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added.
 7. Guarantee 6's "approves none" rests on the graph description; the approval step itself is Meaning approval's.

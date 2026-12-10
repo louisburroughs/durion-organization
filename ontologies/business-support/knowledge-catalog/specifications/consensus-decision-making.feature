@@ -7,9 +7,12 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 3 and 6);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-consensus-decision-making (the common version);
-#          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
-# Not specified because undecided: what counts as consensus; who must take part; criteria for persistent deadlock;
-#          facilitation of the team's own decisions on matters other than hiring; a member's personal stake.
+#          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+# Not specified because undecided: what counts as consensus; who must take part; a member's personal stake.
+# Settled (steward survey, Conflict 4 and Coaching & Advice 1; open register 2, CONFIRMATIONS point 16): no criteria
+#          for a "persistent deadlock" are needed; any member may escalate once consensus facilitation has failed.
 #          See Open questions in capabilities/consensus-decision-making.md.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the budget check.
@@ -17,12 +20,18 @@
 #          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
 # Decided 5 December 2026: a hiring decision (to open the vacancy, or to select a candidate) that the team cannot reach
 #          by consensus goes the same route as a Product Team's: Business Support's consensus facilitation first, then
-#          escalation to the Management Team (Governance). Not specified because undecided: how facilitation and
-#          escalation work, the criteria for persistent deadlock, and (parked) that Business Support would be
-#          facilitating its own disagreement.
+#          escalation to the Management Team (Governance); any member may escalate once facilitation has failed
+#          (Conflict 4). The team's own disagreement is facilitated by a Coaching & Advice member not party
+#          to it (steward survey, Coaching & Advice 6).
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
-#          returns the matter to the team. Not specified because undecided: what happens if the team still cannot
-#          reach consensus.
+#          returns the matter to the team.
+# Settled (Management Strategy & Governance 6 and 7; open register 2, pt2-039): the same route and reading hold for
+#          every other matter (binding only on a reserved matter), and a team that still cannot reach consensus after
+#          the matter has returned sends it to The Board with each member's position. Specified in
+#          escalation-to-management-team.feature.
+# Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-02 A; ROUND-2-OUTCOME.md
+#          Q-086 option B): the board's answer comes back through Governance, binds the team and is recorded as the
+#          board's answer, never as the team's decision.
 Feature: Consensus decision-making
   Making the Business Support Team's own collective decisions by consensus of its members.
 
@@ -92,3 +101,20 @@ Feature: Consensus decision-making
     When the team reaches consensus on one candidate
     Then that candidate is the team's selection
     And no candidate is selected while consensus is not reached
+
+  # The Board, C-02 A (10 December 2026); open register 2 confirm-apply, Q-086 option B.
+  Scenario: The board's answer binds the team and is recorded as the board's answer
+    Given the team still could not agree a matter after an escalation's outcome returned it
+    And the matter was put to the board through Governance
+    When the board's answer comes back through Governance
+    Then the matter is settled for the team by the board's answer
+    And it is recorded as the board's answer, not as what the team decided
+
+  # The Board, C-32 (10 December 2026): on a hiring decision the board's answer is direction, not a decision.
+  Scenario: On a hiring decision the board's answer is direction and the team still reaches consensus
+    Given the team still could not agree a hiring decision after an escalation's outcome returned it
+    And the matter was put to the board through Governance
+    When the board's answer comes back through Governance
+    Then it is recorded as the board's answer, not as what the team decided
+    And the team must still reach consensus itself
+    And nobody is handed over for employment on the board's answer alone

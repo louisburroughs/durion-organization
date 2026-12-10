@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct
   - mgmt:catalog/capability/corrective-outcome-decisions
   - mgmt:catalog/capability/termination-decision
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
 ---
 
 # Complaint investigation
@@ -96,5 +97,5 @@ Not settled; each is an open question:
 6. What an investigation must contain (interviews, evidence, a standard of proof) and how long it may take. Nothing recorded; US federal and state law and Canadian law on workplace investigations are not in the RAG.
 7. Whether checking that no investigator has a personal stake is part of Governance's conflict-of-interest rule, a capability of its own, or this capability's own check (`mgmt:journey/management-member-complaint-investigation`, stage 2 uses `mgmt:capability/conflict-of-interest-rule-setting`; question already raised in `ontologies/management/domain-models/reviews/operating-rule-revision.md`).
 8. Which text of the code applies when it changes during an investigation (`mgmt.undecided.code-of-conduct-changed-during-investigation`).
-9. How an investigation that involves an employee joins a financial fraud investigation (`mgmt:catalog/capability/financial-fraud-investigation`, open question 2). Not covered here.
+9. How an investigation that involves an employee joins a financial fraud investigation (`mgmt:catalog/capability/financial-fraud-investigation`, open question 2). **Closed for the outside investigation** (open register-2 mgmt2-033): Compliance's outside investigation of suspected fraud implicating someone in Accounting & financial reporting (`mgmt:capability/controller-fraud-outside-investigation`) stays apart from this capability; its findings go to Employment & separation, which decides any conduct outcome on them in `mgmt:capability/corrective-outcome-decisions` without a second investigation here, and this capability neither instructs nor joins the outside investigator. Whether a complaint investigation joins the main-branch investigation in Accounting & financial reporting is not covered here.
 10. No state model is written: the states of an investigation are not defined.

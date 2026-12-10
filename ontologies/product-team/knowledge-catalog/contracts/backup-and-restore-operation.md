@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
 ---
 
 # Backup and restore operation: capability contract
@@ -62,6 +63,7 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 4. A backup covered by a legal hold is kept; backups are disposed of only to the retention schedule (scenario "A backup under a legal hold is kept").
 5. It sets no backup and recovery requirement, holds no break-glass access and reports nothing to Enterprise risk itself; the report after a non-breach data loss is SRE's (capability entry, Exceptions; no scenario).
 6. Product records held in production are disposed of here, to the schedule and only after a fresh check for legal holds; nothing is disposed of on an assumed period; a closed customer's data is not disposed of here but in Customer environment closure (scenarios "Product records held in production are disposed of here to the schedule after a fresh hold check", "A hold found by the fresh check keeps the records", "Nothing is disposed of on an assumed period", "A closed customer's data is not disposed of here"; open register, bss-039).
+7. Entries in the AI agent's action trail are not disposed of here: they are disposed of in `pt:capability/production-ai-agent-oversight` (SRE) at the end of their retention period; this capability covers trail entries only as part of a backup it disposes of (scenario "Agent-log entries are disposed of in AI agent oversight, not here"; open register 2, pt2-047, Board answer 7).
 
 It promises nothing about what the requirements say, how often backups run, how long they are kept, how fast a restore completes, how deletion of a customer's data reaches backups, or what happens while the provider holding them is unavailable.
 

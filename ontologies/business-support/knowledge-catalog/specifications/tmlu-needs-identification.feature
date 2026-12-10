@@ -3,11 +3,12 @@
 # steward: TBD
 # capability: bss:capability/tmlu-needs-identification
 # Roles named here are candidate roles from the graph; none is agreed.
-# Written for bss:journey/new-member-onboarding, stage 4, and tech:journey/first-tmlu-agreement,
-# stage 1. The order against responsibility allocation (Coaching & Advice 5) and the Business
-# Support Team's own case (Coaching & Advice 6) follow the steward survey. No scenario covers a
-# request from the Technical Team or the Management Team: both are open questions in the
-# capability entry.
+# Written for bss:journey/new-member-onboarding, stage 3 (its own needs stage, open register 2,
+# bss2-001), and tech:journey/first-tmlu-agreement, stage 1. The order against responsibility
+# allocation (Coaching & Advice 5) and the Business Support Team's own case (Coaching & Advice 6)
+# follow the steward survey. A request from the Technical Team or the Management Team is served
+# as a Product Team's, on the row drawn under decisions row bss-065 (open register 2, bss2-008);
+# the scenarios speak of "a team" and cover it.
 Feature: TMLU needs identification
   A team is supported, at its request, in identifying the needs its members' TMLUs
   must cover. The team identifies the needs and keeps the list.

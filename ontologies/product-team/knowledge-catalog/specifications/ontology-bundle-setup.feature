@@ -7,9 +7,10 @@
 #          guidelines/product-ontology/03-knowledge-authority.md (stewardship and intellectual capital, Established);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1 and 15)
 # rules: pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not covered, because undecided: whether a steward is recorded as a role or a named member; licence advice from
-# Business Support at setup; whether a prefix must be unique across products. See Open questions in
-# capabilities/ontology-bundle-setup.md.
+# Not covered, because undecided: whether a steward is recorded as a role or a named member; whether a prefix must
+# be unique across products. See Open questions in capabilities/ontology-bundle-setup.md.
+# Decided 10 December 2026 (second confirmation cycle, Q-129): licence advice is sought only on the team's request,
+# never as a step of setup; no scenario changes.
 Feature: Ontology bundle setup
 
   Scenario: The bundle is set up on the team's own decisions

@@ -11,12 +11,12 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-105)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: who buys outside legal services and from which budget outside a capacity
-# shortfall; a fee above the outside-buying limit; a firm that cannot deliver outside a capacity shortfall;
+# Not covered, because undecided: which role buys (role question bss-014); a fee above the outside-buying limit; a firm that cannot deliver outside a capacity shortfall;
 # a brief that identifies a person. See Open questions in
 # capabilities/outside-counsel-engagement.md.
 Feature: Outside counsel engagement
@@ -66,6 +66,20 @@ Feature: Outside counsel engagement
     When outside counsel is to be engaged
     Then Business Support has first bought the firm's services from its own team budget, within its limits
     And the purchase went through sourcing advice, a contract and signature routing before the engagement
+
+  Scenario: Outside a capacity shortfall Business Support buys outside counsel for its own legal work the same way
+    Given a question or draft in the Legal domain's own advice, drafting or IP work needs an external law firm
+    And there is no capacity shortfall
+    When outside counsel is to be engaged
+    Then Business Support has first bought the firm's services from its own team budget, against the published outside-buying limit
+    And Procurement Advisory has given sourcing options advice, quote comparison or vendor selection guidance only where asked, buying nothing and confirming no spend
+    And neither the requesting team nor the Management Team's Procurement has bought it
+
+  Scenario: A matter that becomes a claim passes to Disputes & claims
+    Given an external law firm has been engaged here for specialist advice
+    When the matter becomes a dispute or claim
+    Then the matter passes to the Management Team's Disputes & claims
+    And no counsel is instructed on the dispute or claim through this capability
 
   Scenario: The owning role starts the engagement and the work coordinator only coordinates
     Given outside help has been chosen for the Legal domain's work in a capacity shortfall

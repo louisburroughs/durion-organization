@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10, Management other 18)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 ---
 
 # Escalated deadlock resolution
@@ -50,7 +52,7 @@ A Product, Business Support or Technical Team escalates a decision it could not 
 
 ## Ends when
 
-The outcome has been returned to the team that escalated. The outcome is direction that returns the matter to the team, which must then reach consensus itself; it binds the team only on a reserved matter (Strategy & Governance 6; for hiring, the decision of 5 December 2026). The journey's outcome adds that the matter is recorded; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
+The outcome has been returned to the team that escalated. The outcome is direction that returns the matter to the team, which must then reach consensus itself; it binds the team only on a reserved matter (Strategy & Governance 6; for hiring, the decision of 5 December 2026). A team that still cannot agree sends the matter to The Board with each member's position; there is no second escalation (FINAL-SET tech-066; confirmed as already settled by open register 2, pt2-039). The journey's outcome adds that the matter is recorded; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
 
 ## Exceptions
 
@@ -68,7 +70,10 @@ Not settled; each is an open question:
 
 - How long a matter may stall before the escalating team is told (policy content).
 - What the conflict-of-interest rule requires of a person with a personal stake who is not a CEO or CTO party to the matter: its content is not recorded.
-- The team still cannot reach consensus after the matter is returned to it.
+
+Settled by FINAL-SET tech-066 (confirmed by open register 2, pt2-039): a team that still cannot reach consensus after the matter is returned to it sends the matter to The Board with each member's position; the status quo stands meanwhile and there is no second escalation.
+
+Settled in the second confirmation cycle (10 December 2026): the team's step is only sending the matter to Governance, which puts it to the board through Board reporting (Q-087); the board's answer comes back through Governance on the row that carried the matter out, made two-way, and `hand-over-outcome` returns it as a second kind of outcome (Q-086 option B); the board's answer binds the team, which records it as the board's answer, apart from its own consensus (The Board, C-02); on a hiring decision it is direction and the team must still reach consensus, with nobody handed over on the board's answer alone (The Board, C-32). Governance's direction on a risk treatment the team and Enterprise risk did not agree returns the matter to the team, which agrees the treatment by consensus (Q-030 option A).
 
 ## Rules it depends on
 
@@ -100,7 +105,7 @@ Settled on 7 December 2026: the outcome for a matter that is not a hiring decisi
 2. The criteria for persistent deadlock beyond "facilitation has failed", and how long a stall may last before the escalating team is told (policy content).
 3. What an escalated decision may hold, and how a matter that rests on a member's TMLU, on candidates or on coaching is put without content that must stay where it is held.
 4. What the conflict-of-interest rule requires of a person with a personal stake; the rule's content is not recorded.
-5. What happens when the team resolves the matter itself after escalating, and when it still cannot reach consensus after the matter is returned to it.
+5. What happens when the team resolves the matter itself after escalating. (When it still cannot reach consensus after the matter is returned to it, it sends the matter to The Board: FINAL-SET tech-066; open register 2, pt2-039.)
 6. No context-map row carries the outcome back to any team, and none carries the escalation of a Business Support or Technical Team matter that is not a hiring decision. Reported as hand-overs with no row.
 7. Whether an unfulfilled commitment (a Business Support journey) is an escalated deadlock is not recorded.
 8. Whether the operating model's "action to protect team autonomy and performance" after repeated deadlock is part of this capability or of Product portfolio management (team failure determination) is not recorded.

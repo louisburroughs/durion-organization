@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Responsibility deputy cover: capability contract
@@ -31,7 +33,7 @@ Promises the Management Team that each responsibility one of its members holds h
 | The proposed deputy | Which member is proposed to step in for a responsibility | Management Team responsibilities steward | yes | when a deputy is named |
 | The deputy's agreement | That the proposed member agrees to deputise | The member proposed; the graph has no role for a member as such | yes | always, before a deputy is recorded (rests on the candidate mode reason) |
 | That a member is suddenly unavailable | That a Management Team member is unavailable without notice; never the reason. Open: who says so and on what evidence (entry, open question 6) | Open | yes | when deputies step in for a sudden unavailability |
-| That a member is or will be absent for a long period | The fact of the long absence; never the reason. Open: what makes an absence long, and no context-map row carries the notice (entry, open questions 1 and 7) | Open (Payroll & benefits, Leave administration) | yes; the leave record stays in Payroll & benefits | when cover is planned for a long absence |
+| That a member is or will be absent for a long period | The fact of the long absence, and of the return; never the reason. Open: what makes an absence long (entry, open question 7) | Payroll & benefits (Leave administration), at the start of the absence and at return, on the row "Payroll & benefits -> Responsibilities & TMLUs" (steward survey decision, Human Resources 16) | yes; the leave record stays in Payroll & benefits | when cover is planned for a long absence |
 
 ## Outputs
 
@@ -84,7 +86,7 @@ Edges to capabilities of `mgmt:journey/long-absence` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Leave administration (`mgmt:capability/leave-administration`) | precedes | Responsibility deputy cover (`mgmt:capability/responsibility-deputy-cover`) | The journey has the notice of the absence at stage 1 and cover in the team at stage 3; `mgmt:journey/mgmt-member-long-absence-cover` "Comes from: Leave administration". Mere order, not `requires` or `triggers`: no context-map row carries the notice, and what the team is told, by whom and when is undecided (`mgmt.undecided.absence-notice-to-team`) |
+| Leave administration (`mgmt:capability/leave-administration`) | triggers | Responsibility deputy cover (`mgmt:capability/responsibility-deputy-cover`) | Replaces the earlier `precedes` (second confirmation cycle, Q-048, 10 December 2026). Condition: only the notice of a long absence (`leave-administration` guarantee 7) triggers it. Not `requires`, because deputy cover also runs for sudden unavailability and as standing cover. Payroll & benefits tells the team, fact only, at the start of a long absence and at return, on the context-map row "Payroll & benefits -> Responsibilities & TMLUs" (steward survey decision, Human Resources 16); `mgmt.undecided.absence-notice-to-team` no longer applies here (second open register, Confirmation 16) |
 
 No edge to the other three teams' capabilities of stage 3 (`bss:capability/responsibility-cover-planning`, `tech:capability/responsibility-cover-planning`, `pt:capability/long-absence-cover`): each applies to an absent member of its own team, so they are alternatives, not steps of one another. No edge to the capabilities of stages 4 to 6: no source relates them to cover in the team.
 
@@ -99,7 +101,7 @@ No edge to the other three teams' capabilities of stage 3 (`bss:capability/respo
 
 ## Open questions
 
-1. No context-map row carries the notice of a long absence in, or anything about critical accounts a deputy may need out (entry, open question 1).
+1. *Settled in part (steward survey decision, Human Resources 16; second open register, Confirmation 16):* the notice of a long absence and of the return comes in from Payroll & benefits, fact only, on the row "Payroll & benefits -> Responsibilities & TMLUs". Still open: no context-map row carries anything about critical accounts a deputy may need out (entry, open question 1).
 2. In a long absence, whether the named deputy holds the responsibility for the whole absence or only until the team reallocates by consensus; and how this capability and Member departure handover divide the planning of cover (entry, open question 2).
 3. When cover is stale (entry, open question 3).
 4. What happens when no member agrees or is able to deputise, or the deputy is unavailable too; whether such a responsibility is passed to Membership & hiring (entry, open questions 4 and 5).

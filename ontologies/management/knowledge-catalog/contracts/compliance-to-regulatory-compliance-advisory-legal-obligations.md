@@ -73,7 +73,7 @@ Kind of interface: a published constraint with help to meet it. Compliance publi
 | Regulatory & compliance advisory | | Treat a draft that is not approved as published (capability contract, guarantee 4) |
 | Either side | | Pass a fact about a person on this link |
 
-The register is the single source: there is no separate Business Support view of the obligations, and Legal's obligation tracking only feeds the register (steward survey, Business Support, Legal 14). Privacy & data protection and People-practice training & materials read the published register directly (steward survey, Business Support, Legal 14 and People Enablement 3); they are readers of the published version, not parties to this link.
+The register is the single source: there is no separate Business Support view of the obligations, and Legal's obligation tracking only feeds the register (steward survey, Business Support, Legal 14). Privacy & data protection, People-practice training & materials and Marketing methods & training read the published register directly (steward survey, Business Support, Legal 14 and People Enablement 3; Marketing methods & training: second confirmation cycle, 10 December 2026, Q-097); they are readers of the published version, not parties to this link.
 
 ## Shared meaning
 

@@ -13,6 +13,8 @@ sources:
   - mgmt:catalog/specification/common-member-selection
   - mgmt:catalog/contract/common-member-selection
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
 ---
 
 # Member selection
@@ -91,7 +93,7 @@ As the slot's entry says: who the candidates are, what the team learned of them 
 
 The slot's open questions apply and are not repeated. The Management Team's own:
 
-1. *Settled (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`):* for the CEO and CTO founder roles the board selects, and the team does not select; it checks the hire against its operating budget and gives the board its view. For any other C-suite role, held as a regular team member, the team selects by consensus as for any member, within a role the board has set. The hand-over for employment is unchanged. How the founder-role case is drawn in the journey (a recorded difference, or a journey of its own) is for the graph.
+1. *Settled (Team Management 14, as corrected by Board answer 1, open register mgmt2-011, 10 December 2026):* a founder is not hired. When a founder leaves, the board appoints the successor CEO or CTO (in Governance); the Management Team assists through this hiring journey and gives the board its view, and the board, not the team, makes the appointment. The journey has no founder-role branch, variant or deviation. For any other C-suite role, held as a regular team member, the team selects by consensus as for any member, within a role the board has set. Confirmed on 10 December 2026 (second open register, Confirmation 1): screening and proposing candidates is one of the assisting steps; the team proposes candidates to the board and gives its view by consensus, and that proposal is the hand-over; the board chooses and appoints (Governance). To be checked against the founding documents once they are in the RAG.
 2. **No context-map row** carries candidates, Business Support's preliminary screening or hiring and interviewing training to the Management Team's own Membership & hiring. The existing rows with the Business Support Team name Talent acquisition and Product Teams' hiring decisions.
 3. **Law on automated selection.** The graph's mode reason says automated selection "may also be restricted by law (jurisdiction to check)". No source for it is in the RAG (United States: federal law and the states involved, which are not listed; Canada differs by province). Evidence needed; no law is stated here.
 4. **Who gives direction on a deadlocked selection:** the CEO or the CTO, by "the domain the matter belongs to and how weighty it is"; neither is set for a hire ([Consensus decision-making](consensus-decision-making.md), open question 4).

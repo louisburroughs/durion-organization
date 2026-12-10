@@ -43,12 +43,12 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: open
-        note: "No context-map row carries it (contract open questions 4 and 5)."
+        note: "On the row SRE to Purchasing & outside services (Product Development 11). Whether it is always needed is open (contract open question 5)."
       - fact: "The notice that a vendor has failed or is failing"
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When a vendor fails (Product Development 11; carried in from FINAL-SET.md, pt-088). No context-map row inside the team carries it yet."
+        note: "When a vendor fails (Product Development 11; carried in from FINAL-SET.md, pt-088), on the row SRE to Purchasing & outside services."
       - fact: "What a second source or a replacement would cost"
         from: "pt:role/team-finance-steward"
         personal_data: false
@@ -58,12 +58,12 @@ operations:
         from: "bss:subdomain/vendor-management"
         personal_data: false
         required: conditional
-        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice."
+        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice. Consumed as bss:event/vendor-dependency-advice/vendor-dependency-advice and, for the exit side only, bss:event/renewal-and-exit-advice/renewal-and-exit-advice (Q-052 and Q-053, second confirmation cycle, 10 December 2026). The renewal side has no consumer until pt.undecided.vendor-renewal-decision-route (a role question) is settled."
       - fact: "That an AI model provider the product depends on changes a model or ends its support"
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "When the vendor is a model provider. Product engineering receives the notice from the Technical Team and passes it on inside the team (Finance other 18); no context-map row yet carries it to this subdomain (contract open question 4)."
+        note: "When the vendor is a model provider. Product engineering receives the notice from the Technical Team and passes it on inside the team (Finance other 18; pt-054, live-product-maintenance), on the row Product engineering to Purchasing & outside services, \"Model change notice\"."
       - fact: "That the Management Team has decided to retire, sell or spin off the product"
         from: "open"
         personal_data: false
@@ -79,7 +79,6 @@ operations:
       - "pt.not-found.team-vendor-not-found"
       - "pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement"
       - "pt.undecided.vendor-exit-at-product-end"
-      - "pt.undecided.vendor-exit-handover-not-agreed"
     permission: "pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan"
     callers:
       roles:
@@ -93,7 +92,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
     open: true
-    open_note: "Contract open questions 2, 4, 5 and 6: the plan at a product's end, the hand-overs with no context-map row, what an assessment tests, and planning before the provider is a team vendor."
+    open_note: "Contract open questions 2, 5 and 6: the plan at a product's end, what an assessment tests, and planning before the provider is a team vendor. Settled for this operation (contract open question 4, narrowed in open register 2, confirmation 16): its inputs from SRE and Product engineering travel on drawn rows, so pt.undecided.vendor-exit-handover-not-agreed is no longer raised here; read-vendor-exit-plan keeps it for readers outside the subdomain."
 
   - id: "pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan"
     purpose: "Approve the drafted assessment and plan so that they stand for the team vendor."
@@ -217,9 +216,24 @@ operations:
     open: true
     open_note: "Contract open question 4: who outside the team may read the plan or receive supplier risk is not agreed, so only Product Team roles are callers."
 
-events: []
+events:
+  - id: "bss:event/vendor-dependency-advice/vendor-dependency-advice"
+    direction: consumes
+    fact: "Approved advice on a vendor dependency: a fallback source, the return of the team's data and a planned way out (advice only, never a drafted plan)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
+  - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    direction: consumes
+    fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship; consumed here for the exit side only"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
 
 open_questions:
-  - "No event is written: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
+  - "Consumed (Q-052 and Q-053, 10 December 2026): vendor dependency advice and the exit side of renewal and exit advice, both on the conditional input \"Business Support's advice on the vendor\"."
+  - "No event is emitted: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
   - "No operation carries out an exit: who gives notice, ends the contract and sees data returned is for the steward (contract open question 3)."
   - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal; Data Management & Security has not reviewed them."

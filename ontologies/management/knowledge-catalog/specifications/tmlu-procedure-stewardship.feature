@@ -6,12 +6,17 @@
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065; Board answer 10),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036, Q-050),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-051)
 # rules: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance,
 #        pt:catalog/policy/team-keeps-its-own-tmlu-records
-# Not covered, because undecided: the content of the procedures beyond the interim points; when and how
-# custody of an original passes to Governance; a case that does not lead to termination; a Management Team
-# member's TMLU; retention of an original. See Open questions in capabilities/tmlu-procedure-stewardship.md.
+# Not covered, because undecided: the content of the procedures beyond the interim points; a case that does not
+# lead to termination; retention of an original; who covers the governance role (a role question).
+# See Open questions in capabilities/tmlu-procedure-stewardship.md.
 Feature: TMLU procedure stewardship
 
   Scenario: Business Support's TMLU facilitation receives the TMLU procedures in force
@@ -61,3 +66,50 @@ Feature: TMLU procedure stewardship
     Given the original TMLU of a member is held in Governance
     When anyone other than Employment & separation asks for the original or its content
     Then nothing of the original is given
+
+  Scenario: A Management TMLU original passes to Governance when a termination case opens
+    Given a Management Team member's TMLU is kept in the Management Team's Responsibilities & TMLUs
+    When Employment & separation opens a case that may lead to the member's termination
+    Then the original passes to Governance in one hand-over
+    And the Management Team keeps a copy and records only the fact of the hand-over
+    And before the case opened Governance held nothing of the TMLU
+
+  Scenario: The holder of the governance role never keeps their own original
+    Given a case that may lead to termination concerns the member who holds the governance role
+    When the original of that member's TMLU is to be taken into Governance's custody
+    Then the person newly covering the governance role collects and stores it
+    And the member it concerns does not collect or keep it
+
+  # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
+  Scenario: Any team's original passes to Governance only when a termination case starts
+    Given a member of a Product Team or of the Business Support Team has an original TMLU kept by that team
+    When no case that may lead to the member's termination is open
+    Then the team keeps the original and Governance holds nothing of it
+    When Employment & separation opens a case that may lead to the member's termination
+    Then the member's team hands the original over to Governance
+    And the person covering the governance role stores it
+
+  # BOARD-ANSWERS.md (C-01); ROUND-3-OUTCOME.md (Q-036, items 1 to 3)
+  Scenario: Governance follows up only when an original does not arrive
+    Given Employment & separation has opened a case that may lead to a member's termination
+    And the member has been told that the case has started
+    And Employment & separation has told the member's team, without the grounds, that the original is to be handed to Governance
+    When the original has not arrived in Governance
+    Then Governance follows up with the member's team for the original
+    And the follow-up names no grounds
+    And Governance sends no routine request when the original arrives without one
+
+  # ROUND-2-OUTCOME.md (Q-033)
+  Scenario: A copy is never taken in place of the original
+    Given a member's team hands an original TMLU to Governance for a termination case
+    When the hand-over is recorded
+    Then the team keeps a copy marked as a copy, with the fact and date of the hand-over
+    And Governance holds the original only
+    And a copy offered in place of the original is not taken into custody
+
+  # ROUND-3-OUTCOME.md (Q-050); ROUND-2-OUTCOME.md (Q-051, option B)
+  Scenario: The procedures in force are published once and sent to each consumer
+    Given a change to the TMLU procedures has been agreed and published
+    When the procedures in force are made known
+    Then TMLU facilitation, Business Support's Responsibilities & TMLUs and the Management Team's Responsibilities & TMLUs receive the same procedures
+    And no member's TMLU is asked for or passed in return

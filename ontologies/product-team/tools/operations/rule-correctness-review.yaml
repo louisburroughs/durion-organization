@@ -234,9 +234,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/rule-correctness-review-method/method-set"
+    direction: consumes
+    fact: "A version of the method for checking that a rule is right"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right"
+    counterpart: "tech:subdomain/ontology-quality-validation-tooling"
+    operation: "pt:operation/rule-correctness-review/check-rule-against-evidence"
 
 open_questions:
-  - "No event: the finding passes to Catalog error correction and Domain modeling & context mapping, both in the Product Ontology domain; no row carries it to Product engineering (contract open question 4)."
-  - "The row 'The method for checking that a rule is right' has no cross-domain contract yet; the Technical Team owns what it exposes."
+  - "No event is emitted: the finding passes to Catalog error correction and Domain modeling & context mapping, both in the Product Ontology domain; no row carries it to Product engineering (contract open question 4)."
+  - "The row 'The method for checking that a rule is right' is carried by the Technical Team's cross-domain contract; a version of the method is consumed by check-rule-against-evidence (added 10 December 2026 under point 23 of The Board's confirmations). The Technical Team owns what it exposes."
   - "The evidence, the comparison and the judgement are flagged as personal data until decided; the flags have not been reviewed by Data Management & Security."

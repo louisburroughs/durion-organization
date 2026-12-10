@@ -21,11 +21,12 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Team work planning: capability contract
 
-Promises the Business Support Team that it has one current work plan, that a draft or a revision changes nothing until the team has agreed it by consensus, and that the plan allocates no responsibility and changes no TMLU commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Business Support Team that it has one current work plan, that a draft or a revision changes nothing until the team has agreed it by consensus, and that the plan allocates no responsibility and changes no TMLU commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 6 (stage 5 before the needs stage was inserted; open register 2, bss2-001). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -52,13 +53,13 @@ Promises the Business Support Team that it has one current work plan, that a dra
 1. The team's work items and expected demand are set out ("A drafted work plan becomes the team's plan when the team agrees it", Given; `bss:journey/team-work-planning-cycle`, stage 1). Which capability sets them out for Project management is Open (open question 1).
 2. For the team's agreement: a draft or revised plan has been proposed (same scenario, Given).
 
-That a new member has agreed first responsibilities and has a recorded first TMLU is the order `bss:journey/new-member-onboarding` gives (stages 3 and 4 before stage 5) and the Given of "A new member is included in the team's work plan". It is not written as a precondition: no source makes it a condition of planning work for a member.
+That a new member has agreed first responsibilities and has a recorded first TMLU is the order `bss:journey/new-member-onboarding` gives (stages 4 and 5 before stage 6) and the Given of "A new member is included in the team's work plan". It is not written as a precondition: no source makes it a condition of planning work for a member.
 
 ## Guarantees
 
 1. A plan the team has agreed by consensus is the team's current work plan, and progress can be tracked against it ("A drafted work plan becomes the team's plan when the team agrees it"; `bss:journey/team-work-planning-cycle`, outcome; steward survey, Team Management 4).
 2. A draft or a revision changes nothing until the team has agreed it by consensus; the work coordinator's confirmation alone does not make it stand, and the current plan stands ("A draft changes nothing until the team has agreed it"; steward survey, Team Management 4).
-3. Once the team agrees a revised plan that includes work for a new member, the team's current plan includes the member ("A new member is included in the team's work plan"; `bss:journey/new-member-onboarding`, stage 5).
+3. Once the team agrees a revised plan that includes work for a new member, the team's current plan includes the member ("A new member is included in the team's work plan"; `bss:journey/new-member-onboarding`, stage 6).
 4. The plan allocates no responsibility and changes no TMLU commitment; a divergence between work and commitments is only shown, for any member to raise in the review of the member's TMLU ("The plan changes no responsibility and no TMLU commitment"; `bss:journey/team-work-planning-cycle`, stage 5; steward survey, Team Management 7).
 5. The plan holds nothing of the content of a TMLU and no reason for an absence (entry, Personal data; *Proposed* shape; no scenario).
 6. Work is planned before it is matched: matching starts from the agreed plan, and no work is matched that is not in it ("Work is planned before it is matched to commitments"; steward survey, Team Management 8).
@@ -87,7 +88,7 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/tmlu-negotiation` | precedes | `bss:capability/team-work-planning` | Stage 4 before stage 5; the fact that the negotiation has concluded goes to the work coordinator (TMLU negotiation contract, second output). Mere order: no precondition here rests on it |
+| `bss:capability/tmlu-negotiation` | precedes | `bss:capability/team-work-planning` | Stage 5 before stage 6; the fact that the negotiation has concluded goes to the work coordinator (TMLU negotiation contract, second output). Mere order: no precondition here rests on it |
 
 The edge `bss:capability/responsibility-allocation` precedes `bss:capability/team-work-planning` is reported in the allocation contract. The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/team-work-planning` is reported in the matching contract (planned work must be set out before it can be matched).
 

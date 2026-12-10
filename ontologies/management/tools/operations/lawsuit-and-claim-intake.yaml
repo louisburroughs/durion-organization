@@ -36,6 +36,11 @@ operations:
         personal_data: true
         required: conditional
         note: "From a Product Team, Procurement or Revenue collection & billing operations; an input fact, not a request that is approved."
+      - fact: "The contract facts for a vendor claim"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When a vendor issue with a corporate or shared vendor becomes a claim: the contract, its terms and the record of the issue, handed over by the Corporate buyer (Procurement's command hand-over-contract-facts), on the row Procurement to Disputes & claims, 'Contract facts for a vendor claim' (The Board, second confirmation cycle, C-19). Procurement decides nothing about the claim; whether it is a claim is confirmed here at approve-claim-record. Personal data: none expected (the vendor is a company); open where a vendor is one person."
       - fact: "A customer dispute that has become a claim"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
@@ -66,7 +71,6 @@ operations:
       - "mgmt.declined.chargeback-not-handed-back"
       - "mgmt.declined.matter-is-a-government-inquiry"
       - "mgmt.undecided.served-papers-handover-not-agreed"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/lawsuit-and-claim-intake/propose-claim-record"
     callers:
@@ -239,9 +243,18 @@ operations:
     open: true
     open_note: "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9)."
 
+events:
+  - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
+    direction: consumes
+    fact: "A chargeback handed back, with its evidence"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
   - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."
   - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open."
-  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval."
+  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19); if Shared Operations gives that command an event, propose-claim-record consumes it (mgmt.undecided.vendor-issue-to-claim-handover is no longer raised here)."
   - "The hand-overs to Enterprise risk stay inside Risk & Compliance; the one to Accounting & financial reporting has no context-map row."

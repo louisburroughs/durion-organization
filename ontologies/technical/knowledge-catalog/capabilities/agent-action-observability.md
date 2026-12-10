@@ -22,6 +22,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Agent action observability
@@ -80,7 +82,6 @@ Not settled; each is an open question:
 - Whether tooling may be built and offered on AI agent requirements that are proposed but not approved (open question 3).
 - How a Product Team's need for the tooling reaches this subdomain (open question 4).
 - What personal data the trail may hold, and which security and privacy policy applies (open question 5).
-- The line with Monitoring tooling provision (open question 6).
 
 ## Rules it depends on
 
@@ -117,11 +118,11 @@ None is held here. The capability builds and offers tooling and runs nothing, so
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 7; AI & Agent Engineering 6): Agent action trail tooling records and reads the trail as one component; this capability adds practices, dashboards and alerts on top, fitting the component in only after its sandbox demonstration and release. The gap on `tech:journey/agent-action-observability-provision`, stage 2, is to be removed.
-2. **Stage 5 of the identity journey.** *Partly closed* (Delivery Practices & Tooling 7): the tooling can export observed agent activity to Security monitoring. Still open, and Business Support's to decide (AI & Agent Engineering 6): whether Security monitoring takes it, by which row, and whether this capability stays in stage 5 of `bss:journey/agent-and-service-identity-lifecycle`. Needs agreement from `bss-data-management-security`.
+2. **Stage 5 of the identity journey.** *Partly closed* (Delivery Practices & Tooling 7): the tooling can export observed agent activity to Security monitoring. *Closed for the route* (open register tech-076; open register 2, Q-126, confirmed by The Board on 10 December 2026): agent activity reaches Security monitoring through each holder's own observability, in the security-event format Business Support publishes; the Technical Team forwards nothing at run time and no Technical row carries it (`tech.undecided.agent-activity-route-to-security-monitoring` is no longer raised). Still open, and Business Support's to decide (AI & Agent Engineering 6): whether Security monitoring takes it, by which row, and whether this capability stays in stage 5 of `bss:journey/agent-and-service-identity-lifecycle`. Needs agreement from `bss-data-management-security`.
 3. **Proposed, not approved, requirements.** The journey's trigger is the approval of AI agent requirements; none is written. Whether tooling may be built and offered against proposed requirements is not recorded.
 4. **A Product Team's need.** The journey is also triggered when "a Product Team puts an agent into production"; no context-map row brings that to Reliability & observability practices (the row is one-way, out to the team; cross-domain contract, open question 3).
 5. **Personal data in the trail.** Which facts the tooling may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG; no law is stated (US federal and the states involved, not listed; Canada).
-6. **Monitoring tooling provision.** Monitoring tooling provision (same subdomain, no entry) provides "monitoring and observability tooling that teams install and operate themselves"; whether agent observability is part of it or separate is not recorded.
+6. **Monitoring tooling provision.** *Closed* (Delivery Practices & Tooling 7; AI & Agent Engineering 6; confirm-apply of 10 December 2026): agent observability is separate from Monitoring tooling provision, which fits the released trail component into the monitoring tooling; this capability adds practices, dashboards and alerts on top.
 7. **What the approval checks.** "A complete trail" (graph mode reason) is not defined, and whether the Reliability practice engineer's view is needed before approval is not recorded.
 8. **How the retention rules reach the tooling.** No context-map row carries the retention schedule or legal holds to Reliability & observability practices; whether the tooling must support holds (keeping logs under a hold) is not recorded.
 9. **Role question, parked:** who holds the Observability tooling engineer role is a role question for the Management domain map's open questions.

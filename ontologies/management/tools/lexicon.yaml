@@ -1474,6 +1474,7 @@ entries:
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
   - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
   - mgmt:contract/procurement-to-payables-purchases-for-payment
   - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
@@ -3568,6 +3569,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []
 - key: mgmt:term/profit-share-allocation-management-team
@@ -3710,6 +3712,7 @@ entries:
   - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  - tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
   - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: mgmt:term/published-rules
@@ -4337,6 +4340,7 @@ entries:
   - mgmt:operation/new-hire-intake/decline-hire
   - mgmt:operation/new-hire-intake/hand-over-employee
   - mgmt:operation/new-hire-intake/hand-over-joiner-signal
+  - mgmt:operation/new-hire-intake/record-withdrawal
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []
@@ -4421,6 +4425,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
   - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
   related: []
 - key: mgmt:term/shareholder-or-investor-vote

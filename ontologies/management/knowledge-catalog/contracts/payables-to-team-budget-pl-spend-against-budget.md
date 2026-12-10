@@ -25,6 +25,7 @@ sources:
   - mgmt:catalog/policy/spend-reported-back-to-each-team
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-047)
 ---
 
 # Spend against budget to a Product Team: cross-domain contract
@@ -55,7 +56,7 @@ The two ends are joined by the identical text and by the graph, which relates `m
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Nothing on this row | The row is one-way ("Out to the team"; "Into the Product Team"). The team's purchases cross on the separate row "Purchases the team has made within its limits, for payment" | no | – |
-| The team's budget | The report sets spend against the budget the team has registered once in Accounting & financial reporting (conflict 6); Payables reads it there and holds no register. The row from Team budget & P&L is to the books, not to Payables; whether a context-map row is drawn for it is for `pt-finance` and the cartographers (gap in `pt:journey/operating-budget-setting`, stage 6) | no | When a report is issued |
+| The team's budget | The report sets spend against the budget the team has registered once in Accounting & financial reporting (conflict 6); Payables reads it there and holds no register. The row from Team budget & P&L is to the books, not to Payables; whether a context-map row is drawn for it is for `pt-finance` and the cartographers (gap in `pt:journey/operating-budget-setting`, stage 6) | no | When a report is issued with the comparison; a team that has not registered one is reported its spend only, with a statement that no agreed budget is registered (Q-047) |
 
 ## Permitted interactions
 
@@ -82,8 +83,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Asks again once the report has been issued |
-| The team's budget is not available to set the spend against | `mgmt.undecided.team-budget-not-available-for-spend-report` | Open; the question is raised with the steward |
-| A spend report of the team is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | Open; the team's own report stays available to it |
+| A spend report of the team is asked for by someone other than that team | `mgmt.not-permitted.spend-report-to-other-than-the-team` (draft name; replaces the retired `mgmt.undecided.spend-report-readers`, conflict 5) | Asks the team, which may share its report; the team's own report stays available to it |
 
 ## Links
 
@@ -94,7 +94,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 
 ## Open questions
 
-1. *Settled (conflict 6):* the team registers its agreed budget once in Accounting & financial reporting; Payables reads it there. Still open: the message by which the Product Team registers it (the row is drawn to the books, for `pt-finance`).
+1. *Settled (conflict 6):* the team registers its agreed budget once in Accounting & financial reporting; Payables reads it there, from the row "Product Teams to Accounting & financial reporting: the team's agreed budget, registered". Before a team has registered one, its report goes out with the spend only and states that no agreed budget is registered (capability contract guarantee 9; Proposal resting on Finance & Investor Relations 1 and conflict 6); `mgmt.undecided.team-budget-not-available-for-spend-report` is retired with no replacement (second confirmation cycle, Q-047, 10 December 2026).
 2. Whether supplier spend is part of the report: the row says "expense and company-card spend"; the graph description of the capability adds supplier spend.
 3. The schedule and the period of the report.
 4. Whether the report shows which person claimed or spent. If it does, Data Management & Security (Business Support) must review the personal-data cells.

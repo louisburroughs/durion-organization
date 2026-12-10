@@ -18,11 +18,13 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Work-to-commitment matching: capability contract
 
-Promises a Business Support Team member that no planned work is recorded as matched to the member unless the member has accepted it within the plan the team agreed, that matching reads only facts about the member's commitments, never the TMLU's content, and promises the team that work no commitment covers is shown, not hidden, and that matching changes no commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Business Support Team member that no planned work is recorded as matched to the member unless the member has accepted it within the plan the team agreed, that matching reads only facts about the member's commitments, never the TMLU's content, and promises the team that work no commitment covers is shown, not hidden, and that matching changes no commitment. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 6 (stage 5 before the needs stage was inserted; open register 2, bss2-001). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -52,7 +54,7 @@ Promises a Business Support Team member that no planned work is recorded as matc
 3. Planned work that no member's recorded commitments cover is shown as unmatched to the Business Support work coordinator ("Work that no member's commitments cover is shown as unmatched and changes no commitment").
 4. Matching changes no TMLU commitment and states no staffing need (same scenario; domain map, Responsibilities & TMLUs and Membership & hiring rows).
 5. Matching keeps no TMLU record and passes no content of a TMLU on: its outputs name work and members, never a commitment's content (`bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`, points 1 and 4, the latter *Proposed* there; "A proposed match reads commitment facts only").
-6. Matching, and an AI agent proposing a match, reads only facts about members' commitments (capacity, availability), never the content of a TMLU ("A proposed match reads commitment facts only"; steward survey, Team Management 8).
+6. Matching, and an AI agent proposing a match, reads only facts about members' commitments (capacity, availability), never the content of a TMLU ("A proposed match reads commitment facts only"; steward survey, Team Management 8). An AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 7. Evidence of delivered work goes to the Business Support TMLU record keeper, in Responsibilities & TMLUs (steward survey, Team Management 8; no scenario).
 
 ## Error behaviour
@@ -80,8 +82,8 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/tmlu-record-keeping` | Precondition 2: the member's commitments are recorded in the team's own TMLU records only because record keeping recorded them (its contract, guarantee 1; graph, "source of members' commitments"; stage 4 before stage 5) |
-| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/team-work-planning` | Precondition 1: the work to be matched is set out only because planning set it out (`bss:journey/team-work-planning-cycle`, stage 2 before stage 3). In the onboarding journey both are in stage 5; work is planned and the plan agreed first, then matched (steward survey, Team Management 8) |
+| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/tmlu-record-keeping` | Precondition 2: the member's commitments are recorded in the team's own TMLU records only because record keeping recorded them (its contract, guarantee 1; graph, "source of members' commitments"; stage 5 before stage 6) |
+| `bss:capability/work-to-commitment-matching` | requires | `bss:capability/team-work-planning` | Precondition 1: the work to be matched is set out only because planning set it out (`bss:journey/team-work-planning-cycle`, stage 2 before stage 3). In the onboarding journey both are in stage 6; work is planned and the plan agreed first, then matched (steward survey, Team Management 8) |
 
 No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-allocation`: matching reads recorded commitments, not the negotiation or the allocation.
 
@@ -96,7 +98,7 @@ No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-a
 
 ## Open questions
 
-1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Whether Data Management & Security has agreed, as the survey's recommendation required, is not recorded.
+1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Data Management & Security's agreement is recorded as Business Support's decision: the AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060). Which facts beyond capacity and availability count stays open (policy content, bss2-059).
 2. Settled; no longer open: no approval by the work coordinator; a match stands on the member's acceptance (steward survey, Team Management 8).
 3. What happens when a member does not accept the work assigned.
 4. What follows for unmatched work: replanning, a TMLU review, a staffing need or outside help.

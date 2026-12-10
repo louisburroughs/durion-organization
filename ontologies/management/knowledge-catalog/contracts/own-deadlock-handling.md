@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-037)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Own-deadlock handling: capability contract
@@ -32,7 +34,7 @@ Promises the Management Team's members, and whoever waits on one of the team's o
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The matter without consensus | A question before the Management Team for its own collective decision, on which it has not reached consensus | Consensus decisions & escalation (Consensus decision-making) | depends on the matter; yes for a selection (the candidates), held in Membership & hiring | always |
-| That the team has not reached consensus | That consensus was sought and not reached. Open: when that counts as a deadlock | Consensus decisions & escalation; Management Team consensus facilitator | yes (that members disagree); held in Consensus decisions & escalation | always |
+| That the team has not reached consensus | That consensus was sought by direct discussion and not reached; it is then a deadlock to take to coaching (guarantee 16) | Consensus decisions & escalation; Management Team consensus facilitator | yes (that members disagree); held in Consensus decisions & escalation | always |
 | The outcome of coaching | That the team reached consensus after coaching, or that coaching has not resolved the matter. Never the content of coaching | The Management Team's members; Consensus facilitation & escalation support, Business Support Team (context-map row "Coaching through the Management Team's own deadlocks") | no | before a referral |
 | The steps already taken | Which steps were taken before the referral (the process history) | Consensus facilitation & escalation support, Business Support Team. Open: the row does not name this fact | no | at the referral |
 | The CEO's or the CTO's decision | What was answered on the deadlock | Chief executive officer (strategy and product direction), Chief technology officer (technical matters), both (reserved matters); on people and hiring, finance and sales, direction from either (Decisions from review, 7 December 2026). Open: which subject a matter falls under | depends on the matter | when the matter was referred |
@@ -68,6 +70,7 @@ Promises the Management Team's members, and whoever waits on one of the team's o
 13. A matter is classified by the recorded subjects (open register mgmt-085, 9 December 2026): technical matters are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals (CTO settles); strategy and product direction (CEO settles); people and hiring (direction only); the reserved debt, equity and sale of the company (both, no tie-breaker); finance and sales, including a team's pricing or contract above the limit (direction only). Governance keeps the classification on the executive decision list and the board approves a change to it.
 14. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only, and is never settled by a tie-break inside the team.
 15. A reserved matter on which the CEO and the CTO do not agree is not settled, and nothing breaks the tie ("Both executives disagree on a reserved matter"; open register mgmt-037).
+16. Direct discussion and the team's attempt at consensus come first, then Business Support's coaching; once coaching has failed, any member may refer the matter, and no other test of a "persistent" deadlock applies (steward survey decision, Strategy & Governance 7, applied to the Management Team's own route; second open register, Confirmation 16). A matter on Governance's executive decision list, or a reserved matter, is referred as the list says and is not escalated (same decision; Team Management 13).
 
 It promises nothing about how the outcome is recorded (Team decision recording, open question 1), or about what follows when the team still cannot reach consensus after direction (open question 6).
 
@@ -76,14 +79,13 @@ It promises nothing about how the outcome is recorded (Team decision recording, 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A deadlock is raised on a matter the team has not yet tried to decide by consensus | `mgmt.not-ready.consensus-not-yet-sought` | Nothing is taken to coaching or referred | Bring the matter to the team's consensus decision first |
-| A failed consensus may or may not count as a deadlock | `mgmt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stops and raises the open question |
 | A referral to the CEO or the CTO is asked for and the matter has not been taken to Business Support for coaching | `mgmt.not-ready.deadlock-not-yet-coached` | Nothing is referred | Take the matter to Business Support for coaching first |
-| A referral is asked for and nothing says whether coaching has resolved the matter | `mgmt.not-ready.coaching-outcome-not-known` | Nothing is referred | Establish the outcome of the coaching with the team. Open: who judges it |
+| A referral is asked for and nothing says whether coaching has resolved the matter | `mgmt.not-ready.coaching-outcome-not-known` | Nothing is referred | Establish the outcome of the coaching with the team; once coaching has failed, any member may refer (guarantee 16) |
 | A referral would carry content of the coaching | `mgmt.not-permitted.coaching-content-in-referral` | Nothing is referred | Refer with the steps already taken only |
 | The matter is a deadlock another team escalated | `mgmt.not-permitted.deadlock-not-the-teams-own` | Nothing is handled here | Take it to Escalated deadlock resolution, in Governance |
 | A matter is to be referred and it is not set whether it is weighty enough for the CEO or the CTO to decide (narrowed, mgmt-038: the subject is set, guarantees 13 and 14; a matter that fits no subject or two is direction only and does not raise this code) | `mgmt.undecided.deadlock-decider-not-set` | Open: nothing says whether the matter is weighty enough | Stops and raises the open question (Management domain map, open question 6) |
 | On the team's own matter, the CEO or the CTO who would decide is among the members who disagree, or has a personal stake in the matter | `mgmt.undecided.deadlock-decider-party-to-matter` | Open. On an escalated matter the executive who is party steps aside for the other (guarantee 12) | Stops and raises the open question; a personal stake is Decision conflict handling's |
-| A matter returned as direction (people and hiring, finance or sales) and the team still cannot reach consensus | `mgmt.undecided.no-consensus-after-direction` | The matter is not settled; for a hiring decision no vacancy is opened and no candidate is selected (guarantees 6 and 10) | Stops and raises the open question (common consensus contract, open question 12) |
+| A matter returned as direction (people and hiring, finance or sales) and the team still cannot reach consensus | `mgmt.undecided.no-consensus-after-direction` | The matter is not settled; for a hiring decision no vacancy is opened and no candidate is selected (guarantees 6 and 10) | For a hiring decision, stops and raises the open question (common consensus contract, open question 12). For any other matter, takes it to the board, whose answer binds the team (D-02, 10 December 2026; C-02) |
 | A reserved matter has been answered by only one of the CEO and the CTO, or they do not agree | `mgmt.undecided.reserved-matter-executives-disagree` (new; defined in errors.md by the Management steward) | The matter is not settled (guarantees 11 and 15) | Stops and raises the open question (open question 6) |
 | Business Support cannot coach the team (for example no coach is free) | Open: no code is defined in a Business Support contract for the Management Team's deadlocks | Open | Open |
 
@@ -116,10 +118,10 @@ No edge to Decision conflict handling: it is in stage 5 here and in the same sta
 ## Open questions
 
 1. *Partly settled (open register mgmt-085, 9 December 2026):* which matters fall under which subject (guarantees 13 and 14). Which count as weighty enough is not set (Management domain map, open question 6).
-2. When a failed consensus counts as a deadlock, and who judges that coaching has not resolved it.
+2. *Settled (steward survey decision, Strategy & Governance 7; second open register, Confirmation 16):* a failed consensus after direct discussion is taken to coaching, and once coaching has failed any member may refer the matter (guarantee 16); `mgmt.undecided.persistent-deadlock-criteria` is no longer raised here.
 3. *Settled (Decisions from review, 7 December 2026; steward survey Team Management 2):* guarantees 9 to 11.
 4. No cross-domain contract carries the coaching row, the row does not name the steps already taken as a fact that comes back, and no row carries the referral or Governance's operating rules. The tool design has no event.
 5. *Settled (steward survey decision, Strategy & Governance 6):* the Management Team resolves another team's escalated deadlock by its own consensus, and this route applies when that fails (guarantees 7 and 12). Which role tells the escalating team that the matter has stalled is Governance's.
-6. A deadlock on the team's own matter that the decider is party to (on an escalated matter, guarantee 12); a team that still cannot reach consensus after direction. (A reserved matter on which the CEO and the CTO do not agree now has a code, guarantee 15.)
+6. A deadlock on the team's own matter that the decider is party to (on an escalated matter, guarantee 12); a team that still cannot reach consensus after direction: settled on 10 December 2026 (The Board, D-02): the matter goes to the board, whose answer binds the team (C-02), except on a hiring decision, where the board's answer is direction only and the team must still reach consensus (C-32); the guarantees above are not yet reworded for it. (A reserved matter on which the CEO and the CTO do not agree now has a code, guarantee 15.)
 7. Guarantee 8 rests on a candidate mode.
 8. Whether any law or corporate document bears on a deadlock among those who run the corporation (United States: Delaware; Canada would differ) is not in the RAG.

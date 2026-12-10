@@ -81,6 +81,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: always
+        note: "The plan service level confirmation (open register 2 pt2-032): the drafted plan and, per service level, the level, whether SRE confirms it can be met, its basis (measured reliability with the period, or the team's recorded target), approved or declined by the Site reliability engineer, and the date; reached through the requires edge, no new row."
       - fact: "The team's agreement"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -143,4 +144,4 @@ operations:
 
 open_questions:
   - "No event is defined: the plans pass to Sales & customer contracts inside one domain."
-  - "SRE confirms that a service level can be kept (steward survey, Go-to-Market 6); the confirmation is SRE's act, so no operation here gives it, and no event carries it until a context-map row exists."
+  - "SRE confirms that a service level can be kept (steward survey, Go-to-Market 6); the confirmation is SRE's act, so no operation here gives it; it reaches Pricing & subscriptions through the requires edge with no context-map row (open register pt-052; open register 2 pt2-032), so no event carries it."

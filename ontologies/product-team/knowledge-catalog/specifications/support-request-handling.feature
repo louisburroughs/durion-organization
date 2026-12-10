@@ -13,9 +13,10 @@
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4, 5 and 6;
 #            Product Ontology 13); ontologies/business-support/domain-models/decisions-steward-survey.md
-#            (Data Management & Security 5 and 7)
+#            (Data Management & Security 5 and 7); ontologies/management/domain-models/reviews/open-register-2/
+#            confirm-apply/BOARD-ANSWERS.md (C-24)
 # Not covered, because undecided: the content of the limits a team's support service design sets; routing of
-# requests about an individual's personal data; what is kept about a request; adapting an approved emergency message.
+# requests about an individual's personal data; what is kept about a request.
 # See Open questions in capabilities/support-request-handling.md.
 Feature: Support request handling
 
@@ -38,12 +39,14 @@ Feature: Support request handling
     Then it does not decide whether Durion notifies anyone of a breach
     And it gives no breach notice to the customer, which reaches customers through Customer success & accounts
 
-  Scenario: In a declared emergency the team delivers the approved outside message to its own customers
+  # The Board's answer C-24 (second confirmation cycle, 10 December 2026; open register 2, Q-141):
+  # Incident intake and reporting alone delivers the approved emergency message.
+  Scenario: In a declared emergency the approved outside message is not delivered through support request handling
     Given the Management Team has declared an emergency
     And Brand & corporate communications has approved the outside message for the team's customers
-    When the message reaches Customer support
-    Then the team delivers the approved message to its own customers
-    And it delivers no other message to them as the emergency message
+    When a support request is handled during the emergency
+    Then support request handling delivers no message as the emergency message
+    And the approved message reaches the team's customers through Incident intake and reporting
 
   Scenario: Questions and complaints from support requests reach Customer feedback & discovery
     Given support requests have raised questions and complaints

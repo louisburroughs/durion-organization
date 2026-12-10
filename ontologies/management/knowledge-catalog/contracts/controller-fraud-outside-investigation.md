@@ -20,17 +20,25 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (4, 5, 20)
 ---
 
-# Outside investigation of fraud implicating the Financial controller: capability contract
+# Outside investigation of fraud implicating someone in Accounting & financial reporting: capability contract
 
-Promises the corporation that a suspicion of fraud that implicates the Financial controller is not investigated in Accounting & financial reporting but under Compliance by an outside investigator the Compliance officer instructs; that the Financial controller takes no part in it; and that the findings are recorded by a person and handed to those who must act, without the investigation deciding a conduct outcome, pursuing a claim, changing the controls or booking the loss. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that a suspicion of fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, is not investigated in Accounting & financial reporting but under Compliance by an outside investigator the Compliance officer instructs, once a legal hold covering the records has been requested; that the person implicated takes no part in it; and that the findings are recorded by a person and each reader receives only what it must act on, without the investigation deciding a conduct outcome, pursuing a claim, changing the controls or booking the loss. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A suspicion implicating the Financial controller | That a fraud alert or a report of suspected fraud implicates the Financial controller, by name | Accounting & financial reporting, by named hand-over (Finance & Investor Relations 9); or anyone who reports (journey trigger). Open: how a report arrives | yes | always |
+| A suspicion implicating someone in Accounting & financial reporting | That a fraud alert or a report of suspected fraud implicates the Financial controller or anyone else in Accounting & financial reporting, by name | Accounting & financial reporting, by named hand-over (Finance & Investor Relations 9; context-map row 117); or anyone who reports (journey trigger). Open: how a report arrives | yes | always |
+| The legal hold request | That Compliance has requested a legal hold covering the records, through `bss:capability/legal-hold-handling` (second open register, mgmt2-034); Compliance holds the hold notice (confirmations of 10 December 2026, point 5) | Compliance (Compliance officer), at stage 3 of `mgmt:journey/suspected-financial-fraud` | no | before the investigator is instructed |
 | The decision to instruct an outside investigator | That the Compliance officer has decided an investigator is needed and which | Compliance officer | no | before the investigator is instructed |
 | The engagement of the investigator | That the investigator is engaged as a corporate purchase | Procurement (Corporate purchasing) | no | before the investigator is instructed |
 | The outside investigator's findings | The facts established and the loss | Outside investigator (external party, through Compliance's anti-corruption layer) | yes, flagged | always, to record findings |
@@ -43,25 +51,37 @@ Promises the corporation that a suspicion of fraud that implicates the Financial
 | The request for engagement | That an outside investigator is needed, as a corporate purchase | Procurement (Corporate purchasing) | no |
 | The instruction to the outside investigator | What is to be investigated and what is asked of the investigator | Outside investigator (external party, through the anti-corruption layer) | yes, flagged |
 | The investigation record | That a suspicion was taken up, who was instructed and where the investigation stands | Compliance (held in Compliance) | yes, flagged |
-| The findings | The facts and the loss as the investigator established them, as the Compliance officer recorded them | Compliance officer; to Employment & separation (for any conduct outcome), Disputes & claims (where the loss becomes a claim) and Enterprise risk (the loss). Open: no context-map row for the delivery to Employment & separation | yes, flagged |
+| Notice that an investigation is open | That an investigation of someone in Accounting & financial reporting is open, whoever is investigated, for the board through `mgmt:capability/board-reporting` (mgmt2-031; confirmations of 10 December 2026, point 20) | Governance | no |
+| What to preserve | Only which records Accounting & financial reporting must preserve under the legal hold; never the hold notice itself, and never who is implicated (confirmations of 10 December 2026, point 5) | Accounting & financial reporting | no |
+| The findings | The facts and the loss as the investigator established them, as the Compliance officer recorded them | Compliance officer | yes, flagged |
+| The findings that concern an employee | The findings, for any conduct outcome | Employment & separation, over the row "Compliance -> Employment & separation" (mgmt2-022) | yes, flagged |
+| What a claim needs | The findings a claim or an insurance claim rests on | Disputes & claims (same domain) | yes, flagged |
+| The loss and the risk entry | The established loss, for the risk register | Enterprise risk (same domain) | no |
+| The loss amount and the control failures | Only the established loss amount and the control failures it must correct, for stage 6; never the findings in full (mgmt2-031) | Accounting & financial reporting | no |
+| The result for the board | When the investigation closes: the established loss and the control failures found (mgmt2-031) | Governance, for the board through `mgmt:capability/board-reporting` | no |
 
 ## Preconditions
 
-1. A suspicion of financial fraud implicates the Financial controller and has been handed to Compliance by name ("A suspicion that implicates the Financial controller is investigated under Compliance by an outside investigator", Given; Finance & Investor Relations 9).
+1. A suspicion of financial fraud implicates the Financial controller or anyone else in Accounting & financial reporting and has been handed to Compliance by name ("A suspicion that implicates someone in Accounting & financial reporting is investigated under Compliance by an outside investigator", Given; Finance & Investor Relations 9; mgmt2-032).
 2. For the instruction to the investigator: the engagement is in place as a corporate purchase ("The outside investigator is engaged through Corporate purchasing", Then).
-3. For recording findings: the outside investigator has delivered its findings ("Findings are recorded by a person and handed to those who must act", Given).
+3. For recording findings: the outside investigator has delivered its findings ("Findings are recorded by a person and each reader receives only what it must act on", Given).
 4. For reading: an investigation exists for what is asked about.
+5. For the instruction to the investigator: a legal hold covering the records has been requested ("Records are preserved by a legal hold before the investigator is instructed", Given; mgmt2-034).
 
 ## Guarantees
 
-1. The suspicion is not investigated in Accounting & financial reporting, and the Financial controller takes no part in the investigation or in any stage of the branch ("A suspicion that implicates the Financial controller is investigated under Compliance by an outside investigator"; open register, mgmt-065).
+1. The suspicion is not investigated in Accounting & financial reporting, and the person implicated takes no part in the investigation or in any stage of the branch ("A suspicion that implicates someone in Accounting & financial reporting is investigated under Compliance by an outside investigator"; open register, mgmt-065; mgmt2-032).
 2. The Compliance officer instructs the outside investigator, and the investigator is instructed only once the engagement is in place through Corporate purchasing ("The outside investigator is engaged through Corporate purchasing").
 3. The Compliance officer holds the stages the Financial controller holds in any other case ("The Compliance officer takes the stages the Financial controller would hold").
-4. The findings are recorded by a person, and are handed on only after they are recorded ("Findings are recorded by a person and handed to those who must act").
-5. No outcome about the Financial controller's employment is decided in the investigation, and no claim is taken in or pursued in it ("The investigation decides no conduct outcome and pursues no claim"; policy `disputes-and-claims-handled-in-disputes-claims`, points 1 and 3).
+4. The findings are recorded by a person, and are handed on only after they are recorded ("Findings are recorded by a person and each reader receives only what it must act on").
+5. No outcome about the employment of the person implicated is decided in the investigation, and no claim is taken in or pursued in it ("The investigation decides no conduct outcome and pursues no claim"; policy `disputes-and-claims-handled-in-disputes-claims`, points 1 and 3).
 6. The investigation leaves the fraud-prevention strategy and the controls unchanged and books nothing (policy `fraud-controls-operated-in-finance-under-compliance-strategy`, point 2).
 7. No AI agent instructs the investigator, records the findings or decides what follows (graph mode, human-only; "No AI agent instructs the investigator or records the findings").
-8. No hand-over to another domain is made over an assumed link: where no agreed link carries the findings, they stay with the Compliance officer and the open question is raised.
+8. No hand-over to another domain is made over an assumed link: the findings cross domains only over agreed rows, one for each reader (Employment & separation, mgmt2-022; Accounting & financial reporting and Governance, mgmt2-031; Disputes & claims and Enterprise risk inside Risk & Compliance; confirmations of 10 December 2026, point 20, which has the rows drawn); where no agreed row carries a message, it stays with the Compliance officer and the open question is raised.
+9. Each reader receives only what it must act on: Accounting & financial reporting never receives the findings in full, only the established loss amount and the control failures it must correct; Governance is told whenever someone in Accounting & financial reporting is investigated, that the investigation is open, and receives the result for the board, and acts on none of the findings ("Findings are recorded by a person and each reader receives only what it must act on", "Accounting & financial reporting never receives the findings in full", "Governance is told that an investigation of someone in Accounting & financial reporting is open"; mgmt2-031; confirmations of 10 December 2026, point 20).
+10. The investigator is instructed only once a legal hold covering the records has been requested through `bss:capability/legal-hold-handling`; the capability keeps no preservation rule of its own ("Records are preserved by a legal hold before the investigator is instructed"; mgmt2-034).
+11. The outside investigation stays apart from Human Resources' investigation: Human Resources does not re-investigate the same facts or instruct or join the investigator, and the investigator decides nothing about employment ("The outside investigation stays apart from Human Resources' investigation"; mgmt2-033).
+12. Compliance holds the hold notice for the records the investigation needs; Accounting & financial reporting is told only what to preserve, since someone there may be implicated, and never receives the notice or learns from it who is implicated ("Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve"; confirmations of 10 December 2026, point 5).
 
 ## Error behaviour
 
@@ -69,39 +89,44 @@ New codes are listed in the open register apply notes (Error codes needed).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An investigation of the Financial controller is begun in Accounting & financial reporting | `mgmt.not-permitted.controller-fraud-investigated-in-finance` (new) | Nothing is investigated there (guarantee 1) | Hands the suspicion to Compliance by name |
-| The investigator is to be instructed and no engagement is in place | `mgmt.not-ready.outside-investigator-not-engaged` (new) | Nobody is instructed (guarantee 2) | Has the engagement made through Corporate purchasing |
-| The investigator does not deliver | `mgmt.provider-unavailable.outside-investigator-not-delivering` (new) | The investigation stays open; nothing is concluded | Asks the investigator again; replacement is open |
+| An investigation of fraud implicating someone in Accounting & financial reporting is begun there | `mgmt.not-permitted.controller-fraud-investigated-in-finance` (existing; meaning widened, see apply notes) | Nothing is investigated there (guarantee 1) | Hands the suspicion to Compliance by name |
+| The investigator is to be instructed and no engagement is in place | `mgmt.not-ready.outside-investigator-not-engaged` (existing) | Nobody is instructed (guarantee 2) | Has the engagement made through Corporate purchasing |
+| The investigator is to be instructed and no legal hold covering the records has been requested | `mgmt.not-ready.fraud-legal-hold-not-requested` (new, second open register apply notes) | Nobody is instructed (guarantee 10) | Requests the legal hold through `bss:capability/legal-hold-handling` |
+| The investigator does not deliver | `mgmt.provider-unavailable.outside-investigator-not-delivering` (existing) | The investigation stays open; nothing is concluded | Asks the investigator again; replacement is open |
 | Findings are handed on before they are recorded | `mgmt.not-ready.fraud-findings-not-established` (existing) | Nothing is handed over (guarantee 4) | Records the findings first |
-| Findings are to reach Employment & separation and no agreed link carries them | `mgmt.undecided.fraud-findings-handover-not-agreed` (existing) | The findings stay with the Compliance officer (guarantee 8) | Stops and raises the open question |
+| The full findings are asked for by, or are to go to, a reader that may receive only part of them | `mgmt.not-permitted.fraud-findings-beyond-what-reader-acts-on` (new, second open register apply notes) | Nothing beyond what that reader acts on is given (guarantee 9) | Asks only for what it must act on |
+| The hold notice, or more than what to preserve, is asked for by or is to go to Accounting & financial reporting | `mgmt.not-permitted.fraud-hold-notice-outside-compliance` (new, confirmations of 10 December 2026, point 5) | Compliance keeps the hold notice; Accounting & financial reporting is told only what to preserve (guarantee 12) | Preserves what it was told to preserve |
 | It is asked whether the facts are reported to an authority | `mgmt.undecided.fraud-report-to-authorities` (existing) | Nothing is reported by this capability | Stops and raises the open question |
-| Records are to be preserved | `mgmt.undecided.fraud-records-preservation-route` (existing) | No hold is requested over an assumed route | Stops and raises the open question |
-| The investigation is asked for and does not exist | `mgmt.not-found.controller-fraud-investigation-not-found` (new) | Nothing is returned | Checks which investigation is meant |
+| The investigation is asked for and does not exist | `mgmt.not-found.controller-fraud-investigation-not-found` (existing) | Nothing is returned | Checks which investigation is meant |
+
+`mgmt.undecided.fraud-findings-handover-not-agreed` and `mgmt.undecided.fraud-records-preservation-route` are no longer raised here: the row to Employment & separation is decided (mgmt2-022) and preservation is by the legal hold route (mgmt2-034).
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy`: guarantee 6 (point 2).
 - `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims`: guarantee 5 (points 1 and 3).
-- Guarantee 1 rests on the decision of 7 December 2026 and the open register decision mgmt-065; guarantee 7 rests on the graph's candidate mode, not on a catalog rule.
+- Guarantee 1 rests on the decision of 7 December 2026, the open register decision mgmt-065 and the second open register mgmt2-032; guarantees 8 to 11 rest on the second open register (mgmt2-022, mgmt2-031, mgmt2-034, mgmt2-033), and guarantees 8, 9 and 12 also on The Board's confirmations of 10 December 2026 (points 20 and 5); guarantee 7 rests on the graph's candidate mode, not on a catalog rule.
 
 ## Related capabilities
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Outside investigation of fraud implicating the Financial controller | relates_to | Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`) | In the branch for the Financial controller it replaces that capability at stage 4 of `mgmt:journey/suspected-financial-fraud`; no ordering edge is claimed |
-| Outside investigation of fraud implicating the Financial controller | requires | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | The investigator is engaged as a corporate purchase before it is instructed (guarantee 2) |
+| Outside investigation of fraud implicating someone in Accounting & financial reporting | relates_to | Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`) | On the branch `controller-implicated` it replaces that capability at stages 4 and 5 of `mgmt:journey/suspected-financial-fraud` (mgmt-065; mgmt2-097); no ordering edge is claimed |
+| Outside investigation of fraud implicating someone in Accounting & financial reporting | requires | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | The investigator is engaged as a corporate purchase before it is instructed (guarantee 2) |
+| Outside investigation of fraud implicating someone in Accounting & financial reporting | requires | Legal hold handling (`bss:capability/legal-hold-handling`) | A legal hold covering the records is requested before the investigator is instructed (precondition 5, guarantee 10; mgmt2-034) |
 
 ## Links
 
 - Capability entry: [`../capabilities/controller-fraud-outside-investigation.md`](../capabilities/controller-fraud-outside-investigation.md)
 - Specification: [`../specifications/controller-fraud-outside-investigation.feature`](../specifications/controller-fraud-outside-investigation.feature)
-- Decisions: steward survey Risk & Compliance 15 and Finance & Investor Relations 9; open register mgmt-065.
-- Cross-domain contracts it relies on: none written. The outside investigator is an external party; the hand-over from Accounting & financial reporting and the delivery to Employment & separation have no context-map row.
+- Decisions: steward survey Risk & Compliance 15 and Finance & Investor Relations 9; open register mgmt-065; second open register mgmt2-008, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097; The Board's confirmations of 10 December 2026, points 4, 5 and 20.
+- Cross-domain contracts it relies on: none written. The outside investigator is an external party. The rows it uses: Accounting & financial reporting to Compliance (named hand-over); Compliance to Employment & separation (mgmt2-022); Compliance to Accounting & financial reporting (the loss amount and control failures, and what to preserve) and Compliance to Governance (notice and result), drawn under confirmation 20; Disputes & claims and Enterprise risk are inside Risk & Compliance.
 
 ## Open questions
 
-1. What qualifies an outside investigator and how Compliance chooses one (entry, open question 1).
-2. Who besides the Compliance officer reads the findings (entry, open question 2).
-3. Whether the route applies to others in Accounting & financial reporting (entry, open question 3).
-4. Reporting to an authority, preserving records and joining HR's investigation (entry, open question 4).
-5. The context-map rows for the named hand-over and the delivery to Employment & separation (entry, open question 5).
+1. What qualifies an outside investigator and how Compliance chooses one (policy content, second open register mgmt2-030).
+2. *Decided (mgmt2-031):* the readers and what each receives (guarantee 9). Who reads in each subdomain is a role question.
+3. *Decided (mgmt2-032):* the route applies to anyone in Accounting & financial reporting.
+4. Reporting to an authority (needs evidence, mgmt2-035). *Decided:* preserving records by the legal hold route (mgmt2-034); apart from HR's investigation (mgmt2-033).
+5. *Decided (mgmt2-022):* the row Compliance to Employment & separation; row 117 carries the named hand-over.
+6. *Decided (confirmations of 10 December 2026, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve (guarantee 12). The request travels on the existing row between Compliance and the Business Support Team ("Legal hold requests ..."); how `bss:capability/legal-hold-handling` keeps the notice with Compliance and tells Accounting & financial reporting only what to preserve is for `bss-data-management-security` (needs agreement from `bss-data-management-security`). The restricted-repository Proposal of `bss-data-management-security` is not adopted (entry, Personal data).

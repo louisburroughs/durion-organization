@@ -7,9 +7,10 @@
 #          Assessing the ontology practice across products; Revising the product-ontology guidelines, trigger),
 #          ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose; Decisions from review on standards)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
-# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9:
+#          coverage states domain coverage and guide 6 completeness); open-register-2 CONFIRMATIONS.md (point 16)
 # "Practice assessment" is a proposed name.
-# Not covered, because undecided: what coverage means and which quality criteria apply; what a method lesson may hold; how inputs and findings cross to
+# Not covered, because undecided: which quality criteria apply; what a method lesson may hold; how inputs and findings cross to
 # other Technical Team domains. See Open questions in capabilities/ontology-practice-assessment.md.
 Feature: Ontology practice assessment
 

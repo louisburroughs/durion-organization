@@ -88,7 +88,7 @@ No catalog rule says how a shortfall is fixed or by when.
 ## Open questions
 
 1. Which domain operates each required control, and which role agrees a fix for it (Management glossary, "Required control": not decided). Until then no fix can be agreed with a known counterpart.
-2. *Decided 7 December 2026 (steward survey Risk & Compliance 8):* a fix that meets a legal obligation binds (a legal obligation is among the constraints a team accepts as it is, so this is not a routine approval gate); any other disagreement goes to Governance. No context-map row yet carries the disagreement to Governance.
+2. *Decided 7 December 2026 (steward survey Risk & Compliance 8):* a fix that meets a legal obligation binds (a legal obligation is among the constraints a team accepts as it is, so this is not a routine approval gate); any other disagreement goes to Governance, over the Management context-map row Compliance to Governance, raising `mgmt.declined.remediation-disagreement-to-governance` (carried through 10 December 2026, The Board's confirmations, point 16).
 3. Whether a fix has a time limit, and what follows when it is late or not made.
 4. *Decided 7 December 2026 (steward survey Risk & Compliance 8):* the same shortfall stays open under a revised fix.
 5. How a fix that requires a change to a working standard reaches Standards. The context map's only row from Compliance to Standards carries "Regulatory requirements". Needs agreement from `mgmt-shared-operations`.

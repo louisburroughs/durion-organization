@@ -47,15 +47,15 @@ Settled by a recorded source:
 - **The firm's own terms are translated at the edge** and never become Business Support's model (context map, section 3).
 - **A person holding the role instructs the firm.** Selecting, briefing, instructing and translating are a Durion role's work, with AI help (graph, mode reason; candidate).
 - **Outside counsel never stands in for the Business Support roles** (Legal 17). In a capacity shortfall it may take more of the work; instruction and approval stay with a Business Support role, and cover for that role is the team's own capacity planning.
-- **One counsel relationship** (People Enablement 17). Outside counsel gives the legal answer to every request; a Business Support role instructs it and approves only the fit to Durion's terms. Needs agreement from `mgmt-risk-compliance` for the single relationship.
+- **One counsel relationship** (People Enablement 17). Outside counsel gives the legal answer to every request; a Business Support role instructs it and approves only the fit to Durion's terms. The one relationship is Business Support's advisory one; disputes and inquiries keep their own route (Risk & Compliance 14), and a matter that becomes a claim passes to Disputes & claims (`mgmt-risk-compliance`'s reading, Q-105, second confirmation cycle).
 - **In a capacity shortfall the remedy is the team's choice**, made by consensus before this capability is used (`bss:journey/capacity-shortfall-response`, stage 3, "Choice of remedy": Consensus decision-making, Team capacity planning).
 - **Buying from outside is allowed within limits**, and the limits are the Management Team's (domain map, Scope decisions, "Buying services from outside"; Decisions from review, "Who sets the limits ...?"). The limits have no values.
-- **In a capacity shortfall Business Support buys** (Service Management 1): from its own team budget (Team budget & profit-share allocation), within its limits, through a purchase stage (sourcing advice, contract, signature routing) before the engagement.
+- **Business Support buys, in or out of a capacity shortfall** (Service Management 1; Q-105, second confirmation cycle, 10 December 2026): outside counsel for its own legal work (advice, drafting and IP work) is bought from its own team budget (Team budget & profit-share allocation), against the published outside-buying limit, through a purchase stage (sourcing advice on request, contract, signature routing) before the engagement. Procurement Advisory gives sourcing options advice, quote comparison and vendor selection guidance on request; it buys nothing and confirms no spend. Which role buys is role question bss-014.
 - **A firm that does not deliver in a shortfall** returns the matter to the choice of remedy, stage 3 of the capacity journey (Service Management 2).
 
 Not settled; each is an open question:
 
-- Who buys outside legal services and from which budget outside a capacity shortfall (journey gap, `bss:journey/outside-counsel-engagement`, stage 2).
+- Which role buys (role question bss-014).
 - The fee is above the outside-buying limit.
 - The firm cannot deliver, or delivers late, outside a capacity shortfall.
 - The brief would carry something that identifies a person.
@@ -87,7 +87,7 @@ The RAG holds no source on the engagement of lawyers, on who may give legal advi
 ## Open questions
 
 1. *Closed by Legal 17:* outside counsel may take more of the work but never stands in for the Business Support roles that instruct it and approve its work; cover for those roles is the team's own capacity planning (`bss:capability/team-capacity-planning`).
-2. *Closed for a capacity shortfall by Service Management 1 (Business Support buys from its own team budget, within its limits, through a purchase stage).* Elsewhere: who buys outside legal services, Business Support's own budget, the requesting team, or the Management Team's Procurement (journey gap, `bss:journey/outside-counsel-engagement`, stage 2). With it: who signs the engagement with the firm, and against which delegated limit it is tested.
+2. *Closed by Service Management 1 and Q-105 (second confirmation cycle, 10 December 2026):* Business Support buys outside counsel for its own legal work from its own team budget, against the published outside-buying limit, in or out of a capacity shortfall; signature routing decides who signs the engagement (Legal 1). `bss.undecided.outside-counsel-buying-and-budget` is retired. The stage 2 gap of `bss:journey/outside-counsel-engagement` can be reworded to the role question bss-014 (which role buys).
 3. No context-map row links a Team Management subdomain to the Legal domain; the context map says four of the five Team Management subdomains have no recorded links. How the chosen remedy reaches this capability is not recorded.
 4. *Partly closed by People Enablement 17:* there is one counsel relationship, which gives the legal answer to every request. Whether that makes the external law firm and the third-party expert service one party, and this capability the one that puts the service in place, is for the policy's open question 1; the single relationship needs agreement from `mgmt-risk-compliance`, whose Disputes & claims instructs dispute counsel.
 5. No catalog entry in Business Support states the disputes-and-litigation decision as a rule; a rule on who instructs dispute counsel would be the Management Team's to write.

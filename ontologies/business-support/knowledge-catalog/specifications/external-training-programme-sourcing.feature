@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/external-training-programme-sourcing
 # Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7 and 9)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7 and 9; Data Management & Security 12), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-101)
 Feature: External training programme sourcing
   Programmes and materials from outside training providers are searched for,
   judged for fit and adapted to Durion's practices. The training gap is
@@ -44,7 +44,15 @@ Feature: External training programme sourcing
 
   Scenario: The people-practice trainer decides adoption and buys within the agreed budget
     Given the people-practice trainer has judged that a training provider's programme fits the gap
+    And the provider's security and privacy checks have passed
     When the programme is to be adopted
-    Then the trainer's judgment is the decision to adopt, with no consensus of the Business Support Team per programme
-    And the programme is bought from the Business Support Team's agreed budget within the Management Team's limits
+    Then the trainer's judgment names the provider whose programme is adopted, with no consensus of the Business Support Team per programme
+    And the adoption is made when the trainer buys the programme from the Business Support Team's agreed budget within the Management Team's limits
     And the Management Team's Payables pays the provider
+
+  Scenario: A judgment of fit names the provider to check, not yet an adoption
+    Given the people-practice trainer has judged that a training provider's programme fits the gap
+    And the provider's security and privacy checks have not yet passed
+    When the programme is to be adopted or contracted for
+    Then the judgment stands as the choice of the provider whose checks come next
+    And the programme is not adopted, contracted for or bought until the checks have passed

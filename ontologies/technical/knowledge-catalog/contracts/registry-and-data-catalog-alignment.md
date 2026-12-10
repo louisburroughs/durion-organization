@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-056)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-052)
 ---
 
 # Registry and data catalog alignment: capability contract
@@ -34,8 +35,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 | --- | --- | --- | --- | --- |
 | The registry entry | A registered model with its governing team and scope of meaning | Shared semantic model registry (Semantic model registration, same subdomain) | no | always |
 | The data catalog entry | What the business data asset means and where it lives | Data governance & stewardship, Business Support (Data catalog maintenance; row "data catalog, stewardship") | no (a marking of personal data names a kind of data, not a person) | always |
-| The registry's knowledge format | The format registry entries are written in | Ontology engineering methods (Ontology methodologist's contribution) and the specification bodies (row "knowledge formats", through an anti-corruption layer). Open: not recorded (open question 2) | no | open |
-| The data catalog format | The format catalog entries are written in | Data governance & stewardship, Business Support. Open: not recorded (`bss.undecided.data-catalog-format`; open question 2) | no | open |
+| The fields the comparison uses | The fields both sides expose and share: identifier, label, meaning, owner, status. The registry exposes identifier, label, meaning, owning side, data asset reference and status; the data catalog exposes asset id, label, meaning, location, owning subdomain, classification, personal-data marking and status. No storage format is set by the contracts (decided 10 December 2026, open-register-2 tech2-052) | Shared semantic model registry; Data governance & stewardship, Business Support (row "data catalog, stewardship") | no | always |
 | The curator's approval or decline | Whether a proposed alignment of the registry goes ahead | Semantic registry curator | no | for each proposed alignment |
 | That a data asset was retired | That an asset the data catalog recorded has been retired | Data governance & stewardship, Business Support (row "data catalog, stewardship"; `bss:journey/business-data-asset-onboarding`, stage 7) | no | when an asset is retired; it triggers a comparison (Knowledge Engineering 5) |
 
@@ -43,7 +43,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The comparison | Where the registry entry and the data catalog entry agree, and every difference | Semantic registry curator; Data steward (Business Support; row "data catalog, stewardship", no cross-domain contract yet, open question 5) | no |
+| The comparison | Where the registry entry and the data catalog entry agree, and every difference | Semantic registry curator; Data steward (Business Support; row "data catalog, stewardship", cross-domain contract `data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship`, event `tech:event/registry-and-data-catalog-alignment/alignment-difference-listed`) | no |
 | A proposed alignment | A change to the registry entry that would bring it in step with the data catalog; it changes nothing until approved | Semantic registry curator | no |
 | The aligned registry entry | The registry entry after an approved alignment, with the approval recorded | Shared semantic model registry | no |
 | A listed difference | A difference not settled here: on the catalog side, or needing the model changed | Semantic registry curator; Data steward; and, always, the model's governing team, which is told (Knowledge Engineering 5) | no |
@@ -52,7 +52,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 
 1. The model is in the registry (Semantic model registration, `tech:catalog/contract/semantic-model-registration`, guarantee 1; scenario "The registry entry and the data catalog entry for an asset are compared and differences are listed", Given).
 2. The asset has a data catalog entry (Data catalog maintenance, `bss:catalog/contract/data-catalog-maintenance`, guarantee 1; same scenario, Given).
-3. The knowledge formats of the registry and the data catalog are known. Open: neither is recorded (open question 2).
+3. Both sides expose those fields (identifier, label, meaning, owner, status; input "The fields the comparison uses"; open-register-2 tech2-052).
 4. For a proposed alignment to take effect: the Semantic registry curator has approved it (scenario "A proposed alignment of the registry changes nothing until the Semantic registry curator approves it"; graph mode, candidate).
 
 ## Guarantees
@@ -74,8 +74,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | The model is not in the registry | `tech.not-found.registered-model-not-found` (existing) | Nothing is compared (precondition 1) | Registers the model first, or raises open question 4 when none was offered |
 | The asset has no data catalog entry | `bss.not-found.data-asset-not-in-catalog` (existing, Business Support) | Nothing is compared (precondition 2) | Waits for Data catalog maintenance to record the entry |
-| The registry's knowledge format is needed and not recorded | `tech.undecided.registry-knowledge-format-not-defined` (new) | Nothing is reported as conforming | Stop and raise the open question (open question 2) |
-| The data catalog's format is needed and not recorded | `bss.undecided.data-catalog-format` (existing, Business Support) | Nothing is reported as conforming | Stop and raise the open question (open question 2) |
+| One side does not expose a field the comparison uses (precondition 3) | `tech.not-ready.alignment-fields-not-exposed` (new, open-register-2 tech2-052) | Nothing is compared on the missing field and nothing is reported as agreeing on it | Asks the side that lacks the field to expose it |
 | A proposed alignment is relied on before the curator has approved it | `tech.not-ready.registry-alignment-not-approved` (new) | The registry entry is unchanged (guarantee 2) | Puts it to the Semantic registry curator |
 | The curator declines a proposed alignment | `tech.declined.registry-alignment-not-accepted` (new) | The registry entry is unchanged; the difference stays listed (guarantee 3) | Changes the proposal, or leaves the difference listed |
 | An approval or decline names a proposed alignment that does not exist | `tech.not-found.registry-alignment-proposal-not-found` (new) | Nothing is changed | Checks which proposal is meant |
@@ -110,8 +109,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/bus
 ## Open questions
 
 1. Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed, the governing team told, and a retirement triggers the comparison (guarantees 6 and 7). Decided 9 December 2026 (`FINAL-SET.md` tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping on the Product Team side over the existing two-way "shared model registry" row, as an output of this capability; the row "data catalog, stewardship" now has its cross-domain contract (open question 5).
-2. **Knowledge formats** of the registry and of the data catalog are not recorded.
-3. **The Data steward's approval.** Decided 7 December 2026 (Data Management & Security 17): the Data steward approves catalog changes (guarantee 8). Still open: whether that covers every entry or only changes that settle a disagreement, since Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1). Needs confirmation from `bss-data-management-security`.
+2. **Knowledge formats.** Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-052): the contracts set no storage format; the comparison uses the fields both sides share (precondition 3). `bss.undecided.data-catalog-format` and `tech.undecided.registry-knowledge-format-not-defined` are no longer cited here.
+3. **The Data steward's approval.** Decided 7 December 2026 (Data Management & Security 17) and settled by `bss-078` (open-register-2 `FINAL-SET.md` tech2-052): the Data steward's approval covers a catalog change that settles a disagreement between two records, or changes an asset's owner, classification or meaning (guarantee 8); routine entries are recorded without prior approval and sampled afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
 4. **Assets with no registered model:** whether anything is aligned at stage 4 (Semantic model registration, open question 1).
-5. **The cross-domain contract** for the row "data catalog, stewardship" is written (draft, 9 December 2026, `FINAL-SET.md` tech-056). Remaining: the row's wording names Business Support's side (data catalog, stewardship); which record owns which fact is decided (guarantee 8), but what the registry exposes on the row, which side owns the contract, and how licence and decision records are held (needs agreement from `bss-legal`, `tech-architecture-standards` and this domain; Data Management & Security 17) are not recorded.
+5. **The cross-domain contract** for the row "data catalog, stewardship" is written (draft, 9 December 2026, `FINAL-SET.md` tech-056). Remaining: the row's wording names Business Support's side (data catalog, stewardship); which record owns which fact is decided (guarantee 8), what each side exposes on the row is decided (open-register-2 tech2-052), and the Technical Team writes and keeps the contract (`FINAL-SET.md` tech-056); how licence and decision records are held (needs agreement from `bss-legal`, `tech-architecture-standards` and this domain; Data Management & Security 17) are not recorded.
 6. Other journeys use this capability (`tech:journey/registry-data-catalog-alignment`, `tech:journey/shared-model-registration`); their review points and stages are outside this contract.

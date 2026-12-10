@@ -56,7 +56,7 @@ Candidate, from the graph: mode **AI-led and human-approved** (secondary: AI-ass
 ## Starts when
 
 - In `tech:journey/innovation-packaging-and-release`, stage 7, "Offering as a candidate pattern or standard": a packaged innovation reaches this capability only through the pattern catalog, once proven in use, as a proven pattern (Technical steward-survey decisions, Experimentation & Innovation 7; Open questions 1).
-- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). Teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7); which capability holds it is not named (Open questions 2).
+- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). Teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7), held by this capability (Q-123; Open questions 2).
 - A team asks for a standard to be retired, or the Technical Team finds it obsolete (`mgmt:journey/standard-retirement`, trigger and stage 3); any team may ask (domain maps, Decisions from review).
 
 ## Ends when
@@ -78,7 +78,7 @@ Settled by a recorded decision, a domain or context map, a contract or a catalog
 
 Not settled; each is an open question:
 
-- Which capability holds the one intake for teams' requests, and on which row a request travels (Open questions 2).
+- On which context-map row a request from another team travels (Open questions 2).
 - What a proposal holds, including whether a retirement names a successor (Open questions 4).
 - What happens after Standards declines a proposal (Open questions 5).
 
@@ -110,7 +110,7 @@ None. A proposal names a standard, what it requires and what it draws on; it nam
 ## Open questions
 
 1. **A packaged innovation as a standard proposal.** Settled: a packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use (Experimentation & Innovation 7). The gap at `tech:journey/innovation-packaging-and-release`, stage 7, can be closed (graph change reported by `tech-experimentation-innovation`).
-2. **How a request arrives.** Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake is not named (gaps in `tech:journey/technical-standard-proposal`, stage 1, and `mgmt:journey/standard-retirement`, stage 1), and no context-map row carries a request from a Product Team or Business Support into Technical standards.
+2. **How a request arrives.** Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7), and this capability holds it (Q-123, open register 2 confirmation apply, confirmed by The Board on 10 December 2026; no capability is added; operation `record-standard-request`; contract guarantee 11). A packaged innovation is not taken as a request. Still open: no context-map row carries a request from a Product Team or Business Support into Technical standards (for `context-map-cartographer` with the requesting teams); the stage-1 gaps in `tech:journey/technical-standard-proposal` and `mgmt:journey/standard-retirement` can now name this capability.
 3. **Consultation before submission.** Settled: the teams a proposal would bind comment on the draft without approving it, and the proposal records their comments; Standards holds no separate consultation (Shared Operations 2; Experimentation & Innovation 7); for a product ontology guideline, Product Teams' stewards are heard (Product Ontology 18). No capability yet gathers the comments (gap, `tech:journey/technical-standard-proposal`, stage 4), and no context-map row carries them.
 4. **What a proposal holds.** No content is recorded for a proposed standard, a revision or a retirement proposal. The Management side publishes a retirement "with its successor named if any" (`mgmt:journey/standard-retirement`, outcome; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 4); whether the proposal names the successor is not recorded (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`, open question 3).
 5. **After a decline.** A proposal may be "returned to the Technical Team with reasons" (Management journey outcome); whether it may be redrafted and submitted again, and how the reasons are kept, is not recorded.

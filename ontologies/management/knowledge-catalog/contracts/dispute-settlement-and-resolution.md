@@ -22,11 +22,13 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Dispute settlement and resolution: capability contract
 
-Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle was decided on 7 December 2026 (steward survey Risk & Compliance 13); how a settlement within limits is signed and how it is paid are open here. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle was decided on 7 December 2026 (steward survey Risk & Compliance 13); how a settlement within limits is signed is open here, and what the corporation owes is paid through Payables as a payment due (steward survey Risk & Compliance other 16). It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -48,7 +50,7 @@ Promises the corporation that a dispute ends in a recorded settlement, judgment 
 | The outcome of the dispute | How the dispute ended (settlement, judgment or withdrawal), when, and what the corporation owes or is owed under it | Held in Disputes & claims, with the claim record | yes where the other party is a person |
 | What is owed or owed to the corporation, for insurance and risk | The amounts and obligations the outcome creates, for recovery of what the insurance covers and the update of the risk register | Enterprise risk (`mgmt:capability/insurance-programme-management`, `mgmt:capability/enterprise-risk-register`); same domain | no |
 | The settlement or award, for the books | That an amount is owed or due under the outcome | Accounting & financial reporting (`mgmt:capability/provision-and-liability-accounting`). Open: no context-map row | no |
-| What the corporation must pay | The amount owed under a settlement or judgment, for payment | Open: no capability names the payment and no context-map row carries it (journey gap, stage 8) | Open: yes where the payee is a person |
+| What the corporation must pay | The amount owed under a settlement or judgment, as a payment due | Payables, which pays it as a payment due (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4); recoveries and write-offs are recorded in Accounting & financial reporting. The context-map row Disputes & claims to Payables carries only the confirmation of receipt today and is to be widened | Open: yes where the payee is a person |
 | The outcome, for board reporting | That a dispute has ended and how | Governance (`mgmt:capability/board-reporting`). Open: no context-map row | no |
 | A settlement above a limit, for the CEO's decision and signature | The proposed settlement and why it is above the limit | Governance (`mgmt:capability/above-limit-contract-signature`; steward survey Risk & Compliance 13). No context-map row yet | Open: as the claim record |
 | A material matter, for the board | That the matter is material and the decision falls to the board | Governance, for the board (steward survey Risk & Compliance 13). No context-map row yet | no |
@@ -86,7 +88,6 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | An outcome is asked about and none is recorded | `mgmt.not-found.dispute-outcome-not-recorded` | The absence is not a statement that the dispute goes on or has ended | Checks the claim in Disputes & claims |
 | The delegated limit a settlement is measured against is needed and not set, or the CEO's decision on it is not yet on Governance's list | `mgmt.undecided.settlement-decision-authority` (new with `mgmt:catalog/contract/defence-direction`) | Nothing is agreed on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
 | It must be known how a settlement within delegated limits is signed (above a limit it is signed in Governance, guarantee 6) | `mgmt.undecided.settlement-signature-route` | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 2) |
-| What the corporation owes under a settlement or judgment is to be paid | `mgmt.undecided.settlement-payment-not-defined` | Nothing is passed for payment over an assumed link | Stops and raises the open question (entry, open question 3) |
 | The settlement or award is to reach Accounting & financial reporting and no agreed link carries it | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (new with `mgmt:catalog/contract/lawsuit-and-claim-intake`) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 4) |
 | The outcome is to reach Governance for board reporting and no agreed link carries it | `mgmt.undecided.dispute-outcome-to-governance-not-agreed` | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 4) |
 | The policy's consent terms for an insured claim are not recorded, so they cannot be checked (precondition 4) | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is agreed on an assumption | Stops and raises the open question (entry, open question 5) |
@@ -128,7 +129,7 @@ Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`
 
 1. *Decided (steward survey Risk & Compliance 13):* Disputes & claims within delegated limits, the CEO above a limit once Governance lists it, the board for a material matter (guarantee 6). The limits, and what makes a matter material, are not set (entry, open question 1).
 2. *Decided above a limit (steward survey Risk & Compliance 13):* signed in Governance. How a settlement within limits is signed is not stated (entry, open question 2).
-3. Who pays a settlement or judgment (entry, open question 3).
+3. *Settled (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; confirmations of 10 December 2026, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due, and recoveries and write-offs are recorded in Accounting & financial reporting; `mgmt.undecided.settlement-payment-not-defined` is no longer raised here. Still open: which Payables capability takes the payment due (the `precedes` edge to `mgmt:capability/supplier-payment` rests on the journey gap only), and the widening of the row Disputes & claims to Payables to carry it.
 4. No context-map rows to Accounting & financial reporting or to Governance (entry, open question 4).
 5. *Decided in principle (steward survey Risk & Compliance 14):* an insured claim's settlement follows the policy's consent terms, checked through Insurance programme management (precondition 4, guarantee 8); the terms are not recorded (entry, open question 5).
 6. Appeal of a judgment (entry, open question 6).

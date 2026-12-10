@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, 4 and 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6;
 #          Team Management 14),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-16)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
 # Decided (Shared Operations 4): the Management Team declares by consensus, only on a recorded decision (an
 # approved standard that forces change, or a decision to exit a vendor); the declaration triggers the Technical
@@ -89,8 +90,18 @@ Feature: Mandatory cross-team change coordination
     Then either is accepted as evidence in Shared services management
     And no team is made to use the Technical Team's tooling
 
-  Scenario: Shared services management decides what gives way when the Technical Team cannot be ready
+  # Decided by The Board, C-16 (10 December 2026): any of the three may give way, never a date set by law.
+  Scenario: The Management Team decides what gives way when the Technical Team cannot be ready
     Given a mandatory cross-team change has been declared
     And the Technical Team finds that the method or tooling the change counts on cannot be ready in time
     When the Technical Team tells Shared services management at once
-    Then Shared services management decides what gives way
+    Then the notice is recorded in Shared services management
+    And the Management Team decides by consensus that the fixed date moves, the change's scope is narrowed, or the teams proceed with their own method or proof
+    And the Product Teams bound by the change and the Technical Team are told what gives way
+
+  Scenario: A date set by law does not give way
+    Given a mandatory cross-team change declared on a legal obligation has a fixed date that comes from that obligation
+    And the Technical Team has told Shared services management that it cannot be ready in time
+    When moving the fixed date is proposed as what gives way
+    Then the date is not moved
+    And the scope or the teams' own method or proof may give way instead

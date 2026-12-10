@@ -4,9 +4,11 @@
 # capability: pt:capability/sales-readiness-confirmation
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5 and 10),
-#          pt:catalog/contract/product-launch-coordination, pt:catalog/contract/billing-service-configuration
-# Not covered, because undecided: what else sales needs to be ready; which role confirms; how a launch that does not sell
-#          is recognised. See Open questions in capabilities/sales-readiness-confirmation.md.
+#          pt:catalog/contract/product-launch-coordination, pt:catalog/contract/billing-service-configuration,
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+# Not covered, because undecided: what else sales needs to be ready (policy content, pt2-021); which role confirms; how a
+#          launch that does not sell is recognised (a Proposal only, pt2-030 part 3). See Open questions in
+#          capabilities/sales-readiness-confirmation.md.
 Feature: Sales readiness confirmation
   Confirming explicitly that sales is ready to sell a release, as one area of a launch's readiness.
 
@@ -24,6 +26,14 @@ Feature: Sales readiness confirmation
     When sales readiness is to be confirmed
     Then it is not confirmed
     And the launch's readiness is not recorded as confirmed in every area
+
+  Scenario: The acceptance of the hand-over is read from Agreed price and plan handover
+    Given a launch that sells has been taken in
+    And Revenue collection & billing operations has sent back its acceptance of the hand-over to Agreed price and plan handover
+    When the Account executive checks the conditions for sales readiness
+    Then the acceptance is read from Agreed price and plan handover
+    And a hand-over returned with reasons is not taken as accepted
+    And the acceptance is not a re-check of the price
 
   Scenario: Nobody else confirms sales readiness
     Given a launch has been taken in

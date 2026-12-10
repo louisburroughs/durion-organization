@@ -77,7 +77,6 @@ All `tech.` codes are new and proposed in this run's notes. The `pt.` codes exis
 | A practice is asked to agree, commit or change a team's budget | `tech.declined.capacity-practice-sets-no-budget` | No budget is changed (guarantee 6) | The team agrees its budget by consensus in Operating budget planning |
 | It is needed whether load and usage metrics tooling is offered here or in Monitoring tooling provision | `tech.undecided.capacity-usage-metrics-tooling-split` | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 3) |
 | It is needed what is checked before a practice is approved | `tech.undecided.capacity-planning-practice-checks-before-approval` | Nothing is approved on an assumed check | Stops and raises the open question (entry, open question 5) |
-| A practice would say what a capacity plan's approval commits | `pt.undecided.capacity-plan-budget-commitment` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
 | A practice would say which periods a capacity plan covers | `pt.undecided.capacity-plan-periods-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
 | A practice would say where the tracked cost of capacity comes from | `pt.undecided.capacity-cost-tracking-source-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
 

@@ -31,7 +31,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: "How the team tells Business Support is Proposed in the cross-domain contract; no source says how it is told."
+        note: "The team's event `pt:event/member-selection-and-hiring/hiring-ended`, emitted by `pt:operation/member-selection-and-hiring/record-hiring-ended` (second confirmation cycle, Q-113 and C-06, 10 December 2026): the vacancy only, no personal data about the candidates. It covers the selected person taken on (on `mgmt:event/new-hire-intake/employee-handed-back`, not at an approval at intake), nobody selected and the vacancy given up, or the vacancy withdrawn; it is never sent at `hand-over-selected-hire`. Open: until open question 8 of `pt:catalog/contract/member-selection-and-hiring` (whether the team may keep looking or give up the vacancy) is answered, a hiring that ends with nobody selected has no end event and starts no non-hire record disposal."
     outputs:
       - fact: "That the non-hire records for that hiring are now kept under the retention schedule"
         to: "bss:subdomain/candidate-screening-support"
@@ -144,7 +144,7 @@ operations:
     open_note: "The form of the evidence, who receives it and whether it holds personal data are open (contract Outputs; entry open question 2). Precondition 3 is not yet true: the schedule sets no period."
 
 events:
-  - id: "pt:event/non-hire-record-disposal/end-of-hiring"
+  - id: "pt:event/member-selection-and-hiring/hiring-ended"
     direction: consumes
     fact: "End of the hiring"
     personal_data: false
@@ -159,4 +159,4 @@ open_questions:
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether disposal runs on a schedule with nobody calling it is not expressible here."
   - "The graph's secondary mode has a role approve exceptions such as records held for a dispute; the contract supports no such operation, so none is defined."
   - "Whether a recruiting partner must dispose of its copies, and whether a candidate may ask for earlier deletion or a copy, are open (contract open questions 4 and 6)."
-  - "End of the hiring is a Proposed requirement in the cross-domain contract; no source says how the team tells Business Support."
+  - "The end of the hiring arrives as the team's event `pt:event/member-selection-and-hiring/hiring-ended` from `record-hiring-ended` (Q-113; confirmed as a new command, C-06). Still open, in both designs: a hiring that ends with nobody selected has no end event until `pt-management` answers whether the team may keep looking or give up the vacancy (open question 8 of `pt:catalog/contract/member-selection-and-hiring`), so for that case the retention of non-hire records does not start. When retention starts stays Records management & retention's rule (bss.undecided.candidate-record-retention-period)."

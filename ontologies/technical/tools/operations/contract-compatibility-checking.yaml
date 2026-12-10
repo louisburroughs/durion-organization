@@ -33,7 +33,8 @@ operations:
     when_not_to_use: >-
       Do not release a check that has not been tested in a sandbox or that reads a drafted method.
       It runs no team's pipeline, requires no team to adopt the check and reaches a Product Team
-      only by the route the open question settles.
+      only through CI/CD practices & pipeline tooling, on the row "pipeline tooling, CI checks" to
+      DevOps (open register 2, tech2-032).
     inputs:
       - fact: "The approved contract method"
         from: "tech:subdomain/specification-contract-methods"
@@ -55,7 +56,6 @@ operations:
       - "tech.not-ready.specification-method-not-approved"
       - "tech.undecided.incompatible-change-rules-not-defined"
       - "tech.undecided.breaking-change-versioning-not-defined"
-      - "tech.undecided.api-contract-tooling-route-to-teams"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/contract-compatibility-checking/publish-compatibility-check"
     callers:
@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the release of the check is made available as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 5: the route to Product Teams, what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4)."
+    open_note: "Contract open questions 2, 4 and 5: what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4); the route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, tech2-032)."
 
   - id: "tech:operation/contract-compatibility-checking/check-contract-versions"
     purpose: "Compare two versions of a team's contract in the team's own pipeline and report each incompatible change the release detects."
@@ -79,7 +79,8 @@ operations:
       catalog changes for a roadmap item, or before a release.
     when_not_to_use: >-
       It changes nothing in the team's contracts, API documentation or permissions and approves
-      or blocks nothing; whether the pipeline stops on a finding is not decided. The Technical
+      or blocks nothing; a finding is the team's to weigh, and stops the team's pipeline only where
+      the team or an approved standard makes the check blocking (contract guarantee 6). The Technical
       Team never runs it for a team, and the findings stay with the team.
     inputs:
       - fact: "The earlier version of the contract"
@@ -92,20 +93,19 @@ operations:
         personal_data: false
         required: always
       - fact: "A release of the contract compatibility check"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
         required: always
-        note: "Which row carries the check to the team is open (contract open question 1)."
+        note: "Received on the row 'pipeline tooling, CI checks' and taken into the team's pipeline by DevOps (open register 2, tech2-032). Who runs the check is a role question, left open."
     outputs:
       - fact: "Contract compatibility findings"
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "tech.not-ready.compatibility-check-not-released"
       - "tech.not-found.contract-version-not-given"
-      - "tech.undecided.compatibility-failure-effect-not-defined"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/contract-compatibility-checking/check-contract-versions"
     callers:
@@ -116,7 +116,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: what follows an incompatible change (pipeline stop, release decision)."
+    open_note: "Which earlier version is compared is open (contract open question 5). What follows an incompatible change is settled on the Technical side (contract guarantee 6; open register 2, Q-126)."
 
   - id: "tech:operation/contract-compatibility-checking/list-compatibility-check-releases"
     purpose: "List the released contract compatibility checks and what each compares and reports, or that none is released yet."
@@ -152,8 +152,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/capability-and-cross-domain-contract-method/contract-method-approved-for-tooling"
+    direction: consumes
+    fact: "The contract method and templates"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts"
+    counterpart: "tech:subdomain/specification-contract-methods"
+    operation: "tech:operation/contract-compatibility-checking/publish-compatibility-check"
+
 open_questions:
-  - "No event is designed: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), and the route to Product Teams is open (contract open question 1)."
+  - "The approved contract method is consumed from Specification & contract methods (confirm-apply of 10 December 2026, point 23); no event is emitted: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
   - "The check is a query because it changes nothing; if a rule were adopted that a finding stops a team's pipeline, that stop is the team's pipeline's, not an operation here."
   - "No operation records a team's report of a missed or false finding: no context-map row carries findings back (contract open question 5)."
   - "No operation withdraws a faulty release or warns teams running it; no capability for it is recorded."

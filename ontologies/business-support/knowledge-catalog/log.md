@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-10
+
+- Second confirmation cycle carried through (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/APPLY-2.md`): one cross-domain contract added (`product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation`, Profit participation to the Technical Team); the check operations and one event left `vendor-security-requirements-guidance` (now AI-autonomous); 11 error codes retired, 7 narrowed or reworded, 2 widened, 2 added; no entry added or removed. See `apply-2/steward-business-support.md` in that folder.
+
 ## 2026-12-06
 
 - The remaining journeys taken through phases 5 to 8 in fourteen more batches (the seventh to the twentieth; `python3 scripts/journey.py next` gives the order), with the sixth batch's second pass completed: every journey now has every capability written. This catalog now holds 145 capability entries, 145 specifications, 184 contracts (counting the cross-domain ones) and 22 policies, and the team has 145 tool designs. All draft. Each journey's questions for the steward are in its review notes in the teams' `domain-models/reviews/`.

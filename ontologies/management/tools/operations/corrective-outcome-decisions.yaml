@@ -28,7 +28,18 @@ operations:
       - fact: "The investigation findings"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
-        required: always
+        required: conditional
+        note: "Always, except where the findings are those of a fraud investigation (the next two inputs; contract precondition 1)."
+      - fact: "Findings of an outside fraud investigation that concern an employee"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: conditional
+        note: "When Compliance's outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee; on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022, mgmt2-033). Acted on without re-investigating (contract guarantee 8)."
+      - fact: "Findings of a fraud investigation in Accounting & financial reporting that concern an employee"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Its cross-domain contract is not yet written, so no consumed event is named."
       - fact: "Whom the complaint is about"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -51,13 +62,13 @@ operations:
         to: "mgmt:role/well-being-and-safety-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6, 7]
+    guarantees: [1, 2, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.complaint-not-investigated"
       - "mgmt.not-permitted.outcome-would-end-employment"
       - "mgmt.not-permitted.management-member-outcome-decided-elsewhere"
       - "mgmt.not-ready.executive-or-board-outcome-not-decided"
-      - "mgmt.undecided.corrective-outcome-decider"
+      - "mgmt.not-permitted.outcome-decided-by-investigator"
       - "mgmt.undecided.corrective-outcomes-not-defined"
       - "mgmt.undecided.outcome-decider-named-in-complaint"
       - "mgmt.undecided.outcome-notice-to-people-concerned"

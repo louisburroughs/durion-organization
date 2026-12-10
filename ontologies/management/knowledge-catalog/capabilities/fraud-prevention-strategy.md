@@ -94,7 +94,7 @@ Not settled; each is an open question:
 
 1. Who agrees the strategy: the Compliance officer, or the Management Team by consensus. The mode is AI-assisted, so a person sets it; which role commits the corporation to it is not recorded.
 2. What the strategy contains (which frauds, which areas, which controls) and how often it is reviewed. Nothing is in the catalog or the RAG (policy, open question 1).
-3. No context-map row carries the investigation's findings, or the operation of the controls, from Accounting & financial reporting back to Compliance (policy, open question 2; journey "Comes from").
+3. *Decided for findings (steward survey Finance & Investor Relations 9; carried through 10 December 2026, The Board's confirmations, point 16):* the findings reach Compliance without names, or by named hand-over where someone in Accounting & financial reporting is implicated, over the Management context-map row Accounting & financial reporting to Compliance. Still open: how the operation of the controls comes back (policy, open question 2).
 4. The graph names Payables for "application of the strategy to expenses and company cards", but no context-map row runs from Compliance to Payables, and the policy (point 4) places the controls for expenses and cards in Accounting & financial reporting. Whether the strategy reaches Payables directly is open.
 5. Whether payroll is among the areas the strategy covers (policy, open question 3).
 6. Whether the strategy is one of the obligations in the obligations register, or a document of its own.

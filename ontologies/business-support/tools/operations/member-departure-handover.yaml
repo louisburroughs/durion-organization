@@ -111,8 +111,6 @@ operations:
       - "bss.declined.own-consensus-not-reached"
       - "bss.not-permitted.employment-side-not-handled-in-team"
       - "bss.declined.access-not-changed-in-departure-handover"
-      - "bss.undecided.responsibility-no-member-takes"
-      - "bss.undecided.shared-secrets-handover"
       - "bss.undecided.return-from-long-absence"
     permission: "bss:permission/member-departure-handover/record-responsibility-reallocation"
     callers:
@@ -121,7 +119,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3, 5, 6 and 8: access for the taking member, whether cover in a long absence is a consensus decision, a responsibility no member takes, and the return from a long absence. A departing member's responsibilities are reallocated by the team's consensus (steward survey, Data Management & Security 8)."
+    open_note: "Contract open questions 5 and 8: whether cover in a long absence is a consensus decision, and the return from a long absence. Settled: a departing member's responsibilities are reallocated by the team's consensus (Data Management & Security 8); a responsibility no present member takes stays open until the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 11; Team Management 9); a taking member's access is granted in Identity & access management, not here (guarantees 7 and 12; Data Management & Security 9)."
 
   - id: "bss:operation/member-departure-handover/record-work-in-progress-handover"
     purpose: "Record that a piece of the departing or absent member's work in progress has been handed over to the member who takes it."
@@ -143,18 +141,24 @@ operations:
         personal_data: true
         required: always
         note: "From the remaining member, in person."
+      - fact: "The sole-held access and the shared secrets the departing member holds, named, and the second holder the team has found"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "For a member who leaves or moves (contract guarantee 12; steward survey, Data Management & Security 9). Names only; Identity & access management changes the shared secrets at revocation."
     outputs:
       - fact: "That each piece of the member's open work has been handed to the member who takes it"
         to: "bss:subdomain/project-management"
         personal_data: true
+      - fact: "The sole-held access and the shared secrets the departing member holds, named, and the second holder the team has found"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 7, 9]
+    guarantees: [2, 3, 7, 9, 12, 13]
     errors:
       - "bss.not-ready.departure-or-absence-not-known"
       - "bss.not-ready.taking-member-not-agreed"
       - "bss.declined.access-not-changed-in-departure-handover"
-      - "bss.undecided.handover-without-the-member"
-      - "bss.undecided.shared-secrets-handover"
     permission: "bss:permission/member-departure-handover/record-work-in-progress-handover"
     callers:
       roles:
@@ -162,8 +166,8 @@ operations:
         - "bss:role/bss-work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 7: a member who cannot take part in the handover. The handover comes before access revocation (steward survey, Data Management & Security 8)."
+    open: false
+    open_note: "Settled: the handover is planned to finish before the departure takes effect and revocation is not held back by it (Data Management & Security 8; Conflict 2); a handover the member cannot take part in, or one unfinished at the departure, continues from preserved records and break-glass custody (guarantee 13; Conflict 2); the team names sole-held access and shared secrets and finds a second holder before removal (guarantee 12; Data Management & Security 9)."
 
   - id: "bss:operation/member-departure-handover/read-handover-status"
     purpose: "Read whether a member's departure or absence handover is complete, and how much is still open."
@@ -200,12 +204,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 3: whether Identity & access management or the Management Team is told that the handover is complete is not recorded, so neither is a caller."
+    open_note: "Contract open question 1: whether Identity & access management is told that the handover is complete by this capability or by the leaver signal from joiner and leaver setup is not recorded, so it is not a caller."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Identity & access management, Employment & separation or Payroll & benefits (contract open question 1)."
-  - "No operation hands over shared secrets or asks for access for a taking member: what stage 6 of bss:journey/person-access-lifecycle asks of the team is not recorded (contract open question 3)."
+  - "No event is written: the internal row 'Responsibilities & TMLUs | Identity & access management | the member's handover done' exists but no event id is named on either side; no row links Responsibilities & TMLUs with Employment & separation (contract open question 1)."
+  - "Shared secrets and sole-held access are named in record-work-in-progress-handover, never handed over as secrets; a taking member's access is asked for in Identity & access management (contract guarantees 7 and 12; steward survey, Data Management & Security 9)."
   - "No operation returns responsibilities to a member who comes back from a long absence (contract open question 8)."
   - "The remaining members' agreement must come from the members themselves, but the graph has no role id for a team member as such; callers are the candidate roles only."

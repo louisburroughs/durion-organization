@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
 ---
 
 # Member removal from team: capability contract
@@ -73,12 +75,11 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The removal is asked to end, or to settle, the person's employment | `pt.not-permitted.removal-does-not-end-employment` | No employment is ended; the person remains an employee (guarantee 2) | The Management Team (Employment & separation) for any employment question |
 | The removal is offered to be passed on as a resignation | `pt.not-permitted.team-removal-not-a-resignation` (exists) | Nothing is passed on | Member removal from team for the removal; the Management Team for any employment question |
 | A removal is to be decided and no TMLU review or direct renegotiation has been held, nor the review skipped with a recorded reason | `pt.not-ready.tmlu-review-not-held` (exists) | Nothing is decided; the person remains a member (guarantee 6) | Hold the TMLU review or renegotiate directly; for a member with no TMLU, record the reason the review is skipped (steward survey, Management 10 and 12) |
-| A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision (the member whose removal is decided declares the stake, stands aside and is heard first; open register, pt-099) | `pt.undecided.personal-stake-in-decision` (exists; meaning reworded by pt-099, see the notes file) | The member stands aside and is heard first; the decision is reached without that member | Seek consensus among the other members (steward survey, Management other 18; Conflict of interest handling) |
-
-The earlier row for `pt.undecided.resolution-before-removal` was removed by the steward survey decision Management 10 (7 December 2026).
+| The member whose removal is decided is to take part in deciding it | `pt.not-permitted.member-with-stake-stands-aside` (exists) | The member stands aside and is heard first; the decision is reached without that member | Seek consensus among the other members (steward survey, Management other 18; open register, pt-099; Conflict of interest handling) |
 | An employment question following the removal is to pass to Employment & separation, or it is asked whether the removal leads to termination or to redeployment | `pt.undecided.removal-referral-not-agreed` | Open; no fact about the person leaves the team on an unrecorded link | Stop and raise the open question (open questions 1 and 4) |
-| The team cannot reach consensus on the removal and asks what follows | `pt.undecided.persistent-deadlock-criteria` (exists) | The person remains a member | Stop and raise the open question (open question 5) |
-| Something is to be done with the removed member's TMLU record or its original | `pt.undecided.tmlu-record-on-member-leaving` (new with `pt:catalog/contract/tmlu-record-keeping`) | Open; the record stays in the team | Stop and raise the open question (open question 6) |
+| Something is to be done with the removed member's TMLU record | `pt.undecided.tmlu-record-on-member-leaving` (new with `pt:catalog/contract/tmlu-record-keeping`) | Open; the record stays in the team | Stop and raise the open question (open question 6) |
+
+The earlier row for `pt.undecided.resolution-before-removal` was removed by the steward survey decision Management 10 (7 December 2026). The rows for `pt.undecided.personal-stake-in-decision` (settled by Management other 18 and open register pt-099) and `pt.undecided.persistent-deadlock-criteria` were removed on 10 December 2026 (second-register confirmation 16): when the team cannot reach consensus on a removal, the person remains a member (`pt.not-ready.removal-not-decided-by-consensus`), and the matter follows the consensus-failure route, consensus facilitation first and then escalation by any member once facilitation has failed (Management decisions steward survey, Strategy & Governance 7).
 
 ## Rules enforced
 
@@ -114,8 +115,8 @@ No edge to `mgmt:capability/corrective-outcome-decisions` or `mgmt:capability/te
 2. Settled; no longer open: a TMLU review or direct renegotiation is a condition before a removal is decided, and the removal is raised and recorded first (precondition 3; steward survey, Management 10 and 12).
 3. Whether the member concerned takes part in the consensus (`pt:journey/member-removal`, stage 2, gap). Settled: what the conflict-of-interest rule requires (a member with a personal stake declares it and stands aside; steward survey, Management other 18). Settled (open register, pt-099): the member whose removal is decided declares the stake, stands aside and is heard first.
 4. Whether a removal leads to termination or to redeployment (`mgmt:journey/termination`, stage 1, gap), what the team passes on, and how a removed member finds another team.
-5. What follows when the team cannot reach consensus on a removal: the route decided on 5 December 2026 covers hiring decisions only.
-6. What becomes of the removed member's TMLU record and how the original reaches Governance for a termination case.
+5. Settled (Management decisions steward survey, Strategy & Governance 7): when the team cannot reach consensus on a removal, consensus facilitation comes first and any member may then escalate; the person remains a member meanwhile (guarantee 1).
+6. What becomes of the removed member's TMLU record. Settled for the original: Governance receives it only when a termination case starts, from the member's team, and the person covering the governance role stores it (second-register confirmation 2; `pt:catalog/contract/tmlu-record-keeping`).
 7. Whether a policy entry should state the delegation.
 8. Guarantees 4 and 5 have no scenario.
 9. Law bearing on a team's removal of a member: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

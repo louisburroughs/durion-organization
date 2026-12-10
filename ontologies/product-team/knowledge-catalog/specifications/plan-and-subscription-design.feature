@@ -5,10 +5,12 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; Decisions from review,
 #          record of promised service levels), ontologies/product-team/domain-models/journey-map.md
 #          (Introducing or changing prices and plans, stages 2 and 5), ontologies/product-team/knowledge-graph/graph.yaml,
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 14)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 14),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
 #        pt:catalog/policy/team-keeps-its-customer-contract-register, pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: what a plan definition must hold; what SRE's confirmation consists of.
+# Not covered, because undecided: what a plan definition must hold. What SRE's confirmation records is settled
+#        (open register 2 pt2-032) and specified in plan-service-level-confirmation (Product Development).
 # See Open questions in capabilities/plan-and-subscription-design.md.
 Feature: Plan and subscription design
 

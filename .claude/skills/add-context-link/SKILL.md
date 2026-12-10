@@ -18,7 +18,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 ## Steps
 
 1. Pick the right table in `context-map.md`: subdomain connections, domain coupling, external parties or other teams. Add the row in the table's own columns. For subdomain connections those are From, To, What flows, Why.
-2. Add the matching edge to the right `.dot` file, using the style the file already uses for that pattern.
-3. **Team links:** add the mirror row and edge to the other team's `context-map.md` and `.dot` file, with the same pattern and the direction seen from that side.
-4. Update the counts in the text and the `alt` attributes.
+2. Name subdomains exactly as their `label` in the team's `graph.yaml`, so the diagram generator can place them. Don't edit a generated `.dot` file: the subdomain-link, external-party, other-team and role diagrams are generated from the tables and the graph. A domain-coupling row changes the hand-kept `domain-coupling.dot` too: add the matching edge there, in the style the file already uses for that pattern.
+3. **Team links:** add the mirror row to the other team's `context-map.md`, with the same pattern and the direction seen from that side.
+4. Run `python3 scripts/generate_diagrams.py`: it regenerates the diagrams and the image blocks (with their `alt` counts) in both teams' maps. Update any count in the prose by hand.
 5. Follow `render-diagrams`, then commit both teams' changes together.

@@ -93,7 +93,7 @@ The repository holds no source on laws that require particular training of team 
 4. *Closed by Legal 6:* training is required only where the law requires it and Compliance publishes it; otherwise it is offered on request. The specification adds that case.
 5. Whether the third-party expert service supplies the content, checks content drafted in-house, or both (the mode reason says "supplies or checks"), and whether it is the same party as the context map's External law firms or the Training & coaching providers.
 6. What happens when the outside service cannot deliver, or the Regulatory advisor declines its content.
-7. What is recorded about the people who took part, whether it is personal data and which subdomain holds it.
+7. *Closed (second confirmation cycle, 10 December 2026, Q-106):* only a count of participants per team and session is recorded, held in Regulatory & compliance advisory, with no named participants; it is not personal data. Which US states and Canadian provinces require a named record of who completed required training is evidence still needed; such a record would be an employer's record, not kept here.
 8. Whether the People-practice trainer's agreement on format is needed before release.
 9. Which US states, and whether Canada, the training must cover: the states where Durion's people and customers are located are not listed.
 10. Accessibility requirements for training material (law not evidenced in the RAG).

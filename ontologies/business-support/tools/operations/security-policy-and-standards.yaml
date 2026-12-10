@@ -160,7 +160,10 @@ operations:
       Use it when the retirement of a policy has been approved.
     when_not_to_use: >-
       Do not use it to replace a policy with a revision; publish the revision instead. Do not
-      use it to excuse one team from a policy.
+      use it to excuse one team from a policy: an exception sits in Security policy & risk as
+      the owning team's written, time-limited acceptance within the risk appetite (Data
+      Management & Security 11), recorded with policy-non-conformance-handling's
+      record-risk-acceptance.
     inputs:
       - fact: "The record of the approval"
         from: "bss:subdomain/security-policy-risk"
@@ -177,7 +180,6 @@ operations:
     guarantees: [3]
     errors:
       - "bss.not-ready.security-policy-not-approved"
-      - "bss.undecided.security-policy-exception-route"
     permission: "bss:permission/security-policy-and-standards/withdraw-security-policy"
     callers:
       roles:

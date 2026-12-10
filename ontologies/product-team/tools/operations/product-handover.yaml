@@ -43,7 +43,12 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: true
         required: conditional
-        note: "When a product is handed to cover; context map, 'Cover for a product whose team cannot run it'."
+        note: "When a product is handed to cover; context map, 'Cover for a product whose team cannot run it'; consumed from mgmt:event/product-cover-arrangement/cover-arranged (open register 2, Q-052)."
+      - fact: "The return of the product to a team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "When a product handed to cover comes back to a team; consumed from mgmt:event/product-cover-arrangement/product-returned-to-team (open register 2, Q-052). What is handed back and by whom stays open (contract open question 6)."
       - fact: "That the team is being rebuilt, and the formed members who have joined"
         from: "pt:subdomain/membership-hiring"
         personal_data: true
@@ -224,11 +229,26 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "mgmt:event/product-cover-arrangement/cover-arranged"
+    direction: consumes
+    fact: "The cover arranged"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/product-handover/propose-product-handover-material"
+  - id: "mgmt:event/product-cover-arrangement/product-returned-to-team"
+    direction: consumes
+    fact: "The return of the product to a team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/product-handover/propose-product-handover-material"
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries the handed-over product to a receiving team, to cover or to new members, or the confirmation to Product portfolio management (contract open question 2). The receiver is 'open' in hand-over-product."
-  - "The row 'Cover for a product whose team cannot run it' exposes the Management Team's cover; its cross-domain contract is the Management Team's to write and does not exist, so the cover arranged is named as an input fact only."
+  - "No event is emitted: no context-map row and no cross-domain contract carries the handed-over product to a receiving team, to cover or to new members, or the confirmation to Product portfolio management (contract open question 2). The receiver is 'open' in hand-over-product."
+  - "Two Management events are consumed on the Management Team's cover contract (open register 2, Q-052, second confirmation cycle, 10 December 2026): the cover arranged (personal data on both sides) and the return of the product to a team."
   - "No command carries an approval block: the mode is AI-assisted. The person's confirmation of readiness is its own operation (record-receivers-ready), which no AI agent may call."
-  - "No operation covers the hand-back from cover: what is handed back and by whom is not recorded (contract open question 6)."
+  - "No operation covers what is handed back from cover and by whom; the return itself is now an input to propose-product-handover-material (contract open question 6)."
+  - "The edge product-handover requires on-call-and-operating-procedures holds for a transfer's handover (precondition 3, Product Evolution 14; open register 2, Q-049); it is not widened to the cover handover."
   - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) have flags not yet reviewed by Data Management & Security."

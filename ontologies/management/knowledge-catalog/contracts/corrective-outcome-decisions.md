@@ -18,17 +18,21 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16, 20)
 ---
 
 # Corrective outcome decisions: capability contract
 
-Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. It does not say who decides the outcome of a complaint that is not about a Management Team member, nor which outcomes exist: neither is decided.
+Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. For a complaint that is not about a Management Team member, the outcome is decided by someone other than the investigator (steward survey Human Resources 5); it does not say which role decides, nor which outcomes exist: neither is decided.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The investigation findings | What the investigation of the complaint found, and whether the complaint is upheld | Complaint investigation (Employment & separation); held there | yes | always |
+| Findings of an outside fraud investigation that concern an employee | What the outside investigator found about an employee, for any conduct outcome (only what Employment & separation must act on) | Compliance (Risk & Compliance), on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022), Employment & separation being one of the readers of the findings for whom Confirmation 20 (10 December 2026) has a row drawn | yes | when an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee (mgmt2-032, mgmt2-033) |
+| Findings of a fraud investigation in Accounting & financial reporting that concern an employee | What the investigation on the main branch of `mgmt:journey/suspected-financial-fraud` (nobody in Accounting & financial reporting implicated) found about an employee, for any conduct outcome (only what Employment & separation must act on) | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`), on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Its cross-domain contract is not yet written (exposed side: Finance & Investor Relations) | yes | when the main-branch investigation has closed with findings about an employee |
 | Whom the complaint is about | Whether the person is a Management Team member, and whether a C-level executive | Complaint investigation (Employment & separation) | yes | always |
 | The outcome decided by the C-level executives or the board | The decision on a complaint about a Management Team member. Open: no context-map row carries it (entry, open question 6) | Chief executive officer, Chief technology officer or Board member; the list of their decisions is kept in Governance | yes | when the complaint is about a Management Team member |
 | The outcome decided by a person | The decision on any other complaint, by someone other than the investigator (steward survey Human Resources 5). Open: which role (entry, open question 1) | Open; never the person who investigated the complaint | yes | when the complaint is not about a Management Team member |
@@ -45,7 +49,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 
 ## Preconditions
 
-1. The complaint has been investigated and its findings are recorded (`mgmt:capability/complaint-investigation`; "The outcome of an investigated complaint is decided by a person and recorded").
+1. The complaint has been investigated and its findings are recorded (`mgmt:capability/complaint-investigation`; "The outcome of an investigated complaint is decided by a person and recorded"); or the findings of a fraud investigation that concern an employee have reached Employment & separation, from Compliance on the outside-investigation branch or from Accounting & financial reporting on the main branch (guarantee 8; open register-2 mgmt2-033; Confirmation 20; Q-025).
 2. Where the complaint is about a Management Team member: the outcome has been decided by the C-level executives for a member below C-level, or by the board for a C-level executive (Management domain map, Decisions from review; the two scenarios on Management Team members).
 3. Where a correction of pay is passed on: the wage complaint is upheld and an outcome is recorded ("An upheld wage complaint leads to a correction of pay in a pay run").
 
@@ -58,6 +62,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 5. Organizational well-being is told that an outcome has been reached, so that protection and support for the person who raised the complaint continue ("The outcome of an investigated complaint is decided by a person and recorded"; graph edge "continued protection and support after the outcome").
 6. The findings and the outcome are not passed to a team or to another domain on this contract (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; the route to the executives and the board is open).
 7. The person who decides an outcome is never the person who investigated the complaint ("The investigator does not decide the outcome"; steward survey Human Resources 5).
+8. Findings of an outside fraud investigation (`mgmt:capability/controller-fraud-outside-investigation`, Compliance) that concern an employee are acted on here without a second investigation: Employment & separation decides any conduct outcome on them, short of termination, or refers the case to the reserved termination decision through `mgmt:journey/termination` (guarantee 2). Human Resources does not re-investigate the same facts and does not instruct or join the outside investigator; the investigator decides nothing about employment ("Findings of an outside fraud investigation are acted on without re-investigating"; open register-2 mgmt2-033, with mgmt2-022 and mgmt2-032). The same holds for the findings of the main-branch investigation in Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`), taken as given (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026).
 
 ## Error behaviour
 
@@ -67,7 +72,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 | The outcome asked for would end the person's employment | `mgmt.not-permitted.outcome-would-end-employment` | The person remains an employee; no outcome is recorded (guarantee 2) | Refers the case for a termination decision |
 | An outcome is recorded for a complaint about a Management Team member as decided by anyone other than the C-level executives or the board | `mgmt.not-permitted.management-member-outcome-decided-elsewhere` | No outcome is recorded (guarantee 4) | Puts the findings to the C-level executives, or to the board for a C-level executive |
 | The complaint is about a Management Team member and the executives' or the board's decision is not yet made | `mgmt.not-ready.executive-or-board-outcome-not-decided` | No outcome is recorded or applied | Waits for the decision. Open: how the findings reach them (entry, open question 6) |
-| Who decides the outcome of a complaint that is not about a Management Team member is asked | `mgmt.undecided.corrective-outcome-decider` | The outcome is recorded as decided by the person named; nobody is confirmed as the decider by this contract | Stops and raises the open question (entry, open question 1) |
+| An outcome of a complaint that is not about a Management Team member is to be recorded as decided by the person who investigated it | `mgmt.not-permitted.outcome-decided-by-investigator` (new; second open register, Confirmation 16) | No outcome is recorded (guarantee 7) | Puts the findings to someone other than the investigator. Which role decides is a role question (entry, open question 1; Management domain map open question 13) |
 | Which outcomes may be decided, or on what grounds, is asked | `mgmt.undecided.corrective-outcomes-not-defined` | No list of outcomes is assumed | Stops and raises the open question (entry, open question 2) |
 | What a correction of pay holds, how it is calculated or by when it is paid is asked | `mgmt.undecided.pay-correction-content-and-timing` | The correction is passed on as decided; no amount, method or date is assumed | Stops and raises the open question (entry, open question 3) |
 | A correction of pay is asked to be passed on and the wage complaint is not upheld, or no outcome is recorded | `mgmt.not-found.corrective-outcome-not-recorded` | Nothing is passed to Payroll & benefits | Has the outcome decided and recorded first |
@@ -101,7 +106,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 
 ## Open questions
 
-1. Who decides (entry, open question 1). Guarantees 1 and 7 say a person other than the investigator decides, not which role.
+1. Who decides (entry, open question 1). Guarantees 1 and 7 say a person other than the investigator decides, not which role. Whether the investigator or someone else decides is settled (steward survey Human Resources 5), so `mgmt.undecided.corrective-outcome-decider` is no longer used here and its row is replaced by `mgmt.not-permitted.outcome-decided-by-investigator` (second open register, Confirmation 16, 10 December 2026); which role decides is a role question.
 2. The input "The outcome decided by the C-level executives or the board" crosses from Strategy & Governance with no context-map row; so does the hand-over of findings to them. Reported, not invented.
 3. Whether this capability applies an outcome the board decided about a C-level executive, whose complaint an external investigator investigated (entry, open question 6). Guarantee 4 records it; nothing says who applies it.
 4. Payroll processing's contract covers only the set-up of a new employee, so it has no input for a correction of pay; the `precedes` edge is reported from this side only.

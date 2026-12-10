@@ -79,7 +79,8 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | The allocation is asked to administer a leave, state a membership need, open a vacancy or plan work | `mgmt.not-permitted.leave-need-or-plan-outside-allocation` (new) | Nothing of the leave, the membership need, a vacancy or the plan changes (guarantee 4) | Takes it to Payroll & benefits, Membership & hiring or Project management |
 | An allocation touches the CEO's or the CTO's named authority | `mgmt.undecided.allocation-touching-named-authority` (new) | No allocation is recorded for that responsibility | Stops and raises the open question (entry, open question 3) |
 | Responsibilities are to be handed back to a member returning from a long absence | `mgmt.undecided.handing-back-after-long-absence` (new) | The allocation in force during the absence stands | Stops and raises the open question (entry, open question 5) |
-| The allocation is to be reflected in a member's TMLU | `mgmt.undecided.management-tmlu-not-ratified` (existing; worded for onboarding, would need widening) | No TMLU is read or changed | Stops and raises the open question (Management domain map, open question 2) |
+
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13). Whether an allocation must be reflected in a member's TMLU stays open (entry, open question 7).
 
 ## Rules enforced
 

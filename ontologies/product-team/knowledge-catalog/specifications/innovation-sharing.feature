@@ -12,7 +12,8 @@
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 5, 10 and 11);
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2 and 14);
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-062, pt-075, pt-076, tech-079)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-062, pt-075, pt-076, tech-079);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044, pt2-054, pt2-055)
 # Not specified because undecided: whether the recording of intellectual property must come
 #          first; what a write-up must contain and whether it may hold customer information or name a person;
 #          whether the Technical Team may decline an innovation at intake. See Open questions in
@@ -66,6 +67,20 @@ Feature: Innovation sharing
     When the Technical Team's innovation intake sends the origin team the outcome and the credit for the discovery
     Then the outcome and the credit are recorded against the innovation in Local innovation
     And no other capability sends them
+
+  # Open register 2, tech2-044 (Board choice C).
+  Scenario: The experiment's findings come back from the Technical Team's innovation intake and are recorded
+    Given an innovation handed over by the team has been tried in a Technical Team experiment
+    When the Technical Team's innovation intake sends the origin team the experiment's findings
+    Then the findings are recorded against the innovation in Local innovation
+    And nothing in the hand-over waited for them
+
+  # Open register 2, tech2-044 (Board choice C), with the condition of pt-product-evolution; open register, pt-076.
+  Scenario: The origin team's advice on meaning does not bind it to adopt the generalized result
+    Given the Innovation generalizer has asked the origin team, through the Technical Team's innovation intake, what the innovation means
+    When the origin team gives its answer
+    Then the answer is advice and the approval of the generalized draft does not wait for it
+    And the origin team is not bound by its advice to adopt the generalized result
 
   Scenario: The harvest of a product being retired comes first and covers reusable knowledge
     Given the Management Team has decided to retire the product

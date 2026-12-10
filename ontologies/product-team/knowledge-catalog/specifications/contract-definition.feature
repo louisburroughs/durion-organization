@@ -6,7 +6,9 @@
 #          ontologies/product-team/domain-models/context-map.md ("rules to enforce"; "contracts, MCP catalog");
 #          guidelines/product-ontology/05-contracts-and-tools.md (Backend contracts, Established)
 # rules: pt:catalog/policy/catalog-updated-before-behavior-changes
-# Not covered, because undecided: whether the Technical Team's template binds; what follows an incompatible
+# Decided (Product Development 3): the Technical Team's template is an optional input and binds only once approved
+# as a standard; no scenario is added for it here (confirmations of 10 December 2026, point 16).
+# Not covered, because undecided: what follows an incompatible
 # contract change; whether a contract binding another domain needs more than the curator's approval.
 # See Open questions in capabilities/contract-definition.md.
 Feature: Contract definition

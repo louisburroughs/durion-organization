@@ -55,7 +55,6 @@ operations:
     errors:
       - "tech.not-ready.ontology-measurement-not-validated"
       - "tech.not-ready.measurement-sandbox-not-available"
-      - "tech.undecided.coverage-meaning-not-agreed"
       - "tech.declined.outside-pipeline-ontology-checks"
     permission: "tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks"
     callers:
@@ -64,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: the line with Ontology check integration. The onward route is settled (Knowledge Engineering 3)."
+    open_note: "Contract open question 3: the line with Ontology check integration. The onward route is settled (Knowledge Engineering 3). Coverage meaning settled (Experimentation & Innovation 9); tech.undecided.coverage-meaning-not-agreed removed (open-register-2 CONFIRMATIONS.md point 16)."
 
   - id: "tech:operation/pipeline-ontology-checks/check-ontology"
     purpose: "Run the released ontology checks on a team's own ontology in the team's pipeline and give the team the findings."
@@ -153,7 +152,7 @@ events:
     operation: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"
 
 open_questions:
-  - "No event goes to a Product Team directly: the packaged steps go on through CI/CD practices & pipeline tooling, and the tools on 'ontology validation tooling' (Knowledge Engineering 3); no operation is designed for the second route yet."
+  - "No event goes to a Product Team directly from this capability: the packaged steps go on through CI/CD practices & pipeline tooling (this capability keeps only that route), and the tools reach Catalog stewardship & change control on 'ontology validation tooling' (Knowledge Engineering 3) through tech:operation/ontology-coverage-measurement/publish-coverage-tooling, tech:operation/ontology-freshness-measurement/publish-freshness-tooling and tech:operation/ontology-consistency-checking/publish-consistency-checks (open-register-2 FINAL-SET tech2-022)."
   - "No operation warns teams running a faulty check or withdraws a release: no validation-tooling fault notification capability exists (contract open question 5)."
   - "The check operation is a query because it changes nothing; whether a team's pipeline stops on a failed check is the team's to set (Knowledge Engineering 2)."
   - "Other journeys use this capability (guideline revision, pre-release check, ontology build and others); only their shared needs are designed here."

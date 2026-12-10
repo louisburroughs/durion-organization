@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: always
-        note: "In this journey, from the Product Team's Catalog steward. Open: no rule obliges the notice and no context-map row carries it (contract open question 2)."
+        note: "In this journey, from the Product Team's Catalog steward, on the two-way row with Catalog stewardship & change control (Product Ontology 15; pt-080; widened by Q-129, second confirmation cycle). Open: for assets other than a product's ontology bundle no rule obliges the notice and no row carries it (contract open question 2)."
       - fact: "The asset's origin"
         from: "pt:role/catalog-steward"
         personal_data: false
@@ -143,7 +143,6 @@ operations:
     guarantees: [1, 5, 7, 9]
     errors:
       - "bss.not-found.ip-asset-not-in-record"
-      - "bss.undecided.ip-record-report-to-owner"
     permission: "bss:permission/ip-recording/read-ip-record-entry"
     callers:
       roles:
@@ -220,7 +219,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries a notice of a new asset in, or the record out to Product portfolio management, because no context-map row exists (contract open questions 2 and 6)."
+  - "No event is defined: the record is read where it is kept by Product portfolio management, with no report message (Legal 16; bss.undecided.ip-record-report-to-owner retired, second confirmation cycle, Q-107), and the bundle's notice travels the Catalog stewardship & change control row (Q-129), which no cross-domain contract realizes yet (contract open questions 2 and 6)."
   - "The secondary mode is deterministic; recording is written as unattended with the IP recorder's review after the effect."
   - "Facts are marked as holding no personal data on the assumption that an origin names a team and material, not people; whether it may name a person is open and the record operation stops on it. To be reviewed by Data Management & Security."
   - "Decided 7 December 2026 (Legal 16): Durion's IP record is one record, kept in Intellectual property support for Product portfolio management. The Management Team's mgmt.undecided.ip-record-holder and its capability's mode reason are to be brought into line (survey knock-on notes, bss-legal). The reading operation for Product portfolio management, which waited on a context-map row, is added (read-ip-record-for-product-portfolio-management; open register, bss-093). Run generate_tools.py to assemble its permission."

@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-042)
 ---
 
 # Innovation generalization: capability contract
@@ -34,12 +36,16 @@ Promises Cross-context validation, and through it every team that may later reus
 | Experiment results and lessons | What an investigation of the innovation showed | Technology researcher (graph `relates_to`, "Experiment results and lessons handed over for generalization"). Open: whether a Technical Team experiment is needed in this journey (entry, open question 1) | no | Open |
 | The result of the local trial | What the origin team's own small-scale trial showed | Local innovation (Product Team), through the shared innovation. Open: whether it counts as a result that holds up (entry, open question 1) | no | Open |
 | The approval | Approved or declined, as keeping the original meaning | Innovation generalizer (`tech:role/innovation-generalizer`) | no | before any general form stands |
+| The origin team's advice on meaning | The origin team's answer to the Innovation generalizer's meaning query, recorded as advice | Product Team innovation intake (`tech:capability/product-team-innovation-intake`), which carries the query to Local innovation and the answer back (open register 2, tech2-044) | no | when the origin team answers; the approval does not wait for it |
+| A portability pattern to generalize | A pattern drawn from one team's transfer, to be generalized out of that team's terms | Portability pattern capture (`tech:capability/portability-pattern-capture`), same domain; existing edge `portability-pattern-capture` `requires` this capability (open register 2, tech2-042) | no | when a pattern is to be offered for the pattern catalog |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The draft generalization, awaiting approval | The innovation restated in general terms | Innovation generalizer | no |
+| The meaning query | The Innovation generalizer's question to the origin team about what its innovation means | Product Team innovation intake, which sends it to Local innovation (open register 2, tech2-044). Not sent to the origin team by this capability | no |
+| The generalized portability pattern | A portability pattern restated beyond one team's terms | Portability pattern capture, same domain (open register 2, tech2-042) | no |
 | The generalized innovation | The approved general form, naming its origin team | Cross-context validation, same subdomain; Innovation disseminator, for reading | no |
 | That the draft generalization was declined | That the draft stands for nothing | Innovation generalizer; whoever prepared it | no |
 | The outcome of generalization and validation | That the innovation was generalized and validated, or not | Product Team innovation intake (`tech:capability/product-team-innovation-intake`), which sends the reply to the origin team and the credit back to Local innovation, used at stage 5 of `tech:journey/innovation-generalization-and-validation` (open register, tech-079 and pt-075). Not sent by this capability | no |
@@ -58,8 +64,9 @@ Promises Cross-context validation, and through it every team that may later reus
 3. A generalized innovation is offered to no team for reuse; only a validated innovation passes to Packaging & dissemination ("A generalized innovation is offered to no team until it is validated"; rows "validated innovations"; Technical context map, section 2).
 4. Generalizing approves, changes and stops nothing in the origin team's use of the innovation in its own product, and runs nothing in production ("Generalizing changes nothing in the origin team's product and assigns no intellectual property"; context-map design rules; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 5. Generalizing assigns no intellectual property (same scenario; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
+6. Before approving a draft, the Innovation generalizer may ask the origin team about its meaning, only through Product Team innovation intake; the answer is recorded as advice, the approval does not wait for it, and "The origin team's advice does not bind it to adopt the generalized result (FINAL-SET pt-076: an offer, not an obligation)" ("The origin team's answer on meaning is advice and the approval does not wait"; open register 2, tech2-044).
 
-Not promised, because nothing recorded supports it: that a received innovation is generalized, or when; generalizing with no Technical Team experiment (entry, open question 1); a check of meaning with the origin team (open question 2; the reply is sent by Product Team innovation intake); any order with the recording of intellectual property (open question 3); generalizing material that holds customer data or personal data (open question 4); a change to a shared semantic model (open question 6).
+Not promised, because nothing recorded supports it: that a received innovation is generalized, or when; generalizing with no Technical Team experiment (entry, open question 1); that the origin team answers a meaning query, or agrees with the draft (its answer is advice, guarantee 6); any order with the recording of intellectual property (open question 3); generalizing material that holds customer data or personal data (open question 4); a change to a shared semantic model (open question 6).
 
 ## Error behaviour
 
@@ -74,7 +81,6 @@ Not promised, because nothing recorded supports it: that a received innovation i
 | The Innovation generalizer declines the draft as not keeping the original meaning | `tech.declined.generalization-not-accepted` | No generalized innovation stands; nothing passes on (guarantee 2) | Redrafts and proposes it again |
 | A generalized innovation is asked for and none has been approved for the innovation | `tech.not-found.generalized-innovation-not-found` | Nothing is returned; no draft is returned in its place | Checks whether the innovation has been generalized |
 | Generalization is asked to offer the innovation for reuse, validate or package it, approve or stop anything in the origin team's product, run it in production, or assign intellectual property | `tech.declined.outside-innovation-generalization` | Nothing is offered, validated, packaged, approved, stopped, run or assigned (guarantees 3 to 5) | Goes to Cross-context validation and Packaging & dissemination for reuse; to the Management Team for an assignment of intellectual property |
-| The original meaning is to be checked with the origin team and no agreed link carries the question back | `tech.undecided.meaning-check-with-origin-team-route` | Nothing is sent to the origin team on an unrecorded link; the draft stays a draft | Stops and raises the open question (entry, open question 2) |
 | It is needed whether the innovation must be recorded as Durion intellectual property before it is generalized | `tech.undecided.ip-recording-before-generalization` | Nothing is drafted or refused on that ground on an assumption | Stops and raises the open question (entry, open question 3) |
 | The material holds customer data or personal data | `tech.undecided.innovation-material-data-rules-not-stated` | Nothing of that data is carried into a draft | Stops and raises the open question (entry, open question 4) |
 | The origin team withdraws what it shared | `tech.withdrawn.innovation-withdrawn-by-origin-team` | Open; guarantees 3 to 5 still hold | Stops work on the innovation and raises the open question (entry, open question 5) |
@@ -108,7 +114,7 @@ Edges to other capabilities of `pt:journey/local-innovation-sharing` only. Repor
 ## Open questions
 
 1. Whether a received innovation may be generalized with no Technical Team experiment in this journey, and what makes a result promising (entry, open question 1): precondition 2 cannot be checked against a stated criterion.
-2. The reply to the origin team is settled (open register, tech-079 and pt-075): it is sent by Product Team innovation intake, not by this capability, and the fourth output is closed. Still open: how the original meaning is checked with the origin team (entry, open question 2).
+2. The reply to the origin team is settled (open register, tech-079 and pt-075): it is sent by Product Team innovation intake, not by this capability, and the fourth output is closed. Closed (open register 2, tech2-044, Board choice C): before approving a draft, the Innovation generalizer asks the origin team about its meaning through Product Team innovation intake; the answer is advice and the approval does not wait (guarantee 6). The origin team's advice does not bind it to adopt the generalized result (FINAL-SET pt-076: an offer, not an obligation). `tech.undecided.meaning-check-with-origin-team-route` is no longer used here and is retired. Who answers for the origin team is a role question (`pt:role/innovation-liaison` is a candidate only).
 3. Whether generalizing waits for the recording of intellectual property (entry, open question 3).
 4. Which data may be carried into a generalized form (entry, open question 4).
 5. What follows a withdrawal by the origin team (entry, open question 5).

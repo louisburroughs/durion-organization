@@ -18,7 +18,7 @@ Promises that the records Candidate screening support holds of candidates who we
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| End of the hiring | That a team's hiring has ended and some candidates were not hired | Membership & hiring (Product Team) | no | always |
+| End of the hiring | That a team's hiring for a vacancy has finally ended and some candidates were not hired; the vacancy only. Arrives as the team's event `pt:event/member-selection-and-hiring/hiring-ended`, from `pt:operation/member-selection-and-hiring/record-hiring-ended` (second confirmation cycle, Q-113 and C-06) | Membership & hiring (Product Team) | no | always |
 | Non-hire records | The records of candidates who were not hired; what they contain is not defined (glossary, "Non-hire record") | Already held in Candidate screening support | yes; held in Candidate screening support | always |
 | Retention schedule | How long such records are kept; the period is not set | Records management & retention | no | always |
 | Legal hold | That a hold covers the records, or has been lifted | Records management & retention | no | when a hold is requested |
@@ -32,7 +32,7 @@ Promises that the records Candidate screening support holds of candidates who we
 
 ## Preconditions
 
-1. A team's hiring has ended (scenario "Records of candidates who were not hired are disposed of when retention ends"); in `pt:journey/member-hiring`, after the selected hire is handed over at stage 6.
+1. A team's hiring has ended (scenario "Records of candidates who were not hired are disposed of when retention ends"); in `pt:journey/member-hiring`, after the selected hire is handed over at stage 6. The hand-over itself is not the end: a hiring ends when the selected person has been taken on (Human Resources' `mgmt:event/new-hire-intake/employee-handed-back`, after eligibility is verified), when nobody is selected and the vacancy is given up, or when the vacancy is withdrawn (Q-113). A hiring that ends with nobody selected has no end event yet (open question 7).
 2. Candidate screening support holds records of candidates who were not hired (same scenario), which is so only where `bss:capability/preliminary-candidate-screening` ran for the role.
 3. The retention schedule sets a period for those records (Records management & retention). Not yet true: see Error behaviour.
 
@@ -84,3 +84,4 @@ No rule entry of People Enablement's own. The rules sit in Data Management & Sec
 4. What counts as a non-hire record, and whether a recruiting partner must dispose of its copies (entry, open question 3).
 5. One term is still to be chosen between "non-hire record" and "unsuccessful candidates' records" (Business Support glossary).
 6. Whether a candidate may ask for earlier deletion or a copy: Privacy & data protection; depends on the jurisdiction (entry, open question 4).
+7. A hiring that ends with nobody selected sends no `hiring-ended` until the Product Team decides whether a team may give up the vacancy (open question 8 of `pt:catalog/contract/member-selection-and-hiring`); for that case the retention of non-hire records does not start (second confirmation cycle, Q-113: left open in both designs). When retention starts stays Records management & retention's rule (`bss.undecided.candidate-record-retention-period`).

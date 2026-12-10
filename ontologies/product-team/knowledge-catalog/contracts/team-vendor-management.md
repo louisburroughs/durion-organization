@@ -26,6 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-082)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team vendor management: capability contract
@@ -36,7 +37,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The signed contract | That a contract with an outside service provider has been signed, and the contract | Outside service contracting (same subdomain), which receives the signature result (steward survey, Finance 12). Open: no context-map row carries the result to the subdomain from where it was signed (question 2) | Open: yes where the provider, its signatory or its contact is a person; held in Purchasing & outside services | always, to file a vendor |
+| The signed contract | That a contract with an outside service provider has been signed, and the contract | Outside service contracting (same subdomain), which receives the signature result (steward survey, Finance 12) on the two-way rows "Vendor contracts for the signature-limit check ...; signature within the limit, and the signature result back" (Business Support Team) and "Above-limit purchases for decision and signature; the signature result back" (Management Team) | Open: yes where the provider, its signatory or its contact is a person; held in Purchasing & outside services | always, to file a vendor |
 | The drafted entry | The provider, its contract and the dates that matter for it, as drafted for the record | Purchasing & outside services; Team purchasing coordinator | Open, as above | always |
 | The approval of the entry | That the accountable role approves or declines the drafted entry | Team purchasing coordinator | no | always, before an entry stands |
 | Vendor-management advice | Business Support's advice on a vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
@@ -86,7 +87,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A vendor or a vendor contract is looked for and the record holds none | `pt.not-found.team-vendor-not-found` (*new*) | Nothing is returned | Check whether a contract was signed and filed |
 | Disposal is asked for and a legal hold covers the records (precondition 3) | `pt.declined.vendor-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention schedule sets no period for vendor and purchase records | `pt.undecided.vendor-record-retention-period` (*new*) | The records are kept | Stop and raise the open question (question 5) |
-| The signed contract, or the team's vendor record, is to cross to or from a subdomain no context-map row links for it | `pt.undecided.signed-vendor-contract-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (questions 2 and 3) |
+| The team's vendor record is to be read by a subdomain outside Purchasing & outside services that no context-map row links for it | `pt.undecided.signed-vendor-contract-handover-not-agreed` (*new*; narrowed in open register 2: the signed contract's arrival is settled by Finance 12 and no longer raises it) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 3) |
 | A renewal, a renegotiation or an exit is to be recorded as decided | `pt.undecided.vendor-renewal-decision-route` (*new*) | Open: no rule says whether the accountable role or the team's consensus decides | Stop and raise the open question (question 1) |
 
 ## Rules enforced
@@ -125,7 +126,7 @@ For the steward:
 
 Parked:
 
-2. **How the signed contract reaches this subdomain**: settled in part (Finance 12): the signature result goes to Outside service contracting, which passes the signed contract on inside the subdomain, and a provider becomes a team vendor only once signed. No context-map row yet carries the result from the signer. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+2. Settled (Finance 12; checked in open register 2, confirmation 16): the signature result goes to Outside service contracting, which passes the signed contract on inside the subdomain, and a provider becomes a team vendor only once signed. The result comes back on the two-way rows already drawn to Business Support (signature within the limit) and to the Management Team (above-limit signature).
 3. **Who else may read the team's vendor record** (Contract support, Procurement, Product succession & continuity, Payables): no context-map row carries it.
 4. **What a performance review tests and how often.**
 5. **The retention period for vendor and purchase records**, and the jurisdictions it depends on (US federal and the states involved, which are not listed; Canada).

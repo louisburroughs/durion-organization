@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5 and 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Key-person dependency management: capability contract
@@ -46,7 +48,7 @@ Promises the Management Team that it knows where its own work depends on a singl
 | A dependency only a new member can relieve | Which responsibility or capacity the team cannot cover from its present members; names no person (*Proposed*, following Member departure handover) | Membership & hiring; Management Team membership steward | no |
 | The team's input on critical people | Which of the Management Team's responsibilities depend on a single member | Enterprise risk (Corporate continuity planning; Continuity and emergency coordinator). Open: no context-map row; whether it names members (entry, open questions 1 and 2) | open; treated as by responsibility |
 | Accounts only one member holds | Open: what is passed, if anything; never credentials | Open (Workplace technology & support; graph, "emergency access to critical accounts held by one person"). No context-map row | Open |
-| The team's aggregate people-risk signal | Open: form and route undecided (journey gap) | Open (Enterprise risk; graph relation) | Open |
+| The team's residual key-person dependency, for its risk report | The residual dependency, carried in the team's one approved risk report per cycle ("no risk" when none); a group too small to hide a person is merged or withheld, with the reason given (steward survey decisions, Risk & Compliance 5 and 7) | Project management ([Team risk reporting](team-risk-reporting.md), `mgmt:capability/team-risk-reporting`), which sends the Management Team's one risk report per cycle to Enterprise risk on the row "Project management to Enterprise risk" (second confirmation cycle, Q-083; The Board, C-14, 10 December 2026) | by responsibility; no member named |
 
 ## Preconditions
 
@@ -62,7 +64,7 @@ Promises the Management Team that it knows where its own work depends on a singl
 3. A dependency only a new member can relieve goes to Membership & hiring as an input to the membership need; no vacancy is opened and no need is stated on it by this capability ("A dependency only a new member can relieve is an input to the need, not a vacancy"; Management domain map, Decisions from review, 5 December 2026).
 4. In the continuity journey, which of the team's responsibilities depend on a single member is given to Corporate continuity planning; the team goes on managing its own key-person dependency and no company-wide view is assembled ("The continuity plan receives the team's input without taking over the team's view"; `pt:catalog/policy/team-manages-its-own-key-person-dependency`, point 2; `mgmt:catalog/contract/corporate-continuity-planning`, guarantee 5).
 5. The capability holds, grants and uses no access; emergency access to an account only one member holds is a matter for Workplace technology & support ("Emergency access to an account one member holds is not held here"; Management domain map, Decisions from review, break-glass access).
-6. Nothing is passed to Enterprise risk as a people-risk signal, and no member is named in the input to the continuity plan, on an assumed rule: the work stops on the open question (entry, open questions 2 and 3). No scenario: undecided.
+6. No member is named in the input to the continuity plan on an assumed rule: the work stops on the open question (entry, open question 2). The team's residual key-person dependency reaches Enterprise risk only in the team's one approved risk report per cycle, and a group too small to hide a person is merged or withheld with the reason given (steward survey decisions, Risk & Compliance 5 and 7; second open register, Confirmation 16). No scenario yet.
 
 ## Error behaviour
 
@@ -76,7 +78,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). New codes a
 | A view of another team's key-person dependency, or a company-wide view, is asked for or offered | `mgmt.not-permitted.company-wide-key-person-view` (new) | No view beyond the Management Team's own is assembled or held (guarantee 4) | Leaves each team's dependency with that team |
 | A dependency is to be passed to Membership & hiring and nobody has found that only a new member can relieve it | `mgmt.undecided.new-member-only-dependency-not-judged` (new) | Nothing is passed to Membership & hiring | Stops and raises the open question (entry, open question 5) |
 | The input to the continuity plan would name the member a dependency rests on | `mgmt.undecided.key-person-input-names-members` (new) | The input is given by responsibility only (guarantee 6) | Stops and raises the open question (entry, open question 2) |
-| The team's aggregate people-risk signal is to go to Enterprise risk | `mgmt.undecided.team-people-risk-signal-route` (existing) | Nothing is passed over an assumed route (guarantee 6) | Stops and raises the open question (entry, open question 3) |
 | Whether an account counts as critical is needed | `mgmt.undecided.critical-account-not-defined` (existing) | The account is listed as held by one member without being called critical | Stops and raises the open question (entry, open question 7) |
 | When a scheduled review of key-person dependency is due is needed | `mgmt.undecided.key-person-review-schedule-not-defined` (new) | No review is reported as due or overdue | Stops and raises the open question (entry, open question 4) |
 
@@ -96,6 +97,8 @@ Edges to capabilities of `mgmt:journey/corporate-continuity-plan` only.
 | --- | --- | --- | --- |
 | Key-person dependency management (`mgmt:capability/key-person-dependency-management`) | precedes | Corporate continuity planning (`mgmt:capability/corporate-continuity-planning`) | The journey gathers inputs on critical people at stage 1 and prepares or revises the plan at stage 3; the continuity contract lists "The Management Team's own key-person dependency" among its inputs. Mere order, not `requires`: the input crosses no context-map row and whether it names members is undecided |
 
+Outside this journey, `mgmt:journey/mgmt-key-person-dependency` stage 5: this capability `precedes` [Team risk reporting](team-risk-reporting.md) (the residual dependency is an aggregate input to the team's report; *Proposed*, mirroring the Product Team's `key-dependency-tracking` `precedes` `team-risk-reporting`, pt-030; listed in the apply notes for the steward).
+
 No edge to the other capabilities of stage 1 (supplier risk and exit planning, break-glass access custody, cash flow and treasury management): each gathers a separate input and no source makes one depend on another. Break-glass access custody is related through accounts only one member holds, but no context-map row carries anything between them (entry, open question 1).
 
 ## Links
@@ -111,7 +114,7 @@ No edge to the other capabilities of stage 1 (supplier risk and exit planning, b
 
 1. No context-map row carries the team's input on critical people or its aggregate people-risk signal to Enterprise risk, or anything about accounts only one member holds to Workplace technology & support (entry, open question 1).
 2. Whether the input to the continuity plan names members (entry, open question 2).
-3. How the team's aggregate people-risk signal reaches Enterprise risk, and whether a team this small can report one without pointing to a person (entry, open question 3).
+3. *Settled (Risk & Compliance 5 and 7; second open register, Confirmation 16):* the residual dependency goes in the team's one approved risk report per cycle; a group too small to hide a person is merged or withheld with the reason given (guarantee 6); `mgmt.undecided.team-people-risk-signal-route` is no longer raised here. *Settled (second confirmation cycle, Q-083; The Board, C-14, 10 December 2026):* the report is assembled and sent by the new candidate capability [Team risk reporting](team-risk-reporting.md), in Project management, on the row Project management to Enterprise risk (to be drawn by the cartographer); this capability's residual dependency is an input to it.
 4. How often the review is held (entry, open question 4).
 5. Who finds that only a new member can relieve a dependency (entry, open question 5).
 6. Who confirms a listed dependency (entry, open question 6).

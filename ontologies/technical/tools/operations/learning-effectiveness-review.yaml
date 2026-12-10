@@ -276,10 +276,51 @@ operations:
     open: true
     open_note: "Who may read the feedback and for how long it is kept is not recorded; the stage 2 use in the graph is a change listed in the open-register notes (bss-038)."
 
-events: []
+  - id: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
+    purpose: "Hand the part of the collected member feedback that is about Business Support's people-practice materials and training to People-practice training & materials, aggregated, with no member names."
+    kind: command
+    when_to_use: >-
+      Use it when collected member feedback includes feedback on Business Support's people-practice
+      materials or training (open register 2, bss2-042). An AI agent may help aggregate it in a session a
+      person is driving.
+    when_not_to_use: >-
+      Never hand over a member's name, an assessment, a development plan, a progress finding, anything
+      said in Business Support coaching, or feedback on a member's own development: those stay in the
+      Technical Team. It is feedback, not a request for approval.
+    inputs:
+      - fact: "The collected member feedback"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Technical Team's aggregated feedback on the materials and training"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: []
+    guarantees: [5, 8]
+    errors:
+      - "tech.declined.outside-learning-effectiveness-review"
+      - "tech.not-permitted.coaching-content-not-used"
+    permission: "tech:permission/learning-effectiveness-review/hand-over-materials-feedback"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The context-map row is proposed for the cartographer and not yet drawn (bss2-042); how small a group may be before aggregated feedback could identify a member is not stated."
+
+events:
+  - id: "tech:event/learning-effectiveness-review/materials-feedback-handed-over"
+    direction: emits
+    fact: "Technical Team's aggregated feedback on the materials and training"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback"
+    counterpart: "bss:subdomain/people-practice-training-materials"
+    operation: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
 
 open_questions:
-  - "No event is defined: every input and output stays inside Talent Development, whose subdomains may share a model."
+  - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model. The Business Support side does not yet name a consumed event."
   - "The review across members (talent practice review and other journeys) has no operation."
   - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
   - "No review of the personal-data flags by Data Management & Security has been done."

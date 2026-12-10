@@ -10,10 +10,11 @@
 #          Established), graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
-# Not covered, because undecided: what follows an incompatible change (whether a pipeline stops, how it bears on the
-# release decision); which kinds of change count as incompatible; how a deliberate breaking change is versioned and
-# announced; which route carries the check to a Product Team. See Open questions in
-# capabilities/contract-compatibility-checking.md.
+# Not covered, because undecided: which kinds of change count as incompatible; how a deliberate breaking change is
+# versioned and announced. What follows an incompatible change is settled on the Technical side (a finding the team
+# weighs, blocking only where the team or an approved standard makes it so; open register 2, Q-126) and is stated in
+# contract guarantee 6, with no scenario yet. See Open questions in capabilities/contract-compatibility-checking.md. The route to a Product Team is
+# settled: only the row "pipeline tooling, CI checks" to DevOps (open register 2, FINAL-SET.md tech2-032).
 Feature: Contract compatibility checking
 
   Scenario: The compatibility check is released only after it is tested in a tools-development sandbox

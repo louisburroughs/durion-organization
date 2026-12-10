@@ -43,9 +43,9 @@ operations:
         note: "Open: whether a review draws on it (contract open question 4)."
       - fact: "Ready members long unselected"
         from: "tech:subdomain/advancement-transfer-pathways"
-        personal_data: true
+        personal_data: false
         required: conditional
-        note: "When the Technical Team's approved report calls for the review. Open: named or counted (contract open question 2); flagged as personal data until decided."
+        note: "When the Technical Team's approved report calls for the review. Counts only; members are named only when employment changes (steward survey Human Resources 9; Technical Talent Development 5; contract open question 2, settled)."
       - fact: "Anonymised coaching patterns"
         from: "open"
         personal_data: false
@@ -59,7 +59,6 @@ operations:
     guarantees: [2, 5, 7, 8, 9]
     errors:
       - "mgmt.not-ready.retention-risk-signals-not-available"
-      - "mgmt.undecided.individual-or-aggregate-outcome"
       - "mgmt.declined.outside-retention-risk-review"
     permission: "mgmt:permission/retention-risk-review/propose-retention-risk-review"
     callers:
@@ -74,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the compiled review and its suggested actions may stand and be passed on."
     open: true
-    open_note: "The response to a ready member long unselected is noting, a suggestion, or action within published rates, and engagement signals come in aggregate only (steward survey Human Resources 17). Which signals a review draws on, and whether the Technical Team's report names members, are open (contract open questions 2 and 4)."
+    open_note: "The response to a ready member long unselected is noting, a suggestion, or action within published rates, and engagement signals come in aggregate only (steward survey Human Resources 17). The Technical Team's report counts and names nobody (contract open question 2, settled). Which signals a review draws on is open (contract open question 4)."
 
   - id: "mgmt:operation/retention-risk-review/approve-retention-risk-review"
     purpose: "Approve a compiled retention-risk review, pass its suggested actions to where retention actions are decided and its trends, in aggregate, to people-risk reporting."
@@ -104,7 +103,7 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-found.retention-risk-review-not-found"
-      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.declined.outside-retention-risk-review"
     permission: "mgmt:permission/retention-risk-review/approve-retention-risk-review"
     callers:

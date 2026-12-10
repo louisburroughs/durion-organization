@@ -55,7 +55,7 @@ Candidate, from the graph. Mode: AI-autonomous. Provider: in-house. Reason: "Com
 - For a question: an answer resting only on the published language has been given, or the question has been found not answerable from the published language and left to the Support specialist (*Proposed* reading of the graph description and the grounded-answers contract).
 - In this journey: every *reusable answer* (*Proposed* term: an answer kept for reuse across requests, composed from the approved catalog; graph contributing edge of the Education content author) that rests on the corrected entry has been either recomposed from the corrected version or withdrawn. The journey's outcome is that "support answers ... follow it" (journey map).
 
-Telling customers who were given a wrong answer is not part of it: whether and how they are told is a gap on stage 7 and is open (open question 1).
+Telling customers who were given a wrong answer is not part of it: Support request handling tells them, from the correction notice (steward survey, Product Ontology 13; open register 2, confirmation 16). Which customers received such an answer is open (open question 1).
 
 ## Exceptions
 
@@ -69,7 +69,7 @@ Settled by the graph, the maps or a catalog contract:
 
 Not settled; each is an open question:
 
-- Whether and how customers given a wrong answer are told (gap on stage 7), and which customers received an answer resting on a given entry (gap on stage 2 of `pt:journey/wrong-answer-correction`).
+- Which customers received an answer resting on a given entry (gap on stage 2 of `pt:journey/wrong-answer-correction`).
 - The sampling (open question 3), and the route back for a suspected wrong meaning (open question 4).
 
 ## Rules it depends on
@@ -96,7 +96,7 @@ Jurisdiction: answers composed by AI go to customers in the US, and possibly Can
 
 ## Open questions
 
-1. **Customers given a wrong answer** (gap on stage 7 of `pt:journey/catalog-error-correction`): whether and how they are told, and which capability tells them. `pt:journey/wrong-answer-correction` puts the notice in Support request handling (stage 4) and names no capability that traces which customers received an answer from a given entry (gap on its stage 2).
+1. **Customers given a wrong answer.** Settled as to whether and which capability (steward survey, Product Ontology 13): they are told, by Support request handling, from the correction notice. Still open: how they are found. `pt:journey/wrong-answer-correction` puts the notice in Support request handling (stage 4) and names no capability that traces which customers received an answer from a given entry (gap on its stage 2).
 2. **What crosses with a correction.** *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses to Customer support on the row "grounded answers", and the grounded-answers contract exposes it.
 3. **Sampling.** Which role samples answers afterwards, how often, and what follows a wrong answer found in a sample; the mode reason names no role.
 4. **Route back to the catalog.** How Customer support reports a meaning it finds wrong or missing; no context-map row runs from Customer support to Catalog stewardship & change control (grounded-answers contract, open question 2).

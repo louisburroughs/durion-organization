@@ -16,6 +16,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # TMLU procedure stewardship
@@ -31,7 +33,7 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 Candidates from the graph; none is agreed.
 
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
-- Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; safekeeping of the original TMLUs for termination cases); Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`; use of the procedures in the Management Team's own TMLUs and hand-over of originals for termination cases).
+- Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; safekeeping of the original TMLUs for termination cases); Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`; use of the procedures in the Management Team's own TMLUs and hand-over of originals for termination cases, added to stage 2 of `mgmt:journey/termination-tmlu-custody` by open register 2, mgmt2-065).
 - On the other side: the TMLU facilitator (Business Support Team) receives the procedures; each team's TMLU steward keeps the team's own records.
 
 ## How it is done
@@ -61,12 +63,20 @@ Settled by the sources:
 - Until the full procedures are published, Governance issues interim TMLU procedures now; TMLUs may be negotiated and facilitated meanwhile, and facilitation is not blocked (Strategy & Governance 4).
 - Under the interim procedures, a negotiated TMLU becomes agreed when the member and the colleagues affected agree it and the team confirms it by consensus. A facilitation that ends without agreement ends as one, with conflict coaching as the next step. In a team being rebuilt, the formed members hold the team's side, and TMLUs are agreed before hiring returns to the team (Strategy & Governance 4).
 
+Settled by open register 2 (10 December 2026, mgmt2-065, Board answer 10):
+
+- **A Management Team member's original** passes to Governance by the same route as the other teams: only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, in one hand-over from `mgmt:capability/member-tmlu-record-keeping` (Responsibilities & TMLUs) on the row "Responsibilities & TMLUs -> Governance: the original Management TMLU record when a termination case opens (the team keeps a copy)". The team keeps a copy and records only the fact of the hand-over. Governance is a subdomain of the Management Team, not a team: the Management Team keeps both the copy and the original.
+- **The record is never kept by the person it concerns.** Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original. Who covers the role is a role question and stays open.
+- A Technical Team member's original passes the same way (Technical Team Management 10; Management context map, row Technical Team -> Governance).
+- **Every team keeps its own originals** (Confirmation 2 of the second open register, The Board, 10 December 2026): Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it; Product Teams and Business Support follow the same rule. `mgmt.undecided.original-tmlu-custody-transfer` is no longer raised.
+- **No routine request for an original** (The Board, second confirmation cycle, C-01; Q-036): the member is told when a termination case starts; Employment & separation then tells the team, in its own message and without the grounds, that the original is to be handed to Governance. Governance follows up only if the original does not arrive, after the member has been told, naming no grounds.
+- **The team keeps a marked copy** (Q-033): marked as a copy, with the fact and date of the hand-over; Governance holds the original only, and a copy is never taken in its place.
+- **The procedures are published once and sent to each consumer** (Q-050, Q-051 option B): TMLU facilitation, Business Support's Responsibilities & TMLUs and the Management Team's Responsibilities & TMLUs receive the one event.
+
 Not settled; each is an open question:
 
 - The content of the interim procedures beyond the points above.
-- When and how custody of an original passes from the team to Governance, and what the team keeps.
 - A case does not lead to termination after all: what happens to the original held in Governance.
-- A Management Team member's TMLU: whether such TMLUs exist is not ratified.
 - A procedure changes while a negotiation is under way.
 
 ## Rules it depends on
@@ -95,8 +105,8 @@ Not settled; each is an open question:
 1. What stage 4 of `tech:journey/first-tmlu-agreement` asks of this capability. The sources support only that the record follows the procedures in force and that nothing passes to Governance; whether a first TMLU is also reported, registered or checked in Governance is not recorded. For the steward: it changes the journey's stage and this specification's outcome.
 2. The content of the TMLU procedures beyond what Strategy & Governance 4 sets for the interim procedures. The operating model's proposals are evidence only.
 3. Settled on 7 December 2026 (Strategy & Governance 3): the Management Team agrees a change, and it is in force when Operating procedure documentation publishes it. Whether the teams also ratify the full procedures ("acceptance procedures to be ratified", operating model) is not recorded.
-4. When and how custody of an original passes from a team to Governance, what "a case that leads to termination" covers, and whether the team keeps a copy (journey gap; Product Team policy, open question 1).
-5. No context-map row carries the procedures to the Technical, Product or Management Teams' Responsibilities & TMLUs, or an original from a team to Governance. Reported as hand-overs with no row.
-6. Whether Management Team members have TMLUs (Management domain map, open question 2).
+4. *Settled* (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026): for every team's members, custody passes from the member's own team only when a termination case starts. Still open: what "a case that leads to termination" covers (Product Team policy, open question 1).
+5. No context-map row carries the procedures to the Product Team's Responsibilities & TMLUs, or an original to Governance from a Product Team or Business Support. The Technical row exists; Business Support's Responsibilities & TMLUs receives the procedures on row 339 (Q-051 option B); the Management row "Governance | Responsibilities & TMLUs | The TMLU procedures in force and their changes" is agreed by Governance (Q-050) and is the cartographer's to draw; the Management row "Responsibilities & TMLUs -> Governance" is decided (mgmt2-065), and the rows from a Product Team's and Business Support's TMLU record keeping follow from Confirmation 2; all are the cartographer's to draw.
+6. *Resolved* (Management domain map, open question 2, 7 December 2026): Management Team members have TMLUs, kept in `mgmt:capability/member-tmlu-record-keeping`.
 7. How long an original is kept in Governance and when it is disposed of; the retention schedule sets no period that is recorded.
 8. Outside evidence is missing on a TMLU as an employment record (US federal and the states involved, not listed; Canada by province). No law is stated here.

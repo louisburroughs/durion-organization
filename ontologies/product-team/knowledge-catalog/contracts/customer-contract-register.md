@@ -25,6 +25,10 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-057)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Customer contract register: capability contract
@@ -35,12 +39,12 @@ Promises the Product Team, and those who read from it, that the register holds t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The signed customer contract | The contract, and that it is signed and under which authority | Sales & customer contracts (the result of signature routing). Open: who hands it over (entry, open question 2) | yes: who signed; the customer where it is a person | always |
+| The signed customer contract | The contract, and that it is signed and under which authority | Sales & customer contracts (the result of signature routing). The record of a within-limit signing itself (who signed, when, under which entry of the signing authority register and which limit) stays with Contract support in `bss:capability/delegated-contract-signing` and is not kept here (open register 2 bss2-027). Open: who hands it over (entry, open question 2) | yes: who signed; the customer where it is a person | always |
 | The proposed entry | The obligations and the promised service levels extracted from the signed contract | Sales & customer contracts (prepared there, by AI in the candidate mode) | Open, as the contract | always |
 | The confirmation | That the proposed entry states what the contract says | Account executive | no | always |
 | A change to a contract in the register | A signed amendment or renewal, or that the contract has ended | Account executive; Customer success partner (renewal and expansion entries); Retirement coordinator (ending on product retirement) | Open, as the contract | when terms change or the contract ends |
 | A customer non-renewal | That a customer contract will not be renewed, with the team's consensus to let it lapse, or a renewal not agreed or not signed returned from Renewal management; and, only where the contract requires one, the signed written notice | Customer success & accounts (Renewal management); the team by consensus (Team decision record) (steward survey, Legal 9 and 10) | Open, as the contract | when a contract is not renewed |
-| A request for chargeback evidence | Which customer and charge a card chargeback concerns | Revenue collection & billing operations, Management Team (`mgmt:journey/card-chargeback`, stage 2). Open: no context-map row carries it (steward survey, Go-to-Market 16) | Open: yes where the customer is a person | when a chargeback is raised |
+| A request for chargeback evidence | Which customer and charge a card chargeback concerns | Revenue collection & billing operations, Management Team (`mgmt:journey/card-chargeback`, stage 2), on the existing two-way row Sales & customer contracts to the Management Team, "Requests for chargeback evidence; the evidence back" (steward survey, Go-to-Market 16; open register 2 pt2-034) | Open: yes where the customer is a person | when a chargeback is raised |
 | The retention rule and any notice of a legal hold | How long a contract record is kept; that a hold covers records the team holds | Records management & retention (Business Support Team). Open: no context-map row carries either | no | for disposal |
 
 ## Outputs
@@ -48,10 +52,11 @@ Promises the Product Team, and those who read from it, that the register holds t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The register entry | The signed contract, what it obliges the team to do and the service levels promised | Sales & customer contracts (held there) | yes, as the contract |
-| The service levels promised to each customer | The promised service levels, by customer | SRE and Pricing & subscriptions (context-map rows "Service levels promised to each customer"); Customer support, which designs its support service against them (steward survey, Customer Experience 6; context-map row to be added) | Open: no where the customer is an organization |
+| The service levels promised to each customer | The promised service levels, by customer | SRE and Pricing & subscriptions (context-map rows "Service levels promised to each customer"); Customer support, which designs its support service against them (steward survey, Customer Experience 6; context-map row "Service levels promised to each customer, read from the contract register", agreed by Go-to-Market, open register 2 pt2-023) | Open: no where the customer is an organization |
 | The recorded non-renewal | That the contract is not renewed and ends, for off-boarding | Customer success & accounts (Customer off-boarding) (steward survey, Legal 9) | Open, as the contract |
+| A customer's notice contact | The notice contact recorded for each affected customer, read for the delivery of an approved breach notice in writing (open register 2 pt2-019, a **Proposal** of `pt-customer-experience` taken by consent; `pt:capability/customer-breach-notice-delivery`) | Customer success & accounts (Customer success partner) | Open: yes where the contact is a named person |
 | What a contract obliges | The obligations in an entry | Customer success & accounts (graph: renewals and account reviews). Open: no context-map row names it | Open, as the contract |
-| Chargeback evidence | What the confirmed entry shows of the customer's agreement to the terms and charges in question | Revenue collection & billing operations, Management Team (stage 2 of `mgmt:journey/card-chargeback`; Go-to-Market 16). Open: no context-map row | Open, kept to the minimum the chargeback needs |
+| Chargeback evidence | What the confirmed entry shows of the customer's agreement to the terms and charges in question | Revenue collection & billing operations, Management Team (stage 2 of `mgmt:journey/card-chargeback`; Go-to-Market 16), on the same two-way row (open register 2 pt2-034) | Open, kept to the minimum the chargeback needs |
 
 ## Preconditions
 
@@ -72,7 +77,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 
 ## Error behaviour
 
-`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract. `pt.undecided.chargeback-evidence-handover-not-agreed` is new with the steward-survey decisions and is defined in `errors.md`.
+`pt.declined.records-under-legal-hold` exists; the other codes are new with this contract. `pt.undecided.chargeback-evidence-handover-not-agreed` is no longer used here: the existing two-way row carries the request and the evidence (open register 2 pt2-034); it is retired under the first-register mgmt-099 rule once no contract or tool design uses it.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -85,7 +90,6 @@ Promises the Product Team, and those who read from it, that the register holds t
 | It must be known what an entry or a promised service level must hold | `pt.undecided.register-entry-content` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | A self-service customer's accepted standard terms are to be entered with no signed contract | `pt.undecided.self-service-terms-in-register` | No entry is made on an assumption | Stops and raises the open question (entry, open question 3) |
 | A signed contract that is not a customer contract (a partner contract) is to be entered | `pt.undecided.register-for-partner-contracts` | No entry is made on an assumption | Stops and raises the open question (entry, open question 4) |
-| Chargeback evidence is to be sent to Revenue collection & billing operations and no context-map row carries it | `pt.undecided.chargeback-evidence-handover-not-agreed` | The evidence is prepared from confirmed entries; nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (open question 7) |
 | A customer non-renewal is to be recorded with neither the team's recorded consensus nor a non-renewal returned from Renewal management | `pt.not-ready.customer-non-renewal-not-agreed` | Nothing is recorded as the contract's ending; nothing goes to off-boarding (guarantee 8) | Takes the non-renewal to the team's consensus (Consensus decision-making) |
 | The register is asked for by a subdomain no context-map row links to it for that | `pt.undecided.register-reading-not-agreed` | Nothing that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 7) |
 
@@ -121,7 +125,7 @@ No edge to Corporate records keeping (`mgmt:capability/corporate-records-keeping
 1. What an entry and a promised service level hold (entry, open question 1). Guarantee 1 names the kinds of fact only.
 2. Who hands the signed contract over, and whether the corporation's records also keep it (entry, open question 2).
 3. No disposal can be promised: no retention period is written and no row carries the schedule or a hold notice to the team (entry, open question 5).
-4. Readers with no context-map row (entry, open question 7): the output to Customer success & accounts rests on the graph alone. Customer support's reading of the promised service levels is decided (Customer Experience 6); its context-map row is to be added.
+4. Readers with no context-map row (entry, open question 7): the output to Customer success & accounts rests on the graph alone. Settled for Customer support: its reading of the promised service levels is decided (Customer Experience 6) and rides the row Sales & customer contracts to Customer support, to which Go-to-Market agrees with no objection (open register 2 pt2-023).
 5. Self-service customers and partner contracts (entry, open questions 3 and 4).
 6. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.
-7. Chargeback evidence (Go-to-Market 16): decided as a step of Sales & customer contracts drawn from this register; settled as the operation `hand-over-chargeback-evidence` of this capability, with no new capability (open register pt-057, Board choice B), on the condition that stage 2 of `mgmt:journey/card-chargeback` still names the hand-over to Revenue collection & billing operations. Still open: no context-map row carries the request or the evidence between Revenue collection & billing operations and Sales & customer contracts. Needs agreement from `mgmt-finance-investor-relations`.
+7. Chargeback evidence (Go-to-Market 16): decided as a step of Sales & customer contracts drawn from this register; settled as the operation `hand-over-chargeback-evidence` of this capability, with no new capability (open register pt-057, Board choice B), on the condition that stage 2 of `mgmt:journey/card-chargeback` still names the hand-over to Revenue collection & billing operations. Settled (open register 2 pt2-034): no new row; the existing two-way row Sales & customer contracts to the Management Team, "Requests for chargeback evidence; the evidence back" (Management map: Product Teams to Revenue collection & billing operations), carries the request and the evidence. Still open: the role that supplies it (pt2-072, R).

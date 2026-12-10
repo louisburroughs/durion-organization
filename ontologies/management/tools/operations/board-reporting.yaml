@@ -93,13 +93,33 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Open: by which link. A matter about a person is personal data, held in Governance."
+        note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Among them: the Management Team's view, given by consensus, and the candidates it proposes for a successor CEO or CTO; the board chooses and appoints (Confirmation 1 of open register 2). Open: by which link. A matter about a person is personal data, held in Governance."
+      - fact: "Notice that an outside fraud investigation is open"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "Open register 2, mgmt2-031 (contract guarantee 9): whenever an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting opens (Confirmations 4 and 20). Not the findings. The context-map row from Compliance to Governance is to be drawn."
+      - fact: "The result of a closed outside fraud investigation"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "The established loss and the control failures found, for the board; Governance acts on none of it (mgmt2-031)."
+      - fact: "The result of the later review of binding emergency decisions"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "Over row 42, after Enterprise risk's record-binding-decision-review (open register 2, mgmt2-042; contract guarantee 10)."
+      - fact: "A team's unresolved matter, for the board's answer"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "A matter a team still could not agree after an escalation's outcome, with each member's position, sent to Governance by the team (Q-087): from pt:operation/deadlock-escalation/hand-over-unresolved-matter (confirmed C-06), tech:operation/escalation-to-management/record-board-referral, or Business Support's Consensus decisions & escalation. Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 6, 7]
+    guarantees: [2, 6, 7, 9, 10, 11, 12]
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
       - "mgmt.not-permitted.matter-not-reserved-to-board"
@@ -224,8 +244,16 @@ operations:
       - fact: "The board's decisions, for the corporate record"
         to: "mgmt:subdomain/governance"
         personal_data: false
+      - fact: "The board's answer on a team's unresolved matter"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+        note: "For mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team; it binds the team (The Board, C-02; Q-086 option B; contract guarantee 13)."
+      - fact: "The board's appointment of a successor CEO or CTO"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        note: "Only for a successor CEO or CTO appointed by the board, for new-hire intake, on drawn row 168 (Q-018; contract guarantee 11). Event mgmt:event/board-reporting/successor-appointed (draft name given by Governance)."
     preconditions: [3]
-    guarantees: [3, 4, 6]
+    guarantees: [3, 4, 6, 11, 13]
     errors:
       - "mgmt.not-ready.board-decision-not-given"
       - "mgmt.declined.board-approval-not-given"
@@ -243,10 +271,79 @@ operations:
     open: true
     open_note: "The decision goes back to Capital planning (Finance & Investor Relations 2) and to Procurement for larger capital items (Shared Operations 9), but no context-map row carries either yet, nor one to Accounting & financial reporting; what a subdomain may do after the board does not approve is open (contract open question 3; entry open question 4)."
 
+  - id: "mgmt:operation/board-reporting/issue-shared-emergency-notice"
+    purpose: "Tell the board at once that the shared part of a declared emergency is the board's to decide, because the CEO and the CTO cannot agree it in the time the emergency allows."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk has declared an emergency that touches both the CEO's and the
+      CTO's domains and the two executives say they cannot agree the shared part in time. It is
+      sent at once, outside the board-pack cycle.
+    when_not_to_use: >-
+      Never called by an AI agent: dealing with the board is done by a person. It decides nothing
+      on the shared part, which is the board's, and it is not used for an emergency touching one
+      domain only, which the executive of that domain decides.
+    inputs:
+      - fact: "A shared emergency part the executives cannot agree"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+        note: "Or from the Chief technology officer; the shared part is decided by both together, or by the board if they cannot agree in time (open register mgmt-087)."
+      - fact: "The declared emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Notice to the board of a shared emergency decision"
+        to: "external party: board of directors & advisors"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [8]
+    errors:
+      - "mgmt.not-found.declared-emergency-not-found"
+      - "mgmt.not-ready.shared-emergency-part-not-referred"
+    permission: "mgmt:permission/board-reporting/issue-shared-emergency-notice"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the notice states the declared emergency and that the shared part is the board's to decide, and nothing more."
+    open: true
+    open_note: "Added by open register 2, mgmt2-043, from open register mgmt-087 (contract guarantee 8). The form of the notice is not recorded, and which role sends it is a role question (candidate roles only)."
+
+events:
+  - id: "mgmt:event/risk-appetite-reporting/risk-appetite-reporting"
+    direction: consumes
+    fact: "The approved report of the aggregate risk position against the risk appetite"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/board-reporting/propose-board-pack"
+  - id: "mgmt:event/board-reporting/successor-appointed"
+    direction: emits
+    fact: "The board's appointee as successor CEO or CTO, for the usual new-hire intake"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/board-reporting/record-board-decision"
+  - id: "pt:event/deadlock-escalation/unresolved-matter-handed-over"
+    direction: consumes
+    fact: "A matter the team still could not agree after an escalation's outcome, with each member's position, sent to Governance for the board"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/board-reporting/propose-board-pack"
+
 open_questions:
-  - "No events are defined: no cross-domain contract exists for any hand-over of this capability. The row Enterprise risk to Governance (risk appetite reporting) is Enterprise risk's to write; the board is an external party."
+  - "Events: risk appetite reporting in (Enterprise risk's contract); a Product Team's unresolved matter in (Q-087); the board's appointee out to Talent acquisition (Q-018, governance-to-talent-acquisition-board-appointees). The board's answer on a team's unresolved matter passes inside Governance to escalated-deadlock-resolution with no event. The board is an external party."
   - "The capital allocation, borrowing and capital-raise terms are matters for the board after the Management Team's consensus (Finance & Investor Relations 2)."
   - "The mode's rule puts an approval block on issue-board-pack and record-board-decision; both are acts of the accountable role holder in person (secondary mode human-only), so the block restates who acts and is not a second approval."
   - "The board's reserved set (Strategy & Governance 1) is the list propose-board-pack checks a matter against; it is not closed, and a later recorded decision may add to it."
-  - "Open register item mgmt-087 (contract guarantee 8): Governance tells the board at once when a shared emergency decision of the CEO and the CTO goes to the board. Dealing with the board is done by a person, so the notice is made by the corporate secretary or the CEO; no separate operation is added because the notice is outside the board-pack cycle and its form is not recorded (steward)."
+  - "Open register item mgmt-087 (contract guarantee 8): Governance tells the board at once when a shared emergency decision of the CEO and the CTO goes to the board. The operation issue-shared-emergency-notice carries it (open register 2, mgmt2-043); dealing with the board is done by a person, and the notice's form is not recorded."
+  - "Open register 2, mgmt2-031 and mgmt2-042: the notice and result of an outside fraud investigation (from Compliance) and the result of the review of an emergency's binding decisions (from Enterprise risk, over row 42) are inputs of propose-board-pack. No context-map row yet carries the investigation facts from Compliance to Governance."
   - "Minuting and recording resolutions sit in Corporate records keeping (same subdomain), not written yet; record-board-decision hands the decision to it without an event."

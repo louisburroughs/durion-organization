@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/legal-constraint-explanation
 graph_nodes: [bss:capability/legal-constraint-explanation]
-sources: [bss:catalog/capability/legal-constraint-explanation, bss:catalog/specification/legal-constraint-explanation, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)"]
+sources: [bss:catalog/capability/legal-constraint-explanation, bss:catalog/specification/legal-constraint-explanation, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)"]
 ---
 
 # Legal constraint explanation: capability contract
@@ -38,7 +38,7 @@ Promises a team that asks which legal constraints apply to something it wants to
 
 1. A team has asked which legal constraints apply to something it wants to do, and has said what that is (entry, "Starts when"; scenario "A team is told which legal constraints apply, and why"). The request is the team's; nothing obliges a team to ask.
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place (entry, open question 1).
-3. Where the question arises from a changed obligation, the change is published in Compliance's obligations register and the asking team names it (`mgmt:capability/obligations-register-publication`; People Enablement 3; scenario "A changed employment obligation is explained only when the trainer asks"). It does not apply to a question that arises any other way.
+3. Where the question arises from a changed obligation, the change is published in Compliance's obligations register and the asking team names it (`mgmt:capability/obligations-register-publication`; People Enablement 3; scenario "A changed employment obligation is explained only when the trainer asks"). It does not apply to a question that arises any other way. No message carries a changed obligation to Regulatory & compliance advisory: it watches the law itself and passes changes to Compliance, whose register is the single source and is read where it is needed (Legal 14), so `bss.undecided.obligation-change-message` no longer applies (second open register, confirmation 16, 10 December 2026).
 
 ## Guarantees
 
@@ -63,7 +63,6 @@ All codes below are new and proposed in this run; none is in `errors.md` yet.
 | The team asks for its plan to be approved or refused | `bss.declined.legal-explanation-is-not-approval` | The plan is neither approved nor refused; the explanation and the offer of compliant-path design stand (guarantee 4) | Decides itself, within the constraints explained |
 | The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` | No explanation is passed on, and none is given in its place (guarantee 3). Open: what happens next | Open (entry, open question 4) |
 | The explanation is to pass to another Business Support domain and no agreed message carries it | `bss.undecided.legal-explanation-handover-message` | Open | Stops and raises the open question (open question 2) |
-| A changed obligation is to reach Regulatory & compliance advisory and no agreed message carries it | `bss.undecided.obligation-change-message` | Open | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -94,7 +93,7 @@ No edge is reported to `bss:capability/role-and-pay-framework-alignment`: the tw
 ## Open questions
 
 1. Whether the third-party expert service is the context map's "External law firms" party, and which capability puts it in place (entry, open question 1). No contract covers the link to the service.
-2. No context-map row carries an explanation from Regulatory & compliance advisory to People-practice training & materials, Candidate screening support, or (for the confirmation of a method's constraints) Marketing methods & training and Business analytics methods & training, so no cross-domain contract was written. The one link to a team reads "compliant-path design" (Product Teams, two-way); whether it also carries an explanation is not stated.
+2. The Business Support context map now has a two-way row between People-practice training & materials and Regulatory & compliance advisory (an explanation of a changed obligation, on request only) and a row to Marketing methods & training ("confirmation of new or changed constraints"); no row carries an explanation to Candidate screening support or the confirmation to Business analytics methods & training, and no cross-domain contract was written for any of them. `bss.undecided.legal-explanation-handover-message` stays open: People Enablement 3 settles that an explanation is asked on need, not the message (kept as doubtful at the second open register's confirmation 16, 10 December 2026). The one link to a team reads "compliant-path design" (Product Teams, two-way); whether it also carries an explanation is not stated.
 3. What the Regulatory advisor's approval covers (entry, open question 5): guarantee 3 says only that it comes first.
 4. What happens when the service cannot deliver or the draft is not accepted, and whether any time limit applies.
 5. Personal data in a question, in the journeys about one person: which subdomain holds it and what may go to the outside service (entry, open question 7).

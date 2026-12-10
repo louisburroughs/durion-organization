@@ -13,10 +13,13 @@
 #          mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency (point 1),
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
+# decisions: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24:
+#            this capability alone delivers the approved emergency message, from Emergency communications
+#            coordination; Support request handling no longer does)
 # Not covered, because undecided: what makes reports point to an incident; whether a suspected security
 # incident reported by a customer goes to SRE or straight to Security operations & incident response; how
-# status updates and the list of affected customers reach Customer support; how customers are told of a
-# breach; adapting an approved emergency message; out-of-hours reports.
+# status updates and the list of affected customers reach Customer support; out-of-hours reports.
+# (How customers are told of a breach is settled, open register pt-056: not through this capability.)
 # See Open questions in capabilities/incident-intake-and-reporting.md.
 Feature: Incident intake and reporting
 
@@ -47,6 +50,6 @@ Feature: Incident intake and reporting
   Scenario: In a declared emergency the team delivers the Management-approved message to its own customers
     Given the Management Team has declared an emergency
     And Brand & corporate communications has approved the outside message for the team's customers
-    When the message reaches Customer support
-    Then the team delivers the approved message to its own customers
+    When the message reaches Customer support from Emergency communications coordination
+    Then the team delivers the approved message, unchanged, to its own customers through this capability
     And it delivers no other message to them as the emergency message

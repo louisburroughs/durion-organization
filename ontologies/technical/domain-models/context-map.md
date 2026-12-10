@@ -18,9 +18,37 @@ How the Technical Team's subdomains depend on each other, how its domains couple
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Technical Team subdomain connections: 46 links between 30 subdomains in seven domains" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per domain: its subdomains, the links among them, and its links with other domains' subdomains (grey stubs).
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:subdomain-links -->
+**Experimentation & Innovation**
+
+<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 9 links with 6 subdomains of other domains" width="100%"></a>
+
+**Knowledge Engineering**
+
+<a href="diagrams/subdomain-links-knowledge-engineering.svg"><img src="diagrams/subdomain-links-knowledge-engineering.svg" alt="Technical Team subdomain links of Knowledge Engineering: 4 links among its 5 subdomains and 7 links with 6 subdomains of other domains" width="100%"></a>
+
+**AI & Agent Engineering**
+
+<a href="diagrams/subdomain-links-ai-agent-engineering.svg"><img src="diagrams/subdomain-links-ai-agent-engineering.svg" alt="Technical Team subdomain links of AI & Agent Engineering: 1 link among its 3 subdomains and 15 links with 12 subdomains of other domains" width="100%"></a>
+
+**Architecture & Standards**
+
+<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 14 links with 10 subdomains of other domains" width="100%"></a>
+
+**Delivery Practices & Tooling**
+
+<a href="diagrams/subdomain-links-delivery-practices-tooling.svg"><img src="diagrams/subdomain-links-delivery-practices-tooling.svg" alt="Technical Team subdomain links of Delivery Practices & Tooling: 0 links among its 3 subdomains and 10 links with 6 subdomains of other domains" width="100%"></a>
+
+**Talent Development**
+
+<a href="diagrams/subdomain-links-talent-development.svg"><img src="diagrams/subdomain-links-talent-development.svg" alt="Technical Team subdomain links of Talent Development: 2 links among its 3 subdomains and 7 links with 5 subdomains of other domains" width="100%"></a>
+
+**Team Management**
+
+<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Technical Team subdomain links of Team Management: 0 links among its 5 subdomains and 6 links with 3 subdomains of other domains" width="100%"></a>
+<!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
@@ -28,6 +56,8 @@ Click the diagram to open it full size.
 | Generalization & validation | Packaging & dissemination | validated innovations | Validated innovations are packaged for others |
 | Packaging & dissemination | Reusable frameworks & components | reusable components | Packaged assets become maintained components |
 | Technology research & experiments | Technology portability & migration methods | transfer experiments | Experiments test moving applications between technologies |
+| Technology research & experiments | Component sourcing (build or buy) | findings from an experiment on a candidate to buy or build | The Board, D-11, 10 December 2026 |
+| Technology research & experiments | Automation & agent tooling | experiment findings: findings from an experiment on agent tooling | The Board, D-11, 10 December 2026 |
 | Technology portability & migration methods | Reference architectures & patterns | portability patterns | Portability lessons shape reference architectures |
 | Ontology engineering methods | Shared semantic model registry | modeling method | Shared models are built and registered with the same method |
 | Practitioner research methods | Ontology engineering methods | practitioner evidence | Research methods feed the modeling lifecycle |
@@ -110,7 +140,9 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer. A vendor's product model or a specification's own vocabulary is translated into Durion's reusable assets and standards at the edge.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Technical Team external parties: seven external parties and the subdomains they deal with" width="100%"></a>
+<!-- generated-diagrams:external -->
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Technical Team external parties: 7 external parties with 12 interfaces to 10 subdomains" width="100%"></a>
+<!-- /generated-diagrams:external -->
 
 Click the diagram to open it full size.
 
@@ -131,9 +163,21 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Technical Team interfaces with the Product Teams, the Business Support Team and the Management Team" width="100%"></a>
+Click a diagram to open it full size. There is one diagram per team.
 
-Click the diagram to open it full size.
+<!-- generated-diagrams:teams -->
+**Product Teams**
+
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 29 interfaces with 22 subdomains" width="100%"></a>
+
+**Business Support Team**
+
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 31 interfaces with 19 subdomains" width="100%"></a>
+
+**Management Team**
+
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 42 interfaces with 16 subdomains" width="100%"></a>
+<!-- /generated-diagrams:teams -->
 
 ### Product Teams
 
@@ -155,7 +199,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
 | Design systems & UX practices | design methods & systems | Out to the team |
 | Shared semantic model registry | shared model registry; originating team governs; notice to the governing team of a difference between the registry and the data catalog | Two-way |
-| CI/CD practices & pipeline tooling | pipeline tooling, CI checks; lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way |
+| CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way |
 | Reliability & observability practices | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back; the Product Team's end is SRE only, and DevOps capacity planning reaches the practices through the SRE row and the "pipeline tooling, CI checks" row | Two-way |
 | Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
 | Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
@@ -163,7 +207,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team |
 | Design systems & UX practices | Accessibility practice guidance for help content and training | Out to the team |
 | Automation & agent tooling | Agent evaluation tooling | Out to the team |
-| Generalization & validation | Outcome and credit of a shared innovation | Out to the team |
+| Generalization & validation | Through Product Team innovation intake, to the origin team's Local innovation: the outcome and credit of a shared innovation; the experiment's findings; the meaning query, with the origin team's answer back as advice (approval does not wait for it, and it does not bind the origin team to adopt the result) (open register 2, tech2-044 and pt2-054) | Two-way |
 | Shared semantic model registry | Harvested ontology of a retired product | Into the Technical Team |
 | Ontology engineering methods | Labelled draft proposals from a running product's code and stories, at the team's request | Out to the team |
 | Architecture decision practice (ADRs) | Architecture decision records the team chooses to share | Into the Technical Team |
@@ -195,13 +239,19 @@ Business Support sets the security and privacy policies the Technical Team build
 | Advancement & transfer pathways | A transfer reported with the first TMLU marked pending | Into the Technical Team |
 | Onboarding & capability assessment | Lab access granted to an existing sandbox | Into the Technical Team |
 | Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Into the Technical Team |
-| Responsibilities & TMLUs | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support), from TMLU facilitation; advice only and no approval | Into the Technical Team |
+| Responsibilities & TMLUs | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support, quarterly review facilitation), from TMLU facilitation; advice only and no approval | Into the Technical Team |
 | Reusable frameworks & components | A single vulnerability notice, through component advisory and withdrawal; passed on inside the team | Into the Technical Team |
 | Membership & hiring | The single-holder flag from the privileged access register, for the team's side of a departure and its handover | Into the Technical Team |
 | Tools-development sandboxes | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Technical Team |
 | Automation & agent tooling | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Technical Team |
 | Reliability & observability practices | The security-event format, a published constraint from Security operations & incident response (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations; Technical tooling forwards no security events at run time | Into the Technical Team |
 | Onboarding & capability assessment | Privacy referral for the restricted stores of assessments, development plans (Mentoring & skill growth) and readiness findings (Advancement & transfer pathways); runs alongside the assessment and does not stop it | Out to the team |
+| Mentoring & skill growth | Feedback on Business Support's people-practice materials and training, from Learning effectiveness review, to People-practice training & materials, aggregated with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the team; feedback, not a gate (open register 2, bss2-042) | Out to the team |
+| Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Out to the team |
+| Team budget & profit-share allocation | Usage reports, counted per team and per service only (no named individuals), from Service usage & demand reporting (Team Management other 17; receiving subdomain confirmed by Board answer C-11) | Into the Technical Team |
+| Reliability & observability practices | A security-relevant finding about recommended observability or monitoring tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; Q-085) | Out to the team |
+| Technology research & experiments | Request for a research agreement with a named partner, to Contract support; the signed agreement, or that none was made, back (Q-084) | Two-way |
+| Team budget & profit-share allocation | The team's calculated share of company profits for a period, from Profit participation calculation (Q-054) | Into the Technical Team |
 
 ### Management Team
 
@@ -246,16 +296,33 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 | Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, or passes the checks but will not sign on acceptable terms ("returned: terms not agreed"), with the failed check or the reason, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026); the board's answer back through Governance (Q-086; Board answer C-02) | Two-way |
+| Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into the Technical Team |
+| Technology research & experiments | Request for the Management Team's agreement to a research partnership, to Strategy; the agreement, or the refusal with its reason, back (Q-084) | Two-way |
+| Advancement & transfer pathways | Members available for selection, from Transfer candidate availability, to Product portfolio management, only for forming a new Product Team's first members or rebuilding a team that has lost most of its people: the same counts-and-consent view a selecting team is given, never replacing a running team's own selection (Board answer C-29; Q-126) | Out to the team |
+| Reliability & observability practices | The approved backup and recovery requirements in force, from Standards, for a revision (open register 2, tech2-030; Q-126) | Into the Technical Team |
+
+## Candidate roles by domain
+
+The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
+
+<!-- generated-diagrams:roles -->
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Technical Team candidate roles by domain: 33 roles, 43 links to the domains they work in; none agreed" width="100%"></a>
+<!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams
 
-The diagrams are generated from the Graphviz sources in [`diagrams/`](diagrams/). Edit a `.dot` file, then regenerate its SVG from this folder:
+The tables in this file are the source of the diagrams for subdomain links, external parties and other Durion teams, and [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml) is the source of the role diagram and of the subdomains' domains. These diagrams, and the image blocks above that show them, are generated: never edit them by hand. Edit the table (or the graph), then run from the repository root:
 
 ```sh
-dot -Tsvg diagrams/context-map-teams.dot -o diagrams/context-map-teams.svg
+python3 scripts/generate_diagrams.py
 ```
 
-Keep the tables in this file in step with the `.dot` files.
+It writes the `.dot` files in [`diagrams/`](diagrams/) and, where Graphviz is installed, their SVGs. Keep each table in step. Two diagrams stay hand-kept: `domain-map.dot` and `domain-coupling.dot`. After editing one, regenerate its SVG from the `diagrams/` folder:
+
+```sh
+dot -Tsvg domain-coupling.dot -o domain-coupling.svg
+```
 
 ## Next steps
 

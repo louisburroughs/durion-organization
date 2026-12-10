@@ -234,10 +234,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/reverse-engineer-existing-product/method-version-approved"
+    direction: consumes
+    fact: "The approved method and tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "tech:subdomain/ontology-engineering-methods"
+    operation: "pt:operation/existing-knowledge-inventory/propose-inventory"
 
 open_questions:
-  - "No event: currency judgements pass to Catalog stewardship & change control inside the Product Ontology domain, and no row carries the existing artifacts in from Product engineering."
+  - "No event is emitted: currency judgements pass to Catalog stewardship & change control inside the Product Ontology domain, and no row carries the existing artifacts in from Product engineering. An approved version of the Technical Team's method and tooling for drafting from a running product is consumed by propose-inventory (added 10 December 2026 under point 23 of The Board's confirmations); drafts from it come only at the team's request (Product Ontology 17)."
   - "The personal-data flags (none) rest on Product Ontology 4: artifacts holding personal data are listed by kind only and passed to Research privacy safeguards. Not yet reviewed by Data Management & Security."
   - "The approved inventory goes to Intellectual property support for the IP notice (Product Ontology 15) on no context-map row; no event is declared until the row exists."
   - "Where the inventory is kept and for how long is open (contract open question 4)."

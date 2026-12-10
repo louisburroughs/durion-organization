@@ -8,6 +8,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Above-limit contract signature](above-limit-contract-signature.md) | Reviews and signs contracts that exceed a team's delegated signature limit. | draft |
 | [Above-limit price decision](above-limit-price-decision.md) | Decides a request from a team for a price, or a service credit or refund, above the team pricing limit: it approves that one price, credit or refund as a recorded exception, or declines it. | draft |
+| [Above-limit purchase decision](above-limit-purchase-decision.md) | Decides a team's request to buy something above the outside-buying limit: it approves that one purchase as a recorded exception, or declines it, and never changes the limit. | draft |
 | [Accounting policy maintenance](accounting-policy-maintenance.md) | Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
@@ -52,7 +53,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.md) | Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
 | [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
-| [Outside investigation of fraud implicating the Financial controller](controller-fraud-outside-investigation.md) | Has fraud that implicates the Financial controller investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves. | draft |
+| [Outside investigation of fraud implicating someone in Accounting & financial reporting](controller-fraud-outside-investigation.md) | Has fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves. | draft |
 | [Corporate bonus rule setting](corporate-bonus-rule-setting.md) | Sets and maintains the corporate bonus rules that Payroll & benefits checks when a team's bonus is paid. | draft |
 | [Corporate brand stewardship](corporate-brand-stewardship.md) | Maintains the Durion Software Solutions logos, design system and style guide. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.md) | Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning. | draft |
@@ -121,7 +122,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them. | draft |
 | [Member resignation intake](member-resignation-intake.md) | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | draft |
 | [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
-| [Member TMLU agreement](member-tmlu-agreement.md) | Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified. | draft |
+| [Member TMLU agreement](member-tmlu-agreement.md) | Agreeing and keeping current a TMLU for each Management Team member. | draft |
 | [Member TMLU record keeping](member-tmlu-record-keeping.md) | Keeping the Management Team's own Team Member Letter of Understanding (TMLU) records current and held in the team, and carrying out the retention schedule and any legal hold on them. | draft |
 | [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
@@ -203,6 +204,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
 | [Team process improvement](team-process-improvement.md) | Measuring and improving the Management Team's own working processes (graph description). | draft |
 | [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases Product Teams have made within their limits. | draft |
+| [Team risk reporting](team-risk-reporting.md) | Assembling the Management Team's own one risk report for each reporting cycle ("no risk" when there is none), agreeing it by the team's consensus and sending it to Enterprise risk, as the other three teams do. | draft |
 | [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team, which shares it with Financial Advisory when it requests advice (decided 7 December 2026, Finance & Investor... | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Management Team's own work. | draft |

@@ -34,7 +34,7 @@ The graph relates the capability to four other subdomains:
 - **Consensus decisions & escalation** (Product Team, Management domain): "The team's consensus decision on name, prefix and decision rights". No context-map row carries that decision into Product Ontology (Open questions, 4).
 - **Responsibilities & TMLUs** (Product Team, Management domain): "Allocation of the stewardship responsibilities the bundle records". No context-map row carries it (Open questions, 4).
 - **Ontology engineering methods** (Technical Team): "Source of the bundle layout, identifier and front-matter conventions". The rows from the Technical Team land in Domain modeling & context mapping ("ontology methods, coaching") and in this subdomain ("specification & contract templates", "ontology validation tooling"); none names the layout conventions (Open questions, 5).
-- **Intellectual property support** (Business Support Team): "Advice on the bundle's licence and recording of the ontology as an IP asset". No context-map row links the two (Open questions, 3).
+- **Intellectual property support** (Business Support Team): "Advice on the bundle's licence and recording of the ontology as an IP asset". The two-way row "Catalog stewardship & change control | The approved inventory, for recording the bundle as Durion IP by notice" is widened with "licence advice for the bundle, on the team's request" (second confirmation cycle, 10 December 2026, Q-129; Open questions, 3).
 
 ## Roles
 
@@ -68,9 +68,10 @@ Settled by the graph, a catalog rule or an *Established* guideline:
 - The decision rights the bundle records are agreed once, by consensus, here; under them the first model, the context map and agent tool exposures need the team's consensus, and ordinary entries are approved in Catalog stewardship & change control (steward survey, Product Ontology 1, decided 7 December 2026).
 - The bundle is recorded as Durion IP by notice after the existing knowledge inventory, not at setup, and the notice is updated when its origin changes; reuse of a registered model inside Durion is authorized by the governing team, with Business Support's Intellectual property support advising (Product Ontology 15; needs agreement from `bss-legal`). Setup itself records no IP notice.
 
+- Licence advice for the bundle is sought only on the team's request, never as a step of setup; the licence stays proprietary by default (second confirmation cycle, 10 December 2026, Q-129).
+
 Not settled (open questions):
 
-- Whether Business Support's advice on the licence is sought at setup.
 - Whether a prefix must be unique across Durion's products, and where prefixes are listed.
 
 ## Rules it depends on
@@ -97,7 +98,7 @@ Not settled (open questions):
 
 1. *Decided 7 December 2026 (steward survey, Product Ontology 1):* the team agrees its decision rights once by consensus here; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved under those rights. The bundle records them.
 2. Whether a steward is recorded as a role or as a named member: guide 8, step 2 (*Proposed*) names "a steward for each domain as an OKF actor (`human:<id>`)", which would be personal data in the bundle.
-3. No context-map row links Catalog stewardship & change control and Business Support's Intellectual property support, although the graph relates them. *Decided in part (Product Ontology 15):* the bundle is recorded as Durion IP by notice after the inventory (so IP recording moves from stage 4 to after stage 5) and the notice is updated when origin changes. *Decided 9 December 2026 (open register pt-080):* in `pt:journey/existing-product-ontology-build` the use of `bss:capability/ip-recording` moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5, with no new stage. Still open: whether licence advice is sought at setup, and the row itself.
+3. No context-map row links Catalog stewardship & change control and Business Support's Intellectual property support, although the graph relates them. *Decided in part (Product Ontology 15):* the bundle is recorded as Durion IP by notice after the inventory (so IP recording moves from stage 4 to after stage 5) and the notice is updated when origin changes. *Decided 9 December 2026 (open register pt-080):* in `pt:journey/existing-product-ontology-build` the use of `bss:capability/ip-recording` moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5, with no new stage. *Decided 10 December 2026 (second confirmation cycle, Q-129):* licence advice is sought only on the team's request, never as a step of setup, on the existing two-way row with Intellectual property support, widened with "licence advice for the bundle, on the team's request"; `pt.undecided.bundle-licence-advice` is retired with no replacement.
 4. No context-map row carries the team's consensus decision (Consensus decisions & escalation) or the allocation of stewardship (Responsibilities & TMLUs) into Product Ontology.
 5. Which Technical Team row, if any, carries the bundle layout, identifier and front-matter conventions to this subdomain.
 6. Whether a prefix must be unique across products and who keeps the list (guide 1 gives `wks` as an example; no register is recorded).

@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Billing integration operation: capability contract
@@ -54,8 +56,9 @@ Promises a Product Team, and Revenue collection & billing operations which colle
 2. Fees are billed through the one standard billing service only; the product and the Product Team's roles collect no revenue, which is collected centrally (scenario "The integration bills through the standard billing service and collects nothing itself"; domain map, Pricing & subscriptions; Product Evolution 20).
 3. A stop or resumption set by Revenue collection & billing operations is applied automatically and reported back to it; no role of the Product Team decides a stop or a resumption, and no service credit or refund is issued here (scenarios "A stop or resumption set by central billing is applied automatically and reported back" and "No role of the Product Team decides a stop or resumption for non-payment"; Finance & Investor Relations 5; Decisions from review).
 4. A drafted change is never carried by the integration before the Delivery engineer has approved it; a declined change does not stand and the integration bills as before (scenario "A change to the integration takes effect only once the Delivery engineer has approved it").
+5. No price or plan is configured in the billing service here: the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over, and Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (Go-to-Market 5). A change drafted here changes only how the product is connected to the billing service.
 
-It promises nothing about which configuration is the team's and which is central billing's, or about what data on a customer's means of payment the product holds (open questions 2 and 4).
+It promises nothing about what data on a customer's means of payment the product holds (open question 4).
 
 ## Error behaviour
 
@@ -69,7 +72,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 | The Delivery engineer declines a drafted change | `pt.declined.billing-integration-change-not-accepted` | The draft does not stand; the integration bills as before (guarantee 4) | Change the draft and propose it again |
 | A drafted change is looked for and none exists | `pt.not-found.billing-integration-change-not-found` | Nothing is changed | Have the change drafted |
 | The capability is asked to collect revenue, to decide a stop or resumption of a customer's service for non-payment, or to issue a service credit or refund | `pt.not-permitted.collection-and-service-stop-sit-in-central-billing` | None of it is done here (guarantees 2 and 3) | Take it to Revenue collection & billing operations (Management Team); a credit or refund is decided in Customer success & accounts first |
-| A change needs configuration of the billing service and no rule says whether that configuration is the team's or central billing's | `pt.undecided.billing-service-configuration-split` | Open; nothing is configured | Stop and raise the open question (open question 2) |
+| A drafted change would configure a price or plan in the billing service | `pt.not-permitted.price-and-plan-configuration-sits-in-central-billing` (new, proposed) | Nothing is configured here (guarantee 5) | Have Pricing & subscriptions hand the agreed price or plan over; Revenue collection & billing operations configures it (Go-to-Market 5) |
 
 ## Rules enforced
 
@@ -100,10 +103,10 @@ Edges within `pt:journey/lead-to-signed-contract` only.
 
 ## Open questions
 
-Questions 1 and 5 are settled by Go-to-Market 3; the rest are parked.
+Questions 1 and 5 are settled by Go-to-Market 3 and question 2 by Go-to-Market 5; the rest are parked.
 
 1. **What happens when a subscription cannot be put in place.** Settled: it is Subscription order handling's; a failed activation leaves the order taken and not active (Go-to-Market 3).
-2. **The split between the team's and central billing's configuration of the billing service** (gaps in `pt:journey/billing-integration-change`, `pt:journey/price-and-plan-change` and `mgmt:journey/product-billing-setup`).
+2. **The split between the team's and central billing's configuration of the billing service.** Settled (Go-to-Market 5; open register 2, confirmation 16): prices and plans are handed over from Pricing & subscriptions and configured by Revenue collection & billing operations without re-checking the price; this capability keeps only the product's connection (guarantee 5). `pt.undecided.billing-service-configuration-split` is retired.
 3. **Hand-overs with no context-map row ending in DevOps:** the subscription order from Pricing & subscriptions; billing data to Revenue collection & billing operations; the standard billing integration from the Technical Team.
 4. **Billing and payment data:** which facts pass, whether any is held in the product, and the security and privacy policy that applies. No source is in the RAG.
 5. **The split of stage 7 between Subscription order handling, the payment terms capability and this one.** Settled (Go-to-Market 3): Subscription order handling puts the subscription in place and this capability only keeps the integration running. The `requires` edge is to be removed from the graph.

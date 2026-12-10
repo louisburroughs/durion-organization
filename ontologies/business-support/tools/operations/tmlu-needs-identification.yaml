@@ -1,6 +1,7 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-needs-identification, for
-# bss:journey/new-member-onboarding (stage 4) and tech:journey/first-tmlu-agreement (stage 1).
+# bss:journey/new-member-onboarding (stage 3, its own needs stage since open register 2, bss2-001)
+# and tech:journey/first-tmlu-agreement (stage 1).
 # Kept visible: the support is a service a team asks for and never a gate. No operation
 # stores a need, a list of needs, a TMLU or anything that was said.
 
@@ -50,10 +51,12 @@ operations:
       roles:
         - "pt:role/tmlu-steward"
         - "bss:role/bss-tmlu-record-keeper"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams are open (contract open question 5), so no caller is defined for them; the Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
+    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 5, closed); the Business Support Team's own case is settled (steward survey, Coaching & Advice 6). Callers are candidate roles."
 
   - id: "bss:operation/tmlu-needs-identification/propose-needs-list-draft"
     purpose: "Offer the team structure, prompts and a draft list of needs, to use or leave."
@@ -168,6 +171,6 @@ events: []
 open_questions:
   - "A request arrives through Service request intake (steward survey, Coaching & Advice 4); what intake may record of a confidential service is not decided (contract open question 1)."
   - "Whether the list of needs is a TMLU record is not stated; no operation stores it (contract open question 3)."
-  - "No context-map row carries TMLU facilitation to the Technical, Management or Business Support Teams, so no event is defined for them; Management Team members have TMLUs (steward survey, Coaching & Advice 13), but no caller is defined for them (contract open question 5)."
+  - "The context-map rows carry TMLU facilitation to the Technical, Management and Business Support Teams' Responsibilities & TMLUs (decisions row bss-065; Coaching & Advice 6 and 13; contract open question 5, closed); no cross-domain contract is written for them yet, so no event is defined."
   - "The cross-domain contract with a Product Team does not yet expose needs identification, so no event is defined."
   - "The TMLU procedures are not recorded, so precondition 2 can be checked only as received (contract open question 6)."

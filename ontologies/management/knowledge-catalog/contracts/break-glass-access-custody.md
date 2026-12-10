@@ -19,11 +19,12 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17)
 ---
 
 # Break-glass access custody: capability contract
 
-Promises a team whose member holds a critical account alone that emergency access to a registered critical account is held in Workplace technology & support, by people, within the access policy; and that an account recovered with it is handed to an authorised holder, with the use recorded and the access reset. Written for a departing Technical Team member's accounts (`tech:journey/member-resignation`, stage 4). It does not say who may ask for emergency access or who authorises its use: that is not set.
+Promises a team whose member holds a critical account alone that emergency access to a registered critical account is held in Workplace technology & support, by people, within the access policy; and that an account recovered with it is handed to an authorised holder, with the use recorded and the access reset. Written for a departing Technical Team member's accounts (`tech:journey/member-resignation`, stage 4). A use needs two people: the team that depends on the account asks, and a holder of a different role authorises; the administrator who carries out the use never authorises their own request (The Board, C-17, 10 December 2026). Which roles ask and authorise is a role question, not set.
 
 ## Inputs
 
@@ -31,7 +32,8 @@ Promises a team whose member holds a critical account alone that emergency acces
 | --- | --- | --- | --- | --- |
 | The registration of a critical account | Which critical account is held by one person or one team alone, and that emergency access to it is to be held. Open: what makes an account critical, and what is lodged (entry, open questions 3 and 4) | The team that depends on the account. For the Technical Team: Responsibilities & TMLUs (graph relation; TMLU steward in this journey's stage 4). Open: no context-map row carries it | yes (who holds the account); held in the team and, for administrative access, in Business Support's Privileged access register | always |
 | That the holder is unavailable | That the person or team holding the critical account cannot use it. Open: whether a member who has resigned and is still at work counts (entry, open question 2) | Open: the team; in this journey the resignation reaches the team in Membership & hiring | yes | before emergency access is used |
-| The request to use emergency access, and its authorisation | That the use of emergency access for an account is asked for and authorised | Open: who may ask and who authorises is not set (Management journey map, stage 3 gap) | Open | before emergency access is used |
+| The request to use emergency access | That the use of emergency access for an account is asked for | The team that depends on the account, through its holder of the membership or responsibilities role; for a corporate system, the owning function (Shared Operations 12; The Board, C-17). Which roles: role question Q-070 (Management open question 13). No context-map row carries it across a team boundary | yes (who asks) | before emergency access is used |
+| The authorisation of the use | That a holder of a role different from the requester's authorised the use: for a team's account, by the team's consensus or a role it names; for a corporate system, the owning function's role holder (The Board, C-17) | Recorded in Workplace technology & support by the authorising person. Which roles: Q-070 | yes (who authorises) | before emergency access is used |
 | The authorised holder | Who is to hold the recovered account from now on | Open: who names them (entry, open question 5) | yes | before the hand-over |
 | The access policy | Published policy | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries it to the Management Team | no | always |
 | A sole-held account for custody | An account only a departing person held, to be taken into custody before anything is closed (Shared Operations 14; for a departing Management Team member, the access its handover names as held by nobody else, Team Management 5) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`, same subdomain) | no | on a departure |
@@ -50,6 +52,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 2. The holder of the account is unavailable ("A recovered critical account is handed to an authorised holder"; graph description). Needed for guarantees 2 to 4 only.
 3. An authorised holder is named to receive the account (same scenario). Needed for guarantee 2 only. Open: who names them.
 4. Business Support's access policy is published ("Emergency access works within the access policy"; `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`). Open: its content is not in the repository.
+5. For a use: the use was requested by the team that depends on the account (or the owning function) and authorised by a holder of a different role, before anything is recovered (The Board, C-17; "A use of emergency access needs two people").
 
 ## Guarantees
 
@@ -61,6 +64,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 6. Emergency access is used by a person holding the accountable role, never by an AI agent ("Only a person uses emergency access"; graph mode, a candidate).
 7. The custody decides no reallocation of responsibilities and arranges no cover: both stay in the member's own team (Management domain map, Decisions from review, key-person dependency; `tech:catalog/contract/responsibility-cover-planning`, guarantee 6).
 8. On a departure, an account only the leaver held is taken into custody first, before any account is closed, licence released or device wiped, and while the leaver's access is revoked at once (Shared Operations 14; "A departing person's sole-held account goes into custody first").
+9. No use of emergency access is carried out without a request and an authorisation by two different people; the authoriser holds a role different from the requester's, and the Workplace technology administrator who carries out the use never authorises their own request (The Board, C-17, 10 December 2026; "A use of emergency access needs two people"; "Nobody authorises their own request").
 
 ## Error behaviour
 
@@ -68,7 +72,8 @@ Promises a team whose member holds a critical account alone that emergency acces
 | --- | --- | --- | --- |
 | Emergency access is asked about, or to be used, for an account that is not registered | `mgmt.not-found.critical-account-not-registered` | Nothing is recovered; no emergency access is held for the account | Has the account registered by the team that depends on it. What happens when the holder is already gone is Open |
 | Whether an account counts as critical is needed and no rule states it | `mgmt.undecided.critical-account-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| Emergency access is to be used and no rule says who may ask or who authorises | `mgmt.undecided.emergency-access-request-and-authorisation` | Nothing is recovered | Stops and raises the open question (entry, open question 1) |
+| Emergency access is to be used and no authorisation by a holder of a different role is recorded | `mgmt.not-ready.emergency-access-not-authorised` (new; replaces `mgmt.undecided.emergency-access-request-and-authorisation` here, The Board, C-17) | Nothing is recovered (guarantee 9) | Has the use requested and authorised under the two-person rule, then asks again |
+| The person authorising a use is the requester, or the administrator who would carry out their own request | `mgmt.not-permitted.emergency-access-self-authorisation` (new; The Board, C-17) | Nothing is authorised (guarantee 9) | A holder of a different role authorises |
 | Emergency access is to be used for an account whose holder has resigned and is still at work, before the departure | `mgmt.undecided.emergency-access-for-a-departing-holder` | The account is taken into custody on the departure (guarantee 8); its use before then is Open | Stops and raises the open question (entry, open question 2) |
 | An account is recovered and nobody is named to hold it | `mgmt.not-ready.authorised-holder-not-named` | The account is not handed over; the use is recorded (guarantee 3) | Has the authorised holder named. Open: by whom |
 | An AI agent, or a person who does not hold the accountable role, tries to use or record a use of emergency access | `mgmt.not-permitted.emergency-access-only-by-accountable-person` | Nothing is recovered (guarantee 6) | Brings the matter to a person holding the Workplace technology administrator role |
@@ -97,7 +102,7 @@ Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the sa
 
 ## Open questions
 
-1. Who may ask for emergency access and who authorises its use (entry, open question 1). Until it is set, no use can be carried out under this contract.
+1. Decided (The Board, C-17, 10 December 2026): the two-person rule (guarantee 9; operations `request-emergency-access-use` and `approve-emergency-access-use`). Still open: which roles may ask and authorise (Q-070, a role question parked in Management open question 13), and `bss-data-management-security`'s agreement for Identity & access management (privileged access), offered but not recorded.
 2. What the custody does in a resignation, where the holder is still available (entry, open question 2). On the departure itself the account goes into custody first (Shared Operations 14).
 3. What makes an account critical, and who registers a Technical Team account with what (entry, open questions 3 and 4).
 4. Who the authorised holder is and who names them (entry, open question 5).

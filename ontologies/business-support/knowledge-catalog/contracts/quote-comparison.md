@@ -81,7 +81,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 
 The team has stated no purchase requirements (precondition 3): nothing is compared and the team settles its requirements, itself or with Purchase requirements definition, then asks again. Its code is `bss.not-ready.purchase-requirements-not-stated`.
 
-No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no published template (the comparison is issued; guarantee 6), a quote that does not fit (shown with gaps flagged; guarantee 7), budget and limits (not in the comparison; guarantee 8), and a comparison found wrong (corrected and the team notified; guarantee 9). The codes `bss.not-found.no-quote-comparison-template-published`, `bss.undecided.quote-not-comparable`, `bss.undecided.quote-comparison-against-budget-and-limits` and `bss.undecided.quote-comparison-found-wrong-at-review` are no longer used here.
+No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no published template (the comparison is issued; guarantee 6), a quote that does not fit (shown with gaps flagged; guarantee 7), budget and limits (not in the comparison; guarantee 8), and a comparison found wrong (corrected and the team notified; guarantee 9). The codes `bss.not-found.no-quote-comparison-template-published`, `bss.undecided.quote-not-comparable`, `bss.undecided.quote-comparison-against-budget-and-limits` and `bss.undecided.quote-comparison-found-wrong-at-review` are no longer used here. The three `undecided` codes are retired (second open register, point 16, confirmed 10 December 2026).
 
 ## Rules enforced
 

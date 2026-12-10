@@ -11,8 +11,9 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
 # Not covered, because undecided: what a testable form requires; how the
-# corporate continuity plan reaches the draft; what the requirements hold; consultation
-# before submission. See Open questions in capabilities/backup-and-recovery-requirements-proposal.md.
+# corporate continuity plan reaches the draft; what the requirements hold. See Open questions in
+# capabilities/backup-and-recovery-requirements-proposal.md. Not covered, because it sits elsewhere: hearing
+# the teams the requirements would bind, in Standards proposal drafting (Q-004, 10 December 2026; tech2-034).
 Feature: Backup and recovery requirements proposal
 
   Scenario: Approved backup and recovery requirements are submitted to Standards

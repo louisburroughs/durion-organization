@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/release-planning-and-rollback
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10, Product Ontology 11, Product Ontology 14)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10, Product Ontology 11, Product Ontology 14); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
 # Roles are candidates from the Product Team graph. No times, thresholds or risk levels are stated because none is recorded.
 # The Delivery engineer's acceptance of the deployment risk rests on the graph's candidate mode (AI-led and human-approved)
 #          and its reason ("a role accepts the deployment risk for each release"); that it is this role is Proposed.
@@ -75,3 +75,12 @@ Feature: Release planning and rollback
     When the team plans its releases
     Then the team decides whether to use the practice
     And the Technical Team plans, deploys and rolls back nothing in the product
+
+  # FINAL-SET.md (pt-029); open register 2, pt2-017 and pt2-036: delivery risk is a periodic input to the team's risk report.
+  Scenario: Periodic delivery risk is an input to the team's risk report
+    Given the team's periodic risk report is being prepared
+    And deployment risk has been weighed for the period's releases
+    When the Delivery engineer approves the drafted delivery-risk input
+    Then the input goes to Project management for the team's risk report
+    And nothing goes to Enterprise risk from here as a periodic report
+    And an event keeps its own route

@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-052, confirmed by The Board on 10 December 2026)
 ---
 
 # Customer terms negotiation: capability contract
@@ -35,6 +37,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | What the customer proposes | The terms the customer asks for | External party: customers (context map, section 3: Customers and Sales & customer contracts, "orders, contracts") | Open, as above | always |
 | The position on the terms in question | Business Support's position on each term and why | Contract support (Business Support Team). Open: no context-map row names it | no | when the team asked for support |
 | The decision on each term | Accepted or refused | Account executive | no | always |
+| The draft contract for the deal | The approved draft Contract support prepared for the deal (`bss:event/contract-drafting/contract-draft-for-deal`); a draft, not agreed terms | Contract support (Business Support Team), on the row "contract drafts for deals", under `bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals` (second open register, Q-052) | yes where the customer or a named signatory is a person | when the team asked for a draft |
 
 ## Outputs
 

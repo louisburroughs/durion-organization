@@ -47,7 +47,7 @@ So AI may compare the agreement with the service standards and draft an alignmen
 
 ## Starts when
 
-Business Support has decided by consensus to offer a new service and recorded the decision (journey stage 2), has described it and its request route (stage 3) and has defined its service level (stage 4), and the agreement for the service is in Shared services management to be checked (stage 5). How a first agreement for a new service is drafted is open (`mgmt:catalog/capability/service-agreement-management`, open question 7).
+Business Support has decided by consensus to offer a new service and recorded the decision (journey stage 2), has described it and its request route (stage 3) and has defined its service level (stage 4), and the agreement for the service is in Shared services management to be checked (stage 5). A first agreement for a new service is drafted in service agreement management (`propose-service-agreement`; Q-111, second confirmation cycle, 10 December 2026).
 
 ## Ends when
 
@@ -99,4 +99,4 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 3. **Which standards apply.** Standards publication and versioning passes on "whether the standard is one shared services must meet", but nothing says which service standard applies to which service or team, and no service standard is recorded yet.
 4. **Business Support's view of the result.** The check's result is not among what the "Service agreements" cross-domain contract exposes; whether Business Support sees it before agreeing, and over that row, is not recorded.
 5. **Technical Team services.** The Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract; this entry covers Business Support's services only.
-6. **Other uses.** Re-alignment of agreements in force when a service standard is approved, changed or retired, and the check before a renewal, are not specified.
+6. **Other uses.** When a service standard changes, an agreement in force changes at once (The Board, C-22, 10 December 2026); the change is recorded in service agreement management (`record-agreement-realignment`). Whether this capability checks the realigned agreement, what follows a standard's retirement, and the check before a renewal (renewal is on a fixed term, C-21) are not specified.

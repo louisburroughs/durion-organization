@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
 ---
 
 # Billing service configuration: capability contract
@@ -34,13 +35,14 @@ Promises everyone who relies on the standard billing service that its configurat
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The need for a change | What the billing service is to hold or do differently, and why. An input fact, not a request that is approved. In the journey: the prices and plans a Product Team has agreed by consensus. Open: no context-map row carries it (entry, open question 7) | Pricing & subscriptions (Product Team) in the journey; Revenue collection & billing operations for its own needs; Open for the Technical Team's billing requirements | no | always |
+| The need for a change | What the billing service is to hold or do differently, and why. An input fact, not a request that is approved. In the journey: the prices and plans a Product Team has agreed by consensus, on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (second open register, pt2-030) | Pricing & subscriptions (Product Team) in the journey; Revenue collection & billing operations for its own needs; Open for the Technical Team's billing requirements | no | always |
 | The current configuration | What the billing service is set up to hold and do | Revenue collection & billing operations; reaches the provider through an anti-corruption layer (context map, Billing service provider) | no | always |
 | The team pricing limit | The delegated limit for pricing (Management glossary, "Delegated limits") | Governance; published by Business Support in the service catalog. Open: its value, and whether configuration checks it (entry, open question 2) | no | Open |
 | The approval or the decline of a prepared change | A role holder's decision on the change | Billing operations specialist (candidate role). Open: who may approve (entry, open question 4) | no | always, before a change is in effect |
 | Tax & statutory filings' decision on a sales tax difference | How a difference found by sales tax oversight is to be corrected (Finance & Investor Relations 13) | Tax & statutory filings | no | before a sales tax correction |
 | The refunds issued at a wind-down | That unused prepayments have been refunded (Finance & Investor Relations 7) | Revenue collection & billing operations (refund and credit issuance) | no | before billing of a retired product ends |
 | The provider's confirmation | That the change is in effect in the billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | no | before a change is treated as in effect |
+| The standard billing service, made known as sourced | Which service is the one standard billing service for every product (`tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service`, Exposed; event `tech:event/billing-service-sourcing/standard-billing-service-sourced`) | Component sourcing (build or buy), Technical Team | no | when the service is first sourced or replaced (open register 2, Confirmation 23) |
 
 ## Outputs
 
@@ -48,7 +50,7 @@ Promises everyone who relies on the standard billing service that its configurat
 | --- | --- | --- | --- |
 | The prepared change, awaiting approval | A change to the configuration, prepared for the stated need. Open: whether it is tested first (entry, open question 3) | Billing operations specialist | no |
 | The configuration in effect | What the billing service is now set up to hold and do | Revenue collection & billing operations; Billing service provider (external party) | no |
-| That the change is in effect, or was declined | What became of the need. *Proposed:* shape only; no row carries it back | Whoever stated the need. In the journey: Pricing & subscriptions (Product Team) | no |
+| The acceptance of the hand-over | For a team's agreed prices and plans: that they are configured, or the hand-over returned with reasons; it states only that billing is configured and is not a re-check of the price (second open register, pt2-030) | Pricing & subscriptions (Product Team), on the row widened to two-way; received by `pt:capability/billing-service-configuration` and read by `pt:capability/sales-readiness-confirmation`. For a need stated elsewhere: *Proposed* shape only, no row | no |
 
 The data in the billing service (customers' identities and payment records) is neither an input nor an output of a configuration change. It is held in Revenue collection & billing operations and is personal data where a customer is an individual.
 
@@ -119,7 +121,7 @@ No edge is reported to delegated limit setting or delegated limits publication (
 - Specification: [`../specifications/billing-service-configuration.feature`](../specifications/billing-service-configuration.feature)
 - Rules: none in the catalog; the decisions below.
 - Decisions: Management domain map, Decisions from review, "Is the standard billing service part of the finance system?"; "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
-- Cross-domain contracts it relies on: none written. No context-map row carries a configuration need from a Product Team or the Technical Team; the row "Workplace technology & support, Revenue collection & billing operations: Staff accounts and access to the billing provider's console" is that subdomain's to write.
+- Cross-domain contracts it relies on: none written. A Product Team's configuration need and its acceptance travel on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (second open register, pt2-030), for which no contract is written yet; no row carries a configuration need from the Technical Team; the row "Workplace technology & support, Revenue collection & billing operations: Staff accounts and access to the billing provider's console" is that subdomain's to write.
 
 ## Open questions
 
@@ -128,4 +130,4 @@ No edge is reported to delegated limit setting or delegated limits publication (
 3. Testing before approval, and who approves (entry, open questions 3 and 4).
 4. A wrong change and its effect on customers; notice to and migration of existing subscribers (entry, open question 5).
 5. The care of the billing data has no guarantee here beyond where it is held (entry, open question 6): the capability's description covers it and no source says what it requires.
-6. The output "That the change is in effect, or was declined" is *Proposed* shape with no row behind it.
+6. *Settled for a team's agreed prices and plans* (second open register, pt2-030): the acceptance (configured, or returned with reasons) goes back to Pricing & subscriptions on the row widened to two-way. For a need stated elsewhere the output is still *Proposed* shape with no row behind it, and the cross-domain contract for the widened row is not yet written.

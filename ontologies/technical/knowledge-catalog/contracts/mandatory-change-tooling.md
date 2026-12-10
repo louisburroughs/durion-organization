@@ -23,6 +23,11 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-031)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-021)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-16)
 ---
 
 # Mandatory change tooling: capability contract
@@ -45,6 +50,7 @@ Promises every affected Product Team, and the Management Team's Shared services 
 | The drafted tooling, awaiting approval | Pipeline tooling for the declared change, not yet available to any team | Pipeline tooling engineer | no |
 | The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | The Product Teams' DevOps, directly, on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4), and Shared services management (context-map row; cross-domain contract) | no |
 | The tooling's check result | The result of the tooling's check on the team's own product, which is accepted evidence that the change is made (decision, Delivery Practices & Tooling 6) | The Product Team that ran it, which passes it to Shared services management; needs agreement from `mgmt-shared-operations` | no |
+| A warning of a fault in delivery tooling | That released tooling for a mandatory change is faulty, what is affected and what teams can do | The adopters named in the one register, in the Product Teams' DevOps, and Shared services management (guarantee 10; open register 2, tech2-021) | no |
 
 ## Preconditions
 
@@ -62,7 +68,8 @@ Promises every affected Product Team, and the Management Team's Shared services 
 6. A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
 7. Using the tooling is optional: no team is told it must use it unless it has been approved as a standard, and a team that makes the change another way may declare it with its own proof, its own record sent to Shared services management (scenario "A team may make and show the change without the tooling"; decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14).
 8. A team that uses the tooling gets a check result for its own product, which is accepted evidence that the change is made; the team passes it to Shared services management (scenario "The tooling's check result is accepted evidence"; decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
-9. When the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method; nothing unapproved is made available to save time, and the tooling still binds no team unless it is approved as a standard (scenario "Shared services management is told when the tooling will be late"; open register, tech-078; decision, Architecture & Standards 14; needs agreement from `mgmt-shared-operations`).
+9. When the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method; nothing unapproved is made available to save time, and the tooling still binds no team unless it is approved as a standard (scenario "Shared services management is told when the tooling will be late"; open register, tech-078; decision, Architecture & Standards 14; needs agreement from `mgmt-shared-operations`). What gives way is decided by the Management Team by consensus, not here: the fixed date may move (never when it comes from a legal obligation), the change's scope may narrow, or teams may proceed with their own method or proof (guarantee 7) (The Board's answer C-16, 10 December 2026, on `mgmt-shared-operations`' Proposal 21(a)).
+10. A fault in released tooling for a mandatory change, not being a packaged innovation, is handled by this subdomain, which warns the tooling's adopters using the one register; it does not go through Adopter fault notification (decision, Experimentation & Innovation 4; open register 2, tech2-021; worded as `pipeline-tooling-provision` guarantee 8; no scenario states it).
 
 ## Error behaviour
 
@@ -76,11 +83,11 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 | The Pipeline tooling engineer declines the drafted tooling | `tech.declined.mandatory-change-tooling-not-accepted` | The draft is available to no team (guarantee 6) | Drafts the tooling again, or raises why it cannot be drafted |
 | The change is asked to be made in a product, run in production, or a team's work covered, by the Technical Team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Nothing is made or run in any product (guarantees 4 and 5) | The Product Team makes the change in its own product; for cover, the Management Team arranges it |
 | Tracking of teams to the fixed date is asked of this capability | `tech.not-permitted.mandatory-change-tracking-by-technical-team` | No team is tracked here (guarantee 4) | Asks Shared services management |
-| The declared change or the method is to reach this subdomain, and no agreed link carries it | `tech.undecided.mandatory-change-tooling-route` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 4) |
+| The declared change or the method is to reach this subdomain, and no agreed link carries it | `tech.undecided.mandatory-change-tooling-route` (narrowed to this inward half; open register 2, Q-126) | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 4) |
 | A team is told it must use the tooling, or that only the tooling's check result counts as evidence | `tech.declined.mandatory-change-tooling-is-optional` | No team is bound to the tooling (guarantee 7) | The team makes and shows the change its own way, or uses the tooling by its own choice |
 | It is needed whether the tooling goes to every team or to every Product Team only | `tech.undecided.mandatory-change-tooling-recipients` | The tooling is available to the Product Teams; nothing more is assumed | Stops and raises the open question (entry, open question 6) |
 | A team is stuck and it is needed what help this capability gives it | `tech.undecided.mandatory-change-help-for-stuck-team` | Nothing is done in the team's product (guarantee 4) | Stops and raises the open question (entry, open question 7) |
-| The tooling cannot be ready in time for the fixed date | `tech.not-ready.mandatory-change-tooling-late` (new; listed in the open register notes under Error codes needed) | Shared services management has been told on the same row as for a late method; nothing is made available unapproved to save time (guarantees 2 and 9) | Shared services management decides what gives way |
+| The tooling cannot be ready in time for the fixed date | `tech.not-ready.mandatory-change-tooling-late` (new; listed in the open register notes under Error codes needed) | Shared services management has been told on the same row as for a late method; nothing is made available unapproved to save time (guarantees 2 and 9) | The Management Team decides by consensus what gives way: the date (never a date set by law), the scope, or teams proceeding with their own method or proof (C-16) |
 
 ## Rules enforced
 
@@ -88,6 +95,7 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 - `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: point 4 in guarantee 4, for a change that follows from a choice of vendor.
 - Context-map design principle "Practices and tooling, not execution" (`ontologies/technical/domain-models/context-map.md`; no catalog entry): guarantees 4 and 5.
 - Decisions, Delivery Practices & Tooling 4 and 6 (Technical decisions from the steward survey; no catalog entry): precondition 3, guarantees 7 and 8.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions` and decision Experimentation & Innovation 4: guarantee 10.
 
 ## Related capabilities
 
@@ -113,7 +121,9 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only.
 1. *Closed* (Delivery Practices & Tooling 6): the check result is accepted evidence, or the team's own declared proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`.
 2. *Closed* (Delivery Practices & Tooling 6): use is optional.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves.
-4. How the declared change and the method reach this subdomain (entry, open question 4). The tooling reaches the Product Teams directly on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4).
+4. How the declared change and the method reach this subdomain (entry, open question 4); `tech.undecided.mandatory-change-tooling-route` is narrowed to this inward half (open register 2, Q-126). The outward half is settled: the tooling reaches the Product Teams directly on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4), and late tooling is told to Shared services management (tech-078).
 5. Whether every team or every Product Team receives the tooling (entry, open question 6).
 6. What help a stuck team receives (entry, open question 7).
 7. *Closed* (open register, tech-078, 9 December 2026): when the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method (guarantee 9); the entry's open question 8 is closed.
+8. *Closed* (open register 2, tech2-021, 10 December 2026): a fault in the tooling is warned about from here by its own command, `issue-fault-warning` (guarantee 10), not left as guarantee text only.
+9. *Closed* (The Board's answer C-16, 10 December 2026): when the tooling cannot be ready by the fixed date, the Management Team decides by consensus what gives way (guarantee 9). How its outcome reaches this subdomain is not stated: `mgmt-shared-operations`' Proposal sends it "to the Technical Team" without naming a subdomain or row, so no input is designed here.

@@ -23,6 +23,7 @@ sources:
   - bss:catalog/capability/team-usage-reporting
   - bss:catalog/specification/team-usage-reporting
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
 ---
 
 # Usage reports to a Product Team: cross-domain contract
@@ -60,7 +61,7 @@ Kind of interface: a **service** (open host service): information the team may r
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Team budget & P&L (Product Team) | Read its own usage report beside its budget and P&L; decide for itself what, if anything, to do with it | Be required to approve, accept or act on the report |
+| Team budget & P&L (Product Team) | Read its own usage report beside its budget and P&L, and any other team's usage report (Team Management other 17); decide for itself what, if anything, to do with it | Be required to approve, accept or act on the report |
 | Service usage & demand reporting (Business Support) | Issue the report from recorded service usage | Charge the team from it, or provide it as a basis for charging; show coaching or TMLU content in it |
 
 ## Shared meaning
@@ -79,7 +80,8 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | --- | --- | --- |
 | The team asks for its usage report and none has been issued for that reporting period | `bss.not-found.usage-report-not-issued` | Asks again once the report has been issued |
 | The usage report is asked for as a basis for charging the team | `bss.declined.usage-not-a-basis-for-charging` | Nothing; teams are not charged for Business Support's services |
-| A usage report of another team is asked for | `bss.undecided.usage-report-readers` | Open; the team's own report stays available to it |
+
+Settled and no longer raised: a team may read another team's usage report (Team Management other 17), so `bss.undecided.usage-report-readers` is not raised here; it is retired in `errors.md` with no replacement (Confirmation 16; Q-110, 10 December 2026).
 
 ## Links
 
@@ -92,6 +94,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 
 1. **Cross-team wording, reported and not resolved.** The Product Team journey `pt:journey/operating-budget-setting` has a stage "Collection of people, purchasing and Business Support usage costs" with the gap "Whether Business Support services are charged to a team's budget, and on what basis, is not recorded in the domain maps"; the Business Support domain map says "No charges to teams". Needs agreement from `pt-finance`.
 2. The reporting period, and whether a report is issued when a team used nothing.
-3. Whether one team may read another team's usage report ("reported transparently").
-4. Whether a usage record, and so a usage report, names a person. If it does, the Personal data cells change and Data Management & Security must review them.
-5. Usage reports to the Technical Team and the Management Team have no context-map row; this contract covers Product Teams only.
+3. *(Closed, Team Management other 17.)* Every team may read every team's usage report.
+4. *(Closed, Q-110, second confirmation cycle, 10 December 2026.)* A usage record and a usage report hold no personal data when they keep only the team and the service and name no individual (Team Management other 17); the requester's name and the request as the team worded it are never copied into either. How counts that could point to one person in a small team are shown follows Business Support's data classification (Data Management & Security 18), policy content still open.
+5. Every team receives a usage report (Team Management other 17). The rows to Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team itself are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081); this contract still covers Product Teams only, and no cross-domain contract exists for the other three.
+6. *(Closed.)* `pt:tools/operations/budget-tracking-and-variance` consumes `bss:event/team-usage-reporting/usage-report` on `record-budget-comparison` (open register 2, point 23).

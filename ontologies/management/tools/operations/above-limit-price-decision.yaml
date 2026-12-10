@@ -25,10 +25,15 @@ operations:
       Do not use it for a price within the limit. It approves nothing and never changes the limit.
     inputs:
       - fact: "A request for a price, credit or refund above the limit"
-        from: "open"
+        from: "pt:subdomain/pricing-subscriptions"
         personal_data: true
         required: always
-        note: "From a Product Team's Sales & customer contracts; no cross-domain contract is written for it."
+        note: "Sent by pt:capability/price-setting on the existing two-way row 'Requests for a price outside the team pricing limit; the answer back' (open register 2, pt2-028); no cross-domain contract is written for it."
+      - fact: "A request for a credit or refund above the limit"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "For a service credit or refund: sent by pt:capability/service-credit-and-refund-decisions (Go-to-Market 7; Q-093), on the row 'Above-limit credit or refund: the team's request; Governance's recorded exception or decline back', to be drawn. No cross-domain contract is written for it."
       - fact: "The team pricing limit in force"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -72,11 +77,16 @@ operations:
       - fact: "The recorded exception"
         to: "mgmt:subdomain/governance"
         personal_data: false
+        note: "No separate count is kept; stage 1 of delegated-limit-setting reads the number of exceptions from these records (open register 2, mgmt2-058)."
       - fact: "The answer to the request"
-        to: "open"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
+      - fact: "The answer to the request"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        note: "For a credit or refund (Q-093)."
     preconditions: [1, 2]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "mgmt.not-ready.above-limit-price-not-approved"
     permission: "mgmt:permission/above-limit-price-decision/approve-price-exception"
@@ -107,8 +117,12 @@ operations:
         required: always
     outputs:
       - fact: "The answer to the request"
-        to: "open"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
+      - fact: "The answer to the request"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        note: "For a credit or refund (Q-093)."
     preconditions: [1]
     guarantees: [3]
     errors:
@@ -130,5 +144,5 @@ operations:
 events: []
 
 open_questions:
-  - "No cross-domain contract carries the team's request to Governance; the Product Team's row exists in the context map but no contract is written."
+  - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (Pricing & subscriptions to the Management Team; Product Teams to Governance; open register 2, pt2-028) but no contract is written."
   - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."

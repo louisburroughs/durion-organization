@@ -62,7 +62,6 @@ operations:
       - "bss.undecided.privileged-access-not-defined"
       - "bss.not-ready.privileged-accounts-not-declared"
       - "bss.not-ready.second-holder-not-found"
-      - "bss.undecided.single-holder-flag-handover-message"
     permission: "bss:permission/privileged-access-register/record-privileged-access"
     callers:
       roles:
@@ -132,7 +131,6 @@ operations:
     guarantees: [2, 5, 7]
     errors:
       - "bss.not-found.no-privileged-access-recorded"
-      - "bss.undecided.single-holder-flag-handover-message"
       - "bss.declined.emergency-access-not-held-here"
     permission: "bss:permission/privileged-access-register/list-single-holder-access"
     callers:
@@ -142,10 +140,10 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided (Data Management & Security 9): flags go to the holding team, not to Enterprise risk. The holding team is any team, so the output is open until the rows that carry a flag to each team are added (contract open question 3)."
+    open_note: "Decided (Data Management & Security 9): flags go to the holding team, not to Enterprise risk. A flag goes to the holding team's Membership & hiring (open register bss-058), on the rows drawn for the Product Team, the Technical Team and the Management Team; the output stays 'open' because the receiver is whichever team holds the access, and no cross-domain contract is written for the rows (contract open question 3)."
 
 open_questions:
-  - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management or a flag out of it to the holding team, so no cross-domain contract exists (contract open questions 2 and 3)."
+  - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management (contract open question 2), and the rows carrying a flag to each team's Membership & hiring are drawn but have no cross-domain contract (contract open question 3)."
   - "No operation here changes a shared secret: Identity & access management changes it at revocation (Data Management & Security 9), in access-revocation's withdraw-access."
   - "The capability is rule-driven and generated from access systems, but the template names only roles and AI agents as callers: whether the register is brought up to date with nobody calling it is not expressible here."
   - "Every fact is marked as personal data because the register names who can reach critical systems; who may read it is to be decided (contract open question 6)."

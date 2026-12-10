@@ -155,6 +155,7 @@ operations:
     errors:
       - "mgmt.not-ready.investment-case-not-received"
       - "mgmt.not-permitted.corporate-own-capital-spending"
+      - "mgmt.not-ready.management-consensus-not-reached"
       - "mgmt.not-ready.board-decision-not-given"
       - "mgmt.declined.board-approval-not-given"
       - "mgmt.undecided.funding-envelope-change-between-rounds"
@@ -170,7 +171,7 @@ operations:
       moment: before_effect
       what_is_approved: "The capital allocation the Management Team agreed by consensus, put through Board reporting."
     open: false
-    open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An error code for an allocation without consensus is still to be added; what follows a board refusal is not recorded."
+    open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An allocation without consensus returns mgmt.not-ready.management-consensus-not-reached; what follows a board refusal is not recorded."
 
   - id: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
     purpose: "Pass the funding envelopes of a decided allocation to Product portfolio management."
@@ -204,6 +205,44 @@ operations:
     open: false
     open_note: "Envelopes reach teams and Financial Advisory only through Product portfolio management (Finance & Investor Relations 1). How Human Resources reads them stays open (contract open question 2) and is not sent from here."
 
+  - id: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
+    purpose: "Give Capital planning's part in the answer on a team's funding request: whether, and how much, the funding envelopes allow."
+    kind: command
+    when_to_use: >-
+      Use it when Product portfolio management passes on a Product Team's request for extra
+      funding and asks for Capital planning's part before it decides (Confirmation 9).
+    when_not_to_use: >-
+      It decides no request and sends nothing to the team: Product portfolio management decides
+      and sends the decision back. It changes no funding envelope and no team budget; a change to
+      an envelope between planning rounds is not covered by any rule yet.
+    inputs:
+      - fact: "A team's funding request, as passed on: the need, its cost and any shortfall against the agreed budget"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Product Team Finance 9; Confirmation 9 (10 December 2026). No event carries it from Product portfolio management yet."
+      - fact: "The funding envelope for the product and team"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Capital planning's part in the answer: whether, and how much, the funding envelopes allow"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [7, 8]
+    errors:
+      - "mgmt.not-found.funding-envelope-not-set"
+      - "mgmt.undecided.funding-envelope-change-between-rounds"
+    permission: "mgmt:permission/capital-allocation/hand-over-funding-request-part"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Confirmation 9 (10 December 2026): Product portfolio management answers with Capital planning. The operation id and the event id are draft names (Confirmation 17). What the part holds beyond whether and how much the envelopes allow, and whether a grant changes an envelope between rounds, are open (contract open question 6)."
+
 events:
   - id: "mgmt:event/capital-allocation/funding-envelopes-set"
     direction: emits
@@ -212,10 +251,31 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
+  - id: "mgmt:event/capital-allocation/funding-request-part-given"
+    direction: emits
+    fact: "Capital planning's part in the answer on a team's funding request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
+  - id: "mgmt:event/investment-case-management/investment-case-sent"
+    direction: consumes
+    fact: "The investment case for a product and its Product Team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/capital-allocation/propose-allocation"
+  - id: "mgmt:event/strategic-theme-setting/strategic-priorities-published"
+    direction: consumes
+    fact: "The strategic priorities"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/strategy-to-capital-planning-strategic-priorities"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "mgmt:operation/capital-allocation/propose-allocation"
 
 open_questions:
   - "Approval is Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). No event carries the allocation to Board reporting or the consensus back from Team Management: no context-map row or cross-domain contract exists yet."
   - "The outputs to New investor relations (funding needs), Existing investor relations (use of capital) and the books stay inside Finance & Investor Relations and may share a model; no operation or event is defined for them."
-  - "The strategic priorities and the investment cases are consumed as input facts; the investment-case link is owned by Product portfolio management and has no cross-domain contract yet."
+  - "The investment case (event investment-case-sent) and the strategic priorities (event strategic-priorities-published) are consumed by propose-allocation, on their inputs of the same name (second confirmation cycle, Q-050, 10 December 2026; the strategic-priorities consumer is this domain's choice under that item)."
   - "No operation changes, releases or transfers an envelope between planning rounds; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
   - "The journey Setting the people strategy and workforce plan takes in funding envelopes at stage 1, but no context-map row lets Human Resources read them."

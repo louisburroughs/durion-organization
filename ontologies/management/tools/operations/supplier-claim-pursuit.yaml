@@ -33,11 +33,11 @@ operations:
         from: "mgmt:subdomain/disputes-claims"
         personal_data: true
         required: always
-      - fact: "The vendor relationship and performance record, for a claim"
+      - fact: "The contract facts for a vendor claim"
         from: "mgmt:subdomain/procurement"
         personal_data: false
-        required: open
-        note: "Open: no context-map row carries it (contract open question 3)."
+        required: conditional
+        note: "For a claim against a corporate or shared vendor: the contract, its terms and the record of the issue, handed over by the Corporate buyer on the row Procurement to Disputes & claims and kept with the claim record at intake (The Board, second confirmation cycle, C-19)."
       - fact: "A team's report of a supplier failure"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
@@ -47,7 +47,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: conditional
-        note: "For a claim from a fraud loss; it comes straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet (contract open question 3)."
+        note: "For a claim from a fraud loss; it comes straight to Disputes & claims on the row Accounting & financial reporting to Disputes & claims (steward survey Risk & Compliance 15)."
       - fact: "Legal advice and case support"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: true
@@ -75,7 +75,6 @@ operations:
       - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
       - "mgmt.not-permitted.claim-pursued-outside-disputes-claims"
       - "mgmt.undecided.claim-pursuit-decision-authority"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/supplier-claim-pursuit/record-pursuit-decision"
     callers:
@@ -202,4 +201,4 @@ operations:
 open_questions:
   - "Who decides whether a claim is worth pursuing is open (contract open question 1); the decision operation names the graph's owner as caller only as a candidate."
   - "External legal counsel is an external party; no contract covers the link, so no event is defined."
-  - "Reports from Procurement, a Product Team and Accounting & financial reporting are input facts with no context-map row; Business Support's case support arrives under bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support, which Business Support emits."
+  - "The contract facts for a vendor claim (Procurement, C-19) and a fraud finding (Accounting & financial reporting) arrive on their rows and are input facts; a Product Team's report has no context-map row; Business Support's case support arrives under bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support, which Business Support emits."

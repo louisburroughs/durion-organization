@@ -251,10 +251,49 @@ operations:
         - "bss:role/regulatory-advisor"
         - "bss:role/privacy-officer"
         - "bss:role/people-practice-trainer"
+        - "bss:role/marketing-methods-steward"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The callers listed are the roles on the links the context maps carry, and the People-practice trainer, who reads the register directly (steward survey, Business Support, People Enablement 3); the context map says every domain consumes the publication, so the list is not complete."
+    open_note: "The callers listed are the roles on the links the context maps carry, the People-practice trainer, who reads the register directly (steward survey, Business Support, People Enablement 3), and the Marketing methods steward (owner of bss:capability/marketing-compliance-guidance), for whom Marketing methods & training reads it directly on the row Compliance to Marketing methods & training (second confirmation cycle, Q-097); the context map says every domain consumes the publication, so the list is not complete."
+
+  - id: "mgmt:operation/obligations-register-publication/read-required-condition-entry"
+    purpose: "Give Talent acquisition the register entry of a condition of employment the law requires, so that the published condition cites it."
+    kind: query
+    when_to_use: >-
+      Use it in Talent acquisition when a condition of employment the law requires is to be
+      published in Conditions of employment publication: the published condition cites this entry
+      and does not restate the legal text.
+    when_not_to_use: >-
+      Not for a condition Durion sets itself: that is published in Talent acquisition alone and is
+      not in the register. Not for advice on how to meet the condition. An empty answer is not a
+      statement that the law requires nothing.
+    inputs:
+      - fact: "The condition of employment, and the place where it matters, the entry is asked for"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "Named by kind only (for example a condition for hiring in a US state); never a person."
+    outputs:
+      - fact: "A legally required condition of employment"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        note: "The register entry from the last published version, cited by mgmt:capability/conditions-of-employment-publication (open register mgmt-089; open register 2, mgmt2-044)."
+    preconditions: []
+    guarantees: [2, 4, 6, 10]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.not-ready.obligations-version-not-approved"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/obligations-register-publication/read-required-condition-entry"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second open register (mgmt2-044) for the output of contract guarantee 10 (open register mgmt-089). The Talent acquisition caller listed is the accountable role of mgmt:capability/conditions-of-employment-publication in the graph (a candidate)."
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
@@ -264,12 +303,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
     counterpart: "bss:subdomain/regulatory-compliance-advisory"
     operation: "mgmt:operation/obligations-register-publication/approve-register-version"
+  - id: "bss:event/legal-obligation-tracking/new-or-changed-obligation"
+    direction: consumes
+    fact: "A new or changed obligation Business Support has come to know of, and where it comes from"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "mgmt:operation/obligations-register-publication/hand-over-identification-request"
 
 open_questions:
   - "People-practice training & materials reads the published register directly (steward survey, Business Support, People Enablement 3), through read-published-obligations; no context-map row or cross-domain contract carries it yet, so no event is defined for it."
+  - "Marketing methods & training reads the published register directly too (second confirmation cycle, Q-097, option a: the obligations that apply to marketing, advertising, consent and privacy), on the row Compliance to Marketing methods & training; Regulatory & compliance advisory explains only on request, with no second channel. Business Support's marketing-compliance-guidance consumes register-version-published; this design lists that event under the one cross-domain contract with Regulatory & compliance advisory, because no contract exists for the Marketing row (the format point of one event naming more than one contract is open)."
   - "The register is the single source (steward survey, Business Support, Legal 14); mgmt.undecided.register-and-advisory-view-differ is no longer raised."
   - "Outside counsel is an external party on the Management context map (External legal counsel and Compliance, Regulatory advice), but no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The links to Standards, Talent acquisition, Payroll & benefits, New investor relations, Tax & statutory filings, Organizational well-being and Privacy & data protection have context-map rows and no cross-domain contract yet; only the link to Regulatory & compliance advisory has one, so only that event is defined."
   - "No operation records a decline: a draft that is not accepted simply stays unpublished and is proposed again (mgmt.declined.obligations-version-not-accepted)."
-  - "No operation receives a new or changed obligation from Business Support or Enterprise risk; they are input facts held in Compliance, not commands."
+  - "No operation receives a new or changed obligation from Business Support or Enterprise risk; they are input facts held in Compliance, not commands. Business Support's event for a new or changed obligation is consumed as the input of hand-over-identification-request (steward survey, Business Support, Legal 14; confirmations of 10 December 2026, point 23)."
   - "Whether the register is the knowledge catalog itself or a record of its own is not stated (entry, open question 3); the design assumes neither."

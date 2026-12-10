@@ -11,7 +11,7 @@ context_map_link:
   carries: "ontology validation tooling"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/ontology-quality-validation-tooling, pt:subdomain/catalog-stewardship-change-control]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/06-quality.md, tech:catalog/capability/ontology-consistency-checking, tech:catalog/specification/ontology-consistency-checking, tech:catalog/contract/ontology-consistency-checking, tech:catalog/policy/tools-development-sandboxes-are-non-production, tech:catalog/capability/ontology-coverage-measurement, tech:catalog/contract/ontology-coverage-measurement, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, tech:catalog/capability/ontology-freshness-measurement, tech:catalog/contract/ontology-freshness-measurement, "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/06-quality.md, tech:catalog/capability/ontology-consistency-checking, tech:catalog/specification/ontology-consistency-checking, tech:catalog/contract/ontology-consistency-checking, tech:catalog/policy/tools-development-sandboxes-are-non-production, tech:catalog/capability/ontology-coverage-measurement, tech:catalog/contract/ontology-coverage-measurement, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, tech:catalog/capability/ontology-freshness-measurement, tech:catalog/contract/ontology-freshness-measurement, "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 9)", "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)"]
 ---
 
 # Ontology quality & validation tooling to Catalog stewardship & change control, ontology validation tooling: cross-domain contract
@@ -36,7 +36,7 @@ Source capabilities written so far: `tech:capability/ontology-consistency-checki
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | A release of the consistency checks | The checks a team runs on its own ontology, with what each tests | no | Once the Ontology quality toolsmith has made it available, validated on more than one ontology (capability contract, preconditions 3 and 5; precondition 3 is open until the quality criteria are set) |
-| A version of the coverage tooling | The tooling that measures how much of a product's domain its ontology covers, against a named coverage definition (`tech:catalog/contract/ontology-coverage-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); what coverage means is open (that contract, open question 1) |
+| A version of the coverage tooling | The tooling that measures how much of a product's domain its ontology covers, against a named coverage definition (`tech:catalog/contract/ontology-coverage-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); coverage states domain coverage and guide 6 completeness (Experimentation & Innovation 9; that contract, guarantee 7) |
 | A version of the freshness tooling | The tooling that reports, by rule, which entries are past their review date, rest on a source changed since, or have no review date (`tech:catalog/contract/ontology-freshness-measurement`) | no | Once validated on more than one ontology (that contract, precondition 4 and guarantee 5); the freshness criteria are open (that contract, open question 1) |
 
 ## Required
@@ -64,7 +64,7 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Consistency report | none | Proposed in this run's notes for the Technical glossary |
 | Contradiction flag | none | Proposed in this run's notes for the Technical glossary |
 | Approved catalog | Product Team | In the glossary (draft); what the checks read |
-| Coverage measurement | none | Proposed in the coverage run's notes for the Technical glossary; what coverage means is open |
+| Coverage measurement | Technical | In the glossary (draft); it states domain coverage and guide 6 completeness (Experimentation & Innovation 9) |
 | Freshness report | none | Proposed in the freshness run's notes for the Technical glossary; what counts as stale is open |
 
 ## Error behaviour
@@ -79,7 +79,6 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | A coverage tooling version is to be offered before it has been validated on more than one ontology | `tech.not-ready.coverage-tooling-not-validated` | Nothing is offered; nothing changes for the team |
 | The Technical Team is asked through this link to change the team's ontology, approve or hold its release, or require it to run the coverage tooling | `tech.declined.outside-ontology-coverage-measurement` | Decides in its own change control |
 | A team's coverage results are to come back to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-coverage-measurement` | Keeps its results; shares them if it chooses |
-| It is needed whether coverage means the domain covered or the artefacts complete | `tech.undecided.coverage-meaning-not-agreed` | Either side stops and raises the open question |
 | A freshness tooling version is to be offered before it has been validated on more than one ontology | `tech.not-ready.freshness-tooling-not-validated` | Nothing is offered; nothing changes for the team |
 | The Technical Team is asked through this link to change or retire the team's entries, set a review date, approve or hold its release, or require it to run the freshness tooling | `tech.declined.outside-ontology-freshness-measurement` | Acts on its own stale entries and sets its own review dates in its own change control |
 | A team's freshness results are to come back to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-freshness-measurement` | Keeps its results; shares them if it chooses |
@@ -97,5 +96,5 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 1. **What comes back.** Decided 7 December 2026 (Knowledge Engineering 9): a team's quality results and method experience come back on this row only when the team chooses to share them (Required). Both context maps still show the row one way, "Out to the team"; the return message is to be added to both. The Product Team side still needs agreement from `pt-product-ontology`.
 2. Which Product Team capability receives the tooling and runs it. Needs agreement from `pt-product-ontology`.
-3. Freshness measurement is carried by the same row; its contract now exists, and what counts as stale is open (`tech:catalog/contract/ontology-freshness-measurement`, open question 1), what follows a stale entry at release is decided: a finding the team weighs (Knowledge Engineering 2). Coverage measurement's contract now exists; what coverage means is open (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
+3. Freshness measurement is carried by the same row; its contract now exists, and what counts as stale is open (`tech:catalog/contract/ontology-freshness-measurement`, open question 1), what follows a stale entry at release is decided: a finding the team weighs (Knowledge Engineering 2). Coverage measurement's contract now exists; what coverage states is decided (Experimentation & Innovation 9: domain coverage and guide 6 completeness), so `tech.undecided.coverage-meaning-not-agreed` is no longer raised on this link (open-register-2 `CONFIRMATIONS.md` point 16); what the coverage definition holds is still open (`tech:catalog/contract/ontology-coverage-measurement`, open question 1).
 4. Needs agreement from `pt-product-ontology`: the Product Team side is stated only as its context map states it.

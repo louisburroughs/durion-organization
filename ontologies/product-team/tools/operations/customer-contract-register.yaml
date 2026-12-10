@@ -195,7 +195,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed). Customer support reads the promised service levels by decision (steward survey, Customer Experience 6); its context-map row is to be added."
+    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed). Customer support reads the promised service levels by decision (steward survey, Customer Experience 6), on the row Sales & customer contracts to Customer support, to which Go-to-Market agrees (open register 2 pt2-023)."
 
   - id: "pt:operation/customer-contract-register/read-register-entry"
     purpose: "Read a confirmed entry: the signed contract and what it obliges the team to do."
@@ -216,6 +216,9 @@ operations:
       - fact: "What a contract obliges"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
+      - fact: "A customer's notice contact"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
     preconditions: [2]
     guarantees: [1, 2]
     errors:
@@ -231,7 +234,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4)."
+    open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4). The notice contact is read by the Customer success partner to deliver an approved breach notice (open register 2 pt2-019)."
 
   - id: "pt:operation/customer-contract-register/check-contract-record-disposal"
     purpose: "Tell whether a contract record may be disposed of: its retention period has passed and no legal hold covers it."
@@ -278,7 +281,7 @@ operations:
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
         required: always
-        note: "No context-map row carries it (contract open question 7)."
+        note: "Carried by the existing two-way row Sales & customer contracts to the Management Team, 'Requests for chargeback evidence; the evidence back' (open register 2 pt2-034)."
     outputs:
       - fact: "Chargeback evidence"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -288,7 +291,6 @@ operations:
     errors:
       - "pt.not-found.customer-contract-not-in-register"
       - "pt.not-ready.register-entry-not-confirmed"
-      - "pt.undecided.chargeback-evidence-handover-not-agreed"
     permission: "pt:permission/customer-contract-register/hand-over-chargeback-evidence"
     callers:
       roles:
@@ -301,7 +303,7 @@ operations:
       moment: before_effect
       what_is_approved: "The evidence drawn from the register, before it leaves the team."
     open: true
-    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). No context-map row carries the request or the evidence (contract open question 7), and the role that supplies it is a parked role question (pt-058)."
+    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). Settled (open register 2 pt2-034): the existing two-way row Sales & customer contracts to the Management Team, 'Requests for chargeback evidence; the evidence back', carries the request and the evidence; no new row. Still open: the role that supplies it is a parked role question (pt-058, pt2-072)."
 
 events:
   - id: "pt:event/customer-contract-register/promised-service-levels"

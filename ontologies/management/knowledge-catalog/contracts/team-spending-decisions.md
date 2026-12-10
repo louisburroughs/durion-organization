@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Team spending decisions: capability contract
@@ -59,6 +61,7 @@ Promises the Management Team's members that what the team spends its own operati
 4. Corporate retained funds and portfolio capital are never spent by a team spending decision; such a request is taken to Capital planning ("Corporate retained funds are not spent by a team spending decision"; `mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`, points 1 and 4).
 5. Another team's funding is never decided here: a Product Team's request for funding beyond its budget is not decided from the Management Team's operating budget and is taken to Capital planning ("Another team's funding is not a team spending decision"; domain map, Capital planning row).
 6. A case prepared with the help of AI decides nothing; the choice of what to spend on remains the team's ("An AI agent prepares the case and does not decide"; graph mode and mode reason, candidates).
+7. A member with a personal stake in an item declares it and stands aside, in Decision conflict handling (`mgmt:capability/decision-conflict-handling`); anyone may raise a stake, and the stake is judged only if disputed, outside the team; the item is still decided by the team's consensus (steward survey decision, Team Management 10; second open register, Confirmation 16). What standing aside covers is raised there, not here.
 
 ## Error behaviour
 
@@ -74,7 +77,6 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The request is for another team's funding (for example a Product Team's request beyond its budget) | `mgmt.not-permitted.other-team-funding-not-a-team-spending-decision` | Guarantee 5 | Takes it to Capital planning; how a team asks for a change to its funding envelope between rounds is open there (`mgmt.undecided.funding-envelope-change-between-rounds`) |
 | It must be known whether an item is routine or needs the team's consensus | `mgmt.undecided.team-spending-limits-not-set` | Open; no item is treated as routine on an assumed limit | Stops and raises the open question (open question 1) |
 | The item does not fit what is left of the operating budget | `mgmt.undecided.spending-beyond-operating-budget` | Open | Stops and raises the open question (open question 2) |
-| A member has a personal stake in the item | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance |
 
 ## Rules enforced
 

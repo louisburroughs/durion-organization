@@ -13,10 +13,30 @@
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
 #        bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5),
-#            ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
-# Not covered, because undecided: the knowledge formats of either side; whether the Data steward's approval covers every catalog entry; licence and decision records; assets with no registered model; review
+#            ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
+#            ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-052)
+# Not covered, because undecided: licence and decision records; assets with no registered model; review
 # points. See Open questions in capabilities/registry-and-data-catalog-alignment.md.
 Feature: Registry and data catalog alignment
+
+  Scenario: The comparison uses the fields both sides share
+    Given the registry exposes identifier, label, meaning, owning side, data asset reference and status
+    And the data catalog exposes asset id, label, meaning, location, owning subdomain, classification, personal-data marking and status
+    When the registry entry is compared with the data catalog entry
+    Then the comparison uses identifier, label, meaning, owner and status
+    And no storage format is required of either side
+
+  Scenario: A field one side does not expose is not reported as agreeing
+    Given the data catalog entry for an asset does not expose its meaning
+    When the registry entry is compared with the data catalog entry
+    Then the meaning is not reported as agreeing
+    And the side that lacks the field is asked to expose it
+
+  Scenario: The Data steward approves only catalog changes that settle a disagreement or change owner, classification or meaning
+    Given a comparison has listed a difference on the data catalog's side
+    When the catalog side changes an asset's owner, classification or meaning, or settles a disagreement between two records
+    Then the change takes effect only with the Data steward's approval
+    And a routine catalog entry is recorded without prior approval and sampled afterwards
 
   Scenario: The registry entry and the data catalog entry for an asset are compared and differences are listed
     Given a business data asset under governance has a data catalog entry and a registered model

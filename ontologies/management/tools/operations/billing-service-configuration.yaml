@@ -34,10 +34,10 @@ operations:
       setup, it stops.
     inputs:
       - fact: "The need for a change"
-        from: "open"
+        from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "An input fact, not a request that is approved. In the journey it comes from pt:subdomain/pricing-subscriptions; no context-map row carries it."
+        note: "An input fact, not a request that is approved. For a team's agreed prices and plans it comes from pt:subdomain/pricing-subscriptions on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (second open register, pt2-030); other needs may come from elsewhere in the Management Team."
       - fact: "The current configuration"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
@@ -47,6 +47,11 @@ operations:
         personal_data: false
         required: open
         note: "Configuration does not re-check the price against it (Go-to-Market 5); its value is still not defined."
+      - fact: "The standard billing service, made known as sourced"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "When the one standard billing service is first sourced or replaced, so that it is configured (Technical Team contract component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service; open register 2, Confirmation 23)."
     outputs:
       - fact: "The prepared change, awaiting approval"
         to: "mgmt:role/billing-operations-specialist"
@@ -99,8 +104,8 @@ operations:
       - fact: "The configuration in effect"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
-      - fact: "That the change is in effect, or was declined"
-        to: "open"
+      - fact: "The acceptance of the hand-over: the agreed prices and plans are configured"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5, 6]
     guarantees: [1, 4, 6, 8, 9]
@@ -120,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared change takes effect in the billing service."
     open: true
-    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Nothing carries the outcome back to whoever stated the need (open question 6). Settled: a new plan goes live only with its sales tax treatment set, a sales tax correction waits for Tax & statutory filings' decision (Finance & Investor Relations 13), and billing of a wound-down product ends after refunds (Finance & Investor Relations 7); preconditions 4 to 6 apply only to those changes."
+    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Settled (second open register, pt2-030): for a team's agreed prices and plans, the acceptance (configured) goes back to Pricing & subscriptions on the row widened to two-way, received by pt:capability/billing-service-configuration and read by pt:capability/sales-readiness-confirmation; it states only that billing is configured and never re-checks the price. Settled: a new plan goes live only with its sales tax treatment set, a sales tax correction waits for Tax & statutory filings' decision (Finance & Investor Relations 13), and billing of a wound-down product ends after refunds (Finance & Investor Relations 7); preconditions 4 to 6 apply only to those changes."
 
   - id: "mgmt:operation/billing-service-configuration/decline-configuration-change"
     purpose: "Decline a prepared change, so that it does not stand and the configuration is unchanged."
@@ -136,9 +141,14 @@ operations:
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
         required: always
+      - fact: "The reasons the hand-over is returned"
+        from: "mgmt:role/billing-operations-specialist"
+        personal_data: false
+        required: always
+        note: "Why the prepared change does not carry the stated need out; never a judgement of the team's prices (Go-to-Market 5; pt2-030)."
     outputs:
-      - fact: "That the change is in effect, or was declined"
-        to: "open"
+      - fact: "The hand-over returned with reasons (not configured)"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [2]
     guarantees: [3, 6]
@@ -157,7 +167,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared change does not stand."
     open: true
-    open_note: "What follows a decline for the team that stated the need is not recorded (contract open question 6)."
+    open_note: "Settled (second open register, pt2-030): for a team's agreed prices and plans, the hand-over is returned with reasons to Pricing & subscriptions on the row widened to two-way; the team may correct and hand over again. What follows a decline for a need stated elsewhere is not recorded (contract open question 6)."
 
   - id: "mgmt:operation/billing-service-configuration/read-billing-configuration"
     purpose: "Read the configuration in effect in the billing service, or a prepared change and what became of it."
@@ -192,8 +202,17 @@ operations:
     open: true
     open_note: "Whether a Product Team role (the Pricing steward, the Delivery engineer) may read the configuration of its own product's plans depends on the split (contract open question 1); none is a caller."
 
+events:
+  - id: "tech:event/billing-service-sourcing/standard-billing-service-sourced"
+    direction: consumes
+    fact: "The standard billing service, made known as sourced"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service"
+    counterpart: "tech:subdomain/component-sourcing-build-or-buy"
+    operation: "mgmt:operation/billing-service-configuration/propose-configuration-change"
+
 open_questions:
-  - "No event is defined: no cross-domain contract carries a configuration need in or its outcome out, and no context-map row exists for either."
+  - "The sourced standard billing service arrives as the Technical Team's event and is consumed by propose-configuration-change (open register 2, Confirmation 23). No event carries a configuration need in or its acceptance out. The row Pricing & subscriptions to Revenue collection & billing operations carries both, widened to two-way (second open register, pt2-030); the contract for that row is not yet written."
   - "No operation covers the care of the data in the billing service (correction, retention, disposal): the contract has no guarantee for it, and Business Support's security and privacy policy for billing data is not in a catalog (contract open question 5)."
   - "The mode's rule puts an approval block on the decline as well as the approval; both are the role holder's own acts and neither is called by an AI agent."
   - "mgmt.undecided.billing-data-care-not-defined is defined in the contract and surfaces in no operation until the care of the data is described."

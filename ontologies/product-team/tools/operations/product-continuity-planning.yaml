@@ -108,7 +108,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Whether every update needs a consensus decision is open (contract open question 4)."
+        note: "Consensus is needed at the periodic review only (Product Evolution 1); a review the members cannot agree leaves the earlier plan standing and follows the consensus-failure route (contract open question 4, settled)."
     outputs:
       - fact: "The agreed continuity plan"
         to: "pt:subdomain/product-succession-continuity"
@@ -124,7 +124,6 @@ operations:
     errors:
       - "pt.declined.continuity-plan-not-accepted"
       - "pt.not-found.continuity-plan-not-found"
-      - "pt.undecided.continuity-plan-agreement"
       - "pt.undecided.team-side-without-members"
     permission: "pt:permission/product-continuity-planning/record-continuity-plan-agreed"
     callers:
@@ -133,7 +132,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: what follows when the members cannot agree at a periodic review; no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1)."
+    open_note: "Contract open question 5: no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1); when the members cannot agree at a review the earlier plan stays and the matter follows the consensus-failure route (contract open question 4; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-continuity-planning/record-vendor-failure-notice"
     purpose: "Record a vendor failure notice against the matching vendor dependency and mark the plan as needing review."

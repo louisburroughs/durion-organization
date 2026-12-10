@@ -47,6 +47,13 @@ Feature: Budget tracking and variance
     And extra funding is a separate funding request to Product portfolio management of the Management Team
     And no funding request travels inside a comparison or a results report
 
+  # Decisions: Finance 9; open register 2, confirmation 9 (10 December 2026).
+  Scenario: The decision back on a funding request is recorded and changes no budget
+    Given the Product Team has sent a funding request to Product portfolio management of the Management Team
+    When Product portfolio management, answering with Capital planning, sends its decision back
+    Then the decision is recorded in Team budget & P&L against the request it answers
+    And the agreed budget is unchanged until the Product Team agrees a revision by consensus
+
   # Decision: Finance 10.
   Scenario: An issued credit or refund reaches the team from the books as a cost
     Given a service credit or refund decided in Customer success & accounts has been issued through central billing

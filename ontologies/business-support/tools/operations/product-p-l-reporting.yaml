@@ -127,7 +127,14 @@ operations:
     open: true
     open_note: "A team receives the view in the message 'team P&L explained', sent by Product results explanation (survey decision, Financial Advisory 3); who else outside Financial Advisory may read it is not decided. Unattended reading is listed because Expense advice (ai-autonomous in the graph, candidate) rests on the product results."
 
-events: []
+events:
+  - id: "bss:event/reporting-standards-definition/reporting-standard-published"
+    direction: consumes
+    fact: "Published reporting standard"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards"
+    counterpart: "bss:subdomain/business-analytics-methods-training"
+    operation: "bss:operation/product-p-l-reporting/record-product-p-l-view"
 
 open_questions:
   - "No event is written: the product results pass inside the Financial Advisory domain, and no cross-domain contract exists for the row 'team books & actuals', which the Management Team would own (contract open question 7)."

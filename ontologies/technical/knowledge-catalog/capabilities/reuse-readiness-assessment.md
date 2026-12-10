@@ -61,7 +61,6 @@ Not settled; each is an open question:
 
 - The evidence that counts as "ready" (Open questions 2).
 - What happens to an innovation judged not ready (Open questions 3).
-- Telling the origin team the outcome and crediting its discovery (Open questions 4).
 - Whether packaging must wait for a readiness judgement (Open questions 5).
 
 ## Rules it depends on
@@ -95,7 +94,7 @@ None. A readiness judgement describes an innovation and the evidence about it; i
 1. **No validation in this journey.** `pt:journey/local-innovation-sharing` puts Innovation generalization, Reuse readiness assessment and Innovation packaging together at stage 6 with no Cross-context validation; the judgement is made from validation evidence and packaging takes only a validated innovation (`tech:catalog/contract/innovation-packaging`, precondition 1). Whether the journey should include validation, or point to `tech:journey/innovation-generalization-and-validation`, is not recorded. Needs agreement from `pt-product-evolution`.
 2. **What counts as ready.** "The evidence that counts as 'ready' is not defined" (gap, `tech:journey/innovation-generalization-and-validation`, stage 4). No scenario states a criterion.
 3. **Not ready.** Whether an innovation judged not ready returns to generalization or validation, is closed with what was learned, or waits, is not recorded.
-4. **Report to the origin team.** "No capability covers telling the origin team the outcome and crediting its discovery" (gap, `tech:journey/innovation-generalization-and-validation`, stage 5). In `pt:journey/local-innovation-sharing` stage 7 reports adoption, not the readiness outcome. No context-map row runs from Generalization & validation to Local innovation. Needs agreement from `pt-product-evolution`.
+4. **Report to the origin team.** Settled (tech-079, decided with pt-075; Experimentation & Innovation 2): the outcome and the credit go back to Local innovation from Product Team innovation intake, the one sender, at stage 5 of `tech:journey/innovation-generalization-and-validation`; this capability makes the outcome available to it and sends nothing itself.
 5. **Readiness before packaging.** `tech:journey/innovation-packaging-and-release` starts when "an innovation is judged ready for reuse"; `tech:journey/domain-agent-tooling-release` packages after validation with no judgement (`tech.undecided.reuse-readiness-before-packaging`).
 6. **How long a judgement stands,** and whether a change to the innovation or new evidence calls for a new one, is not recorded.
 7. **Role question, parked:** who holds the Innovation generalizer role, and whether the Innovation disseminator takes part in the judgement or only gives a view, belongs in the Management domain map's open questions.

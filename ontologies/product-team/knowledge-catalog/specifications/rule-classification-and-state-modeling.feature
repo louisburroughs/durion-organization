@@ -11,9 +11,10 @@
 # Decided 7 December 2026: the drafts' meaning is approved under the team's decision rights, the first model by team
 #          consensus (Product Ontology 1); each rule's decision is a Domain Decision Record in Model decision record, and
 #          technical choices go to Product engineering's ADR set, linked both ways (Product Ontology 3).
-# Not specified because undecided: what follows when the documents and the code state a rule differently; by which
-#          row technical choices reach Product engineering; how a rule that depends on the US state or the country
-#          involved is drafted.
+# Decided 10 December 2026 (second confirmation cycle, Q-057): a technical choice set apart passes to Model decision
+#          record and reaches Product engineering on the existing Domain Decision Record and ADR row; no scenario changes.
+# Not specified because undecided: what follows when the documents and the code state a rule differently; how a rule
+#          that depends on the US state or the country involved is drafted.
 Feature: Rule classification and state modeling
   Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the
   product's policies, invariants and state models for approval.

@@ -10,8 +10,10 @@
 #          guidelines/product-ontology/03-knowledge-authority.md, guidelines/product-ontology/07-domain-agents.md (Research, Jurisdiction)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog,
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
-# Not covered, because undecided: how a revised ontology engineering method reaches Domain agent methods; how a
-# version of the research method is tested and on whose domains; whether it covers practitioner evidence.
+# Second confirmation cycle (10 December 2026, Q-120; open-register tech-041): last scenario added (no approval
+# before the sandbox trial; no separate test is invented).
+# Not covered, because undecided: how a revised ontology engineering method reaches Domain agent methods; on whose
+# domains a version is tried; whether it covers practitioner evidence.
 # See Open questions in capabilities/agent-led-domain-research.md.
 Feature: Agent-led domain research
 
@@ -45,3 +47,10 @@ Feature: Agent-led domain research
     When it is made available to Product Teams
     Then each team applies it by its own choice
     And the Technical Team runs no domain agent for a team and puts nothing into any team's RAG or catalog
+
+  Scenario: A version of the research method is not approved before its trial has run
+    Given a version of the research method has been drafted
+    And its trial in a tools-development sandbox has not run
+    When it is put to the Agent methods engineer for approval
+    Then it is not approved
+    And a version approved earlier is unchanged

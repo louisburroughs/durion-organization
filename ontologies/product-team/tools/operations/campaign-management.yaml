@@ -138,6 +138,7 @@ operations:
       - "pt.declined.campaign-plan-not-accepted"
       - "pt.not-ready.campaign-funding-not-available"
       - "pt.declined.campaign-spend-beyond-marketing-fund"
+      - "pt.not-ready.marketing-approach-not-agreed"
     permission: "pt:permission/campaign-management/approve-campaign-plan"
     callers:
       roles:
@@ -319,9 +320,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/marketing-fund-allocation/marketing-fund-committed"
+    direction: consumes
+    fact: "The committed marketing fund, available to Marketing"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-marketing-marketing-fund"
+    counterpart: "pt:subdomain/profit-participation-allocation"
+    operation: "pt:operation/campaign-management/propose-campaign-plan"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries a campaign to Finance or Purchasing & outside services, and no context-map row runs from Marketing to either (contract open questions 4 and 5)."
+  - "No event is written for a campaign going out: no cross-domain contract carries a campaign to Finance or Purchasing & outside services, and no context-map row runs from Marketing to either (contract open questions 4 and 5). The committed marketing fund is consumed (open register 2, confirmation 23)."
   - "The personal-data flags assume campaigns hold no prospect data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 7)."
   - "hand-over-campaign carries the plan's approval; the secondary AI-autonomous mode is honoured only within the approved spend."

@@ -8,7 +8,9 @@
 #          "Signing authority and the bank mandate"),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability: description and edges),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026; a Proposal carried
+#          in the final answer)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
 # The fourth scenario is a proposed shape: it follows the credit facility management contract, where the fact
 # received from Governance is yes or no and the signer's name stays in Governance. No decision records it.
@@ -47,6 +49,14 @@ Feature: Signing authority register
     When it is checked who may sign it
     Then the signer is a Contract support role named on Governance's list of delegated signatories
     And nobody signs above the limit, which goes to Governance
+
+  Scenario: An unavailable within-limit signer is replaced from the list, never by Governance
+    Given a contract is within the delegated signature limit
+    And the Contract support signer named on Governance's list is unavailable
+    When the contract is to be signed
+    Then another holder of the Contract support signing role on the list may sign it
+    And if no listed holder can sign, the contract returns to the requesting team with the reason
+    And it does not go to Governance as above the limit
 
   Scenario: A check discloses only whether a person may sign
     Given Business Support's Contract counsel prepares a contract for signature

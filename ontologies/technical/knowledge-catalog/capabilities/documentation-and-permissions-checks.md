@@ -22,6 +22,7 @@ sources:
   - pt:catalog/capability/mcp-catalog-generation
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-006)
 ---
 
 # Documentation and permissions checks
@@ -59,7 +60,7 @@ Candidate, from the graph: mode **deterministic**, with **AI-led and human-appro
 ## Ends when
 
 - For a release of the checks: the checks, saying what each tests and from which confirmed definition, are available to the Product Teams' DevOps to take into their own pipelines (*Proposed:* "a release of the documentation and permissions checks").
-- For a team's run: the team has the check result for its OpenAPI document and permissions file, a pass or a rejection, with each operation found missing documentation or a permission entry (*Proposed:* "documentation and permissions check findings"). In `pt:journey/pre-release-ontology-check` the findings go before the team at stage 6 for its release decision; how a rejection bears on that decision is not decided (stage 6 gap).
+- For a team's run: the team has the check result for its OpenAPI document and permissions file, a pass or a rejection, with each operation found missing documentation or a permission entry (*Proposed:* "documentation and permissions check findings"). In `pt:journey/pre-release-ontology-check` the findings go before the team at stage 6 for its release decision; a rejection is a finding the team weighs there, and blocks only where an approved standard or a check the team adopted makes it blocking (Open questions 2, closed).
 
 ## Exceptions
 
@@ -74,7 +75,6 @@ Settled by a recorded decision, a domain or context map, a catalog rule, an *Est
 Not settled; each is an open question:
 
 - What "stale" means: out of step with what (Open questions 1).
-- Whether a rejection stops the team's pipeline or release (Open questions 2).
 - Whether a check may be made mandatory in Product Team pipelines (Open questions 3).
 - What makes a release of the checks available, and whether a sandbox trial must come first (Open questions 4).
 
@@ -108,7 +108,7 @@ None is needed. A finding names a product, an operation and what is missing. An 
 ## Open questions
 
 1. **What "stale" means.** The domain map and guide 6 name stale documentation and permissions; nothing records against what staleness is judged (the implementation, the capability contract, the OpenAPI document for a permissions entry, or the deployed API version guide 6 names for the tool catalog). No scenario covers staleness until it is defined.
-2. **The effect of a rejection.** Whether a rejecting check stops the team's pipeline, or is a finding the team weighs in its release decision, is not decided (`pt:journey/pre-release-ontology-check`, stage 6 gap; guidelines rule 14, *Proposed*). The Product Team's catalog treats pipeline rejection as undecided (`pt.undecided.ci-rejection-of-stale-documentation`).
+2. **The effect of a rejection.** *Closed* (open register 2, Q-006, consented in round 2 and confirmed by The Board, 10 December 2026): a rejecting check is a finding the Product Team weighs in its release decision; the team sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check (Knowledge Engineering 2; Product Team decisions, Product Ontology 8 and 10). Where it blocks, the Product Team raises `pt.declined.blocking-check-failed`. The Technical Team approves or blocks nothing (contract guarantee 5).
 3. **Mandatory or offered.** Whether a check for an approved standard may be made mandatory in Product Team pipelines (`tech:journey/documentation-and-permissions-check-rollout`, stage 4 gap; `tech.undecided.standards-check-mandatory-or-offered`).
 4. **Release.** *Partly closed* (Delivery Practices & Tooling 4): a release of the checks is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it. Still open: whether a trial on real product repositories in a sandbox (`tech:journey/documentation-and-permissions-check-rollout`, stage 3, candidate) must come first.
 5. **Guide 5 as a standard.** Whether guide 5's *Established* documentation rules count as an approved standard from which a check may be defined, or a check waits for a standard approved in Standards.

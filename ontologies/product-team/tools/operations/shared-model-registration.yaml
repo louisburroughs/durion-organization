@@ -356,10 +356,31 @@ operations:
     open: false
     open_note: "Added 9 December 2026 (open register pt-102; Knowledge Engineering 6)."
 
-events: []
+events:
+  - id: "tech:event/semantic-model-registration/model-registered"
+    direction: consumes
+    fact: "That a model is in the registry with its governing team and scope of meaning"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "pt:operation/shared-model-registration/list-reusable-models"
+  - id: "tech:event/shared-model-adoption-support/candidate-models-found"
+    direction: consumes
+    fact: "Which registered models may fit a part of a team's domain, each with its governing team"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "pt:operation/shared-model-registration/list-reusable-models"
+  - id: "tech:event/shared-model-adoption-support/adoption-help-given"
+    direction: consumes
+    fact: "That a team adopting a registered model has been given help"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "pt:operation/shared-model-registration/propose-model-adoption"
 
 open_questions:
-  - "No event: the two-way row 'shared model registry; originating team governs' has no cross-domain contract, and which side owns one is not recorded (contract open question 6)."
+  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations). The team-to-registry direction (offers, change decisions, reuse authorizations, adoption declines) has no cross-domain contract and so emits no event; which side owns one is not recorded (contract open question 6)."
   - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
   - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
   - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."

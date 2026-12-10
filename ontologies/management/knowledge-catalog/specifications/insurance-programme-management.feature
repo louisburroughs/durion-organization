@@ -53,8 +53,15 @@ Feature: Insurance programme management
   Scenario: Insurers' conditions for hires reach Talent acquisition from Insurance programme management
     Given an insurer requires conditions of the people the corporation hires
     When the conditions are passed on for the conditions of employment
-    Then they reach Talent acquisition from Insurance programme management
-    And the conditions the risk position requires are supplied by Risk assessment and treatment and passed with them
+    Then they reach Talent acquisition from Insurance programme management, each with its source
+    And the conditions the risk position requires are passed to Talent acquisition by Risk assessment and treatment itself
+
+  Scenario: An insurer's condition without its source is not passed on
+    Given an insurer requires a condition of the people the corporation hires
+    And the cover the condition comes from is not recorded with it
+    When the condition is to be passed to Talent acquisition
+    Then it is not passed on
+    And the Enterprise risk officer is asked for its source
 
   Scenario: Counsel and settlement on an insured claim are checked against the policy's consent terms
     Given a claim against the corporation is insured

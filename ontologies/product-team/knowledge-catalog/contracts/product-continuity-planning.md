@@ -25,6 +25,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Product continuity planning: capability contract
@@ -79,14 +81,13 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A plan is relied on, or a decided action is planned from it, and the members have not agreed it | `pt.not-ready.continuity-plan-not-agreed` | No plan stands; an earlier agreed plan is unchanged (guarantee 2) | Put the proposed plan to the members |
-| The members do not agree the proposed plan | `pt.declined.continuity-plan-not-accepted` | The proposal does not stand (guarantee 2) | Change the plan and propose it again |
+| The members do not agree the proposed plan, including at its periodic review | `pt.declined.continuity-plan-not-accepted` | The proposal does not stand; the earlier agreed plan stays as it was (guarantee 2) | Change the plan and propose it again; where the members still cannot agree, take the matter through the team's consensus-failure route in Consensus decisions & escalation (facilitation first, then escalation once facilitation has failed; a matter returned and still not agreed goes to The Board with each member's position) |
 | The plan is asked to decide a split, the recruiting of successors, a transfer or cover | `pt.not-permitted.matter-reserved-outside-team` (existing) | Nothing is decided here (guarantee 3) | Set the matter out in Succession case preparation for the Management Team |
 | The plan is asked to reallocate a responsibility, change a TMLU, hire or move a member | `pt.not-permitted.not-part-of-continuity-planning` | Nothing is changed here (guarantee 4) | Take it to Responsibilities & TMLUs or Membership & hiring |
 | A handover is to be planned and the Management Team has not decided a transfer or split | `pt.not-ready.product-handover-not-decided` (existing) | No handover is planned (precondition 2) | Wait for the Management Team's decision, or bring a succession case |
 | A plan is looked for and none exists for the product | `pt.not-found.continuity-plan-not-found` | Nothing is changed | Have a plan proposed |
 | It must be said what a plan has to hold, how often it is brought up to date, or whether the product counts as successful, and no rule says | `pt.undecided.continuity-plan-content` | Open: nothing is fixed | Stop and raise the open question (open question 2) |
 | It must be said what may be recorded of a member's intentions and circumstances, or who may see it | `pt.undecided.member-intentions-in-continuity-plan` | Open: nothing about a named member is recorded on an assumed rule | Stop and raise the open question (open question 3) |
-| The members cannot agree a plan at its periodic review | `pt.undecided.continuity-plan-agreement` | Open: the earlier agreed plan stays. Whether an update needs consensus is settled (Product Evolution 1); what follows a failed review is not | Stop and raise the open question (open question 4) |
 | The team has too few members to hold the accountable role or agree a plan | `pt.undecided.team-side-without-members` (existing) | Open: no source says who plans | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
@@ -123,7 +124,7 @@ Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retir
 1. *Settled (Product Evolution 14):* the transfer plan is part of Product continuity planning. The graph still uses Product handover at stage 1 of `pt:journey/product-transfer`.
 2. What a continuity plan holds, which inputs must be present, how often the periodic review takes place, and what "successful" means. (What the plan does with a vendor failure notice is settled: guarantee 8, open register pt-111; `pt.undecided.team-side-without-members` stays.)
 3. What may be recorded of a member's own intentions and circumstances, who may see it and how long it is kept. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.
-4. *Partly settled (Product Evolution 1):* consensus is needed at the periodic review, not for the Continuity steward's updates between reviews. What follows when the members cannot agree at a review is not recorded.
+4. *Settled (Product Evolution 1; the consensus-failure route):* consensus is needed at the periodic review, not for the Continuity steward's updates between reviews. When the members cannot agree at a review, the earlier agreed plan stays and the matter follows the route every team decision follows when consensus fails: facilitation, then escalation once facilitation has failed (Management decisions steward survey, Strategy & Governance 6 and 7), and a matter returned and still not agreed goes to The Board with each member's position (Product Team domain map, open question 2; open register tech-066 and pt-116; open register 2, pt2-039). `pt.undecided.continuity-plan-agreement` is no longer raised here (open register 2, confirmation 16, 10 December 2026).
 5. No context-map row carries operational input from SRE, vendor arrangements from Purchasing & outside services, the cover plan from Responsibilities & TMLUs, the plan of a decided action to Project management, the succession decision into Product succession & continuity, or the report to the Management Team that the team cannot run its product.
 6. Who plans when most members have left (gap on stage 1 of `mgmt:journey/product-cover-arrangement`).
 7. Guarantee 6 has no scenario.

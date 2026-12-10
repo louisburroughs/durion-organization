@@ -92,6 +92,7 @@ entries:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
   - tech:contract/technical-standards-to-product-engineering-technical-standards
   related: []
 - key: bss:term/affected-contracts
@@ -334,6 +335,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []
 - key: bss:term/candidate-shortlist
@@ -3624,7 +3626,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
   related: []
 - key: bss:term/vendor-dependency-advice
   terms:

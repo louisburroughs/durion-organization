@@ -58,10 +58,10 @@ Settled by a recorded decision:
 
 - Payables sends the report to the team only. Business Support's Financial Advisory sees it when the team shares it with its request for advice; there is no standing feed to Financial Advisory (Finance & Investor Relations 1 as reworded by conflict 5). Anyone else who asks is not given it on that decision.
 - The team's agreed budget is registered once, in Accounting & financial reporting; this capability reads it there and holds no copy of it (conflict 6).
+- A team that has not yet registered an agreed budget in its books is reported its spend only, with a statement that no agreed budget is registered (Proposal, resting on Finance & Investor Relations 1 and conflict 6; second confirmation cycle, Q-047; open question 2).
 
 Not settled; each is an open question:
 
-- The team has not yet registered an agreed budget in its books, so spend cannot be set against it (open question 2).
 - Spend is asked for a period for which no report has been issued, or for a period that is not closed (open question 3).
 - The team has no accounts in the books yet (a newly formed team).
 
@@ -88,7 +88,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Supplier spend: settled.** One spend report holds supplier spend, expenses and card spend (Finance & Investor Relations 1, 7 December 2026). The three context-map rows still say "expense and company-card spend" and need updating; the graph has Team purchase payment only `precedes` this capability.
-2. **Where the team's budget comes from: settled.** Each team's agreed budget is registered once in the books the Management Team keeps (Accounting & financial reporting), so spend is reported against it; the team still owns and changes its budget by consensus (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16; conflict 6). The report reads it from the books; Payables holds no register of its own. Still open: what is reported for a team that has not yet registered an agreed budget.
+2. **Where the team's budget comes from: settled.** Each team's agreed budget is registered once in the books the Management Team keeps (Accounting & financial reporting), so spend is reported against it; the team still owns and changes its budget by consensus (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16; conflict 6). The report reads it from the books; Payables holds no register of its own. Before a team has registered one, its report goes out with the spend only and says that no agreed budget is registered; `mgmt.undecided.team-budget-not-available-for-spend-report` is retired (second confirmation cycle, Q-047, 10 December 2026; the spend-only behaviour is a Proposal resting on Finance & Investor Relations 1 and conflict 6, not a decision in its own words).
 3. **The schedule and the period.** How often a report is issued, which period it covers, and whether spend of a period that is not closed may be reported.
 4. **Who may read a team's report besides that team: settled for Financial Advisory (conflict 5).** Payables sends the report to the team only; the team shares it with Financial Advisory when it requests advice. No standing Payables-to-Pricing, budgeting & expense advisory row is drawn, so no row is needed.
 5. **Personal data: partly settled.** The report passes on only aggregates or the minimum needed, and Finance records carry no more personal data than a payment or a fraud finding needs (Finance & Investor Relations other 17). Whether the minimum for a spend report ever includes who claimed or spent is not stated; the flags stay set until Data Management & Security (Business Support) reviews them.

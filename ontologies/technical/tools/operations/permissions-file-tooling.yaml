@@ -33,8 +33,9 @@ operations:
       tools-development sandbox, so that MCP tool generation and the teams know what it checks.
     when_not_to_use: >-
       Do not release tooling that has not been tested in a sandbox, or state a file format the MCP
-      generators have not agreed. It runs no team's pipeline and reaches no Product Team directly
-      while the route is open.
+      generators have not agreed. It runs no team's pipeline and reaches a Product Team only through
+      CI/CD practices & pipeline tooling, on the row "pipeline tooling, CI checks" to DevOps (open
+      register 2, Q-126, extending tech2-032).
     inputs:
       - fact: "The MCP generators' expected format of the permissions file"
         from: "tech:subdomain/mcp-tool-generation"
@@ -49,12 +50,15 @@ operations:
       - fact: "A release of the permissions file tooling"
         to: "tech:subdomain/mcp-tool-generation"
         personal_data: false
+      - fact: "A release of the permissions file tooling"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        # The only route to Product Teams: on the row "pipeline tooling, CI checks" to DevOps (contract guarantee 6).
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "tech.not-ready.api-tooling-sandbox-not-available"
       - "tech.undecided.permissions-file-format-not-agreed"
-      - "tech.undecided.api-contract-tooling-route-to-teams"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/permissions-file-tooling/publish-permissions-file-tooling"
     callers:
@@ -63,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: the route to Product Teams and the file format the MCP generators expect."
+    open_note: "Contract open question 2: the file format the MCP generators expect. The route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, Q-126, extending tech2-032)."
 
   - id: "tech:operation/permissions-file-tooling/check-permissions-file"
     purpose: "Find where a product's permissions file and its OpenAPI document are out of step, in the team's own pipeline."
@@ -86,10 +90,10 @@ operations:
         required: conditional
         note: "Absent for a product that has none yet; every operation is then reported without an entry."
       - fact: "A release of the permissions file tooling"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
         required: always
-        note: "Which row carries the tooling to the team is open (contract open question 1)."
+        note: "Received on the row 'pipeline tooling, CI checks' and taken into the team's pipeline by DevOps (open register 2, Q-126, extending tech2-032). Who runs the check is a role question, left open."
     outputs:
       - fact: "Permissions file findings"
         to: "pt:role/contract-and-tool-curator"
@@ -194,7 +198,7 @@ events:
     operation: "tech:operation/permissions-file-tooling/publish-permissions-file-tooling"
 
 open_questions:
-  - "No event goes to a Product Team or to Business Support: no context-map row carries API documentation & contract tooling to them (contract open question 1)."
+  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
   - "No operation checks the permission mapping against Business Support's security policy; no capability does (contract open question 5)."
   - "Access capabilities and a generated lexicon (guide 8, Proposed) are not designed here; no capability covers them (contract open question 5)."
   - "Other journeys use this capability (agent tool exposure, agent and service identity, generator release, catalog refresh set-up); only their shared needs are designed here."

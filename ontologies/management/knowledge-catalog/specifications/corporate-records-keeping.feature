@@ -7,13 +7,27 @@
 #          ontologies/management/domain-models/context-map.md (Registered agent and Governance),
 #          ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode and edges),
 #          mgmt:catalog/contract/board-reporting,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8, 9)
-# rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (no scenario: no period is set)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8, 9),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-027, bss2-027)
+# rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (one scenario: the hold
+#        notice reaches Governance as a holder; no period is set)
 # Not covered, because undecided: what Delaware law and the corporate documents require the records to hold;
 # a matter the board declined; retention, disposal and correction of a record; how a share issue reaches
 # the shareholder register.
 # See Open questions in capabilities/corporate-records-keeping.md.
 Feature: Corporate records keeping
+
+  Scenario: A legal hold on the corporate records reaches Governance as a holder
+    Given Records management & retention issues a legal hold that covers board minutes and resolutions
+    When the hold notice is sent to the Management Team's list of holders
+    Then Governance receives it as the holder of the corporate records
+    And the records it covers are not disposed of while the hold lasts
+
+  Scenario: The record of a within-limit signing is not kept with the corporate records
+    Given Contract support has signed a contract within the delegated signature limit
+    When the record of the signing is kept
+    Then it is kept by Contract support with the signing
+    And it is not added to the corporate records
 
   Scenario: A decision of the board is kept as a minute and a resolution
     Given the board has decided a matter put to it

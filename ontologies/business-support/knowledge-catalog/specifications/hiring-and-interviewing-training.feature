@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/hiring-and-interviewing-training
 # Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)
 Feature: Hiring and interviewing training and materials
   Teams are trained in how to hire and interview and are given the
   materials they use, so they can run their own hiring.

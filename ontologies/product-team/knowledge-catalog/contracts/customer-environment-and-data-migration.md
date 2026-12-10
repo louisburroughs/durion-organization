@@ -11,9 +11,7 @@ sources:
   - pt:catalog/capability/customer-environment-and-data-migration
   - pt:catalog/specification/customer-environment-and-data-migration
   - pt:catalog/contract/production-infrastructure-operation
-  - pt:catalog/contract/outside-service-contracting
   - bss:catalog/contract/contract-ending-and-transfer-support
-  - mgmt:catalog/contract/supplier-risk-and-exit-planning
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/domain-map.md
@@ -22,11 +20,16 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 8 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-063)
 ---
 
 # Customer environment and data migration: capability contract
 
-Promises Customer onboarding & education that, on a stated setup, a new customer's environment is set up and its data migrated, and that the result is handed back for the customer's acceptance only once the accountable role has approved it. It promises the customer nothing directly: the setup and its acceptance are led in Customer onboarding & education. Written for `pt:journey/team-vendor-exit`, stage 4 ("Return of data and closure of the contract"), where what the capability does is not recorded (open question 1); the contract therefore states the capability as the graph describes it, from `pt:journey/customer-environment-setup`, and stops with an `undecided` code at a vendor exit. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs and the names "setup request" and "migration result" are *Proposed*.
+Promises Customer onboarding & education that, on a stated setup, a new customer's environment is set up and its data migrated, and that the result is handed back for the customer's acceptance only once the accountable role has approved it. It promises the customer nothing directly: the setup and its acceptance are led in Customer onboarding & education. First written for `pt:journey/team-vendor-exit`, stage 4 ("Return of data and closure of the contract"); that stage now uses Vendor data recovery instead (Product Development 11; open register 2, pt2-051), so the contract states the capability as the graph describes it, from `pt:journey/customer-environment-setup`, and refuses a vendor exit (open question 1). The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs and the names "setup request" and "migration result" are *Proposed*.
 
 ## Inputs
 
@@ -37,7 +40,6 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 | Migration tooling | The tooling the data is mapped and migrated with | Product engineering; Product engineer (graph edge; same domain) | no | Open |
 | The approval | That the accountable role approves or declines the migration result | Delivery engineer | no | always, before the hand-back |
 | The data handling rules for migrated customer data | How the data is classified and what privacy requires of it | Open: not linked to the capability (journey gap; open question 2) | no | Open |
-| Data returned from a leaving vendor | Open (open question 1) | Open | Open | Open |
 | The defect list | What the customer did not accept in the setup, against the criteria agreed when setup started | Customer onboarding & education; Onboarding specialist (Customer Experience 1) | Open, as the setup request | when the customer does not accept the setup |
 
 ## Outputs
@@ -61,8 +63,9 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 4. It grants no access to the environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`).
 5. It sets up no billing for the customer, buys nothing from a provider and signs or ends no contract with a vendor (capability entry, Where it sits and Exceptions; `pt:journey/customer-environment-setup`, stage 5 is Billing integration operation; no scenario).
 6. When the customer does not accept the setup, the setup returns here with a defect list; the defects are corrected and the result, approved again by the Delivery engineer, is handed back for acceptance. A second refusal goes to Customer success & accounts for a remedy and is not handled here (scenario "A setup the customer does not accept returns with a defect list"; Customer Experience 1).
+7. It recovers, returns or moves no data held with a leaving vendor: that is Vendor data recovery, in DevOps (`pt:capability/vendor-data-recovery`; Product Development 11; open register 2, pt2-051; no scenario).
 
-It promises nothing about how long a migration takes, what happens to a failed or partial migration, how migrated data is classified, or what it does at a vendor exit (open questions 1, 2 and 5).
+It promises nothing about how long a migration takes, what happens to a failed or partial migration, or how migrated data is classified (open questions 2 and 5).
 
 ## Error behaviour
 
@@ -80,7 +83,7 @@ It promises nothing about how long a migration takes, what happens to a failed o
 | It must be said how migrated customer data is classified or what privacy requires of it | `pt.undecided.migrated-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
 | It must be said whether the customer's users' access falls under Identity & access management | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (open question 3) |
 | A migration fails part-way | `pt.undecided.failed-migration-or-unaccepted-setup` | Open: nothing is removed on an assumed rule. The unaccepted-setup half of the code is settled (guarantee 6; Customer Experience 1) | Stops and raises the open question (open question 5) |
-| The capability is called at a vendor exit, to return or move data held with a leaving vendor | `pt.undecided.data-migration-at-vendor-exit` | Nothing is moved, returned or deleted under this contract | Stops and raises the open question (open question 1) |
+| The capability is called at a vendor exit, to recover, return or move data held with a leaving vendor | `pt.not-permitted.vendor-exit-data-recovered-in-vendor-data-recovery` (new, proposed) | Nothing is moved, returned or deleted under this contract (guarantee 7) | Takes it to Vendor data recovery in DevOps |
 
 ## Rules enforced
 
@@ -90,13 +93,9 @@ It promises nothing about how long a migration takes, what happens to a failed o
 
 ## Related capabilities
 
-Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a graph. All three are weak: they rest on stage order alone, because what this capability does at stage 4 is open.
+The three edges that tied this capability to `pt:journey/team-vendor-exit` rested on the old stage order alone (stage 4 now uses Vendor data recovery, pt2-051; stage 5 uses Team risk reporting). Second confirmation cycle, 10 December 2026: `outside-service-contracting` `precedes` this capability is redrawn as `outside-service-contracting` `precedes` `pt:capability/vendor-data-recovery` (Q-063, option A, consent confirmed by The Board); this capability `precedes` `mgmt:capability/supplier-risk-and-exit-planning` is removed with no redraw (Q-059; The Board, C-26 item 2). The `parallel_with` edge to `bss:capability/contract-ending-and-transfer-support` is also removed (Q-064; The Board, C-26 item 3; `bss-legal` agreed on 10 December 2026) and redrawn as `pt:capability/vendor-data-recovery` `requires` it. No edge is left to this capability on the old stage order.
 
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| `pt:capability/outside-service-contracting` | precedes | `pt:capability/customer-environment-and-data-migration` | Stage 3 before stage 4. Mere order |
-| `pt:capability/customer-environment-and-data-migration` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both in stage 4; no source shows either using the other's output |
-| `pt:capability/customer-environment-and-data-migration` | precedes | `mgmt:capability/supplier-risk-and-exit-planning` | Stage 4 before stage 5. Mere order |
+In the graph, `pt:capability/customer-integration-building` also `requires` this capability (the environment the integrations run in; output 3).
 
 ## Links
 
@@ -104,13 +103,13 @@ Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a
 - Specification: [`../specifications/customer-environment-and-data-migration.feature`](../specifications/customer-environment-and-data-migration.feature)
 - Rules: [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)?"
-- Cross-domain contracts it relies on: none written. The row "Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup" has no contract. It was not written here: the existing contracts take the row's "From" side as the owner of what is exposed, which makes it Customer onboarding & education's to write, while the row's text names what DevOps does (open question 6).
+- Cross-domain contracts it relies on: [`customer-onboarding-education-to-devops-data-migration-and-environment`](customer-onboarding-education-to-devops-data-migration-and-environment.md), written by Customer onboarding & education for the row "Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup"; the tool design consumes its setup-request event (open register 2, confirmation 23). What the setup request must hold stays open (open question 6).
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Question 1 is settled; the rest are parked.
 
-1. **What the capability does at a vendor exit** (stage 4, "Return of data and closure of the contract"): *partly settled* (open register, bss-037 and pt-046): recovering the team's data from a leaving vendor is the capability Vendor data recovery (DevOps), not this one widened; whether this capability moves the recovered data into the replacement is not decided. Would change the stage's capability or this capability's description, and add scenarios.
+1. **What the capability does at a vendor exit.** *Settled* (Product Development 11; open register, bss-037 and pt-046; open register 2, pt2-051 and confirmation 16): nothing. Recovering the team's data from a leaving vendor and transferring it to where the team keeps it is Vendor data recovery (DevOps), which stage 4 of `pt:journey/team-vendor-exit` uses in place of this capability (guarantee 7). `pt.undecided.data-migration-at-vendor-exit` is retired.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
 3. **Customer user accounts:** Identity & access management or the Product Team alone.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.

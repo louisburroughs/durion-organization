@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/disclosure-policy
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
 ---
 
 # Outbound disclosure compliance check
@@ -52,11 +53,11 @@ Settled by the sources:
 - A result is Compliance's half of the gate only. Material has passed the gate only when both halves are passed ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2).
 - A result the AI has prepared is not a result until a role holder has approved it (graph, mode; candidate).
 - Every outward raise document passes the check: offering filings (New investor relations) and periodic disclosures (Existing investor relations) are submitted only after outside counsel prepares them and the check clears them (steward survey Finance & Investor Relations 14).
+- The gate's one decision is given in Disclosure policy (Governance), with this check's outcome as an input, and Governance tells the one who brought the material (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16).
 
 Not settled; each is an open question:
 
 - No obligation is published for the subject and place of the material.
-- The two halves of the gate disagree, or are to be given as one decision.
 - Which material must come to the gate at all.
 - What tells material returned for change from material that is stopped.
 - The material is changed after it was cleared.
@@ -84,7 +85,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How Compliance's and Governance's halves combine into one decision, and which of them tells the one who brought the material (journey gap, `mgmt:journey/outbound-disclosure-check`, stage 4). For the steward: it changes the specification's outcome. Needs agreement from `mgmt-strategy-governance`.
+1. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy (Governance) gives one decision, with this check's outcome as an input, and Governance tells the one who brought the material. The specification has no scenario for the combined decision; that is `mgmt:capability/disclosure-policy`'s.
 2. Which material must pass the gate (journey gap, stage 1). In the capital raise: whether a spoken pitch, the answers given in due diligence, the term sheet and the offering filing each come to the gate, or only the written pitch materials. *Decided for a sale (steward survey Risk & Compliance 12, 7 December 2026):* the check is a step of stage 7 of a product's sale or spin-off, and the step that relies on it waits for it.
 3. What the check does when no obligation is published for the subject and place: the register holds nothing on securities and offering rules yet, and the US states (and Canadian provinces) where prospective investors are located are not listed.
 4. What tells "changed" from "stopped", and whether stopped material may be brought again.

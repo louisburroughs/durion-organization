@@ -7,11 +7,14 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5, 6, 14),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030),
+#          ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: a configuration found wrong after customers were billed.
 # See Open questions in capabilities/billing-service-configuration.md.
-Feature: Billing service configuration (Product Team)
+# Label "Agreed price and plan handover" (open register pt-071); the id is unchanged.
+Feature: Agreed price and plan handover
 
   Scenario: Agreed plans and prices are handed over for configuration
     Given the team has agreed its plans and prices by consensus
@@ -71,3 +74,10 @@ Feature: Billing service configuration (Product Team)
     When the price or plan is to be set up in the billing service
     Then the team hands it over
     And Revenue collection & billing operations sets it up
+
+  Scenario: The acceptance of the hand-over is received and held
+    Given the team has handed over its agreed plans and prices
+    When Revenue collection & billing operations sends back that it has configured them, or returns the hand-over with reasons
+    Then the acceptance or the return is held with the hand-over
+    And a hand-over returned with reasons is not held as accepted
+    And Sales readiness confirmation can read it

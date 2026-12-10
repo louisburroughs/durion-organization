@@ -19,7 +19,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Automated testing](automated-testing.md) | Testing the product against its contracts and catalog rules before release (graph description). | draft |
 | [Backup and restore operation](backup-and-restore-operation.md) | Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements. | draft |
 | [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
-| [Billing service configuration (Product Team)](billing-service-configuration.md) | Label (decided, open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged): "Agreed price and plan handover". | draft |
+| [Agreed price and plan handover](billing-service-configuration.md) | Label (decided, open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged): "Agreed price and plan handover". | draft |
 | [Bonus structure design](bonus-structure-design.md) | Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid. | draft |
 | [Bounded context mapping](bounded-context-mapping.md) | Defining the product's bounded contexts and the relationships and integration patterns between them. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |

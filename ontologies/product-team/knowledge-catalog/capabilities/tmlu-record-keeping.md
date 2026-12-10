@@ -18,8 +18,10 @@ sources:
   - pt:catalog/contract/tmlu-negotiation
   - mgmt:rag/organizational-operating-model
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01)
 ---
 
 # TMLU record keeping
@@ -75,7 +77,7 @@ Not settled; each is an open question:
 
 - How long a TMLU record is kept; who in the team may see its content.
 - What becomes of the record when a member leaves or is removed from the team, or transfers.
-- When and how an original passes to Governance in a termination case (journey gap, `pt:journey/member-removal`, stage 5).
+- Settled: the team keeps the originals; an original goes to Governance only when a termination case starts, from the member's team, and the person covering the governance role stores it (open register, confirmation 2, 9 December 2026; contract guarantee 9). Settled 10 December 2026: the team keeps a copy, marked as a copy, never sent elsewhere (open register 2, Q-033; contract guarantee 10); Employment & separation tells the team that the case has started, after the member has been told, and Governance sends no routine request (Q-036; The Board's answer C-01). Still open: how long the copy is kept.
 - How a record is produced for a case without exposing other members' records.
 
 ## Rules it depends on
@@ -112,7 +114,7 @@ A member's TMLU and everything in it are personal to the member and held in the 
 4. **What the TMLU procedures require of a record.** Governance owns them; their content is not recorded.
 5. Settled; no longer open: **the team agrees a TMLU by consensus before it is recorded** (steward survey, Management 8). Still open: `bss:journey/tmlu-establishment-for-new-member` goes from negotiation to recording with no consensus stage (listed for the graph).
 6. **What becomes of a record when the member leaves the team** (resignation, removal, transfer, exchange), and whether closing is a step of its own.
-7. **Custody of the original in a termination case**: when and how it passes to Governance, and what stays with the team. No capability covers the passing (`pt:journey/member-removal`, stage 5, gap).
+7. Settled, mostly: **custody of the original in a termination case.** Each team keeps its originals; Governance receives one only when a termination case starts, from the member's team, and the person covering the governance role stores it (open register, confirmation 2, 9 December 2026). The hand-over is now an operation of this capability (contract guarantee 9). Settled 10 December 2026: the team keeps a marked copy (Q-033), and Employment & separation tells the team that a case has started, after the member (Q-036; C-01). Still open: which role covers the governance role, and how long the copy is kept.
 8. **Settled: applying a legal hold needs no approval from the TMLU steward.** Records management & retention sets hold rules and the holder carries them out (Business Support steward survey, Coaching & Advice 12, 7 December 2026). A TMLU is recorded only after the team's consensus (same decision; Management 8).
 9. **Law on a TMLU as an employment record** (how long it must be kept, a member's right to see it): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
 10. **Role question, parked:** who holds the TMLU steward role, and whether "member" needs a role of its own, are role questions for the Management domain map's open questions.

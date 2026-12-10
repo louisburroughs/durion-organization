@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-002)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 10 and 16)
 ---
 
 # Release deployment: capability contract
@@ -44,7 +46,8 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 | The release in production | That the approved release is running in production | DevOps; the team | no |
 | The deployment record | Which release was deployed, when, and with what result | DevOps | no |
 | Notice of the deployment | That a deployment is under way or done, so production health is watched | SRE; Site reliability engineer (graph contributing edge; row "DevOps \| SRE \| operational signals") | no |
-| Delivery risk | The risk the team's delivery carries. Open: what it is (open question 2) | Enterprise risk (Management Team), through [`devops-to-enterprise-risk-delivery-risk`](devops-to-enterprise-risk-delivery-risk.md) | no |
+
+No delivery risk leaves this capability: the periodic delivery-risk input goes from Release planning and rollback to the team's risk report, which reaches Enterprise risk (open register, pt-029; open register 2, pt2-036 and confirmation 10). The older output to Enterprise risk and its contract `devops-to-enterprise-risk-delivery-risk` are retired.
 
 ## Preconditions
 
@@ -63,7 +66,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 7. For a contract change, the Documentation and permissions checks run in the team's own pipeline after the documentation is updated and before the release is deployed (scenario "For a contract change the documentation and permissions checks run before deployment"; Delivery Practices & Tooling 5). Whether a check's result blocks the release is not decided here: it blocks only under an approved standard or a check the team adopted (Product Ontology 10).
 8. A switch-over release is deployed only with both the team's recorded consensus to switch and the Product engineer's approval; the approval cannot override a consensus not to switch, and no Technical Team, Procurement or Standards approval is needed (scenarios "The Product engineer's approval does not override a consensus not to switch" and "No Technical Team, Procurement or Standards approval is needed for a product's switch-over release"; conflict 14).
 
-It promises nothing about how a higher-risk release is agreed, what delivery risk is reported, or what happens when the date will be missed (open questions 1, 2 and 4).
+It promises nothing about how a higher-risk release is agreed or what happens when the date will be missed (open questions 1 and 4), and reports no delivery risk (open question 2).
 
 ## Error behaviour
 
@@ -79,7 +82,6 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | It must be said how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` | Nothing is deployed on an assumed approval | Stop and raise the open question (open question 1) |
 | A change bound for production is to be handed back or reported as carried out and has not been deployed here | `pt.not-ready.change-not-deployed` | It is not handed back or reported (guarantee 6) | Deploy the approved release through Release deployment |
 | A deployment fails and it must be said what state production is left in | `pt.undecided.failed-deployment-state` | Open; roll-back is Release planning and rollback's | Take it to Release planning and rollback and raise the open question (open question 6) |
-| It must be said what delivery risk is reported, or when | `pt.undecided.delivery-risk-content` | Nothing is reported on an assumed content | Stop and raise the open question (open question 2) |
 | Progress of a mandatory change is to pass from DevOps to Project management and no context-map row carries it | `pt.undecided.mandatory-change-progress-handover` | The deployment record stands; nothing is reported on an unrecorded link | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
@@ -104,14 +106,14 @@ Edges within `tech:journey/shared-vendor-reselection` only.
 - Specification: [`../specifications/release-deployment.feature`](../specifications/release-deployment.feature)
 - Rules: [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), [`shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`](../../../technical/knowledge-catalog/policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
 - Decisions: Management and Technical domain maps, Decisions from review, "Who runs a change that every Product Team must make by a fixed date?" and "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?".
-- Cross-domain contracts it relies on: [`devops-to-enterprise-risk-delivery-risk`](devops-to-enterprise-risk-delivery-risk.md) (written in this run). None for the mandatory change: the row lands in Project management, and its contract would be the Management Team's to write.
+- Cross-domain contracts it relies on: none. [`devops-to-enterprise-risk-delivery-risk`](devops-to-enterprise-risk-delivery-risk.md) is retired (open register 2, confirmation 10). None for the mandatory change: the row lands in Project management, and its contract would be the Management Team's to write.
 
 ## Open questions
 
 Question 1 is for the steward; the rest are parked.
 
 1. How the team agrees a higher-risk release (gap, `pt:journey/production-release`, stage 1). Who approves a release was settled on 7 December 2026: the Product engineer (Product Development 9).
-2. What delivery risk is reported to Enterprise risk, and when (gap, same journey, stage 7).
+2. **Delivery risk.** *Settled* (open register 2, confirmation 10): this capability reports none. `pt:capability/release-deployment` `relates_to` `mgmt:subdomain/enterprise-risk` is removed and `devops-to-enterprise-risk-delivery-risk` retired; the periodic delivery-risk input from Release planning and rollback carries delivery risk, inside the team's risk report. What that input holds is Enterprise risk's policy content (`pt.undecided.delivery-risk-content`, raised by Release planning and rollback). The stage 7 gap of `pt:journey/production-release` is listed for the steward.
 3. No context-map row links DevOps with Project management, which carries a mandatory change's progress back to the Management Team.
 4. What happens when the team will miss a mandatory change's date.
 5. Whether a mandatory change forced by a shared vendor's exit is a constraint the team must accept as it is (mandatory change policy, open question 4).

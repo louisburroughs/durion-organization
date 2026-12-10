@@ -19,6 +19,7 @@ sources:
   - bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
   - pt:catalog/contract/support-request-handling
   - pt:catalog/contract/reliability-monitoring
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24, C-30)
 ---
 
 # Incident intake and reporting
@@ -55,7 +56,7 @@ Settled by a recorded rule or decision:
 
 - Whether a reported incident is a security incident is not decided here. Security incidents are coordinated in Security operations & incident response with the team's SRE, below the level of a declared emergency ([security incident rule](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1; domain map, SRE row).
 - Whether Durion notifies anyone of a breach is not decided in Customer support; that decision is the Privacy officer's in Breach notification ([Support request handling contract](../contracts/support-request-handling.md), guarantee 4, which rests on `bss:catalog/contract/breach-notification`, guarantee 2).
-- In a declared emergency, the message delivered to the team's customers as the emergency message is the one Brand & corporate communications approved; delivery stays the team's ([outside communications rule](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; [emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)). Outside a declared emergency the team's messages to its own customers are its own.
+- In a declared emergency, the message delivered to the team's customers as the emergency message is the one Brand & corporate communications approved; delivery stays the team's and is held in this capability alone, not in Support request handling (The Board's answer C-24, 10 December 2026) ([outside communications rule](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; [emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)). Outside a declared emergency the team's messages to its own customers are its own.
 - Customer data lost or corrupted without a security breach is the Product Team's, with Business Support; affected customers are kept informed here (domain map, Decisions from review; graph description; `pt:journey/customer-data-loss`, stage 5).
 - Declaring and coordinating an emergency is reserved to the Management Team; the team keeps handling its own product incidents below that level (domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"). The referral sits in Emergency referral and response, not here.
 
@@ -64,7 +65,7 @@ Not settled; each is an open question:
 - What makes customer reports "point to" a product incident (no criteria recorded).
 - Whether a report that suggests a security cause goes to SRE first or straight to Security operations & incident response.
 - How status updates and the list of affected customers reach Customer support from SRE.
-- How a breach notice reaches customers, and through which Product Team subdomain.
+- (Settled, open register pt-056, carried through by open register 2, confirmation 16: a breach notice reaches customers through Customer breach notice delivery in Customer success & accounts, not through this capability.)
 
 ## Rules it depends on
 
@@ -78,7 +79,8 @@ Not settled; each is an open question:
 - `bss:journey/security-incident-response` (*Responding to a security incident*), stage 1, "Detection or report of a security event".
 - `pt:journey/incident-customer-communication` (*Keeping customers informed during a product incident*), stages 1 to 5.
 - `pt:journey/product-incident` (*Handling a product incident*), stages 1 and 5.
-- `pt:journey/support-request-resolution`, stage 3; `pt:journey/defect-resolution`, stage 1; `pt:journey/production-release`, stage 3; `pt:journey/security-incident-product-side`, stage 6; `pt:journey/customer-data-loss`, stage 5; `pt:journey/ai-agent-misbehaviour`, stage 3; `pt:journey/wrong-answer-correction`, stage 5; `pt:journey/catalog-error-correction`, stage 1.
+- `pt:journey/support-request-resolution`, stage 3; `pt:journey/defect-resolution`, stage 1; `pt:journey/production-release`, stage 3; `pt:journey/customer-data-loss`, stage 5; `pt:journey/ai-agent-misbehaviour`, stage 3; `pt:journey/wrong-answer-correction`, stage 5; `pt:journey/catalog-error-correction`, stage 1.
+- `pt:journey/emergency-referral`, stage 4 (The Board, D-01, 10 December 2026).
 - `mgmt:journey/emergency-communications`, stage 5, "Delivery to customers and other audiences".
 - `tech:journey/adopter-fault-notification`, stage 1, "Report of the fault".
 
@@ -95,8 +97,8 @@ Not settled; each is an open question:
 1. **Route of a suspected security incident reported by a customer.** No context-map row links Customer support with Security operations & incident response. Read from the maps, the report goes to SRE ("reported incidents") and SRE engages Security operations ("incident handling"); the security incident journey names the Support specialist at stage 1 beside the Security incident responder but shows no route.
 2. **Recognition criteria.** What makes customer reports point to a product incident, and how they are told apart from ordinary support requests (*Proposed:* they stay ordinary requests in Support request handling until a person confirms). Classification of the incident is SRE's (`pt:journey/product-incident`, stage 3, with its own gap).
 3. **Status updates and affected customers.** The graph gives the Incident coordinator "status updates to support during a live incident", and `pt:journey/incident-customer-communication` stage 2 identifies affected customers with Customer data loss handling (SRE), but no context-map row carries anything from SRE to Customer support.
-4. **Two capabilities deliver the emergency message.** Support request handling and this capability both carry delivery of the Management-approved message in a declared emergency (graph descriptions; `pt:journey/incident-customer-communication`, stage 4; `mgmt:journey/emergency-communications`, stage 5). Which one holds it is not recorded.
-5. **Breach notices to customers.** `pt:journey/security-incident-product-side` stage 6 uses this capability beside Breach notification; whether customers are told of a breach through Customer support or Customer success & accounts, and how the Privacy officer's decision reaches the team, are open (Support request handling contract, open questions 1 and 2).
+4. **Who delivers the emergency message.** Settled (The Board's answer C-24, second confirmation cycle, 10 December 2026; open register 2, Q-141): this capability alone delivers the Management-approved message in a declared emergency, from Emergency communications coordination (`mgmt:event/emergency-communications-coordination/emergency-message-approved`); Support request handling no longer delivers it.
+5. **Breach notices to customers.** Settled (open register pt-056; steward survey, Data Management & Security 7): customers are told of a breach by Customer breach notice delivery in Customer success & accounts, on a row from Privacy & data protection. Stage 6 of `pt:journey/security-incident-product-side` no longer uses this capability: it uses Breach notification and Customer breach notice delivery (The Board's answer C-30, item 1, 10 December 2026; open register 2, Q-137), applied in the graph by the Product Team steward.
 6. **What the Customer success partner does directly** with affected accounts, and whether that is part of this capability or of Customer success & accounts.
 7. **Out of hours.** How a customer's report reaches SRE when nobody is on duty in Customer support; on-call sits in SRE.
 8. **What is kept** about a reported incident and customer notices, who may read it and for how long (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything` names no period).

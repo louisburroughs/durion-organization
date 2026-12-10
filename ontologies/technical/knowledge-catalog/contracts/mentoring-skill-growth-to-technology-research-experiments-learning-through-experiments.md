@@ -21,6 +21,9 @@ sources:
   - tech:catalog/contract/practical-experimentation
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)"
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-011)
 ---
 
 # Mentoring & skill growth to Technology research & experiments, learning through experiments: cross-domain contract
@@ -50,7 +53,7 @@ Mentoring & skill growth (Technical Team, Talent Development) owns the meaning o
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Experiments members can join | An experiment set up with a stated purpose and a ready tools-development sandbox | no | To choose (`tech:catalog/contract/practical-experimentation`, preconditions 2 and 3) |
-| Agreement to the member joining | That the Technology researcher agrees the member joins. Open: whether it is needed | no | Open |
+| Agreement to the member joining | That the Technology researcher who owns the experiment agrees to host the member (Talent Development 8); the member's own agreement, agreed with the Mentor as a revision of the plan, is held in Mentoring & skill growth (open register tech-061) | no | Before the member is shown as learning on the experiment |
 
 ## Permitted interactions
 
@@ -78,7 +81,8 @@ An **agreed message between partner domains** inside the Technical Team (context
 | A member is to join an experiment and no Mentor has chosen it for the member's plan | `tech.not-ready.learning-experiment-not-chosen-by-mentor` | Nothing; the member does not join |
 | The experiment named is not recorded | `tech.not-found.experiment-not-found` | Checks which experiment is meant |
 | The experiment has no ready sandbox | `tech.not-ready.experiment-sandbox-not-ready` | Has a sandbox provisioned for the experiment |
-| It is needed whether the Technology researcher must agree before the member joins | `tech.undecided.member-joining-experiment-agreement-not-defined` | Raises the open question |
+| The Technology researcher who owns the experiment has not agreed to host the member (Talent Development 8) | `tech.not-ready.researcher-has-not-agreed-to-host` | The member is not shown as learning on it; Mentoring & skill growth asks the Technology researcher |
+| The member has not agreed to join the experiment, or the joining is not agreed by the member and the Mentor as a revision of the plan (open register tech-061) | `tech.not-ready.member-has-not-agreed-to-join-experiment` | The member is not shown as learning on it; the member and the Mentor agree the revision in Development planning |
 | The experiment ends or is set aside while a member is learning on it | `tech.undecided.experiment-ends-during-learning` | Raises the open question |
 | Mentoring & skill growth is asked to record findings or a recommendation, or Technology research & experiments to judge a member | `tech.declined.outside-experiment-based-learning` | Each side keeps to its own part |
 
@@ -92,7 +96,7 @@ An **agreed message between partner domains** inside the Technical Team (context
 ## Open questions
 
 1. The row runs both ways. Whether one contract should cover both halves, or Technology research & experiments should own a second contract for the experiments it offers to members, is not decided; this contract is named from the side that wrote it.
-2. Whether the Technology researcher's agreement is needed before a member joins (capability entry, open question 1).
+2. *Closed:* the Technology researcher agrees to host (Talent Development 8), and the member's own agreement is needed, agreed with the Mentor as a revision of the plan (open register tech-061); the undecided code for this question is no longer used here (open register 2, tech2-011).
 3. Whether the member is named in what the experiment records, and who on the experiment's side may read it (capability entry, open question 7).
 4. When a learning experiment ends, and what each side is told (capability entry, open question 4).
 5. No event is defined on this contract yet; the learning experiment crosses as a fact the partner reads.

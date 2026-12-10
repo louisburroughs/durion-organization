@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "From the providing domain, or from the service agreements; for a Technical Team service the Technical Team is a party (Shared Operations 10; which Technical Team subdomain is not recorded)."
+        note: "From the providing domain, or from the service agreements; for a Technical Team service the Technical Team is a party through Packaging & dissemination, with tech:capability/technical-service-offering as the single contact point (Shared Operations 10; open-register-2 bss2-056)."
       - fact: "The request route"
         from: "bss:role/service-request-coordinator"
         personal_data: false
@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted change to the catalog listing, before any team can see it."
     open: true
-    open_note: "Contract open question 1: which Technical Team subdomain is the party to its service agreements is not recorded."
+    open_note: "Contract open question 1: the Technical party is settled (tech:subdomain/packaging-dissemination through tech:capability/technical-service-offering; open-register-2 bss2-056), but no cross-domain contract is written for the Technical Team's service catalog row."
 
   - id: "bss:operation/service-catalog-publication/approve-catalog-change"
     purpose: "Approve a drafted catalog change so that it is published in the one service catalog."
@@ -175,5 +175,5 @@ open_questions:
   - "No event is written: the cross-domain contract bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog exposes the catalog for teams to read, and no capability covers announcing a change (contract open question 4)."
   - "No operation declines a catalog change: what happens when one is declined is not recorded beyond the draft not standing (contract open question 3)."
   - "People Enablement 5: no operation publishes or versions the people-practice materials, and a new release with the service unchanged does not change the listing; the notice of a revised release is no longer an input."
-  - "Shared Operations 10: Technical Team services are listed under their service agreements, and a withdrawn agreement withdraws the listing. The change to the service is read from Shared services management; which Technical Team subdomain is a party is not recorded."
+  - "Shared Operations 10: Technical Team services are listed under their service agreements, and a withdrawn agreement withdraws the listing. The change to the service is read from Shared services management; the Technical party is Packaging & dissemination through tech:capability/technical-service-offering (open-register-2 bss2-056)."
   - "Steward survey, Service Management 6: a change or withdrawal the Management Team's agreement owner does not accept leaves the listing as last published (contract guarantee 7, shown by read-service-catalog). No operation withdraws a listing on its own; no error code names the refusal yet."

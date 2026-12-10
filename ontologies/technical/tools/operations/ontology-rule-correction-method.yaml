@@ -56,7 +56,6 @@ operations:
     guarantees: [1, 5]
     errors:
       - "tech.undecided.correction-case-sharing-not-defined"
-      - "pt.undecided.version-in-force-not-defined"
       - "tech.undecided.wrong-answer-customer-notice-not-decided"
       - "tech.undecided.product-graph-schema-not-agreed"
       - "tech.declined.outside-ontology-rule-correction-method"
@@ -106,7 +105,6 @@ operations:
     errors:
       - "tech.not-found.rule-correction-method-revision-not-found"
       - "tech.declined.outside-ontology-rule-correction-method"
-      - "tech.undecided.ontology-method-change-notice-not-defined"
     permission: "tech:permission/ontology-rule-correction-method/approve-method-revision"
     callers:
       roles:
@@ -119,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the revision becomes the approved correction method version."
     open: true
-    open_note: "Contract open questions 1, 5 and 6: receiving subdomain, agents' pick-up, and notice of a new version."
+    open_note: "Contract open questions 1 and 5: receiving subdomain and agents' pick-up. Open question 6 settled (Q-126, second confirmation cycle): teams learn of a new version from the method events on the existing row; tech.undecided.ontology-method-change-notice-not-defined removed; no event is emitted here until a row carries it (open question 1)."
 
   - id: "tech:operation/ontology-rule-correction-method/decline-method-revision"
     purpose: "Decline a drafted revision, so that the last approved version stays the correction method."
@@ -198,5 +196,5 @@ operations:
 
 open_questions:
   - "No context-map row carries the method to Catalog stewardship & change control, and the 'ontology methods, coaching' contract does not expose it; no event is emitted (contract open question 1)."
-  - "No operation tells a team of a new approved version: no capability covers notice (contract open question 6)."
+  - "Notice of a new approved version is settled (Q-126): it is a method event on the row 'ontology methods, coaching', binding no team. No event is emitted here yet, because no row or cross-domain contract carries this method to a Product Team subdomain (contract open questions 1 and 6)."
   - "No operation takes in a team's shared case: no route is defined (contract open question 4)."

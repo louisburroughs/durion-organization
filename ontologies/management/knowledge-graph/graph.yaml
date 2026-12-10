@@ -2297,7 +2297,7 @@ nodes:
   - id: mgmt:capability/member-tmlu-agreement
     type: Capability
     label: "Member TMLU agreement"
-    description: "Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified."
+    description: "Agreeing and keeping current a TMLU for each Management Team member."
     props:
       status: candidate
       basis: proposal
@@ -2754,7 +2754,7 @@ nodes:
   - id: mgmt:role/management-responsibilities-steward
     type: Actor
     label: "Management Team responsibilities steward"
-    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs once the TMLU is ratified for Management Team members."
+    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs."
     props:
       status: candidate
       basis: proposal
@@ -2851,7 +2851,6 @@ nodes:
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Recording of new shareholders and handover to existing investor relations"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "mgmt:role/board-member"]
-          gap: "Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named."
   - id: mgmt:journey/investor-reporting-cycle
     type: Journey
     label: "Reporting to investors and shareholders"
@@ -3059,7 +3058,6 @@ nodes:
           roles: ["mgmt:role/financial-controller"]
         - name: "Final profit participation and closing of the team's accounts"
           roles: ["mgmt:role/financial-controller", "bss:role/profit-participation-calculator"]
-          gap: "How profit participation is settled for a product that ends mid-period is not defined in the rules."
         - name: "Release or transfer of the remaining envelope and proceeds"
           roles: ["mgmt:role/treasurer"]
   - id: mgmt:journey/period-close
@@ -3128,7 +3126,7 @@ nodes:
           roles: ["bss:role/profit-participation-calculator"]
         - name: "Confirmation of the shares and recording of the liability"
           roles: ["mgmt:role/financial-controller"]
-          gap: "Who confirms a calculated share before it is final, and how a team questions it, is not stated."
+          gap: "The shares are confirmed against the books in `mgmt:capability/calculated-allocation-confirmation` before Business Support issues them; a team's dispute of a confirmed share goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Financial Advisory 9)."
         - name: "Board approval of the Management Team's corporate share"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
           gap: "How the Management Team's share of corporate profits is set is tabled (domain map open question 5)."
@@ -3177,7 +3175,6 @@ nodes:
           roles: ["mgmt:role/payables-specialist"]
         - name: "Approval for payment"
           roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
-          gap: "Who confirms that goods or services were received before payment is not stated."
         - name: "Inclusion in a payment run"
           roles: ["mgmt:role/treasurer"]
         - name: "Payment and recording"
@@ -3267,7 +3264,7 @@ nodes:
           roles: ["mgmt:role/treasurer"]
         - name: "Release under the bank mandate"
           roles: ["mgmt:role/treasurer", "mgmt:role/corporate-secretary"]
-          gap: "Who may release a payment run (dual authorization and the signatories) is not recorded; Governance holds the bank mandate."
+          gap: "Treasury controls administration releases a run under the bank mandate in a role separate from scheduling and paying (Finance & Investor Relations 4); who holds that role and the signatories are not recorded; Governance holds the bank mandate."
         - name: "Recording and reconciliation"
           roles: ["mgmt:role/financial-controller"]
         - name: "Escalation of a forecast shortfall"
@@ -3372,11 +3369,11 @@ nodes:
       hands_to: ["Employee complaint investigation and outcome (mgmt-human-resources)", "Claim by the company (mgmt-risk-compliance)"]
       branches:
         - key: controller-implicated
-          when: "the suspected person is the Financial controller"
+          when: "the suspected person is the Financial controller or anyone else in Accounting & financial reporting"
           from_stage: 4
           to_stage: 6
           rejoins: false
-          decision: "Management decisions-steward-survey.md, open register mgmt-065 (9 December 2026); branch shape adopted 9 December 2026 (open register confirmations, point 12)"
+          decision: "Management decisions-steward-survey.md, open register mgmt-065 (9 December 2026); branch shape adopted 9 December 2026 (open register confirmations, point 12); second open register mgmt2-032 (10 December 2026)"
       stages:
         - name: "Detection or report of suspected fraud"
           roles: ["mgmt:role/financial-controller", "mgmt:role/payables-specialist", "mgmt:role/billing-operations-specialist"]
@@ -3384,19 +3381,18 @@ nodes:
           roles: ["mgmt:role/payables-specialist", "mgmt:role/treasurer", "mgmt:role/workplace-technology-administrator"]
         - name: "Preservation of records"
           roles: ["bss:role/records-manager", "mgmt:role/compliance-officer"]
-          gap: "Accounting & financial reporting is not named among those who may request a legal hold; it would go through Compliance or Disputes & claims."
+          gap: "Compliance holds the legal hold notice and Accounting & financial reporting is told only what to preserve (Confirmation 5 of open register 2, 10 December 2026); which Accounting & financial reporting capability receives it is not decided."
         - name: "Investigation of the facts and loss"
           roles: ["mgmt:role/financial-controller"]
           variants:
             - branch: controller-implicated
               roles: ["mgmt:role/compliance-officer"]
-          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated."
+          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. On the branch controller-implicated it does not join it: the outside investigation stays apart and its findings go to Employment & separation (open register 2, mgmt2-033)."
         - name: "Reporting of findings and follow-on action"
           roles: ["mgmt:role/financial-controller", "mgmt:role/employment-and-separation-officer", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/enterprise-risk-officer"]
           variants:
             - branch: controller-implicated
               roles: ["mgmt:role/compliance-officer", "mgmt:role/employment-and-separation-officer", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/enterprise-risk-officer"]
-          gap: "On the controller-implicated branch, whether mgmt:capability/financial-fraud-investigation is still used here or replaced by the outside investigation is not decided."
         - name: "Correction of controls and booking of the loss"
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
           variants:
@@ -3421,7 +3417,7 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Test and release into use"
           roles: ["mgmt:role/financial-controller"]
-          gap: "No capability covers testing a finance system change or segregating who may change configuration from who posts entries."
+          gap: "No capability covers testing a finance system change; whoever configures the finance system does not post entries (Finance & Investor Relations 3)."
   - id: mgmt:journey/people-strategy-and-workforce-planning
     type: Journey
     label: "Setting the people strategy and workforce plan"
@@ -3590,7 +3586,7 @@ nodes:
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/financial-controller"]
-          gap: "How profit share is apportioned in the year of a move is not decided in the profit participation rules."
+          gap: "Profit share is split by time in each team in the year of a move, under a rule Accounting & financial reporting publishes (Human Resources 14); the rule is not yet published."
         - name: "Update of the record and payroll"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Change of access for the new team"
@@ -4000,7 +3996,7 @@ nodes:
       kind: event
       trigger: "An investigation outcome, a team's removal of a member, or another case raises termination"
       outcome: "The Management Team has decided, and if terminated the person's employment has ended lawfully and been closed out"
-      hands_to: ["offboarding stages as in voluntary-separation (this domain)", "Disputes & claims if the person brings a claim (mgmt-risk-compliance)"]
+      hands_to: ["mgmt:journey/workplace-leaver-recovery: Recovering technology from a leaver: access, preservation, the hold check and disposal (mgmt-shared-operations)", "Disputes & claims if the person brings a claim (mgmt-risk-compliance)"]
       stages:
         - name: "Referral of the case"
           roles: ["mgmt:role/employee-relations-investigator", "pt:role/membership-coordinator", "mgmt:role/portfolio-steward"]
@@ -4014,8 +4010,9 @@ nodes:
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member", "mgmt:role/employment-and-separation-officer"]
         - name: "Execution of the termination"
           roles: ["mgmt:role/employment-and-separation-officer"]
-        - name: "Offboarding"
+        - name: "Offboarding: removal of access, then recovery of devices"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator", "mgmt:role/workplace-technology-administrator"]
+          gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
   - id: mgmt:journey/voluntary-separation
     type: Journey
     label: "Closing out a resignation or retirement"
@@ -4027,6 +4024,7 @@ nodes:
       trigger: "A member tells their team they are resigning or retiring"
       outcome: "Employment has ended, final pay and benefits are settled, equipment and access are recovered and exit feedback is captured"
       hands_from: ["Member resignation in each team (pt-management, bss-team-management, tech-team-management, mgmt-team-management)"]
+      hands_to: ["mgmt:journey/workplace-leaver-recovery: Recovering technology from a leaver: access, preservation, the hold check and disposal (mgmt-shared-operations)"]
       stages:
         - name: "Receipt of the resignation in the team"
           roles: ["pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/management-membership-steward"]
@@ -4161,7 +4159,6 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
         - name: "Assessment and ranking against the risk appetite"
           roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/compliance-officer"]
-          gap: "The risk appetite is set and checked in Governance; no capability in Governance names the setting of risk appetite explicitly."
         - name: "Risk appetite report to Governance"
           roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
         - name: "Return of risk insight to the reporting domains and teams"
@@ -4290,7 +4287,6 @@ nodes:
           roles: ["mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Review and feedback into the continuity plan and risk register"
           roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/enterprise-risk-officer", "pt:role/incident-coordinator", "bss:role/security-incident-responder"]
-          gap: "No capability names a corporate review of a declared emergency; the post-incident reviews belong to the teams."
   - id: mgmt:journey/customer-data-loss-risk-report
     type: Journey
     label: "Receiving a report of customer data loss without a security breach"
@@ -4736,7 +4732,6 @@ nodes:
           roles: ["tech:role/ontology-methodologist", "tech:role/semantic-registry-curator"]
         - name: "Review against product ontology practice"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer", "tech:role/ontology-quality-toolsmith"]
-          gap: "How Product Teams' ontology stewards are heard before approval is not set."
         - name: "Approval decision and recording"
           roles: ["mgmt:role/standards-steward", "mgmt:role/governance-rules-steward"]
           gap: "Recording the decision in a 'Decisions from review' table sits with Governance (this repository); the hand-off from Standards is not modelled."
@@ -5006,7 +5001,7 @@ nodes:
         - name: "Check for legal holds before any disposal"
         - name: "Recovery of devices from a remote location"
           roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/workplace-support-agent"]
-          gap: "What happens when a device is not returned is not set (who decides, whether a wipe is forced). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
+          gap: "Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
         - name: "Release of licences and update of the asset register"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator"]
           gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
@@ -5162,7 +5157,7 @@ nodes:
           roles: ["mgmt:role/enterprise-risk-officer", "pt:role/continuity-steward"]
         - name: "Request to use emergency access"
           roles: ["mgmt:role/workplace-technology-administrator"]
-          gap: "Who may ask for emergency access and who authorises its use is not set."
+          gap: "Two-person rule (The Board, C-17): the dependent team asks, a holder of a different role authorises; which roles is a role question (Q-070)."
         - name: "Recovery and hand-over to the authorised holder"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Record and reset after use"
@@ -5323,7 +5318,7 @@ nodes:
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer"]
         - name: "Hand-over as a claim"
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
-          gap: "The point at which a vendor issue becomes a claim is not defined (unlike chargebacks)."
+          gap: "The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19)."
   - id: mgmt:journey/spend-overview-cycle
     type: Journey
     label: "Reviewing company-wide vendor spend"
@@ -5616,7 +5611,7 @@ nodes:
       stages:
         - name: "Board decision on the role"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
-          gap: "Hiring into a C-level role and its employment terms sit with Human Resources and are not modelled here."
+          gap: "A founder is not hired: when a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates through `mgmt:journey/mgmt-member-hiring`, giving its view by consensus; the board chooses and appoints (Governance), and the appointee joins through new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG)."
         - name: "Recording of the resolution and officer register"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Update of signing authority and bank mandate"
@@ -5730,8 +5725,7 @@ nodes:
         - name: "Request for the TMLU"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Transfer of the original from the team"
-          roles: ["pt:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "tech:role/tmlu-steward", "mgmt:role/governance-rules-steward"]
-          gap: "When custody passes from the team to Governance is not decided."
+          roles: ["pt:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "tech:role/tmlu-steward", "mgmt:role/governance-rules-steward", "mgmt:role/management-responsibilities-steward"]
         - name: "Custody and supply to the decision"
           roles: ["mgmt:role/corporate-secretary"]
           gap: "Originals are held outside this repository; no personal data is recorded here."
@@ -6090,7 +6084,7 @@ nodes:
         - name: "Consensus to open, and opening of the search within corporate hiring procedures"
           of: open
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-consensus-facilitator", "mgmt:role/people-and-pay-framework-steward"]
-          gap: "Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled."
+          gap: "For a successor CEO or CTO the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints in Governance; the appointee joins through the usual new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG)."
         - name: "Sourcing of candidates and application intake"
           of: sourcing
           roles: ["mgmt:role/management-membership-steward", "bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
@@ -6122,7 +6116,6 @@ nodes:
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-work-coordinator", "mgmt:role/workplace-technology-administrator", "bss:role/people-practice-trainer"]
         - name: "Allocation of responsibilities to the new member"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
-          gap: "TMLUs for Management Team members are proposed in the operating model but not ratified."
   - id: mgmt:journey/mgmt-member-departure-handover
     type: Journey
     label: "Handing over a departing Management Team member's responsibilities"
@@ -6221,7 +6214,7 @@ nodes:
   - id: mgmt:journey/mgmt-member-tmlu
     type: Journey
     label: "Agreeing and reviewing a Management Team member's TMLU"
-    description: "Gives each Management Team member an agreed and current TMLU, if the proposal that Management Team members have TMLUs is ratified."
+    description: "Gives each Management Team member an agreed and current TMLU."
     props:
       status: candidate
       basis: proposal
@@ -6233,12 +6226,10 @@ nodes:
       stages:
         - name: "Identification of what the TMLU must cover"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
-          gap: "TMLUs for Management Team members are not ratified; the whole journey depends on that decision."
         - name: "Negotiation of the commitments"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Agreement and keeping of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/governance-rules-steward"]
-          gap: "Whether Management Team members have TMLUs is not ratified; until it is nothing is recorded as established practice."
         - name: "Periodic review of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Conflict coaching over a disputed commitment"
@@ -6288,7 +6279,7 @@ nodes:
         - name: "Decision by the CEO or the CTO"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
           gap: "Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review)."
-        - name: "Recording of the outcome"
+        - name: "Entry of the outcome in the record (the team's own consensus outcome is the entry; a CEO's or CTO's answer is entered as a received decision)"
           roles: ["mgmt:role/management-consensus-facilitator"]
         - name: "Carrying out of the outcome"
           roles: ["mgmt:role/management-work-coordinator"]
@@ -6436,7 +6427,7 @@ nodes:
       kind: cycle
       trigger: "A scheduled review, or a change in membership or responsibilities"
       outcome: "Single-person dependencies are known, reduced or covered, and the team's aggregate people-risk signal is reported"
-      hands_to: ["Hiring a Management Team member (this domain)", "Enterprise risk register (mgmt-risk-compliance)"]
+      hands_to: ["Hiring a Management Team member (this domain)", "Team risk reporting (this domain)"]
       stages:
         - name: "Identification of single-person dependencies"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-membership-steward"]
@@ -6446,9 +6437,9 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Referral of dependencies only a new member can relieve"
           roles: ["mgmt:role/management-membership-steward"]
-        - name: "Reporting of the aggregate people-risk signal"
-          roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/enterprise-risk-officer"]
-          gap: "How a team's own aggregate signal reaches Enterprise risk alongside Human Resources' reporting is not defined."
+        - name: "Input to the team's risk report"
+          roles: ["mgmt:role/management-responsibilities-steward"]
+          gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5)."
   - id: mgmt:journey/mgmt-code-of-conduct-in-team
     type: Journey
     label: "Applying the code of conduct within the Management Team"
@@ -6459,7 +6450,7 @@ nodes:
       kind: event
       trigger: "A member raises, or the team notices, a conduct concern in its own work or decisions"
       outcome: "The concern is settled by the members in conversation, with only the closing recorded, or the complaint or unsettled concern is referred to Governance's intake (or, for someone in Governance, to complaint intake in Employment & separation)."
-      hands_to: ["Complaint about a Management Team member (mgmt-strategy-governance intake; mgmt-human-resources investigation; outcome by C-level or board)"]
+      hands_to: ["A complaint, or a conduct concern the members have not settled, to Governance's intake (mgmt-strategy-governance); a complaint or concern about someone working in Governance, a disputed personal stake of someone working in Governance, or about the whole Management Team, to complaint intake in Employment & separation (mgmt-human-resources); a C-level subject, or a mixed complaint, to the board; investigation in Employment & separation"]
       stages:
         - name: "Recognition of the concern against the code"
           roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-membership-steward"]
@@ -10998,7 +10989,7 @@ nodes:
     type: Document
     label: "Trade screening for a Product Team: cross-domain contract"
     props:
-      status: draft
+      status: retired
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"]
@@ -14398,8 +14389,8 @@ nodes:
 
   - id: mgmt:capability/controller-fraud-outside-investigation
     type: Capability
-    label: "Outside investigation of fraud implicating the Financial controller"
-    description: "Has fraud that implicates the Financial controller investigated by an outside investigator, instructed by Compliance, and the findings recorded and handed to those who must act."
+    label: "Outside investigation of fraud implicating someone in Accounting & financial reporting"
+    description: "Has fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, investigated by an outside investigator, instructed by Compliance, and the findings recorded and handed to those who must act."
     props:
       status: candidate
       basis: proposal
@@ -14440,6 +14431,28 @@ nodes:
       provider: in-house
       mode_reason: "AI checks the request against the limit; an accountable person decides."
     sources: ["mgmt:catalog/capability/above-limit-price-decision", "mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:capability/above-limit-purchase-decision
+    type: Capability
+    label: "Above-limit purchase decision"
+    description: "Decides a team's request for a purchase above the outside-buying limit: approves that one case as a recorded exception or declines it, and never changes the limit."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI checks the request against the limit; an accountable person decides."
+    sources: ["mgmt:catalog/capability/above-limit-purchase-decision", "mgmt:catalog/contract/above-limit-purchase-decision"]
+  - id: mgmt:capability/team-risk-reporting
+    type: Capability
+    label: "Team risk reporting"
+    description: "Assembling the Management Team's own one risk report per cycle ('no risk' when none), agreed by consensus, and sending it to Enterprise risk."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI gathers the inputs and drafts the report; the team agrees it by consensus before anything is sent, and nobody outside the team approves it."
+    sources: ["mgmt:catalog/capability/team-risk-reporting", "mgmt:catalog/contract/team-risk-reporting"]
   - id: mgmt:capability/corporate-bonus-rule-setting
     type: Capability
     label: "Corporate bonus rule setting"
@@ -14538,6 +14551,68 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:specification/above-limit-purchase-decision
+    type: Document
+    label: "Above-limit purchase decision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/above-limit-purchase-decision"]
+  - id: mgmt:contract/above-limit-purchase-decision
+    type: Document
+    label: "Above-limit purchase decision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/above-limit-purchase-decision"]
+  - id: mgmt:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-risk-reporting"]
+  - id: mgmt:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-risk-reporting"]
+  - id: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: Document
+    label: "TMLU procedures in force, Governance to Responsibilities & TMLUs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"]
+  - id: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: Document
+    label: "TMLU procedures, Governance to Business Support Responsibilities & TMLUs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures"]
+  - id: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: Document
+    label: "The board's appointee for new-hire intake: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"]
+  - id: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: Document
+    label: "Trade screening for a Product Team: referrals and results: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening"]
   - id: mgmt:specification/corporate-bonus-rule-setting
     type: Document
     label: "Corporate bonus rule setting (specification)"
@@ -14568,6 +14643,14 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/member-tmlu-record-keeping"]
+  - id: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
+    type: Document
+    label: "Service agreements (research, tools and methods): cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements"]
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -23349,6 +23432,12 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/cross-team-emergency
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)"
+      stage: 7
   - from: mgmt:journey/customer-data-loss-risk-report
     to: pt:capability/customer-data-loss-handling
     type: uses
@@ -24696,11 +24785,6 @@ edges:
       stage: 2
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/cross-team-migration-method
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/mandatory-cross-team-change
-    to: tech:capability/migration-method-development
     type: uses
     props:
       stage: 4
@@ -26099,6 +26183,12 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/delegated-limit-setting
+    to: mgmt:capability/risk-appetite-setting
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)"
   - from: mgmt:journey/above-limit-contract-signature
     to: pt:capability/customer-terms-negotiation
     type: uses
@@ -26529,6 +26619,12 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/termination-tmlu-custody
+    to: mgmt:capability/member-tmlu-record-keeping
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)"
   - from: mgmt:journey/organization-ontology-change
     to: mgmt:capability/organization-ontology-stewardship
     type: uses
@@ -28054,11 +28150,6 @@ edges:
       stage: 4
   - from: mgmt:journey/mgmt-key-person-dependency
     to: mgmt:capability/aggregate-people-risk-reporting
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/mgmt-key-person-dependency
-    to: mgmt:capability/enterprise-risk-register
     type: uses
     props:
       stage: 5
@@ -29882,6 +29973,11 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
       note: ""
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (3)"
   - from: mgmt:capability/common-vacancy-definition
     to: mgmt:capability/common-operating-budget-planning
     type: requires
@@ -30383,12 +30479,6 @@ edges:
     props:
       basis: "pt:journey/bonus-structure-and-payout stage 4"
       note: "Both are in stage 4; no source orders them."
-  - from: mgmt:capability/role-and-pay-frameworks
-    to: pt:capability/bonus-structure-design
-    type: precedes
-    props:
-      basis: "pt:journey/bonus-structure-and-payout stages 1 and 2"
-      note: "Stage 1 before stage 2. Not requires: no source shows the frameworks hold the corporate rules for bonuses."
   - from: mgmt:capability/collective-separation-measures
     to: mgmt:policy/advance-notice-of-a-collective-separation
     type: governed_by
@@ -30820,6 +30910,9 @@ edges:
     type: documented_by
   - from: mgmt:subdomain/talent-acquisition
     to: mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
     type: documented_by
   - from: mgmt:capability/technical-team-placement
     to: mgmt:contract/technical-team-placement
@@ -31890,16 +31983,10 @@ edges:
       note: "Contract precondition 2: a health and safety obligation is applied only as Compliance has published it."
   - from: mgmt:capability/leave-administration
     to: mgmt:capability/responsibility-deputy-cover
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stages 1 and 3; mgmt:journey/mgmt-member-long-absence-cover)"
-      note: "Notice of the absence (stage 1) comes before cover in the team (stage 3); mgmt-member-long-absence-cover 'Comes from: Leave administration'. Mere order: no context-map row carries the notice and what the team is told is undecided."
-  - from: mgmt:capability/leave-administration
-    to: pt:capability/long-absence-cover
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/leave-administration (guarantee 5)"
-      note: "Stages 1 and 2 of mgmt:journey/long-absence before stage 3. Order only: leave administration's contract promises no notice to the team, so the cover's precondition is not shown to rest on it."
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-048, W-24); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed); second confirmation cycle, 10 December 2026"
+      note: "Condition: only the notice of a long absence (leave-administration guarantee 7). Not requires: deputy cover also runs for sudden unavailability and as standing cover. Replaces precedes."
   - from: mgmt:capability/pay-and-reward-decisions
     to: tech:capability/tmlu-review
     type: precedes
@@ -34777,8 +34864,8 @@ edges:
     to: mgmt:capability/control-remediation-follow-up
     type: precedes
     props:
-      basis: "ontologies/management/domain-models/journey-map.md; mgmt.undecided.audit-shortfall-link-not-agreed"
-      note: "Journey order only (control-testing-cycle stage 3, then stage 4; also certification-and-external-audit stage 4, then 5). Not requires: no agreed link carries a certification audit's findings to Compliance."
+      basis: "Risk & Compliance 9; Shared Operations 3; context-map row Standards to Compliance"
+      note: "Journey order only (control-testing-cycle stage 3, then stage 4; certification-and-external-audit stage 4, then 5). A certification audit's findings reach Compliance as shortfalls over the row Standards to Compliance (Risk & Compliance 9). Not requires: control remediation also starts from control testing, an outside auditor's findings or a government inquiry, so it does not wait on a certification audit. Note reworded in the second confirmation cycle, 10 December 2026 (Q-041)."
   - from: mgmt:capability/strategic-partnership-planning
     to: mgmt:capability/strategic-theme-setting
     type: requires
@@ -34982,9 +35069,6 @@ edges:
     type: documented_by
   - from: mgmt:subdomain/standards
     to: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
-    type: documented_by
-  - from: mgmt:subdomain/enterprise-risk
-    to: pt:contract/devops-to-enterprise-risk-delivery-risk
     type: documented_by
   - from: mgmt:subdomain/shared-services-management
     to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
@@ -35286,6 +35370,9 @@ edges:
   - from: mgmt:subdomain/shared-services-management
     to: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
     type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
+    type: documented_by
   - from: mgmt:subdomain/enterprise-risk
     to: pt:policy/team-handles-customer-data-loss-without-a-breach
     type: governed_by
@@ -35346,6 +35433,9 @@ edges:
     props:
       basis: "bss:journey/service-change-or-retirement; bss:catalog/capability/service-catalog-publication open question 9"
       note: "Stage 3 then stage 5; whether a listing change requires the agreement first is Business Support's open question."
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
+    type: documented_by
   - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
     to: bss:term/service-agreement
     type: relates_to
@@ -36368,6 +36458,12 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: mgmt:journey/yearly-pay-rate-adjustment
+    to: bss:capability/budget-planning-advice
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)"
   - from: mgmt:journey/long-absence
     to: pt:capability/long-absence-cover
     type: uses
@@ -36983,8 +37079,8 @@ edges:
     to: mgmt:capability/financial-fraud-investigation
     type: relates_to
     props:
-      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
-      role: "replaces it where the suspected person is the Financial controller"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)"
+      role: "replaces it where the suspected person is in Accounting & financial reporting"
   - from: mgmt:capability/controller-fraud-outside-investigation
     to: mgmt:subdomain/employment-separation
     type: relates_to
@@ -37009,6 +37105,24 @@ edges:
   - from: mgmt:capability/controller-fraud-outside-investigation
     to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
     type: governed_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)"
+      note: "A legal hold covering the records is requested before the investigator is instructed (contract precondition 5)."
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)"
+      role: "receives only the established loss amount and the control failures it must correct, never the findings in full"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)"
+      role: "Governance is told an investigation of the Financial controller is open and receives the result for the board; acts on none of the findings"
   - from: mgmt:journey/suspected-financial-fraud
     to: mgmt:capability/controller-fraud-outside-investigation
     type: uses
@@ -37017,6 +37131,14 @@ edges:
       stage: 4
       branch: controller-implicated
       replaces: mgmt:capability/financial-fraud-investigation
+  - from: mgmt:journey/suspected-financial-fraud
+    to: mgmt:capability/controller-fraud-outside-investigation
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)"
+      stage: 5
+      branch: "controller-implicated"
+      replaces: "mgmt:capability/financial-fraud-investigation"
   - from: mgmt:capability/financing-counsel-instruction
     to: mgmt:subdomain/capital-planning
     type: part_of
@@ -37059,12 +37181,6 @@ edges:
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
       stage: 3
   - from: mgmt:capability/calculated-allocation-confirmation
-    to: bss:capability/profit-participation-calculation
-    type: relates_to
-    props:
-      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)"
-      role: "returns the calculated allocation; issues the figures only after the confirmation"
-  - from: mgmt:capability/calculated-allocation-confirmation
     to: mgmt:capability/profit-participation-rule-setting
     type: relates_to
     props:
@@ -37101,6 +37217,13 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)"
       role: "the draft goes to the board; its approval comes back"
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-009)"
+      role: "gives the input the appetite is drafted from, and applies the approved appetite; does not originate it"
+      note: "drafts the appetite from Enterprise risk's input, and again when a risk cannot be brought within appetite"
   - from: mgmt:capability/above-limit-price-decision
     to: mgmt:subdomain/governance
     type: part_of
@@ -37255,3 +37378,149 @@ edges:
     type: owned_by
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, bss-028)"
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002); open-register FINAL-SET mgmt-077, bss-027"
+  - from: tech:subdomain/packaging-dissemination
+    to: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
+    type: documented_by
+  - from: tech:capability/technical-service-offering
+    to: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
+    type: documented_by
+  - from: mgmt:capability/investment-case-management
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "receives a team's funding request and gives the decision back, with Capital planning"
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)"
+  - from: mgmt:capability/termination-decision
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2); contracts/termination-decision.md precondition 3 and guarantee 5"
+
+  # Second confirmation cycle, 10 December 2026 (apply-2, Management steward)
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/project-management
+    type: part_of
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)"
+      role: "destination of the Management Team's one risk report per cycle"
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)"
+      role: "source of the residual key-person dependency and continuity input"
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083); apply-2/mgmt-risk-compliance.md"
+      note: "The report is agreed by the Management Team and then received at enterprise-risk-register/record-risk-report."
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:specification/team-risk-reporting
+    type: documented_by
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:contract/team-risk-reporting
+    type: documented_by
+  - from: mgmt:journey/mgmt-key-person-dependency
+    to: mgmt:capability/team-risk-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/mgmt-team-management.md"
+      note: "The residual key-person dependency is an input to the team's one risk report."
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/mgmt-team-management.md"
+      note: "The report is agreed by the Management Team by consensus before anything is sent."
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/delegated-limit-setting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the limit it works within; changed only there"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/above-limit-contract-signature
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the counterpart for a contract"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/team-purchase-payment
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the recorded decision comes to Payables with the purchase"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:specification/above-limit-purchase-decision
+    type: documented_by
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:contract/above-limit-purchase-decision
+    type: documented_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/new-hire-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, W-22); ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (1); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed)"
+      note: "Condition: only for a successor CEO or CTO appointed by the board, on the drawn row Governance to Talent acquisition. Not requires."
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/responsibilities-tmlus
+    to: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: bss:subdomain/responsibilities-tmlus
+    to: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: pt:subdomain/sales-customer-contracts
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-031); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06 item 4)"
+      role: "hands over a condition of employment an insurer requires, with its source"
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-031); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed)"
+      role: "hands over a condition of employment the risk position requires, with its source, when an agreed treatment is one"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19); apply-2/mgmt-risk-compliance.md"
+      role: "source of the contract facts for a vendor claim"

@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-010)
 ---
 
 # Pattern catalog curation: capability contract
@@ -78,7 +79,7 @@ New codes are reported in the run notes; the others exist in the Technical `erro
 | A pattern is asked for from the catalog and it is not in it | `tech.not-found.catalog-pattern-not-found` | Nothing is returned in its place; no draft is returned as a catalogued pattern | Checks which pattern is meant |
 | A portability pattern is to be confirmed and it has not been generalized beyond one team or used in a product (guarantee 6) | `tech.not-ready.catalog-pattern-not-confirmed` | Nothing enters the catalog | Waits until the pattern is generalized and used in a product |
 | A pattern that is not a portability pattern is to be confirmed and what counts as proven in use is needed | `tech.undecided.proven-in-use-not-defined` | The description stays a description | Stops and raises the open question (entry, open question 1) |
-| A pattern is to be catalogued as preserving an ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | Nothing is catalogued as preserving an ontology | Stops and raises the open question (entry, open question 2) |
+| A portability pattern is to be catalogued as preserving an ontology and was tried only on a sample application with no product catalog | `tech.not-ready.ontology-check-missing` (existing; open register 2, tech2-010) | Nothing is catalogued as preserving an ontology; the pattern is catalogued only marked "ontology check missing" (guarantee 7) | Has the check run against a product's catalog and graph where one exists (Experimentation & Innovation 9) |
 | A pattern other than a portability pattern is put forward and no source of evidence that it was proven in use is recorded | `tech.undecided.pattern-evidence-source-not-defined` | Nothing is described on an assumed source | Stops and raises the open question (entry, open question 3) |
 | The catalog is asked to make a pattern binding, to propose it as a standard itself, or to record it as a recommendation | `tech.declined.catalog-pattern-is-not-a-standard` | Nothing is required, proposed or recorded (guarantee 5) | Technical standards for a proposed standard; the Recommendation and adoption register for a recommendation |
 

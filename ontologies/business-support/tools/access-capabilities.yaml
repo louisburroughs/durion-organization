@@ -228,6 +228,7 @@ access_capabilities:
   permissions:
   - bss:permission/breach-notification/approve-breach-notice
   - bss:permission/breach-notification/notify-breach-decision-to-team
+  - bss:permission/breach-notification/record-notice-delivery
   basis: owned_by
   roles:
   - bss:role/privacy-officer
@@ -426,12 +427,21 @@ access_capabilities:
   roles:
   - bss:role/mediator
 - id: bss:access/consensus-facilitation
+  label: Taking in and closing consensus facilitation requests
+  description: Record that a team's request for consensus facilitation arrived, and report to the team when the help has ended, without anything said and without the team's decision.
+  described: true
+  permissions:
+  - bss:permission/consensus-facilitation/record-facilitation-request
+  - bss:permission/consensus-facilitation/record-help-ended
+  basis: owned_by
+  roles:
+  - bss:role/consensus-facilitator
+- id: bss:access/consensus-facilitation
   label: TODO
   description: TODO
   described: false
   permissions:
-  - bss:permission/consensus-facilitation/record-facilitation-request
-  - bss:permission/consensus-facilitation/record-help-ended
+  - bss:permission/consensus-facilitation/issue-facilitation-offer
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
@@ -644,6 +654,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-credit-financial-advisor
+- id: bss:access/data-catalog-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/data-catalog-maintenance/approve-catalog-change
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/data-catalog-personal-data-marking
   label: Mark catalog entries that hold personal data
   description: Mark which catalog entries describe data holding personal data, for the data inventory Privacy & data protection starts from.
@@ -785,6 +804,8 @@ access_capabilities:
   described: false
   permissions:
   - bss:permission/delegated-contract-signing/record-within-limit-signature
+  - bss:permission/delegated-contract-signing/hand-over-to-another-signatory
+  - bss:permission/delegated-contract-signing/decline-within-limit-signature
   - bss:permission/delegated-contract-signing/hand-over-signed-contract
   - bss:permission/delegated-contract-signing/read-signing-record
   basis: owned_by
@@ -875,9 +896,9 @@ access_capabilities:
   roles:
   - bss:role/bss-work-coordinator
 - id: bss:access/disagreement-mediation
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in and closing conflict coaching requests
+  description: Record who asked for conflict coaching, and report when the coaching has ended, without anything said and without whether the people settled.
+  described: true
   permissions:
   - bss:permission/disagreement-mediation/record-conflict-coaching-request
   - bss:permission/disagreement-mediation/record-help-ended
@@ -1161,9 +1182,9 @@ access_capabilities:
   roles:
   - bss:role/self-management-coach
 - id: bss:access/individual-management-coaching
-  label: TODO
-  description: TODO
-  described: false
+  label: Closing an individual coaching request
+  description: Report to the member who asked that individual coaching has ended, so the request's record closes; nothing passes to the member's team.
+  described: true
   permissions:
   - bss:permission/individual-management-coaching/record-help-ended
   basis: owned_by
@@ -1247,9 +1268,9 @@ access_capabilities:
   roles:
   - bss:role/ip-recorder
 - id: bss:access/kaizen-and-gemba-walk-organization
-  label: TODO
-  description: TODO
-  described: false
+  label: Asking for or offering a walk
+  description: Take a team's request for, or offer of, a kaizen or gemba walk; a walk is optional and starts only on a team's request or offer.
+  described: true
   permissions:
   - bss:permission/kaizen-and-gemba-walk-organization/request-walk
   basis: owned_by
@@ -2662,6 +2683,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/quarterly-tmlu-review-facilitation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/quarterly-tmlu-review-facilitation/request-review-reminders
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/quote-comparison
   label: TODO
   description: TODO
@@ -3406,9 +3436,9 @@ access_capabilities:
   roles:
   - bss:role/bss-work-coordinator
 - id: bss:access/team-coaching
-  label: TODO
-  description: TODO
-  described: false
+  label: Closing a team coaching request
+  description: Report to the team that team coaching has ended, so the team's record of the request closes, with no outcome and nothing said.
+  described: true
   permissions:
   - bss:permission/team-coaching/record-help-ended
   basis: owned_by
@@ -3502,6 +3532,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/tmlu-procedure-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-procedure-guidance/issue-facilitator-help
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/tmlu-record-keeping
   label: TODO
   description: TODO
@@ -3509,6 +3548,7 @@ access_capabilities:
   permissions:
   - bss:permission/tmlu-record-keeping/read-commitment-facts
   - bss:permission/tmlu-record-keeping/record-delivered-work-evidence
+  - bss:permission/tmlu-record-keeping/hand-over-tmlu-original
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper
@@ -3670,9 +3710,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
-  - bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
-  - bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result
-  - bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result
   - bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
   basis: owned_by
   roles:

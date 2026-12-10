@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/team-purchase-payment
   - pt:catalog/contract/product-purchasing
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
 ---
 
 # Purchase submission for payment
@@ -66,7 +68,7 @@ Passing a purchase on is not paying it and is not a request for approval: Payabl
 - **What was received falls short of the order.** The Product Team journey map uses this capability at the stage "Identification and documentation of the shortfall". What is passed for payment when a delivery is partial or disputed is not recorded (open question 3).
 - **Payment is due before anything is received** (a deposit, a subscription paid in advance, a fee due on signature). Not recorded (open question 1).
 - **The supplier's invoice.** The Management context map has suppliers' invoices arrive in Payables ("Invoices, payments"); the graph's mode reason has the team match order, receipt and invoice. Where the invoice is matched is open on both sides (open question 2; `mgmt.undecided.invoice-differs-from-team-purchase`).
-- **The purchase was above the outside-buying limit.** Payables' contract leaves what follows undecided (`mgmt.undecided.team-purchase-above-limit`); nothing is decided here.
+- **The purchase was above the outside-buying limit.** Payables pays it only when the Management Team's recorded decision comes with it; otherwise it raises `mgmt.not-ready.above-limit-purchase-not-decided` (replacing the retired `mgmt.undecided.team-purchase-above-limit`; open register 2, Q-024). The decision is Governance's, in `mgmt:capability/above-limit-purchase-decision` (The Board's answer C-15, 10 December 2026). Nothing is decided here, and Payables never weighs the purchase itself.
 
 ## Rules it depends on
 

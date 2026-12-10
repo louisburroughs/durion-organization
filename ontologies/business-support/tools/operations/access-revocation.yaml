@@ -129,7 +129,6 @@ operations:
       - "bss.not-ready.team-move-not-confirmed"
       - "bss.not-ready.handover-not-done"
       - "bss.undecided.access-policy-not-defined"
-      - "bss.undecided.access-change-order-on-move"
       - "bss.undecided.access-on-member-exchange"
       - "bss.not-found.no-access-held-for-person"
       - "bss.declined.emergency-access-not-held-here"
@@ -140,7 +139,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The signal's row is settled (open register bss-003, 9 December 2026; source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): Joiner and leaver setup is the one sender and Identity & access management's context-map row carries it. Which fact confirms a move, the order with access provisioning and who is told are open (contract open questions 2, 3 and 5)."
+    open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The signal's row is settled (open register bss-003, 9 December 2026; source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): Joiner and leaver setup is the one sender and Identity & access management's context-map row carries it. The order with access provisioning is decided (Product Evolution 15: both teams' access is held for an overlap, then the former team's is revoked; contract guarantee 11). Which fact confirms a move, the length of the overlap and who is told are open (contract open questions 2, 3 and 5)."
 
   - id: "bss:operation/access-revocation/read-access-removal"
     purpose: "Read what access revocation removed for an employee's move and what it left in place."

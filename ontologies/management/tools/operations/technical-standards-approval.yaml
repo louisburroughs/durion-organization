@@ -218,8 +218,22 @@ events:
     cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"
     counterpart: "tech:subdomain/technical-standards"
     operation: "mgmt:operation/technical-standards-approval/decline-proposal"
+  - id: "tech:event/standards-proposal-drafting/standard-proposed"
+    direction: consumes
+    fact: "A proposed standard or revision"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "mgmt:operation/technical-standards-approval/propose-decision"
+  - id: "tech:event/standards-proposal-drafting/retirement-proposed"
+    direction: consumes
+    fact: "A proposal to retire a standard"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "mgmt:operation/technical-standards-approval/propose-decision"
 
 open_questions:
-  - "The proposal arrives as an input fact; the Technical Team's event ids (tech:event/standards-proposal-drafting/...) are not mirrored here because consumed events are not written."
+  - "The Technical Team's proposal and retirement events (tech:event/standards-proposal-drafting/...) are consumed by propose-decision (confirm-apply, point 23, 10 December 2026)."
   - "The retirement row is one-way into the Management Team; no event carries a retirement decision back, and an approved retirement reaches teams through Standards publication and versioning."
   - "The CTO's agreement is a condition of approval (Shared Operations 1); it is an input of approve-standard, and no operation of its own records it."

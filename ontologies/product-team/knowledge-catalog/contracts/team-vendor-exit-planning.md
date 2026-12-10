@@ -28,6 +28,11 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-054)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-061, Q-062)
 ---
 
 # Team vendor exit planning: capability contract
@@ -39,14 +44,14 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team vendor | Which team vendor the plan is for, with its signed contract | Purchasing & outside services (team vendor record; `pt:capability/team-vendor-management`) | Open: yes where the vendor, its signatory or its contact is a person; held in Purchasing & outside services | always |
-| What the product's reliability depends on | Which vendor services the product's reliability depends on: the published vendor services, and the notice that a vendor has failed or is failing (Product Development 11) | SRE (Product Team; graph). Open: no context-map row carries it (question 4) | no | Open (question 5); the failure notice, when a vendor fails |
+| What the product's reliability depends on | Which vendor services the product's reliability depends on: the published vendor services, and the notice that a vendor has failed or is failing (Product Development 11) | SRE (Product Team; graph), on the row "SRE | Purchasing & outside services | Vendor services the product depends on; vendor failure notice" (Product Development 11) | no | Open (question 5); the failure notice, when a vendor fails |
 | Contract support's help with a single vendor's exit | Help ending the vendor's contract, and what the contract obliges on the return of data (Legal 11) | Contract support (Business Support Team), through Contract ending and transfer support. Open: no context-map row carries it (question 4) | Open, as above | when the plan is used to leave one vendor |
-| The chosen hosting or provider | The hosting or provider Product engineering chose as an architecture choice, so its dependency can be assessed (Product Development 16) | Product engineering. Open: no context-map row carries it (question 4) | no | when the vendor is hosting or a provider chosen there |
+| The chosen hosting or provider | The hosting or provider Product engineering chose as an architecture choice, so its dependency can be assessed (Product Development 16) | Product engineering, on the row "Product engineering | Purchasing & outside services | Hosting or provider chosen, to buy" (Product Development 16) | no | when the vendor is hosting or a provider chosen there |
 | The cost of a second source or replacement vendor | What a second source or a replacement would cost | Team finance steward (graph contributing role); Team budget & P&L, same domain | no | when the plan names a second source or a replacement |
 | The drafted assessment and plan | How far the product depends on the vendor, and how it would be replaced, with a second source and the return of data, as drafted | Purchasing & outside services; Team purchasing coordinator | Open: the kinds of data the vendor holds may include personal data (question 8) | always |
 | The approval of the plan | That the accountable role approves or declines the drafted plan | Team purchasing coordinator (Finance 15, with Finance 7) | no | always, before a plan stands |
-| Vendor dependency advice; renewal and exit advice | Business Support's advice on the vendor, advice only: Business Support drafts no plan for the team (Finance 15). Renewal and exit advice covers a vendor already failing | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
-| Notice that a model changes or is ending | That an AI model provider the product depends on changes a model or ends its support | Product engineering (Product Team), which receives it from Automation & agent tooling (Technical Team) and passes it on inside the team (Finance other 18). Open: no context-map row inside the team carries it to this subdomain (question 4) | no | when the vendor is a model provider |
+| Vendor dependency advice; renewal and exit advice | Business Support's advice on the vendor, advice only: Business Support drafts no plan for the team (Finance 15). Renewal and exit advice covers a vendor already failing | Vendor management (Business Support Team), over the row "sourcing and vendor advice", as `bss:event/vendor-dependency-advice/vendor-dependency-advice` and, for the exit side only, `bss:event/renewal-and-exit-advice/renewal-and-exit-advice` (open register 2, Q-053, 10 December 2026) | no | when the team asks for it; never a precondition |
+| Notice that a model changes or is ending | That an AI model provider the product depends on changes a model or ends its support | Product engineering (Product Team), which receives it from Automation & agent tooling (Technical Team) and passes it on inside the team (Finance other 18; pt-054: `pt:capability/live-product-maintenance` passes it), on the row "Product engineering | Purchasing & outside services | Model change notice" | no | when the vendor is a model provider |
 | The decision that the product ends | That the Management Team has decided to retire, sell or spin off the product | Open: no context-map row carries it to this subdomain; the journeys show it reaching the team through Product retirement execution (question 2) | no | when the plan is used in a wind-down |
 
 ## Outputs
@@ -89,7 +94,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The Team purchasing coordinator declines the drafted plan | `pt.declined.vendor-exit-plan-not-accepted` (*new*) | The draft does not stand; no risk is recorded as accepted (guarantee 2) | Correct the draft and propose it again |
 | A plan is offered as the ending of a contract, a notice to the vendor or a payment to a supplier | `pt.not-permitted.exit-plan-ends-no-contract-and-pays-nothing` (*new*) | No contract is ended and nobody is paid by the plan (guarantee 5) | Have the notice or termination prepared in Contract support; pass purchases on to Payables |
 | A plan is to be drawn up or used because the product is retired, sold, spun off or transferred, and it must say what is ended, what passes on and what is settled | `pt.undecided.vendor-exit-at-product-end` (*new*) | Nothing is assumed about what is ended, assigned or settled | Stop and raise the open question (questions 2, 3 and 9) |
-| Supplier risk, a dependency or a notice is to cross to or from a subdomain no context-map row links for it | `pt.undecided.vendor-exit-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 4) |
+| The dependency assessment or the exit plan is to be read by, or passed to, a subdomain outside Purchasing & outside services that no context-map row links for it | `pt.undecided.vendor-exit-handover-not-agreed` (*new*; narrowed in open register 2: supplier risk, the reliability dependency and failure notice, and the model change notice are settled by L3, Product Development 11 and 16, and Finance other 18 with pt-054, travel on drawn rows and no longer raise it) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 4) |
 
 ## Rules enforced
 
@@ -106,6 +111,8 @@ Edges within `mgmt:journey/product-financial-wind-down` only.
 | --- | --- | --- | --- |
 | `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/team-purchase-payment` | Both in stage 3; no source shows either using the other's output (what the plan passes to Payables is question 2) |
 | `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/company-card-administration` | Both in stage 3; no source shows either using the other's output |
+
+Outside this journey, listed for the graph (second confirmation cycle, 10 December 2026): `pt:capability/vendor-data-recovery` `requires` `pt:capability/team-vendor-exit-planning` (The Board's answer C-26, item 4; Q-065: the recovery's input "The decision to leave the vendor", its precondition 2, comes from the approved plan; `pt:journey/team-vendor-exit`, stages 2 and 4). The capability no longer `relates_to` `mgmt:subdomain/procurement` (Q-061 option A) or `mgmt:subdomain/enterprise-risk` (Q-062): the boundary with Procurement stays in precondition 2, guarantees 3 and 7, the `governed_by` edge to `mgmt:catalog/policy/corporate-buying-sits-in-procurement` and `pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement`; supplier risk reaches Enterprise risk only inside the team's one risk report (L3; output "Supplier risk the team reports").
 
 Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2 here, but in `pt:journey/product-retirement` it runs before and after the ending of vendor contracts, and its contract takes "vendor arrangements ended" as an input from the Team purchasing coordinator; the order is not one direction); a `requires` on `pt:capability/team-vendor-management` (precondition 1; that capability is not in this journey).
 
@@ -127,7 +134,7 @@ For the steward:
 
 Parked:
 
-4. **Hand-overs with no context-map row**: from SRE; to and from Procurement (the route to Enterprise risk is settled by L3: inside the team's risk report); from Product engineering (the model notice it passes on, Finance other 18).
+4. **Hand-overs with no context-map row**: settled in part (checked in open register 2, confirmation 16). Drawn: from SRE (vendor services and failure notice, Product Development 11); from Product engineering (the model change notice, Finance other 18 and pt-054; the hosting or provider chosen, Product Development 16); to Project management (the team's own vendor risk result, an input to the team's risk report, L3). Nothing crosses to Procurement for a team vendor: its supplier risk goes only into the team's risk report (pt2-005), and a vendor every product depends on stays with Procurement (guarantee 3). Still open: who outside the subdomain may read the assessment or the plan, and the way back of Contract support's help with a single vendor's exit (the row "Requests for support with a single team vendor's exit" runs one way, out to Business Support).
 5. **What a dependency assessment tests**, and when a vendor counts as one the product depends on.
 6. **Whether a plan may be prepared before the provider is a team vendor.**
 7. **Whether the assessment and the plan belong to the team vendor record**, and so to the retention schedule and legal holds.

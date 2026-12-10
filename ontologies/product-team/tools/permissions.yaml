@@ -576,6 +576,16 @@ permissions:
   ai_agent: none
   description: Decline a proposed billing setup so that it does not take effect.
   described: true
+- id: pt:permission/billing-service-configuration/record-handover-acceptance
+  capability: pt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - pt:operation/billing-service-configuration/record-handover-acceptance
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/billing-service-configuration/read-billing-setup
   capability: pt:capability/billing-service-configuration
   kind: query
@@ -734,6 +744,16 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/budget-tracking-and-variance/record-funding-decision
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-funding-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
   description: TODO
   described: false
 - id: pt:permission/bundle-indexing-and-competency-testing/publish-indexes
@@ -2206,6 +2226,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue and route it back to the team, never as the team's own decision on a hiring matter.
   described: true
+- id: pt:permission/deadlock-escalation/hand-over-unresolved-matter
+  capability: pt:capability/deadlock-escalation
+  kind: command
+  operations:
+  - pt:operation/deadlock-escalation/hand-over-unresolved-matter
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/deadlock-escalation/read-escalation
   capability: pt:capability/deadlock-escalation
   kind: query
@@ -3666,6 +3696,46 @@ permissions:
   ai_agent: with_person
   description: Pass the team's selected person and the vacancy to the Management Team for employment; personal data leaves the team's records.
   described: true
+- id: pt:permission/member-selection-and-hiring/request-screening
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-screening
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/request-training
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-training
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/record-hire-outcome
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/record-hire-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/record-hiring-ended
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/record-hiring-ended
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/model-decision-record/propose-record
   capability: pt:capability/model-decision-record
   kind: command
@@ -4866,6 +4936,16 @@ permissions:
   ai_agent: none
   description: Approve a drafted order so that it is placed with the supplier and commits the team's money.
   described: true
+- id: pt:permission/product-purchasing/request-order-under-shared-contract
+  capability: pt:capability/product-purchasing
+  kind: command
+  operations:
+  - pt:operation/product-purchasing/request-order-under-shared-contract
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/product-purchasing/decline-order
   capability: pt:capability/product-purchasing
   kind: command
@@ -5456,16 +5536,6 @@ permissions:
   ai_agent: unattended
   description: Tell SRE that a deployment of the product is under way or done.
   described: true
-- id: pt:permission/release-deployment/issue-delivery-risk-report
-  capability: pt:capability/release-deployment
-  kind: command
-  operations:
-  - pt:operation/release-deployment/issue-delivery-risk-report
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Send the team's delivery risk to Enterprise risk in the Management Team.
-  described: true
 - id: pt:permission/release-deployment/read-deployment-record
   capability: pt:capability/release-deployment
   kind: query
@@ -5536,6 +5606,16 @@ permissions:
   ai_agent: with_person
   description: Lets the Delivery engineer send Customer support the approved notice of what a release changes.
   described: true
+- id: pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/issue-periodic-delivery-risk-input
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/release-planning-and-rollback/read-release-plans
   capability: pt:capability/release-planning-and-rollback
   kind: query
@@ -5651,6 +5731,16 @@ permissions:
   kind: command
   operations:
   - pt:operation/research-privacy-safeguards/record-practitioner-consent
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/record-practitioner-withdrawal
   personal_data: true
   approval: false
   ai_agent: with_person
@@ -6796,16 +6886,6 @@ permissions:
   ai_agent: unattended
   description: Hand an escalated, disputed or sensitive customer support case to the Support specialist.
   described: true
-- id: pt:permission/support-request-handling/issue-emergency-message
-  capability: pt:capability/support-request-handling
-  kind: command
-  operations:
-  - pt:operation/support-request-handling/issue-emergency-message
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: In a declared emergency, deliver to the team's own customers the outside message the Management Team's Brand & corporate communications approved, unchanged.
-  described: true
 - id: pt:permission/support-request-handling/list-requests
   capability: pt:capability/support-request-handling
   kind: query
@@ -7116,6 +7196,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder dispose of the team's vendor and purchase records once the retention period has passed and no legal hold covers them.
   described: true
+- id: pt:permission/team-vendor-management/record-vendor-review
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/record-vendor-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query
@@ -7236,6 +7326,16 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: pt:permission/tmlu-record-keeping/hand-over-tmlu-original
+  capability: pt:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - pt:operation/tmlu-record-keeping/hand-over-tmlu-original
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/tmlu-review/read-review-status
   capability: pt:capability/tmlu-review
   kind: query

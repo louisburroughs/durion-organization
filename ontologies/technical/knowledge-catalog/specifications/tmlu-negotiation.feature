@@ -8,9 +8,9 @@
 #          ontologies/technical/domain-models/journey-map.md (new-hire-onboarding-and-assessment stage 7;
 #          first-tmlu-agreement stages 1 to 4), ontologies/business-support/domain-models/domain-map.md
 #          (TMLU facilitation), ontologies/technical/domain-models/decisions-steward-survey.md
-#          (Team Management 1, 9 and 10; Talent Development 7, 9 and other 12)
-# Not specified because undecided: what happens when a dispute over a TMLU is not settled by
-# the team's consensus.
+#          (Team Management 1, 3, 9 and 10; Talent Development 7, 9 and other 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
 # See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's Team Member Letter of Understanding with the team.
@@ -60,6 +60,21 @@ Feature: TMLU negotiation
     Given a new member has no agreed development plan or no matched mentor
     When the first TMLU is to be negotiated
     Then no negotiation is opened
+
+  Scenario: A renegotiation after a held review needs the agreement of those affected
+    Given a TMLU review of a member has been held and has found that a revision is needed
+    When the member and the affected colleagues renegotiate the member's commitments and agree them
+    Then the revised TMLU is recorded in TMLU record keeping without a consensus decision of the whole team
+    And whole-team consensus is needed only for a dispute
+
+  Scenario: A dispute the team cannot settle follows the Technical route
+    Given the member and the team do not reach negotiated commitments
+    And the team's consensus does not settle the dispute
+    When the dispute is taken further
+    Then it goes to Business Support's consensus facilitation, then to Governance in the Management Team
+    And the outcome returns the matter to the team, which must then agree itself
+    And if the team still cannot agree, the matter goes to The Board with each member's position
+    And no negotiated commitments stand as the member's TMLU meanwhile; a current TMLU stands
 
   Scenario: A placed person is not negotiated with before the team admits the person
     Given the role holder has decided a person's placement in the Technical Team

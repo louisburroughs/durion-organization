@@ -31,8 +31,8 @@ operations:
       gather the payment, expense, card, billing, refund and credit records the case needs.
     when_not_to_use: >-
       It makes no finding and treats the alert as what was detected only. It stops where the
-      suspicion concerns the investigator, involves an employee, needs records preserved, or
-      falls outside the areas named.
+      suspicion implicates someone in Accounting & financial reporting, needs records preserved
+      on the main route, or falls outside the areas named.
     inputs:
       - fact: "A fraud alert"
         from: "mgmt:subdomain/accounting-financial-reporting"
@@ -62,8 +62,8 @@ operations:
     errors:
       - "mgmt.not-ready.fraud-suspicion-not-recorded"
       - "mgmt.undecided.fraud-investigation-outside-named-areas"
-      - "mgmt.undecided.fraud-investigation-employee-joining-hr"
       - "mgmt.undecided.fraud-records-preservation-route"
+      - "mgmt.not-permitted.controller-fraud-investigated-in-finance"
     permission: "mgmt:permission/financial-fraud-investigation/record-investigation"
     callers:
       roles:
@@ -71,7 +71,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9); its code is to be added (knock-on notes). How an employee case joins HR's investigation and how records are preserved are open (contract open questions 3 and 4)."
+    open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9), where controller-fraud-outside-investigation replaces this capability at stages 4 and 5 of the branch controller-implicated (second open register, mgmt2-032, mgmt2-097); the hand-over is refused here with mgmt.not-permitted.controller-fraud-investigated-in-finance. On that branch Compliance requests the legal hold (mgmt2-034) and holds the hold notice; Accounting & financial reporting is told only what to preserve (Confirmation 5, 10 December 2026). On the main route an employee's conduct goes to Employment & separation (Confirmation 20; contract open question 3); how records are preserved on the main route is open (contract open question 4)."
 
   - id: "mgmt:operation/financial-fraud-investigation/record-findings"
     purpose: "Record the facts and the loss the investigation has established."
@@ -113,9 +113,9 @@ operations:
       Disputes & claims or Enterprise risk. In the journey on a claim against a supplier or
       other party, it reports the failure and the loss at stage 1.
     when_not_to_use: >-
-      It does not take in or pursue a claim and decides no employee's conduct. While no
-      agreed link carries the findings, it stops and the findings stay with the Financial
-      controller.
+      It does not take in or pursue a claim and decides no employee's conduct. It sends to
+      each destination only what that destination must act on, and only on the drawn rows;
+      to Enterprise risk only the loss and the risk entry.
     inputs:
       - fact: "The findings"
         from: "mgmt:role/financial-controller"
@@ -134,17 +134,15 @@ operations:
       - fact: "The findings"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
-      - fact: "The findings"
+      - fact: "The loss and the risk entry, for Enterprise risk"
         to: "mgmt:subdomain/enterprise-risk"
-        personal_data: true
+        personal_data: false
     preconditions: [3]
-    guarantees: [4, 5, 7, 8]
+    guarantees: [4, 5, 7, 8, 9]
     errors:
       - "mgmt.not-ready.fraud-findings-not-established"
-      - "mgmt.undecided.fraud-findings-handover-not-agreed"
       - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.not-permitted.claim-pursuit-by-fraud-investigation"
-      - "mgmt.undecided.fraud-investigation-employee-joining-hr"
     permission: "mgmt:permission/financial-fraud-investigation/hand-over-findings"
     callers:
       roles:
@@ -152,7 +150,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A row runs straight from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15), not yet drawn in the context map; no row carries findings to Employment & separation or Enterprise risk, and when a finding becomes a claim is undecided (contract open questions 1 and 5). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
+    open_note: "Rows run from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15), to Employment & separation (Confirmation 20, 10 December 2026) and to Enterprise risk on the main branch (second confirmation cycle, Q-026: the loss and the risk entry only, received at mgmt:operation/enterprise-risk-register/record-risk-report, and, where the loss may be insured, at the input 'Notice of a loss that may be insured' of insurance-programme-management/hand-over-claim-notification), drawn by the cartographer, with no cross-domain contract or event yet. mgmt.undecided.fraud-findings-handover-not-agreed is retired with no replacement (Q-042). When a finding becomes a claim is undecided (contract open question 5). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
 
   - id: "mgmt:operation/financial-fraud-investigation/read-findings"
     purpose: "Read an investigation's record and findings."
@@ -186,6 +184,6 @@ operations:
     open_note: "Who besides the Financial controller may read the findings, and which retention rules bind them, are open (contract open question 7)."
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries fraud findings from Accounting & financial reporting to Compliance, Employment & separation, Disputes & claims or Enterprise risk, because no context-map row exists."
+  - "No event is defined: no cross-domain contract yet carries fraud findings from Accounting & financial reporting to Compliance, Employment & separation, Disputes & claims or Enterprise risk (rows decided: Finance & Investor Relations 9, Risk & Compliance 15, Confirmation 20, second confirmation cycle Q-026). The event ids for the rows to Employment & separation and Enterprise risk are to be named when those contracts are written."
   - "The Payables specialist and the Billing operations specialist contribute records but call no operation: the records are input facts drawn where they are kept."
-  - "No operation requests a legal hold: Accounting & financial reporting may not request one, and the route through Compliance or Disputes & claims is not recorded."
+  - "No operation requests a legal hold: Accounting & financial reporting may not request one, and on the main route the route through Compliance or Disputes & claims is not recorded. On the outside route Compliance requests the hold and holds the hold notice; Accounting & financial reporting is told only which records to preserve (Confirmation 5), received by mgmt:operation/finance-system-configuration/record-preservation-instruction, never by this capability (second confirmation cycle, Q-028 and C-06)."

@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
 ---
 
 # Provision and liability accounting: capability contract
@@ -28,6 +29,7 @@ Promises everyone who relies on the books that a provision, a penalty or a conti
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The obligation | That a claim, an assessment, a penalty, an exposure or a customer commitment may give rise to a provision, and the facts needed to estimate it. An input fact, not a request that is approved | Disputes & claims, Compliance, Enterprise risk (Risk & Compliance); Tax & statutory filings (same domain); for a customer commitment, Open (graph edges). Open: no context-map row carries any of them (entry, open question 3) | no by kind; yes where a claim is by or against a person (held in Disputes & claims) | always |
+| The established loss amount of an outside fraud investigation | The loss an outside investigator established, for booking at stage 6 ("Correction of controls and booking of the loss") of `mgmt:journey/suspected-financial-fraud` on the branch `controller-implicated`; only the amount, never the findings in full (second open register, mgmt2-031) | Compliance (Risk & Compliance; `mgmt:capability/controller-fraud-outside-investigation`) | no | when an outside investigation has established a loss |
 | The remaining obligations of a product | What is still owed for a product that is retired, sold or spun off (journey, stage 4). Open: who states them (entry, open question 2) | Open | no | in a wind-down |
 | The rule in force | The accounting policy on recognising and measuring provisions. Open: none is recorded (entry, open question 1) | Accounting & financial reporting (accounting policy maintenance) | no | always |
 | The approval or the decline of a proposed provision | A role holder's decision on the proposal | Financial controller (candidate role). Open: who may approve (entry, open question 4) | no | before a provision is in the books |

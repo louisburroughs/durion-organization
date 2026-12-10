@@ -6,13 +6,15 @@
 #          ontologies/product-team/domain-models/journey-map.md (Getting an above-limit contract signed),
 #          mgmt:catalog/contract/above-limit-contract-signature,
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1, Go-to-Market 2),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance,
 #        mgmt:catalog/policy/signing-authority-kept-in-governance
 # Not covered, because undecided: the value of the delegated signature limit and how a contract is measured
 # against it; whether a signing capability exists on Governance's side (Governance's call); a customer who withdraws before signature; what
-# follows a returned contract. See Open questions in capabilities/contract-signature-routing.md.
+# follows a contract the Management Team returned. See Open questions in capabilities/contract-signature-routing.md.
 Feature: Contract signature routing
 
   Scenario: A customer contract within the delegated signature limit is signed by a Contract support signatory and the result goes to Sales
@@ -57,3 +59,24 @@ Feature: Contract signature routing
     When the Management Team signs it or returns it with reasons
     Then the Account executive knows the result
     And a contract returned with reasons is not treated as signed
+
+  Scenario: A within-limit contract the listed signer cannot sign passes to another holder on the list
+    Given a customer contract within the delegated signature limit was passed on for signature
+    And the Contract support signatory on Governance's list cannot sign it
+    When another holder of the Contract support signing role on the list can sign
+    Then the contract passes to that holder
+    And it is not sent to Governance as above the limit
+
+  Scenario: A within-limit contract declined on the merits returns to the team with the reason
+    Given a customer contract within the delegated signature limit was passed on for signature
+    When a listed signer declines it on the merits, or no listed holder can sign it
+    Then the contract returns to Sales & customer contracts with the reason
+    And it is not treated as signed
+    And it is not sent to Governance as above the limit
+    And the team may revise the contract and route it again
+
+  Scenario: The signature record of a within-limit signing stays with Contract support
+    Given a customer contract within the delegated signature limit has been signed by a Contract support signatory
+    When the signed contract returns to Sales & customer contracts
+    Then the Customer contract register keeps the contract, the fact that it was signed and under which authority
+    And the record of who signed, when, under which entry of the signing authority register and which limit is kept by Contract support

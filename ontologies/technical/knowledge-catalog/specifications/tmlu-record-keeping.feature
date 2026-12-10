@@ -11,9 +11,9 @@
 #          tech:catalog/contract/tmlu-negotiation (guarantee 2),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10;
 #          Talent Development 4 and other 12),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
-# Not specified because undecided: how the original is handed over once a termination case opens; how long a TMLU
-# record is kept; whether an AI agent may read TMLU records; how a hold or a disposal is confirmed to
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2 and 16)
+# Not specified because undecided: how long a TMLU record is kept; how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
   Keeping the Technical Team's own TMLU records current and accessible to the team, and carrying out the
@@ -64,9 +64,12 @@ Feature: TMLU record keeping
 
   Scenario: Custody of the original passes to Governance when a termination case opens
     Given a member has a current TMLU in the Technical Team's own TMLU records
-    When a termination case concerning the member opens
-    Then custody of the original passes to Governance
-    And the team keeps a copy
+    And Employment & separation has told the team that a termination case concerning the member has started, after telling the member
+    When the team hands over the original
+    Then the team sends the original to Governance
+    And the person covering the governance role stores it
+    And the team keeps a copy in its own TMLU records, marked as a copy, with the fact and date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
 
   Scenario: No original passes to Governance without a termination case
     Given a member has a current TMLU in the Technical Team's own TMLU records
@@ -79,6 +82,12 @@ Feature: TMLU record keeping
     Given a member has a current TMLU in the Technical Team's own TMLU records
     And another member of the team is neither that member nor an affected colleague, and does not hold the TMLU record
     When that other member asks for the content of the TMLU
+    Then nothing of the content is given
+    And only a fact about the record may be given
+
+  Scenario: No AI agent reads TMLU content for gap and dependency analysis
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    When an AI agent asks for the content of the TMLU for the team's gap and dependency analysis
     Then nothing of the content is given
     And only a fact about the record may be given
 

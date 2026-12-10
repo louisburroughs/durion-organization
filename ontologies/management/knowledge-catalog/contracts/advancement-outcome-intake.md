@@ -66,7 +66,7 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An outcome is to be passed on and none has been reported by the Technical Team | `mgmt.not-ready.advancement-or-transfer-outcome-not-reported` | Nothing is passed into pay and reward decisions (precondition 1) | Waits for, or asks for, the Technical Team's report |
-| The move does not say which published role the employee holds after it, and how a Technical Team skills level maps to a published role is asked | `mgmt.undecided.outcome-effect-on-role-and-pay` | The move is not changed or completed at intake (guarantee 2); no pay change is passed on (guarantee 6) | Asks the source for the role; the mapping question is raised (entry, open question 2) |
+| The move does not say which published role the employee holds after it | `mgmt.not-ready.role-after-move-not-stated` (new; second open register, Confirmation 16) | The move is not changed or completed at intake (guarantee 2); no pay change is passed on (guarantee 6) | Asks the source for the role. How a Technical Team skills level maps to a published role stays open (entry, open question 2) |
 | The published role named in the outcome is not a published role | `mgmt.not-found.role-not-published` | Raised in Pay and reward decisions, not here; intake passes the outcome on as reported (guarantee 2) | See the pay and reward decisions contract |
 
 ## Rules enforced
@@ -89,12 +89,12 @@ Also shown by the sources, and reported in the run notes: Member transfer handov
 - Specification: [`../specifications/advancement-outcome-intake.feature`](../specifications/advancement-outcome-intake.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`transfer-needs-selection-by-the-receiving-team`](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team)
 - Decisions: none recorded for this capability. Management domain map, Talent retention row; Management domain map, open question 8 (whether the conditions apply to a transfer or member exchange).
-- Cross-domain contracts it relies on: none exists. The outcomes cross on the context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; the Technical Team (Advancement & transfer pathways) owns what is exposed, so that contract is not written here.
+- Cross-domain contracts it relies on: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes`](../../../technical/knowledge-catalog/contracts/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (Technical Team, draft), on the context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; the Technical Team (Advancement & transfer pathways) owns what is exposed.
 
 ## Open questions
 
 1. Settled (guarantee 5; steward survey Human Resources 10). No context-map row carries a move from a team's Membership & hiring to Talent retention; the error code `mgmt.undecided.move-between-teams-not-a-technical-team-outcome` is no longer used here.
-2. How a Technical Team skills level maps to a published role (entry, open question 2).
+2. How a Technical Team skills level maps to a published role (entry, open question 2). Whether a move changes role and pay is settled (guarantee 6; steward survey Human Resources 10), so `mgmt.undecided.outcome-effect-on-role-and-pay` is no longer used here; a move that does not state the role after it raises `mgmt.not-ready.role-after-move-not-stated` (second open register, Confirmation 16, 10 December 2026).
 3. Settled (steward survey Human Resources 9): role-changing outcomes cross by name. `mgmt.undecided.individual-or-aggregate-outcome` is no longer used here.
 7. No error code covers a move the member has not agreed to (precondition 3) or a move withdrawn before it takes effect (guarantee 7); both are reported in the knock-on notes.
 4. Whether the outcome is also passed to Employment & separation, for the agreement and the record of the change of team (entry, open question 4). No output is written for it.

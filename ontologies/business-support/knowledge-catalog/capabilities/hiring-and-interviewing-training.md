@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
 
 # Hiring and interviewing training and materials
@@ -88,4 +88,4 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 2. Is training required before a team may interview, or offered? No source makes it a condition, and a condition would be an approval gate, which the context-map rules exclude. This entry treats it as offered.
 3. What the materials must say about lawful interviewing and selection (questions that may or may not be asked, equal-employment rules) needs outside sources not in the RAG, and depends on the US states involved, which are not listed.
 4. The corporate hiring procedures the training must reflect are not yet defined (operating model: "To define: ... hiring and transfer procedures").
-5. *Decided 7 December 2026 (People Enablement 5):* publishing, versioning, the "under revision" mark and telling teams and screeners what changed sit in People-practice training & materials, not in Service catalog publication. The tool design has no operation yet for the mark or the notice.
+5. *Decided 7 December 2026 (People Enablement 5):* publishing, versioning, the "under revision" mark and telling teams and screeners what changed sit in People-practice training & materials, not in Service catalog publication. The operation `record-release-under-revision` sets the mark (open register bss-090) and approval carries the notice. *Decided 10 December 2026 (open register bss2-047):* every read of a release marked "under revision" succeeds and returns the release with its mark, with `bss.not-ready.materials-release-under-revision` as a notice, not a refusal.

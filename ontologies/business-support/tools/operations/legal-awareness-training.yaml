@@ -148,7 +148,6 @@ operations:
       - "bss.not-ready.obligation-change-not-in-register"
       - "bss.not-permitted.mandatory-change-declared-in-shared-services-management"
       - "bss.not-permitted.legal-awareness-training-as-a-condition"
-      - "bss.undecided.legal-change-to-mandatory-change"
       - "bss.undecided.jurisdictions-involved-not-listed"
     permission: "bss:permission/legal-awareness-training/propose-training-release"
     callers:
@@ -165,7 +164,7 @@ operations:
       moment: before_effect
       what_is_approved: "The training release or notice, before any team is taught or told."
     open: true
-    open_note: "Training is required only where the law requires it and Compliance publishes it (Legal 6). Whether Compliance or Shared services management declares a mandatory change to teams is still open (contract open question 1)."
+    open_note: "Training is required only where the law requires it and Compliance publishes it (Legal 6). Compliance declares a mandatory change from a legal obligation and Shared services management publishes it (conflict 13, answer B); the notice states the change and no date (bss.undecided.legal-change-to-mandatory-change retired, second open register confirmation 16). Still open: the training format input has no context-map row (contract open question 2)."
 
   - id: "bss:operation/legal-awareness-training/approve-training-release"
     purpose: "Approve a proposed legal awareness training release or notice so that teams can take it."
@@ -254,23 +253,28 @@ operations:
       Use it when a live session has been held, or approved training or a notice has been
       made available to the teams it is for.
     when_not_to_use: >-
-      It records nothing about an individual: what may be recorded about participants is
-      not decided. It does not judge whether the training changed recurring questions;
+      It records nothing about an individual: only a count of participants per team and
+      session is recorded, with no named participants (Q-106). A named record of who
+      completed training a law requires is an employer's record, not kept here. It does not judge whether the training changed recurring questions;
       that is reviewed in Service satisfaction measurement.
     inputs:
       - fact: "Approved legal awareness training"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
         required: always
+      - fact: "The number of participants per team for the session"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "For a live session; a count only, no names (contract guarantee 7)."
     outputs:
       - fact: "Training delivered"
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [3]
-    guarantees: [1]
+    guarantees: [1, 7]
     errors:
       - "bss.not-ready.legal-awareness-training-not-approved"
-      - "bss.undecided.training-participant-record"
       - "bss.undecided.legal-awareness-training-handover-message"
     permission: "bss:permission/legal-awareness-training/record-training-delivered"
     callers:
@@ -286,11 +290,21 @@ operations:
       moment: before_effect
       what_is_approved: "That the approved training or notice reached the teams, before it is recorded as delivered."
     open: true
-    open_note: "Whether 'Training delivered' names individuals and which subdomain holds it is open (contract open question 6)."
+    open_note: "Decided (Q-106, second confirmation cycle, 10 December 2026): 'Training delivered' holds a count of participants per team and session, held in Regulatory & compliance advisory, naming no one; bss.undecided.training-participant-record retired. Still open: the handover message to the teams (contract open question 2)."
+
+events:
+  - id: "mgmt:event/obligations-register-publication/register-version-published"
+    direction: consumes
+    fact: "That a new version of the obligations register has been published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "bss:operation/legal-awareness-training/propose-training-release"
 
 open_questions:
-  - "No context-map row carries training or a notice of a change in the law to any team, so no event and no cross-domain contract is defined."
-  - "How a legal change becomes a mandatory change for teams is open; no operation hands anything to Shared services management."
+  - "No context-map row carries training or a notice of a change in the law to any team, so no event and no cross-domain contract is defined for them."
+  - "A legal change becomes a mandatory change for teams only through Compliance's declaration, published by Shared services management (conflict 13, answer B); no operation here hands anything to Shared services management, by design."
+  - "The published register version is consumed here (second open register, confirmation 23): a notice of a change in the law rests on the change being in a published version (contract precondition 4). Whether legal-obligation-tracking or legal-constraint-explanation should also consume it is not decided; neither needs it to act."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Whether any training may be required of a team is open; every operation treats training as offered."
   - "Accessibility requirements for training material are not set out (contract open question 7)."

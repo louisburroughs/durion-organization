@@ -49,7 +49,6 @@ operations:
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4, 5, 6]
     errors:
-      - "mgmt.undecided.risk-insight-link-not-agreed"
       - "mgmt.undecided.risk-insight-limits-not-set"
       - "mgmt.undecided.risk-insight-across-teams-not-decided"
       - "mgmt.not-ready.enterprise-risk-picture-missing"
@@ -67,7 +66,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was the insight that concerns the recipient and stayed within the limits."
     open: true
-    open_note: "Insight goes back to every reporter over agreed rows (steward survey Risk & Compliance 6), and six rows now carry it; rows for other reporters are missing and no limits are set, so sharing still stops on those (contract open questions 1 and 2). The recipient and the review are open (open questions 4 and 6)."
+    open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
 
   - id: "mgmt:operation/risk-insight-sharing/read-risk-insight"
     purpose: "Read the risk insight that was shared with a domain or team."
@@ -87,7 +86,6 @@ operations:
     guarantees: [3, 4, 5]
     errors:
       - "mgmt.not-found.risk-insight-not-found"
-      - "mgmt.undecided.risk-insight-link-not-agreed"
     permission: "mgmt:permission/risk-insight-sharing/read-risk-insight"
     callers:
       roles:
@@ -123,6 +121,6 @@ operations:
     open_note: "What the review tests, and what happens to shared insight found wrong, are open (contract open question 6)."
 
 open_questions:
-  - "No event is defined: an event needs a cross-domain contract, and no context-map row carries risk insight out of Enterprise risk (contract open question 1)."
+  - "No event is defined: an event needs a cross-domain contract, and none of the rows that carry 'risk insight back' has one (contract open question 1)."
   - "No operation withdraws or corrects shared insight: what follows a review that finds it wrong is not decided (contract open question 6)."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of issue-risk-insight, as in the enterprise risk register's design."

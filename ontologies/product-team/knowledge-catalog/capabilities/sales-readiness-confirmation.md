@@ -13,6 +13,8 @@ sources:
   - pt:catalog/contract/product-launch-coordination
   - pt:catalog/contract/billing-service-configuration
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 18)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
 ---
 
 # Sales readiness confirmation
@@ -27,7 +29,7 @@ Sales & customer contracts subdomain (`pt:subdomain/sales-customer-contracts`), 
 
 Accountable role confirmed by The Board on 9 December 2026 (point 18).
 
-- Accountable: Account executive (`pt:role/account-executive`), which the graph already names for "Sales readiness for the release" on Product launch coordination.
+- Accountable: Account executive (`pt:role/account-executive`). This is now the role's only part in a launch: its older `relates_to` edge to Product launch coordination ("Sales readiness for the release") is removed (open register 2 pt2-003).
 
 ## How it is done
 
@@ -48,10 +50,13 @@ Settled by decision (open register pt-109; Go-to-Market 10):
 - Sales readiness is confirmed by this capability and by nobody else: Marketing never confirms another area's readiness.
 - For a launch that sells, sales readiness is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans (Go-to-Market 5; `pt:capability/billing-service-configuration`).
 - If sales is not ready, the team decides by consensus to wait or to go without it, as for any area (Go-to-Market 10).
+- The acceptance of the hand-over (configured, or returned with reasons) comes back from Revenue collection & billing operations to `pt:capability/billing-service-configuration` on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way, and this capability reads it there, inside Go-to-Market. The acceptance is that the prices and plans are configured, not a re-check of the price (open register 2 pt2-030, part 1; Go-to-Market 5).
+
+**Proposal** (open register 2 pt2-030, part 3; not a decision): a launch "sells" when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.
 
 Not settled; each is an open question:
 
-- What else sales needs to be ready (contract forms, channels, sales material) beyond the accepted billing hand-over.
+- What else sales needs to be ready (contract forms, channels, sales material) beyond the accepted billing hand-over: the readiness criteria, policy content parked as pt2-021 (P).
 - Which role confirms (a role question; parked).
 
 ## Rules it depends on
@@ -72,6 +77,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What conditions beyond the accepted billing hand-over make sales ready.
+1. What conditions beyond the accepted billing hand-over make sales ready: policy content, parked as pt2-021 (P) (open register 2 pt2-030, part 2).
 2. (Answered: the Account executive is accountable, confirmed by The Board on 9 December 2026, point 18.)
-3. How a launch that does not sell (for example a release with no new plan or price) is recognised, so that the billing condition does not apply to it.
+3. How a launch that does not sell (for example a release with no new plan or price) is recognised, so that the billing condition does not apply to it: a **Proposal** stands (see Exceptions; open register 2 pt2-030, part 3), not yet a decision.
+4. Settled (open register 2 pt2-030, part 1): how the acceptance of the hand-over comes back (see Exceptions).

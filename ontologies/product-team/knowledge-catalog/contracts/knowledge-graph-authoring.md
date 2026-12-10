@@ -15,6 +15,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development other 17)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Knowledge graph authoring: capability contract
@@ -52,6 +55,7 @@ Promises the team, and everything that reads the product's knowledge graph (impa
 3. Each graph-only node names the concept or asset that defines it (scenario "A graph-only node names what defines it").
 4. The result of the validation checks is before the Domain modeler when a change is put for approval (scenario "The graph change is checked before it is put for approval").
 5. It changes no catalog entry and adds no meaning; the graph is authored from the catalog (guide 8, step 18, "Author the graph from the catalog"). No scenario.
+6. A fault the checks find is recorded with the change and put before the Domain modeler, who weighs it under the team's decision rights; it stops the merge only where an approved standard makes the check blocking, or the team has adopted the check into its own pipeline as blocking (scenario "A fault found by the checks is a finding the Domain modeler weighs"; steward survey, Product Development other 17 and Product Ontology 10 as amended; confirmed as settling open question 3 on 10 December 2026).
 
 ## Error behaviour
 
@@ -65,7 +69,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | A concept node is to be added and the catalog holds no entry for it | `pt.not-ready.concept-not-in-catalog` (*new*) | No concept node is added (guarantee 2) | Take the concept to the catalog first (Glossary drafting or another drafting capability, then Meaning approval) |
 | A graph-only node names no concept or asset that defines it | `pt.not-ready.graph-only-node-source-missing` (*new*) | The node is not added (guarantee 3) | Name its defining concept or asset |
 | The validation tooling cannot be run on a graph change | `pt.provider-unavailable.graph-validation-tooling-unavailable` (*new*) | No result of checks is given; the change is not put for approval as checked | Restore the tooling and check again |
-| The checks find a fault in a graph change | `pt.undecided.graph-validation-fault-handling` (*new*) | The result is recorded with the change; nothing else is assumed | Stop and raise the open question (open question 3) |
+| The checks find a fault that an approved standard, or a check the team has adopted into its own pipeline as blocking, makes blocking | `pt.declined.blocking-check-failed` (existing) | The change is not merged (guarantee 6) | Correct the fault and check again |
 | A node or edge of a type not agreed for product graphs is to be added | `pt.undecided.product-graph-types-not-agreed` (*new*) | It is not added on an assumed type | Stop and raise the open question with the Technical Team (open question 1) |
 | A concept whose meaning is not approved is to become a concept node | `pt.not-ready.proposed-entry-not-approved` | No concept node is added (precondition 1) | Put the meaning for approval first |
 
@@ -89,13 +93,13 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 - Capability entry: [`../capabilities/knowledge-graph-authoring.md`](../capabilities/knowledge-graph-authoring.md)
 - Specification: [`../specifications/knowledge-graph-authoring.feature`](../specifications/knowledge-graph-authoring.feature)
 - Rules: guide 8, step 18 (`guidelines/product-ontology/08-how-to-build.md`); guidelines rule 11 (*Proposed*)
-- Decisions (domain map "Decisions from review", ADR or DDR): none recorded.
+- Decisions: steward survey, Product Ontology 2 and 10, Product Development other 17 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: `tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling` (Technical Team, for the validation tooling). The row "ontology methods, coaching" has no cross-domain contract yet.
 
 ## Open questions
 
 1. Node and edge types for product graphs not agreed (entry, open question 1).
 2. *Decided* (Product Ontology 2): concept nodes wait for approved meaning (precondition 1). Candidate capabilities and roles as graph nodes are not covered by the decision.
-3. What follows a fault found by the checks (entry, open question 3).
+3. *Decided* (Product Development other 17; Product Ontology 10 as amended; confirmed 10 December 2026): a fault blocks only where an approved standard says so or the team has adopted the check as blocking; otherwise it is a finding the Domain modeler weighs (guarantee 6). `pt.undecided.graph-validation-fault-handling` is no longer raised.
 4. Whether a mismatch between graph edges and file links stops a change (entry, open question 4).
 5. Placement in Catalog stewardship & change control with an accountable role from Domain modeling (entry, open question 5).

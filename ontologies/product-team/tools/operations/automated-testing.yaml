@@ -91,7 +91,6 @@ operations:
       - "pt.not-ready.feature-change-not-approved"
       - "pt.not-permitted.deployment-sits-in-devops"
       - "pt.not-permitted.production-data-in-development-store"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/automated-testing/record-test-run"
     callers:
@@ -101,7 +100,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: whether the Technical Team's mandatory-change tooling binds or shows the change done. Release over a failed test and test data were settled 7 December 2026 (Product Development 7 and 15)."
+    open_note: "Contract open question 3 is settled: the tooling is optional and the check result or the team's own proof goes to Shared services management (Delivery Practices & Tooling 6; Architecture & Standards 14; confirmation 16). Release over a failed test and test data were settled 7 December 2026 (Product Development 7 and 15)."
 
   - id: "pt:operation/automated-testing/propose-test"
     purpose: "Draft a new or changed test that checks the product against an approved contract or catalog rule."

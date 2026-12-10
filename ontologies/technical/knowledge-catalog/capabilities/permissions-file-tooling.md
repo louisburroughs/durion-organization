@@ -13,6 +13,9 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/openapi-specification-generation
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Permissions file tooling
@@ -54,10 +57,10 @@ Settled by recorded decisions or *Established* guidelines:
 - `permissions.yaml` lists the permissions each operation requires and, with `OpenAPI.yaml`, is an input for generating the tool catalog; any change to an operation's permissions must be reflected in its permission mapping (guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync", *Established*).
 - The tooling decides no permission and approves no change to a team's permissions file: that sits in the team's Permissions catalog maintenance, where a role holder approves every change (Product Team graph, candidate mode).
 - Security, identity and compliance policy sits with Business Support (Technical domain map, scope decision "Security, identity & compliance"); the tooling applies no access policy of its own.
+- The tooling reaches a Product Team only on the row "pipeline tooling, CI checks", to DevOps (open register 2, Q-126, extending tech2-032; Open questions, 1, closed).
 
 Not settled; each is an open question:
 
-- Which context-map row carries the tooling to a Product Team (Open questions, 1).
 - The format of `permissions.yaml` the MCP generators expect (Open questions, 2).
 - What a proposed entry for an operation with no permission holds (Open questions, 3).
 - Whether the tooling or Documentation and permissions checks rejects a file that is out of step (Open questions, 4).
@@ -87,7 +90,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **The route to Product Teams.** As for OpenAPI specification generation (`tech:catalog/capability/openapi-specification-generation`, open question 1): no context-map row carries API documentation & contract tooling to Contracts & MCP tool catalog or to Product engineering. Needs agreement from `pt-product-ontology`.
+1. **The route to Product Teams.** *Closed* (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026), as for OpenAPI specification generation: a release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`), and DevOps takes it into the team's pipeline; the findings stay with the team; no row is drawn from API documentation & contract tooling to Contracts & MCP tool catalog or to Product engineering. The route to Business Support stays open (open question 6).
 2. **The format of `permissions.yaml`.** The graph makes the MCP generator maintainer a contributor for the format the generators expect; no record states the format or how it is agreed between the two subdomains. Needs agreement from `tech-ai-agent-engineering`.
 3. **Proposed entries.** The graph's mode reason speaks of "scripted generation"; what a generated entry for an operation without a permission holds (the operation only, or a permission derived from something) is not recorded. Deriving permissions from the contracts is the Product Team's AI-led capability, so the tooling cannot fill the permission in on its own reading of the sources.
 4. **Rejection of an out-of-step file.** Whether a team's pipeline rejects a permissions file that does not match the OpenAPI document sits with Documentation and permissions checks (`tech:capability/documentation-and-permissions-checks`, CI/CD practices & pipeline tooling), and the control is *Proposed* in guide 5. Here the tooling reports and rejects nothing.

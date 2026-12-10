@@ -19,6 +19,10 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Management member complaint intake: capability contract
@@ -29,7 +33,7 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The complaint | That a complaint is raised, what it is about, and the Management Team member it concerns. Open: what else it holds and in what form (entry, open question 1) | The person who raises it (anyone; journey trigger); the Management Team, on a referral (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2; no context-map row) | yes | always |
+| The complaint | That a complaint is raised, what it is about, and the Management Team member it concerns. Open: what else it holds and in what form (entry, open question 1) | The person who raises it (anyone; journey trigger); the Management Team, on a referral of a complaint or of a conduct concern the members have not settled (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2, `hands_to` as decided in open register 2, mgmt2-013; no context-map row) | yes | always |
 | The level of the member complained about | Whether the member is a C-level executive | Governance (the board sets the C-level roles; to start, a CEO and a CTO) | no | always |
 | Who decides the outcome for a member below C-level | The executive decision list's answer for the outcome of such a complaint | Executive decision list (Governance) | no | for a member below C-level |
 
@@ -58,10 +62,11 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 5. A complaint about someone who is not a Management Team member is not received here, and the person who brought it is told that complaint intake in Employment & separation receives it (scenario "A complaint about someone who is not a Management Team member is not received here").
 6. A complaint is never passed for investigation to the member it is about (scenario "A complaint is never routed to its subject"; policy, item 6).
 7. Intake investigates nothing, decides no outcome and records no outcome; those sit in Employment & separation, with the C-level executives or the board (entry). No scenario.
-8. Governance receives every complaint about a Management Team member through the Corporate secretary role, except a complaint about someone working in Governance, which Human Resources takes (Strategy & Governance 14, Human Resources 5).
+8. Governance receives every complaint about a Management Team member through the Corporate secretary role, except a complaint about someone working in Governance, which Human Resources takes (Strategy & Governance 14, Human Resources 5). The same holds for a referral from the Management Team's own conduct journey: a complaint, or a conduct concern the members have not settled, comes to Governance's intake; one about someone working in Governance, a disputed personal stake of someone working in Governance, or one about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject, or a mixed complaint, goes to the board; investigation is in Employment & separation (open register 2, mgmt2-013; Team Management 9 as amended).
 9. A complaint that concerns several members, or members at several levels, goes wholly to the board (Strategy & Governance 14).
 10. Protection of the complainant starts at intake, on a new Governance to Organizational well-being row; the board does the same for a C-level case (Strategy & Governance 14).
 11. Findings reach the executives on a new row and the decision returns to Governance for applying; a named coordinator or investigator who is party to the matter is replaced (Strategy & Governance 14).
+12. Of a complaint, the corporate records keep only that "a decision was made"; nothing else about the person is kept there (Strategy & Governance 8; `mgmt.undecided.personal-matter-in-corporate-records` retired under Confirmation 16 of the second open register, 10 December 2026).
 
 ## Error behaviour
 
@@ -77,8 +82,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.management-member-complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.management-member-complaint-withdrawn` | Nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 5) |
 | The complaint about a member below C-level also concerns a C-level executive, who would be a decider | `mgmt.undecided.listed-decider-party-to-matter` (existing) | The outcome is not given to that executive on the list's account | Stops and raises the open question (entry, open question 6) |
-| Something of the complaint is to be kept in the corporate records | `mgmt.undecided.personal-matter-in-corporate-records` (existing) | Nothing about the person is kept there | Stops and raises the open question (entry, open question 7) |
-
 ## Rules enforced
 
 - `mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance`: preconditions 1 and 2; guarantees 1 and 3 to 6; the three `not-permitted` errors.

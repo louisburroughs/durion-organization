@@ -12,9 +12,10 @@
 #          guidelines/product-ontology/05-contracts-and-tools.md (Established sections),
 #          tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-006)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what "stale" means; whether a rejection stops the team's pipeline or release;
+# Not covered, because undecided: what "stale" means;
 # whether a check may be made mandatory in Product Team pipelines; whether a sandbox trial must come before a
 # release of the checks; whether findings reach Standards or the Technical Team.
 # See Open questions in capabilities/documentation-and-permissions-checks.md.
@@ -66,3 +67,11 @@ Feature: Documentation and permissions checks
     When a Product Team uses it
     Then the checks run in the pipeline the team operates
     And the Technical Team runs nothing in production, corrects no documentation, decides no permission and approves or blocks no release of the team
+
+  Scenario: A rejection is a finding the team weighs, and blocks only where the team or an approved standard makes it blocking
+    Given a Product Team's run of the documentation and permissions checks gives a rejection
+    When the team makes its release decision
+    Then the rejection is a finding the team weighs in that decision
+    And it stops the team's pipeline only where the team adopted the check as blocking or an approved standard requires the check
+    And where it blocks, the Product Team raises "pt.declined.blocking-check-failed"
+    And the Technical Team blocks nothing

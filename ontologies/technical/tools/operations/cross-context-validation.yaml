@@ -27,8 +27,10 @@ operations:
       beyond the team and product where it started, and an isolated tools-development sandbox is ready.
       The result stands for nothing until the Innovation generalizer approves it.
     when_not_to_use: >-
-      Never run trials in production, in a product's environment or, while it is undecided, in a Product
-      Team's own sandbox. It does not judge readiness for packaging and obliges no team to adopt anything.
+      Never run trials in production or in a product's production environment. A run in a Product
+      Team's own product-development sandbox happens only at that team's choice, is run by that team,
+      and is never asked of it as a gate (contract guarantee 10; Q-126). It does not judge readiness
+      for packaging and obliges no team to adopt anything.
     inputs:
       - fact: "The item to validate"
         from: "tech:subdomain/automation-agent-tooling"
@@ -48,7 +50,13 @@ operations:
       - fact: "A validation sandbox"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
-        required: always
+        required: conditional
+        note: "For a run in the Technical Team's own sandboxes."
+      - fact: "A Product Team's choice to host a validation run"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For a run in a willing Product Team's own product-development sandbox, at its choice (contract guarantee 10; Q-126, Experimentation & Innovation 14). Open: no context-map row named for it (contract open question 3)."
       - fact: "Ontology validation tooling"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
@@ -59,12 +67,11 @@ operations:
         to: "tech:role/innovation-generalizer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 5, 6, 9]
+    guarantees: [2, 3, 5, 6, 9, 10]
     errors:
       - "tech.not-ready.nothing-to-validate"
       - "tech.not-ready.validation-sandbox-not-ready"
       - "tech.declined.validation-in-production"
-      - "tech.undecided.validation-in-product-team-sandbox"
       - "tech.undecided.validation-contexts-not-defined"
       - "tech.undecided.agent-tooling-to-validation-route"
       - "tech.undecided.sandbox-data-rules-not-stated"
@@ -81,7 +88,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result is a true account of the trials, before it stands."
     open: true
-    open_note: "Contract open questions 1, 2 and 5: the route the tooling takes here, which record shows use beyond the origin team (the number of teams is parked as policy content), and what Business Support's policy allows into a run. Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
+    open_note: "Contract open questions 1, 2, 3 and 5: the route the tooling takes here, the row for a run in a Product Team's own sandbox, which record shows use beyond the origin team (the number of teams is parked as policy content), and what Business Support's policy allows into a run. Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/cross-context-validation/approve-validation-result"
     purpose: "Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation."
@@ -113,6 +120,8 @@ operations:
     errors:
       - "tech.not-ready.validation-result-not-prepared"
       - "tech.undecided.validation-contexts-not-defined"
+      - "tech.not-ready.agent-tooling-not-used-beyond-origin"
+      - "tech.not-ready.steward-meaning-check-missing"
     permission: "tech:permission/cross-context-validation/approve-validation-result"
     callers:
       roles:
@@ -125,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result stands and, where it shows the item working beyond its origin, that the item passes on as a validated innovation."
     open: true
-    open_note: "Agent tooling not shown to work is returned to Automation & agent tooling and tooling that holds up goes on to Reuse readiness assessment (AI & Agent Engineering 11); no context-map row carries the return, and the code for a result on agent tooling not in use beyond its origin team is to be defined (survey knock-on notes). Still open: how many teams count, and what happens to other items that do not hold up (contract open questions 2 and 4). For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); the code for a result that does not state it is to be defined (survey knock-on notes)."
+    open_note: "Agent tooling not shown to work is returned to Automation & agent tooling and tooling that holds up goes on to Reuse readiness assessment (AI & Agent Engineering 11); no context-map row carries the return; a result on agent tooling not in use beyond its origin team raises tech.not-ready.agent-tooling-not-used-beyond-origin (open register 2, tech2-034, Proposal). Still open: how many teams count, and what happens to other items that do not hold up (contract open questions 2 and 4). For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); a result that does not state it raises tech.not-ready.steward-meaning-check-missing (open register 2, tech2-035)."
 
   - id: "tech:operation/cross-context-validation/decline-validation-result"
     purpose: "Decline a prepared validation result, so that it stands for nothing."

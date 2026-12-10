@@ -101,8 +101,8 @@ operations:
       Use it when the Work coordinator has confirmed that the depending work has what it needs, or
       that a dependency was not met.
     when_not_to_use: >-
-      Never on a prompt alone. Do not use it to change the plan; what follows an unmet dependency is
-      undecided.
+      Never on a prompt alone. Do not use it to change the plan: a dependency that cannot be met in time
+      is passed to Team work planning, where the team replans (Team Management 14).
     inputs:
       - fact: "The dependencies and hand-offs, and whether each was met"
         from: "tech:subdomain/project-management"
@@ -112,12 +112,14 @@ operations:
       - fact: "The dependencies and hand-offs, and whether each was met"
         to: "tech:subdomain/project-management"
         personal_data: false
+      - fact: "That a dependency the plan counts on cannot be met in time, for replanning"
+        to: "tech:subdomain/project-management"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 8]
     errors:
       - "tech.not-found.no-work-plan-yet"
       - "tech.not-found.work-dependency-not-in-plan"
-      - "tech.undecided.unmet-dependency-follow-up-not-defined"
       - "tech.declined.outside-work-coordination"
     permission: "tech:permission/work-coordination/record-dependency-met"
     callers:
@@ -125,8 +127,8 @@ operations:
         - "tech:role/work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: what follows when a dependency cannot be met in time."
+    open: false
+    open_note: "Contract open question 2 is closed (Team Management 14): the team replans in Team work planning and reports a remaining gap to Team risk reporting; tech.undecided.unmet-dependency-follow-up-not-defined is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/work-coordination/record-priority-clash"
     purpose: "Record a clash between pieces of planned work in different domains and put it to the members, with any options an AI agent drafted."
@@ -146,13 +148,12 @@ operations:
       - fact: "A clash put to the members"
         to: "tech:role/work-coordinator"
         personal_data: false
-        # Also to the members, and to the Consensus facilitator if the clash goes to consensus (open).
+        # Also to the members whose work is affected, and to the Consensus facilitator only if the clash becomes a dispute (Team Management 1).
     preconditions: [1, 2]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7]
     errors:
       - "tech.not-found.no-work-plan-yet"
       - "tech.not-found.work-dependency-not-in-plan"
-      - "tech.undecided.priority-clash-agreement-route-not-defined"
       - "tech.declined.outside-work-coordination"
     permission: "tech:permission/work-coordination/record-priority-clash"
     callers:
@@ -160,8 +161,8 @@ operations:
         - "tech:role/work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: whether the clash goes to the whole team's consensus or to the members affected."
+    open: false
+    open_note: "Contract open question 1 is closed (Team Management 1; open register tech-065): the clash goes to the members whose work is affected, and to the whole team's consensus only as a dispute; tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/work-coordination/record-agreed-priorities"
     purpose: "Record the priorities the members agreed for a clash, for Team work planning to replan from."
@@ -173,19 +174,18 @@ operations:
       changed in Team work planning.
     inputs:
       - fact: "The members' agreed priorities"
-        from: "open"
+        from: "tech:subdomain/project-management"
         personal_data: false
         required: always
-        note: "How the members agree is undecided (contract open question 1)."
+        note: "The agreement of the members whose work is affected; whole-team consensus in Consensus decisions & escalation only for a dispute (Team Management 1; open register tech-065). The graph has no role for a team member as such."
     outputs:
       - fact: "The agreed priorities, as recorded"
         to: "tech:subdomain/project-management"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7]
     errors:
       - "tech.not-ready.priority-clash-not-agreed-by-members"
-      - "tech.undecided.priority-clash-agreement-route-not-defined"
       - "tech.declined.outside-work-coordination"
     permission: "tech:permission/work-coordination/record-agreed-priorities"
     callers:
@@ -195,7 +195,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: who agrees, and so who may record the agreement."
+    open_note: "Who agrees is closed (Team Management 1: the members whose work is affected; whole-team consensus only for a dispute), so tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16). Which role records the agreement is a role question, parked (Management domain map open question 13)."
 
   - id: "tech:operation/work-coordination/record-decision-dependencies"
     purpose: "Record, for coordination, the dependencies and hand-offs that a recorded team decision or a binding emergency decision creates across the team's domains."
@@ -239,7 +239,7 @@ operations:
     open_note: "Contract open question 3: whether a binding emergency decision may override priorities the team agreed."
 
 open_questions:
-  - "No operation follows up an unmet dependency: what follows is not recorded (contract open question 2)."
+  - "No operation of this capability replans after an unmet dependency: record-dependency-met passes it to Team work planning, which replans (Team Management 14; contract guarantee 8)."
   - "No operation sends a prompt or agreed priority to another of the team's domains: no context-map row carries it (contract open question 5)."
   - "Where the coordination record is kept, and for how long, is not recorded (contract open question 6)."
   - "Other journeys that use this capability are covered only as far as the contract covers them."

@@ -246,7 +246,16 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "mgmt:event/disclosure-policy/disclosure-policy-in-force"
+    direction: consumes
+    fact: "The disclosure policy in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-existing-investor-relations-disclosure-policy"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/investor-reporting/propose-investor-report"
+
 open_questions:
-  - "No event is defined: the report goes to an external party through an anti-corruption layer; the rows that cross a domain boundary into Existing investor relations are owned by the other side."
+  - "The disclosure policy in force is consumed by propose-investor-report, on its input \"The disclosure policy\" (second confirmation cycle, Q-050, 10 December 2026: the operation is this domain's to name). The report itself goes to an external party through an anti-corruption layer, so no event is emitted."
   - "No context-map row carries a company-level transaction from Strategy to Existing investor relations; nothing about a transaction is reported beyond a recorded vote outcome until that is decided."
   - "The mode's rule puts an approval block on propose-investor-report and issue-investor-report as well as on the approval itself; whether one approval of the report is enough for all three is for the Technical Team's method and the steward."

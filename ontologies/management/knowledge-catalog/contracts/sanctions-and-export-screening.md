@@ -102,7 +102,7 @@ No edge is reported to `bss:capability/trade-compliance-advice` (same stage): no
 - Specification: [`../specifications/sanctions-and-export-screening.feature`](../specifications/sanctions-and-export-screening.feature)
 - Rules: [`../policies/trade-compliance-programme-and-screening-sit-in-compliance.md`](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)
 - Decisions: Management domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"
-- Cross-domain contracts it relies on: [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md) (draft; the screening half of the row only).
+- Cross-domain contracts it relies on: [`compliance-to-sales-customer-contracts-trade-screening`](compliance-to-sales-customer-contracts-trade-screening.md) (draft; on the row Compliance to Sales & customer contracts, Q-032, second confirmation cycle), which replaces the retired [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md).
 
 ## Open questions
 

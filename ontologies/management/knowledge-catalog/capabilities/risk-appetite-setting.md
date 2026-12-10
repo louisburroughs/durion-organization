@@ -14,6 +14,9 @@ sources:
   - mgmt:catalog/capability/board-reporting
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 23)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-009)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
 ---
 
 # Risk appetite setting
@@ -23,6 +26,8 @@ Drafts the corporation's risk appetite from Enterprise risk's input, and drafts 
 ## Where it sits
 
 Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The risk appetite is in the board's reserved set (Strategy & Governance 1): Governance drafts it and the board approves it. [Risk appetite reporting](risk-appetite-reporting.md) stays in Enterprise risk and only reports the risk position against it.
+
+The capability relates to Enterprise risk (`mgmt:subdomain/enterprise-risk`), which gives the input the appetite is drafted from and applies the approved appetite, and does not originate it (open register 2, mgmt2-009). Two context-map rows join the subdomains: Enterprise risk to Governance, "Risk appetite reporting" (row 42), which carries the input and a risk that cannot be brought within the appetite; and Governance to Enterprise risk, which carries the risk appetite Governance set and the board approved, and each revision; Enterprise risk applies it and does not originate it (mgmt2-037).
 
 ## Roles
 
@@ -63,8 +68,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- Per the graph: `mgmt:capability/delegated-limit-setting` and `mgmt:capability/risk-appetite-reporting` `require` it; it `relates_to` `mgmt:capability/board-reporting`.
-- Journey stages: not placed. `mgmt:journey/delegated-limit-setting` stage 2 and `mgmt:journey/enterprise-risk-reporting-cycle` stage 4 ("no capability names the setting of risk appetite") are the candidates (see the notes file).
+- Per the graph: `mgmt:capability/delegated-limit-setting` and `mgmt:capability/risk-appetite-reporting` `require` it; it `relates_to` `mgmt:capability/board-reporting` and `mgmt:subdomain/enterprise-risk` (mgmt2-009).
+- `mgmt:journey/delegated-limit-setting`, stage 2, "Risk and capital input" (mgmt2-038). It is not used in `mgmt:journey/enterprise-risk-reporting-cycle`: stage 4 there reads the approved appetite, received on the row from Governance to Enterprise risk (mgmt2-037). A risk that cannot be brought within the appetite reaches Governance on row 42 as Enterprise risk's report, and the revision is drafted at stage 2 of `delegated-limit-setting` or as a separate act of this capability, not inside stage 4.
 
 ## Specification
 
@@ -77,5 +82,5 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What the risk appetite states, in what form and how often it is reviewed (policy content).
-2. Which stage of `mgmt:journey/delegated-limit-setting` and `mgmt:journey/enterprise-risk-reporting-cycle` uses this capability: the answer names the edges only.
+2. *Settled* (10 December 2026, open register 2, mgmt2-038): stage 2 of `mgmt:journey/delegated-limit-setting` uses this capability; `mgmt:journey/enterprise-risk-reporting-cycle` does not (its stage 4 reads the approved appetite).
 3. Who accepts a residual risk above the appetite.

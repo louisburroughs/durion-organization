@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Sandbox provisioning: capability contract
@@ -76,8 +77,8 @@ Codes marked new are reported in the run notes for `errors.md`.
 | Infrastructure is missing and has to be obtained; no rule says through whom | `tech.undecided.sandbox-infrastructure-sourcing` (new) | Open | Stops and raises the open question (entry, open question 4) |
 | The environment is asked for production use, or for a Product Team's product development | `tech.declined.not-a-tools-development-sandbox` (new) | No sandbox is set up; guarantees 3 and 4 hold | A Product Team uses its own sandboxes; nothing of the Technical Team's runs in production |
 | Data is to be placed in the sandbox when it is set up, and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` (new) | No customer or personal data enters; the sandbox may be set up without the data | Stops and raises the open question (entry, open question 3) |
-| This capability is asked to grant a person access to a sandbox, or to set up a new sandbox for a person being onboarded | Code to be defined (proposed in the survey knock-on notes) | No access is granted and no sandbox is set up for the person (guarantee 5) | Makes the lab-access request to Identity & access management for an existing sandbox |
-| A lab environment is to be shown as ready for a person and Identity & access management has not granted the access | Code to be defined (proposed in the survey knock-on notes) | The lab environment is not shown as ready (precondition 5) | Waits for the grant from Identity & access management |
+| This capability is asked to grant a person access to a sandbox, or to set up a new sandbox for a person being onboarded | `tech.declined.person-sandbox-access-not-granted-here` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | No access is granted and no sandbox is set up for the person (guarantee 5) | Makes the lab-access request to Identity & access management for an existing sandbox |
+| A lab environment is to be shown as ready for a person and Identity & access management has not granted the access | `tech.not-ready.lab-access-not-granted` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | The lab environment is not shown as ready (precondition 5) | Waits for the grant from Identity & access management |
 | A sandbox is asked about and none is known for that need | `tech.not-found.sandbox-not-found` (new) | Nothing changes | States the need, or asks about another sandbox |
 
 When no lab environment is ready, New-hire onboarding raises its own code, `tech.not-ready.lab-environment-not-available` (`tech:catalog/contract/new-hire-onboarding`); this capability does not raise it.
@@ -111,7 +112,7 @@ Outside this journey, and so not reported as edges: Non-production isolation (`t
 ## Open questions
 
 1. How the need for a sandbox reaches the capability (entry, open question 1): precondition 1 names the fact, not the capability that produces it.
-2. Settled (Talent Development other 14): granting a newly placed person access sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. No context-map row yet carries the request and the grant between this subdomain and Identity & access management, and the two error codes the decision needs are not yet defined in `errors.md`.
+2. Settled (Talent Development other 14): granting a newly placed person access sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. No context-map row yet carries the request and the grant between this subdomain and Identity & access management, and the two error codes the decision needs are defined in `errors.md` as draft names (open register 2, tech2-034; kept as draft names by The Board, 10 December 2026, point 17). `tech.undecided.sandbox-access-for-a-person` is no longer raised here and is retired (open register 2, confirmation point 16).
 3. Which data may enter a sandbox (entry, open question 3): no customer or personal data unless Business Support's policy allows it (AI & Agent Engineering 12); what that policy allows is not stated.
 4. Where sandbox infrastructure comes from (entry, open question 4): precondition 3 cannot be traced to a capability.
 5. What a sandbox definition holds and where definitions are kept (entry, open question 5): precondition 2 cannot be traced to a capability.

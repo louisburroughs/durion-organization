@@ -7,9 +7,9 @@
 #          ontologies/management/domain-models/domain-map.md (Team Management; Workplace technology & support; Human Resources)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: who judges that the member can carry their responsibilities and what follows when the
-# member cannot; from when the member takes part in consensus decisions; a TMLU for a Management Team member (not
-# ratified); devices and accounts that are not ready; a C-level member. See Open questions in
-# capabilities/new-member-onboarding.md.
+# member cannot; from when the member takes part in consensus decisions; devices and accounts that are not ready; a
+# C-level member. See Open questions in capabilities/new-member-onboarding.md. A Management Team member's TMLU is
+# agreed in member-tmlu-agreement, not here (Coaching & Advice 13; second confirmation cycle, Q-001).
 Feature: New member onboarding
   Bringing a newly hired Management Team member into the team's own work, decisions and ways of working.
 

@@ -80,15 +80,12 @@ operations:
         required: always
     outputs:
       - fact: "The outcome of the check against obligations: cleared"
-        to: "open"
-        personal_data: false
-      - fact: "The outcome of the check against obligations: cleared"
         to: "mgmt:subdomain/governance"
         personal_data: false
+        note: "An input to the gate's one decision in Disclosure policy, which tells the one who brought the material (steward survey Strategy & Governance 10)."
     preconditions: [1, 2]
     guarantees: [1, 3, 4, 5, 7, 8]
     errors:
-      - "mgmt.undecided.disclosure-gate-two-halves"
       - "mgmt.undecided.compliance-check-without-published-obligations"
       - "mgmt.not-found.compliance-check-not-found"
     permission: "mgmt:permission/outbound-disclosure-compliance-check/approve-clearance"
@@ -103,7 +100,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the material meets the published obligations that apply, and nothing else."
     open: true
-    open_note: "How the two halves of the gate combine, and which of them tells the one who brought the material, are open (contract open question 2); no context-map row carries the outcome to Governance or back to the preparing subdomain (open question 1)."
+    open_note: "The outcome is an input to the gate's one decision in Disclosure policy, and Governance tells the one who brought the material (Strategy & Governance 10; confirmations of 10 December 2026, point 16). No context-map row carries the outcome to Governance yet (contract open question 1)."
 
   - id: "mgmt:operation/outbound-disclosure-compliance-check/decline-clearance"
     purpose: "Return the material for change, or stop it, naming the published obligation the result rests on."
@@ -121,11 +118,9 @@ operations:
         required: always
     outputs:
       - fact: "The outcome of the check against obligations: returned for change or stopped, with the obligation it rests on"
-        to: "open"
-        personal_data: false
-      - fact: "The outcome of the check against obligations: returned for change or stopped, with the obligation it rests on"
         to: "mgmt:subdomain/governance"
         personal_data: false
+        note: "An input to the gate's one decision in Disclosure policy, which tells the one who brought the material (steward survey Strategy & Governance 10)."
     preconditions: [1, 2]
     guarantees: [2, 3, 5, 6]
     errors:
@@ -184,6 +179,6 @@ operations:
 open_questions:
   - "Bringing material to the gate is an input fact, not a command: under this mode a command would carry an approval and read as a second gate on the preparing subdomain."
   - "No context-map row and no cross-domain contract carries material to Compliance or the outcome back, and none links Governance and Compliance for the shared gate, so no event is defined (contract open question 1)."
-  - "How the two halves of the gate become one decision is not recorded; this design gives Compliance's half only and no operation reports the gate as passed (contract open question 2)."
+  - "The gate's one decision is given in Disclosure policy with this check's outcome as an input, and Governance tells the submitter (steward survey Strategy & Governance 10; contract guarantee 4): no operation here reports the gate as passed or tells the submitter."
   - "mgmt.undecided.material-left-without-passing-gate is in the contract and on no operation: nothing here detects material that has already left."
   - "Material that cannot wait (the emergency journeys use this capability) has no rule; no faster path is designed."

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Certification and external audits: capability contract
@@ -43,7 +44,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 | --- | --- | --- | --- |
 | The audit handed over, with the reviewed evidence | That an audit and its evidence went to the certification body | Standards & certification bodies (external party, through an anti-corruption layer) | Open, as for the evidence |
 | The certification status | Which certifications stand as gained or kept, on the body's outcome | Standards (held). Open: who else receives it | no |
-| The findings, for follow-up | What the certification body found to correct, and a refusal or a loss of a certification, as shortfalls | Compliance, for control remediation follow-up and a retest (Shared Operations 3; Risk & Compliance 9). Open: no context-map row carries it yet (entry, open question 4) | Open, as for the evidence |
+| The findings, for follow-up | What the certification body found to correct, and a refusal or a loss of a certification, as shortfalls | Compliance, for control remediation follow-up and a retest, on the context-map row "Certification findings, refusal or loss, as shortfalls" (Shared Operations 3; Risk & Compliance 9) | Open, as for the evidence |
 
 ## Preconditions
 
@@ -76,8 +77,6 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | The status of a certification is asked for and none is recorded | `mgmt.not-found.certification-not-found` | Nothing is returned; the absence is not a finding that Durion holds no such certification elsewhere | Checks which certification is meant |
 | A certification's requirement is to bind a team without being approved as a standard | `mgmt.not-permitted.certification-requirement-binds-no-team` | The requirement binds no team (guarantee 4) | Takes the requirement through the standards path (the Technical Team proposes, Standards approves) |
 | The certification body does not take the audit, is late, or gives no outcome | `mgmt.provider-unavailable.certification-body-not-delivering` | The certification keeps the status it had; nothing is recorded as the body's outcome | Asks the body again; what follows is open (entry, open question 9) |
-| It must be known whether a test belongs to the outside financial audit, a certification audit or control testing | `mgmt.undecided.audit-and-control-testing-split-not-defined` (existing) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
-| The findings are to reach Compliance for follow-up and no agreed link carries them | `mgmt.undecided.audit-shortfall-link-not-agreed` (existing) | The findings stay recorded in Standards; nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
 | The engagement may need a signature, and who signs is not recorded | `mgmt.undecided.purchase-contract-and-signature` (existing) | Open; the delegated signature limits are not defined | Stops and raises the open question (entry, open question 5) |
 | Records from Business Support, or readiness results from Compliance, are needed as evidence and no agreed link carries them | `mgmt.undecided.certification-evidence-link-not-agreed` | Nothing is asked for on an assumed link | Stops and raises the open question (entry, open question 6) |
 
@@ -94,7 +93,7 @@ Edges to other capabilities of `mgmt:journey/control-testing-cycle` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Certification and external audits | precedes | Control remediation follow-up (`mgmt:capability/control-remediation-follow-up`) | Order of the journey (stage 3, then stage 4); the findings go to Compliance (Shared Operations 3). Not `requires` until a context-map row carries them (`mgmt.undecided.audit-shortfall-link-not-agreed`) |
+| Certification and external audits | precedes | Control remediation follow-up (`mgmt:capability/control-remediation-follow-up`) | Order of the journey (stage 3, then stage 4); the findings go to Compliance on the context-map row from Standards (Shared Operations 3; Risk & Compliance 9). Kept `precedes`: no decision names a change of edge type |
 
 In `mgmt:journey/certification-and-external-audit`, the edge from this capability to Standards exception and non-conformance handling is proposed for removal: findings go to Compliance, not to Standards (Shared Operations 3).
 
@@ -106,14 +105,14 @@ Control testing and Outside auditor arrangement are in the same stage. Whether a
 - Specification: [`../specifications/certification-and-external-audits.feature`](../specifications/certification-and-external-audits.feature)
 - Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md), [`../policies/outside-audit-arranged-in-governance.md`](../policies/outside-audit-arranged-in-governance.md)
 - Decisions: Management domain map, Standards row ("Only approved standards bind teams"); Decisions from review, "How is a capability's degree of automation recorded?".
-- Cross-domain contracts it relies on: none. The certification bodies are an external party, not a domain; no context-map row carries records from Business Support or findings to Compliance.
+- Cross-domain contracts it relies on: none (Compliance is in the same team; the findings cross on the Management context-map row from Standards to Compliance). The certification bodies are an external party, not a domain; no context-map row carries records from Business Support.
 
 ## Open questions
 
 1. Decided (Risk & Compliance 9): the Management Team decides which certification to seek, on Standards' proposal. The codes `mgmt.undecided.certification-decision-owner` and `mgmt.undecided.certification-body-contact-point` are no longer used here.
 2. Decided (Risk & Compliance 9): Standards deals with the certification body; Compliance is not the single point of contact.
-3. How a certification audit, the outside audit and control testing divide one cycle (entry, open question 3). Needs agreement from `mgmt-risk-compliance` and `mgmt-strategy-governance`.
-4. The row that carries findings to Compliance (they go there: Shared Operations 3), and how records reach Standards from Business Support (entry, open questions 4 and 6). Needs agreement from `mgmt-risk-compliance` and `bss-data-management-security` (Records management & retention).
+3. Decided (Risk & Compliance 9): certification stays in its own journey in Standards, which deals with the certification body; control testing is Compliance's, and the outside audit of the books is arranged in Governance (`mgmt:catalog/policy/outside-audit-arranged-in-governance`). `mgmt.undecided.audit-and-control-testing-split-not-defined` is no longer used here (confirm-apply, point 16, 10 December 2026). Whether Compliance's control testing still needs the code for its own split with the outside audit is for `mgmt-risk-compliance`.
+4. Decided (Risk & Compliance 9; Shared Operations 3): findings, a refusal or a loss reach Compliance as shortfalls on the context-map row from Standards to Compliance; `mgmt.undecided.audit-shortfall-link-not-agreed` is no longer used here (confirm-apply, point 16). Still open: how records reach Standards from Business Support (entry, open question 6). Needs agreement from `bss-data-management-security` (Records management & retention).
 5. Who signs the engagement; the body is bought in Procurement (Shared Operations 7; entry, open question 5).
 6. Whether the link with the certification bodies should have a contract of its own: the template allows an external party as one end of a cross-domain contract, and the standing brief covers hand-overs to another domain only.
 7. What a certification standard requires of its audits, and which certifications Durion seeks: no source in the RAG.

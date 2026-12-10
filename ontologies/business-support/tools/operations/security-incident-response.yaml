@@ -194,6 +194,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
     counterpart: "pt:subdomain/sre"
     operation: "bss:operation/security-incident-response/record-containment-and-recovery"
+  - id: "pt:event/incident-response/suspected-security-incident-reported"
+    direction: consumes
+    fact: "The report of a suspected security incident, and the product's incident facts"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "pt:subdomain/sre"
+    operation: "bss:operation/security-incident-response/record-security-incident"
 
 open_questions:
   - "No operation refers an incident to the Management Team: that sits in Security incident escalation, whose criteria are not set."

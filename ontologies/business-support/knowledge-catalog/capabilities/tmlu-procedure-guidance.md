@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11), ontologies/business-support/domain-models/decisions-steward-survey.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-002)]
 ---
 
 # TMLU procedure guidance
@@ -50,7 +50,7 @@ One of three things has happened:
 - The guidance is asked to keep or supply a TMLU: not permitted (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
 - The team does not ask: it applies the procedures itself. Guidance is never a condition of a TMLU.
 - The question comes from the Business Support Team itself: it proceeds (steward survey, Coaching & Advice 6).
-- The question comes from the Technical Team or the Management Team: open (open question 5). The first is the case of the journey this entry was written for.
+- The question comes from the Technical Team or the Management Team: it proceeds as for a Product Team, on the row from TMLU facilitation to each team's Responsibilities & TMLUs (decisions row bss-065): advice only, no approval. The first is the case of the journey this entry was written for.
 
 ## Rules it depends on
 
@@ -70,7 +70,7 @@ One of three things has happened:
 - `mgmt:journey/mgmt-member-tmlu`, stage 1
 - `pt:journey/tmlu-agreement`, stage 2
 
-This entry, its specification and its contract were written for the first of these. The scenarios speak of "a team"; the sources settle the service for a Product Team only (open question 5). The roll-out of a changed procedure is not covered (open question 7).
+This entry, its specification and its contract were written for the first of these. The scenarios speak of "a team"; the service is settled for every team (decisions row bss-065; Coaching & Advice 6; open question 5, closed). The roll-out of a changed procedure is not covered (open question 7).
 
 ## Specification
 
@@ -86,8 +86,8 @@ This entry, its specification and its contract were written for the first of the
 2. How a team's question arrives: through Service catalog & service levels, like coaching, or directly. No row says.
 3. How a question the procedures do not answer reaches Governance, and how the answer comes back. The only row is "TMLU procedures | Into Business Support" (Business Support map) / "Out to the team" (Management map); nothing flows the other way.
 4. What makes a case "unusual". The graph's mode reason is the only source. Who says so is decided: an uncertain case passes to a person in the TMLU facilitator role with no stop (steward survey, Coaching & Advice 7).
-5. Other teams. The context map carries TMLU facilitation to Product Teams only; no row carries it to the Technical Team or the Management Team. The Business Support Team's own case proceeds, with help from a Coaching & Advice member not party to the matter or an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13); whether TMLU facilitation serves them is not decided.
+5. Closed (decisions row bss-065; open register 2, bss2-008): the context-map rows carry TMLU facilitation, procedure guidance among it, to the Technical Team's and the Management Team's Responsibilities & TMLUs, advice only and no approval. The Business Support Team's own case proceeds, with help from a Coaching & Advice member not party to the matter or an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13).
 6. Whether an explanation is kept, where and for how long, and whether a team's question (which may describe a named member's case) is personal data held in TMLU facilitation. The retention schedule reaches it; no period is recorded.
 7. A change to the procedures: how it reaches TMLU facilitation, and what happens to explanations already given and to TMLUs under negotiation (`bss:journey/tmlu-procedure-change-rollout`).
-8. Partly closed: a person in the TMLU facilitator role approves each explanation before it reaches the team, so the mode is AI-led and human-approved (steward survey, Coaching & Advice 7; Technical Team steward survey, Team Management 11). The graph still has AI-autonomous, and the tool design follows the graph until it is changed. No law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
+8. Partly closed: a person in the TMLU facilitator role approves each explanation before it reaches the team, so the mode is AI-led and human-approved (steward survey, Coaching & Advice 7; Technical Team steward survey, Team Management 11). The graph now has AI-led and human-approved, with AI-assisted as a secondary mode; the tool design approves each explanation before effect and gives the facilitator's help with an unusual case in the secondary mode (`issue-facilitator-help`, open register 2, bss2-002). No law on AI use in employment matters is in the RAG (US federal and the states involved, which are not listed; Canada). The operating model (a working draft) says "AI must not make consequential personnel decisions"; an explanation decides nothing, and no recorded decision draws the line.
 9. Whether the TMLU procedures have any effect in employment law (US: Delaware for the entity, federal law and the states where members work, which are not listed; Canada by province). No legal source is in the RAG.

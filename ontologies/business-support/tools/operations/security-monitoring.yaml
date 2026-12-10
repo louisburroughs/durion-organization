@@ -29,13 +29,13 @@ operations:
       Security incident responder reviews the triage outcomes afterwards.
     when_not_to_use: >-
       It does not decide that an event is a security incident or how severe it is, and declares
-      nothing. Do not take events from a source no row carries.
+      nothing. Do not take events that are not among the agreed security events.
     inputs:
       - fact: "Security events"
         from: "open"
         personal_data: true
         required: always
-        note: "Decided (Data Management & Security 1): each holder's observability forwards agreed security events from products, corporate systems and AI agent activity; which events, and the rows that carry them, are open (contract open question 1). They may tie activity to a person's account."
+        note: "Decided (Data Management & Security 1): each holder's observability forwards agreed security events from products, corporate systems and AI agent activity, on the rows drawn from each Product Team's SRE and from Workplace technology & support; which events are agreed is open (contract open question 1). They may tie activity to a person's account."
       - fact: "The published security policies"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
@@ -56,7 +56,6 @@ operations:
     guarantees: [1, 2, 4, 5]
     errors:
       - "bss.undecided.security-incident-classification"
-      - "bss.undecided.security-monitoring-scope"
       - "bss.undecided.personal-data-in-security-monitoring"
     permission: "bss:permission/security-monitoring/record-security-alert"
     callers:

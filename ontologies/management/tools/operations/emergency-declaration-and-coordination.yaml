@@ -1,7 +1,8 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/emergency-declaration-and-coordination.
 # Scope: recording the declaration of an emergency on a referral, or the decision not to declare,
-# recording binding decisions, and giving notice of a loss that may be insured
+# recording binding decisions, closing the emergency and recording the later review of its binding
+# decisions (open register 2, mgmt2-042), and giving notice of a loss that may be insured
 # (journey mgmt:journey/insurance-claim, stage 1).
 id: "mgmt:tools/operations/emergency-declaration-and-coordination"
 status: draft
@@ -195,7 +196,7 @@ operations:
       risk. The teams are told the matter is back with them.
     when_not_to_use: >-
       Never called by an AI agent, and never for an emergency that is not declared and recorded.
-      It does not review the decisions: where that review sits is open.
+      It does not review the decisions: that is record-binding-decision-review, afterwards.
     inputs:
       - fact: "The declared emergency"
         from: "mgmt:subdomain/enterprise-risk"
@@ -222,7 +223,48 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 1. How the closure reaches Brand & corporate communications is carried by the declared-emergencies cross-domain contract (open register, mgmt-047); where the review afterwards sits is open."
+    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 1. How the closure reaches Brand & corporate communications is carried by the declared-emergencies cross-domain contract (open register, mgmt-047). The review afterwards sits here too, in record-binding-decision-review (open register 2, mgmt2-042)."
+
+  - id: "mgmt:operation/emergency-declaration-and-coordination/record-binding-decision-review"
+    purpose: "Record the later review of the binding decisions taken during a closed emergency, and send its result to Governance for the board."
+    kind: command
+    when_to_use: >-
+      Use it after record-emergency-closure, at stage 7 of mgmt:journey/cross-team-emergency, when a
+      person has reviewed the binding decisions recorded with the emergency. The result goes to
+      Governance over the row Enterprise risk to Governance (row 42), and reaches the board through
+      mgmt:capability/board-reporting; lessons feed the continuity plan and the risk register.
+    when_not_to_use: >-
+      Never before the emergency is closed, and never by an AI agent. It is not a second decision:
+      it changes no binding decision, which stopped binding at closure, and it approves nothing for
+      the board.
+    inputs:
+      - fact: "The record of binding decisions"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+        required: always
+      - fact: "The closure of the emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The review of the binding decisions"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+        note: "Over row 42, for the board through mgmt:capability/board-reporting (open register 2, mgmt2-042)."
+    preconditions: [3]
+    guarantees: [1, 12]
+    errors:
+      - "mgmt.not-found.declared-emergency-not-found"
+      - "mgmt.not-ready.emergency-not-closed"
+      - "mgmt.not-permitted.emergency-decision-only-by-a-person"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/record-binding-decision-review"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second open register (mgmt2-042). Who reviews is a role question (parked); the capability's accountable role stands in as caller until it is answered."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/hand-over-emergency-loss-notice"
     purpose: "Give the Enterprise risk officer notice of a loss or incident from a declared emergency that may be covered by insurance."
@@ -321,9 +363,30 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"
     counterpart: "tech:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "pt:event/emergency-referral-and-response/emergency-referred"
+    direction: consumes
+    fact: "That a Product Team has a situation that crosses teams or cannot wait for consensus, and what is known of it"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "bss:event/security-incident-escalation/emergency-referral"
+    direction: consumes
+    fact: "That a security incident crosses teams or cannot wait for consensus, and what is known of it"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "tech:event/emergency-referral-and-response/emergency-referral"
+    direction: consumes
+    fact: "An emergency referral from the Technical Team, for an incident in its own tooling"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
 
 open_questions:
   - "The capability is human-only, so every operation, the query included, allows no AI agent. The graph's secondary mode (AI-assisted: coordination support and record-keeping) has no operation until its limits are set (entry, open question 7)."
-  - "Closing in Enterprise risk, with the binding decisions stopping and marked for review afterwards, was decided on 7 December 2026 (contract guarantee 9). `record-emergency-closure` and `record-joined-referral` were added on 9 December 2026 (open register, mgmt-041); their permissions are assembled by `generate_tools.py`."
-  - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them, and the referring teams' tool designs do not yet consume any emitted fact."
+  - "Closing in Enterprise risk, with the binding decisions stopping and marked for review afterwards, was decided on 7 December 2026 (contract guarantee 9). `record-emergency-closure` and `record-joined-referral` were added on 9 December 2026 (open register, mgmt-041), and `record-binding-decision-review` on 10 December 2026 (open register 2, mgmt2-042); their permissions are assembled by `generate_tools.py`."
+  - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them. The referrals of the Product Team, Security operations & incident response (Business Support) and the Technical Team are consumed here, as the emergency referral input of record-emergency-declaration (and of decline-emergency-referral and record-joined-referral; steward survey Risk & Compliance 2; confirmations of 10 December 2026, point 23). The four declaration events wait for a consuming operation in Brand & corporate communications (`emergency-communications-coordination`), the Product Team's and the Technical Team's `emergency-referral-and-response`, and Business Support's security incident handling: those are the other domains' to add."
   - "The notice of a loss stays inside Enterprise risk; no cross-domain contract or event is needed."

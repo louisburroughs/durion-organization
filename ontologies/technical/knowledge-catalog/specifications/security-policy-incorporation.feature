@@ -9,7 +9,9 @@
 #          bss:catalog/policy/security-policies-published-once-for-every-team,
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, owner)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team
-# Not covered, because undecided: the permission-mapping check at stage 3 of tech:journey/mcp-generator-release;
+# Not covered, because it sits elsewhere: the permission-mapping check of a generator version, in MCP tool
+# generation (AI & Agent Engineering 3; Q-119, 10 December 2026: this capability leaves stage 3 of
+# tech:journey/mcp-generator-release). Not covered, because undecided:
 # how privacy requirements reach Technical standards; what happens when an incorporated policy is revised or
 # retired; whether a security standard binds before it is incorporated. See Open questions in
 # capabilities/security-policy-incorporation.md.

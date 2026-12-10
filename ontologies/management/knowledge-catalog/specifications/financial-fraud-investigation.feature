@@ -9,10 +9,12 @@
 #          ontologies/management/knowledge-graph/graph.yaml (capability description, edges and candidate mode)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
-# Not covered, because undecided: how an investigation involving an employee joins HR's investigation; how
-# findings cross to Employment & separation, Disputes & claims and Enterprise risk; how records are
-# preserved; when a finding becomes a claim; reporting to an authority.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9),
+#       ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 20),
+#       ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-026)
+# Not covered, because undecided: whether Human Resources also investigates the same facts on the main route;
+# how records are preserved on the main route;
+# when a finding becomes a claim; reporting to an authority.
 # See Open questions in capabilities/financial-fraud-investigation.md.
 Feature: Financial fraud investigation
 
@@ -52,6 +54,14 @@ Feature: Financial fraud investigation
     Given an investigation's findings concern the conduct of an employee
     When the findings are reported
     Then no outcome about the employee is decided in the investigation
+    And the findings go to Employment & separation, which decides any conduct outcome
+
+  Scenario: Enterprise risk receives only the loss and the risk entry
+    Given an investigation has established its findings
+    And they implicate nobody in Accounting & financial reporting
+    When they are reported to Enterprise risk
+    Then Enterprise risk receives the loss and the risk entry
+    And nothing else of the findings goes to Enterprise risk
 
   Scenario: The investigation neither changes the controls nor books the loss
     Given an investigation has established the facts and the loss

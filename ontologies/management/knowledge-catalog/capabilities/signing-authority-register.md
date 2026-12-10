@@ -15,6 +15,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Signing authority register
@@ -57,6 +59,8 @@ Settled by a recorded decision:
 - A change to the signatories or to the bank mandate is in the board's reserved set: the board approves it (Strategy & Governance 1).
 - A person with authority leaves: the authority is removed at once, on the signal, without waiting for an approval (Strategy & Governance 8).
 - Who signs within the delegated signature limit: decided on 9 December 2026 (conflict 10, answered by The Board): a Contract support role (Business Support) named on Governance's list of delegated signatories. Business Support's Signature routing makes the one limit check and routes; it never approves. Nobody signs above the limit: that goes to Governance. Sales receives the signed result and does not sign under this rule. Governance's list names the role; whether a signing capability exists for it is Governance's call and none is added here.
+- When the listed signatory cannot sign (open register 2, bss2-026; a *Proposal* of `bss-legal` and `mgmt-strategy-governance` carried in the final answer): if the person on the list is unavailable, Contract support passes the contract to another holder of the Contract support signing role on this list; if a listed signer declines on the merits, or no listed holder can sign, the contract returns to the requesting team with the reason. It never comes to Governance as above the limit on that ground. Who is on the list is this register's, and a role question.
+- The record of a within-limit signing (who signed, when, under which entry of this register and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing`, not in Governance (open register 2, bss2-027).
 
 Not settled; each is an open question:
 

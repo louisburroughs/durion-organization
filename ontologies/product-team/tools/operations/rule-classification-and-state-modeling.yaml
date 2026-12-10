@@ -177,13 +177,13 @@ operations:
         required: always
     outputs:
       - fact: "A technical choice set apart"
-        to: "open"
+        to: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
+        note: "To Model decision record (pt:capability/model-decision-record), inside the Product Ontology domain; it reaches Product engineering's ADR set on the row 'Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways' (second confirmation cycle, 10 December 2026, Q-057)."
     preconditions: [1]
-    guarantees: [4]
+    guarantees: [4, 7]
     errors:
       - "pt.not-found.rule-draft-not-found"
-      - "pt.undecided.technical-choice-destination"
     permission: "pt:permission/rule-classification-and-state-modeling/record-technical-choice"
     callers:
       roles:
@@ -196,8 +196,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "That the rule is a technical choice, not business meaning."
-    open: true
-    open_note: "Decided 7 December 2026 (Product Ontology 3): technical choices go to Product engineering's ADR set. Still open: by which row they reach Product engineering (contract open question 4)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 3): technical choices go to Product engineering's ADR set. Decided 10 December 2026 (second confirmation cycle, Q-057): they pass inside the domain to Model decision record and reach Product engineering on the existing Domain Decision Record and ADR row; pt.undecided.technical-choice-destination is retired with no replacement."
 
   - id: "pt:operation/rule-classification-and-state-modeling/list-rules-needing-evidence"
     purpose: "List the rules classified as external constraints or invariants that no held source supports."
@@ -266,9 +266,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/rule-proposal-for-stewards/rule-proposal-method-approved"
+    direction: consumes
+    fact: "That an approved version of the rule-proposal method is available to Product Teams"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "pt:operation/rule-classification-and-state-modeling/propose-rule-classification"
 
 open_questions:
-  - "No event: drafts pass to Meaning approval inside Catalog stewardship & change control, and no context-map row carries technical choices to Product engineering (contract, Links)."
+  - "No event is emitted: drafts pass to Meaning approval inside Catalog stewardship & change control, and technical choices pass inside the domain to Model decision record, which links them to Product engineering's ADR set on the existing row (second confirmation cycle, Q-057)."
+  - "The rule-proposal method is consumed on the row 'domain agent methods', which lands in Knowledge acquisition & practitioner research; the receiving subdomain stays there and no row to Catalog stewardship & change control is added (second confirmation cycle, 10 December 2026, Q-055). Taking a method version stays the team's choice and is never a precondition of propose-rule-classification."
   - "Decided 7 December 2026 (Product Ontology 3): decisions behind business rules are recorded by Model decision record as Domain Decision Records; no operation here hands them over yet."
   - "The personal-data flags (none) assume rules found name no person; not reviewed by Data Management & Security."

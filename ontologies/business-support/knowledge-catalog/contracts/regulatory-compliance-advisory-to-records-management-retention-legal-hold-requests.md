@@ -26,6 +26,8 @@ sources:
   - bss:catalog/contract/legal-hold-requests
   - bss:catalog/contract/legal-hold-handling
   - ontologies/business-support/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13; open register bss-048)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Legal hold requests (Legal domain): cross-domain contract
@@ -76,7 +78,7 @@ Kind of interface: an agreed message between two domains of one team.
 | Legal hold request | Business Support | What crosses on this link |
 | Matter | Business Support | The dispute, claim, inquiry or audit the hold serves; for this link, a matter the Legal domain advises on |
 | Scope of a hold | Business Support | Set in Records management & retention from the request; the request says what the hold must cover |
-| Lifting of a hold | Business Support | The glossary records that who may ask for it is not defined beyond the Legal domain |
+| Lifting of a hold | Business Support | Only the requester that placed a hold may ask to lift it (Data Management & Security 13); the glossary may still say it is not defined beyond the Legal domain (for the steward) |
 
 ## Error behaviour
 
@@ -85,7 +87,7 @@ Kind of interface: an agreed message between two domains of one team.
 | A request reaches Records management & retention without the Legal hold requester's approval | `bss.not-permitted.hold-request-without-requester-approval` | It is not received as a legal hold request; the Legal domain puts it before the Legal hold requester |
 | A hold is asked for by someone the policy does not recognise | `bss.not-permitted.legal-hold-requester-not-recognised` | As the legal hold handling contract says: the need goes to Legal, Disputes & claims or Compliance |
 | Lifting is asked for a hold that is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed; the Legal domain checks which hold is meant |
-| The Legal domain asks to lift a hold Disputes & claims or Compliance requested | `bss.undecided.lifting-hold-placed-by-another-requester` | Both sides stop and raise the open question |
+| The Legal domain asks to lift a hold Disputes & claims or Compliance requested | `bss.not-permitted.lifting-hold-placed-by-another-requester` (replaces `bss.undecided.lifting-hold-placed-by-another-requester`; Data Management & Security 13, open register bss-048) | Records management & retention changes nothing; the Legal domain leaves the lifting to the requester that placed the hold |
 
 ## Links
 
@@ -97,7 +99,7 @@ Kind of interface: an agreed message between two domains of one team.
 ## Open questions
 
 1. What a legal hold request must contain, including what it may record about a person ([policy](../policies/who-may-request-a-legal-hold.md), open question 3).
-2. Whether the row "Legal hold requests" also carries the request to lift a hold. The graph's capability description says the Legal domain asks for its holds "to be lifted when the matter ends"; the row's wording names requests only.
+2. *Closed:* the row now reads "Legal hold requests, and requests to lift a hold (by the requester that placed it)" (Business Support context map, section 1; Data Management & Security 13; open register bss-048, one `triggers` edge covers placing and lifting).
 3. Whether anything comes back on this link: that the hold was placed, set narrower or wider than asked, or lifted.
 4. Whether Contract support or Intellectual property support may use this link: the decision names the Legal domain, the row names Regulatory & compliance advisory (policy, open question 2).
 5. What the law requires to be preserved, in the US (federal and the states involved) and in Canada: no source in the RAG.

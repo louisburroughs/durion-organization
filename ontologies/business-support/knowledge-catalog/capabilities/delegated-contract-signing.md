@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/delegated-contract-signing]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, bss:catalog/capability/signature-routing, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)", ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 27)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, bss:catalog/capability/signature-routing, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)", ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 27), "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)", "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)", "ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-028)", bss:catalog/contract/contract-support-to-sales-customer-contracts-signed-contract-within-limit]
 ---
 
 # Delegated contract signing
@@ -34,7 +34,7 @@ Candidate: **human-only**, **in-house**. Signing binds the corporation, so a per
 
 ## Ends when
 
-The contract has been signed under the delegated authority by a person on Governance's list, and Sales & customer contracts (or the team that asked) has received the signed result.
+The contract has been signed under the delegated authority by a person on Governance's list, the record of the signing is kept here, and Sales & customer contracts (or the team that asked) has received the signed result. Or: the contract has been returned to the team that asked with the reason, because a listed signer declined it on the merits or no listed holder could sign (open register 2, bss2-026).
 
 ## Exceptions
 
@@ -44,12 +44,13 @@ Settled by a recorded source:
 - **Only a person on Governance's list signs.** Nobody who is not on the list signs for the corporation (Legal 1; policy `contract-signature-by-delegated-authority-or-the-management-team`).
 - **A sale's terminations and assignments do not come here.** They go straight to Management Team signature (Legal 1).
 - **The check is not repeated.** This capability reads the result of Signature routing and never makes the check itself.
+- **A listed signer who cannot sign.** If the person on Governance's list cannot sign because they are unavailable, the contract passes to another holder of the Contract support signing role on the list (open register 2, bss2-026, 10 December 2026).
+- **A listed signer who declines.** If a listed signer declines on the merits, or no listed holder can sign, the contract returns to the requesting team with the reason (`bss.declined.within-limit-signature-declined`); the team may revise it and ask again. It never goes to Governance as above the limit: only the check sends a contract there (bss2-026; conflict 10).
+- **Where the record is kept.** The record of a within-limit signing (who signed, when, under which entry of `mgmt:capability/signing-authority-register` and which limit) is kept here, in Contract support. The signed contract itself goes to the team; for a customer contract, Sales & customer contracts' register keeps the contract and the fact that it was signed and under which authority. Not in `mgmt:capability/corporate-records-keeping`, which holds the corporation's own records. How long the record is kept is set by Records management & retention (bss2-027, 10 December 2026).
 
 Not settled; each is an open question:
 
-- Which role is the signer (bss-014, parked).
-- What a person does when the person on the list does not sign (no source says whether the contract returns to the team or is re-routed).
-- Whether the signed contract is kept here or only in the register of signed contracts (the Product Team keeps the register of signed customer contracts).
+- Which role is the signer, and who is on the list (bss-014 and open register 2 bss2-025, parked; Governance's register).
 
 ## Rules it depends on
 
@@ -58,7 +59,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/contract-request-to-signature`, stage 7 (proposed: the within-limit signing; the graph change is listed in `apply/bss-legal.md`)
+- `bss:journey/contract-request-to-signature`, stage 7 (the within-limit signing)
 
 ## Specification
 
@@ -66,7 +67,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/delegated-contract-signing.md`](../contracts/delegated-contract-signing.md) (draft).
+[`../contracts/delegated-contract-signing.md`](../contracts/delegated-contract-signing.md) (draft). Cross-domain: [`../contracts/contract-support-to-sales-customer-contracts-signed-contract-within-limit.md`](../contracts/contract-support-to-sales-customer-contracts-signed-contract-within-limit.md) (draft), the signed result to Sales & customer contracts.
 
 ## Evidence
 
@@ -74,7 +75,7 @@ The RAG holds no source on what makes a signature bind the corporation (Delaware
 
 ## Open questions
 
-1. Which role signs (bss-014, parked until roles are agreed).
-2. What happens if the person on the list does not sign.
-3. Where the signed contract is kept besides the register held by the team that asked.
+1. Which role signs (bss-014 and bss2-025, parked until roles are agreed).
+2. *Closed by bss2-026 (10 December 2026):* an unavailable signer's contract passes to another holder on the list; a decline on the merits, or no holder able to sign, returns it to the team with the reason; never to Governance as above the limit.
+3. *Closed by bss2-027 (10 December 2026):* the record of the signing is kept here; the signed contract goes to the team (Sales & customer contracts' register for a customer contract). The retention period is Records management & retention's to set.
 4. The delegated signature limit has no value (see Signature routing, open question 3), so the step cannot be carried out today.

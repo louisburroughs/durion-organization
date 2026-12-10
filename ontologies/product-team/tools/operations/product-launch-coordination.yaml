@@ -91,7 +91,6 @@ operations:
     guarantees: [2]
     errors:
       - "pt.not-found.launch-not-found"
-      - "pt.undecided.launch-handover-not-agreed"
     permission: "pt:permission/product-launch-coordination/request-launch-readiness"
     callers:
       roles:
@@ -99,7 +98,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: no context-map row between Marketing and Customer support or Customer onboarding & education."
+    open_note: "Settled: the requests travel on the rows 'Marketing / Customer support' and 'Marketing / Customer onboarding & education' (Go-to-Market 10; contract open question 4). Still open: no row carries what the release changes from DevOps to Marketing."
 
   - id: "pt:operation/product-launch-coordination/check-launch-readiness"
     purpose: "Check, area by area, whether the launch is ready: positioning, material, plans, and the readiness each area has confirmed."
@@ -136,11 +135,16 @@ operations:
         personal_data: false
         required: always
         note: ""
-      - fact: "Support and education readiness"
-        from: "open"
+      - fact: "Support readiness"
+        from: "pt:subdomain/customer-support"
         personal_data: false
         required: always
-        note: "Confirmed by Customer Experience; no context-map row carries it (contract open question 4)."
+        note: "The area's explicit confirmation, the result of release education readiness (Customer Experience 10), on the row 'Marketing / Customer support' (Go-to-Market 10)."
+      - fact: "Education readiness"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: "The area's explicit confirmation, the result of release education readiness (Customer Experience 10), on the row 'Marketing / Customer onboarding & education' (Go-to-Market 10)."
     outputs:
       - fact: "The launch readiness"
         to: "pt:role/product-marketer"
@@ -162,8 +166,8 @@ operations:
         - "pt:role/education-content-author"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10); sales readiness is given by `pt:capability/sales-readiness-confirmation`, and the billing setup is a condition of it for a launch that sells (open register pt-109). Still open, contract open question 4: how support and education readiness reach Marketing."
+    open: false
+    open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10); sales readiness is given by `pt:capability/sales-readiness-confirmation`, and the billing setup is a condition of it for a launch that sells (open register pt-109); support and education readiness come back on the rows from Customer support and Customer onboarding & education (contract open question 4, settled in part)."
 
   - id: "pt:operation/product-launch-coordination/record-launch-decision"
     purpose: "Record the team's consensus that the launch goes, waits, or goes without an area that is not ready."
@@ -282,6 +286,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement, Customer support or Customer onboarding & education (contract open question 4)."
+  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement (contract open question 4); the readiness rows with Customer support and Customer onboarding & education exist but have no cross-domain contract yet."
   - "The launch decision is the team's by consensus (Go-to-Market 10); record-launch-decision names the Product marketer as the caller who records it, as the accountable role."
   - "The Support specialist and the Education content author are given check-launch-readiness from journey stage 4, not from a graph edge to this capability."

@@ -25,6 +25,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-007)
 ---
 
 # Contract signature routing: capability contract
@@ -39,7 +42,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | The customer's trade-screening result | Clear, pending or blocked, as recorded by Customer screening referral | Sales & customer contracts (Customer screening referral) | yes where the customer is a person | always |
 | The result of the one delegated-limit check | Within or above the published limit, as returned by `bss:capability/signature-routing` (conflict 10) | Business Support Team (Signature routing; the limit is published by the service catalog and set by Governance). Open: no value is defined | no | always |
 | The measure of the contract against the limit | What about the contract is compared with the limit | Open (entry, open question 1) | no | always |
-| The result of the signature | Signed, and by whose signature; or returned with reasons | A Contract support role on Governance's list of delegated signatories, for a contract within the limit (conflict 10); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
+| The result of the signature | Signed, and by whose signature and under which authority; or returned with reasons | A Contract support role on Governance's list of delegated signatories, for a contract within the limit (conflict 10; `bss:capability/delegated-contract-signing`, which keeps the signature record itself, open register 2 bss2-027); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
 
 ## Outputs
 
@@ -65,6 +68,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 4. Routing signs nothing: a contract is signed only by a person with the authority to sign, and until then neither Durion nor the customer is bound ("Routing signs nothing").
 5. The Account executive knows the result of an above-limit request, and a contract returned with reasons is never treated as signed ("The team learns the result of an above-limit signature request").
 6. No contract is signed, within or above the limit, while the customer's trade-screening result is pending or missing; a blocked result closes the opportunity and nothing is signed ("No contract is signed while the trade-screening result is not clear").
+7. A contract within the limit stays within delegated authority (open register 2 bss2-026; conflict 10): if the listed signer cannot sign, Business Support passes it to another holder of the Contract support signing role on Governance's list; if a listed signer declines on the merits, or no listed holder can sign, it returns to the team with the reason, and the team may revise it and ask again. It is never sent to Governance as above the limit. The signature record (who signed, when, under which entry of `mgmt:capability/signing-authority-register` and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing`; the team receives the signed contract and records it, with the fact that it was signed and under which authority, in `pt:capability/customer-contract-register` (open register 2 bss2-027).
 
 ## Error behaviour
 
@@ -80,6 +84,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | Routing is asked to sign, or a routed contract is to be treated as signed with no person's signature | `pt.not-permitted.routing-signs-nothing` | Nobody is bound (guarantee 4) | Waits for the signature of a person with the authority |
 | A contract is to be signed or sent to Governance and the customer's trade-screening result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed or sent (guarantee 6) | Waits for Compliance's result |
 | A contract is to be signed and Compliance's result for the customer is blocked | `pt.declined.prospect-blocked-by-screening` | Nothing is signed; the opportunity is closed (guarantee 6) | Closes the opportunity (Opportunity management) |
+| A listed signer declines a contract within the limit on the merits, or no listed holder of the Contract support signing role can sign (an unavailable signer is first replaced by another holder on the list) | `bss.declined.within-limit-signature-declined` (Business Support; open register 2 bss2-026) | The contract is not signed and is not recorded as signed; it returns to the team with the reason and is never sent to Governance as above the limit (guarantee 7) | Revises the contract and asks again, through routing |
 | The Management Team returns the contract with reasons | `mgmt.declined.contract-returned-with-reasons` (Management Team) | The contract is not signed and is not recorded as signed (guarantee 5). Open: what the team may then do | Open |
 | A result is to be recorded for a contract that was not routed, or a route is looked for and none is recorded | `pt.not-found.signature-route-not-found` | Nothing is recorded | Routes the contract first |
 | The customer withdraws before signature | `pt.withdrawn.customer-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
@@ -118,7 +123,7 @@ No edge to Signing authority register (`mgmt:capability/signing-authority-regist
 
 1. Settled (conflict 10, replacing steward survey Go-to-Market 1 on the check): the one limit check is in Business Support's Signature routing; this capability calls it and sends an above-limit contract to Governance.
 2. Settled in part (open register pt-021, bss-017): the above-limit contract row exists in the Product Team context map (between Sales & customer contracts and the Management Team, Strategy & governance), so none is added, and sending the request needs no team consensus as such. Still open: the cross-domain contract for that row is not written; the Management contract's open question 1 asks the same.
-3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call.
+3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call. Settled (open register 2 bss2-026, bss2-027): a within-limit contract a listed signer cannot sign passes to another listed holder; one declined on the merits, or that no listed holder can sign, returns to the team with the reason (guarantee 7); the signature record stays with Contract support. Who is on the list is Governance's register and a role question.
 4. The limit's value and the measure (entry, open question 1). Until they exist every routing ends in an `undecided` code.
 5. No context-map row carries the published limits from the service catalog to Sales & customer contracts; the service-catalog row lands in Purchasing & outside services.
 6. The law of signature (entry, open question 5): evidence needed before any rule is written.

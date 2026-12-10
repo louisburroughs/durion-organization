@@ -18,7 +18,7 @@ sources:
 
 Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce.
 
-**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **issue of a device to a new employee**. Maintaining, replacing and recovering devices belong to other journeys (a leaver, a lost or stolen device, a long absence, a health and safety report, a device from purchase to disposal) and are not described here.
+**Scope of this draft.** Written for the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`), so it covers only the **issue of a device to a new employee**. Maintaining, replacing and recovering devices belong to other journeys (a leaver, a lost or stolen device, a long absence, a health and safety report, a device from purchase to disposal) and are not described here, except the recovery of a leaver's device and a device not returned, added to the specification, contract and tool design by the second confirmation cycle (The Board, C-20, 10 December 2026).
 
 ## Where it sits
 
@@ -60,6 +60,7 @@ Settled by a recorded decision:
 
 - A device is usual for the first day, not a condition of it: the team receives the hire on the first day after eligibility is verified, whether or not the device has arrived (decisions-steward-survey.md, Human Resources 6). The joiner signal goes on signing.
 - Device recovery for a leaver is triggered by Offboarding's leaver signal, for every leaver (Human Resources 2).
+- A leaver's device is not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026; Shared Operations 14). When a device counts as not returned is policy content, not set.
 
 ## Rules it depends on
 
@@ -87,4 +88,4 @@ Settled by a recorded decision:
 5. The content of Business Support's security and access policies for workplace devices is not in the repository.
 6. Recording the device and its holder in the asset register (`mgmt:capability/workplace-asset-register`) is a stage of *Equipping a new joiner* but is not listed in stage 8 of this journey.
 7. Outside evidence is missing: no RAG source covers what an employer must provide or reimburse for remote work equipment (US federal and the states involved, which are not listed; then Canada), so no rule on it is stated.
-8. The maintaining, replacing and recovering parts of this capability have no specification or contract yet. Recovery for a leaver starts on Offboarding's leaver signal (Human Resources 2).
+8. The maintaining and replacing parts of this capability have no specification or contract yet. Recovery for a leaver starts on Offboarding's leaver signal (Human Resources 2) and, with a device not returned, is now specified (The Board, C-20); a lost or stolen device outside a departure is not.

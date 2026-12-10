@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Cross-context validation
@@ -52,7 +54,7 @@ The Innovation generalizer has approved a validation result stating where the it
 
 Settled by a recorded decision or a catalog rule:
 
-- **Only in the Technical Team's tools-development sandboxes.** Validation runs in non-production sandboxes kept separate from production and from Product Teams' sandboxes; nothing is validated in production or in a product (`tech:catalog/policy/tools-development-sandboxes-are-non-production`; scope decision "Production operations"; `tech:catalog/contract/non-production-isolation`, guarantees 1, 2 and 4).
+- **In the Technical Team's tools-development sandboxes, or in a willing Product Team's own sandbox at its choice.** The Technical Team's validation runs in non-production sandboxes kept separate from production and from Product Teams' sandboxes; nothing is validated in production (`tech:catalog/policy/tools-development-sandboxes-are-non-production`; scope decision "Production operations"; `tech:catalog/contract/non-production-isolation`, guarantees 1, 2 and 4). A validation run may also take place in a willing Product Team's own product-development sandbox, at that team's choice and with no gate: the Product Team runs it there, Generalization & validation supplies the item and the checks, data there is governed by Product Development 15 (Product Team) and customer data is used only as Business Support's privacy rules allow; the run does not pass through the team's local innovation trials and adds no step before its innovation sharing. A team that does not offer its sandbox is simply not a validation context (Q-126, on the terms of Experimentation & Innovation 14; confirmed by The Board on 10 December 2026).
 - **A prepared result is not a validation.** No result stands until a role holder approves it (graph mode reason; candidate).
 - **Only what holds up passes on.** Only validated innovations are packaged for others (context-map row "validated innovations", "Validated innovations are packaged for others"); an item not shown to work beyond its origin is not handed on as one.
 - **Validation binds no team.** Adoption is driven by demonstrated value; only Standards-approved standards bind (Technical domain map, purpose).
@@ -64,7 +66,6 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - How many teams or contexts must be tried (Open questions, 2; parked as policy content).
-- Whether a validation may use a willing Product Team's own product-development sandbox (Open questions, 3).
 - What happens to an item other than agent tooling that is not shown to work (Open questions, 4).
 - What Business Support's policy allows into a validation run (Open questions, 5).
 
@@ -95,7 +96,7 @@ None is described. A validation result describes an item and where it works; it 
 
 1. **From Automation & agent tooling to Generalization & validation.** No context-map row carries agent tooling from Automation & agent tooling (AI & Agent Engineering) to this subdomain; the only rows into it are "promising results" from Technology research & experiments. The tooling is not shown to pass through Innovation generalization in this journey. Needs agreement from `tech-ai-agent-engineering` (run notes, `handovers_without_row`).
 2. **What "beyond its origin" means here. Decided in part** (AI & Agent Engineering 11): in use beyond its origin team, in at least one product, as in Experimentation & Innovation 10. How many teams count is parked as policy content (I-2); which record shows the use is not said.
-3. **Product Teams' sandboxes.** "Whether validation may use a willing Product Team's own product-development sandbox, besides the Technical Team's, is not decided" (Technical journey map, *Generalizing and validating an innovation*, stage 3, gap). No scenario covers it.
+3. **Product Teams' sandboxes. Decided** (Q-126, confirmed by The Board on 10 December 2026): allowed at a willing Product Team's choice, on the terms of Experimentation & Innovation 14 (Exceptions above; contract guarantee 10); `tech.undecided.validation-in-product-team-sandbox` retires with no replacement, and the stage 3 gap of `tech:journey/innovation-generalization-and-validation` goes. Still open: which context-map row carries the item and the run's outcome between Generalization & validation and the Product Team.
 4. **An item that does not hold up. Settled for agent tooling** (AI & Agent Engineering 11): it returns to Automation & agent tooling. For other items, whether it returns, ends or is recorded somewhere is not recorded.
 5. **Data in validation runs. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; what that policy allows is not stated. Needs agreement from `bss-data-management-security`.
 6. **Readiness before packaging. Settled for agent tooling** (AI & Agent Engineering 11): Reuse readiness assessment follows validation. The journey's stages still need the change (graph changes listed by `tech-ai-agent-engineering`).

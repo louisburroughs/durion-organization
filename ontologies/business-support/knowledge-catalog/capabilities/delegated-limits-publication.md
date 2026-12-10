@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
 ---
 
 # Delegated limits publication
@@ -94,12 +95,12 @@ A limit is a fact about delegated authority, not about a person. No source has a
 ## Open questions
 
 1. **The limits have no values.** Until they do, nothing can be published as a limit and no contract can be checked against one. Whether a limit is one figure, or differs by team, by kind of contract or by counterparty, is not recorded either.
-2. **No context-map row carries the published limits to Contract support** (Legal domain), where the graph has them applied, nor to the Product Team's Sales & customer contracts, Pricing & subscriptions or Customer success & accounts. The only row to a Product Team from this subdomain lands in Purchasing & outside services. Between domains "only agreed messages cross".
+2. **No context-map row carries the published limits to the Product Team's Pricing & subscriptions or Customer success & accounts.** The row to Contract support (Legal domain), where the graph has them applied, exists and needs no new row (open register bss-016); the Product Team's Sales & customer contracts calls Signature routing for the limit check (Service Management 7). The only row to a Product Team from this subdomain lands in Purchasing & outside services. Between domains "only agreed messages cross".
 3. **Two routes to a Product Team.** The Management context map sends limits to Product Teams directly ("Product Teams | Governance | Pricing, spending, outside-buying and signature limits out ..."; Product Team map: "Consensus decisions & escalation | limits, contract signature, escalations") as well as to Business Support for publication. Which a team relies on, and what happens if they differ, is not recorded. Needs agreement from `mgmt-strategy-governance`.
 4. **A "spending" limit** is named in that Management row and nowhere else. Whether it is a fourth limit to publish is not recorded.
 5. **The check of explanatory wording** (graph, reason for the mode): who checks, when, and whether a limit can be published before the wording is checked. No scenario is written for it.
 6. **"Published unchanged"** is the graph's wording (a candidate), not a decision. The specification relies on it for one scenario; the policy states only that publishing does not set a limit.
-7. **Telling those who rely on a limit that it changed.** "No capability covers announcing catalog changes to teams" (gap in `bss:journey/new-service-introduction`, stage 7).
-8. **No cross-domain contract realizes the row from Governance** ("limits: outside buying, signature, pricing"). Governance owns what is exposed, so the contract falls to the Management Team.
+7. **Telling those who rely on a limit that it changed.** "No capability covers announcing catalog changes to teams" (gap in `bss:journey/new-service-introduction`, stage 8; the journey's stages are unchanged, bss2-054).
+8. *(Closed, second confirmation cycle, Q-051 (4), 10 December 2026.)* The row from Governance ("limits: outside buying, signature, pricing") is realized by `mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits`, written by the Management Team, which owns what is exposed; its event `limits-set` is consumed by `publish-limits`.
 9. **Whether a published limit passes through a catalog change** approved by the Service catalog owner (Service catalog publication is AI-led and human-approved) or is published by rule with no approval (this capability is deterministic) is not stated.
 10. **Role question, parked:** who holds the Service catalog owner role is a role question for the Management domain map's open questions.

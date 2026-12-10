@@ -68,13 +68,14 @@ operations:
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
     kind: command
     when_to_use: >-
-      Use it when the team's members have themselves judged that consensus has failed; for one of the
-      team's own hiring decisions, only once consensus facilitation has been tried and consensus is still
-      not reached.
+      Use it when direct discussion and consensus facilitation have been tried on the matter, whatever it
+      is, and consensus is still not reached; any member may escalate once facilitation has failed
+      (Management Strategy & Governance 7; open register 2, pt2-039).
     when_not_to_use: >-
       Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
-      team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation,
-      or for an issue that cannot wait for consensus (use the emergency referral).
+      team: the issue stays undecided. Do not use it before direct discussion and consensus facilitation,
+      for a reserved matter (it is referred, not escalated), or for an issue that cannot wait for
+      consensus (use the emergency referral).
     inputs:
       - fact: "A matter the team must decide collectively and has not decided"
         from: "bss:subdomain/consensus-decisions-escalation"
@@ -85,17 +86,17 @@ operations:
         from: "bss:role/bss-consensus-steward"
         personal_data: false
         required: always
-        note: "The judgement is the members'; the graph has no role for a team member as such. How it is reached is open (contract open question 9)."
+        note: "The judgement is the members'; any member may escalate once facilitation has failed (Strategy & Governance 7). The graph has no role for a team member as such."
       - fact: "Which steps the team has taken to resolve the issue (never the content of coaching)"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
         note: ""
-      - fact: "That consensus facilitation was tried on the matter and consensus is still not reached"
+      - fact: "That direct discussion and consensus facilitation were tried on the matter and consensus is still not reached"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
-        required: conditional
-        note: "When the issue is a hiring decision. Open for other matters (contract open question 5). The team's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
+        required: always
+        note: "For every matter (Management Strategy & Governance 7; open register 2, pt2-039). The team's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
     outputs:
       - fact: "That the Business Support Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
@@ -103,15 +104,12 @@ operations:
       - fact: "That the issue is escalated and still undecided"
         to: "bss:role/bss-consensus-steward"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [1, 2, 3, 5, 6, 8]
     errors:
       - "bss.not-ready.own-consensus-not-sought"
       - "bss.not-ready.own-failed-consensus-not-judged-by-members"
       - "bss.not-ready.own-consensus-facilitation-not-tried"
-      - "bss.undecided.own-persistent-deadlock-criteria"
-      - "bss.undecided.own-escalation-procedure-not-defined"
-      - "bss.undecided.own-service-complaint-escalation-route"
     permission: "bss:permission/escalation-to-management-team/hand-over-escalation"
     callers:
       roles:
@@ -119,7 +117,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the route, the steps that must come first and the receiving role are open (contract open questions 1, 4, 5, 6 and 8)."
+    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the row and the receiving role are open (contract open questions 1 and 8). The steps that come first are settled (Strategy & Governance 7; open register 2, pt2-039), and no persistent-deadlock criteria are needed: any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; contract open question 4, settled; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."
@@ -159,13 +157,16 @@ operations:
     purpose: "Record what the Management Team returned on an escalated issue, for the team to take up."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has given its outcome on an issue the team escalated. For a hiring
-      decision the outcome is recorded as direction, and the matter goes back to the team's own consensus.
+      Use it when the Management Team has given its outcome on an issue the team escalated. On any matter
+      the outcome is recorded as direction that returns the matter to the team's own consensus; it binds
+      only on a reserved matter (Management Strategy & Governance 6; open register 2, pt2-039).
     when_not_to_use: >-
-      Never to record the outcome as the team's decision on a hiring matter, to open a vacancy or to hand
-      anybody over for employment. It does not record the team's decision itself: that is Team decision
-      log. It does not cover the team resolving the issue itself after escalating: that handling is not
-      decided.
+      Never to record the outcome as the team's decision, to open a vacancy or to hand anybody over for
+      employment. It does not record the team's decision itself: that is Team decision log. It does not
+      cover the team resolving the issue itself after escalating (not decided), nor the referral to The
+      Board of a matter the team still cannot agree (no operation records it). The board's answer, which
+      binds the team (except on a hiring decision, where it is direction only: The Board, C-32), is recorded by consensus-decision-making/record-consensus-outcome as the board's
+      answer, not here (Q-086 option B; The Board, C-02 A).
     inputs:
       - fact: "What the Management Team returns on the escalated issue"
         from: "mgmt:subdomain/governance"
@@ -173,15 +174,14 @@ operations:
         required: always
         note: "No context-map row carries it back (contract open question 1). Personal data depends on the matter."
     outputs:
-      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+      - fact: "Direction to the team that returns the matter to it, on any matter (binding only on a reserved matter)"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
-    guarantees: [4]
+    guarantees: [4, 9]
     errors:
       - "bss.not-found.own-escalated-issue-not-found"
       - "bss.declined.own-escalation-outcome-not-the-teams-decision"
-      - "bss.undecided.own-escalation-outcome-for-other-matters"
       - "bss.withdrawn.own-escalated-issue-resolved-in-team"
     permission: "bss:permission/escalation-to-management-team/record-escalation-outcome"
     callers:
@@ -190,7 +190,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the outcome is for the team when the matter is not a hiring decision, where its receipt sits, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 5 and 10)."
+    open_note: "Where the receipt of the outcome sits (contract open question 11) and what follows when the team resolves the issue itself (open question 10) are open. A team that still cannot reach consensus sends the matter to The Board with each member's position (guarantee 9; open register 2, pt2-039), but no operation records that referral."
 
   - id: "bss:operation/escalation-to-management-team/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

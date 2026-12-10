@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-25)
 ---
 
 # Release deployment
@@ -32,7 +34,8 @@ Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:
 The graph relates the capability to:
 
 - **Product engineering** (same domain): source of releases. Context-map row "Product engineering | DevOps | releases".
-- **Enterprise risk** (Management Team): destination of delivery risk. Rows "DevOps | delivery risk | Out to the Management Team" (Product Team map) and "Product Teams | Enterprise risk | Delivery risk | Into the Management Team" (Management map), carried by [`devops-to-enterprise-risk-delivery-risk`](../contracts/devops-to-enterprise-risk-delivery-risk.md).
+
+The earlier relation to **Enterprise risk** (Management Team) as the destination of delivery risk is removed (open register 2, confirmation 10, 10 December 2026): `relates_to` `mgmt:subdomain/enterprise-risk` goes from the graph and [`devops-to-enterprise-risk-delivery-risk`](../contracts/devops-to-enterprise-risk-delivery-risk.md) is retired. Delivery risk reaches Enterprise risk only inside the team's risk report, from Release planning and rollback's periodic input (open register, pt-029; open register 2, pt2-036).
 
 Same-domain rows also used: "DevOps | SRE | operational signals". Into DevOps from the Technical Team: "DevOps | pipeline tooling, CI checks".
 
@@ -66,11 +69,11 @@ Settled by a recorded decision or a catalog rule:
 - **The change is tracked by the Management Team**, not here (same policies).
 - **A switch-over release needs two acts (conflict 14, decided 9 December 2026).** The team's recorded consensus to switch (its own decision whether and when, Architecture & Standards 15) is an input; the Product engineer's approval to deploy (Product Development 9) is a separate act. The Product engineer's approval cannot override a consensus not to switch, and the team's consensus does not replace the Product engineer's approval of the change bound for production. No Technical, Procurement or Standards approval of a product's release.
 - **A failed release is rolled back in Release planning and rollback**, with Incident response (`pt:journey/production-release`, stage 6), not here.
+- **Delivery risk is not reported here.** The periodic delivery-risk input comes from Release planning and rollback and is an input to the team's risk report (open register 2, confirmation 10).
 
 Not settled; each is an open question:
 
 - How the team agrees a release carrying higher risk (journey gap, `pt:journey/production-release`, stage 1). Settled on 7 December 2026 (Product Development 9): the Product engineer approves every change bound for production, customer integrations and mandatory changes included, and it counts as done only once deployed here; DevOps then runs it and SRE supports it.
-- What delivery risk is reported to Enterprise risk, and when (journey gap, same journey, stage 7).
 - What happens when the team will miss the mandatory change's date (mandatory change policy, open question 2).
 
 ## Rules it depends on
@@ -84,7 +87,7 @@ Not settled; each is an open question:
 | Journey | Stage |
 | --- | --- |
 | `tech:journey/shared-vendor-reselection` | 6, Switch-over in each product |
-| `pt:journey/production-release` | 4 and 7 |
+| `pt:journey/production-release` | 4 (stage 7 no longer: The Board, 10 December 2026, C-25) |
 | `pt:journey/feature-delivery` | 7 |
 | `pt:journey/defect-resolution` | 5 |
 | `pt:journey/vulnerability-remediation` | 4 |
@@ -111,7 +114,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 ## Open questions
 
 1. **How the team agrees a release carrying higher risk** (who approves a release was settled on 7 December 2026: the Product engineer, Product Development 9) (gap, `pt:journey/production-release`, stage 1). Release planning and rollback has no entry yet.
-2. **What delivery risk is**, and when it is reported (gap, same journey, stage 7).
+2. **Delivery risk.** Settled for this capability (open register 2, confirmation 10): it reports none. Stage 7 of `pt:journey/production-release` is renamed "Periodic delivery-risk input to the team's risk report" and uses Release planning and rollback instead of this capability, with the Delivery engineer and the Work coordinator; Enterprise risk and its officer leave the stage (The Board, 10 December 2026, C-25; Q-135).
 3. **Progress of a mandatory change.** The switch-over is deployed here, but progress goes back to the Management Team through Project management, and no context-map row links DevOps with Project management.
 4. **A missed date.** What happens when the team cannot switch over by the fixed date is not set (mandatory change policy, open question 2). Needs agreement from `mgmt-shared-operations`.
 5. **Whether a mandatory change binds the team.** The context-map design rule lists the constraints a team must accept as they are; a change forced by a shared vendor's exit is none of them by name (mandatory change policy, open question 4).

@@ -45,10 +45,10 @@ operations:
         required: conditional
         note: "When privacy constraints are built in; carried as published. No section-1 row carries them to this subdomain (contract open question 1)."
       - fact: "Changed marketing obligations"
-        from: "open"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
         required: conditional
-        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 5)."
+        note: "After a change in marketing rules; read directly from Compliance's published obligations register on the row 'Compliance to Marketing methods & training' (Q-097, second confirmation cycle, 10 December 2026; Legal 14). Regulatory & compliance advisory explains only on request (Legal 6); there is no second channel through it."
     outputs:
       - fact: "Constraints proposed for a method or template"
         to: "bss:role/marketing-methods-steward"
@@ -58,7 +58,6 @@ operations:
     errors:
       - "bss.not-ready.marketing-constraints-not-explained"
       - "bss.not-found.no-privacy-requirement-published"
-      - "bss.undecided.obligation-view-handover-message"
       - "bss.undecided.privacy-requirements-handover-message"
       - "bss.undecided.marketing-rule-jurisdictions"
       - "bss.declined.marketing-and-analysis-stay-with-team"
@@ -74,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
     open: true
-    open_note: "How the constraints reach this subdomain (contract open questions 1 and 5) and which jurisdictions they cover (open question 6) are open. Who confirms new or changed constraints is decided (Marketing & Analytics Enablement 2)."
+    open_note: "How Legal's explained constraints and the published privacy requirements reach this subdomain (contract open question 1) and which jurisdictions they cover (open question 6) are open. Changed obligations are read directly from Compliance's register (Q-097, contract open question 5, settled). Who confirms new or changed constraints is decided (Marketing & Analytics Enablement 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/approve-constraints"
     purpose: "Approve the constraints built into a marketing method or template."
@@ -99,12 +98,12 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: conditional
-        note: "When a privacy constraint is new or changed (Marketing & Analytics Enablement 2); no context-map row carries it yet."
+        note: "When a privacy constraint is new or changed (Marketing & Analytics Enablement 2); on the row 'Privacy & data protection to Marketing methods & training, confirmation of new or changed constraints'."
       - fact: "Confirmation of advertising and consent constraints"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
         required: conditional
-        note: "When an advertising or consent constraint is new or changed (Marketing & Analytics Enablement 2); no context-map row carries it yet."
+        note: "When an advertising or consent constraint is new or changed (Marketing & Analytics Enablement 2); on the row 'Regulatory & compliance advisory to Marketing methods & training, confirmation of new or changed constraints'."
     outputs:
       - fact: "Method or template with approved constraints"
         to: "bss:subdomain/marketing-methods-training"
@@ -115,7 +114,6 @@ operations:
       - "bss.declined.marketing-constraints-not-accepted"
       - "bss.not-ready.marketing-constraints-not-approved"
       - "bss.not-ready.marketing-constraints-not-confirmed"
-      - "bss.undecided.template-update-notice-to-teams"
     permission: "bss:permission/marketing-compliance-guidance/approve-constraints"
     callers:
       roles:
@@ -128,7 +126,7 @@ operations:
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
     open: true
-    open_note: "The route by which teams using a flagged or updated method or template are told is open (contract open question 4), and the confirmations have no context-map row (open question 2). The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
+    open_note: "Teams using a flagged or updated method or template are told on the published-once row 'marketing methods, templates, training', Out to the team (contract open question 4, settled; Marketing & Analytics Enablement 3; bss.undecided.template-update-notice-to-teams retired; reading confirmed by The Board, C-11 item 6). The confirmations now cross on the rows 'confirmation of new or changed constraints' from Regulatory & compliance advisory and from Privacy & data protection, with no cross-domain contract yet. The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
     purpose: "Find which published marketing methods and templates carry a constraint that changed."
@@ -141,10 +139,10 @@ operations:
       campaign: that review is the team's own.
     inputs:
       - fact: "Changed marketing obligations"
-        from: "open"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "No row carries it to this subdomain (contract open question 5)."
+        note: "Read directly from Compliance's published obligations register; a new register version arrives as the consumed event register-version-published (Q-097, second confirmation cycle, 10 December 2026)."
     outputs:
       - fact: "Affected methods and templates"
         to: "bss:role/marketing-methods-steward"
@@ -153,7 +151,6 @@ operations:
     guarantees: [5]
     errors:
       - "bss.undecided.marketing-obligations-register"
-      - "bss.undecided.obligation-view-handover-message"
     permission: "bss:permission/marketing-compliance-guidance/check-affected-methods-and-templates"
     callers:
       roles:
@@ -201,7 +198,17 @@ operations:
     open: true
     open_note: "Whether the constraints reach a team only inside the published method or template, or also on their own, is not recorded; the Management Team's roles are not callers while whether templates cross to it is open."
 
+events:
+  - id: "mgmt:event/obligations-register-publication/register-version-published"
+    direction: consumes
+    fact: "That a new version of the obligations register has been published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
+
 open_questions:
-  - "No event is written: no context-map row carries the constraints into Marketing methods & training, and what crosses to teams goes with the methods and templates (contract open question 1)."
-  - "No operation tells teams using a flagged or updated method or template: the route is not set out (contract open question 4)."
+  - "The consumed event register-version-published rests on the row 'Compliance to Marketing methods & training', the obligations register read directly (Q-097, second confirmation cycle, 10 December 2026). No cross-domain contract is written for that row; the event cites the register's contract with Regulatory & compliance advisory, which names the register's direct readers (as legal-awareness-training does). Whether the row gets its own contract, or that contract lists Marketing methods & training among its readers, is for mgmt-risk-compliance."
+  - "No event carries Legal's explained constraints or the published privacy requirements into Marketing methods & training: no context-map row carries them (contract open question 1). What crosses to teams goes with the methods and templates."
+  - "No operation sends teams a separate notice of a flagged or updated method or template: they are told by the flag on the published method, on the published-once row (Marketing & Analytics Enablement 3; contract open question 4, settled; confirmed by The Board, C-11 item 6)."
   - "No operation checks a team's campaign material: a new Product Team capability in Go-to-Market does, using this guidance (Marketing & Analytics Enablement 8; contract open question 7)."

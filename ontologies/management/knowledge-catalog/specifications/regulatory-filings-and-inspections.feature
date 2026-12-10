@@ -10,8 +10,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: what this capability does beside Offering filings in a capital raise;
-# the line between a routine inspection or notice and an inquiry or audit, other than for tax; who signs a filing; a filing
+# A call beside Offering filings in a capital raise is covered by "Tax, statutory financial and offering filings
+# are not made here" (second confirmation cycle, Q-047, 10 December 2026).
+# Not covered, because undecided: the line between a routine inspection or notice and an inquiry or audit, other than for tax; who signs a filing; a filing
 # that is late or rejected; content that is missing or disputed.
 # See Open questions in capabilities/regulatory-filings-and-inspections.md.
 Feature: Regulatory filings and inspections

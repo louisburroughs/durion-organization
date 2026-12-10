@@ -8,14 +8,16 @@
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/contract-renewal-renegotiation-termination, stage 2;
 #          bss:journey/vendor-renewal-or-exit-advice),
 #          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3, 8 and 10),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3, 8 and 10; Legal 8),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052)
 # How long before the notice date the warning is given is not recorded; the last scenario does not state it.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
-# No scenario covers a customer contract, what the advice is prepared from and how it arrives, whether a security
+# A customer contract is covered only as far as Legal 8 settles it (pointed to Contract support).
+# No scenario covers what the advice is prepared from and how it arrives, whether a security
 # re-check must come before a renewal, a team that is not a Product Team, the order of this advice and contract
 # obligation advice, or what follows a refused approval: each is an open question in the capability entry.
 Feature: Renewal and exit advice
@@ -62,6 +64,8 @@ Feature: Renewal and exit advice
     And the advice has not been approved by the Vendor relationship advisor
     When the notice date is near and has not yet passed
     Then the team is warned that the renewal and exit advice is not ready
+    And the warning is sent without waiting for a person's approval
+    And the Vendor relationship advisor reviews the warning after it is sent
     And no unapproved advice is released to the team
     And whether to renew, renegotiate or end, and whether to give notice, stay the team's decision
 
@@ -86,3 +90,9 @@ Feature: Renewal and exit advice
     When the team asks the Business Support Team for advice on the vendor relationship
     Then the team receives advice on whether and how to end or move away from the relationship
     And the team's own dependency and exit plans are drafted and approved in the team's Team vendor exit planning, not here
+
+  Scenario: A customer contract renewal is pointed to Contract support
+    Given the team also has a customer contract that has come up for decision
+    When the team asks the Business Support Team for renewal advice on the customer contract
+    Then no renewal and exit advice is prepared for the customer contract
+    And the team is pointed to Contract support, where advice on a customer contract renewal is given

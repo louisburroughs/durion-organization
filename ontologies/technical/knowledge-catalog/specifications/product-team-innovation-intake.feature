@@ -13,12 +13,13 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079, pt-075)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079, pt-075),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044, pt2-054)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 8)
 # as it covers any other Product Team: nothing recorded makes the harvest a different outcome.
-# Not covered, because undecided: reusable knowledge in a harvest that is not an innovation; a reply to
-# the origin team with the findings of an experiment; with whom the
+# Not covered, because undecided: reusable knowledge in a harvest that is not an innovation; how long
+# experiment records are kept (policy content); with whom the
 # conversation is held once a retired product's team no longer exists; data in what is shared and
 # receiving after records are disposed of and the product is switched off; withdrawal by the origin
 # team; innovations from a team that is not a Product Team and post-incident findings; where intake
@@ -72,6 +73,19 @@ Feature: Product Team innovation intake
     Given Innovation generalization has reported no outcome for an innovation
     When the outcome is to be reported to the origin team
     Then nothing is sent to the origin team
+
+  Scenario: The origin team is sent an experiment's findings
+    Given an experiment on a received innovation has run in Practical experimentation
+    And the Technology researcher has confirmed its findings
+    When the findings are reported
+    Then the origin team is sent the findings on the row to Local innovation by Product Team innovation intake
+
+  Scenario: The origin team's answer on meaning is advice
+    Given the Innovation generalizer has asked the origin team, through Product Team innovation intake, what its innovation means
+    When the origin team answers, or has not yet answered
+    Then any answer is recorded as advice for Innovation generalization
+    And the approval of the draft generalization does not wait for it
+    And the origin team's advice does not bind it to adopt the generalized result
 
   Scenario: A post-incident finding is not received through intake
     Given a lesson has come out of an incident

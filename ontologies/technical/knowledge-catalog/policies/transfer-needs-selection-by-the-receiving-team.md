@@ -35,7 +35,7 @@ Draft. A policy, not an invariant: a choice of the operating model that a record
 ## Not settled by this rule
 
 - How a receiving team selects a member from the Technical Team (Product Team journey map, *Technical Team member selection*, stage 1, gap).
-- Who selects for a Product Team that does not exist yet, when Product portfolio management forms the first members of a new team or rebuilds one (Technical and Management domain maps, Decisions from review: "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people? Product portfolio management."). The two decisions are both recorded; neither says how they meet.
+- *Settled since (C-29, The Board, 10 December 2026; open-register-2 `BOARD-ANSWERS.md` and `ROUND-3-OUTCOME.md`, Q-126):* when Product portfolio management forms the first members of a new team or rebuilds one that has lost most of its people (Technical and Management domain maps, Decisions from review), it selects, from the same view of members available that a selecting team is given, and the member must agree (Human Resources 10). This never replaces a running Product Team's own selection. The Statement above is not reworded here; whether to add this as a point of the Statement is for the steward.
 - Whether the member may decline to be put forward or to move (Technical journey map, *Answering a team's request for Technical Team candidates*, stage 3, gap).
 - Whether a move to the Management Team is possible; the decision names two receiving teams only.
 

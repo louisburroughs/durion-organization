@@ -132,12 +132,11 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 7, 8]
+    guarantees: [2, 4, 7, 8, 9]
     errors:
       - "mgmt.declined.consensus-not-reached"
       - "mgmt.undecided.routine-or-larger-capital-item"
       - "mgmt.undecided.capital-item-beyond-budget-or-cash"
-      - "mgmt.undecided.personal-stake-in-decision"
       - "mgmt.not-ready.capital-item-not-decided"
     permission: "mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision"
     callers:
@@ -147,7 +146,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 6: the line is not set, and no context-map row carries what the plan provides for to Procurement. The recorded decision is what Corporate purchasing waits for (steward survey decision, Shared Operations 9)."
+    open_note: "Contract open questions 1 and 6: the line is not set, and no context-map row carries what the plan provides for to Procurement. The recorded decision is what Corporate purchasing waits for (steward survey decision, Shared Operations 9). A member's personal stake is declared and the member stands aside in Decision conflict handling (Team Management 10; contract guarantee 9), so mgmt.undecided.personal-stake-in-decision is not raised here (second open register, Confirmation 16)."
 
   - id: "mgmt:operation/corporate-capital-spending-planning/request-board-approval"
     purpose: "Put a larger capital item, with its case, forward for the board's approval."

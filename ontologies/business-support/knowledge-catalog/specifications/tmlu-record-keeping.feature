@@ -4,11 +4,12 @@
 # capability: bss:capability/tmlu-record-keeping
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from
 #          review, "Who keeps TMLU records?", "How far do legal holds and the retention schedule reach?"),
-#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 4;
+#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 5, stage 4 before open register 2, bss2-001;
 #          team-records-retention-and-hold), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8,
-#          Coaching & Advice 12)
+#          Coaching & Advice 12); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017, Board answer 8; bss2-060)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
@@ -16,22 +17,28 @@
 #          recorded; matching receives commitment facts only; evidence of delivered work goes to the record keeper.
 # Decided 7 December 2026 (steward survey, Coaching & Advice 12): a legal hold needs no approval of the team's
 #          TMLU steward or record keeper; Records management & retention sets the hold and the holder carries it out.
-# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does; custody of the original
-# in a termination case; producing records for a case. See capabilities/tmlu-record-keeping.md.
+# Decided 10 December 2026 (The Board, open register 2, CONFIRMATIONS point 2): the team keeps its originals and
+#          hands one to Governance only when a termination case concerning the member starts.
+# Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-01 A with ROUND-3-OUTCOME.md
+#          Q-036; ROUND-2-OUTCOME.md Q-033, confirmed): Employment & separation tells the team a case has started,
+#          after the member, naming no grounds; the team keeps a marked copy of an original it hands over.
+# Not covered, because undecided: the retention period (of records and of a copy); who in the team may see a record;
+# what closing a record does; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records
     Given a new member of the Business Support Team and the rest of the team have negotiated the member's commitments
-    And the member and the colleagues the TMLU affects have agreed the TMLU
+    And the team has agreed the TMLU by consensus
     And the negotiated commitments have been passed on to be recorded
     When the Business Support TMLU record keeper has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records
     And TMLU facilitation holds no record of them
 
-  # Steward survey, Team Management 5 (7 December 2026); conflict 20 (9 December 2026): agreement of those affected, whole-team consensus only for a dispute.
-  Scenario: A TMLU those affected have not agreed is not recorded
+  # Steward survey, Team Management 5 (7 December 2026); open register, bss-118 (9 December 2026). Conflict 20 applies
+  # to the other teams, not to the Business Support Team's own records (The Board, answer 8, 10 December 2026).
+  Scenario: A TMLU the team has not agreed by consensus is not recorded
     Given a member's commitments have been negotiated
-    And the member and the colleagues the TMLU affects have not agreed the TMLU
+    And the team has not agreed the TMLU by consensus (for a renegotiation, the member and the team)
     When the TMLU is to be recorded
     Then nothing is recorded as the member's TMLU
     And any current TMLU stands
@@ -42,6 +49,13 @@ Feature: TMLU record keeping
     When work-to-commitment matching asks for the member's commitments
     Then it receives only facts about them, such as capacity and availability
     And it receives nothing of the content of the TMLU
+
+  # Open register 2, bss2-060 (10 December 2026).
+  Scenario: An AI agent proposing matches reads commitment facts only
+    Given an AI agent proposes matches in work-to-commitment matching
+    When it reads a member's commitments
+    Then it reads them only through the reading of commitment facts, under an access grant limited to that reading
+    And it reads nothing of the content of the TMLU
 
   Scenario: The content of a TMLU stays in the team's own TMLU records
     Given a member has a current TMLU in the team's own TMLU records
@@ -66,3 +80,26 @@ Feature: TMLU record keeping
     Given the retention schedule sets no period for TMLU records, or the period has not passed
     When disposal of a TMLU record is asked for
     Then the record is kept
+
+  # The Board, open register 2, CONFIRMATIONS point 2, and confirm-apply C-01 A with Q-036 (10 December 2026).
+  Scenario: The original goes to Governance when a termination case starts
+    Given the team keeps the original of a member's TMLU
+    And a termination case concerning the member has started
+    And Employment & separation has told the team so, after telling the member, without stating the grounds
+    When the original is asked for
+    Then the team hands the original to Governance
+
+  # Open register 2 confirm-apply, Q-033 (consented in round 2; confirmed by The Board, 10 December 2026).
+  Scenario: The team keeps a marked copy of an original handed to Governance
+    Given the team has handed the original of a member's TMLU to Governance for a termination case
+    When the team's own TMLU records are updated
+    Then they hold a copy of the original, marked as a copy
+    And the record shows the fact and the date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
+
+  # The Board, open register 2, CONFIRMATIONS point 2 (10 December 2026).
+  Scenario: The original stays in the team while no termination case has started
+    Given the team keeps the original of a member's TMLU
+    And no termination case concerning the member has started
+    When the original is asked for
+    Then the original stays in the team

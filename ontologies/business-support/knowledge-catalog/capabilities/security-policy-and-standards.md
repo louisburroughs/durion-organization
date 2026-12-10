@@ -78,6 +78,7 @@ Not settled; each is an open question:
 
 - `mgmt:journey/device-lifecycle-and-disposal`, stage 5, "Data removal"
 - `bss:journey/security-policy-lifecycle`, stages 2, 3 and 7
+- `tech:journey/mcp-generator-release`, stage 3 (stays, confirmed by The Board on 10 December 2026, C-30 item 3; Q-119 option B): it supplies the published security policies only, never a draft; it does not check the permission mapping, approve the generator version or sign off a release. The Security risk architect stays at the stage as a contributor who advises on the policy, not an approver. No `requires` or `precedes` edge goes to this capability from the generator's capabilities.
 - `bss:journey/legal-obligation-tracking`, stage 4
 - Other journeys that use it are listed in the journey maps; only these were read for this entry.
 

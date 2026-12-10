@@ -41,7 +41,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Product portfolio management subdomain, Strategy & Governance domain, Management Team. It owns the meaning of a team capacity need. Talent acquisition (Human Resources domain) is its customer and translates the need into its own hiring and team model. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability written so far: `mgmt:capability/venture-establishment` (graph edge to Talent acquisition, "destination of team capacity needs"), for a venture being established. Which capability states the needs of an existing product is open (open question 1). Receiving capability: `mgmt:capability/workforce-planning` (its contract, input "Team capacity needs" and precondition 1).
+Source capability written so far: `mgmt:capability/venture-establishment` (graph edge to Talent acquisition, "destination of team capacity needs"), for a venture being established. Which capability states the needs of an existing product is open (open question 1). Receiving capability: `mgmt:capability/workforce-planning` (its contract, input "Team capacity needs" and precondition 1). The event `mgmt:event/venture-establishment/team-capacity-needs-stated`, emitted by `hand-over-team-capacity-needs`, is consumed by `mgmt:operation/workforce-planning/propose-workforce-plan` (input "Team capacity needs", `required: always`), not by vacancy design: a capacity need never decides any team's hiring (Q-050, second confirmation cycle).
 
 ## Exposed
 
@@ -96,4 +96,4 @@ Kind of interface: an agreed, published message between two domains of one team.
 1. Which capability states the capacity needs of an existing product and team: the investment case has a capacity element but is "the single message sent to capital planning", and the context map's next steps list a "capacity request" as a published message of its own ([investment case management](../capabilities/investment-case-management.md), open question 1). This contract covers what the row states and the one source capability written so far.
 2. A person chosen as a first member, or for a team being rebuilt, is a named person. This link does not carry one, and no other context-map row does (venture establishment and Product Team rebuilding entries, open question 1).
 3. Whether a need must be stated in published roles, and what "timing" covers.
-4. Needs agreement from `mgmt-human-resources`: this contract states Talent acquisition's side only as the context map and the workforce planning contract state it.
+4. *Answered for the venture case* (Q-050, round 3, confirmed by The Board in the second confirmation cycle): `mgmt-human-resources` agrees; the consumer is `mgmt:operation/workforce-planning/propose-workforce-plan`, not vacancy design. Open question 1 (which capability states the needs of an existing product) stays open.

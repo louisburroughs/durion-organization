@@ -9,7 +9,8 @@
 #          portfolio management; section 2, Strategy & Governance to Finance & Investor Relations),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Not covered, because undecided: what happens when the capital available does not cover the investment
 # cases; how an envelope is changed between planning rounds; how a funding envelope reaches Human
@@ -54,6 +55,9 @@ Feature: Capital allocation
     And the team has made a separate funding request to Product portfolio management
     When Product portfolio management decides the request
     Then it decides it together with Capital planning
+    And Capital planning gives its part, whether and how much the funding envelopes allow, to Product portfolio management only
+    And the decision back goes from Product portfolio management to the requesting team's Team budget & P&L
+    And no funding envelope and no team budget is changed by Capital planning's part
 
   Scenario: The corporation's own capital spending is not allocated here
     Given the Management Team budget steward holds the corporation's own capital spending plan

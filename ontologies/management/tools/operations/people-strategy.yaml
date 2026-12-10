@@ -49,7 +49,6 @@ operations:
     errors:
       - "mgmt.not-ready.corporate-themes-not-set"
       - "mgmt.undecided.people-strategy-content-not-defined"
-      - "mgmt.undecided.people-strategy-reach-over-teams"
     permission: "mgmt:permission/people-strategy/record-strategy-draft"
     callers:
       roles:
@@ -82,7 +81,6 @@ operations:
     guarantees: [2, 4]
     errors:
       - "mgmt.not-found.people-strategy-not-set"
-      - "mgmt.undecided.people-strategy-reach-over-teams"
     permission: "mgmt:permission/people-strategy/propose-strategy-for-agreement"
     callers:
       roles:

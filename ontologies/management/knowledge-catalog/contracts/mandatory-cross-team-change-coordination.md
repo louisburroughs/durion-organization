@@ -24,6 +24,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (23)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-16, C-30)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-052)
 ---
 
 # Mandatory cross-team change coordination: capability contract
@@ -43,7 +46,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 | The tooling for the change | The pipeline tooling with which each team makes the change and shows it is done | CI/CD practices & pipeline tooling, Technical Team (context map, "The tooling for a mandatory change ...") | no | after declaration (journey stage 3) |
 | A team's progress | How far a Product Team has come toward making and showing the change by the fixed date | Project management, each Product Team (context map, "progress back"; cross-domain contract) | no | after the change is published |
 | Evidence the change is made | Either the check result of the Technical Team's tooling, which a team may use or not, or the team's own declaration with its own proof (Delivery Practices & Tooling 6, Technical) | The Product Team; the check result from CI/CD practices & pipeline tooling where the team used it | no | when a team shows the change done |
-| The Technical Team cannot be ready in time | That the method or tooling the change counts on cannot be met by the date (Team Management 14, Technical) | The Technical Team, at once. Open: no context-map row carries it yet | no | when it happens |
+| The Technical Team cannot be ready in time | That the method or tooling the change counts on cannot be met by the date (Team Management 14, Technical) | The Technical Team, at once, on the context-map row "Notice that a method or tooling for a mandatory change cannot be ready by the fixed date"; recorded by `record-readiness-notice` (The Board, C-16, 10 December 2026) | no | when it happens |
 
 ## Outputs
 
@@ -52,7 +55,8 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 | The declared mandatory change and its fixed date | That a change is mandatory for every Product Team, what it is and by when | Project management, each Product Team (cross-domain contract) | no |
 | The progress of every team to the fixed date | Each team's progress, and whether it has shown the change done | Shared services agreement owner | no |
 | The late teams | Which teams have not shown the change done by the fixed date | Open: no context-map row carries them to Standards or Enterprise risk (entry, open question 2) | no |
-| The start of the Technical Team's method | That a declared change needs the method for it | Technology portability & migration methods (Technical Team; Shared Operations 4, needs agreement from `tech-experimentation-innovation`). Open: no context-map row from Shared services management to the Technical Team (entry, open question 5) | no |
+| The start of the Technical Team's method | That a declared change needs the method for it | Technology portability & migration methods (Technical Team; Shared Operations 4), on the context-map row "A declared mandatory change out, which starts the method" | no |
+| What gives way | After the Technical Team's notice that it cannot be ready, which of the three the Management Team decided by consensus: the fixed date moves (never a date that comes from a legal obligation), the change's scope is narrowed, or the teams proceed with their own method or proof (The Board, C-16, 10 December 2026) | Project management, each Product Team bound by the change (existing two-way row); the Technical Team subdomain that gave the notice. Open: the cross-domain contract with the Product Teams does not yet name this fact, and none realizes the Technical Team's row in this direction, so no event carries it | no |
 
 ## Preconditions
 
@@ -60,6 +64,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 2. For the change to be published: a fixed date is stated (Management domain map, Decisions from review, "by a fixed date"; context map, "Mandatory cross-team changes and their dates out").
 3. For the change to be published: it has been declared mandatory, by Compliance where its basis is a legal obligation (conflict 13), and otherwise by the Management Team's consensus ("A prepared change binds no team until the Management Team has declared it"; Shared Operations 4).
 4. For progress to be recorded or read: the change has been declared and published ("Each team's progress is tracked to the fixed date without approving its plan", first Given).
+5. For what gives way to be recorded: the Technical Team's notice that it cannot be ready is recorded, and the Management Team has decided by consensus what gives way (The Board, C-16; "The Management Team decides what gives way when the Technical Team cannot be ready").
 
 ## Guarantees
 
@@ -72,8 +77,9 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 7. A declaration starts the Technical Team's method for the change ("A change every Product Team must make is declared mandatory with its fixed date"; Shared Operations 4; needs agreement from `tech-experimentation-innovation`).
 8. For a change forced by an approved standard, a team that cannot make it by the date asks Standards for an exception; the risk is entered in the enterprise risk register and the standard applies meanwhile ("A team that cannot meet a change forced by a standard asks for an exception"; Shared Operations 3).
 9. A change is shown done by either of two kinds of evidence, both accepted: the check result of the Technical Team's tooling, which no team is made to use, or the team's own declaration with its own proof (Delivery Practices & Tooling 6; "A team shows the change done with the tooling's check or its own proof").
-10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time (the tooling too, on the same row as for a late method; tech-078), Shared services management decides what gives way (Team Management 14, Technical; "Shared services management decides what gives way when the Technical Team cannot be ready").
+10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time (the tooling too, on the same row as for a late method; tech-078), the notice is recorded in Shared services management and the Management Team decides by consensus what gives way: any of the three may give way, the fixed date, the change's scope, or the use of the Technical Team's method or tooling (the teams then proceed with their own method or proof, Delivery Practices & Tooling 6). The outcome goes to the Product Teams bound by the change and to the Technical Team (Team Management 14, Technical; The Board, C-16, 10 December 2026; "The Management Team decides what gives way when the Technical Team cannot be ready").
 11. A change declared by Compliance on a legal obligation is published to the Product Teams and tracked here like any other; a request from a team for a later date is taken here. How such a request is decided is not recorded (conflict 13; "Compliance declares a change that comes from a legal obligation"; "A team asks for a later date").
+12. A fixed date that comes from a legal obligation is never moved because the Technical Team cannot be ready; the scope or the method gives way instead (Risk & Compliance other 19; The Board, C-16; "A date set by law does not give way").
 
 ## Error behaviour
 
@@ -91,7 +97,8 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | A team will miss, or has missed, the fixed date of a change forced by a vendor's exit, and it is needed what follows | `mgmt.undecided.missed-fixed-date-handling` | The late team is known (guarantee 5); nothing else is assumed | Stops and raises the open question (entry, open question 2). For a change forced by a standard, see guarantee 8 |
 | It is needed whether Business Support or the Technical Team is bound by the change | `mgmt.undecided.mandatory-change-team-scope` | Only the Product Teams receive the change | Stops and raises the open question (entry, open question 3) |
 | The method or the tooling is to be passed on to the Product Teams, or the change to the Technical Team, and no agreed link carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open questions 4 and 5) |
-| A fixed date is to be chosen, or moved once published | `mgmt.undecided.fixed-date-choice-and-change` | A published date stands as published | Stops and raises the open question (entry, open question 7) |
+| A fixed date is to be chosen, or moved once published for a reason other than the Technical Team's readiness notice (for which guarantee 10 applies) | `mgmt.undecided.fixed-date-choice-and-change` (narrowing proposed, apply-2 notes) | A published date stands as published | Stops and raises the open question (entry, open question 7) |
+| What gives way would move a fixed date that comes from a legal obligation | `mgmt.not-permitted.legal-obligation-date-not-moved` (new; The Board, C-16) | The date stands; nothing is recorded as giving way (guarantee 12) | The Management Team chooses the scope or the teams' own method or proof instead |
 | The change follows a vendor's exit and the Management Team has not decided the exit | `mgmt.not-ready.mandatory-change-basis-not-recorded` | Nothing is declared on an exit plan alone (precondition 1) | Takes the exit to the Management Team's consensus decision, after Enterprise risk checks the continuity plan (Shared Operations 5) |
 
 ## Rules enforced
@@ -117,14 +124,14 @@ Edges to other capabilities of `mgmt:journey/supplier-exit` only.
 - Specification: [`../specifications/mandatory-cross-team-change-coordination.feature`](../specifications/mandatory-cross-team-change-coordination.feature)
 - Rules: [`../policies/mandatory-cross-team-change-declared-in-shared-services-management.md`](../policies/mandatory-cross-team-change-declared-in-shared-services-management.md)
 - Decisions: Management domain map, Decisions from review: "Who runs a change that every Product Team must make by a fixed date?"; "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?"
-- Cross-domain contracts it relies on: [`shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates`](shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates.md) (draft, written in this run). The method and the tooling come over the Technical Team's rows into Shared services management, which the Technical Team owns; no cross-domain contract exists for them yet.
+- Cross-domain contracts it relies on: [`shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates`](shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates.md) (draft, written in this run). The method and the tooling come over the Technical Team's rows into Shared services management, under the Technical Team's cross-domain contracts `tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change` and `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change` (both draft); the tool design consumes their events (confirm-apply, point 23, 10 December 2026).
 
 ## Open questions
 
 1. Decided (Shared Operations 4): the Management Team by consensus, on a recorded decision. Which role records the declaration is a role question (entry, open question 1).
 2. What follows when a team will miss the fixed date of a change forced by a vendor's exit (for a standard, Shared Operations 3 settles it), and by which link the late teams reach Standards or Enterprise risk (entry, open question 2).
 3. Whether the change binds every Product Team or every team (entry, open question 3).
-4. How the method and the tooling reach the Product Teams, and the change reaches the Technical Team (entry, open questions 4 and 5).
+4. How the method and the tooling reach the Product Teams (entry, open question 4). The change reaches the Technical Team on the context-map row "A declared mandatory change out, which starts the method" (entry, open question 5, answered by the row).
 5. What a team's progress consists of (entry, open question 8). What shows the change done is decided (Delivery Practices & Tooling 6, guarantee 9).
-7. What "gives way" can mean when the Technical Team cannot be ready in time (the date, the scope, or the method), and which role decides it, are not recorded (guarantee 10); the context-map row the decision implies (Technical Team to Shared services management) is not yet in either map.
+7. Decided (The Board, C-16, 10 December 2026): when the Technical Team cannot be ready in time, any of the three may give way (the date, never when set by law; the scope; or the method, teams proceeding with their own method or proof), decided by Management Team consensus (guarantees 10 and 12; operations `record-readiness-notice` and `record-what-gives-way`). Still open: which role records the decision (Management open question 13), and the event that would carry the outcome (no cross-domain contract names it).
 6. Decided (Shared Operations 4 and 5): in a vendor's exit, the exit is decided by Management Team consensus before the change is declared.

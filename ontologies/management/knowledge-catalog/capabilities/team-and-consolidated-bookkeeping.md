@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002)
 ---
 
 # Team and consolidated bookkeeping
@@ -98,7 +100,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. *Settled* (Product Team decision Finance 8; Business Support decision Team Management 11; Technical decision Talent Development other 16): every team's agreed operating budget is sent to Accounting & financial reporting as an agreed message and registered here as a fact the team owns. Still open: the context-map rows that carry it from the Business Support, Technical and Management Teams' budget subdomains, and the graph description, which names revenue, payments and payroll costs only.
+1. *Settled* (Product Team decision Finance 8; Business Support decision Team Management 11; Technical decision Talent Development other 16): every team's agreed operating budget is sent to Accounting & financial reporting as an agreed message and registered here as a fact the team owns. *Settled* (second open register, pt2-027): a Product Team's agreed budget arrives on the event `pt:event/operating-budget-planning/agreed-budget-handed-over` under one cross-domain contract on the existing row "The team's agreed budget, registered". The closed books are also what `mgmt:capability/calculated-allocation-confirmation` tests a profit participation allocation against (mgmt2-002). Still open: the context-map rows that carry it from the Business Support, Technical and Management Teams' budget subdomains, and the graph description, which names revenue, payments and payroll costs only.
 2. Which capability opens a team's accounts. Earlier contracts name this one (team spend reporting, precondition 1); `mgmt:journey/venture-financial-setup` places the opening at its stage 3. Not recorded as a capability of its own.
 3. What is done with an item that belongs to a closed period. The glossary calls a closed period "closed and final"; no rule says where the item then goes.
 4. How a cost that belongs to several teams, or to none, is attributed, including whether Business Support services are charged to a team (journey gap, stage 2).

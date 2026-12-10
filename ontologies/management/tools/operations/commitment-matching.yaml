@@ -47,7 +47,7 @@ operations:
         from: "open"
         personal_data: true
         required: open
-        note: "A TMLU for Management Team members is not ratified (contract open question 1)."
+        note: "Management Team members have TMLUs (Q-001); whether the commitment facts are read from member-tmlu-record-keeping is not yet recorded (contract open question 1)."
       - fact: "That a member has left, is absent or is on leave, and when; never the reason"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -68,7 +68,6 @@ operations:
       - "mgmt.declined.commitment-matching-allocates-no-responsibility"
       - "mgmt.undecided.matching-and-plan-approval-order"
       - "mgmt.undecided.overcommitment-measure"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/commitment-matching/propose-commitment-match"
     callers:
       roles:
@@ -167,5 +166,5 @@ events: []
 open_questions:
   - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain; the notice of leave from Payroll & benefits has no context-map row or cross-domain contract (contract open question 7)."
   - "The member's confirmation has no caller role: the graph has no role for a member as such."
-  - "The existing codes mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified are reused with a wider meaning than errors.md gives them."
+  - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026: Management Team members have TMLUs, Coaching & Advice 13)."
   - "Matches are personal data about members; no review of the personal-data flags by Data Management & Security has been done."

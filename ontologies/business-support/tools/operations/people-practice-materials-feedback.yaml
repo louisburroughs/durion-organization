@@ -38,6 +38,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When a screener gives feedback."
+      - fact: "Technical Team's aggregated feedback on the materials and training"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: false
+        required: conditional
+        note: "From tech:capability/learning-effectiveness-review; aggregated, no member names, no assessment, development-plan or coaching content (open register bss2-042). Its cross-domain contract is tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback."
     outputs:
       - fact: "Feedback held on the materials"
         to: "bss:role/people-practice-trainer"
@@ -76,16 +81,15 @@ operations:
         personal_data: false
     preconditions: [2]
     guarantees: [2]
-    errors:
-      - "bss.undecided.training-gap-not-defined"
+    errors: []
     permission: "bss:permission/people-practice-materials-feedback/record-training-gap"
     callers:
       roles:
         - "bss:role/people-practice-trainer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What counts as a training gap is not defined (contract open question 1); the gap is recorded as the trainer stated it."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/people-practice-materials-feedback/read-materials-feedback"
     purpose: "Read the feedback held on the materials, and any stated training gap."
@@ -120,9 +124,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/learning-effectiveness-review/materials-feedback-handed-over"
+    direction: consumes
+    fact: "Technical Team's aggregated feedback on the materials and training"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback"
+    counterpart: "tech:subdomain/mentoring-skill-growth"
+    operation: "bss:operation/people-practice-materials-feedback/record-materials-feedback"
 
 open_questions:
-  - "No event is written: the cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so teams' feedback in has no contract."
-  - "What counts as a training gap is not defined (contract open question 1)."
+  - "One event is consumed: the Technical Team's aggregated feedback, on the cross-domain contract from Mentoring & skill growth (open register bss2-042). The cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so Product Teams' feedback in has no contract and no event."
+  - "What a training gap is was decided (open register bss2-040; Business Support glossary); bss.undecided.training-gap-not-defined is retired from record-training-gap."
   - "The mode is ai-assisted, so no approval block is written; the trainer decides what the gap is by being the caller (with a person present)."

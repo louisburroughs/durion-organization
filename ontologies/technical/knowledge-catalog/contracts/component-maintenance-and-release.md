@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-028)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Component maintenance and release: capability contract
@@ -36,6 +38,7 @@ Promises every Product Team that a release of a shared framework or component is
 | The approval or the decline of the release | The Component maintainer's decision on the drafted release | Component maintainer (`tech:role/component-maintainer`) | no | always, before a release is available |
 | That a corrected release is needed | That a released component was found faulty | Reusable frameworks & components, same subdomain (Component advisory and withdrawal) | no | when a release corrects a fault |
 | An approved change to the standard billing integration | The integration as built and approved in Standard billing integration | Reusable frameworks & components, same subdomain (Standard billing integration) | no | when the release is of the billing integration (steward survey, Architecture & Standards 10) |
+| The design quality check of a drafted change | The Design system steward's check of a drafted design system change for design quality and consistency (guarantee 13) | Design systems & UX practices (Design system maintenance, `record-design-quality-check`), same domain | no | when the release is of a design system (tech-048; open register 2, tech2-028) |
 
 ## Outputs
 
@@ -45,6 +48,8 @@ Promises every Product Team that a release of a shared framework or component is
 | A release of the shared component | The component as products may embed it, identified by its version | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 | That a drafted release is not available | That the draft was declined or is not approved | Whoever drafted or asked for the release | no |
 | A released version, for the register | Which version of which item was released | Reusable frameworks & components, same subdomain (Recommendation and adoption register) | no |
+| A released design system version | A design system version containing only changes the Design system steward checked and the Component maintainer approved; the event `design-system-released` is emitted here (guarantee 13; open register 2, tech2-028) | Product design & UX, Product Teams (context-map row "design methods & systems") | no |
+| A release of the standard billing integration | The integration each product embeds, containing only approved changes; the event `billing-integration-released` is emitted here instead of `component-release-published` (guarantee 14; Q-122) | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 
 Data of a product's customers is neither an input nor an output: the Technical Team runs the component nowhere.
 
@@ -69,12 +74,13 @@ Data of a product's customers is neither an input nor an output: the Technical T
 10. Tooling products do not embed is not released here: the domain that builds it releases it, its owning capability approving the build and the release ("Tooling that products do not embed is released by the domain that builds it"; Architecture & Standards 10, amended in review).
 11. An AI & Agent Engineering item the team has agreed is a shared component products embed, taken into the maintained set, is released here ("An AI & Agent Engineering item agreed to be a shared component is released here"; same decision).
 12. Every released version is entered in the one register ("Every released version is entered in the one register"; same decision, citing AI & Agent Engineering 1).
+14. A release of the standard billing integration is published here and gives Product Teams one event ("A release of the standard billing integration gives Product Teams one event"), `tech:event/component-maintenance-and-release/billing-integration-released`, emitted instead of `component-release-published` for that component; Standard billing integration publishes no release and emits no event of its own (Q-122, the billing-integration fold, open register 2 confirmation apply; precedent tech2-028; confirmed by The Board on 10 December 2026 with the round-2 consent).
 
 It promises nothing about what was checked before approval, about what may change between versions, or about how and when adopting teams learn of a release (open questions 2 to 4).
 
 ## Error behaviour
 
-All codes are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows.
+All codes are new and are proposed in this run's notes, except the last four, which came here from Standard billing integration with its publish operation (Q-122). No scenario covers the `undecided` and `not-found` rows.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -88,7 +94,10 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
 | It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether an item the decision does not name is released here. The billing integration, the design system and tooling products do not embed are settled (guarantees 9, 10 and 13) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
+| A release of the standard billing integration is to be published and no billing provider has been selected | `tech.not-found.no-shared-vendor-selected` | Nothing is released (guarantee 14; `standard-billing-integration` precondition 1) | Has the provider selected in Shared vendor selection |
+| The capability is asked, for the standard billing integration, to embed, deploy or run it in a product, to configure the billing service, to give access to the provider's console, or to collect revenue | `tech.declined.integration-is-provided-not-run` | None of it is done here (guarantee 6; `standard-billing-integration` guarantee 5) | The Product Team's DevOps embeds and runs; Revenue collection & billing operations configures and collects; Workplace technology & support for console access |
+| A release of the standard billing integration is to be published and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (`standard-billing-integration` entry, open question 1) |
+| It is needed whether, or by when, a Product Team must take a release of the standard billing integration, or how teams are told | `tech.undecided.billing-integration-release-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (`standard-billing-integration` entry, open question 2) |
 
 ## Rules enforced
 
@@ -123,7 +132,8 @@ No edge to Shared vendor contract ownership, Contract drafting or Billing provid
 2. What is checked before a release is approved (entry, open question 2).
 3. What a version means and how long an earlier release stays available (entry, open question 3).
 4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
-5. Decided for tooling (guarantees 10 and 11); the design system is released here (tech-048; guarantee 13); whether other assets the decisions do not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
+5. Decided (Architecture & Standards 10, amended; AI & Agent Engineering 8; tech-048): what is released here is what is in the maintained reusable set (precondition 1), including the billing integration, the design system and an AI & Agent Engineering item agreed to be a shared component (guarantees 9, 11 and 13); tooling products do not embed is released by the domain that builds it (guarantee 10). An item not in the set is refused with `tech.not-found.component-not-in-reusable-set`; `tech.undecided.component-release-scope` is retired (open register 2, confirmations point 16, 10 December 2026).
 6. Planned retirement of a healthy component has no capability (entry, open question 6).
 7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
 8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.
+9. Decided (Q-122, confirmed 10 December 2026): the publish operation and event of Standard billing integration are folded in here; a release of the integration emits `billing-integration-released` from this capability instead of `component-release-published` (guarantee 14). The Product Team's consumer (`pt:capability/billing-integration-operation`) is to name the new event id.

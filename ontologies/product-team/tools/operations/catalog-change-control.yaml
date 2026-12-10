@@ -284,7 +284,16 @@ operations:
     open: false
     open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 14)."
 
+events:
+  - id: "tech:event/ontology-consistency-checking/consistency-checks-available"
+    direction: consumes
+    fact: "A release of the consistency checks"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"
+    counterpart: "tech:subdomain/ontology-quality-validation-tooling"
+    operation: "pt:operation/catalog-change-control/check-ontology"
+
 open_questions:
-  - "No event: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain."
+  - "No event is emitted: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain. A release of the consistency checks is consumed by check-ontology (added 10 December 2026 under point 23 of The Board's confirmations); Knowledge graph authoring runs the same checks inside the domain."
   - "Whether the team must use the Technical Team's validation tooling is open (contract open question 5)."
   - "issue-pre-release-report (guarantee 8, Product Ontology 11) and record-rollback (guarantee 9, Product Ontology 14) were added 9 December 2026 (open register pt-102); permissions are to be reassembled."

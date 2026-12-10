@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
 ---
 
 # Consensus decision-making
@@ -101,7 +103,7 @@ As the slot's contract says: each member's position on a matter, and at stage 6 
 The slot's open questions apply and are not repeated. The Management Team's own:
 
 1. **The membership steward's part.** The slot names the team's membership role as contributing at stages 3 and 6; the Management graph binds it through the journey's stage roles only, and names the work coordinator as the contributing role. Whether a `relates_to` edge is wanted is for the graph.
-2. *Settled (steward survey decision, Team Management 14):* for the CEO and CTO founder roles the board states the need, defines the vacancy and selects, so the team takes no consensus to open or to select; it checks the hire against its operating budget and gives the board its view. For any other C-suite role, held as a regular team member, the team runs the hiring journey, with both consensus uses, as for any member, within a role the board has set.
+2. *Settled (Team Management 14, as corrected by Board answer 1, open register mgmt2-011, 10 December 2026):* a founder is not hired. When a founder leaves, the board appoints the successor CEO or CTO (in Governance); the Management Team's hiring journey assists and gives the board its view, and no consensus of the team selects the successor. Confirmed on 10 December 2026 (second open register, Confirmation 1): the team gives the board its view by consensus, and the assisting steps are stating the need, describing the role, and screening and proposing candidates; the board chooses and appoints. For any other C-suite role, held as a regular team member, the team runs the hiring journey, with both consensus uses, as for any member, within a role the board has set.
 3. **No context-map row** carries Governance's list of CEO and CTO decisions, or Business Support's facilitation of consensus on request, to the Management Team's own Consensus decisions & escalation. The one row is "Coaching through the Management Team's own deadlocks" (two-way, with the Business Support Team).
 4. **A hiring deadlock and "the domain the matter belongs to".** On people and hiring the answer is direction only (Decisions from review, 7 December 2026); whether the CEO or the CTO gives it is still not set for a hire (open question 6 of the domain map).
 5. **How a member's personal stake changes the decision** is in [Decision conflict handling](decision-conflict-handling.md), open question 1.

@@ -16,7 +16,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11; Talent Development 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084)
 ---
 
 # Research partnership coordination: capability contract
@@ -31,8 +32,8 @@ Promises the Technical Team, and a university or member of the research communit
 | A research partner's approach | That a university or member of the research community has approached Durion, and with what question | External party: universities & research community, through an anti-corruption layer (context-map row "research partnerships") | no | when the partner starts it |
 | Who at the partner the work is done with | That a person at the partner is Durion's counterpart in the work | External party: universities & research community; held in Technology research & experiments | yes | always |
 | Results of joint experiments | What the joint experiments showed | Practical experimentation, same subdomain (`tech:journey/research-partnership`, stage 4) | no | when shared results are recorded |
-| The research agreement | That an agreement with the partner exists, and what it lets each side share. Open: ownership of results, intellectual property, data sharing and signature authority are not defined (entry, open question 3) | Open: Contract support (Business Support Team); no context-map row carries it | no | Open |
-| Alignment with strategic partnerships | Open: whether a research partnership needs the Management Team's agreement (entry, open question 2) | Open: Strategy (Management Team); no context-map row carries it | no | Open |
+| The research agreement | That an agreement with the named partner exists, signed within the delegated limit or, above it, by the Management Team, and what it lets each side share; or that none was made. Open: what it must settle (ownership of results, intellectual property, data sharing; entry, open question 3) | Contract support (Business Support Team), on the two-way row Technology research & experiments to Contract support agreed in Q-084 (to be drawn by the cartographer); any IP assignment goes to Product portfolio management on the existing IP row (Legal 16) | no | before anything is shared with the partner (Talent Development 11) |
+| The Management Team's agreement to the partnership | That the Management Team has agreed to the research partnership by consensus, or refused it with its reason; it is needed before anything is shared (Talent Development 11) | Strategy (Management Team), recorded in `mgmt:capability/strategic-partnership-planning`, on the two-way row Technology research & experiments to the Management Team agreed in Q-084 (Strategy & Governance 1; to be drawn by the cartographer) | no | before anything is shared with the partner |
 
 ## Outputs
 
@@ -47,7 +48,7 @@ Promises the Technical Team, and a university or member of the research communit
 
 1. A research question would benefit from an outside research partner, or a research partner has approached Durion (`tech:journey/research-partnership`, trigger; specification, first scenario).
 2. The other party is a university or a member of the research community (context-map row "Universities & research community"; entry, Exceptions). Open: what the research community includes (entry, open question 7).
-3. Open: whether a research agreement must exist before anything is shared with the partner or a joint experiment starts (`tech:journey/research-partnership` puts the agreement in stage 3, before the joint experiments in stage 4, and records its terms as a gap; entry, open question 3). Until it is decided, sharing or starting stops on `tech.undecided.research-agreement-terms-not-defined`.
+3. Before anything is shared with the partner, the Management Team has agreed to the partnership and a research agreement exists (Talent Development 11; `tech:journey/research-partnership` puts the agreement in stage 3, before the joint experiments in stage 4). Otherwise sharing stops on `tech.not-ready.research-partnership-not-agreed`. Open: what the research agreement must settle (ownership of results, intellectual property, data sharing; entry, open question 3); where that is needed, sharing stops on `tech.undecided.research-agreement-terms-not-defined`.
 4. For recording shared results: joint experiments with the partner have produced results (`tech:journey/research-partnership`, stages 4 and 5; specification, fifth scenario).
 
 ## Guarantees
@@ -71,7 +72,7 @@ Every code but the last is new and is reported in the run notes for `errors.md`.
 | The other party is not a university or a member of the research community | `tech.declined.not-a-research-partner` | No partnership is recorded | Goes to Technology scouting for a tool to evaluate, or to Component sourcing for a vendor. Open where the party's kind is in doubt (entry, open question 7) |
 | Coordination is asked to draft, negotiate or sign a contract, to commit Durion, or to run something in production | `tech.declined.outside-research-partnership-coordination` | Nothing is agreed, signed or run (guarantees 2 and 3) | Goes to Contract support for a contract; runs experiments in the Technical Team's sandboxes |
 | Something is to be shared with the partner, or a joint experiment is to start, and no rule says whether a research agreement is needed first or what it must settle | `tech.undecided.research-agreement-terms-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| A partnership is to be taken up and no rule says whether it counts as a strategic partnership needing the Management Team's agreement | `tech.undecided.research-partnership-strategic-alignment` | Open | Stops and raises the open question (entry, open question 2) |
+| Something is to be shared with the partner and the Management Team has not agreed to the partnership, or no research agreement exists | `tech.not-ready.research-partnership-not-agreed` (existing, raised by Graduate intake) | Nothing is shared (precondition 3) | Asks Strategy for the Management Team's agreement and has the research agreement made through Contract support (Talent Development 11; Q-084) |
 | Shared results are to be recorded and the joint experiments have produced none | `tech.not-ready.no-joint-results-to-record` | No shared results are recorded | Records results once the experiments have produced them |
 | Shared results are to be published, or shown beyond the partner and the Technical Team | `tech.undecided.shared-results-publication-not-defined` | Nothing is published | Stops and raises the open question (entry, open question 5) |
 | A partner withdraws before the joint research is completed | `tech.withdrawn.research-partner-withdrew` | Open; guarantees 2 and 3 still hold | Open (entry, open question 6) |
@@ -103,8 +104,8 @@ No edge is reported. The capability leaves stage 4 of the journey unless a recor
 ## Open questions
 
 1. Settled (Experimentation & Innovation 11; guarantee 6): feedback about graduates is not this capability's; the input and output for it were removed.
-2. Strategic alignment (entry, open question 2): the sixth input is open; a partnership cannot be taken up with certainty until it is decided.
-3. The research agreement (entry, open question 3): precondition 3 and the fifth input are open. No context-map row links the Technical Team and Contract support, so no cross-domain contract carries the request for an agreement or the agreement back.
+2. Strategic alignment: settled (Talent Development 11): a research partnership needs the Management Team's agreement before anything is shared, so `tech.undecided.research-partnership-strategic-alignment` is no longer raised here (open register 2, confirmation point 16). *Decided* (Q-084, confirmed by The Board on 10 December 2026): Strategy agrees it by Management Team consensus (Strategy & Governance 1; not in the board's reserved set), recorded in `mgmt:capability/strategic-partnership-planning`; once agreed, the partnership is run here. The two-way row to the Management Team is to be drawn by the cartographer; no cross-domain contract is written for it yet.
+3. The research agreement (entry, open question 3): *decided in part* (Q-084): a research agreement with a named partner is a partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team; the two-way row to Contract support is to be drawn by the cartographer; no cross-domain contract is written for it yet. Still open (policy content and evidence for `bss-legal`): what the agreement must settle (ownership of results, intellectual property, data sharing), which rests on US state law (state unknown) and, for a Canadian partner, provincial law.
 4. The external-party row "research partnerships" is two-way; what the Technical Team exposes to a partner and requires of one is open in every line, so no cross-domain contract was written for it.
 5. Publication, closing, renewal and withdrawal (entry, open questions 5 and 6): the fourth output is open.
 6. Guarantee 4 rests on the graph's candidate mode and mode reason, and preconditions 1 and 4 and guarantees 1 and 5 on a candidate journey, not on a recorded decision.

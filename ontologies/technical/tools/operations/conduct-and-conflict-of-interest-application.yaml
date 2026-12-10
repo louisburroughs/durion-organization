@@ -65,8 +65,8 @@ operations:
     when_not_to_use: >-
       Never use it to declare for a member, and never for an interest someone else has raised that the member
       has not declared: anyone may raise a stake, but the member declares it and stands aside (Management steward
-      survey, Team Management 10), and the handling is judged and recorded only if the stake is disputed. It does not say whether the member must stand aside,
-      and it never judges a candidate.
+      survey, Team Management 10; one shape for every team, Board answer 9), and the handling is judged and
+      recorded only if the stake is disputed; a disputed stake goes to Governance's intake. It never judges a candidate.
     inputs:
       - fact: "Which matter is before the team for a consensus decision"
         from: "tech:subdomain/consensus-decisions-escalation"
@@ -88,7 +88,6 @@ operations:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-found.conduct-code-or-rule-not-available"
       - "tech.not-permitted.declaration-not-by-the-member"
-      - "mgmt.undecided.personal-stake-in-decision"
     permission: "tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration"
     callers:
       roles:
@@ -96,7 +95,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What counts as an interest and what follows from a declaration are not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
+    open_note: "What follows a declaration is settled for every team until Governance's rule exists: the member stands aside (guarantee 8; Board answer 9; open register 2, tech2-012). What counts as an interest is not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside"
     purpose: "Record that a member who declared an interest has personally stood aside from the decision."
@@ -122,12 +121,12 @@ operations:
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 7]
+    guarantees: [3, 4, 5, 7, 8]
     errors:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-ready.interest-not-declared"
       - "tech.not-permitted.declaration-not-by-the-member"
-      - "mgmt.undecided.personal-stake-in-decision"
+      - "tech.not-ready.too-few-members-to-decide"
     permission: "tech:permission/conduct-and-conflict-of-interest-application/record-standing-aside"
     callers:
       roles:
@@ -135,7 +134,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "In a selection a member who declares an interest stands aside until Governance's rule is recorded, and too few remaining takes the failed-hiring route (Team Management 7). Outside a selection, when the rule requires standing aside and what happens when too few remain are not recorded (contract open questions 1 and 5)."
+    open_note: "In a selection a member who declares an interest stands aside until Governance's rule is recorded, and too few remaining takes the failed-hiring route (Team Management 7; code tech.not-ready.too-few-members-to-decide, a Proposal, open register 2, tech2-034). Outside a selection the member also stands aside under the one shape (guarantee 8; Board answer 9); what happens there when too few remain is not recorded (contract open question 5)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/list-declared-interests"
     purpose: "List, for one matter, which members have declared an interest and which have stood aside."
@@ -173,8 +172,24 @@ operations:
     open: true
     open_note: "Who beyond the Consensus facilitator may see the declarations is not recorded (contract open question 4)."
 
+events:
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-technical-team"
+    direction: consumes
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-technical-team"
+    direction: consumes
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+
 open_questions:
-  - "No event is written: the code and the rule come in from Governance on a context-map row, but no cross-domain contract exists for it and this side does not emit (contract open question 2)."
+  - "The code and the rule come in from Governance on a context-map row and are consumed as the Management Team's two events (the cross-domain contract is in the Management catalog; open register 2, confirmation 23); this side emits nothing (contract open question 2)."
   - "No operation passes a conduct complaint to Employment & separation: no context-map row carries it and who decides that a concern has become a complaint is not recorded (contract open question 3; code tech.undecided.conduct-complaint-hand-over-not-defined is in the contract only)."
   - "No operation withdraws or corrects a declaration, or handles an interest that comes to light after the decision: not recorded (contract open question 5)."
   - "Every operation is closed to AI agents because the mode is human-only; whether an agent may remind members of the rule is not recorded (entry, open question 10)."

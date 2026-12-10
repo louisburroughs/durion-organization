@@ -48,7 +48,7 @@ Takes a release candidate from planning to a deployed release, or back to the pr
 - **Trigger:** A set of changes is ready to go to customers
 - **Outcome:** The release is running in production, or production is safely rolled back, and those affected know what changed
 - **Comes from:** Delivering a product feature; Fixing a product defect; Remediating a vulnerability
-- **Leads to:** Improvement outcome review (pt-product-evolution); Product launch coordination (pt-go-to-market)
+- **Leads to:** Improvement outcome review (pt-product-evolution); Product launch coordination (pt-go-to-market); Team risk reporting (pt-management)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Takes a release candidate from planning to a deployed release, or back to the pr
 | 4 | Deployment to production | Release deployment | Delivery engineer, Site reliability engineer |
 | 5 | Watch on the release after deployment | Reliability monitoring | Site reliability engineer, Delivery engineer |
 | 6 | Roll-back when the release fails | Release planning and rollback, Incident response | Delivery engineer, Incident coordinator |
-| 7 | Reporting of delivery risk<br>*Gap:* What delivery risk is reported to Enterprise risk, and when, is not defined | Release deployment, Enterprise risk register (Management Team) | Delivery engineer, Enterprise risk officer (Management Team) |
+| 7 | Periodic delivery-risk input to the team's risk report<br>*Gap:* What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103) | Release planning and rollback | Delivery engineer, Work coordinator |
 
 ### Fixing a product defect
 
@@ -117,7 +117,7 @@ Takes a security incident affecting the product from detection to a product cont
 | 3 | Escalation when the incident grows | Security incident escalation (Business Support Team), Emergency referral and response | Security incident responder (Business Support Team), Team governance liaison |
 | 4 | Preservation of evidence and logs<br>*Gap:* No product-side capability for preserving incident evidence | Production AI agent oversight, Legal hold handling (Business Support Team) | Site reliability engineer, Records manager (Business Support Team) |
 | 5 | Recovery and hardening of the product | Backup and restore operation, Live product maintenance, Secure coding | Delivery engineer, Product engineer |
-| 6 | Customer and regulator notice<br>*Gap:* Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known | Breach notification (Business Support Team), Incident intake and reporting | Privacy officer (Business Support Team), Support specialist |
+| 6 | Customer and regulator notice<br>*Gap:* Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known | Breach notification (Business Support Team), Customer breach notice delivery | Privacy officer (Business Support Team), Support specialist, Customer success partner |
 | 7 | Joint post-incident review | Post-incident review, Post-incident review (Business Support Team) | Incident coordinator, Security incident responder (Business Support Team) |
 | 8 | Building of the review fixes | Secure coding | Product engineer |
 
@@ -631,12 +631,13 @@ Sets or revises the product's prices and plans within the team pricing limit and
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
+- **Branch** *above-limit-price*: the price is outside the team's pricing limit (stages 4 to 4, then rejoins at stage 5; decided: BOARD-ANSWERS.md, D-13 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md)). Its route is shown in the stages as *above-limit-price:*.
 | 1 | Gathering of market, usage and cost evidence | Market and competitor analysis, Customer analysis, Usage analysis | Business analyst, Pricing steward |
 | 2 | Design of the plans and their service levels | Plan and subscription design, Customer contract register | Pricing steward, Account executive, Business analyst |
 | 3 | Setting of prices with pricing advice | Price setting, Pricing advice (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing steward, Pricing and budget advisor (Business Support Team) |
-| 4 | Check against the team pricing limit<br>*Gap:* The pricing limit's value is not defined. | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team), Price setting | Pricing steward, Service catalog owner (Business Support Team) |
+| 4 | Check against the team pricing limit<br>*Gap:* The pricing limit's value is not defined. Outside the limit only: Governance approves the one price as a recorded exception, and the limit is unchanged, or declines it with reasons, and the team revises the price at stage 3. The accountable Governance role is not agreed (Management open question 13; the contract names the chief executive officer as a candidate), so the stage's roles are unchanged. | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team), Price setting<br>*above-limit-price:* Above-limit price decision (Management Team) as well | Pricing steward, Service catalog owner (Business Support Team) |
 | 5 | Team agreement of prices and plans | Consensus decision-making, Team decision record | Consensus facilitator, Pricing steward |
-| 6 | Configuration in the billing service | Agreed price and plan handover, Billing integration operation, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
+| 6 | Configuration in the billing service | Agreed price and plan handover, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
 | 7 | Notice and migration of existing subscribers<br>*Gap:* Notice obligations depend on each contract and on the customer's state or province (open). | Subscription order handling, Contract obligation advice (Business Support Team) | Pricing steward, Customer success partner, Contract counsel (Business Support Team) |
 | 8 | Update of revenue expectations | Revenue expectation forecasting | Pricing steward, Team finance steward |
 
@@ -1295,7 +1296,7 @@ Corrects an approved term or rule found to be wrong and tells everything that re
 | 4 | Handling of any product incident | Incident response | Incident coordinator, Site reliability engineer |
 | 5 | Correction of the entry | Ontology rule correction method (Technical Team), Catalog error correction, Meaning approval | Catalog steward |
 | 6 | Regeneration of contracts and tools | Contract definition, MCP catalog generation | Contract and tool curator, Product engineer |
-| 7 | Correction of support answers and help content<br>*Gap:* Whether and how customers given a wrong answer are told is not decided. | Ontology-grounded answering, Help content currency | Support specialist, Education content author |
+| 7 | Correction of support answers and help content<br>*Gap:* Which customers received an answer resting on the corrected entry is not traced; Support request handling tells them (Product Ontology 13). | Ontology-grounded answering, Help content currency | Support specialist, Education content author |
 | 8 | Reporting of the risk<br>*Gap:* When a catalog error counts as product risk to report to Enterprise risk is not stated. | Enterprise risk register (Management Team) | Enterprise risk officer (Management Team) |
 
 ### Reviewing that approved rules are right in practice
@@ -1778,7 +1779,7 @@ Raises a situation that crosses teams or cannot wait for consensus to the Manage
 | 1 | Recognition that the situation exceeds the team's authority<br>*Gap:* The criteria for an emergency are not defined. | Emergency referral and response, Incident response | Team governance liaison, Incident coordinator |
 | 2 | Referral to the Management Team | Emergency referral and response, Emergency declaration and coordination (Management Team) | Team governance liaison, Continuity and emergency coordinator (Management Team) |
 | 3 | Carrying out of binding decisions in the team | Emergency referral and response, Trade-off reporting | Team governance liaison, Work coordinator |
-| 4 | Delivery of approved messages to the team's customers | Emergency communications coordination (Management Team), Support request handling | Brand and communications steward (Management Team), Support specialist |
+| 4 | Delivery of approved messages to the team's customers | Emergency communications coordination (Management Team), Incident intake and reporting | Brand and communications steward (Management Team), Support specialist |
 | 5 | Recording of the decisions taken | Team decision record | Consensus facilitator |
 
 ### Planning and tracking the team's work
@@ -1981,7 +1982,7 @@ The team sets its bonus structure within corporate rules and passes the resultin
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Reading of the corporate bonus and pay rules | Role and pay frameworks (Management Team), Role and pay framework alignment (Business Support Team), Corporate bonus rule setting (Management Team) | People and pay framework steward (Management Team), Profit participation steward |
+| 1 | Reading of the corporate bonus rules | Role and pay framework alignment (Business Support Team), Corporate bonus rule setting (Management Team) | People and pay framework steward (Management Team), Profit participation steward |
 | 2 | Design or update of the bonus structure | Bonus structure design, Responsibility allocation | Profit participation steward, Membership coordinator, TMLU steward |
 | 3 | Agreement of the standing bonus structure by consensus | Consensus decision-making, Team decision record | Consensus facilitator, Profit participation steward |
 | 4 | Submission of bonus allocations for payout | Bonus payout (Management Team), Payroll processing (Management Team), Payroll tax withholding (Management Team), Bonus structure design | Profit participation steward, Payroll and benefits administrator (Management Team) |
@@ -2013,10 +2014,11 @@ The team selects and orders goods or outside services for the product within its
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
+- **Branch** *above-limit-purchase*: the purchase is above the outside-buying limit (stages 4 to 4, then rejoins at stage 5; decided: BOARD-ANSWERS.md, D-07 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md); D-06). Its route is shown in the stages as *above-limit-purchase:*.
 | 1 | Check of the need against budget and buying limits<br>*Gap:* The limits for outside buying are not yet defined (CLAUDE.md known gaps). | Budget tracking and variance, Delegated limit setting (Management Team), Delegated limits publication (Business Support Team) | Team purchasing coordinator, Team finance steward |
 | 2 | Build-or-buy position for technical components | Build-or-buy evaluation (Technical Team), Vendor and licence assessment (Technical Team), Open-source licence advice (Business Support Team) | Sourcing analyst (Technical Team), Product engineer |
 | 3 | Sourcing advice and selection of the supplier | Sourcing options advice (Business Support Team), Vendor selection guidance (Business Support Team), Vendor security requirements guidance (Business Support Team) | Sourcing advisor (Business Support Team), Vendor security liaison (Business Support Team), Team purchasing coordinator |
-| 4 | Ordering of the good or service | Product purchasing | Team purchasing coordinator, Team finance steward |
+| 4 | Ordering of the good or service<br>*Gap:* Which Governance role decides an above-limit purchase is not agreed (Management open question 13); a declined request ends the journey with no order. | Product purchasing<br>*above-limit-purchase:* Above-limit purchase decision (Management Team) as well | Team purchasing coordinator, Team finance steward |
 | 5 | Confirmation of receipt and submission for payment | Purchase submission for payment | Team purchasing coordinator |
 | 6 | Invoice processing and payment of the supplier | Supplier invoice processing (Management Team), Team purchase payment (Management Team), Payment run planning (Management Team) | Payables specialist (Management Team) |
 | 7 | Report of the spend against the team's budget | Team spend reporting (Management Team), Budget tracking and variance | Payables specialist (Management Team), Team finance steward |
@@ -2062,15 +2064,15 @@ When a team vendor fails, ends its service or is not renewed, the team replaces 
 - **Trigger:** A team vendor fails, announces the end of a service or model, or the team decides not to renew
 - **Outcome:** The product no longer depends on the vendor, data is returned, the contract is closed and records are kept
 - **Comes from:** Technical: model provider watch; pt-finance: team-vendor-review-and-renewal
-- **Leads to:** Management: supplier risk and exit planning
+- **Leads to:** Management: Enterprise risk, through pt:capability/team-risk-reporting
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Notice of vendor failure or service end | Model provider watch (Technical Team), Key dependency tracking, Reliability monitoring | Model provider watcher (Technical Team), Site reliability engineer, Team purchasing coordinator |
 | 2 | Activation of the exit plan and choice of replacement | Team vendor exit planning, Renewal and exit advice (Business Support Team), Sourcing options advice (Business Support Team), Build-or-buy evaluation (Technical Team) | Team purchasing coordinator, Team finance steward, Sourcing advisor (Business Support Team), Sourcing analyst (Technical Team) |
 | 3 | Contracting of the replacement | Outside service contracting | Team purchasing coordinator |
-| 4 | Return of data and closure of the contract | Contract ending and transfer support (Business Support Team), Customer environment and data migration | Contract counsel (Business Support Team), Delivery engineer, Team purchasing coordinator |
-| 5 | Input to the team's risk report | Supplier risk and exit planning (Management Team), Team risk reporting | Team purchasing coordinator, Work coordinator |
+| 4 | Return of data and closure of the contract | Contract ending and transfer support (Business Support Team), Vendor data recovery | Contract counsel (Business Support Team), Delivery engineer, Team purchasing coordinator |
+| 5 | Input to the team's risk report | Team risk reporting | Team purchasing coordinator, Work coordinator |
 | 6 | Retention of vendor and purchase records | Retention schedule management (Business Support Team), Records disposal (Business Support Team) | Records manager (Business Support Team) |
 
 ### Resolving a dispute with a team vendor
@@ -2373,7 +2375,6 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-2 of this team's 182 capabilities are used by no journey of any team:
+1 of this team's 182 capabilities are used by no journey of any team:
 
-- **Vendor data recovery** (DevOps)
 - **Plan service level confirmation** (SRE)

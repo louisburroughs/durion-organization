@@ -2,8 +2,10 @@
 # Written from bss:catalog/contract/tmlu-procedure-guidance, for
 # tech:journey/first-tmlu-agreement, stage 2.
 # Kept visible: guidance is a service a team asks for and never a gate. The team's question
-# is an input fact. The approval blocks below are the TMLU facilitator's review AFTER the
-# effect, of the explanation only, never of the team's TMLU.
+# is an input fact. The approval blocks below are the TMLU facilitator's approval BEFORE the
+# effect, of the explanation only, never of the team's TMLU (steward survey, Coaching & Advice 7).
+# The facilitator's own help with an unusual case runs in the secondary mode, AI-assisted
+# (open register 2, bss2-002).
 
 id: "bss:tools/operations/tmlu-procedure-guidance"
 status: draft
@@ -103,7 +105,7 @@ operations:
       moment: before_effect
       what_is_approved: "The AI's explanation, reviewed by a person in the TMLU facilitator role against the TMLU procedures (steward survey, Coaching & Advice 7); never the team's TMLU."
     open: true
-    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6); the Technical and Management Teams have no context-map row (contract open question 5)."
+    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6). The Technical and Management Teams are served on the row drawn under decisions row bss-065 (contract open question 5, closed)."
 
   - id: "bss:operation/tmlu-procedure-guidance/request-facilitator-help"
     purpose: "Pass an unusual case to the TMLU facilitator, who helps the team apply the procedures."
@@ -144,6 +146,49 @@ operations:
     open: false
     open_note: ""
 
+  - id: "bss:operation/tmlu-procedure-guidance/issue-facilitator-help"
+    purpose: "Give the team that asked a person's help in applying the TMLU procedures to an unusual case."
+    kind: command
+    mode: "ai-assisted"
+    when_to_use: >-
+      Use it when an unusual case, or one that cannot be told to be usual, has been passed to
+      the TMLU facilitator, who then helps the team apply the procedures (steward survey,
+      Coaching & Advice 7). AI may help the facilitator prepare; the facilitator gives the help.
+    when_not_to_use: >-
+      It changes or waives no procedure, approves no TMLU and decides nothing about the team's
+      TMLU. A question the procedures do not answer at all is one for Governance.
+    inputs:
+      - fact: "An unusual case, passed to a person"
+        from: "bss:role/tmlu-facilitator"
+        personal_data: true
+        required: always
+        note: "From request-facilitator-help; added for open register 2, bss2-002."
+      - fact: "TMLU procedures"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Content not recorded (contract open question 1)."
+    outputs:
+      - fact: "The facilitator's help with an unusual case"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 5, 6, 8]
+    errors:
+      - "bss.not-ready.tmlu-procedures-not-received"
+      - "bss.not-found.tmlu-procedures-silent-on-question"
+      - "bss.declined.tmlu-procedures-stay-with-governance"
+      - "bss.declined.tmlu-procedure-guidance-is-not-approval"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
+    permission: "bss:permission/tmlu-procedure-guidance/issue-facilitator-help"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes a case unusual is not recorded (contract open question 4); what is kept of the help is open (contract open question 6). The output reaches the asking team's Responsibilities & TMLUs; for the Technical and Management Teams on the row drawn under decisions row bss-065."
+
   - id: "bss:operation/tmlu-procedure-guidance/read-procedure-explanation"
     purpose: "Read an explanation that was given to the team that asked."
     kind: query
@@ -172,10 +217,13 @@ operations:
       roles:
         - "bss:role/tmlu-facilitator"
         - "pt:role/tmlu-steward"
+        - "bss:role/bss-tmlu-record-keeper"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether explanations are kept at all is open (contract open question 6)."
+    open_note: "Whether explanations are kept at all is open (contract open question 6). Callers other than the facilitator are candidate roles of the asking team."
 
 events: []
 
@@ -183,6 +231,6 @@ open_questions:
   - "The TMLU procedures are not in a catalog or the RAG, so no explanation can be given today (contract open question 1)."
   - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write, so no event is defined."
   - "No context-map row carries a question the procedures do not answer back to Governance (contract open question 3)."
-  - "The facilitator's own help with an unusual case has no operation: the mode makes every command unattended, and the secondary mode (AI-assisted) cannot be expressed in this file."
-  - "No context-map row carries TMLU facilitation to the Technical or Management Teams, so no caller is defined for them, though this design was written for the Technical Team's journey (contract open question 5). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
+  - "The facilitator's own help with an unusual case is issue-facilitator-help, which names the secondary mode AI-assisted (open register 2, bss2-002; an operation may name a secondary mode, CONFIRMATIONS point 1)."
+  - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 5, closed); no cross-domain contract is written for them yet, so no event is defined. The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
   - "Whether explanations and questions are kept, where and for how long is not decided (contract open question 6)."

@@ -91,7 +91,8 @@ operations:
       "returned" with Standards' reason (steward survey, Architecture & Standards 5).
     when_not_to_use: >-
       Never to show a proposal as a standard or without the advice marking, and never to withdraw advice
-      for a returned proposal. Not usable while it is undecided whether teams are consulted before submission.
+      for a returned proposal. Hearing the teams a standard would bind is not done here: it sits in
+      Standards proposal drafting (tech2-034); a proposal shown here is already marked as advice.
     inputs:
       - fact: "A proposed standard"
         from: "tech:subdomain/technical-standards"
@@ -112,7 +113,6 @@ operations:
     errors:
       - "tech.declined.standard-proposal-binds-no-team"
       - "tech.not-found.standard-proposal-not-found"
-      - "tech.undecided.standards-consultation-before-submission"
     permission: "tech:permission/standards-publication-and-guidance/publish-proposal-as-advice"
     callers:
       roles:
@@ -125,7 +125,7 @@ operations:
       moment: after_effect
       what_is_approved: "That each proposal shown since the last review is marked as advice."
     open: true
-    open_note: "Contract open question 3: when a proposal is shown to teams is undecided."
+    open_note: "Contract open question 3, narrowed (Q-004, second confirmation cycle, 10 December 2026): whether the teams are consulted is settled, the hearing of binding teams sitting in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034), and a proposal shown here is already marked as advice; tech.undecided.standards-consultation-before-submission is removed with no replacement. No recorded rule sets the moment at which a proposal is shown."
 
   - id: "tech:operation/standards-publication-and-guidance/issue-guidance-answer"
     purpose: "Answer a team's question on meeting an approved standard."

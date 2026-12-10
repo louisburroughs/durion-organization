@@ -109,7 +109,6 @@ operations:
     guarantees: [6, 7]
     errors:
       - "mgmt.not-found.payment-dispute-not-found"
-      - "mgmt.undecided.chargeback-evidence-route"
     permission: "mgmt:permission/payment-dispute-handling/request-chargeback-evidence"
     callers:
       roles:
@@ -122,7 +121,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was asked of the team was only what the response needs."
     open: true
-    open_note: "The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16). No context-map row carries the request or the evidence, and which role answers is a parked role question (contract open question 2)."
+    open_note: "The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16), on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management and Product Team context maps; second open register, pt2-034); the evidence comes back from pt:capability/customer-contract-register's hand-over-chargeback-evidence. Which role answers is a parked role question (contract open question 2)."
 
   - id: "mgmt:operation/payment-dispute-handling/issue-chargeback-response"
     purpose: "Send the response to a routine chargeback, with its evidence, through the billing provider."
@@ -137,7 +136,7 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
-        note: "No context-map row carries it (contract open question 2)."
+        note: "Returned by hand-over-chargeback-evidence of pt:capability/customer-contract-register on the existing two-way row 'Requests for chargeback evidence; the evidence back' (pt2-034)."
       - fact: "A role holder's approval of a large chargeback or of a hand-over"
         from: "mgmt:role/billing-operations-specialist"
         personal_data: false
@@ -261,5 +260,5 @@ events:
 
 open_questions:
   - "The validator requires every command of an AI-autonomous capability to be unattended with review after effect; the graph's secondary mode (a role holder approves large chargebacks and any hand-over) is named as an input fact. How a secondary mode is written is for the Technical Team's method."
-  - "No context-map row carries the request for evidence to a Product Team or the evidence back; request-chargeback-evidence and issue-chargeback-response depend on it."
+  - "Settled (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the request for evidence and the evidence back travel on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). No cross-domain contract is written for that row, so no event is defined for it here."
   - "The billing service provider is written as an external party, reached through the anti-corruption layer in Revenue collection & billing operations."

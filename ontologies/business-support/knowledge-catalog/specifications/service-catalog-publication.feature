@@ -8,13 +8,15 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode)
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6;
 #          People Enablement 5; Coaching & Advice 4),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
 # Covers keeping a service's listing, with the decided cases: the people-practice service (People
 # Enablement 5), the Coaching & Advice services (Coaching & Advice 4), the Technical Team's services
 # (Shared Operations 10) and a change the agreement owner does not accept (Service Management 6).
 # Not covered, because undecided: how teams are told of a change to the catalog; a declined catalog
-# change beyond the draft not standing; which Technical Team subdomain is the party to its agreements.
+# change beyond the draft not standing. The Technical party is settled: Packaging & dissemination,
+# through tech:capability/technical-service-offering as the single contact point (bss2-056).
 # See Open questions in capabilities/service-catalog-publication.md.
 Feature: Service catalog publication
 

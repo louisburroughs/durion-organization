@@ -41,13 +41,13 @@ The two maps word what crosses the same way and both show it two-way. The Manage
 
 Shared services management subdomain, Shared Operations domain, Management Team. It owns the meaning of what is exposed: the service agreements with the Business Support and Technical Teams sit there (Management domain map; Business Support glossary, "Service agreement"). Service catalog & service levels is the other side of each agreement and the customer of this link. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/service-agreement-management`. Receiving capabilities: `bss:capability/service-level-definition` (keeps levels "in step with the service agreements") and `bss:capability/service-catalog-publication`.
+Source capability: `mgmt:capability/service-agreement-management`. Receiving capabilities: `bss:capability/service-level-definition` (keeps levels "in step with the service agreements"; the receiving operation of a changed agreement is `bss:operation/service-level-definition/propose-service-level`, second confirmation cycle, Q-051 item 5) and `bss:capability/service-catalog-publication`.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The service agreement in force | The last agreement both sides agreed for a service | no | Once agreed (capability contract, guarantee 4) |
+| The service agreement in force | The last agreement both sides agreed for a service, including a first agreement for a new service (event `mgmt:event/service-agreement-management/service-agreement-made`; second confirmation cycle, 10 December 2026, Q-111) | no | Once agreed (capability contract, guarantees 4 and 12) |
 | The changed service agreement | The agreement as both sides agreed it after a decided change | no | Once both sides have agreed the change (guarantee 1) |
 | The withdrawn service agreement | That the agreement for the service has ended by agreement | no | Once both sides have agreed the withdrawal (guarantee 2) |
 
@@ -100,5 +100,5 @@ This is an **agreed message between two parties to an agreement**, published by 
 1. A withdrawal or change that moves a responsibility a decision from review assigned to Business Support (capability entry, open question 1).
 2. Whether the Management side may hold an agreement unchanged against a change Business Support decided, and what follows (entry, open question 2).
 3. What an agreement contains, and whether it states the service levels or refers to the published ones (entry, open question 6; `bss:catalog/capability/service-level-definition`, open question 3).
-4. Whether a change is checked against service standards first (entry, open question 3).
+4. Whether a change is checked against service standards first (entry, open question 3). Answered for an existing agreement by The Board's C-22 (10 December 2026): it changes at once when a service standard changes, on `tech-experimentation-innovation`'s condition; the check for a first agreement is `mgmt.not-ready.service-standards-check-not-finished`.
 5. Whether usage, performance and satisfaction reports reach Shared services management over this row: the Business Support graph sends them to Shared services management from Service Management subdomains with no row of their own (Business Support review notes for capacity-shortfall-response and people-practice-materials-upkeep).

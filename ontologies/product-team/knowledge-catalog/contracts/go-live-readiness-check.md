@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-042)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-043)
 ---
 
 # Go-live readiness check: capability contract
@@ -88,6 +89,6 @@ Edges in the Product Team graph: `go-live-readiness-check` `requires` `recovery-
 
 ## Open questions
 
-1. **The approving role and the accountable role** (open register, pt-044): parked.
+1. **The approving role and the accountable role** (open register, pt-044). The accountable role was answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Site reliability engineer (`pt:role/site-reliability-engineer`), a candidate role (open register 2, pt2-042). The approving role is still a role question, parked (open register 2, pt2-041).
 2. **The approved requirements are not written**; where the team's own targets are recorded is open.
 3. **Realization** is for Component sourcing to propose.

@@ -28,6 +28,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-002)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-025)
 ---
 
 # Ambiguity detection: capability contract
@@ -71,7 +73,7 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 
 ## Error behaviour
 
-`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (the first is worded for the rule-proposal method; its use here is proposed in the notes); the other codes are new with this contract and are proposed in the notes. `tech.not-ready.ambiguity-criteria-not-written` (replacing `tech.undecided.ambiguity-criteria-not-defined`) and `tech.not-ready.method-version-not-trialled-and-tested` follow from the steward survey (AI & Agent Engineering 10) and are listed for the error vocabulary in the survey knock-on notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (the first is worded for the rule-proposal method; its use here is proposed in the notes); the other codes are new with this contract and are proposed in the notes. `tech.not-ready.ambiguity-criteria-not-written` (replacing `tech.undecided.ambiguity-criteria-not-defined`) and `tech.not-ready.method-version-not-trialled-and-tested` follow from the steward survey (AI & Agent Engineering 10) and are listed for the error vocabulary in the survey knock-on notes. `tech.not-ready.ambiguity-criteria-not-written` stays narrow: it covers only criteria not yet written; criteria written but not yet approved are refused by Ambiguity criteria writing with `tech.not-ready.ambiguity-criteria-not-approved` (open-register-2 tech2-002: two codes). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -105,6 +107,8 @@ Edges to other capabilities of `tech:journey/domain-agent-method-release` only. 
 | Ambiguity detection | parallel_with | Agent-led domain research (`tech:capability/agent-led-domain-research`) | Both in stage 3, "Design of the research, ambiguity-detection and rule-proposal steps" |
 | Ambiguity detection | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 3; an unsupported point stays an open question under both methods |
 | Ambiguity detection | precedes | Practical experimentation (`tech:capability/practical-experimentation`) | Stage 3 before stage 4, "Trial of the method in a tools-development sandbox". The approval itself waits on the trial and the missed-ambiguity test (AI & Agent Engineering 10); the edge is kept as `precedes` because the design precedes the trial |
+
+No edge shows that the approval of a version waits on the missed-ambiguity test (open-register-2 tech2-025: draw no edge). The test (stage 5 of `tech:journey/domain-agent-method-release`) and the approval both belong to this capability, so an edge would point it at itself; the wait is carried by stage order and by guarantee 7 with `tech.not-ready.method-version-not-trialled-and-tested`.
 
 ## Links
 

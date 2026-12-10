@@ -46,10 +46,49 @@ operations:
       roles:
         - "pt:role/tmlu-steward"
         - "bss:role/bss-tmlu-record-keeper"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams are open (contract open question 4), so no caller is defined for them; the Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
+    open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 4, closed); callers are candidate roles. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
+
+  - id: "bss:operation/quarterly-tmlu-review-facilitation/request-review-reminders"
+    purpose: "Ask TMLU facilitation to hold the team's review dates and remind it when a review falls due."
+    kind: command
+    when_to_use: >-
+      Use it when a team wants reminders of its members' TMLU reviews and gives the dates
+      itself. TMLU facilitation holds the dates only because the team asked (steward survey,
+      Coaching & Advice 7).
+    when_not_to_use: >-
+      A team that keeps its own dates does not need it. It sets no interval and opens no
+      review: the interval stays Governance's procedure content and the review is the team's.
+    inputs:
+      - fact: "The team's review dates"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held only when the team asks for reminders (steward survey, Coaching & Advice 7); added for open register 2, bss2-002."
+    outputs:
+      - fact: "That the team's review dates are held for reminders"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [5, 7]
+    errors:
+      - "bss.not-ready.tmlu-procedures-not-received"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
+    permission: "bss:permission/quarterly-tmlu-review-facilitation/request-review-reminders"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "bss:role/bss-tmlu-record-keeper"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How long dates are held, and whether a team may withdraw them so that they are no longer held, is not recorded (contract open question 2 covers the interval only); callers are candidate roles."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/notify-review-due"
     purpose: "Remind a team that a member's TMLU review falls due."
@@ -201,6 +240,6 @@ events: []
 open_questions:
   - "How a request for support arrives, and what intake may record of a confidential service, is not decided (contract open question 1)."
   - "Reminders are sent only on dates a team gives when it asks for them (steward survey, Coaching & Advice 7); the review interval stays Governance's and is not recorded (contract open question 2)."
-  - "No context-map row carries TMLU facilitation to the Technical or Management Teams, so no caller is defined for them (contract open question 4)."
+  - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 4, closed); no cross-domain contract is written for them yet."
   - "What AI may be given to prepare an agenda is not decided (contract open question 5)."
   - "The cross-domain contract for 'TMLU negotiation & reviews' does not yet expose support with a review, so no event is emitted (contract open question 6)."

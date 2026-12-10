@@ -85,7 +85,8 @@ operations:
       only once the Ontology methodologist has approved it.
     when_not_to_use: >-
       It changes no team's ontology and rates no team. Do not read a measurement against an assumed
-      coverage meaning or quality criterion: both are open.
+      quality criterion: none is written. Coverage is read as domain coverage and guide 6
+      completeness (Experimentation & Innovation 9).
     inputs:
       - fact: "Quality measurements"
         from: "tech:subdomain/ontology-quality-validation-tooling"
@@ -104,7 +105,6 @@ operations:
     preconditions: [2, 4]
     guarantees: [1, 2, 4]
     errors:
-      - "tech.undecided.coverage-meaning-not-agreed"
       - "tech.undecided.consistency-criteria-not-defined"
       - "tech.declined.outside-ontology-practice-assessment"
     permission: "tech:permission/ontology-practice-assessment/propose-assessment"
@@ -120,7 +120,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted assessment becomes the practice assessment."
     open: true
-    open_note: "Contract open question 2: coverage meaning and quality criteria."
+    open_note: "Contract open question 2: quality criteria. Coverage meaning settled (Experimentation & Innovation 9); tech.undecided.coverage-meaning-not-agreed removed (open-register-2 CONFIRMATIONS.md point 16)."
 
   - id: "tech:operation/ontology-practice-assessment/approve-assessment"
     purpose: "Approve a drafted assessment, with the gaps judged worth a method change, so that it is used to revise the methods."

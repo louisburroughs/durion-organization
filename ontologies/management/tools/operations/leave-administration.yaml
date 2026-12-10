@@ -55,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether anyone agrees the timing of leave, what happens to a request outside the entitlement, and what the member's team is told are open (contract error behaviour; entry open questions 5 and 6). How leave reaches the pay run is open (entry open question 8)."
+    open_note: "Whether anyone agrees the timing of leave, what happens to a request outside the entitlement, and what the member's team is told of ordinary leave are open (a long absence and the return are settled: steward survey Human Resources 16, contract guarantee 7) (contract error behaviour; entry open questions 5 and 6). How leave reaches the pay run is open (entry open question 8)."
 
   - id: "mgmt:operation/leave-administration/check-leave-entitlement"
     purpose: "Say what leave an employee is entitled to under the rules published for where the person works."

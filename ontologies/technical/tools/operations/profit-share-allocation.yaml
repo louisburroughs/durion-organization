@@ -74,7 +74,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "On Business Support's context-map row 'profit participation'; the Technical Team's map has no matching row (contract open question 6)."
+        note: "Carried by bss:event/profit-participation-calculation/profit-participation-issued, the same event issued for every team's share, one per team per period (second confirmation cycle, Q-054). The mirror row 'Team budget & profit-share allocation | the team's calculated share of company profits for a period, from Profit participation calculation | Into the Technical Team' is agreed; the cross-domain contract now exists (bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation)."
       - fact: "The period the share is for"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -162,7 +162,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 8: how a personal stake that every member has is handled. A failed consensus goes to facilitation, then Governance, and returns to the team (Team Management 3)."
+    open_note: "Contract open question 8: how a personal stake that every member has is handled (parked as open by The Board, open register 2, confirmation 19). A failed consensus goes to facilitation, then Governance, and returns to the team (Team Management 3)."
 
   - id: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
     purpose: "Pass the team's agreed allocation on to be paid out through payroll."
@@ -203,8 +203,17 @@ operations:
     open: true
     open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), but no context-map row or cross-domain contract carries the Technical Team's allocation to Payroll & benefits yet."
 
+events:
+  - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    direction: consumes
+    fact: "A team's profit participation, calculated under the profit participation rules in force (for the Technical Team: its share of total company profits for the period, one per period)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "tech:operation/profit-share-allocation/record-allocation-proposal"
+
 open_questions:
-  - "No event is written: no cross-domain contract carries the calculated share into the team or the agreed allocation to Payroll & benefits (contract open questions 5 and 6)."
+  - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists). No event is written for the agreed allocation to Payroll & benefits: no cross-domain contract carries it (contract open question 5)."
   - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
   - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it."
   - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

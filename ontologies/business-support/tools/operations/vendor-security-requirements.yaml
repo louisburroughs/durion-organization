@@ -116,12 +116,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the team that asks; no context-map row carries it (contract open question 2)."
+        note: "From the team that asks: for a Product Team, Purchasing & outside services on the two-way row decided in the second confirmation cycle (Q-100; The Board's C-27, 10 December 2026; drawn by the cartographer); for the Management Team, Procurement (mgmt-073, bss-041). No row carries it from the Technical Team (contract open question 2). Stays 'open' because the asking subdomain differs by team."
       - fact: "The vendor's evidence"
         from: "open"
         personal_data: false
         required: always
-        note: "Provided through the team that asks. Which evidence is acceptable, and whether it holds personal data, are open (contract open question 4)."
+        note: "Provided through the team that asks, on the same rows. Which evidence is acceptable, and whether it holds personal data, are open (contract open question 4)."
       - fact: "Privacy requirements for vendors"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -155,7 +155,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Which of this capability and Vendor security requirements guidance holds the assessment is open (contract open question 6); which evidence is acceptable is open (open question 4)."
+    open_note: "Decided (The Board, 10 December 2026, C-27; Q-100 option (a)): this capability holds the vendor check; Vendor security requirements guidance only explains, helps gather evidence and reads the signed-off result (contract guarantee 11, open question 6). Which evidence is acceptable is open (open question 4); which role signs off is a role question."
 
   - id: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
     purpose: "Approve a proposed assessment result so that it is passed to the team that asked."
@@ -175,6 +175,11 @@ operations:
       - fact: "The approved assessment result"
         to: "open"
         personal_data: false
+        note: "To the team that asked, before it chooses (Data Management & Security 12); for the Management Team, Procurement (mgmt-073)."
+      - fact: "The approved assessment result, for a Product Team"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        note: "On the two-way row decided in the second confirmation cycle (Q-100; C-27): advice before the team's choice, not an approval of the purchase; a conditional input of pt:operation/outside-service-contracting/request-contract, never a precondition (contract guarantee 12). No cross-domain contract yet, so no event is defined."
       - fact: "Recommended contract terms"
         to: "bss:subdomain/contract-support"
         personal_data: false
@@ -182,10 +187,9 @@ operations:
         to: "bss:subdomain/security-policy-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 3, 4, 8]
+    guarantees: [2, 3, 4, 8, 11, 12]
     errors:
       - "bss.declined.vendor-assessment-result-not-accepted"
-      - "bss.undecided.vendor-non-conformance-handling"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements/approve-vendor-assessment-result"
     callers:
@@ -199,7 +203,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms; no context-map row carries it to the team or to Contract support yet (contract open question 2); what follows a result of not met beyond recommended terms is open (open question 3)."
+    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms. Decided (C-27; Q-100): the sign-off is held here, and a Product Team gets the result on its own two-way row; no row carries it to the Technical Team or to Contract support yet (contract open question 2). Decided (Legal 3): a result of not met is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the approval signs off the result, not the purchase."
 
   - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
     purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
@@ -211,7 +215,8 @@ operations:
     when_not_to_use: >-
       It never returns a draft or an unapproved result. It is not a statement that a
       vendor meets the requirements, and it does not say whether a contract may be signed.
-      For a customer or partner contract, whether it applies is not decided.
+      It does not apply to a customer or partner contract whose counterparty is not a vendor
+      (Legal 2: vendor security applies to vendors only).
     inputs:
       - fact: "The contract request"
         from: "bss:subdomain/contract-support"
@@ -234,7 +239,7 @@ operations:
       - "bss.not-ready.vendor-security-requirements-not-approved"
       - "bss.not-ready.vendor-assessment-result-not-approved"
       - "bss.not-found.no-vendor-security-requirement-published"
-      - "bss.undecided.vendor-security-requirements-for-non-vendor-contract"
+      - "bss.declined.vendor-security-requirements-for-vendors-only"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements/read-vendor-security-requirements"
     callers:
@@ -259,9 +264,10 @@ events:
     operation: "bss:operation/vendor-security-requirements/approve-vendor-security-requirements"
 
 open_questions:
-  - "No context-map row and no cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'."
-  - "What follows when a vendor does not meet a requirement is open (contract open question 3); no exception, decline or withdraw operation is designed."
+  - "No cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'. Rows are decided for Procurement (mgmt-073) and for a Product Team's Purchasing & outside services (Q-100; C-27, 10 December 2026). Once the Product Team row's cross-domain contract exists, an emitted event for the signed-off result, consumed by pt:operation/outside-service-contracting/request-contract, replaces the guidance's removed event bss:event/vendor-security-requirements-guidance/vendor-check-result; its id is not named by any source."
+  - "Decided (The Board, 10 December 2026, C-27): the vendor check is held here; the guidance capability's check operations (propose-, approve-, decline-vendor-check-result) and its event are removed by its owner; its read-vendor-check-result reads the result signed off here."
+  - "Decided (Legal 3): when a vendor does not meet a requirement, the owning team handles the risk by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the exception is recorded with policy-non-conformance-handling, so no exception operation is designed here."
   - "Decided (Data Management & Security 12): the check comes before the team's choice and the data classification sets which requirements apply; the contract journey's stages are still to be brought in line (contract open question 5)."
-  - "Whether the capability applies to a customer or partner contract is open (contract open question 1)."
+  - "Decided (Legal 2): the capability applies to vendors only; a customer or partner contract whose counterparty is not a vendor is declined with bss.declined.vendor-security-requirements-for-vendors-only (new; contract open question 1)."
   - "The vendor's evidence is marked as holding no personal data on an assumption that is to be reviewed (contract open question 4)."
   - "The design was written for the contract journey; the capability is used by fourteen other journeys whose asking roles are not listed here."

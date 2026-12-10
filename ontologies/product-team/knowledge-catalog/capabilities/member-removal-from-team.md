@@ -75,7 +75,6 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Whether the member concerned counts as having a personal stake and so takes no part in the consensus.
 - Whether a removal leads to termination or to redeployment, and what the team passes to Employment & separation.
 - A removal the team cannot agree on.
 - What becomes of the removed member's TMLU record.
@@ -112,7 +111,7 @@ That members have raised that a named member should leave, the team's decision, 
 3. **Whether the member concerned takes part in the consensus** (journey gap, stage 2). Settled: the conflict-of-interest rule requires a member with a personal stake to declare it and stand aside (steward survey, Management other 18). Settled (open register, pt-099): the member whose removal is decided is such a member: they declare the stake, stand aside and are heard first.
 4. **What a removal leads to.** "Whether a team removing a member from the team leads to termination or to redeployment is not decided" (`mgmt:journey/termination`, stage 1, gap); how a removed member finds another team is not defined (`pt:journey/member-removal`, stage 5, gap); the invariant's first open question is the same point.
 5. **A removal the team cannot agree on.** The recorded route for a failed consensus (Business Support's consensus facilitation, then escalation, the outcome returning the matter to the team) was decided for hiring decisions only.
-6. **The removed member's TMLU record**, and the original for a termination case: no capability covers passing it to Governance (`pt:journey/member-removal`, stage 5, gap).
+6. **The removed member's TMLU record.** Settled for the original: the team keeps it, and it goes to Governance only when a termination case starts, from the member's team (open register, confirmation 2, 9 December 2026); the hand-over is an operation of TMLU record keeping (`pt:catalog/contract/tmlu-record-keeping`, guarantee 9). Still open: what becomes of the record otherwise when a member is removed.
 7. **No policy entry states the delegation.** Whether a Product Team policy "the team may remove a member from the team" should be written, as for selection and exchanges.
 8. **Role question, parked:** who holds the Membership coordinator role, who coordinates when that role holder is the member concerned, and whether "member" needs a role of its own.
 9. **Law.** Whether any law bears on a team's removal of a member (for example anti-discrimination or anti-retaliation law applying to a change of assignment short of termination) is not stated here: the RAG holds no source. US federal law first, then the states involved, which are not listed; Canada differs by province.

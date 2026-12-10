@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+  - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
 ---
 
 # Renewal and licence tracking: capability contract
@@ -33,13 +34,15 @@ Promises whoever sets up company software for a new employee that the tracking t
 | The question whether a licence is available | For which company software a licence is wanted | Workplace technology & support (Company software administration; Workplace technology administrator) | no | when software that needs a licence is set up |
 | The use of a licence | That a licence has been taken into use. Open: whether it names the person or only counts, and whether it is reported directly or read from the asset register (entry, open questions 1 and 2) | Workplace technology & support (graph: "use of the licences"; Workplace technology administrator, "licence use from the asset register") | Open; the record of who holds company software stays in Workplace technology & support | when a licence is taken into use |
 | The need for a licence | That company software a new employee is to have needs a licence the corporation does not hold | Workplace technology & support (graph: "reporting of the need") | no | when no licence is available |
+| The release of a leaver's licence | That a licence a leaver used is to be released (guarantee 7) | Workplace technology & support (Joiner and leaver setup, leaver side) | Open, as for the use of a licence | for a departure |
+| That the legal hold check has cleared | That no legal hold stops the licence being released, checked again when the release takes effect (Shared Operations 14; conflict 25) | Records management & retention (Business Support Team; `bss:capability/legal-hold-handling`). Open: no context-map row carries it (open question 4) | no | for a departure, before the release |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Whether a licence is available | That the corporation holds, or does not hold, a licence that is not in use | Workplace technology & support (Company software administration) | no |
-| The tracking brought up to date | That a licence is shown as in use | Procurement; Workplace technology & support | no |
+| The tracking brought up to date | That a licence is shown as in use, or, for a leaver once the legal hold check has cleared, as released (guarantee 7) | Procurement; Workplace technology & support | no |
 | The licence need shown for purchase | Which licence the corporation does not hold and needs | Corporate buyer (Procurement; Corporate purchasing). Open: who states the need to purchasing (entry, open question 4) | no |
 
 ## Preconditions

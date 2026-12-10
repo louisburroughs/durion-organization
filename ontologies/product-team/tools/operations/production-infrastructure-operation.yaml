@@ -194,7 +194,7 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 9]
     errors:
       - "pt.not-ready.production-change-not-approved"
       - "pt.not-permitted.production-access-granted-in-identity-access-management"
@@ -214,7 +214,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the access request for the member is passed to Identity & access management."
     open: true
-    open_note: "Contract open questions 1, 5 and 6: access during a transfer, the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
+    open_note: "Contract open questions 1, 5 and 6: when the transfer overlap ends and which team's Delivery engineer approves (both teams holding access for an overlap is settled, Product Evolution 14 and 15, guarantee 9), the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
 
   - id: "pt:operation/production-infrastructure-operation/read-production-state"
     purpose: "Read what the product's production consists of, whether it runs as last approved, and the drafts awaiting approval."

@@ -28,6 +28,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
 ---
 
 # Team risk reporting
@@ -45,7 +48,7 @@ The report is assembled from what the team's other capabilities already hold:
 - **Financial risks** from Financial risk reporting (`pt:capability/financial-risk-reporting`, Finance), which `precedes` this capability. The financial-risk input stands on the approval of the Team finance steward (`pt:role/team-finance-steward`) alone, with no separate consensus on the input; the team's consensus approves the whole report (open register, pt-028). It no longer goes to Enterprise risk on its own (L3); Financial risk reporting's `relates_to` edge to Enterprise risk and its `precedes` edge to `mgmt:capability/enterprise-risk-register` are removed (pt-032). Product Team context-map row Team budget & P&L to Project management, "financial risk report, an input to the team's risk report" (pt-031).
 - **The team's own vendor risk result** from Purchasing & outside services (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`). The team makes and keeps its own result; nobody outside the team approves it (open point 2). This becomes an internal input; the Management map's row is unchanged (L3).
 - **The residual key-person dependency and continuity input** (`pt:capability/key-dependency-tracking`), as aggregates naming no member and no personal data (Risk & Compliance 5). `pt:capability/key-dependency-tracking` `precedes` this capability, and a row Product succession & continuity to Project management carries the residual key-person dependency (open register, pt-030).
-- **Delivery risk and AI-agent risk** as periodic inputs: delivery risk from DevOps through the existing row, and AI-agent risk from `pt:capability/production-ai-agent-oversight` in SRE, sent through Project management (open register, pt-029). What the periodic report holds is Enterprise risk's policy content (mgmt-103) and no list of risks is fixed here.
+- **Delivery risk and AI-agent risk** as periodic inputs (open register, pt-029): delivery risk from `pt:capability/release-planning-and-rollback` in DevOps, where deployment risk is weighed, by a new Product Team context-map row DevOps to Project management, "Periodic delivery risk (from release planning and rollback), an input to the team's risk report" (open register 2, pt2-017); and AI-agent risk from `pt:capability/production-ai-agent-oversight` in SRE, by the row SRE to Project management. Both capabilities `precede` this one, as inputs to the team's risk report (open register 2, pt2-036). What the periodic report holds is Enterprise risk's policy content (mgmt-103) and no list of risks is fixed here.
 
 **Event-driven reports keep their own routes** to Enterprise risk (customer data loss, emergency referral, an AI-agent incident); only the periodic inputs above move into the team report (L3, notes; pt-029).
 
@@ -84,7 +87,7 @@ No catalog policy governs this capability. Recorded: [Consensus, not voting](../
 
 ## Used by
 
-`mgmt:journey/enterprise-risk-reporting-cycle`, stage 1. Which Product Team journey stages use it (for example `pt:journey/financial-risk-reporting` stage 4 and `pt:journey/team-vendor-exit` stage 5, "Report of supplier risk") is listed in the notes file of this change as a graph change for the knowledge steward.
+`mgmt:journey/enterprise-risk-reporting-cycle`, stage 1; `pt:journey/financial-risk-reporting` stage 4; and `pt:journey/team-vendor-exit` stage 5, "Input to the team's risk report", which no longer uses `mgmt:capability/supplier-risk-and-exit-planning`: the team's own vendor risk reaches Enterprise risk only inside this report (open register 2, pt2-005; leftover L3).
 
 ## Specification
 
@@ -104,7 +107,7 @@ None is reported. Key-person dependency and continuity inputs can point to one m
 2. **What a team risk is**: no definition or rating scale is recorded; the enterprise risk taxonomy is not yet defined.
 3. **The context-map row** from the Product Team's Project management to Enterprise risk is implied by Risk & Compliance 5 and L3; it is drawn in stage 2 of this change. Until then the register stops on `mgmt.undecided.risk-report-link-not-agreed`.
 4. **Which role records the team's consensus and sends the report** (Work coordinator is a candidate); role question, parked in the Management domain map.
-5. **Closed (open register, pt-029):** delivery risk and AI-agent risk join the report as periodic inputs; an event keeps its own route. What the report holds stays Enterprise risk's policy content (mgmt-103, question 1).
+5. **Closed (open register, pt-029; open register 2, pt2-017 and pt2-036):** delivery risk and AI-agent risk join the report as periodic inputs, from `pt:capability/release-planning-and-rollback` and `pt:capability/production-ai-agent-oversight`, each of which `precedes` this capability; an event keeps its own route. What the report holds stays Enterprise risk's policy content (mgmt-103, question 1).
 6. **Closed (open register, pt-030):** `pt:capability/key-dependency-tracking` `precedes` this capability, as an aggregate input with no personal data.
 7. **Realization (open register, pt-038):** see the tool design: `buy`, as use of the one enterprise risk register application proposed for Enterprise risk, and `build` in the team register Durion builds if that application is not bought; a proposal, not a decision. Data Management & Security reviews the personal-data flags before any product is chosen.
 8. **What comes back**: risk insight returned to reporters (`mgmt:capability/risk-insight-sharing`) has no recorded route to this capability.

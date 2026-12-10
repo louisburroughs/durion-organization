@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-030)
 ---
 
 # Backup and recovery practice
@@ -73,6 +74,7 @@ Settled by a recorded decision or a catalog rule:
 - **Demonstrated only in the Technical Team's own sandboxes.** A recovery is demonstrated in a tools-development sandbox, never in production or in a Product Team's sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), points 1 and 2).
 - **Offered, not required; the requirements are Standards'.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map). The requirements are proposed in Technical standards and approved in Standards, and each Product Team meets them (Decisions from review, "Who sets the backup and recovery requirements every product must meet?"; [policy](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md), point 2). A practice adds no requirement and binds no team.
 - **This capability drafts the requirements; it does not approve them** (open register, tech-042). The draft goes through `tech:capability/backup-and-recovery-requirements-proposal`, which only submits it; Records management & retention and Security policy & risk (Business Support) review it first; Standards approves.
+- **The only drafting of the requirements is here** (open register 2, tech2-030). Backup and recovery requirements proposal's own drafting operation is removed; its inputs (backup and recovery patterns from Reference architectures & patterns, security and privacy policies from Technical standards, the approved requirements in force from Standards for a revision) come here, and its approval reads the draft from Reliability & observability practices after Business Support's review. How the corporate continuity plan reaches the drafting stays open.
 - **Not presented as meeting what is not approved.** The practice exists "so that Product Teams can meet the approved backup and recovery requirements" (graph description), and the journey defines it after the decision in Standards (stages 2 and 3). A practice is not offered as meeting requirements Standards has not approved.
 - **Retention and legal holds are not set here.** "Records management & retention sets the rules and whoever holds the record carries them out", for everything Durion holds, including customer data inside a product (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; [policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). A practice sets no retention period and does not override a legal hold.
 - **Not the corporate continuity plan**, which sits in Enterprise risk (same Management policy, point 1).

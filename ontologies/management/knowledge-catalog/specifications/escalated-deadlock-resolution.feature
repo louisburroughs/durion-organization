@@ -8,13 +8,16 @@
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review, "What is shared on escalation?"),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 6, 7, other 17),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # Not covered, because undecided: the criteria for persistent deadlock beyond failed facilitation and how
 # long a stall lasts before the team is told; what the conflict-of-interest rule requires of a person with
-# a personal stake; a team that resolves the matter itself after escalating, or still cannot after the
-# matter is returned.
+# a personal stake; a team that resolves the matter itself after escalating.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
 Feature: Escalated deadlock resolution
@@ -101,6 +104,33 @@ Feature: Escalated deadlock resolution
     When the Management Team reaches consensus on the resolution
     Then the outcome binds the team on the reserved matter
 
+  Scenario: A team that still cannot agree sends the matter to The Board
+    Given the outcome of an escalation has returned a matter other than a hiring decision to the team as direction
+    And the team still cannot reach consensus on it
+    When the team acts on the matter
+    Then it sends the matter to Governance with each member's position, for the board
+    And Governance puts it to the board through board reporting
+    And it is not escalated to the Management Team a second time
+    And the status quo stands until The Board answers
+
+  # confirm-apply/BOARD-ANSWERS.md (C-02); confirm-apply/ROUND-2-OUTCOME.md (Q-086 option B)
+  Scenario: The board's answer comes back through Governance and binds the team
+    Given a team has sent Governance a matter it still could not agree after an escalation's outcome
+    And the board has answered it
+    When board reporting brings the answer in
+    Then Governance returns it to the team on the row that carried the matter out
+    And the answer binds the team
+    And the team records it as the board's answer, apart from its own consensus
+
+  # confirm-apply/BOARD-ANSWERS.md (C-32)
+  Scenario: The board's answer on a hiring decision is direction, not a decision
+    Given a team has sent Governance a hiring decision it still could not agree after an escalation's outcome
+    And the board has answered it
+    When board reporting brings the answer in
+    Then Governance returns it to the team on the row that carried the matter out as direction
+    And the team must still reach consensus itself
+    And no vacancy is opened and nobody is handed over on the board's answer alone
+
   Scenario: The outcome of an escalated hiring decision is direction to the team
     Given a team has escalated a hiring decision after consensus facilitation
     When the escalated decision is resolved in Governance
@@ -117,7 +147,8 @@ Feature: Escalated deadlock resolution
   Scenario: A risk treatment that is not agreed goes to Governance for direction
     Given the owning team and Enterprise risk have not agreed a risk treatment
     When the treatment is brought to Governance
-    Then Governance gives direction
+    Then Governance gives direction that returns the matter to the team
+    And the team agrees the treatment by consensus, with no treatment imposed on it
     And a treatment that meets a legal obligation binds
     And a risk above appetite is never accepted
 

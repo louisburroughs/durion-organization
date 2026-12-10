@@ -3,11 +3,12 @@
 # Written from tech:catalog/contract/migration-method-development, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: mgmt:journey/mandatory-cross-team-change, stage 3, and the capability contract only.
+# Scope: the capability contract only (first written for mgmt:journey/mandatory-cross-team-change,
+# which no longer uses this capability: Q-126, J5, confirmed by The Board on 10 December 2026).
 # Kept visible: no operation here does work in a product, runs anything in production, sets a date,
-# selects a vendor, supplies tooling, recommends a method or requires a team to follow it. Supplying the
-# method of a declared mandatory change to Shared services management is Cross-team migration method's
-# operation, not one of these. An AI agent helps only in a session a person is driving.
+# selects a vendor, supplies tooling, recommends a method or requires a team to follow it. Drafting and
+# supplying the method of a declared mandatory change is Cross-team migration method's, not one of these
+# (contract guarantee 6). An AI agent helps only in a session a person is driving.
 
 id: "tech:tools/operations/migration-method-development"
 status: draft
@@ -32,19 +33,15 @@ operations:
       being outgrown, or a gap in portability methods is found. An AI agent may help analyse and draft in
       a session the Portability method steward is driving.
     when_not_to_use: >-
-      A draft is not a migration method. Do not use it to draft the method of a declared mandatory change
-      while it is open which capability does that, and never to carry out a transfer in a product.
+      A draft is not a migration method. Do not use it to draft the method of a declared mandatory change:
+      Cross-team migration method drafts and supplies that one. Never use it to carry out a transfer in a
+      product.
     inputs:
       - fact: "The portability need"
         from: "tech:subdomain/packaging-dissemination"
         personal_data: false
         required: always
         note: "Also from Technology transfer support in the same subdomain. Open: needs from Model provider watch and Recommended component watch have no context-map row (contract open question 4)."
-      - fact: "The declared mandatory change and its fixed date"
-        from: "mgmt:subdomain/shared-services-management"
-        personal_data: false
-        required: open
-        note: "An input fact, never a request to approve. Open: no row carries it to the Technical Team, and whether this capability drafts the method for it (contract open questions 1 and 4)."
       - fact: "Experimental evidence on transfer approaches"
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false
@@ -53,19 +50,17 @@ operations:
       - fact: "Checks that the ontology survives a transfer"
         from: "tech:role/ontology-quality-toolsmith"
         personal_data: false
-        required: open
-        note: "Open: no row from Ontology quality & validation tooling, and no measure is defined (contract open questions 2 and 4)."
+        required: conditional
+        note: "Run in Ontology consistency checking and Ontology coverage measurement where a product catalog exists (open register 2, tech2-041), against the product's catalog and graph before the transfer (Experimentation & Innovation 9). Open: no row from Ontology quality & validation tooling (contract open question 4)."
     outputs:
       - fact: "The migration method"
         to: "tech:role/portability-method-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-ready.portability-need-not-stated"
-      - "tech.undecided.migration-method-development-for-mandatory-change"
       - "tech.undecided.migration-method-input-not-agreed"
-      - "tech.undecided.migration-method-route-not-agreed"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.declined.outside-migration-method-development"
     permission: "tech:permission/migration-method-development/propose-migration-method"
@@ -76,7 +71,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the method of a declared mandatory change is drafted here, and how the need and the ontology checks arrive, are open (contract open questions 1 and 4)."
+    open_note: "How the need from other domains and the ontology checks arrive is open (contract open question 4)."
 
   - id: "tech:operation/migration-method-development/record-migration-method"
     purpose: "Record the migration method the Portability method steward has decided, with the need it answers, shown as not yet tried."
@@ -86,8 +81,8 @@ operations:
       stated portability need. The method is then available to Technology transfer experiments and
       Technology transfer support in the same subdomain.
     when_not_to_use: >-
-      Do not use it for a draft no person has decided, or to record that a method preserves the ontology:
-      that measure is not defined. It supplies nothing to Shared services management and requires nothing
+      Do not use it for a draft no person has decided, or to record that a method tried only on a sample
+      application preserves the ontology: it is marked "ontology check missing". It supplies nothing to Shared services management and requires nothing
       of any team.
     inputs:
       - fact: "The migration method"
@@ -102,15 +97,11 @@ operations:
       - fact: "The migration method"
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
-      - fact: "The migration method for a declared mandatory change"
-        to: "open"
-        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.migration-method-draft-not-decided"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
-      - "tech.undecided.migration-method-development-for-mandatory-change"
+      - "tech.not-ready.ontology-check-missing"
       - "tech.declined.outside-migration-method-development"
     permission: "tech:permission/migration-method-development/record-migration-method"
     callers:
@@ -118,8 +109,8 @@ operations:
         - "tech:role/portability-method-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether a method for a declared mandatory change is handed to Cross-team migration method from here is open (contract open question 1)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/migration-method-development/record-method-trial"
     purpose: "Record that transfer experiments have tried a migration method, and what they learned, so that it is shown as tried."
@@ -128,8 +119,9 @@ operations:
       Use it when Technology transfer experiments, in the same subdomain, have tried a recorded migration
       method in a tools-development sandbox and their result is available.
     when_not_to_use: >-
-      Do not use it to show a method as tried with no experiment result, or as preserving the ontology:
-      that measure is not defined. It runs no trial itself.
+      Do not use it to show a method as tried with no experiment result, or as preserving the ontology
+      when it was tried only on a sample application: it is marked "ontology check missing". It runs no
+      trial and no ontology check itself.
     inputs:
       - fact: "The result of transfer experiments"
         from: "tech:subdomain/technology-portability-migration-methods"
@@ -144,7 +136,7 @@ operations:
     errors:
       - "tech.not-ready.migration-method-not-tried"
       - "tech.not-found.drafted-migration-method-not-found"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
     permission: "tech:permission/migration-method-development/record-method-trial"
     callers:
       roles:
@@ -152,8 +144,8 @@ operations:
         - "tech:role/technology-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What counts as the ontology surviving a transfer is not defined (contract open question 2)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/migration-method-development/read-migration-method"
     purpose: "Read a recorded migration method, the need it answers and whether it has been tried."
@@ -192,7 +184,7 @@ operations:
 events: []
 
 open_questions:
-  - "No operation hands a method to Cross-team migration method: the division of work for a declared mandatory change is open (contract open question 1)."
-  - "No operation records a method as preserving the ontology: the measure is not defined (contract open question 2)."
+  - "No operation hands a method to Cross-team migration method: that capability drafts and supplies the method of a declared mandatory change itself (contract guarantee 6; Q-126)."
+  - "No operation runs the ontology check: it runs in Ontology consistency checking and Ontology coverage measurement where a product catalog exists (open register 2, tech2-041); a method tried only on a sample application is marked 'ontology check missing' (tech2-010)."
   - "No event: the only row out of this subdomain to another team is carried by Cross-team migration method's cross-domain contract."
   - "Other journeys use this capability; those uses are outside this design."

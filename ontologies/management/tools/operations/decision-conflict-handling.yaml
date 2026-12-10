@@ -133,7 +133,6 @@ operations:
     guarantees: [3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-ready.no-matter-before-team"
-      - "mgmt.undecided.personal-stake-disputed"
     permission: "mgmt:permission/decision-conflict-handling/record-stake-handling"
     callers:
       roles:
@@ -141,7 +140,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no context-map row carries a disputed stake to Governance's intake or to complaint intake in Employment & separation, so no event is written; which route applies to a C-level executive working in Governance is not said (open question 4)."
+    open_note: "Contract open question 2: no context-map row carries a disputed stake to Governance's intake or to complaint intake in Employment & separation, so no event is written; which route applies to a C-level executive working in Governance is not said (open question 4). mgmt.undecided.personal-stake-disputed removed: the referral is decided (Team Management 9, as amended; second open register, Confirmation 16)."
 
 events: []
 

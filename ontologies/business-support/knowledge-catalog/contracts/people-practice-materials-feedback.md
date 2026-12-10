@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/people-practice-materials-feedback
 graph_nodes: [bss:capability/people-practice-materials-feedback]
-sources: [bss:catalog/capability/people-practice-materials-feedback, bss:catalog/specification/people-practice-materials-feedback, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-031, bss-038)]
+sources: [bss:catalog/capability/people-practice-materials-feedback, bss:catalog/specification/people-practice-materials-feedback, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-031, bss-038), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)]
 ---
 
 # People-practice materials feedback: capability contract
@@ -19,6 +19,7 @@ Promises that feedback on the people-practice materials from teams and screeners
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team feedback on the materials | What a team found about the materials it used | Membership & hiring (Product Team); the row "people-practice training", two-way (People Enablement 6) | no | when a team gives feedback |
+| Technical Team's aggregated feedback on the materials and training | Feedback on Business Support's people-practice materials and training only, aggregated, with no member names and no assessment, development-plan or coaching content | Mentoring & skill growth (Technical Team), from `tech:capability/learning-effectiveness-review`, on the row to be added between Mentoring & skill growth and People-practice training & materials (open register bss2-042) | no | when the Technical Team gives feedback |
 | Screener feedback on the materials and guides | What screeners found about the screening guides | Candidate screening support (`bss:role/candidate-screener`); same domain | no | when a screener gives feedback |
 | Scheduled review point | That the review of the materials falls due | `bss:journey/people-practice-materials-upkeep`, trigger | no | for the scheduled review |
 
@@ -36,16 +37,14 @@ Promises that feedback on the people-practice materials from teams and screeners
 
 ## Guarantees
 
-1. Feedback from teams and screeners is held for the people-practice trainer and names no member (scenarios "A team's feedback on the materials is collected", "A screener's feedback on the screening guides is collected").
-2. A training gap is stated as the people-practice trainer judged it, and is available to External training programme sourcing (scenarios "A training gap is identified from the feedback" and "The people-practice trainer decides what the feedback shows").
+1. Feedback from teams (among them the Technical Team's aggregated report) and screeners is held for the people-practice trainer and names no member (scenarios "A team's feedback on the materials is collected", "A screener's feedback on the screening guides is collected"; the Technical Team's aggregated report as open register bss2-042 states it, with no scenario of its own).
+2. A training gap, as the Business Support glossary defines it (open register bss2-040: a need for people-practice training, shown by feedback from teams or screeners on the materials, that the current in-house people-practice materials do not cover; stated by the people-practice trainer and naming no member), is stated by the people-practice trainer and is available to External training programme sourcing; no gap is measured against a member's assessed need (scenarios "A training gap is identified from the feedback" and "The people-practice trainer decides what the feedback shows").
 3. Feedback is available to the alignment of the materials with the published frameworks (scenario "Feedback comes before alignment of the materials with the frameworks").
-4. No feedback of the Technical Team's own members is collected here (scenario "The Technical Team's own members' feedback is not collected here"; open register bss-038).
+4. No feedback of the Technical Team's own members is collected here; feedback on a member's own development stays in the Technical Team (scenario "The Technical Team's own members' feedback is not collected here"; open register bss-038, bss2-042).
 
 ## Error behaviour
 
-| When | Code | What is guaranteed afterwards | What the caller does next |
-| --- | --- | --- | --- |
-| A gap is to be stated and no source defines what a training gap is | `bss.undecided.training-gap-not-defined` | The gap is recorded as the people-practice trainer stated it; no assumed definition is used | Raises the open question (entry, open question 1) |
+No error row. `bss.undecided.training-gap-not-defined` is retired from this contract: what a training gap is was decided (open register bss2-040).
 
 ## Rules enforced
 
@@ -65,10 +64,10 @@ Both edges already exist in the graph.
 - Capability entry: [`../capabilities/people-practice-materials-feedback.md`](../capabilities/people-practice-materials-feedback.md)
 - Specification: [`../specifications/people-practice-materials-feedback.feature`](../specifications/people-practice-materials-feedback.feature)
 - Decisions: steward survey People Enablement 6 and 7; open register bss-030, bss-031, bss-038.
-- Cross-domain contracts it relies on: [`people-practice-training-materials-to-membership-hiring-training.md`](people-practice-training-materials-to-membership-hiring-training.md) carries the "people-practice training" row for hiring and interviewing only; extending it to feedback is for a later run.
+- Cross-domain contracts it relies on: [`people-practice-training-materials-to-membership-hiring-training.md`](people-practice-training-materials-to-membership-hiring-training.md) carries the "people-practice training" row for hiring and interviewing only; extending it to feedback is for a later run. For the Technical Team: one cross-domain contract from Mentoring & skill growth (`tech:capability/learning-effectiveness-review`) to People-practice training & materials, carrying only aggregated feedback on Business Support's materials and training (open register bss2-042); it sits in the Technical Team's catalog and is written: `tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback`.
 
 ## Open questions
 
-1. What counts as a training gap, and how often feedback is reviewed.
-2. Whether the cross-domain contract for the row "people-practice training" is widened to carry feedback in.
-3. How long feedback is kept.
+1. *Decided 10 December 2026 (open register bss2-040):* a training gap is defined in the Business Support glossary (guarantee 2). How often feedback is reviewed is policy content and stays open (open register bss2-041).
+2. Whether the cross-domain contract for the row "people-practice training" is widened to carry Product Team feedback in. *Decided for the Technical Team (open register bss2-042):* one narrowed contract and one context-map row in both teams' maps.
+3. How long feedback is kept (policy content, open register bss2-041).

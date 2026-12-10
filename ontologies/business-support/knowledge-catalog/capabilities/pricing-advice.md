@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089)
 ---
 
 # Pricing advice
@@ -32,7 +33,7 @@ The graph relates the capability to two other places:
 - **Pricing & subscriptions** (Product Team, Go-to-Market), where prices are decided, using the advice. The Product Team domain map gives that subdomain "Setting prices and plans within the Management Team's pricing limits."
 - **Service catalog & service levels** (Business Support, Service Management), where the pricing limits are published.
 
-The advice goes to the team over the context-map row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps); on the Product Team side that row ends in Team budget & P&L, not in Pricing & subscriptions (Open questions, 5). For an existing product the advice rests on the cost driver analysis, which rests on the product-level P&L view for a closed period, both from Product economics & profit participation inside the same domain (row "product results": "Advice is grounded in real product results"). It was decided on 7 December 2026 (steward survey, Financial Advisory 1) that pricing advice requires the cost driver analysis.
+It was decided on 10 December 2026 (second confirmation cycle, Q-089) that pricing advice travels on its own rows: a two-way row to Pricing & subscriptions (the request from Price setting or Revenue expectation forecasting, the advice back), and, for a proposed product, a two-way row to New product & ontology proposals, where the Venture proposer sits (read by the business model outline as a `conditional` input, never a precondition). The row to Team budget & P&L narrows to "expense, budget and funding advice". Both new rows are still to be drawn by the cartographer (Open questions, 5). For an existing product the advice rests on the cost driver analysis, which rests on the product-level P&L view for a closed period, both from Product economics & profit participation inside the same domain (row "product results": "Advice is grounded in real product results"). It was decided on 7 December 2026 (steward survey, Financial Advisory 1) that pricing advice requires the cost driver analysis.
 
 ## Roles
 
@@ -93,7 +94,7 @@ Only the first was examined for this draft.
 2. *Decided 7 December 2026 (Financial Advisory 10):* for a proposed product the advice is checked against the team pricing limit as it would apply.
 3. *Decided 7 December 2026 (Financial Advisory 10):* without product results the advice is grounded in cost estimates and comparable products. Where the cost estimates come from (the business model outline, the Product economics analyst, or both) is not stated by the decision.
 4. *Decided 7 December 2026 (Product Team, Go-to-Market 7):* a preferred price outside the limit goes from Price setting to Governance as a request. The gap on stage 5 of `bss:journey/pricing-advice` is still in the graph.
-5. **Where the advice arrives.** The context-map row ends in Team budget & P&L; the graph has the price decided in Pricing & subscriptions; in this journey the asker is the Venture proposer, whose work sits in New product & ontology proposals. No row reaches either of the last two (the Product business model outline entry reports the same, its open question 3). Needs agreement from `pt-go-to-market`, `pt-finance` and `pt-product-evolution`.
+5. *Decided 10 December 2026 (second confirmation cycle, Q-089):* **where the advice arrives.** To Pricing & subscriptions on its own two-way row for an existing product; to New product & ontology proposals on a two-way row for a proposed product (Where it sits). Agreed by `pt-go-to-market`, `pt-finance` (on b) and `pt-product-evolution` (on a). Still to do: draw both rows, and write a cross-domain contract for them (none is named by a source).
 6. **Whether the business model outline is what states the pricing question in this journey.** The stage name ("Costing of the proposed business model") suggests it; no source says it is handed over.
 7. **Is asking required before a proposal goes to the investment decision, or optional?** The journey lists the capability at stage 1; no recorded source says a proposer must use it. The domain map's stance ("enables rather than gates") points to optional; that is not a recorded decision.
 8. **Which teams may use it.** The domain map scopes financial advice to Product Teams. The Management journeys `mgmt:journey/delegated-limit-setting` and `mgmt:journey/product-billing-setup` also use it; what pricing advice means there is not recorded.

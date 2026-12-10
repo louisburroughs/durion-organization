@@ -89,6 +89,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When a discount is outside the range the team agreed for the plan, or another term is outside the set plans and prices (steward survey, Legal 10; contract guarantee 7)."
+      - fact: "The draft contract for the deal"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asked Contract support for a draft: the first draft before negotiation, the final draft after it (Legal 5). Consumes bss:event/contract-drafting/contract-draft-for-deal (second open register, Q-052). The draft is not the agreed terms and binds nobody."
     outputs:
       - fact: "The agreed commercial terms"
         to: "pt:subdomain/sales-customer-contracts"
@@ -174,9 +179,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "bss:event/contract-drafting/contract-draft-for-deal"
+    direction: consumes
+    fact: "The approved draft contract"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "pt:operation/customer-terms-negotiation/record-agreed-terms"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries a negotiation-support request or a position (no context-map row), and the drafting link is used by Opportunity management's request."
+  - "No event carries a negotiation-support request or a position (no context-map row for them). The approved draft for a deal is consumed by record-agreed-terms on a conditional input (second open register, Q-052); the request for it is Opportunity management's."
   - "The Customer success partner reads agreed terms for renewals on the journeys' evidence; the graph gives that role no edge to this capability."
   - "The personal-data flags have not been reviewed by Data Management & Security."

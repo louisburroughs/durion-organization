@@ -113,7 +113,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "When a member is sought by transfer. Open: no context-map row carries it to the Management Team."
+        note: "When a member is sought by transfer for a team that has lost most of its people: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on a new row from Transfer candidate availability to Product portfolio management (to be drawn); the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
     outputs:
       - fact: "The member chosen for the team"
         to: "mgmt:subdomain/product-portfolio-management"
@@ -199,4 +199,4 @@ operations:
 open_questions:
   - "No event is defined: no cross-domain contract and no context-map row carries a person chosen, the return of hiring to the team, or a notice to Business Support that a team is being rebuilt."
   - "The capability's secondary mode is AI-assisted (candidate search). No search operation is designed: where candidates come from other than Technical Team transfers is not recorded, and the primary mode allows no AI agent."
-  - "Members available for transfer are named as an input fact; the Technical context map sends them to Product Teams and Business Support only."
+  - "Members available for transfer are an input fact: the counts-and-consent view from Transfer candidate availability, on a new row to Product portfolio management (Q-126; C-29). The member transfer hand-over runs for every agreed move the member consents to, its receiver the team the member joins. No event is defined yet."

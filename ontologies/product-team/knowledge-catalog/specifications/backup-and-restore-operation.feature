@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/backup-and-restore-operation
-# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles are candidates from the Product Team and Business Support graphs. No schedules, periods or recovery times are stated because none is recorded.
 # That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
 # Not specified because undecided: what the approved backup and recovery requirements say; how deletion of a customer's data
@@ -68,3 +68,10 @@ Feature: Backup and restore operation
     Given a customer's environment has been closed
     When the customer's data is to be disposed of
     Then it is disposed of in Customer environment closure
+
+  # Open register 2, pt2-047 (Board answer 7): agent logs are disposed of in Production AI agent oversight.
+  Scenario: Agent-log entries are disposed of in AI agent oversight, not here
+    Given entries of the product's AI agent action trail have reached the end of their retention period
+    When their disposal is considered
+    Then they are disposed of in Production AI agent oversight, not in Backup and restore operation
+    And Backup and restore operation disposes of trail entries only as part of a backup it disposes of

@@ -7,10 +7,13 @@
 #          ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service, stages 2 to 5 and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5 and 6)
-# Limited to bss:journey/service-change-or-retirement, and the first agreement of a new service as far as
-# Service Management 5 sets it. Not covered, because undecided: a check against service standards for a changed
-# agreement; open requests; renewals.
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5 and 6),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111)
+# Written for bss:journey/service-change-or-retirement; first agreements (Q-111), renewal on a fixed term (C-21)
+# and realignment at once on a changed service standard (C-22) were added on 10 December 2026. Not covered,
+# because undecided: a check against service standards for a change the providing team proposes; open
+# requests; the length of the fixed term (policy content).
 # See Open questions in capabilities/service-agreement-management.md.
 Feature: Service agreement management
 
@@ -78,3 +81,23 @@ Feature: Service agreement management
     When its first service agreement is to be made
     Then no agreement is made
     And the agreement is made once the check is finished
+
+  Scenario: A first agreement is in force once both parties agree it
+    Given a providing team has drafted the service levels for a new service
+    And the new service's check against the service standards is finished
+    When the Shared services agreement owner and the providing team, by its own consensus, agree the first service agreement
+    Then the service agreement is in force
+    And the providing team is told, so that a provisional service level can be recorded without the provisional mark
+
+  Scenario: A service agreement renews on a fixed term
+    Given a service agreement between teams is in force
+    When it reaches the end of its fixed term
+    Then it renews, unchanged or with changes both sides have agreed
+    And it does not wait for a review to renew
+
+  Scenario: A changed service standard changes an agreement at once
+    Given a service agreement is in force
+    And Standards has approved and published a change to a service standard the agreement must meet
+    When the change is made known to Shared services management
+    Then the service agreement changes at once, not at its next renewal
+    And no Technical Team method or tooling is made binding on a team unless it is itself an approved standard

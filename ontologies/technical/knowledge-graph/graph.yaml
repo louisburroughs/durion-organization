@@ -165,7 +165,7 @@ nodes:
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
-    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation."
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation. Sends the origin team an experiment's findings and the Innovation generalizer's meaning query, whose answer is advice."
     props:
       status: candidate
       basis: map
@@ -2770,7 +2770,7 @@ nodes:
           roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
         - name: "Sharing of the findings with the Technical Team"
           roles: ["pt:role/innovation-liaison", "tech:role/technology-researcher"]
-          gap: "No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route."
+          gap: "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."
         - name: "Analysis against tooling, methods and integrations"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer"]
         - name: "Hand-over of a confirmed fault to the correction of agent tooling"
@@ -3668,7 +3668,7 @@ nodes:
           roles: ["tech:role/technology-researcher", "tech:role/mentor", "pt:role/innovation-liaison"]
         - name: "Recording of findings and reply to the origin team"
           roles: ["tech:role/technology-researcher", "pt:role/innovation-liaison"]
-          gap: "No capability covers reporting the findings back to the origin team; where experiment records are kept and how long (retention rules from Records management & retention) is not stated."
+          gap: "How long experiment records are kept is not stated."
   - id: tech:journey/technology-scouting-to-experiment
     type: Journey
     label: "Scouting a new technology into an experiment"
@@ -3687,7 +3687,6 @@ nodes:
           roles: ["tech:role/technology-researcher", "tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
         - name: "Licence and vendor check for the trial"
           roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison"]
-          gap: "Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap)."
         - name: "Preparation of the experiment sandbox"
           roles: ["tech:role/sandbox-steward"]
         - name: "Running of the experiment"
@@ -3832,7 +3831,7 @@ nodes:
           roles: ["tech:role/technology-researcher"]
         - name: "Alignment with strategic partnerships"
           roles: ["mgmt:role/chief-technology-officer"]
-          gap: "Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided."
+          gap: "Which Management subdomain agrees to a research partnership, and on which context-map row, is not decided (that Management Team agreement is needed is decided: Talent Development 11)."
         - name: "Research agreement"
           roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
           gap: "Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap)."
@@ -3861,7 +3860,6 @@ nodes:
           roles: ["tech:role/portability-method-steward", "tech:role/technology-researcher", "tech:role/sandbox-steward"]
         - name: "Check that the ontology survived the transfer"
           roles: ["tech:role/ontology-quality-toolsmith"]
-          gap: "What 'without losing its ontology' is measured against is not defined."
         - name: "Capture as a portability pattern"
           roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator", "tech:role/reference-architect"]
         - name: "Documentation for adopters"
@@ -4904,7 +4902,6 @@ nodes:
           gap: "When reporting happens is not decided."
         - name: "Preparation of the aggregate report"
           roles: ["tech:role/talent-pathway-steward"]
-          gap: "The level of aggregation that keeps individual personnel data out of shared records is not defined."
         - name: "Intake by the Management Team"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Feedback into the team's talent practices"
@@ -5152,7 +5149,7 @@ nodes:
       basis: proposal
       kind: event
       trigger: The team cannot reach consensus on an issue after the steps available to it
-      outcome: The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution
+      outcome: "The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)"
       hands_from:
       - Making a team decision by consensus (this domain)
       - Resolving a TMLU commitment shortfall (this domain)
@@ -6200,6 +6197,22 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"]
+  - id: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    type: Document
+    label: "Advancement & transfer pathways to Talent acquisition, agreed advancement criteria: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria"]
+  - id: tech:contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
+    type: Document
+    label: "Mentoring & skill growth to People-practice training & materials, feedback on materials and training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback"]
   - id: tech:contract/tmlu-record-keeping
     type: Document
     label: "TMLU record keeping: capability contract"
@@ -11185,11 +11198,6 @@ edges:
   - from: tech:capability/product-ontology-guideline-drafting
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
-  - from: tech:capability/product-ontology-guideline-drafting
-    to: mgmt:subdomain/standards
-    type: relates_to
-    props:
-      role: "approval of the guidelines as standards"
   - from: tech:capability/semantic-model-registration
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -14503,10 +14511,11 @@ edges:
     props:
       stage: 2
   - from: tech:journey/mcp-generator-release
-    to: tech:capability/security-policy-incorporation
+    to: tech:capability/mcp-tool-catalog-generation
     type: uses
     props:
       stage: 3
+      basis: "open-register-2 BOARD-ANSWERS.md C-30 item 3; ROUND-3-OUTCOME.md Q-119 (option B)"
   - from: tech:journey/mcp-generator-release
     to: bss:capability/security-policy-and-standards
     type: uses
@@ -16799,6 +16808,11 @@ edges:
     props:
       stage: 6
   - from: tech:journey/innovation-intake-and-experiment
+    to: tech:capability/product-team-innovation-intake
+    type: uses
+    props:
+      stage: 6
+  - from: tech:journey/innovation-intake-and-experiment
     to: tech:domain/experimentation-innovation
     type: relates_to
     props:
@@ -16833,6 +16847,12 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: tech:journey/technology-scouting-to-experiment
+    to: bss:capability/vendor-security-requirements
+    type: uses
+    props:
+      stage: 3
+      basis: "open-register-2 BOARD-ANSWERS.md C-27; ROUND-2-OUTCOME.md Q-067, J11: a uses edge only, no typed edge from practical-experimentation or agent-framework-evaluation"
   - from: tech:journey/technology-scouting-to-experiment
     to: tech:capability/sandbox-provisioning
     type: uses
@@ -20808,6 +20828,17 @@ edges:
   - from: tech:subdomain/advancement-transfer-pathways
     to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
     type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    type: documented_by
+  - from: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:subdomain/mentoring-skill-growth
+    to: tech:contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
+    type: documented_by
   - from: tech:capability/tmlu-record-keeping
     to: tech:contract/tmlu-record-keeping
     type: documented_by
@@ -24117,12 +24148,13 @@ edges:
     props:
       basis: "bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies; tech:catalog/contract/security-policy-incorporation"
       note: "A policy can be incorporated only once Security policy & risk has approved and published it (precondition 1)."
-  - from: tech:capability/mcp-tool-catalog-generation
-    to: tech:capability/security-policy-incorporation
+  - from: tech:capability/tmlu-record-keeping
+    to: mgmt:capability/tmlu-procedure-stewardship
     type: precedes
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator); tech.undecided.generator-security-check-not-defined"
-      note: "Stage 2 before stage 3 of tech:journey/mcp-generator-release; mere order, since what stage 3 checks and whether release waits on it are undecided."
+      condition: "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"
+      basis: "open-register-2 CONFIRMATIONS.md (2); ROUND-2-OUTCOME.md Q-038, W-23; BOARD-ANSWERS.md C-05"
+      note: "From tech:operation/tmlu-record-keeping/hand-over-tmlu-original (a draft Proposal kept, C-05) to mgmt:operation/tmlu-procedure-stewardship/record-original-custody. Same text as the pt: and bss: edges."
   - from: tech:capability/ontology-check-integration
     to: tech:capability/pipeline-ontology-checks
     type: requires
@@ -24516,18 +24548,6 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/shared-model-fault-notification.md; pt:catalog/contract/shared-asset-dependency-tracking; pt:journey/shared-asset-change-response trigger, stages 1 and 2"
       note: "The warning is a notice about a shared asset that starts the adopting team's response (dependency tracking's input 'A notice about a shared asset ... to start a response')."
-  - from: tech:capability/ontology-rule-correction-method
-    to: pt:capability/rule-correctness-review
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both used at stage 2 of pt:journey/catalog-error-correction, Confirmation against evidence, with no order given"
-  - from: tech:capability/ontology-rule-correction-method
-    to: pt:capability/catalog-error-correction
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/catalog-error-correction preconditions 1 to 4"
-      note: "Journey order, stage 2 then stage 5; not requires, as no precondition of Catalog error correction rests on the method"
   - from: tech:capability/security-policy-incorporation
     to: mgmt:capability/technical-standards-approval
     type: precedes
@@ -25771,3 +25791,21 @@ edges:
   - from: bss:subdomain/data-governance-stewardship
     to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
     type: documented_by
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063, tech-059); open-register-2/FINAL-SET.md (tech2-055)"
+      note: "Agreed criteria, and a request about the role and pay framework, go into the next report. Order only: a report also runs for transfers with no new criteria."
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:capability/catalog-error-correction
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007); tech:catalog/contract/ontology-rule-correction-method; open-register-2 pt2-006"
+      note: "Both at stage 5 of pt:journey/catalog-error-correction; optional coaching during the correction"

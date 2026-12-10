@@ -6,6 +6,7 @@ id: "mgmt:tools/operations/corporate-vendor-management"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-18, C-19).
 
 capability: "mgmt:capability/corporate-vendor-management"
 contract: "mgmt:catalog/contract/corporate-vendor-management"
@@ -82,7 +83,6 @@ operations:
       - "mgmt.not-found.vendor-not-managed"
       - "mgmt.not-permitted.personal-data-in-vendor-management"
       - "mgmt.undecided.vendor-matter-about-a-person"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
     permission: "mgmt:permission/corporate-vendor-management/record-vendor-experience"
     callers:
       roles:
@@ -180,8 +180,166 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/corporate-vendor-management/record-vendor-escalation"
+    purpose: "Record a performance or contract issue raised with a managed vendor, and its outcome."
+    kind: command
+    when_to_use: >-
+      Use it when the Corporate buyer, with the subdomain that has the need, raises a performance or contract
+      issue with a vendor of the corporation, and when the vendor's answer comes back.
+    when_not_to_use: >-
+      It decides no exit and pursues no claim: an issue that becomes a claim is handed to Disputes & claims by
+      hand-over-contract-facts. It records no fact about an employee. Do not use it for a Product Team's own vendor.
+    inputs:
+      - fact: "Experience of the vendor's service"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As recorded, including the issue raised by the subdomain that has the need."
+      - fact: "What was agreed with the vendor"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: what performance is measured against (entry open question 4)."
+    outputs:
+      - fact: "The escalation and its outcome"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+        note: "And to the subdomain that has the need."
+    preconditions: [1, 2]
+    guarantees: [3, 4, 7]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-permitted.personal-data-in-vendor-management"
+      - "mgmt.undecided.vendor-performance-measures"
+      - "mgmt.provider-unavailable.vendor-does-not-respond"
+    permission: "mgmt:permission/corporate-vendor-management/record-vendor-escalation"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. What performance is measured against stays open (contract open question 3)."
+
+  - id: "mgmt:operation/corporate-vendor-management/propose-vendor-exit"
+    purpose: "Prepare the exit from a vendor of the corporation, and the return of Durion's data, for the decision where it sits."
+    kind: command
+    when_to_use: >-
+      Use it when an exit from a vendor of the corporation is to be considered. An agent may help draft it in a
+      session the Corporate buyer is driving.
+    when_not_to_use: >-
+      A prepared exit decides nothing. Do not use it for a vendor every product depends on, whose exit follows
+      supplier risk and exit planning (Shared Operations 5), or for a Product Team's own vendor.
+    inputs:
+      - fact: "The performance review"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When the exit follows a review or an escalation."
+      - fact: "The subdomains that use the vendor"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "Decides where the exit is decided (The Board, C-18): one subdomain, or more widely."
+    outputs:
+      - fact: "The proposed exit"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+        note: "For a single-subdomain vendor, to the subdomain that has the need; for a vendor used more widely, to the Management Team's consensus."
+    preconditions: [1, 2]
+    guarantees: [3, 7]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.undecided.vendor-exit-data-return"
+    permission: "mgmt:permission/corporate-vendor-management/propose-vendor-exit"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. How Durion's data comes back or is destroyed stays open (vendor-exit-data-return)."
+
+  - id: "mgmt:operation/corporate-vendor-management/record-vendor-exit"
+    purpose: "Record the decided exit from a vendor of the corporation."
+    kind: command
+    when_to_use: >-
+      Use it once the exit is decided: for a vendor only one Management subdomain uses, by that subdomain with
+      the Corporate buyer; for a vendor the corporation or more than one subdomain or team uses, by Management
+      Team consensus (The Board, C-18).
+    when_not_to_use: >-
+      Never called by an AI agent. Never on a proposed exit alone. It places no new order and puts no new gate
+      on a Product Team, whose own vendors are not managed here.
+    inputs:
+      - fact: "The proposed exit"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The exit decision"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the subdomain that has the need with the Corporate buyer, or the Management Team's consensus (Team Management, Consensus decisions & escalation)."
+    outputs:
+      - fact: "That the vendor is exited"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+        note: "And to every subdomain that used the vendor."
+    preconditions: [1, 4]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-ready.vendor-exit-not-decided"
+      - "mgmt.undecided.vendor-exit-data-return"
+    permission: "mgmt:permission/corporate-vendor-management/record-vendor-exit"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. The code vendor-exit-not-decided is to be widened to this capability (apply-2 notes). The data return stays open."
+
+  - id: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
+    purpose: "Hand the contract, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim."
+    kind: command
+    when_to_use: >-
+      Use it when an issue with a vendor of the corporation becomes a claim, on the context-map row Procurement
+      to Disputes & claims, "Contract facts for a vendor claim" (The Board, C-19).
+    when_not_to_use: >-
+      Procurement decides nothing about the claim: whether and how it is pursued sits in Disputes & claims. Do not
+      pass any fact about an employee.
+    inputs:
+      - fact: "The escalation and its outcome"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "That a contract or an order is in place"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Contract facts for a vendor claim"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 8]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-permitted.personal-data-in-vendor-management"
+    permission: "mgmt:permission/corporate-vendor-management/hand-over-contract-facts"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The row is drawn by context-map-cartographer; no cross-domain contract realizes it yet, so no event is emitted."
+
 open_questions:
-  - "No event is defined: no cross-domain contract carries the vendor record to Disputes & claims, experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
+  - "No event is defined: no cross-domain contract carries the contract facts to Disputes & claims (the row is decided, C-19), experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
   - "Exchanges with a vendor cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so the conversation with a vendor is recorded, not operated."
-  - "No operation escalates with a vendor, exits a vendor or closes its contract: no rule exists to write them from (contract open question 5)."
+  - "Escalation and exit (The Board, C-18, 10 December 2026): record-vendor-escalation, propose-vendor-exit and record-vendor-exit. A single-subdomain vendor's exit is decided by the subdomain with the need with the Corporate buyer; a vendor used more widely, by Management Team consensus; no new gate on Product Teams. The data return keeps vendor-exit-data-return."
+  - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026)."
   - "Whether the vendor record names a vendor's contact person, and so touches personal data, is open (entry open question 8); no operation is flagged meanwhile."

@@ -11,7 +11,7 @@ context_map_link:
   carries: people-practice training
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/people-practice-training-materials, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
 
 # People-practice training & materials to Membership & hiring, people-practice training: cross-domain contract
@@ -42,7 +42,7 @@ People-practice training & materials (Business Support Team, People Enablement) 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for training | That the team wants training | no | For training; the materials need no request |
+| Request for training | That the team wants training | no | For training; the materials need no request. The team's own event `pt:event/member-selection-and-hiring/training-requested`, from `request-training` (second confirmation cycle, Q-112) |
 
 The link is "Out to the team" in both maps, so nothing else is required of the team.
 
@@ -86,5 +86,5 @@ This is a **service the team requests**, with materials published for any team t
 
 1. Whether the people-practice trainer's place at stage 5 means more than equipping the team beforehand (capability entry, open question 1).
 2. Whether the aligned materials reach the team at stage 3 through this link, or the team simply relies on materials already aligned (alignment entry, open question 2).
-3. *Decided 7 December 2026 (People Enablement 5):* People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams what changed; the service catalog only lists the service.
+3. *Decided 7 December 2026 (People Enablement 5):* People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams what changed; the service catalog only lists the service. *Decided 10 December 2026 (open register bss2-047):* a read of a release so marked is not refused; the release comes with its mark (Exposed) and the notice `bss.not-ready.materials-release-under-revision`, listed on the capability's `read-current-materials` operation. No error-behaviour row is written for it here (second open register, points confirmed, point 13).
 4. The same link carries onboarding and feedback training; a contract for those waits for their journeys.

@@ -121,7 +121,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 ## Open questions
 
 1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
-2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Open: no such standard is approved yet (entry, open question 2).
+2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Open: no such standard is approved yet (entry, open question 2).
 3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

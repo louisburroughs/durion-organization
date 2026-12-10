@@ -186,8 +186,16 @@ operations:
     open: true
     open_note: "Whether a Product Team may read the billing record of its customers is open (contract open question 5); its roles are not callers."
 
+events:
+  - id: "pt:event/subscription-order-handling/billing-data"
+    direction: consumes
+    fact: "Billing data"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data"
+    counterpart: "pt:subdomain/pricing-subscriptions"
+    operation: "mgmt:operation/billing-operations/issue-invoice"
+
 open_questions:
-  - "No event is defined: billing data comes over the Product Team's cross-domain contract (named as an input fact), and what billing passes on stays inside Revenue collection & billing operations. The invoice goes to an external party, not over a cross-domain contract."
-  - "The Product Team's cross-domain contract for billing data emits an event that this side would receive on issue-invoice; consuming entries are not written here."
+  - "Billing data comes as the Product Team's event under its cross-domain contract and is consumed by issue-invoice (open register 2, Confirmation 23); what billing passes on stays inside Revenue collection & billing operations. The invoice goes to an external party, not over a cross-domain contract."
   - "No operation takes a payment method: the customer gives it through the product's embedded billing (the team's payment terms capability). Which capability confirms it can be used is open."
   - "realization is left not_decided; the Technical Team sources the one standard billing service (context map, Technical Team: billing requirements out, the standard billing service back)."

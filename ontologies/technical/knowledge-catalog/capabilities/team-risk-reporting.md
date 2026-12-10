@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team risk reporting
@@ -70,7 +71,7 @@ Settled by a domain map, the graph or an existing catalog contract:
 
 Not settled; each is an open question:
 
-- How the report is carried to Enterprise risk when no context-map row exists (Open questions 1).
+- No cross-domain contract yet for the report the context-map row carries (Open questions 1).
 - What a risk to the team's work, commitments or budget is, and how it is described (Open questions 2).
 - When reporting happens (Open questions 3). A report is given each cycle and says "no risk" when there is none (Risk & Compliance 5).
 - *Settled (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" in Risk & Compliance 5 is read as the Technical Team's consensus (Open questions 4).
@@ -94,7 +95,7 @@ No catalog policy or invariant governs this capability, and none was written: no
 
 ## Contract
 
-[`../contracts/team-risk-reporting.md`](../contracts/team-risk-reporting.md) (draft). No cross-domain contract was written: no context-map row carries the report (Open questions 1).
+[`../contracts/team-risk-reporting.md`](../contracts/team-risk-reporting.md) (draft). No cross-domain contract is written yet for the context-map row that carries the report (Open questions 1).
 
 ## Personal data
 
@@ -104,7 +105,7 @@ No law is stated here.
 
 ## Open questions
 
-1. **No context-map row carries the team's delivery and financial risk to Enterprise risk.** The graph and the Management domain map name the destination; neither context map has a row from Project management (or the Technical Team's Team Management) to Enterprise risk for it. Until a row is agreed, no cross-domain contract can be written and the register stops on `mgmt.undecided.risk-report-link-not-agreed`. The same holds for Business Support's capability of the same name.
+1. *Narrowed (open register tech-068; open register 2, confirmation 16):* the Technical context map now has the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" from Project management to the Management Team, so `tech.undecided.team-risk-report-link-not-agreed` is no longer used. Left as work: no cross-domain contract is written for the report. Whether the Management map's side and `mgmt.undecided.risk-report-link-not-agreed` follow is the Management Team's.
 2. **What a team risk is, and how it is described.** No definition of a delivery, commitment or budget risk is recorded, and "the enterprise risk taxonomy itself is not yet defined" (gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2). No rating scale is set.
 3. **When reporting happens**: at each enterprise risk reporting period, at a reporting point of the team's own, on each new risk, or all of these. *Closed in part (Risk & Compliance 5):* one approved report is given each cycle, saying "no risk" when there is none, and carrying the team's residual key-person dependency and continuity input.
 4. *Closed (open register tech-068, 9 December 2026):* the Technical Team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle; the Work coordinator's approval of the draft stays as the step that puts the report to the team. The graph makes one role accountable for what Management is told; the team decides by consensus (domain map, Consensus decisions & escalation).

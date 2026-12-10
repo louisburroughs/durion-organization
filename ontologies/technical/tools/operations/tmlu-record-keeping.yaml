@@ -89,7 +89,6 @@ operations:
     errors:
       - "tech.not-found.tmlu-record-not-found"
       - "tech.not-permitted.tmlu-content-stays-in-the-team"
-      - "tech.undecided.tmlu-record-access-within-the-team"
     permission: "tech:permission/tmlu-record-keeping/read-tmlu-record"
     callers:
       roles:
@@ -97,7 +96,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. Restricted AI access for gap and dependency analysis is not decided (contract open question 3). A reader outside those three has no error code yet."
+    open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. A reader outside those three, an AI agent for gap and dependency analysis included, gets tech.not-permitted.tmlu-content-stays-in-the-team; tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/tmlu-record-keeping/check-tmlu-record"
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."
@@ -245,11 +244,55 @@ operations:
     open: true
     open_note: "The retention schedule sets no period for TMLU records, so every call stops on tech.undecided.tmlu-record-retention-period until one is set (contract open question 2). Confirmation of a disposal to Records management & retention is open (open question 7)."
 
+  # Proposal (open register 2, confirmation 2, 10 December 2026; confirm-apply notes of tech-team-management).
+  # Kept as a draft Proposal by The Board's answer C-05 (second confirmation cycle, 10 December 2026).
+  - id: "tech:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    purpose: "Hand the original of a member's TMLU over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
+    kind: command
+    when_to_use: >-
+      Use it when a termination case concerning a Technical Team member has opened and Governance is to take
+      custody of the member's original TMLU (Team Management 10; confirmation 2).
+    when_not_to_use: >-
+      Never before a termination case has opened: the team keeps its own originals until then. Never hand the
+      original to the person it concerns: the person covering the governance role stores it. It passes no
+      content to any other capability or team, and it ends no record: the team keeps a copy.
+    inputs:
+      - fact: "That a termination case concerning the member has opened"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "As in the contract's input 'That a termination case has opened': Employment & separation's own notice, after the member has been told, naming no grounds; no routine request comes from Governance (second confirmation cycle, C-01 and Q-036)."
+      - fact: "The original of the member's TMLU, as recorded"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The original of the member's TMLU"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the original was handed over, and the date; the team's copy is kept marked as a copy, never sent elsewhere or offered in place of the original"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [3, 10, 11]
+    errors:
+      - "tech.not-found.tmlu-record-not-found"
+      - "tech.not-permitted.tmlu-content-stays-in-the-team"
+    permission: "tech:permission/tmlu-record-keeping/hand-over-tmlu-original"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The route is decided (Team Management 10; confirmation 2) and the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, but no cross-domain contract is written, so no event is. Who covers the governance role when its holder is the member concerned is a role question (Management domain map open question 13). The caller role is a candidate."
+
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with Records management & retention, with Governance or with Membership & hiring (contract open question 1). The retention schedule, a legal hold and the membership change are named as input facts only."
-  - "No operation hands an original to Governance for a termination case. When is decided (only when a termination case opens, the team keeps a copy; Team Management 10), but how it is handed over is not, and no context-map row or cross-domain contract carries it (contract open question 6). An operation for it waits on that."
+  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with Records management & retention or with Membership & hiring (contract open question 1), and the row to Governance for an original has no cross-domain contract. The retention schedule, a legal hold and the membership change are named as input facts only."
+  - "hand-over-tmlu-original (a Proposal) hands an original to Governance for a termination case, from the team, as confirmation 2 states; Governance's receiving operation is mgmt:operation/tmlu-procedure-stewardship/record-original-custody. No event is written until a cross-domain contract exists."
   - "No operation passes a record to a receiving team when a member transfers: the record stays closed in the team (Talent Development 4)."
   - "The mode is deterministic, yet every command is closed to AI agents and called by the TMLU steward role: the rules that would let it run by rule alone (retention period, access, the TMLU procedures) are not recorded. Whether disposal and holds run unattended once they are is not decided."
   - "The member's own access, and that of affected colleagues, to the member's TMLU record is decided (Talent Development other 12) but not designed: the graph has no role id for a team member as such."

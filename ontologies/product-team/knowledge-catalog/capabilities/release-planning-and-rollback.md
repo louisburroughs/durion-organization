@@ -17,6 +17,10 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-25)
 ---
 
 # Release planning and rollback
@@ -70,6 +74,7 @@ Settled by a recorded decision or a catalog source:
 - **A roll-back during a product incident** is decided by the Incident coordinator and carried out by the Delivery engineer (decided 7 December 2026, Product Development 1).
 - **The pre-release report is weighed, not blocking.** Catalog stewardship & change control gathers its findings into one report for the release; the team weighs it, and only an approved standard can make a check blocking (Product Ontology 10 and 11).
 - **A roll-back is reported to Catalog stewardship & change control.** Help content reverts with the release, and the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
+- **Periodic delivery risk is an input to the team's risk report** (open register, pt-029; open register 2, pt2-017 and pt2-036, decided 10 December 2026): this capability, where deployment risk is weighed, sends the periodic delivery risk to Project management for `pt:capability/team-risk-reporting`, on the Delivery engineer's approval, on a new row "DevOps -> Project management" and by the edge `precedes` `pt:capability/team-risk-reporting` ("An input to the team's risk report."). An event keeps its own route. What the report holds is Enterprise risk's policy content.
 
 Not settled; each is an open question:
 
@@ -87,7 +92,7 @@ Not settled; each is an open question:
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/product-incident` | 4, Handling and resolution |
-| `pt:journey/production-release` | 1, Planning of the release and its risk; 3, Notice of the change to support and customers; 6, Roll-back when the release fails |
+| `pt:journey/production-release` | 1, Planning of the release and its risk; 3, Notice of the change to support and customers; 6, Roll-back when the release fails; 7, Periodic delivery-risk input to the team's risk report (with the Delivery engineer and the Work coordinator, who receives it for Team risk reporting; The Board, 10 December 2026, C-25; the graph edge is for the Product Team steward) |
 | `pt:journey/feature-delivery` | 7, Release of the feature |
 | `pt:journey/help-content-update` | 1 |
 | `pt:journey/release-education-readiness` | 1 |

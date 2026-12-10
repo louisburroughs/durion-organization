@@ -163,6 +163,13 @@ events:
     cross_domain_contract: "pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog"
     counterpart: "pt:subdomain/product-engineering"
     operation: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
+  - id: "tech:event/mcp-tool-catalog-generation/generator-version-released"
+    direction: consumes
+    fact: "That a generator version has been released and Product Teams may run it"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators"
+    counterpart: "tech:subdomain/mcp-tool-generation"
+    operation: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
 
 open_questions:
   - "The source of generation is OpenAPI.yaml and permissions.yaml after implementation (Product Ontology 7); the generation result has no row to the release decision in DevOps (contract open question 4)."

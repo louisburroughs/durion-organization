@@ -15,11 +15,13 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
 ---
 
 # Customer environment and data migration
 
-Setting up a new customer's environment in the product and migrating the customer's data into it as part of customer-specific setup. The journey "Exiting or replacing a team vendor" also names it at stage 4 ("Return of data and closure of the contract"); what it does there is not recorded (open question 1).
+Setting up a new customer's environment in the product and migrating the customer's data into it as part of customer-specific setup. It does nothing at a vendor exit: stage 4 of "Exiting or replacing a team vendor" uses Vendor data recovery instead (Product Development 11; open register 2, pt2-051; open question 1).
 
 This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -38,7 +40,7 @@ All roles are candidates from the graph. None is agreed.
 
 - **Accountable:** Delivery engineer (`pt:role/delivery-engineer`).
 - **Contributing:** Onboarding specialist (`pt:role/onboarding-specialist`): coordination of the customer-specific setup and the customer's acceptance. Product engineer (`pt:role/product-engineer`): integrations and migration tooling for the setup.
-- **Named on a journey stage, without a graph edge to the capability:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`) and Contract counsel (Business Support Team), in "Exiting or replacing a team vendor", stage 4; Access administrator (`bss:role/access-administrator`), in "Preparing a new customer's environment", stage 2.
+- **Named on a journey stage, without a graph edge to the capability:** Access administrator (`bss:role/access-administrator`), in "Preparing a new customer's environment", stage 2.
 
 ## How it is done
 
@@ -51,7 +53,6 @@ Candidate, from the graph:
 ## Starts when
 
 - Customer onboarding states the customer-specific setup a new customer needs (`pt:journey/customer-environment-setup`, trigger and stage 1; `pt:journey/customer-onboarding`, stages 2 and 4).
-- In "Exiting or replacing a team vendor": the replacement is contracted and data is to be returned from the leaving vendor (`pt:journey/team-vendor-exit`, stages 3 and 4). Open: what starts it there (open question 1).
 
 ## Ends when
 
@@ -68,13 +69,13 @@ Settled by a recorded decision or a catalog rule:
 - **Integrations are not built here.** They sit in Product engineering (same decision; `pt:capability/customer-integration-building`).
 - **Access is not granted here.** Access to the environment is asked for and granted in Identity & access management ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md); "Preparing a new customer's environment", stage 2, Access provisioning).
 - **The retention schedule and legal holds reach customer data inside a product** ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)), so they reach migrated data.
+- **Data held with a leaving vendor is not recovered or moved here.** That is [Vendor data recovery](vendor-data-recovery.md), in DevOps (Product Development 11; open register 2, pt2-051).
 
 Not settled; each is an open question:
 
 - The data handling rules for migrated customer data (classification, privacy): the journey records the gap.
 - The customer does not accept the setup: settled (Customer Experience 1). The setup returns here with a defect list; after correction and the Delivery engineer's approval it goes back for acceptance, and a second refusal goes to Customer success & accounts for a remedy.
 - A migration fails part-way, or the customer's source data cannot be read.
-- What the capability does when a team vendor is exited.
 
 ## Rules it depends on
 
@@ -90,7 +91,6 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/team-vendor-exit`, Exiting or replacing a team vendor | 4, Return of data and closure of the contract |
 | `pt:journey/customer-environment-setup`, Preparing a new customer's environment | 2, Provision of the customer's environment and access; 3, Migration of the customer's data |
 | `pt:journey/customer-onboarding`, Onboarding a new customer | 4, Provision of the customer environment and data migration |
 
@@ -104,10 +104,10 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 
 ## Open questions
 
-1. **What the capability does at a vendor exit.** The graph describes it as setting up a *new customer's* environment and migrating *the customer's* data in. Stage 4 of "Exiting or replacing a team vendor" is "Return of data and closure of the contract": recovering the team's data from a leaving vendor, and presumably moving it to the replacement. *Partly settled* (open register, bss-037 and pt-046; confirmed 9 December 2026): the recovery of the team's data from a leaving vendor is [Vendor data recovery](vendor-data-recovery.md), another DevOps capability, not this one widened. Whether this capability does anything at stage 4 (moving the recovered data into the replacement vendor's service) is not decided, and the graph's `uses` edge at stage 4 is not changed by the register. No scenario is written for it.
+1. **What the capability does at a vendor exit.** The graph describes it as setting up a *new customer's* environment and migrating *the customer's* data in. Stage 4 of "Exiting or replacing a team vendor" is "Return of data and closure of the contract": recovering the team's data from a leaving vendor, and presumably moving it to the replacement. *Settled* (Product Development 11; open register, bss-037 and pt-046; open register 2, pt2-051 and confirmation 16): the recovery of the team's data from a leaving vendor, and its transfer to where the team keeps it, is [Vendor data recovery](vendor-data-recovery.md), another DevOps capability, not this one widened; stage 4 uses it in place of this capability (the graph's `uses` edge was moved on 10 December 2026). Of the three typed edges that tied this capability to stages 3 to 5 of that journey, the second confirmation cycle (10 December 2026) redraws `outside-service-contracting` `precedes` it onto Vendor data recovery (Q-063) and removes it `precedes` `supplier-risk-and-exit-planning` (C-26 item 2); its `parallel_with` `contract-ending-and-transfer-support` is removed and redrawn as `vendor-data-recovery` `requires` it (C-26 item 3; `bss-legal` agreed on 10 December 2026).
 2. **Data handling rules for migrated customer data** (classification, privacy) are not linked to the capability (journey gap, `pt:journey/customer-environment-setup`, stage 3). No law is stated here: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG. Needs agreement from `bss-data-management-security`.
 3. **Customer user accounts.** Whether the customer's users' access to its environment falls under Identity & access management or the Product Team alone (the same gap as in customer off-boarding, `pt:catalog/contract/customer-off-boarding`, open question 9).
 4. **What the Delivery engineer approves**: the migrated result only, or also the environment before data goes in; and whether the Onboarding specialist's view is a condition.
 5. **A failed or partial migration**: whether the environment is kept, redone or removed. A customer that does not accept is settled (Customer Experience 1).
-6. **What the setup request must hold**, and the wording of the context-map row: it runs from Customer onboarding & education to DevOps and names what DevOps does, so which side owns what crosses is not plain. No cross-domain contract exists for the row.
+6. **What the setup request must hold.** The row's cross-domain contract is now written by Customer onboarding & education (`pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment`), and the tool design consumes its setup-request event.
 7. **The line with Production infrastructure operation**, which also provides "a customer's environment" (`pt:journey/customer-environment-setup`, stage 2).

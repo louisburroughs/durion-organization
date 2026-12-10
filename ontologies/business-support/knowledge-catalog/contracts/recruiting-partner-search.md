@@ -22,7 +22,7 @@ Promises a team that asks for it the outside recruiting partners that fit its hi
 | Hiring need | What the team needs filled; what makes a partner "fit" is Open (entry, open question 1) | The requesting team | no | always |
 | Sourcing advice | The same advice as for any other outside service, including any vendor the Management Team's Procurement already holds | Sourcing & purchasing advice (Procurement Advisory), back to Recruiting partner sourcing (People Enablement 11) | no | always |
 | Partner services on offer | What partners and agencies offer | Recruiting partners & agencies (external party, through an anti-corruption layer) | no | always |
-| Check results for a partner who will handle personal data | The privacy impact check and vendor security check results, under the requirements the data classification sets | Data Management & Security (Privacy & data protection; the vendor check's holder is for `bss-data-management-security` to name) | no | before the team chooses such a partner (Data Management & Security 12); how they travel is open |
+| Check results for a partner who will handle personal data | The privacy impact check and vendor security check results, under the requirements the data classification sets | Data Management & Security: Privacy & data protection (`bss:capability/data-protection-impact-checks`) and Security policy & risk, which holds the vendor check and signs off its result (`bss:capability/vendor-security-requirements`; open register bss-041; second confirmation cycle, C-27) | no | before the team chooses such a partner (Data Management & Security 12); how they travel on to the team is open |
 
 ## Outputs
 
@@ -67,6 +67,8 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/recruiting-partner-engagement-support` | The entry ends with the team's choice; "engaging the chosen partner is" engagement support. No source says a team cannot choose a partner without a search, so it is not `requires` |
 | `bss:capability/recruiting-partner-search` | parallel_with | `bss:capability/preliminary-candidate-screening` | Both at stage 4; neither needs the other's output |
+| `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3 of `bss:journey/recruiting-partner-engagement`; the guidance explains the check there. Already in the graph |
+| `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements` | Stage 2 before stage 3 of `bss:journey/recruiting-partner-engagement` (stage 1 before stage 3 of `bss:journey/recruiting-partner-sourcing-advice`). The partners to check come from the search, but a team may name a vendor itself, so this is not `requires`. *Confirmed 10 December 2026 (C-27 A, C-31 B); for the graph* |
 
 ## Links
 

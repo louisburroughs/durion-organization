@@ -210,7 +210,28 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/customer-contract-register/promised-service-levels"
+    direction: consumes
+    fact: "The service levels promised to each customer"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer"
+    counterpart: "pt:subdomain/sales-customer-contracts"
+    operation: "pt:operation/reliability-monitoring/record-reliability-review"
+  - id: "tech:event/monitoring-tooling-provision/monitoring-tooling-version-offered"
+    direction: consumes
+    fact: "An offered version of the monitoring tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
+    counterpart: "tech:subdomain/reliability-observability-practices"
+    operation: "pt:operation/reliability-monitoring/record-reliability-review"
+  - id: "tech:event/observability-pattern-adoption/observability-practice-offered"
+    direction: consumes
+    fact: "An offered observability practice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
+    counterpart: "tech:subdomain/reliability-observability-practices"
+    operation: "pt:operation/reliability-monitoring/record-reliability-review"
 
 open_questions:
   - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels). The vendor failure notice and the published vendor services were decided (Product Development 11), but no context-map row or cross-domain contract carries them yet, so no event is written for them."

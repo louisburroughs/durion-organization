@@ -251,7 +251,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/component-maintenance-and-release/design-system-released"
+    direction: consumes
+    fact: "A released design system version"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "tech:subdomain/design-systems-ux-practices"
+    operation: "pt:operation/product-design-system-upkeep/propose-design-system-change"
 
 open_questions:
   - "No event is written: the row 'designs' to Product engineering is inside the domain, and no context-map row joins Product design & UX to Customer success & accounts or carries proven patterns back to Design systems & UX practices (contract open question 4)."

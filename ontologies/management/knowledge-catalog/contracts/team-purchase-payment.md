@@ -26,23 +26,30 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
 ---
 
 # Team purchase payment: capability contract
 
-Promises a Product Team that a purchase it has made within its limits and passed on is paid to the supplier in an approved and released payment run, once it has cleared the security, privacy and sanctions checks, and recorded in the team's books, so that it appears as supplier spend in the team's spend report, and that paying never weighs the team's purchase (Finance & Investor Relations 1, 4 and 18). At a product's end, the final invoices of the vendors the team ends reach it from the Product Team's product retirement execution (Finance & Investor Relations 8). Written for `bss:journey/operating-budget-cycle`, stage 3; it holds for the Business Support Team's own purchases, which that team confirms against its own budget as a Product Team does (Business Support decision Team Management 12); whether it holds for the Technical Team's and the Management Team's is open (open question 1). The grouping of inputs and outputs is *Proposed*.
+Promises a Product Team that a purchase it has made within its limits and passed on is paid to the supplier in an approved and released payment run, once it has cleared the security, privacy and sanctions checks, and recorded in the team's books, so that it appears as supplier spend in the team's spend report, and that paying never weighs the team's purchase (Finance & Investor Relations 1, 4 and 18). A purchase above the team's limit is paid the same way only when the Management Team's recorded decision on it comes with it (Product Team Finance 11; second confirmation cycle, Q-024 and C-15, 10 December 2026). At a product's end, the final invoices of the vendors the team ends reach it from the Product Team's product retirement execution (Finance & Investor Relations 8). Written for `bss:journey/operating-budget-cycle`, stage 3; it holds for the Business Support Team's own purchases, which that team confirms against its own budget as a Product Team does (Business Support decision Team Management 12); whether it holds for the Technical Team's and the Management Team's is open (open question 1). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The purchase for payment | That a team has made a purchase within its limits: from which supplier, for what amount, for which team. An input fact, not a request that is approved. Open: what else it carries (entry, open question 3) | Purchasing & outside services (Product Team); the Business Support Team's own budget subdomain for its purchases (Team Management 12; no context-map row yet). Open: the Technical Team's and the Management Team's own purchases (entry, open question 1) | no by kind; yes where the supplier is an individual (held in Payables) | always |
+| The Management Team's recorded decision on an above-limit purchase | That the Management Team has decided the team's purchase above the outside-buying limit as a recorded exception (`mgmt:capability/above-limit-purchase-decision`, in Governance); it changes no limit | Purchasing & outside services (Product Team), with the purchase for payment; the decision itself is recorded in Governance and returned to the team | no | when the purchase is above the team's limit |
 | The supplier's invoice | The invoice for the purchase (context map: "Invoices, payments") | Suppliers (external party, through an anti-corruption layer) | as above | Open: whether a purchase is paid without one (entry, open question 3) |
 | The team's limit | The delegated limit for outside buying (Management glossary, "Delegated limits") | Governance; published by Business Support in the service catalog. Open: its value | no | always, for the check |
 | The approved payment run | A payment run to execute (payment run planning contract, guarantee 1) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
 | The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting (same domain) | no | always |
 | The released payment run | That Treasury controls administration has released the run (Finance & Investor Relations 4) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
 | That the purchase has cleared its checks | That the security, privacy and sanctions checks the purchase waited on are cleared (Finance & Investor Relations other 18). Open: how the fact reaches Payables with a team's purchase | Open (the team's purchasing, or Procurement for a shared vendor) | no | always, before a supplier is paid |
+| The confirmation of receipt | That the team that made the purchase has confirmed that what was bought was received (Shared Operations 9) | Purchasing & outside services (Product Team), with the purchase for payment under `pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment` | no | always, before a supplier is paid |
 | The final invoices at a product's end | The last invoices of the vendors a Product Team ends when its product ends (Finance & Investor Relations 8) | Product succession & continuity (Product Team: product retirement execution) | as the purchase | when a product ends |
 
 ## Outputs
@@ -62,6 +69,7 @@ Promises a Product Team that a purchase it has made within its limits and passed
 3. The team has its accounts in the books (domain map, Accounting & financial reporting; made true by `mgmt:capability/team-and-consolidated-bookkeeping`).
 4. For paying: Treasury controls administration has released the run, and the person paying neither scheduled nor released it (Finance & Investor Relations 4; "A team's purchase is paid only from a released run").
 5. For paying: the purchase has cleared the security, privacy and sanctions checks (Finance & Investor Relations other 18; "A team's purchase that has not cleared its checks is not paid").
+6. For a purchase above the team's limit: the Management Team's recorded decision on it comes with the purchase (Product Team Finance 11; Q-024; "A purchase above the team's limit is paid only with the Management Team's recorded decision").
 
 ## Guarantees
 
@@ -73,6 +81,7 @@ Promises a Product Team that a purchase it has made within its limits and passed
 6. No supplier is paid from a run that is not released, or for a purchase that has not cleared its checks ("A team's purchase is paid only from a released run"; "A team's purchase that has not cleared its checks is not paid").
 7. The payment, as recorded, is supplier spend in the team's spend report (Finance & Investor Relations 1; "A team's paid purchase is reported as supplier spend").
 8. At a product's end, the final invoices handed over by the Product Team's product retirement execution are paid like any other purchase the team made within its limits ("Final invoices at a product's end are paid as the team's purchases").
+9. A purchase above the team's limit is recorded for payment only when the Management Team's recorded decision comes with it; Payables never weighs the purchase itself and never decides or grants the exception (guarantee 2; Q-024; "A purchase above the team's limit is paid only with the Management Team's recorded decision"; "A purchase above the team's limit with the Management Team's recorded decision is paid").
 
 ## Error behaviour
 
@@ -83,12 +92,12 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | An invoice arrives, or a payment is asked for, and no team has passed the purchase on | `mgmt.not-found.team-purchase-not-passed-for-payment` (*new*) | Nothing is paid | Payables asks the team whether it made the purchase; nothing is matched meanwhile |
 | The purchase comes from the Technical Team or the Management Team's own budget (the Business Support Team's is paid as a Product Team's: Team Management 12) | `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` (*new*) | Nothing is paid on an unrecorded link | Stops and raises the open question (entry, open question 1) |
 | The limit to check the purchase against has no value | `mgmt.undecided.outside-buying-limit-not-defined` | Nothing is treated as above or within a limit by assumption | Stops and raises the open question with Governance |
-| The purchase is above the team's limit | `mgmt.undecided.team-purchase-above-limit` (*new*) | The purchase is not paid as one made within limits. Open: what follows | Stops and raises the open question (entry, open question 2) |
+| The purchase is above the team's limit and no recorded decision of the Management Team comes with it | `mgmt.not-ready.above-limit-purchase-not-decided` (*new*; replaces `mgmt.undecided.team-purchase-above-limit`, retired, Q-024) | Nothing is paid and nothing is recorded as a payment due; the purchase is not weighed here (guarantees 2 and 9) | The team asks the Management Team for a decision (Product Team Finance 11), then passes the purchase on again with it |
 | The supplier's invoice differs from the purchase the team passed on | `mgmt.undecided.invoice-differs-from-team-purchase` (*new*) | Nothing beyond what the team passed on is paid by assumption | Stops and raises the open question (entry, open question 3) |
-| It is asked who confirms that what was bought was received before payment | `mgmt.undecided.receipt-confirmation-before-payment` | Open | Stops and raises the open question (entry, open question 4) |
+| The supplier is to be paid and the team that made the purchase has not confirmed receipt (Shared Operations 9: the requester confirms receipt before payment) | `mgmt.not-ready.receipt-not-confirmed` | The supplier is not paid | The team confirms receipt (open question 8) |
 | The supplier is to be paid and no approved payment run includes the purchase | `mgmt.not-ready.payment-run-not-approved` | The supplier is not paid (guarantee 3) | Waits for an approved run; the payment due stays supplied |
-| The supplier is to be paid and the run has not been released | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
-| The supplier is to be paid and the purchase has not cleared its checks | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | The team clears the checks, then passes the purchase on again |
+| The supplier is to be paid and the run has not been released | `mgmt.not-ready.payment-run-not-released` | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
+| The supplier is to be paid and the purchase has not cleared its checks | `mgmt.not-ready.purchase-checks-not-cleared` | The supplier is not paid (guarantee 6) | The team clears the checks, then passes the purchase on again |
 | The team has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | The payment is not recorded to a guessed team | Has the accounts opened, then starts again |
 | The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` (*new*) | The supplier is not treated as paid | Asks the bank again; Open |
 
@@ -120,14 +129,15 @@ No edge is reported to Operating budget management (`bss:capability/operating-bu
 - Specification: [`../specifications/team-purchase-payment.feature`](../specifications/team-purchase-payment.feature)
 - Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md), [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
 - Decisions: Management domain map, Decisions from review, "Who runs workplace technology and buys for the corporation?"; Business Support domain map, Decisions from review, "Who buys, and who advises?"
-- Cross-domain contracts it relies on: none written. The row "Product Teams, Payables: Purchases the team has made within its limits, for payment" is the Product Team's to write, as the owner of what is exposed.
+- Cross-domain contracts it relies on: `pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment` (the Product Team's, as the owner of what is exposed), on the row "Product Teams, Payables: Purchases the team has made within its limits, for payment" (to be widened with "or above them, with the Management Team's recorded decision", Q-024).
 
 ## Open questions
 
 1. *Settled for the Business Support Team* (Team Management 12): its purchases are paid as a Product Team's. Still open for the Technical Team and the Management Team's own budget (entry, open question 1), and no context-map row carries the Business Support Team's purchases to Payables.
-2. The check against the limit has no value to check against, and what follows above the limit is not decided (entry, open question 2).
+2. *Settled above the limit* (Q-024, C-15, 10 December 2026): a purchase above the team's limit is paid only with the Management Team's recorded decision (`mgmt:capability/above-limit-purchase-decision`); `mgmt.undecided.team-purchase-above-limit` is retired and `mgmt.not-ready.above-limit-purchase-not-decided` takes its place. Still open: the limit has no value to check against (`mgmt.undecided.outside-buying-limit-not-defined`, policy content), and no typed edge to the new capability is named by any source.
 3. What the purchase carries and how the invoice is matched (entry, open question 3).
 4. The output "What became of the purchase" is *Proposed* shape with no row behind it.
 5. Precondition 2 rests on payment run planning; the release is in Treasury controls administration (Finance & Investor Relations 4).
 6. How the clearance of a team purchase's checks reaches Payables is not recorded (precondition 5). Decision 18 names Procurement for anything used across teams; for a team's own vendor the route is open.
 7. No context-map row carries final invoices from the Product Team's Product succession & continuity to Payables at a product's end; the existing row "Purchases the team has made within its limits, for payment" may cover it.
+8. *Settled in principle* (Shared Operations 9; open register 2, Confirmation 16): the requester confirms receipt before payment and Payables pays only after; for a team's own purchase the requester is the team that made it. `mgmt.undecided.receipt-confirmation-before-payment` is retired and replaced here by `mgmt.not-ready.receipt-not-confirmed`. For a Product Team the confirmation comes with the purchase for payment: the Product Team's cross-domain contract `pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment` passes on only a purchase confirmed as received, and its event `pt:event/purchase-submission-for-payment/purchase-for-payment` is consumed by `record-team-purchase-for-payment` (open register 2, Confirmation 23). Payment due before anything is received stays open on the Product Team's side (`pt.undecided.payment-before-receipt`). For the Business Support Team's own purchases no row carries the confirmation yet (open question 1).

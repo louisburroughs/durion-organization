@@ -36,7 +36,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries it to CI/CD practices & pipeline tooling (contract open question 4)."
+        note: "Open: no context-map row carries it to CI/CD practices & pipeline tooling (contract open question 4; tech.undecided.mandatory-change-tooling-route, narrowed to this inward half by open register 2, Q-126)."
       - fact: "The method for the change"
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
@@ -206,8 +206,9 @@ operations:
       Use it when the tooling for a declared change cannot be ready by its fixed date. An AI agent may
       prepare the notice; a Pipeline tooling engineer approves it before it is sent.
     when_not_to_use: >-
-      It makes available no unapproved tooling to save time, decides nothing about what gives way (that is
-      Shared services management's) and binds no team to the tooling.
+      It makes available no unapproved tooling to save time, decides nothing about what gives way (the
+      Management Team decides by consensus: the date, never when set by law; the scope; or teams proceed
+      with their own method or proof; The Board's answer C-16) and binds no team to the tooling.
     inputs:
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
@@ -233,6 +234,48 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That Shared services management is told the tooling cannot be ready by the fixed date (open register tech-078)."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/mandatory-change-tooling/issue-fault-warning"
+    purpose: "Warn the adopters of released tooling for a mandatory change that it is faulty, using the one register of recommendations and adoptions."
+    kind: command
+    when_to_use: >-
+      Use it when a fault is found in tooling for a declared mandatory change released here. The warning
+      says what is affected and what teams can do; corrected tooling follows through publish-change-tooling.
+    when_not_to_use: >-
+      Not for a packaged innovation (that goes through Adopter fault notification) and not for a fault in
+      tooling supplied by another subdomain. It makes or repairs nothing in any product, runs nothing in
+      any team's pipeline, tracks no team and requires no team to move.
+    inputs:
+      - fact: "The tooling for the mandatory change"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: "The released tooling found faulty."
+    outputs:
+      - fact: "A warning of a fault in delivery tooling"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "A warning of a fault in delivery tooling"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [10]
+    errors:
+      - "tech.not-found.mandatory-change-tooling-not-found"
+      - "tech.not-permitted.mandatory-change-run-by-technical-team"
+    permission: "tech:permission/mandatory-change-tooling/issue-fault-warning"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the adopters named in the one register, and Shared services management, are warned of the fault (decision, Experimentation & Innovation 4; open register 2, tech2-021)."
     open: false
     open_note: ""
 
@@ -322,4 +365,6 @@ open_questions:
   - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."
+  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."
+  - "No operation takes in what gives way when the tooling is late: the Management Team's outcome (C-16; mgmt-shared-operations' record-what-gives-way) goes 'to the Technical Team' with no subdomain or row named (contract open question 9)."
   - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

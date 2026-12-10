@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor performance review guidance: capability contract
@@ -101,7 +102,7 @@ Question 5 is for the steward (the answer would change a stage or a specificatio
 
 1. Which teams may ask (entry, open question 1). Settled for this journey: the training provider is Business Support's own, bought by the People-practice trainer from the Business Support Team's agreed budget and reviewed in Training provider review, with this guidance on request (guarantee 6; People Enablement 8 and 9). Open for `bss:journey/external-programme-adoption` and `bss:journey/recruiting-partner-performance-cycle`.
 2. The content of the standing guidance: no method, checklist, template, measure or cadence is written (entry, open question 2). Until they are, guarantee 1 has nothing agreed to tailor from.
-3. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
+3. No context-map row carries this guidance from Vendor management advice to a Product Team: the subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
 4. No context-map row joins Vendor management advice and People-practice training & materials (entry, open question 4).
 5. Whether tracking against agreed measures is done anywhere but in the team (entry, open question 5). Would add a capability or scenarios and operations here.
 6. The review afterwards and what follows when it finds guidance wrong (entry, open question 6).

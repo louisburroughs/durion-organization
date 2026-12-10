@@ -122,7 +122,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No period is set and no context-map row carries the schedule or a hold to Intellectual property support (contract open question 4)."
+        note: "No period is set (contract open question 4). Legal hold handling notifies every holder, Intellectual property support included, and each disposal checks for holds again (Data Management & Security 14); the in-team context-map row is listed for drawing."
     outputs:
       - fact: "That a record has been disposed of"
         to: "bss:subdomain/intellectual-property-support"
@@ -134,7 +134,6 @@ operations:
       - "bss.declined.records-under-legal-hold"
       - "bss.not-ready.retention-period-not-passed"
       - "bss.undecided.licence-clearance-record-retention-period"
-      - "bss.undecided.legal-hold-notice-handover-message"
     permission: "bss:permission/licence-clearance-recording/dispose-licence-clearance-record"
     callers:
       roles:

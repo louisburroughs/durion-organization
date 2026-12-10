@@ -6,12 +6,15 @@
 #          ontologies/management/domain-models/context-map.md (Procurement to Workplace technology & support, devices and software),
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8;
 #          Equipping a new joiner, stage 2),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2, Human Resources 6)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2, Human Resources 6,
+#          Shared Operations 14),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
-# Scope: the issue of a device to a new employee only (journey mgmt:journey/new-hire-employment).
-# Not covered, because undecided or outside this journey: delivery to a remote worker (the work-location
-# data flow is not modelled); a hire that
-# does not go ahead after the device is issued; maintaining, replacing and recovering devices.
+# Scope: the issue of a device to a new employee (journey mgmt:journey/new-hire-employment), and the recovery
+# of a leaver's device (journey mgmt:journey/workplace-leaver-recovery; The Board, C-20).
+# Not covered, because undecided or outside these journeys: delivery to a remote worker (the work-location
+# data flow is not modelled); a hire that does not go ahead after the device is issued; when a device counts
+# as not returned (policy content); maintaining and replacing devices.
 # See Open questions in capabilities/device-provisioning-and-lifecycle.md.
 Feature: Device provisioning and lifecycle
 
@@ -39,3 +42,18 @@ Feature: Device provisioning and lifecycle
     When a device is needed for the new employee
     Then the purchase is asked of Procurement
     And no order is placed from Workplace technology & support
+
+  Scenario: A leaver's device is recovered and wiped only after the hold check clears
+    Given Employment & separation has given the leaver signal
+    And the leaver's device has been received back
+    When the Workplace technology administrator confirms the return
+    Then the device is recorded as recovered for the workplace asset register
+    And the device is not wiped until the legal hold check for the leaver has cleared
+
+  Scenario: A device not returned is decided in Employment & separation
+    Given Employment & separation has given the leaver signal
+    And the leaver's device counts as not returned
+    When the device is recorded as not returned
+    Then Employment & separation is told and decides what follows with the person
+    And a remote lock may follow at once
+    And a remote wipe follows only after the legal hold check has cleared

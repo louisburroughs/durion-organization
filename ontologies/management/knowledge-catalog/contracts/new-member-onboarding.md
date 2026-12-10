@@ -56,8 +56,9 @@ Promises a newly employed Management Team member that the team brings them into 
 | --- | --- | --- | --- |
 | Onboarding is asked for a person not yet handed to the team as an employee | `mgmt.not-ready.member-not-employed` | Onboarding does not start | Wait for the hand-over from new-hire intake |
 | Completion is to be recorded and no rule says who judges that the member can carry their responsibilities, or the member cannot carry them | `mgmt.undecided.onboarding-completion-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
-| A TMLU is asked for as part of a Management Team member's onboarding | `mgmt.undecided.management-tmlu-not-ratified` | No TMLU step is carried out here | Stops and raises the open question (Management domain map, open question 2) |
 | The member leaves, or employment eligibility is not verified, while onboarding is under way | the Human Resources contract's own code, passed on (`mgmt.withdrawn.selected-person-withdrew`, `mgmt.declined.published-condition-not-met`) | Open | Open (entry, Exceptions) |
+
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13), agreed in [Member TMLU agreement](member-tmlu-agreement.md), not here.
 
 ## Rules enforced
 

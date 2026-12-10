@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8, 9, 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
 ---
 
 # Code of conduct application: capability contract
@@ -58,7 +59,7 @@ Promises the Management Team's members that a conduct concern in the team's own 
 5. A person applies the code; no AI agent judges a concern or refers a complaint ("A person applies the code to a colleague"). Rests on the capability's candidate mode, which is not agreed.
 6. It sets and changes no code: a change the team wants goes to Governance as a change need (entry, Exceptions; no scenario).
 7. A concern that is not a complaint may be settled by the members concerned in conversation, with Business Support coaching if they ask; only the fact that it is closed is recorded, and nothing is referred ("A concern that is not a complaint is settled in conversation"; steward survey decision, Team Management 8).
-8. A complaint, or a concern not settled, about someone working in Governance, and a concern about the whole Management Team, go to complaint intake in Employment & separation, not to Governance's intake ("A complaint or concern about someone working in Governance goes to Employment & separation"; "A concern about the whole Management Team goes to Employment & separation"; Team Management 8 and 9, as amended in review). A C-level subject goes to the board, as already recorded.
+8. A complaint, or a concern not settled, about someone working in Governance, and a concern about the whole Management Team, go to complaint intake in Employment & separation, not to Governance's intake ("A complaint or concern about someone working in Governance goes to Employment & separation"; "A concern about the whole Management Team goes to Employment & separation"; Team Management 8 and 9, as amended in review). A disputed personal stake of someone working in Governance goes there too. A C-level subject, or a mixed complaint, goes to the board; investigation sits in Employment & separation (journey hand-over text, open register mgmt2-013). What makes a complaint mixed, and whether it reaches the board directly or through Governance's intake, is open (open question 8).
 9. When the concern is about the holder of the consensus facilitator role, another member holds that role for the case ("Another member holds the facilitator role when the facilitator is the subject"; Team Management 9).
 10. The capability tells the team nothing of a complaint; only Employment & separation tells the team that a member's responsibilities need cover for a time ("The team neither investigates the complaint nor decides its outcome"; Team Management 11).
 
@@ -105,3 +106,4 @@ Edges to capabilities of `mgmt:journey/mgmt-code-of-conduct-in-team` only.
 5. Boundary with Decision conflict handling: a stake is declared there (Team Management 10); whether a disputed stake passes through this capability on its way to intake is not recorded.
 6. What the team does while no code is in force.
 7. Whether any law bears on handling or recording a concern (United States: Delaware, federal and the states involved, not listed; Canada differs) is not in the RAG.
+8. A mixed complaint goes to the board (open register mgmt2-013); no source defines it or says by which route it reaches the board (entry, open question 10).

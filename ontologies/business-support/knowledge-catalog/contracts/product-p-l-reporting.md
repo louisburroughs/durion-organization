@@ -68,13 +68,13 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, the consumer meets `bss.undecided.no-product-results-baseline` (existing) |
+| No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, budget, expense and funding advice go out as partial advice (Financial Advisory 5), cost driver analysis stops with `bss.not-found.no-p-l-view-built` (Financial Advisory 1), and credit and refund advice goes out as partial advice too (second confirmation cycle, Q-090, 10 December 2026; `bss.undecided.no-product-results-baseline` retires) |
 | The view is asked for a period that is not closed (precondition 4) | `bss.not-ready.period-not-closed` (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
 | The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
 | A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
 | The view is asked for by a reader no source names | `bss.undecided.p-l-view-readers` | The view is not handed over | Open: entry open question 7 |
 
-The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here.
+The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here. The second is to be retired (second open register confirmations, point 16, 10 December 2026); the first is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by the profit participation calculation (second confirmation cycle, Q-091, 10 December 2026).
 
 ## Rules enforced
 

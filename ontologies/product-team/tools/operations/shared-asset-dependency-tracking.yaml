@@ -272,10 +272,17 @@ operations:
     open: false
     open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 16)."
 
-events: []
+events:
+  - id: "tech:event/shared-model-fault-notification/shared-model-fault-warning"
+    direction: consumes
+    fact: "That a model the team adopted has been found faulty or withdrawn by its governing team"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "pt:operation/shared-asset-dependency-tracking/check-asset-notice"
 
 open_questions:
-  - "No event: no cross-domain contract exists for the rows 'shared model registry; originating team governs' or 'MCP generators', and no row carries code-side effects to Product engineering (contract, Links)."
+  - "One event is consumed, the fault or withdrawal warning for an adopted shared model (added 10 December 2026 under point 23 of The Board's confirmations), on the Technical Team's 'shared model registry' cross-domain contract. Notices about a generator version reach MCP catalog generation, which consumes the release event; no event is emitted, and no row carries code-side effects to Product engineering (contract, Links)."
   - "What the dependency record owes a handover of the ontology is open (contract open question 7)."
   - "record-dependency-risk records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); added 9 December 2026 (open register pt-102); permissions are to be reassembled."
   - "The personal-data flags (none) assume shared assets and notices name no person; not reviewed by Data Management & Security."

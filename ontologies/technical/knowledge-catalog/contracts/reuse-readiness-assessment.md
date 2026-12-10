@@ -41,7 +41,7 @@ Promises Packaging & dissemination that an innovation is available to it as read
 | The summary of the validation evidence | The evidence gathered for the person deciding; not a judgement | Innovation generalizer | no |
 | The readiness judgement | That the innovation is ready, or not ready, to be packaged for other teams, with the evidence it rests on | Packaging & dissemination, when ready (graph `relates_to`, "destination of validated innovations"); Innovation disseminator | no |
 | What follows a judgement of not ready | Open (entry, open question 3) | Open | no |
-| The outcome for the origin team | Open: no capability and no context-map row (entry, open question 4) | Open | no |
+| The outcome for the origin team | That the innovation was judged ready or not ready, for the reply to the team where it started | Product Team innovation intake, same subdomain (`tech:capability/product-team-innovation-intake`, operation `hand-over-outcome-and-credit`), the one sender of the reply and the credit back to Local innovation (tech-079, with pt-075; Experimentation & Innovation 2). This capability sends nothing to the origin team itself | no |
 
 ## Preconditions
 
@@ -57,7 +57,7 @@ Promises Packaging & dissemination that an innovation is available to it as read
 4. A readiness judgement obliges no team to adopt the innovation and approves or changes nothing in any product ("A readiness judgement binds no team"; Technical domain map, purpose, "Demonstrate, don't police").
 5. Judging packages, releases and records nothing in the recommendation and adoption register; packaging stays in Innovation packaging (`tech:catalog/contract/innovation-packaging`, preconditions 2 and 3). No scenario states it.
 
-Not promised, because nothing recorded supports it: a criterion for "ready" (entry, open question 2); what follows "not ready" (open question 3); a report to the origin team or credit for its discovery (open question 4); that packaging waits for a judgement (open question 5); how long a judgement stands (open question 6).
+Not promised, because nothing recorded supports it: a criterion for "ready" (entry, open question 2); what follows "not ready" (open question 3); that packaging waits for a judgement (open question 5); how long a judgement stands (open question 6).
 
 ## Error behaviour
 
@@ -71,7 +71,7 @@ Not promised, because nothing recorded supports it: a criterion for "ready" (ent
 | A readiness judgement is asked for and none has been recorded for the innovation | `tech.not-found.readiness-judgement-not-found` | Nothing is returned; no summary is returned in its place | Checks whether a judgement has been made |
 | The assessment is asked to package or release the innovation, enter it in the register, require a team to adopt it or approve anything in a product | `tech.declined.outside-reuse-readiness-assessment` | Nothing is packaged, released, registered, required or approved (guarantees 4 and 5) | Goes to Innovation packaging for a package; a team adopts by its own choice |
 | An innovation is judged not ready and what follows is needed | `tech.undecided.not-ready-innovation-outcome-not-defined` | The judgement stands as recorded; nothing is closed, returned or discarded on an assumption | Stops and raises the open question (entry, open question 3) |
-| The outcome is to be told to the origin team | `tech.undecided.readiness-outcome-to-origin-team-not-defined` | Nothing is sent to the origin team on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| The assessment is asked to send the outcome to the origin team itself | `tech.declined.outside-reuse-readiness-assessment` | Nothing is sent from here; the outcome is available to Product Team innovation intake | Goes to Product Team innovation intake, the one sender (tech-079) |
 | It is needed whether packaging must wait for a readiness judgement | `tech.undecided.reuse-readiness-before-packaging` | Nothing is refused or packaged on that ground on an assumption | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
@@ -104,6 +104,6 @@ Precondition 2 rests on Cross-context validation (`tech:capability/cross-context
 1. No validation in `pt:journey/local-innovation-sharing` (entry, open question 1): precondition 2 cannot be met inside the journey.
 2. The evidence that counts as ready (entry, open question 2): precondition 3 and guarantee 1 have no criterion.
 3. What follows a judgement of not ready (entry, open question 3): the third output is open.
-4. Telling the origin team and crediting its discovery (entry, open question 4): the fourth output is open.
+4. Settled (tech-079, with pt-075; Experimentation & Innovation 2): the origin team is told, and credited, by Product Team innovation intake, the one sender; `tech.undecided.readiness-outcome-to-origin-team-not-defined` is no longer raised here (open register 2, confirmation point 16).
 5. Whether packaging must wait for a judgement (entry, open question 5).
 6. How long a judgement stands (entry, open question 6).

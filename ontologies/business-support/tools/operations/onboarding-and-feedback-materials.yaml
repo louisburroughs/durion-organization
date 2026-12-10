@@ -153,10 +153,14 @@ operations:
       - fact: "Current onboarding and feedback materials"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
+      - fact: "Release version and 'under revision' mark"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1, 5]
+    guarantees: [1, 5, 7]
     errors:
       - "bss.not-ready.materials-release-not-approved"
+      - "bss.not-ready.materials-release-under-revision"
     permission: "bss:permission/onboarding-and-feedback-materials/read-current-materials"
     callers:
       roles:
@@ -166,7 +170,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Roles of the Technical and Management Teams use the materials in their own journeys, and no context-map row carries people-practice training to either team (contract open question 7); they are not listed as callers."
+    open_note: "Roles of the Technical and Management Teams use the materials in their own journeys, and no context-map row carries people-practice training to either team (contract open question 7); they are not listed as callers. bss.not-ready.materials-release-under-revision is a notice, not a refusal: on every read of a release marked 'under revision' the read succeeds and returns the release with its mark (open register bss2-047)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/record-training-delivered"
     purpose: "Record that a team that asked for onboarding or feedback training has been trained."

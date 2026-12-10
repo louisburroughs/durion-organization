@@ -30,6 +30,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-064)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-055)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-056)
+  - tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
 ---
 
 # Advancement and transfer reporting: capability contract
@@ -59,8 +62,8 @@ Promises the Management Team that what reaches it as an advancement or transfer 
 | A compiled report, awaiting approval | Outcome figures and long-unselected members, compiled; it reports nothing | Talent pathway steward (`tech:role/talent-pathway-steward`) | yes |
 | An advancement or transfer outcome | That a named member has advanced, or has transferred to a team that selected the member (Talent Development 5). Open: what it says about role and pay (entry, open question 6) | Talent retention (Management Team), by the context-map row "advancement & transfer outcomes"; received in Advancement outcome intake (`mgmt:capability/advancement-outcome-intake`) | yes; held in Advancement & transfer pathways and, once received, in Talent retention |
 | Ready members long unselected | How many ready members have remained unselected for a long time, as defined in tech-064; names nobody (Talent Development 5) | Talent retention (Management Team), on the same row | no |
-| Agreed advancement criteria | The criteria and paths the team has agreed; no member names (tech-063) | The Management Team (Talent retention, on the same row) and Talent acquisition's role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`). No context-map row carries the second destination yet | no |
-| A request about the role and pay framework | The Technical Team's request, in the next report, that the Management Team change the framework (tech-059); a request for a missing role also goes to Talent acquisition, and the Management Team decides | The Management Team (Talent retention, on the same row); Talent acquisition | no |
+| Agreed advancement criteria | The criteria and paths the team has agreed; no member names (tech-063) | The Management Team (Talent retention, on the same row) and Talent acquisition's role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`), under `tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria` (event `tech:event/advancement-and-transfer-reporting/advancement-criteria-reported`; its context-map row is proposed, not yet drawn: tech2-056) | no |
+| A request about the role and pay framework | The Technical Team's request, in the next report, that the Management Team change the framework (tech-059); a request for a missing role also goes to Talent acquisition, and the Management Team decides | The Management Team (Talent retention, on the same row); Talent acquisition, under the same cross-domain contract and event as the criteria | no |
 | A persistent mentor shortfall, reported | That a mentor shortfall persists, and by how much against the team's measure; names nobody (Talent Development 6) | Talent retention (Management Team). The row "advancement & transfer outcomes" does not name it yet | no |
 | The approved report, back into the team's talent practices | What the report showed | Talent pathway steward; Capability assessor (`tech:journey/advancement-and-transfer-reporting`, stage 4); same domain | yes, for the named outcomes |
 
@@ -124,6 +127,7 @@ Edges to other capabilities of `tech:journey/mentor-capacity` and `tech:journey/
 | Member transfer handover (`tech:capability/member-transfer-handover`) | precedes | Advancement and transfer reporting | Stage 4 before stage 7; its contract's output "That the hand-over has been made" comes here. Left as `precedes`: an advancement is reported with no hand-over |
 | Technical Team member selection (`pt:capability/technical-team-member-selection`) | precedes | Advancement and transfer reporting | Stage 3 before stage 7. Precondition 1 rests on a selection; left as `precedes` because a selection by the Business Support Team, or an advancement, are other sources of an outcome |
 | Transfer candidate availability (`tech:capability/transfer-candidate-availability`) | precedes | Advancement and transfer reporting | Stage 2 before stage 7; its contract's output "Ready members still available" comes here (precondition 2) |
+| Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | precedes | Advancement and transfer reporting | Agreed criteria, and a request about the role and pay framework when they do not match it, go into the next report (guarantees 11 and 12; open register tech-063, tech-059). Order, not `requires`: a report also runs for transfers with no new criteria; not `triggers`: agreeing criteria does not start a report. Decided (open register 2, tech2-055) |
 
 The earlier `parallel_with` edge to Escalation to management (`tech:capability/escalation-to-management`) no longer holds: a persistent shortfall is reported here, and escalation follows only a failed consensus (Talent Development 6), so the two are not alternatives in stage 5 of `tech:journey/mentor-capacity`.
 
@@ -135,11 +139,11 @@ No edge to Readiness review, Membership change handling, Responsibility cover pl
 - Specification: [`../specifications/advancement-and-transfer-reporting.feature`](../specifications/advancement-and-transfer-reporting.feature)
 - Rules: [`../policies/transfer-needs-selection-by-the-receiving-team.md`](../policies/transfer-needs-selection-by-the-receiving-team.md); [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team)
 - Decisions: Technical domain map, Decisions from review, "Who decides a transfer?". None recorded on reporting itself.
-- Cross-domain contracts it relies on: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md`](advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (draft, written with this contract)
+- Cross-domain contracts it relies on: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md`](advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (draft, written with this contract); [`advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria.md`](advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria.md) (draft, open register 2, tech2-056)
 
 ## Open questions
 
-0. *Closed (tech-063):* the report that informs the Management Team of agreed criteria is this one (guarantee 11). Needs a context-map row for the second destination, Talent acquisition's role and pay frameworks.
+0. *Closed (tech-063):* the report that informs the Management Team of agreed criteria is this one (guarantee 11). The second destination, Talent acquisition's role and pay frameworks, now has its event and cross-domain contract (tech2-056); its context-map row is proposed for `context-map-cartographer` and not yet drawn.
 1. *Closed (Talent Development 5):* named for an advancement or a transfer, counts otherwise (guarantee 6). No law is stated; evidence is still needed for the US (federal and the states involved, not listed) and Canada on passing named outcomes between teams. Needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
 2. *Closed in part (tech-064):* what a ready member left unselected for long is, is decided. Precondition 2 still cannot be met today: the period is policy content not yet set (`tech-089`). Guarantee 4 holds only once it is.
 3. *Closed (Talent Development 6):* a persistent mentor shortfall is reported (precondition 6, guarantee 8). No context-map row names it yet. Needs agreement from `tech-team-management`.

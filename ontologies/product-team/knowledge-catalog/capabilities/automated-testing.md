@@ -70,10 +70,7 @@ Settled by a recorded decision, a catalog rule or an established guideline:
 - **Test data is synthetic or masked.** Anything else needs an exception in Security policy & risk (Product Development 15).
 - **A model change** is tested with evaluation tooling fit for the new model when the Technical Team offers it, otherwise with the team's own tests, recording the gap (Product Development 5).
 
-Not settled; each is an open question:
-
-- Whether the Technical Team's tooling for a mandatory change includes tests the team must run (`tech.undecided.mandatory-change-tooling-use-binding`).
-- Whether the tests show the change done for Shared services management (`tech.undecided.mandatory-change-completion-evidence`).
+Settled (mandatory change): the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16).
 
 ## Rules it depends on
 
@@ -112,6 +109,6 @@ Other teams' journeys (from their graphs; not examined for this draft): `tech:jo
 
 1. **Release over a failed test.** Settled on 7 December 2026 (Product Development 7): never.
 2. **Test data.** Settled on 7 December 2026 (Product Development 15): synthetic or masked; anything else by exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
-3. **The Technical Team's tooling.** Whether the tooling for a mandatory change carries tests the team must run, and whether test results show the change done (Technical contract `mandatory-change-tooling`, open questions 1 and 2).
+3. **The Technical Team's tooling (settled, see above).** Whether the tooling for a mandatory change carries tests the team must run, and whether test results show the change done (Technical contract `mandatory-change-tooling`, open questions 1 and 2).
 4. **Who approves a drafted test.** The graph says "a role"; this entry assumes the Product engineer.
 5. **What is tested.** Whether accessibility checks are part of this capability or run beside it is not recorded. A Technical Team check the team adopts into its pipeline, such as the pipeline ontology checks, becomes one of Delivery pipeline operation's checks (Product Development 8).

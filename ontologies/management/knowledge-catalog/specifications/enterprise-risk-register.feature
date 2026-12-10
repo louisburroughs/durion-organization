@@ -11,7 +11,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029, tech-068)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029, tech-068),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
@@ -102,3 +103,9 @@ Feature: Enterprise risk register
     When Standards reports the risk of the exception to Enterprise risk
     Then the risk is recorded in the enterprise risk taxonomy
     And the report is kept as Standards gave it
+
+  Scenario: The risk entry of an exception is closed or reassessed when the exception lapses
+    Given the risk of an exception to an approved standard is in the register
+    When the exception reaches its end date and is reviewed at lapse
+    Then the risk entry is closed if the exception ends
+    And the risk entry is reassessed if the exception is renewed or turned into a change to the standard

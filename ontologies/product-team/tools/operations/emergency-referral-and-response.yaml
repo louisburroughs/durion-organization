@@ -149,7 +149,6 @@ operations:
       - "pt.not-found.emergency-referral-not-found"
       - "pt.declined.binding-decision-not-the-teams-decision"
       - "mgmt.undecided.emergency-binding-decision-scope"
-      - "mgmt.undecided.emergency-closure"
       - "pt.not-permitted.emergency-outside-message-approved-outside-team"
     permission: "pt:permission/emergency-referral-and-response/record-management-answer"
     callers:
@@ -159,7 +158,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a binding decision may require of the team, whether it also enters the team's decision record, and how closure is learned are open (contract open questions 4 and 5)."
+    open_note: "What a binding decision may require of the team and whether it also enters the team's decision record are open (contract open question 4)."
 
   - id: "pt:operation/emergency-referral-and-response/read-referral"
     purpose: "Read where the team's emergency referral stands: drafted, referred, not declared, or declared with the binding decisions received."
@@ -204,9 +203,18 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "pt:operation/emergency-referral-and-response/hand-over-referral"
+  # Open register 2, Q-052 (consent round 2; confirmed by The Board 10 December 2026): the receiving operation is
+  # pt-management's to choose; mgmt-risk-compliance needs it to act on the binding decisions and the closure.
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-product-team"
+    direction: consumes
+    fact: "That the referred incident is declared an emergency, coordinated from Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/emergency-referral-and-response/record-management-answer"
 
 open_questions:
-  - "The Management Team's answer, binding decisions and closure are named as input facts of record-management-answer, not as consumed events; the emitting side is Enterprise risk (mgmt:capability/emergency-declaration-and-coordination)."
+  - "The declaration is consumed by record-management-answer (Q-052). The binding decisions and the closure are still named as input facts, not consumed events: Enterprise risk's record-emergency-closure (guarantee 9 of its contract) outputs the closure to Enterprise risk only, so no event carries it to the team (for mgmt-risk-compliance)."
   - "The person who judges that a situation cannot wait has no settled role; hand-over-referral lists the Team governance liaison only, until contract open question 2 is decided."
-  - "No operation closes the emergency for the team; closure is not defined (contract open question 5)."
+  - "No operation closes the emergency for the team: Enterprise risk closes it (Management steward survey, Risk & Compliance 1; its contract's guarantee 9), and how the closure reaches the team has no event yet (contract open question 5)."
   - "Whether the referral carries personal data depends on what it may hold, which is open (contract open question 8); it is flagged true until decided."

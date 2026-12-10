@@ -25,6 +25,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Experiment-based learning: capability contract
@@ -89,7 +91,7 @@ Promises a member in development, and the check of progress that works from the 
 | The Technology researcher who owns the experiment has not agreed to host the member | `tech.not-ready.researcher-has-not-agreed-to-host` | The member is not shown as learning on it (guarantee 8) | Asks the Technology researcher |
 | The member has not agreed to join the experiment, or the joining is not agreed as a revision of the plan | `tech.not-ready.member-has-not-agreed-to-join-experiment` (*new*) | The member is not shown as learning on it (guarantee 9) | Has the member and the Mentor agree the revision in Development planning |
 | The experiment ends or is set aside before the growth sought is shown | `tech.undecided.experiment-ends-during-learning` | The evidence already recorded stands; the plan stands | Stops and raises the open question (entry, open question 4) |
-| The member needs access to the experiment's sandbox | `tech.undecided.sandbox-access-for-a-person` (existing) | No access is granted here | Stops and raises the open question |
+| The member needs access to the experiment's sandbox and Identity & access management has not granted it | `tech.not-ready.lab-access-not-granted` (existing, reused) | No access is granted here; the member's work does not start in the sandbox (guarantee 4) | Has the access requested through Sandbox provisioning, which Identity & access management grants (Talent Development other 14); waits for the grant |
 | The member is one a Product Team hired directly and that team has not asked for a Technical Team mentor | `tech.declined.mentoring-not-requested-by-product-team` | No experiment is chosen; with no matched Mentor, guarantee 3 holds (Talent Development 10) | Leaves it to the Product Team to ask for a mentor |
 | The member or the Mentor leaves, or the placement ends, during the learning | `tech.withdrawn.person-left-during-development` (existing) | Open; guarantee 6 still holds | Open (`tech:journey/departure-during-development`) |
 
@@ -132,3 +134,4 @@ No edge is reported to Business Support's coaching (stage 3): coaching is supple
 5. Whether a learning experiment is a TMLU commitment (entry, open question 6). No output to Responsibilities & TMLUs is promised.
 6. Whether the member is named in what an experiment records (entry, open question 7).
 7. Whether any law bears on records of employees' development (entry, open question 9). No source is in the RAG.
+8. *Closed (Talent Development other 14; The Board's confirmation of 10 December 2026, point 16):* a person's access to a lab sandbox is granted in Identity & access management and requested as part of Sandbox provisioning; this capability grants none. `tech.undecided.sandbox-access-for-a-person` is no longer raised here; `tech.not-ready.lab-access-not-granted` is raised while the grant is awaited.

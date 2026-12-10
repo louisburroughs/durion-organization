@@ -170,7 +170,9 @@ operations:
       approves.
     when_not_to_use: >-
       Never on an assumed period and never while a hold applies. It sets no
-      period and places or lifts no hold.
+      period and places or lifts no hold. Agent-log entries are disposed of
+      here, not in backup-and-restore-operation, which covers them only as
+      part of a backup it disposes of (open register 2, pt2-047).
     inputs:
       - fact: "The published retention period"
         from: "bss:subdomain/records-management-retention"
@@ -197,7 +199,6 @@ operations:
       - "pt.declined.product-records-under-legal-hold"
       - "pt.undecided.product-records-retention-period"
       - "bss.undecided.retention-schedule-handover-message"
-      - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.disposal-evidence-from-holder"
     permission: "pt:permission/production-ai-agent-oversight/dispose-agent-action-trail"
     callers:
@@ -211,7 +212,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the trail entries named by period are disposed of."
     open: true
-    open_note: "Contract open questions 4 and 5: no row carries the schedule or holds to SRE, no period is published, the evidence is not described."
+    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), no period is published, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
     purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."
@@ -292,7 +293,7 @@ operations:
       moment: before_effect
       what_is_approved: "The periodic agent-risk input, before it goes to Project management."
     open: true
-    open_note: "Contract open question 6: content and frequency. No context-map row from SRE to Project management yet (carried through Project management)."
+    open_note: "Contract open question 6: content and frequency. Carried on the row SRE -> Project management (open register pt-029) and the edge production-ai-agent-oversight precedes team-risk-reporting (open register 2, pt2-036)."
 
   - id: "pt:operation/production-ai-agent-oversight/read-agent-action-trail"
     purpose: "Read the agent's action trail and its current state."
@@ -339,6 +340,13 @@ events:
     cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents"
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
+  - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
+    direction: consumes
+    fact: "Offered agent observability tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
+    counterpart: "tech:subdomain/reliability-observability-practices"
+    operation: "pt:operation/production-ai-agent-oversight/propose-agent-control-change"
 
 open_questions:
   - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."

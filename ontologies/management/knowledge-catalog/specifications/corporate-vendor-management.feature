@@ -14,9 +14,11 @@
 # That a person holds the relationship and the performance conversations rests on the capability's candidate
 # mode (AI-assisted; the graph: "vendor relationships and performance conversations rest on trust between
 # people; AI can monitor performance and prepare the reviews"). It is not a recorded decision.
+# Decided by The Board, C-18 and C-19 (10 December 2026): who decides an exit, and the hand-over of contract
+# facts to Disputes & claims when a vendor issue becomes a claim.
 # Not covered, because undecided: how the day-to-day contact with a benefits provider divides between here
-# and Organizational well-being; when a relationship starts and ends; what performance is measured against; a vendor's failure to
-# perform and the point at which it becomes a claim; a matter about one person; a vendor every product depends
+# and Organizational well-being; when a relationship starts; what performance is measured against; the point
+# at which a failure to perform becomes a claim; a matter about one person; a vendor every product depends
 # on; the return of Durion's data at exit.
 # See Open questions in capabilities/corporate-vendor-management.md.
 Feature: Corporate vendor management
@@ -58,3 +60,22 @@ Feature: Corporate vendor management
     Then Procurement holds the contract
     And the provider is engaged in advance
     And the choice of provider is not made in Procurement
+
+  Scenario: A vendor only one subdomain uses is exited by that subdomain with the Corporate buyer
+    Given a vendor of the corporation is used by only one Management subdomain
+    When an exit from the vendor is proposed
+    Then the subdomain that has the need decides the exit with the Corporate buyer
+    And the exit is recorded in Procurement
+
+  Scenario: A vendor used more widely is exited by Management Team consensus
+    Given a vendor of the corporation is used by the corporation or by more than one subdomain or team
+    When an exit from the vendor is proposed
+    Then the Management Team decides the exit by consensus
+    And no exit is recorded before that decision
+    And no new gate is put on a Product Team
+
+  Scenario: Contract facts for a vendor claim go to Disputes & claims
+    Given an issue with a vendor of the corporation has become a claim
+    When the Corporate buyer hands it on
+    Then Disputes & claims receives the contract, its terms and the record of the issue
+    And Procurement decides nothing about the claim

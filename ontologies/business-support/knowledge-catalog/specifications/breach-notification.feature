@@ -10,7 +10,8 @@
 #          data breach, trigger and outcome), graph node bss:capability/breach-notification
 #          (description, mode, provider and mode reason, relates_to edges, candidate);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
-#          Security 7; Procurement Advisory 10)
+#          Security 7; Procurement Advisory 10);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        mgmt:catalog/policy/compliance-leads-every-government-inquiry,
 #        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
@@ -86,3 +87,10 @@ Feature: Breach notification
     When the notification decision is recorded
     Then a summary of the decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice
     And the incident record itself is not passed on
+
+  # Open register-2 pt2-019 (10 December 2026): the breach record shows that notification was completed.
+  Scenario: The breach record shows each customer's notice delivered or failed
+    Given the affected team's Customer success & accounts has delivered the approved notice to its customers
+    When delivery to a customer is completed or fails
+    Then "notice delivered" for that customer, or the failed delivery, is returned to Privacy & data protection
+    And it is kept with the breach record

@@ -10,9 +10,11 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who sets the code of conduct and the
 #          conflict-of-interest rule for consensus decisions?"; "Who owns employee relations ...?");
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
-# Not specified because undecided: what counts as an interest and, outside a selection, when the rule requires a member
-#          to stand aside (the rule's content is not recorded);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9 as amended, Team Management 10),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Board answer 9),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
+# Not specified because undecided: what counts as an interest, and whether a member who has stood aside may still
+#          inform the discussion (the rule's content is not recorded);
 #          a candidate's side of a tie to a member; too few members remaining outside a selection; a decision taken
 #          before an interest came to light; how a
 #          conduct complaint reaches Employment & separation (no context-map row). See Open questions in the entry.
@@ -75,6 +77,18 @@ Feature: Conduct and conflict-of-interest application
     When nobody disputes the stake
     Then the handling of the stake is neither judged nor recorded
     And when the stake is disputed the handling is judged and recorded
+
+  Scenario: A disputed stake goes to Governance's intake
+    Given a member's interest in a matter the team is deciding has been raised
+    When the stake is disputed
+    Then the stake goes to Governance's intake in the Management Team
+    And no error is raised in the team, because no refusal arises
+
+  Scenario: Outside a selection a member who declares an interest stands aside under the one shape
+    Given a matter other than a selection is before the Technical Team for a consensus decision
+    And Governance's conflict-of-interest rule is not yet recorded
+    When a member declares an interest in the matter
+    Then the member stands aside and the other members decide by consensus
 
   Scenario: No AI agent declares an interest or stands aside for a member
     Given a matter is before the Technical Team for a consensus decision

@@ -69,7 +69,9 @@ Every code below is new with this contract and is reported in the run's notes fo
 | The idea falls inside the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No proposed ontology is drafted (guarantee 5) | Takes the idea to Product roadmap & improvement |
 | It cannot be said whether the idea is inside or outside the existing product's scope | `pt.undecided.new-product-scope-boundary` | Nothing is settled by this capability | Stops and raises the open question (entry, open question 2) |
 | The Venture proposer does not approve the outline | `pt.declined.ontology-outline-not-approved` | The outline is not the proposed ontology and supports no proposal (guarantee 2) | Changes the outline and puts it to the Venture proposer again |
-| The proposed ontology is asked for and no outline has been approved | `pt.not-ready.proposed-ontology-not-approved` | Nothing is passed on as the proposed ontology (guarantee 2) | Waits for the Venture proposer's approval; a draft outline is not the proposed ontology |
+| The proposed ontology is asked for and the only outline was declined by the Venture proposer | `pt.declined.ontology-outline-not-approved` | Nothing is passed on as the proposed ontology (guarantee 2) | Changes the outline and puts it to the Venture proposer again |
+
+An outline that has not yet been reviewed has no code: nothing is passed on as the proposed ontology until the Venture proposer approves it (guarantee 2). This replaces `pt.not-ready.proposed-ontology-not-approved` (The Board's answer C-08 B, second confirmation cycle, 10 December 2026).
 | The caller asks whether an outline holds what a proposed ontology must hold | `pt.undecided.proposed-ontology-content` | The Venture proposer's approval stands as a judgement; no test is applied | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced

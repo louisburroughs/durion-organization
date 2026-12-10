@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor performance review guidance
@@ -32,7 +33,7 @@ Subdomain **Vendor management advice**, in the **Procurement Advisory** domain o
 
 The graph relates the capability to one other place:
 
-- **Purchasing & outside services** (Product Team, Finance), "management of its own vendors using the guidance". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team (Open questions, 3).
+- **Purchasing & outside services** (Product Team, Finance), "management of its own vendors using the guidance". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side. Vendor management advice has one row of its own to a Product Team, "Vendor management advice", but it carries supplier-risk guidance and the checklist only (open register bss-022; cross-domain contract `vendor-management-to-purchasing-outside-services-vendor-management-advice`, second open register bss2-051), not this guidance (Open questions, 3).
 
 In the journey this entry is written for, the vendor is an outside training provider engaged for Business Support's own service, and the role named at stage 6 beside the Vendor relationship advisor is the People-practice trainer (People-practice training & materials, People Enablement). Training providers are reviewed in People Enablement's own training provider review (`bss:capability/training-provider-review`, added in pass 2 of the survey knock-on), held by the People-practice trainer; Vendor management advice helps on request (decisions-steward-survey.md, People Enablement 8 and 9). The graph does not yet relate this capability to that subdomain and no context-map row joins the two yet (Open questions, 4).
 
@@ -115,7 +116,7 @@ Nothing in the Business Support or Management RAG covers how a vendor's performa
 
 1. **Which teams may ask.** The domain map scopes the advice to Product Teams. Settled for this journey: the training provider is bought by the People-practice trainer from the Business Support Team's agreed budget, reviewed in People Enablement's Training provider review, and this capability helps on request (People Enablement 8 and 9). `bss:journey/external-programme-adoption` (marketing and analytics) and `bss:journey/recruiting-partner-performance-cycle` use the capability the same way with no decision of their own; for them the question stays (raised as `bss.undecided.advice-for-other-teams`).
 2. **The content of the standing guidance.** The graph has "measures and review cadence" as repeatable guidance and a "vendor review template" kept by the Procurement guidance curator; `bss:journey/vendor-performance-review` has a "review method and checklist". None is written, so no measure or cadence can be stated or applied today.
-3. **No context-map row runs from Vendor management advice to a Product Team.** The row "sourcing and vendor advice" names Sourcing & purchasing advice only. Needs agreement from `pt-finance`.
+3. **No context-map row carries this guidance from Vendor management advice to a Product Team.** The subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The row "sourcing and vendor advice" names Sourcing & purchasing advice only. Needs agreement from `pt-finance`.
 4. **No context-map row joins Vendor management advice and People-practice training & materials.** The Business Support context map has a row from Recruiting partner sourcing to Sourcing & purchasing advice ("partner requirements") and none for training providers. Needs agreement from `bss-people-enablement`.
 5. **Tracking.** The graph's mode reason says "tracking against agreed measures can be programmed". Whether that tracking is the team's own, done with a tool the team uses, or something Vendor management advice does for the team, is not recorded. No inventory of each team's vendors is held outside the team (`bss:journey/buying-rule-change-propagation`, stage 4, gap).
 6. **The review afterwards.** What the Vendor relationship advisor reviews after the guidance is handed over, how often, and what follows when guidance already given is found wrong, is not recorded.

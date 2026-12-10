@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056)
 ---
 
 # Service catalog publication: capability contract
@@ -29,7 +30,7 @@ Promises every team one published service catalog in which each listed service, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The change to the service | That a service is added, changed or withdrawn, or that its service agreement is agreed or withdrawn | The providing domain; for the service agreements, Shared services management (Management Team; graph, "agreement of the service agreements behind the catalog"); for a Technical Team service, the Technical Team as a party (Shared Operations 10) | no | always |
+| The change to the service | That a service is added, changed or withdrawn, or that its service agreement is agreed or withdrawn | The providing domain; for the service agreements, Shared services management (Management Team; graph, "agreement of the service agreements behind the catalog"); for a Technical Team service, the Technical Team as a party, through Packaging & dissemination (`tech:capability/technical-service-offering`, the single contact point; Shared Operations 10; bss2-056) | no | always |
 | The request route | How a team asks for the service | Service catalog & service levels (Service request coordinator, `bss:role/service-request-coordinator`: "Request routes for each listed service") | no | always |
 | Usage evidence | Which services teams find and use | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`) | no | Open: the graph names the contribution, no source says when it is needed |
 | The service level for the service | What teams can expect of the service | Service catalog & service levels (Service level definition) | no | Open |
@@ -40,7 +41,7 @@ Promises every team one published service catalog in which each listed service, 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted catalog change | A change to a catalog listing, awaiting approval | Service catalog owner | no |
-| The published service catalog | The one list of services, with each listing and how to request it | Purchasing & outside services in each Product Team (context-map row "service catalog, service levels"); Packaging & dissemination in the Technical Team (context-map row "service catalog"). Open: the Management Team (open question 2) | no |
+| The published service catalog | The one list of services, with each listing and how to request it | Purchasing & outside services in each Product Team (context-map row "service catalog, service levels"); Packaging & dissemination in the Technical Team, through `tech:capability/technical-service-offering` (context-map row "service catalog"; bss2-056). Open: the Management Team (open question 2) | no |
 
 ## Preconditions
 
@@ -90,11 +91,11 @@ The edges `requires` Hiring and interviewing training and materials (`bss:capabi
 - Specification: [`../specifications/service-catalog-publication.feature`](../specifications/service-catalog-publication.feature)
 - Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md)
 - Decisions: Business Support domain map, Scope decisions, "Funding"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" (the limits are published in the catalog); steward survey, Service Management 6, People Enablement 5, Coaching & Advice 4 (`ontologies/business-support/domain-models/decisions-steward-survey.md`) and Shared Operations 10 (`ontologies/management/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft) for the Product Team side. None exists for the Technical Team's row "service catalog" or for its service agreements.
+- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft) for the Product Team side. None exists for the Technical Team's row "service catalog" (party: Packaging & dissemination through `tech:capability/technical-service-offering`, bss2-056); the Technical Team's service agreements are in the Management Team's `shared-services-management-to-packaging-dissemination-service-agreements` (draft).
 
 ## Open questions
 
-1. Which Technical Team subdomain is the party to its service agreements, and the cross-domain contract for the Technical Team's row, are not written (Shared Operations 10, which needs agreement from `tech-experimentation-innovation`).
+1. *(Party closed, bss2-056.)* The Technical party to the "service catalog" row, as to the service agreements, is `tech:subdomain/packaging-dissemination` through `tech:capability/technical-service-offering`, the single contact point; Business Support's side is `bss:subdomain/service-catalog-service-levels` (second open register bss2-056; open register mgmt-076 and tech-081). Still open: no cross-domain contract is written for the Technical Team's "service catalog" row (the service agreements have `mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements`).
 2. The Management Team's row carries "service agreements", not the catalog; whether the catalog lands there, and whether it points to Management Team services, is not decided.
 3. What happens when a catalog change is declined, beyond the draft not standing, is not recorded; the code rests on the graph's candidate mode only.
 4. How teams are told of a change to the catalog (entry, open question 4); no operation announces one.

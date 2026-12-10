@@ -18,6 +18,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6, 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Responsibility allocation
@@ -97,7 +98,7 @@ No rule about allocation itself is written; none is needed beyond these.
 ## Used by
 
 - `mgmt:journey/mgmt-member-departure-handover`, "Handing over a departing Management Team member's responsibilities", stage 4, Reallocation of the departing member's responsibilities.
-- `mgmt:journey/mgmt-member-hiring`, stage 1, Identification of the membership need, as a "consider" use only (open register mgmt-069). The founder-role case (CEO and CTO roles, where the board states the need) is that journey's recorded deviation (mgmt-026).
+- `mgmt:journey/mgmt-member-hiring`, stage 1, Identification of the membership need, as a "consider" use only (open register mgmt-069). The journey has no founder-role case: a founder is not hired, and when a founder leaves the board appoints the successor CEO or CTO, with the team's hiring journey assisting (Board answer 1, open register mgmt2-011; the earlier note of a founder-role deviation, mgmt-026, is withdrawn).
 - Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/mgmt-new-member-onboarding` (stage 2), `mgmt:journey/mgmt-member-long-absence-cover` (stages 2 and 5), `mgmt:journey/mgmt-responsibility-coverage-cycle` (stage 2), `mgmt:journey/mgmt-code-of-conduct-in-team` (stage 3).
 
 ## Specification
@@ -120,6 +121,6 @@ Which member holds which responsibility, that a member accepted it, and the team
 4. *Settled (steward survey decisions, Team Management 5 and 6):* a responsibility no member accepts, once reallocation has not closed it, goes to Membership & hiring. Whether it passes from here directly or through the handover's and the coverage review's gap is a matter of the graph's typed edges, not of the outcome.
 5. **Return from a long absence.** No capability names handing responsibilities back (`mgmt:journey/mgmt-member-long-absence-cover`, stage 5, gap).
 6. *Settled (steward survey decision, Team Management 11):* during an investigation the team is told only that a member's responsibilities need cover for a time, with no complaint content, by Employment & separation; cover is then planned as for an absence. No context-map row carries that notice yet.
-7. **The allocation and the TMLU.** Whether Management Team members have TMLUs is not ratified (domain map, open question 2); whether an allocation must be reflected in a TMLU is therefore open (`mgmt:catalog/contract/member-tmlu-agreement` leaves the order open too).
+7. **The allocation and the TMLU.** Management Team members have TMLUs (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026); whether an allocation must be reflected in a TMLU is still open (`mgmt:catalog/contract/member-tmlu-agreement` leaves the order open too).
 8. *Settled (steward survey decision, Team Management 1):* the consensus outcome is the team's decision record; there is no second recording act in Team decision recording.
 9. **Role question, parked:** who holds the Management Team responsibilities steward role (Management domain map, open question 7).

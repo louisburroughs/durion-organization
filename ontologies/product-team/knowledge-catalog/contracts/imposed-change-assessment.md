@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-050)
 ---
 
 # Imposed change assessment: capability contract
@@ -32,7 +33,7 @@ Promises Product roadmap & improvement that an imposed change reaches the roadma
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The assessment | What the imposed change does to the product, with any binding date | Product roadmap & improvement (Roadmap prioritization; the row is not recorded) | no |
+| The assessment | What the imposed change does to the product, with any binding date | Product roadmap & improvement (Roadmap prioritization), on the context-map row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" (Product Evolution 3; open register 2, pt2-050) | no |
 
 ## Preconditions
 
@@ -71,5 +72,5 @@ Graph edges decided in the open register (pt-053): `imposed-change-assessment` `
 
 ## Open questions
 
-1. **The row that carries the assessment** to Product roadmap & improvement (Roadmap prioritization, open question 9).
+1. **The row that carries the assessment** to Product roadmap & improvement. *Decided 10 December 2026 (open register 2, pt2-050):* no new row; the existing row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" (Product Evolution 3) carries it. Product Development holds this capability's entry set; Product Evolution edits only what FINAL-SET pt-053 gives it.
 2. **What an assessment holds.**

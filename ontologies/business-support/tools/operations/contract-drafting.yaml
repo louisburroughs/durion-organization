@@ -63,7 +63,7 @@ operations:
     guarantees: [2, 6, 10, 11]
     errors:
       - "bss.not-ready.contract-deal-facts-not-given"
-      - "bss.declined.financing-documents-not-drafted-in-contract-support"
+      - "bss.declined.financing-documents-not-handled-in-contract-support"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/contract-drafting/hand-over-drafting-instruction"
@@ -237,6 +237,13 @@ operations:
     open_note: "Which roles of the other requesting teams may read a draft is not designed here; a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
 
 events:
+  - id: "pt:event/opportunity-management/contract-request-and-deal-facts"
+    direction: consumes
+    fact: "The contract request and the deal facts"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"
+    counterpart: "pt:subdomain/sales-customer-contracts"
+    operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
   - id: "bss:event/contract-drafting/contract-draft-for-deal"
     direction: emits
     fact: "The approved draft contract"
@@ -251,6 +258,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors"
     counterpart: "mgmt:subdomain/procurement"
     operation: "bss:operation/contract-drafting/approve-contract-draft"
+  - id: "bss:event/purchase-requirements-definition/vendor-contract-facts"
+    direction: consumes
+    fact: "What the purchase requirements establish about the purchase, for the drafting of a vendor contract"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-contract-support-vendor-contracts"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
 
 open_questions:
   - "Whether the capability covers the transaction contracts of a product's sale or spin-off (contract open question 1); no operation or event is designed for that hand-over."

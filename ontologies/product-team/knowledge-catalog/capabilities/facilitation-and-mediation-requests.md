@@ -20,6 +20,9 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-065)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Facilitation, coaching and advice requests
@@ -59,18 +62,17 @@ Business Support has been asked for the service the team wants: consensus facili
 Settled by the sources:
 
 - **Business Support is not asked to settle the matter.** It facilitates, coaches and advises; it "is never a neutral go-between within a team" and does not mediate (Business Support domain map, Decisions from review). A request for Business Support to decide the matter, or to act as a go-between, is not one this capability makes. A team that wants an outside mediator buys one itself, like any outside service within its limits (same table); that is Purchasing & outside services, not this capability.
-- **A hiring decision without consensus goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8). The request for that facilitation is made here.
-- **Asking is not a gate.** Apart from the order set for a hiring decision before escalation, the team decides whether to ask; Business Support's services are services the team requests, never routine approval gates (context-map design rules; `bss:catalog/contract/consensus-facilitation`, guarantee 6).
+- **A hiring decision without consensus goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8). The request for that facilitation is made here. The same order holds for every matter: direct discussion and consensus facilitation come before escalation (Management decisions steward survey, Strategy & Governance 7).
+- **The route.** A request reaches Coaching & Advice through Business Support's Service request intake as a catalog service (Business Support steward survey, Coaching & Advice 4), on the Product Team context-map row "Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back".
+- **Asking is not a gate.** Apart from the order set before escalation, the team decides whether to ask; Business Support's services are services the team requests, never routine approval gates (context-map design rules; `bss:catalog/contract/consensus-facilitation`, guarantee 6).
 - **What is said stays confidential.** Coaching stays confidential (Product Team context map, design principle 5); on escalation the Management Team learns only which steps were taken ([coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)).
 
 - **Every request for help in a disagreement is made here, and any member may ask alone.** The team's agreement is not needed. The capability also asks for a check of the steps that remain before escalation (`bss:capability/escalation-readiness-guidance`), which the Consensus facilitator may offer after a failed facilitation (steward survey, Management 11, 7 December 2026).
 
 Not settled; each is an open question:
 
-- By which route the request reaches Business Support.
 - What the request may say about the matter and the members.
 - The team withdraws or changes its request.
-- For a matter that is not a hiring decision, whether facilitation must be asked for before escalation.
 
 ## Rules it depends on
 
@@ -101,10 +103,10 @@ That a named team, or named members, asked for help with a disagreement is perso
 ## Open questions
 
 1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11). The graph's "the team's agreed request" (Team governance liaison) states the old position; reworded wording is in the notes file for the graph (open register, pt-065).
-2. **The route.** The Product Team context map carries "conflict coaching" between Consensus decisions & escalation and Business Support; no row carries consensus facilitation to a Product Team, though the decisions of 5 December 2026 name it as the Product Team's route (`bss:catalog/contract/consensus-facilitation`, open question 1). Whether a request passes through Business Support's service request intake (the journey's stage 1 lists it; the Business Support context map routes "coaching and conflict coaching services" through the service catalog, not facilitation by name) or goes straight to the providing subdomain is not recorded.
+2. **The route.** Settled: through Service request intake as a catalog service (Coaching & Advice 4), on the Product Team context-map row "Requests for consensus facilitation on any matter ..." beside "conflict coaching" (Exceptions; second-register confirmation 16).
 3. **What the request says.** Which facts about the matter and the members a request carries, and what Business Support may record of it.
 4. **Coaching for one member, and team coaching.** Business Support's journeys for individual and team coaching use this capability at stage 1, while the context map carries "coaching" to Responsibilities & TMLUs, not to Consensus decisions & escalation. Settled for a disagreement: every request for help in one sits here (steward survey, Management 11). Whether requests for coaching outside a disagreement sit here is not recorded.
-5. **Other matters than hiring.** The decisions of 5 December 2026 set the order (facilitation, then escalation) for hiring decisions only. The escalation procedure and the criteria for persistent deadlock are open (domain map, open question 2).
+5. **Other matters than hiring.** Settled (Strategy & Governance 7): facilitation comes before escalation for every matter, and any member may escalate once it has failed. Whether the domain map's open question 2 needs criteria for a "persistent deadlock" as policy content is parked (open register 2, pt2-067, P).
 6. **Withdrawing or changing a request,** and what the team is told when the help has ended.
 7. **Role question, parked:** who holds the Consensus facilitator and Team governance liaison roles, for the Management domain map's open questions.
 8. **Law.** No legal point is stated. Whether what a member says when asking for help in a workplace disagreement is protected or must be acted on by the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

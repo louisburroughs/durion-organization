@@ -25,7 +25,10 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-004)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -51,6 +54,7 @@ Promises the teams that adopted an agent framework, automation tool or model int
 | That the corrected version is available for adoption help | The corrected version, for help to adopting teams to take it up | Open: Packaging & dissemination (graph relation; no context-map row; entry, open question 4) | no |
 | That a notice was issued, and to which teams | The record of the notice | Automation & agent tooling, same subdomain | no |
 | That nothing is sent | The fault was not confirmed, or the draft was declined | Automation & agent tooling, same subdomain | no |
+| A security-relevant finding about the tooling | That a confirmed fault has a security effect, what it is and which tooling and version it affects | Business Support, Security operations & incident response (Vulnerability tracking), once; Vulnerability tracking tells the owning team (decisions-steward-survey, Experimentation & Innovation 5). The context-map row this implies is not yet drawn (confirm-apply notes, Context-map links implied) | no |
 
 The notice names teams, never a person.
 
@@ -73,8 +77,9 @@ The notice names teams, never a person.
 7. Tracking a vulnerability and responding to a security incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
 8. An approved warning goes at once, with the risk and a workaround, without waiting for the corrected version, which follows when it is ready ("The warning goes at once with the risk and a workaround, before the corrected version"; decisions-steward-survey, AI & Agent Engineering 2).
 9. A fault confirmed from a Product Team's agent incident is handed to the correction of faulty agent tooling (`tech:journey/agent-tooling-fault-correction`) ("A fault confirmed from an incident goes on to fault correction"; decisions-steward-survey, AI & Agent Engineering 2).
+10. A confirmed fault with a security effect is referred once, from this capability, to Business Support's Vulnerability tracking, which tells the owning team; this capability does not tell the team about the security effect itself, and it still warns adopters of everything else; the warning is not held back for the referral (decisions-steward-survey, Experimentation & Innovation 5). No scenario states it yet.
 
-It promises nothing about when the recommendation is withdrawn instead of corrected, how teams the register does not show are reached, or how a fault with a security effect reaches Business Support (entry, open questions 5, 6 and 8).
+It promises nothing about when the recommendation is withdrawn instead of corrected, or how teams the register does not show are reached (entry, open questions 5 and 6).
 
 ## Error behaviour
 
@@ -92,10 +97,9 @@ It promises nothing about when the recommendation is withdrawn instead of correc
 | The Agent tooling engineer does not confirm the fault | `tech.declined.agent-tooling-fault-not-confirmed` | Nothing is sent; the tooling stands as it was (guarantee 2) | Closes the report, or gathers more evidence and proposes again |
 | The Agent tooling engineer declines the drafted warning or corrected version | `tech.declined.agent-tooling-fault-notice-not-accepted` | Nothing is sent (guarantee 2) | Changes the draft and proposes it again |
 | A drafted or issued notice is asked about, approved or declined and none exists | `tech.not-found.agent-tooling-fault-notice-not-found` | Nothing is changed or returned | Checks what is meant, or has the notice drafted |
-| Withdrawing the recommendation is proposed instead of a corrected version | `tech.undecided.agent-tooling-notice-without-corrected-version` | Nothing is withdrawn on an assumption; an approved warning is still sent at once (guarantee 8) | Stops and raises the open question (entry, open question 5) |
+| Withdrawing the recommendation is proposed instead of a corrected version, and no rule says when withdrawal replaces correction (narrowed, second confirmation cycle, Q-124) | `tech.undecided.agent-tooling-notice-without-corrected-version` | Nothing is withdrawn on an assumption; an approved warning is still sent at once (guarantee 8) | Stops and raises the open question (entry, open question 5) |
 | The notice is to go to a Product Team, or the corrected version to Packaging & dissemination, or the adopting teams to come from the register, and no context-map row carries it | `tech.undecided.agent-tooling-fault-notice-route` | Nothing crosses on an assumed link; the approved notice stays recorded here | Stops and raises the open question (entry, open questions 3 and 4) |
 | Post-incident findings are to come from a Product Team and no context-map row carries them | `tech.undecided.agent-incident-findings-route` | Nothing is taken in on an assumed link | Stops and raises the open question (entry, open question 1) |
-| The fault has a security effect and it is needed whether, and by which row, it goes to Business Support | `tech.undecided.agent-tooling-fault-security-referral` | Nothing is passed on an assumed link; the notice is not held back on an assumption either | Stops and raises the open question (entry, open question 8) |
 | The capability is asked to track a vulnerability or respond to a security incident | `tech.declined.vulnerability-handling-sits-in-security-operations` | None of it is done here (guarantee 7) | Security operations & incident response, or Security policy & risk, in Business Support |
 | The capability is asked to apply the correction in a product, halt or judge a team's agent, review an incident, report a team's agent risk, or require a team to take the corrected version | `tech.declined.outside-agent-tooling-fault-notification` | None of it is done here (guarantees 4, 5 and 6) | The Product Team acts in its own product and reports its own risk; a requirement comes only from an approved standard |
 
@@ -129,13 +133,13 @@ Not reported: an edge with Incident practice guidance, which replaces Product Te
 
 ## Open questions
 
-1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open.
+1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open. Decided (open-register-2 tech2-004): the gap at stage 2 of `tech:journey/agent-incident-learning` is kept, worded "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."; stage 2 keeps its use of Incident practice guidance and does not use Product Team innovation sharing. The row itself is not drawn, so `tech.undecided.agent-incident-findings-route` stays.
 2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2). Closed (open-register tech-039): no new capability `agent-tooling-fault-correction`; the correction is the existing journey, using this capability.
 3. The route of the notice to Product engineering (entry, open question 3); the second output is open.
 4. The rows to Reusable frameworks & components and Packaging & dissemination (entry, open question 4).
 5. Decided: a warning goes before a corrected version exists (decisions-steward-survey, AI & Agent Engineering 2); when a withdrawal comes instead is open (entry, open question 5).
 6. Decided: agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1); adopters it does not show are open (entry, open question 6).
 7. Who approves besides the Agent tooling engineer (entry, open question 7).
-8. Referral of a security effect to Business Support (entry, open question 8).
+8. Decided: a security-relevant finding goes once, from this capability, to Business Support's Vulnerability tracking, which tells the owning team (decisions-steward-survey, Experimentation & Innovation 5; guarantee 10); `tech.undecided.agent-tooling-fault-security-referral` is no longer raised (open-register-2 CONFIRMATIONS point 16). Still open: the context-map row from Automation & agent tooling to Security operations & incident response is implied but not yet drawn, and when a fault counts as security-relevant is policy content (entry, open question 8).
 9. Which incident data may be used in a sandbox; the third input is open.
 10. No period for sending a notice is recorded. No law is stated: whether any law or customer contract requires notice of a fault in AI tooling to those who use it (US: federal and the states involved, not listed; Canada differs federally and by province) has no source in the RAG.

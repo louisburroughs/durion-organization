@@ -11,7 +11,7 @@ context_map_link:
   carries: Business Support's own hiring decisions escalated when consensus is still not reached after facilitation
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/escalation-to-management-team, bss:catalog/specification/escalation-to-management-team, bss:catalog/contract/escalation-to-management-team, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/escalation-to-management-team, bss:catalog/specification/escalation-to-management-team, bss:catalog/contract/escalation-to-management-team, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)]
 ---
 
 # Consensus decisions & escalation to Governance, own hiring decisions escalated: cross-domain contract
@@ -84,7 +84,7 @@ The Management Team learns which earlier steps have been taken from Consensus fa
 1. No context-map row carries the outcome back to the team: both maps show the link one way. The "Required" row rests on the decision of 5 December 2026 only.
 2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
 3. Which Management role receives and resolves it.
-4. What happens when the team reaches consensus after escalating, and when it still cannot after the matter is returned.
+4. What happens when the team reaches consensus after escalating. Settled: when it still cannot after the matter is returned, the matter goes to The Board with each member's position (open register 2, pt2-039; Management Strategy & Governance 6).
 5. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it, so "after facilitation" holds for this team as for the others (steward survey, Coaching & Advice 6, 7 December 2026).
 6. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once.
-7. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened.
+7. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened. The route and the reading of the outcome are the same for those matters (Strategy & Governance 6 and 7; pt2-039); only the row is open.

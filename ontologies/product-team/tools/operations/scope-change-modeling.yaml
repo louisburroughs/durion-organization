@@ -39,7 +39,7 @@ operations:
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: conditional
-        note: "When the roadmap changes scope; no cross-domain contract carries the 'scope changes' row yet."
+        note: "When the roadmap changes scope; received as the event pt:event/scope-change-initiation/scope-change-handed-over under the 'scope changes' cross-domain contract."
       - fact: "The model of the product's domain"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
@@ -69,7 +69,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 6: the mandate boundary, and no contract for the 'scope changes' row. The proposed-ontology input was removed (open register pt-078)."
+    open_note: "Contract open questions 1 and 6: the mandate boundary, and what a confirmed scope change holds. The proposed-ontology input was removed (open register pt-078)."
 
   - id: "pt:operation/scope-change-modeling/record-reworked-model-agreed"
     purpose: "Records that the team has agreed the reworked model, which makes it the product's agreed model for Catalog stewardship & change control."
@@ -150,7 +150,16 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "pt:event/scope-change-initiation/scope-change-handed-over"
+    direction: consumes
+    fact: "The confirmed scope change, to be modelled"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "pt:operation/scope-change-modeling/propose-reworked-model"
+
 open_questions:
   - "The team's consensus is not a role's approval, so record-reworked-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
-  - "No event is declared: the confirmed scope change and the proposed ontology are consumed as input facts, and the agreed model stays inside the Product Ontology domain."
+  - "One event is consumed (the confirmed scope change, added 10 December 2026 under point 23 of The Board's confirmations); the agreed model stays inside the Product Ontology domain, so none is emitted. Whether scope changes are pushed or read when modelling starts stays open (cross-domain contract, question 4)."
   - "Decided 9 December 2026 (open register pt-078): Strategic domain modeling receives the proposed ontology; the input is removed here."

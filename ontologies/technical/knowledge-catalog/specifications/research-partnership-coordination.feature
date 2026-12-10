@@ -10,11 +10,11 @@
 #          ontologies/business-support/domain-models/domain-map.md (Contract support; scope decision
 #          "Contract signature"),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11;
+#          Talent Development 11)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
-# Not covered, because undecided: whether a research partnership is a strategic partnership
-# needing Management Team agreement; the research agreement (ownership of results, intellectual property,
-# data sharing, signature authority) and whether it must exist before anything is shared; a partner's
+# Not covered, because undecided: which Management subdomain agrees to a partnership; what the research
+# agreement settles (ownership of results, intellectual property, data sharing, signature authority); a partner's
 # people in the Technical Team's sandboxes; publication of shared results; closing, renewing and a
 # partner's withdrawal. See Open questions in capabilities/research-partnership-coordination.md.
 # The fourth scenario rests on the graph's candidate mode (human-only), not on a recorded decision.
@@ -54,3 +54,10 @@ Feature: Research partnership coordination
     When the university is to be told, or asks, how its graduates have fared
     Then nothing about a graduate is taken in or told by research partnership coordination
     And the request goes to Talent Development, where a university graduates are hired from is handled
+
+  Scenario: Nothing is shared before the partnership is agreed
+    Given a research partnership is recorded
+    And the Management Team has not agreed to it, or no research agreement with the partner exists
+    When something is to be shared with the research partner
+    Then nothing is shared with the research partner
+    And the Management Team's agreement and the research agreement are asked for first

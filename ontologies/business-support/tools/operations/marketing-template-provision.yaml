@@ -100,7 +100,6 @@ operations:
     errors:
       - "bss.declined.marketing-template-draft-not-accepted"
       - "bss.not-ready.marketing-constraints-not-approved"
-      - "bss.undecided.template-update-notice-to-teams"
     permission: "bss:permission/marketing-template-provision/approve-template-release"
     callers:
       roles:
@@ -113,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing template, before any team can pick it up."
     open: true
-    open_note: "How teams using a flagged or updated template are told is open (contract open question 2). Publication here and on the rows 'marketing methods, training' is decided (Marketing & Analytics Enablement 5)."
+    open_note: "Teams using a flagged or updated template are told on the published-once row 'marketing methods, templates, training', Out to the team (contract open question 2, settled; Marketing & Analytics Enablement 3; bss.undecided.template-update-notice-to-teams retired). Publication here and on that row is decided (Marketing & Analytics Enablement 5)."
 
   - id: "bss:operation/marketing-template-provision/read-published-template"
     purpose: "Pick up a published marketing template to adapt for the team's own product."

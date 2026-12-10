@@ -9,7 +9,8 @@
 #          guidelines/product-ontology/README.md (rules 5 and 6), guidelines/product-ontology/03-knowledge-authority.md,
 #          guidelines/product-ontology/07-domain-agents.md
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: how a method version is tested for keeping proposals labelled; whether a proposal
+# Second confirmation cycle (10 December 2026, Q-120): last scenario added (no approval before the sandbox trial).
+# Not covered, because undecided: whether a proposal
 # carries the decision behind the rule into Model decision record; what happens to proposals drafted under a revised
 # method. See Open questions in capabilities/rule-proposal-for-stewards.md.
 Feature: Rule proposal for stewards
@@ -46,3 +47,10 @@ Feature: Rule proposal for stewards
     When it is made available to Product Teams
     Then each team applies it by its own choice
     And the Technical Team runs no domain agent for a team and approves no rule in any team's catalog
+
+  Scenario: A version is not approved before its trial has run
+    Given a version of the rule-proposal method has been drafted
+    And its trial in a tools-development sandbox has not run
+    When it is put to the Agent methods engineer for approval
+    Then it is not approved
+    And a version approved earlier is unchanged

@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/offboarding
   - mgmt:catalog/specification/offboarding
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
 ---
 
 # Member resignation intake
@@ -58,7 +59,7 @@ Settled by the sources:
 - **A resignation is the member's own act** ([only the Management Team ends employment](../invariants/only-management-ends-employment.md)). A team's removal of a member is not a resignation and does not end employment; nothing is passed on as a resignation on a removal.
 - **The intake ends nothing.** The employment side sits in Employment & separation; the intake ends, settles and changes nothing of the member's employment.
 - **A departure other than a resignation does not start here.** The team learns of it from Employment & separation, "and that notice has no capability in this domain" (`mgmt:journey/mgmt-member-departure-handover`, stage 1, gap). A retirement is not such a departure: it follows the resignation route (steward survey decision, Human Resources 2).
-- **A C-suite member's resignation starts here too.** Every resignation, a C-suite member's included, starts in the member's own team in Membership & hiring (cover and reallocation) and passes to Employment & separation. For the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles (steward survey decision, Human Resources 2, as amended in review). Taking it to the board is Governance's, not this capability's.
+- **A C-suite member's resignation starts here too.** Every resignation, a C-suite member's included, starts in the member's own team in Membership & hiring (cover and reallocation) and passes to Employment & separation. For the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles (steward survey decision, Human Resources 2, as amended in review). Taking it to the board is Governance's, not this capability's. A founder is not hired: the board then chooses and appoints the successor (Governance), and the Management Team's hiring journey assists (Board answer 1, open register mgmt2-011; second open register, Confirmation 1, 10 December 2026: the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus).
 
 Not settled; each is an open question:
 

@@ -8,6 +8,13 @@
 # recorded, so most operations are marked open. No operation carries the
 # content of a TMLU out of the team's own TMLU records, and no AI agent may
 # call an operation that reads or changes content.
+#
+# Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2):
+# each team keeps its own originals; Governance receives an original only when a termination case
+# starts, from the member's team, and the person covering the governance role stores it.
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ (second confirmation cycle,
+# 10 December 2026): Q-033 (the team keeps a marked copy); Q-036 with The Board's answer C-01 (Employment &
+# separation tells the team that a case has started, after the member; no routine Governance request).
 
 id: "pt:tools/operations/tmlu-record-keeping"
 status: draft
@@ -221,11 +228,59 @@ operations:
     open: true
     open_note: "The retention schedule sets no period for TMLU records, so every call stops on pt.undecided.tmlu-record-retention-period until one is set (contract open question 2)."
 
+  - id: "pt:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    purpose: "Hand the original of a member's TMLU record over to Governance when a termination case concerning the member starts, keep a marked copy, and record the fact and date of the hand-over."
+    kind: command
+    when_to_use: >-
+      Use it at stage 2 of mgmt:journey/termination-tmlu-custody, when Employment & separation has told the team
+      that a termination case concerning the member has started (after the member was told) and that the
+      original is to be handed to Governance (second-register confirmation 2; Q-036; C-01).
+    when_not_to_use: >-
+      Never before a termination case has started, and never to anyone but Governance. Never to the person the
+      record concerns: where that person holds the governance role, the person covering the role stores it.
+      The copy the team keeps is never sent elsewhere and never offered in place of the original (Q-033).
+      It passes no content to any other team or subdomain, and it is not the way to deal with the record of a
+      member who leaves for another reason.
+    inputs:
+      - fact: "That a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "Sent when the case starts, after the member has been told; its own message, separate from the departure notice, and never stating the grounds (Q-036; The Board's answer C-01). The row into Responsibilities & TMLUs is drawn by the cartographer; no cross-domain contract yet, so no consumed event is written."
+      - fact: "That the original has not arrived at Governance and is still needed"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Only if the original does not arrive; Governance sends no routine request (Q-036), and follows up under the not-held row of mgmt:capability/tmlu-procedure-stewardship."
+    outputs:
+      - fact: "The member's original TMLU record"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "The fact and date of the hand-over of the original to Governance for a termination case"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "A copy of the original, marked as a copy, kept in the team's own TMLU records"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2, 6, 9, 10]
+    errors:
+      - "pt.not-found.tmlu-record-not-found"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+    permission: "pt:permission/tmlu-record-keeping/hand-over-tmlu-original"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Settled 10 December 2026: the team keeps a marked copy (Q-033), and Employment & separation's notice starts the hand-over (Q-036; C-01). No cross-domain contract exists for the original's row (Product Team context map line 285) or the notice's row, so no event is written (contract open question 1). How long the copy is kept is policy content (Q-033). Who covers the governance role when its holder is the member concerned is a role question."
+
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
-  - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 7); the contract stops on pt.undecided.original-tmlu-custody."
+  - "No event is written: no cross-domain contract links Responsibilities & TMLUs with Records management & retention, with Governance or with Employment & separation (contract open question 1)."
+  - "Settled (second-register confirmation 2): hand-over-tmlu-original passes the original to Governance only when a termination case starts; pt.undecided.original-tmlu-custody is no longer raised."
   - "No operation closes or moves the record of a member who leaves, is removed or transfers (contract open question 6)."
   - "No operation produces records for a case (pt:journey/tmlu-record-retention, stage 3): how that is done without exposing other members' records is not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."
