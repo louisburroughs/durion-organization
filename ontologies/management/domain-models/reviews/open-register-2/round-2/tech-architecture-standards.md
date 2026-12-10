@@ -1,0 +1,23 @@
+---
+id: mgmt:domain-model/review/open-register-2/round-2/tech-architecture-standards
+status: draft
+owner: Technical Team
+---
+
+# Round 2: tech-architecture-standards
+
+| Id | Response | Option or wording | Reason, and what would change my mind |
+| --- | --- | --- | --- |
+| tech2-028 | Can live with | candidate | It is my own answer. It rests on `FINAL-SET.md` tech-048: design-system maintenance checks design quality, and the release is approved in `component-maintenance-and-release`. The knock-on work from round 1 still applies: the operation's output and the event `design-system-released` move to `component-maintenance-and-release`. |
+| tech2-030 | Can live with | candidate | `tech-delivery-practices-tooling` and I gave the same answer. It rests on `FINAL-SET.md` tech-042: Reliability & observability practices drafts the requirements, and the proposal capability only submits them. |
+| tech2-034 | Can live with | candidate, adding my two lines | I can live with the other agents' codes for their own lines, and they do not touch mine. My lines are rows 93 and 94 of `ontologies/technical/knowledge-catalog/contracts/standards-proposal-drafting.md`. **Proposal:** row 93 uses a new code, `tech.declined.innovation-not-a-proven-pattern` (guarantee 9). Row 94 uses a new code, `tech.not-ready.binding-teams-not-heard` (precondition 6, guarantee 8). Both rows were decided by Experimentation & Innovation 7, Shared Operations 2 and Product Ontology 18, so the old `undecided` codes no longer fit: `tech.undecided.innovation-to-standard-route-not-decided` and `tech.undecided.standards-consultation-before-submission` go on the steward's retirement list under the mgmt-099 rule. The "no code is defined" notes for a request to build the billing service (`billing-service-sourcing.md`, `build-or-buy-evaluation.md`) are not table rows in the 10 contracts, so I propose no code for them in this item. |
+| tech2-047 | Can live with | candidate | `tech-knowledge-engineering` and I gave the same answer. It rests on `FINAL-SET.md` tech-043: there is one submitter to Standards, `standards-proposal-drafting`. |
+| mgmt2-052 | Can live with | B only | I cannot live with A. Under Management `decisions-steward-survey.md` Open point 4, Procurement *confirms* a shared vendor and does not select it again. `vendor-sourcing-and-selection` is Procurement's selection for its own purchases, and `mgmt:journey/shared-vendor-contracting` does not use it, so an edge into it would read as a second selection. I would change my mind if the edge pointed at the capability where Procurement confirms the checks and contracts (`shared-vendor-contract-ownership` or `supplier-risk-and-exit-planning`; that order is already drawn as `requires`), or if a decision put the confirmation of a shared vendor inside `vendor-sourcing-and-selection`. |
+| mgmt2-053 | Stand aside | n/a | Technical standards proposes and does not approve its own proposals. The three decisions are Standards' to take (Management consensus with the CTO's agreement, `FINAL-SET.md` mgmt-098). Any change they ask for comes back to the Technical Team as a revised proposal. |
+| bss2-056 | Can live with | candidate | This is already settled by `FINAL-SET.md` mgmt-076 and tech-081 (Board choice, Option B), and the candidate wording matches it. I accept it being marked Agreed rather than Already settled (Close readings). |
+| pt2-018 | Can live with | B only | I cannot live with A as worded. Technical `decisions-steward-survey.md` Architecture & Standards 9 counts adoption from each product's shipped-component record (register contract, precondition 3). FINAL-SET pt-085 says "as for any adopter", which points to that same route. An adoption output from `approve-order` would be a second route: it would double-count and ask the team for a report. I would change my mind if A were worded so that the widened row only *describes* the purchase, which is recorded as an adoption from the shipped-component record, and the adoption output of `pt:operation/product-purchasing/approve-order` to `tech:subdomain/component-sourcing-build-or-buy` is removed (needs agreement from `pt-finance`). |
+
+## Cross-team conflicts
+
+- **mgmt2-052** (with `mgmt-shared-operations`): unchanged from round 1. It changes a typed edge only, not a journey stage, a capability's owner or a specification's outcome. If it is not settled, park it in the Technical domain map's open questions.
+- **pt2-018** (with `pt-finance`): unchanged from round 1. It changes a tool-design output and a context-map row's wording, not a journey stage, a capability's owner or a specification's outcome. If it is not settled, park it in the Product Team and Technical context maps' open questions.
