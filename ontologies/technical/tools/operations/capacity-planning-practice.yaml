@@ -52,7 +52,6 @@ operations:
     errors:
       - "tech.undecided.capacity-usage-metrics-tooling-split"
       - "tech.declined.capacity-practice-sets-no-budget"
-      - "pt.undecided.capacity-plan-budget-commitment"
       - "pt.undecided.capacity-plan-periods-undefined"
       - "pt.undecided.capacity-cost-tracking-source-undefined"
     permission: "tech:permission/capacity-planning-practice/propose-capacity-planning-practice"

@@ -270,13 +270,20 @@ events:
     cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding"
     counterpart: "pt:subdomain/customer-success-accounts"
     operation: "tech:operation/customer-off-boarding-automation-tooling/approve-off-boarding-tools"
+  - id: "bss:event/off-boarding-process-development/off-boarding-process-for-automation"
+    direction: consumes
+    fact: "The customer off-boarding process the tools automate, as currently published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "tech:operation/customer-off-boarding-automation-tooling/propose-off-boarding-tools"
 
 open_questions:
   - "bss:journey/subscription-end-data-disposition, stage 3 (return of data to the customer): no operation here returns data; the Product Team runs the approved tools on its own product (contract open question 1)."
   - "No operation of its own takes in the data rules or a privacy check: they arrive inside the process Contract support supplies and are inputs of the propose operation (Data Management & Security 15)."
   - "No operation releases or documents the tools through Reusable frameworks & components or Packaging & dissemination, and none takes a fault report from a Product Team: no context-map row (contract open questions 5 and 6)."
   - "A failed validation or packaging withdraws the approval (AI & Agent Engineering 8); what happens to tools already in use when the process changes is not recorded."
-  - "The process arrives as an input fact; the cross-domain contract for the row 'The customer off-boarding process the tools automate' would be owned in Contract support and is not written."
+  - "The process arrives as the Business Support event off-boarding-process-for-automation, consumed by propose-off-boarding-tools; the cross-domain contract for the row 'The customer off-boarding process the tools automate' is in the Business Support catalog (open register 2, confirmation 23)."
   - "The operations a Product Team's own tool run would need (returning, keeping, deleting data, with evidence) belong to the Product Team's tool designs, not to this file."
   - "No review of the personal-data flags by Data Management & Security has been done."
   - "Other journeys use this capability; those uses are outside this design."

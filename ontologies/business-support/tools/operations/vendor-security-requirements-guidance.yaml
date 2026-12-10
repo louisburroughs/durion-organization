@@ -262,6 +262,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice"
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result"
+  - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"
+    direction: consumes
+    fact: "That new or changed vendor security requirements have been approved and published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"
 
 open_questions:
   - "No operation for the team to make the request or hand in the vendor's evidence: both arrive as input facts, and no context-map row carries them (contract open question 3)."

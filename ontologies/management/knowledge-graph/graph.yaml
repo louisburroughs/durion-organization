@@ -2851,7 +2851,6 @@ nodes:
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Recording of new shareholders and handover to existing investor relations"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "mgmt:role/board-member"]
-          gap: "Where the shareholder (cap table) register is kept is not stated: Governance keeps directors and officers, but the share register is not named."
   - id: mgmt:journey/investor-reporting-cycle
     type: Journey
     label: "Reporting to investors and shareholders"
@@ -3059,7 +3058,6 @@ nodes:
           roles: ["mgmt:role/financial-controller"]
         - name: "Final profit participation and closing of the team's accounts"
           roles: ["mgmt:role/financial-controller", "bss:role/profit-participation-calculator"]
-          gap: "How profit participation is settled for a product that ends mid-period is not defined in the rules."
         - name: "Release or transfer of the remaining envelope and proceeds"
           roles: ["mgmt:role/treasurer"]
   - id: mgmt:journey/period-close
@@ -3177,7 +3175,6 @@ nodes:
           roles: ["mgmt:role/payables-specialist"]
         - name: "Approval for payment"
           roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
-          gap: "Who confirms that goods or services were received before payment is not stated."
         - name: "Inclusion in a payment run"
           roles: ["mgmt:role/treasurer"]
         - name: "Payment and recording"
@@ -3267,7 +3264,7 @@ nodes:
           roles: ["mgmt:role/treasurer"]
         - name: "Release under the bank mandate"
           roles: ["mgmt:role/treasurer", "mgmt:role/corporate-secretary"]
-          gap: "Who may release a payment run (dual authorization and the signatories) is not recorded; Governance holds the bank mandate."
+          gap: "Treasury controls administration releases a run under the bank mandate in a role separate from scheduling and paying (Finance & Investor Relations 4); who holds that role and the signatories are not recorded; Governance holds the bank mandate."
         - name: "Recording and reconciliation"
           roles: ["mgmt:role/financial-controller"]
         - name: "Escalation of a forecast shortfall"
@@ -3384,7 +3381,7 @@ nodes:
           roles: ["mgmt:role/payables-specialist", "mgmt:role/treasurer", "mgmt:role/workplace-technology-administrator"]
         - name: "Preservation of records"
           roles: ["bss:role/records-manager", "mgmt:role/compliance-officer"]
-          gap: "Accounting & financial reporting is not named among those who may request a legal hold; it would go through Compliance or Disputes & claims."
+          gap: "Compliance holds the legal hold notice and Accounting & financial reporting is told only what to preserve (Confirmation 5 of open register 2, 10 December 2026); which Accounting & financial reporting capability receives it is not decided."
         - name: "Investigation of the facts and loss"
           roles: ["mgmt:role/financial-controller"]
           variants:
@@ -3420,7 +3417,7 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Test and release into use"
           roles: ["mgmt:role/financial-controller"]
-          gap: "No capability covers testing a finance system change or segregating who may change configuration from who posts entries."
+          gap: "No capability covers testing a finance system change; whoever configures the finance system does not post entries (Finance & Investor Relations 3)."
   - id: mgmt:journey/people-strategy-and-workforce-planning
     type: Journey
     label: "Setting the people strategy and workforce plan"
@@ -3589,7 +3586,7 @@ nodes:
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/financial-controller"]
-          gap: "How profit share is apportioned in the year of a move is not decided in the profit participation rules."
+          gap: "Profit share is split by time in each team in the year of a move, under a rule Accounting & financial reporting publishes (Human Resources 14); the rule is not yet published."
         - name: "Update of the record and payroll"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Change of access for the new team"
@@ -4735,7 +4732,6 @@ nodes:
           roles: ["tech:role/ontology-methodologist", "tech:role/semantic-registry-curator"]
         - name: "Review against product ontology practice"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer", "tech:role/ontology-quality-toolsmith"]
-          gap: "How Product Teams' ontology stewards are heard before approval is not set."
         - name: "Approval decision and recording"
           roles: ["mgmt:role/standards-steward", "mgmt:role/governance-rules-steward"]
           gap: "Recording the decision in a 'Decisions from review' table sits with Governance (this repository); the hand-off from Standards is not modelled."
@@ -5615,7 +5611,7 @@ nodes:
       stages:
         - name: "Board decision on the role"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
-          gap: "A founder is not hired: when a founder leaves, the board appoints the successor CEO or CTO (Governance), and the Management Team's hiring journey (`mgmt:journey/mgmt-member-hiring`) assists and gives the board its view. Which hiring steps assist and where the hand-over to the board sits are to be confirmed (open register 2, mgmt2-011)."
+          gap: "A founder is not hired: when a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates through `mgmt:journey/mgmt-member-hiring`, giving its view by consensus; the board chooses and appoints (Governance), and the appointee joins through new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG)."
         - name: "Recording of the resolution and officer register"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Update of signing authority and bank mandate"
@@ -6088,7 +6084,7 @@ nodes:
         - name: "Consensus to open, and opening of the search within corporate hiring procedures"
           of: open
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-consensus-facilitator", "mgmt:role/people-and-pay-framework-steward"]
-          gap: "Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own selection is not modelled."
+          gap: "For a successor CEO or CTO the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints in Governance; the appointee joins through the usual new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG)."
         - name: "Sourcing of candidates and application intake"
           of: sourcing
           roles: ["mgmt:role/management-membership-steward", "bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
@@ -6446,7 +6442,7 @@ nodes:
           roles: ["mgmt:role/management-membership-steward"]
         - name: "Reporting of the aggregate people-risk signal"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/enterprise-risk-officer"]
-          gap: "How a team's own aggregate signal reaches Enterprise risk alongside Human Resources' reporting is not defined."
+          gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9); the Management Team has no context-map row to Enterprise risk for its own report and no capability is named to send it."
   - id: mgmt:journey/mgmt-code-of-conduct-in-team
     type: Journey
     label: "Applying the code of conduct within the Management Team"
@@ -6523,14 +6519,6 @@ nodes:
       kind: invariant
       rule_kind: invariant
     sources: ["mgmt:catalog/invariant/only-management-ends-employment"]
-  - id: mgmt:invariant/budget-check-result-binds-the-vacancy
-    type: Rule
-    label: "The result of the team's own budget check binds the vacancy"
-    props:
-      status: draft
-      kind: invariant
-      rule_kind: invariant
-    sources: ["mgmt:catalog/invariant/budget-check-result-binds-the-vacancy"]
   - id: mgmt:specification/conditions-of-employment-publication
     type: Document
     label: "Conditions of employment publication (specification)"
@@ -29915,8 +29903,10 @@ edges:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
       note: ""
   - from: mgmt:capability/common-operating-budget-planning
-    to: mgmt:invariant/budget-check-result-binds-the-vacancy
+    to: mgmt:policy/hiring-within-corporate-procedures
     type: governed_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (3)"
   - from: mgmt:capability/common-vacancy-definition
     to: mgmt:capability/common-operating-budget-planning
     type: requires
@@ -34809,7 +34799,7 @@ edges:
     to: mgmt:capability/control-remediation-follow-up
     type: precedes
     props:
-      basis: "ontologies/management/domain-models/journey-map.md; mgmt.undecided.audit-shortfall-link-not-agreed"
+      basis: "Risk & Compliance 9; Shared Operations 3; context-map row Standards to Compliance"
       note: "Journey order only (control-testing-cycle stage 3, then stage 4; also certification-and-external-audit stage 4, then 5). Not requires: no agreed link carries a certification audit's findings to Compliance."
   - from: mgmt:capability/strategic-partnership-planning
     to: mgmt:capability/strategic-theme-setting
@@ -35014,9 +35004,6 @@ edges:
     type: documented_by
   - from: mgmt:subdomain/standards
     to: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
-    type: documented_by
-  - from: mgmt:subdomain/enterprise-risk
-    to: pt:contract/devops-to-enterprise-risk-delivery-risk
     type: documented_by
   - from: mgmt:subdomain/shared-services-management
     to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
@@ -37337,3 +37324,9 @@ edges:
   - from: tech:capability/technical-service-offering
     to: mgmt:contract/shared-services-management-to-packaging-dissemination-service-agreements
     type: documented_by
+  - from: mgmt:capability/investment-case-management
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "receives a team's funding request and gives the decision back, with Capital planning"
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)"

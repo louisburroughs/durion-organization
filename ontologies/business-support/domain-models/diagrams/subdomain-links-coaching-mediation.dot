@@ -48,9 +48,9 @@ digraph G {
   m6 [label="coaching for a new member, on\nrequest", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_team_individual_coaching -> m6 [color="#2b4c78", penwidth=1.8, dir=none];
   m6 -> x_membership_hiring__team_individual_coaching [color="#2b4c78", penwidth=1.8, dir=forward];
-  m7 [label="a process improvement to show\nat a walk, process only", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_project_management__team_individual_coaching -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
-  m7 -> s_team_individual_coaching [color="#2b4c78", penwidth=1.8, dir=forward];
+  m7 [label="a process improvement to show\nat a walk, process only, and a\nrequest for a walk;\nimprovements shared at walks\nback", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_team_individual_coaching -> m7 [color="#2b4c78", penwidth=1.8, dir=back];
+  m7 -> x_project_management__team_individual_coaching [color="#2b4c78", penwidth=1.8, dir=forward];
   m8 [label="the team's own budget, within\nwhich outside help is bought", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_team_budget_profit_share_allocation__team_individual_coaching -> m8 [color="#2b4c78", penwidth=1.8, dir=none];
   m8 -> s_team_individual_coaching [color="#2b4c78", penwidth=1.8, dir=forward];

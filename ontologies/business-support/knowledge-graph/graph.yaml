@@ -2342,7 +2342,6 @@ nodes:
           roles: ["bss:role/consensus-facilitator"]
         - name: "Facilitated discussion"
           roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
-          gap: "When Business Support facilitates its own team's decision, independence of the facilitator is not addressed."
         - name: "Handling of conflicts of interest raised"
           roles: ["pt:role/consensus-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Recording of the decision by the team"
@@ -3830,7 +3829,7 @@ nodes:
           roles: ["pt:role/product-marketer", "mgmt:role/brand-communications-steward"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/marketing-methods-steward"]
-          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is and how teams still using a retired template are told are open."
+          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is is open (bss2-036)."
   - id: bss:journey/analytics-method-lifecycle
     type: Journey
     label: "Analytics method from identified need to retirement"
@@ -4012,7 +4011,6 @@ nodes:
           roles: ["bss:role/marketing-methods-steward", "bss:role/regulatory-advisor"]
         - name: "Notice to teams and refresher training"
           roles: ["bss:role/marketing-analytics-trainer", "pt:role/product-marketer"]
-          gap: "How teams using a template are reached is not set out."
   - id: bss:journey/data-policy-change-update
     type: Journey
     label: "Updating analytics guidance after a data-governance or privacy policy change"
@@ -4588,7 +4586,6 @@ nodes:
           roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer", "bss:role/vendor-security-liaison"]
         - name: "Handling of a vendor that does not conform"
           roles: ["bss:role/security-risk-architect", "bss:role/vendor-security-liaison"]
-          gap: "What follows when a vendor cannot meet a requirement (exception, compensating control, or not buying) is not decided."
         - name: "Team decision on the vendor"
           roles: ["pt:role/team-purchasing-coordinator"]
   - id: bss:journey/vendor-performance-review
@@ -5278,7 +5275,6 @@ nodes:
         - name: Conflict coaching over the unfulfilled commitment
           roles:
             - bss:role/mediator
-          gap: When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided.
         - name: Escalation to the Management Team
           roles:
             - bss:role/bss-consensus-steward
@@ -5287,7 +5283,7 @@ nodes:
         - name: Recording of the outcome in the TMLU record
           roles:
             - bss:role/bss-tmlu-record-keeper
-          gap: How the team passes the original TMLU to the Management Team in a case that leads to termination is not described.
+          gap: The team hands the original to Governance only when a termination case starts; whether a copy stays with the team is not decided (second open register, confirmation 2, 10 December 2026).
   - id: bss:journey/consensus-decision
     type: Journey
     label: "Making a team decision by consensus"
@@ -5324,7 +5320,6 @@ nodes:
       stages:
         - name: "Recognition that consensus has failed"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
-          gap: "The point at which the team treats consensus as failed is not defined."
         - name: "Hand-over of the issue with the steps already taken"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
         - name: "Resolution by the Management Team"
@@ -27730,7 +27725,7 @@ edges:
     to: bss:capability/consensus-decision-making
     type: requires
     props:
-      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4 and 5, every allocation is agreed by the team's consensus); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md"
       note: A new or transferred member's first responsibilities are allocated by the team's consensus.
   - from: bss:capability/tmlu-negotiation
     to: bss:subdomain/consensus-facilitation-escalation-support

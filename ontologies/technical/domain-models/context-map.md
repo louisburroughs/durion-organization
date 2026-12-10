@@ -170,11 +170,11 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 26 interfaces with 18 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 28 interfaces with 18 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 37 interfaces with 15 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 38 interfaces with 15 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -245,6 +245,8 @@ Business Support sets the security and privacy policies the Technical Team build
 | Reliability & observability practices | The security-event format, a published constraint from Security operations & incident response (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations; Technical tooling forwards no security events at run time | Into the Technical Team |
 | Onboarding & capability assessment | Privacy referral for the restricted stores of assessments, development plans (Mentoring & skill growth) and readiness findings (Advancement & transfer pathways); runs alongside the assessment and does not stop it | Out to the team |
 | Mentoring & skill growth | Feedback on Business Support's people-practice materials and training, from Learning effectiveness review, to People-practice training & materials, aggregated with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the team; feedback, not a gate (open register 2, bss2-042) | Out to the team |
+| Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; to be confirmed by `bss-data-management-security`) | Out to the team |
+| Team budget & profit-share allocation | Usage reports, counted per team and per service only (no named individuals), from Service usage & demand reporting (Team Management other 17; receiving subdomain to be confirmed) | Into the Technical Team |
 
 ### Management Team
 
@@ -289,6 +291,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 | Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, or passes the checks but will not sign on acceptable terms ("returned: terms not agreed"), with the failed check or the reason, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Out to the team |
 
 ## Candidate roles by domain
 

@@ -172,8 +172,24 @@ operations:
     open: true
     open_note: "Who beyond the Consensus facilitator may see the declarations is not recorded (contract open question 4)."
 
+events:
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-technical-team"
+    direction: consumes
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-technical-team"
+    direction: consumes
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+
 open_questions:
-  - "No event is written: the code and the rule come in from Governance on a context-map row, but no cross-domain contract exists for it and this side does not emit (contract open question 2)."
+  - "The code and the rule come in from Governance on a context-map row and are consumed as the Management Team's two events (the cross-domain contract is in the Management catalog; open register 2, confirmation 23); this side emits nothing (contract open question 2)."
   - "No operation passes a conduct complaint to Employment & separation: no context-map row carries it and who decides that a concern has become a complaint is not recorded (contract open question 3; code tech.undecided.conduct-complaint-hand-over-not-defined is in the contract only)."
   - "No operation withdraws or corrects a declaration, or handles an interest that comes to light after the decision: not recorded (contract open question 5)."
   - "Every operation is closed to AI agents because the mode is human-only; whether an agent may remind members of the rule is not recorded (entry, open question 10)."

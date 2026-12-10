@@ -15,7 +15,7 @@ The Board confirmed the agent teams' responses to the [steward survey](../../man
 - Where a response said **Same as** another question, that question's decision applies.
 - A response that names a role records where the responsibility sits; the role itself stays a candidate until roles are agreed (Management open question 7).
 - Policy content (rates, thresholds, legal texts, vendors) stays parked (founder intention I-2).
-- Knock-on effects into catalog entries, specifications, contracts, tool designs and context maps are not yet carried through.
+- Knock-on effects into catalog entries, specifications, contracts, tool designs and context maps were carried through (carried through on 10 December 2026).
 
 | Question | Decision |
 | --- | --- |

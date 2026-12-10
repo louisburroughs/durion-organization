@@ -125,7 +125,7 @@ None in the method. The evidence a team uses to confirm an error may hold person
 ## Open questions
 
 1. **Receiving subdomain.** The graph relates the method to Catalog stewardship & change control; the context maps carry "ontology methods, coaching" only into Domain modeling & context mapping, and the cross-domain contract for that row does not list this method among what it exposes. Reported as a hand-over without a context-map row. Needs agreement from `pt-product-ontology`.
-2. **"Since when."** The method has teams establish when the wrong version was in force, but which moment a version is in force from is not defined (`pt:catalog/contract/catalog-version-history`, open question 2; code `pt.undecided.version-in-force-not-defined`).
+2. **"Since when."** The method has teams establish when the wrong version was in force, and a version is in force from its release (Product Team Product Evolution 16; `pt:catalog/contract/catalog-version-history`, guarantee 7; open register 2, confirmation 16, so no code is raised for it).
 3. **Customers given a wrong answer.** Whether and how they are told is not decided (gap, `pt:journey/catalog-error-correction`, stage 7). The method has no step for it.
 4. **Notice of a revised method.** How a team learns of a new approved version is not defined (gap, `tech:journey/ontology-method-development`, stage 8; code `tech.undecided.ontology-method-change-notice-not-defined`).
 5. **Shared cases.** No route is defined for a case a team chooses to share (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap); no capability names the root-cause step.

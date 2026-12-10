@@ -25,7 +25,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Service Management**
 
-<a href="diagrams/subdomain-links-service-management.svg"><img src="diagrams/subdomain-links-service-management.svg" alt="Business Support Team subdomain links of Service Management: 2 links among its 2 subdomains and 10 links with 8 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-service-management.svg"><img src="diagrams/subdomain-links-service-management.svg" alt="Business Support Team subdomain links of Service Management: 2 links among its 2 subdomains and 11 links with 9 subdomains of other domains" width="100%"></a>
 
 **Financial Advisory**
 
@@ -33,7 +33,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Legal**
 
-<a href="diagrams/subdomain-links-legal.svg"><img src="diagrams/subdomain-links-legal.svg" alt="Business Support Team subdomain links of Legal: 2 links among its 3 subdomains and 17 links with 13 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-legal.svg"><img src="diagrams/subdomain-links-legal.svg" alt="Business Support Team subdomain links of Legal: 2 links among its 3 subdomains and 18 links with 13 subdomains of other domains" width="100%"></a>
 
 **Coaching & Advice**
 
@@ -53,11 +53,11 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Data Management & Security**
 
-<a href="diagrams/subdomain-links-data-management-security.svg"><img src="diagrams/subdomain-links-data-management-security.svg" alt="Business Support Team subdomain links of Data Management & Security: 6 links among its 6 subdomains and 17 links with 10 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-data-management-security.svg"><img src="diagrams/subdomain-links-data-management-security.svg" alt="Business Support Team subdomain links of Data Management & Security: 6 links among its 6 subdomains and 18 links with 11 subdomains of other domains" width="100%"></a>
 
 **Team Management**
 
-<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Business Support Team subdomain links of Team Management: 0 links among its 5 subdomains and 14 links with 9 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-team-management.svg"><img src="diagrams/subdomain-links-team-management.svg" alt="Business Support Team subdomain links of Team Management: 0 links among its 5 subdomains and 15 links with 10 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -130,9 +130,11 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | TMLU facilitation | Responsibilities & TMLUs | TMLU needs, negotiation and reviews for the team's own members, by a member not party | Business Support's own TMLUs are facilitated as a Product Team's are |
 | Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate | A first TMLU that cannot be agreed is mediated |
 | Responsibilities & TMLUs | Conflict coaching & advice | an unmet commitment of the team's own member, for coaching by a member not party | Business Support's own commitments follow the same route |
-| Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked after the handover |
+| Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked when the departure takes effect; the handover names sole-held access and shared secrets (Data Management & Security 9; Conflict 2) |
 | Team & individual coaching | Membership & hiring | coaching for a new member, on request | New members can ask for coaching |
-| Project management | Team & individual coaching | a process improvement to show at a walk, process only | Business Support shares its own improvements at walks |
+| Project management | Team & individual coaching (both ways) | a process improvement to show at a walk, process only, and a request for a walk; improvements shared at walks back | Business Support shares its own improvements at walks, the same as the two-way walk rows for the other teams (open register decision bss-066) |
+| Service usage & demand reporting | Team budget & profit-share allocation | usage reports, counted per team and per service only (no named individuals) | Every team receives a usage report (Team Management other 17); receiving subdomain to be confirmed |
+| Records management & retention | Intellectual property support | Notice to suspend disposal and the hold check at disposal, for the licence clearance record and the IP record | Legal hold handling notifies every holder (Data Management & Security 14); to be confirmed by `bss-data-management-security` |
 
 All five Team Management subdomains now have recorded links.
 
@@ -208,11 +210,11 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 27 interfaces with 16 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 29 interfaces with 17 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 72 interfaces with 22 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 76 interfaces with 23 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -308,6 +310,8 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Security operations & incident response | The security-event format, a published constraint (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations, for Reliability & observability practices; no run-time forwarding by Technical tooling | Out to the team |
 | Privacy & data protection | Privacy referral for the restricted stores of assessments, development plans and readiness findings, from Onboarding & capability assessment; runs alongside the assessment and does not stop it | Into Business Support |
 | People-practice training & materials | Feedback on Business Support's people-practice materials and training, from Mentoring & skill growth (Learning effectiveness review), aggregated with no member names and no assessment, development-plan or coaching content; feedback, not a gate (open register 2, bss2-042) | Into Business Support |
+| Security operations & incident response | A security-relevant finding about recommended agent tooling, once, from Automation & agent tooling, for vulnerability tracking (Experimentation & Innovation 5; to be confirmed by `bss-data-management-security`) | Into Business Support |
+| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain to be confirmed) | Out to the team |
 
 ### Management Team
 
@@ -387,6 +391,10 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Privacy & data protection | Privacy referral for the restricted store of the HR/payroll system, from Payroll & benefits (Employment & separation records employment facts); a named holder under the retention schedule | Into Business Support |
 | Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into Business Support |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Out to the team |
+| Responsibilities & TMLUs | The original TMLU of a member when a termination case concerning the member starts, to Governance (the team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Out to the team |
+| Records management & retention | Notice to suspend disposal in the outside investigation of suspected financial fraud, to Compliance, which holds it; Accounting & financial reporting is told only what to preserve (CONFIRMATIONS point 5, 10 December 2026) | Out to the team |
+| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain to be confirmed) | Out to the team |
 
 ## Candidate roles by domain
 

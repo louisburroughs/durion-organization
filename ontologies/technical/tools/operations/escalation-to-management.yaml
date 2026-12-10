@@ -108,7 +108,6 @@ operations:
       - "tech.not-ready.consensus-not-sought"
       - "tech.not-ready.failed-consensus-not-judged-by-members"
       - "tech.not-ready.consensus-facilitation-not-tried"
-      - "mgmt.undecided.persistent-deadlock-criteria"
     permission: "tech:permission/escalation-to-management/hand-over-escalation"
     callers:
       roles:

@@ -226,7 +226,21 @@ operations:
     open: true
     open_note: "The notice of lifting goes to the holders on the hold-notice rows (one list per team); no cross-domain contract is written for them (contract open question 2). That no other hold covers the same records is a check the sources do not state; it is named here as a caution, not a rule."
 
-events: []
+events:
+  - id: "bss:event/legal-hold-requests/legal-hold-request-made"
+    direction: consumes
+    fact: "The Legal domain's approved legal hold request"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "bss:operation/legal-hold-handling/propose-hold-scope"
+  - id: "bss:event/legal-hold-requests/hold-lifting-requested"
+    direction: consumes
+    fact: "The Legal domain's approved request to lift a hold it requested"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "bss:operation/legal-hold-handling/propose-hold-release"
 
 open_questions:
   - "No event is defined: the hold-notice rows to each team's holders are drawn (Data Management & Security 14; open register bss-059, mgmt2-027), but no cross-domain contract says what the notice, the check or the notice of lifting carries (contract open question 2). The notice to Compliance in an outside fraud investigation (The Board, point 5) has no context-map row yet."

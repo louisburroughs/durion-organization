@@ -86,7 +86,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 ## Open questions
 
-1. *Closed (Talent Development 5):* named outcomes cross only for an advancement or a transfer; everything else crosses as counts. The Management side's `mgmt.undecided.individual-or-aggregate-outcome` is settled by the same decision (needs agreement from `mgmt-human-resources` and `bss-data-management-security`). No law is stated; no source in the RAG.
+1. *Closed (Talent Development 5):* named outcomes cross only for an advancement or a transfer; everything else crosses as counts. The Management side's `mgmt.undecided.individual-or-aggregate-outcome` is settled by the same decision and retired there (agreement given by `mgmt-human-resources`, open register 2, confirmation 16). No law is stated; no source in the RAG.
 2. Whether an outcome says which published role the member holds after it, and whether a transfer or an advancement changes role and pay (intake entry, open question 2).
 3. What a long time unselected is, and who sets it.
 4. What the Management Team may do about a ready member who stays unselected, and whether anything comes back on this link.

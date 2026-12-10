@@ -25,6 +25,7 @@ digraph G {
   x_sourcing_purchasing__regulatory_compliance_advisory [label="Sourcing & purchasing\nadvice\n(Procurement Advisory)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_consensus_decisions_escalation__regulatory_compliance_advisory [label="Consensus decisions &\nescalation\n(Team Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_team_budget_profit_share_allocation__regulatory_compliance_advisory [label="Team budget &\nprofit-share\nallocation\n(Team Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_records_management_retention__intellectual_property_support [label="Records management &\nretention\n(Data Management &\nSecurity)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_contract_support -> s_regulatory_compliance_advisory [label="regulatory terms", color="#2b4c78", fontcolor="#1c2e48", dir=back, constraint=false];
   s_contract_support -> s_intellectual_property_support [label="IP clauses", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   m1 [label="a contract with an outside\ncoaching provider, routed for\nsignature", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
@@ -78,6 +79,9 @@ digraph G {
   m17 [label="the team's own budget, within\nwhich outside help is bought", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_team_budget_profit_share_allocation__regulatory_compliance_advisory -> m17 [color="#2b4c78", penwidth=1.8, dir=none];
   m17 -> s_regulatory_compliance_advisory [color="#2b4c78", penwidth=1.8, dir=forward];
+  m18 [label="Notice to suspend disposal and\nthe hold check at disposal,\nfor the licence clearance\nrecord and the IP record", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_records_management_retention__intellectual_property_support -> m18 [color="#2b4c78", penwidth=1.8, dir=none];
+  m18 -> s_intellectual_property_support [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Business Support Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

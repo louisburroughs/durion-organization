@@ -222,7 +222,7 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 50 interfaces with 17 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 52 interfaces with 17 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Management Team
@@ -281,6 +281,8 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Membership & hiring | Notice of any departure (in a termination, when the member is told) | Into the Product Team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Product Team |
 | Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Out to the Management Team |
+| Responsibilities & TMLUs | The original TMLU of a member when a termination case concerning the member starts, to Governance (the team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Out to the Management Team |
 
 ### Business Support Team
 

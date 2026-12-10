@@ -185,7 +185,6 @@ operations:
     errors:
       - "tech.not-found.specification-method-not-found"
       - "tech.not-ready.specification-method-not-approved"
-      - "pt.undecided.contract-template-binding"
     permission: "tech:permission/capability-and-cross-domain-contract-method/read-contract-method"
     callers:
       roles:

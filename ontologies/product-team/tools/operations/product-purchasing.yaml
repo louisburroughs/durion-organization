@@ -320,7 +320,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "bss:event/delegated-limits-publication/published-limits"
+    direction: consumes
+    fact: "The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog"
+    counterpart: "bss:subdomain/service-catalog-service-levels"
+    operation: "pt:operation/product-purchasing/check-purchase-fit"
 
 open_questions:
   - "No event is written: the order goes to an external party through an anti-corruption layer. The order under a shared contract goes to Procurement (pt2-026), but no cross-domain contract carries it yet and Procurement has no operation that receives it."

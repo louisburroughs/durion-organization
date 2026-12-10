@@ -56,7 +56,6 @@ operations:
     guarantees: [1, 5]
     errors:
       - "tech.undecided.correction-case-sharing-not-defined"
-      - "pt.undecided.version-in-force-not-defined"
       - "tech.undecided.wrong-answer-customer-notice-not-decided"
       - "tech.undecided.product-graph-schema-not-agreed"
       - "tech.declined.outside-ontology-rule-correction-method"

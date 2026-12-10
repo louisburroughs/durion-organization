@@ -73,7 +73,7 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 6. Tests run on synthetic or masked data; customer or production personal data only under a granted exception (scenario "Tests run on synthetic or masked data"; Product Development 15).
 7. A model change is tested with evaluation tooling fit for the new model when the Technical Team offers it, otherwise with the team's own tests, and the missing evaluation is recorded as a gap; the team does not wait for tooling (scenario "A model change is tested with fitting evaluation tooling when offered, otherwise with the team's own tests"; Product Development 5).
 
-It promises nothing about whether test results show a mandatory change done (open question 3).
+Whether test results show a mandatory change done is settled: the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16) (open question 3).
 
 ## Error behaviour
 
@@ -92,7 +92,6 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A change whose tests fail is to be released anyway | `pt.declined.change-failed-automated-tests` | It is not released (guarantee 2) | Correct the change, or fix a broken test as its own change |
 | A change is to go to DevOps and the Product engineer has not approved it (precondition 4) | `pt.not-ready.feature-change-not-approved` (existing) | It is not passed to DevOps | Take the change to the Product engineer |
 | Tests are to use customer or production personal data and no exception is granted (precondition 5) | `pt.not-permitted.production-data-in-development-store` | No such data is used (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
-| It is needed whether the team must run the Technical Team's tooling or tests for a mandatory change, or whether results show the change done | `tech.undecided.mandatory-change-tooling-use-binding` (existing), `tech.undecided.mandatory-change-completion-evidence` (existing) | The product's own tests run; nothing more is assumed | Stop and raise the open question (open question 3) |
 | The pipeline tooling is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No result is recorded; nothing is passed on as verified | Try again |
 
 ## Rules enforced
@@ -126,6 +125,6 @@ Questions 1 and 2 were settled on 7 December 2026; the rest are parked.
 
 1. Settled (Product Development 7): a failing change is never released; a change goes to DevOps only after the Product engineer approves it and its tests pass; a broken test is fixed as its own change.
 2. Settled (Product Development 15): tests use synthetic or masked data; anything else needs an exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
-3. Whether the Technical Team's tooling for a mandatory change carries tests the team must run, and whether results show the change done.
+3. *Settled:* the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16).
 4. Who approves a drafted test beyond the accountable role.
 5. Whether accessibility checks and the Technical Team's pipeline ontology checks are part of this capability.

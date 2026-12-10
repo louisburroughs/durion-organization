@@ -5243,7 +5243,7 @@ nodes:
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Correction of support answers and help content"
           roles: ["pt:role/support-specialist", "pt:role/education-content-author"]
-          gap: "Whether and how customers given a wrong answer are told is not decided."
+          gap: "Which customers received an answer resting on the corrected entry is not traced; Support request handling tells them (Product Ontology 13)."
         - name: "Reporting of the risk"
           roles: ["mgmt:role/enterprise-risk-officer"]
           gap: "When a catalog error counts as product risk to report to Enterprise risk is not stated."
@@ -9347,7 +9347,7 @@ nodes:
     type: Document
     label: "DevOps to Enterprise risk, delivery risk: cross-domain contract"
     props:
-      status: draft
+      status: retired
       kind: contract
       contract_kind: cross-domain
     sources: ["pt:catalog/contract/devops-to-enterprise-risk-delivery-risk"]
@@ -12248,11 +12248,6 @@ edges:
     type: relates_to
     props:
       role: "source of releases"
-  - from: pt:capability/release-deployment
-    to: mgmt:subdomain/enterprise-risk
-    type: relates_to
-    props:
-      role: "destination of delivery risk"
   - from: pt:capability/delivery-pipeline-operation
     to: pt:subdomain/devops
     type: part_of
@@ -24321,6 +24316,9 @@ edges:
     to: pt:policy/team-selects-its-own-members
     type: governed_by
   - from: pt:capability/consensus-decision-making
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: pt:capability/consensus-decision-making
     to: pt:specification/consensus-decision-making
     type: documented_by
   - from: pt:capability/member-selection-and-hiring
@@ -27852,9 +27850,6 @@ edges:
     type: governed_by
   - from: pt:capability/release-deployment
     to: pt:specification/release-deployment
-    type: documented_by
-  - from: pt:subdomain/devops
-    to: pt:contract/devops-to-enterprise-risk-delivery-risk
     type: documented_by
   - from: pt:capability/release-deployment
     to: pt:contract/release-deployment

@@ -231,11 +231,25 @@ events:
     cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
     counterpart: "mgmt:subdomain/standards"
     operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
+  - id: "mgmt:event/technical-standards-approval/proposal-approved"
+    direction: consumes
+    fact: "Standards' decision on the proposal"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/standards-proposal-drafting/read-standard-proposal"
+  - id: "mgmt:event/technical-standards-approval/proposal-returned"
+    direction: consumes
+    fact: "Standards' decision on the proposal"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/standards-proposal-drafting/read-standard-proposal"
 
 open_questions:
   - "No operation drafts from a packaged innovation: it comes only as a proven pattern from the pattern catalog (Experimentation & Innovation 7; contract guarantee 9)."
   - "No operation takes in a team's request: requests enter through one intake in Technical standards, but which capability holds it is not named (contract open question 2)."
   - "No operation gathers the teams' comments before submission; approve-standard-proposal takes them as an input, and no context-map row carries them yet (contract open question 3)."
-  - "The Management side (mgmt:capability/technical-standards-approval) has no contract or event id for receiving a proposal; the two sides' ids are to be aligned by the main session."
+  - "The Management side (mgmt:capability/technical-standards-approval) emits Standards' decision as two events, proposal-approved and proposal-returned, on the same cross-domain contract; read-standard-proposal consumes both (open register 2, confirmation 23)."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."

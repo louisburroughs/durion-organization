@@ -176,7 +176,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "mgmt:event/new-hire-intake/employee-handed-back"
+    direction: consumes
+    fact: "The employee, handed back to the team"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/new-member-onboarding/record-member-arrival"
 
 open_questions:
   - "The hand-back is consumed, not emitted: it is named as an input fact of record-member-arrival (mgmt:event/new-hire-intake/employee-handed-back, under mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires). No event is emitted by this capability."

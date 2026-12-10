@@ -83,7 +83,6 @@ operations:
       - "pt.not-ready.release-not-approved-for-deployment"
       - "mgmt.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
-      - "tech.undecided.mandatory-change-completion-evidence"
       - "pt.undecided.mandatory-change-progress-handover"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/delivery-pipeline-operation/record-pipeline-run"
@@ -94,7 +93,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 5: what counts as completion evidence, and how progress reaches Project management. Whether the tooling binds was settled 7 December 2026 (Product Development 3)."
+    open_note: "Contract open question 5: how progress reaches Project management. Completion evidence is settled (Delivery Practices & Tooling 6; Architecture & Standards 14; confirmation 16). Whether the tooling binds was settled 7 December 2026 (Product Development 3)."
 
   - id: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
     purpose: "Draft a change to the team's pipeline, including taking in tooling the Technical Team has made available."

@@ -19,19 +19,19 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Human Resources**
 
-<a href="diagrams/subdomain-links-human-resources.svg"><img src="diagrams/subdomain-links-human-resources.svg" alt="Management Team subdomain links of Human Resources: 3 links among its 5 subdomains and 36 links with 16 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-human-resources.svg"><img src="diagrams/subdomain-links-human-resources.svg" alt="Management Team subdomain links of Human Resources: 3 links among its 5 subdomains and 38 links with 16 subdomains of other domains" width="100%"></a>
 
 **Strategy & Governance**
 
-<a href="diagrams/subdomain-links-strategy-governance.svg"><img src="diagrams/subdomain-links-strategy-governance.svg" alt="Management Team subdomain links of Strategy & Governance: 2 links among its 4 subdomains and 33 links with 17 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-strategy-governance.svg"><img src="diagrams/subdomain-links-strategy-governance.svg" alt="Management Team subdomain links of Strategy & Governance: 2 links among its 4 subdomains and 37 links with 17 subdomains of other domains" width="100%"></a>
 
 **Risk & Compliance**
 
-<a href="diagrams/subdomain-links-risk-compliance.svg"><img src="diagrams/subdomain-links-risk-compliance.svg" alt="Management Team subdomain links of Risk & Compliance: 1 link among its 3 subdomains and 40 links with 18 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-risk-compliance.svg"><img src="diagrams/subdomain-links-risk-compliance.svg" alt="Management Team subdomain links of Risk & Compliance: 3 links among its 3 subdomains and 42 links with 18 subdomains of other domains" width="100%"></a>
 
 **Finance & Investor Relations**
 
-<a href="diagrams/subdomain-links-finance-investor-relations.svg"><img src="diagrams/subdomain-links-finance-investor-relations.svg" alt="Management Team subdomain links of Finance & Investor Relations: 10 links among its 7 subdomains and 41 links with 11 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-finance-investor-relations.svg"><img src="diagrams/subdomain-links-finance-investor-relations.svg" alt="Management Team subdomain links of Finance & Investor Relations: 10 links among its 7 subdomains and 45 links with 12 subdomains of other domains" width="100%"></a>
 
 **Shared Operations**
 
@@ -47,15 +47,15 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Governance | Strategy | Decision rights, approvals | Strategy is set within the authority governance grants |
 | Strategy | Product portfolio management | Strategic themes and goals | The portfolio carries out the strategy |
 | Strategy | Capital planning | Strategic priorities | Capital follows the priorities |
-| Product portfolio management | Capital planning | Investment cases for products and teams | Funding is requested per product |
-| Capital planning | Product portfolio management | Funding envelopes | The portfolio is shaped within the money available |
+| Product portfolio management | Capital planning | Investment cases for products and teams; a team's funding request passed on, for the answer Product portfolio management gives with Capital planning | Funding is requested per product; Product portfolio management answers a team's funding request with Capital planning (open register 2, CONFIRMATIONS point 9, 10 December 2026) |
+| Capital planning | Product portfolio management | Funding envelopes; Capital planning's part in the answer on a team's funding request | The portfolio is shaped within the money available (open register 2, CONFIRMATIONS point 9, 10 December 2026) |
 | Capital planning | New investor relations | Funding needs | Raises are sized to the plan |
 | New investor relations | Existing investor relations | Investor handover once committed | One investor record from first contact to reporting |
 | Capital planning | Existing investor relations | Use of capital, returns | Investors are told how their money is used |
 | Product portfolio management | Existing investor relations | Portfolio progress | Investors follow product results |
 | Existing investor relations | Strategy | Investor feedback | Investor expectations inform strategy |
 | Governance | Existing investor relations | Disclosure policy | Controls what may be said to investors |
-| Existing investor relations | Governance | The investors' board nominations | Board membership changes sit in Governance, which keeps the register of directors |
+| Existing investor relations | Governance | The investors' board nominations; the decided board change (the stockholders' election, through shareholder vote administration, or the investor agreement), for Governance to record | Board membership changes sit in Governance, which keeps the register of directors; board membership follows the stockholders' election or the investor agreement and Governance records it (Finance & Investor Relations other 19) |
 | Product portfolio management | Talent acquisition | Team capacity needs | Hiring follows the product teams' plans |
 | Talent acquisition | Talent retention | New-hire handover | A hire becomes an employee to keep |
 | Organizational well-being | Talent retention (both ways) | Engagement signals | Well-being and retention inform each other |
@@ -63,7 +63,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Product portfolio management | Enterprise risk (both ways) | Product and delivery risk; risk insight back | Portfolio bets carry risk; insight goes back to every reporter (decided 7 December 2026) |
 | Capital planning | Enterprise risk (both ways) | Financial exposure; risk insight back | Funding gaps and commitments are risk; insight goes back to every reporter (decided 7 December 2026) |
 | Enterprise risk | Compliance (both ways) | Obligations; control status | Risks create obligations; controls report back |
-| Enterprise risk | Governance | Risk appetite reporting; a position above appetite is reported at once; the review of a closed emergency's binding decisions, for the board | Governance drafts the risk appetite from Enterprise risk's input, and the board approves it (decided 7 December 2026); the review reaches the board through board reporting (open register 2, mgmt2-042) |
+| Enterprise risk | Governance | Risk appetite reporting; a position above appetite is reported at once; the review of a closed emergency's binding decisions, for the board; a risk treatment the owner and Enterprise risk do not agree, for Governance's direction (a treatment that meets a legal obligation binds, and a risk above appetite is never accepted) | Governance drafts the risk appetite from Enterprise risk's input, and the board approves it (decided 7 December 2026); the review reaches the board through board reporting (open register 2, mgmt2-042); an unagreed treatment goes to Governance, which gives direction (Strategy & Governance other 18) |
 | Compliance | Standards | Regulatory requirements; obligations for the check before a decision | Rules become working standards; the obligations are read for the check before a decision (decided 7 December 2026, Shared Operations 2) |
 | Governance | Standards | Approval of standards | Standards carry governance authority |
 | Standards | Shared services management | Service standards | Shared services are run to the standards |
@@ -84,7 +84,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Governance | Employment & separation | Original TMLUs for termination cases | A termination case draws on the original TMLU |
 | Procurement | Payables | Purchases for payment, with the check clearance on each purchase | The corporation's purchases are paid through Payables |
 | Procurement | Workplace technology & support | Devices and software | Workplace technology is bought through Procurement |
-| Compliance | Accounting & financial reporting | Fraud-prevention strategy; from an outside fraud investigation, only the established loss amount and the control failures to correct (never the findings in full) | Finance operates the fraud controls under Compliance's strategy (open register 2, mgmt2-031) |
+| Compliance | Accounting & financial reporting | Fraud-prevention strategy; from an outside fraud investigation, only the established loss amount and the control failures to correct (never the findings in full), and which records to preserve under the legal hold (never the hold notice, which Compliance holds) | Finance operates the fraud controls under Compliance's strategy (open register 2, mgmt2-031); Accounting & financial reporting is told only what to preserve, since someone there may be implicated (CONFIRMATIONS points 5 and 20, 10 December 2026) |
 | Compliance | Organizational well-being | Health and safety obligations; reporting back | Well-being runs health and safety day to day; Compliance tracks the obligations |
 | Governance | Capital planning | Signing authority and the bank mandate | Capital planning operates the bank controls under the authority Governance records |
 | Governance | Employment & separation | Code of conduct | Investigations measure conduct against the code Governance sets |
@@ -116,7 +116,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Payroll & benefits | Responsibilities & TMLUs | Fact of a long absence, of the return and of a non-return (fact only) | Decided 7 December 2026 (Human Resources 16); the non-return notice sent by leave administration, open register decision mgmt-079 |
 | Payroll & benefits | Compliance | De-identified incident facts | Decided 7 December 2026 (Human Resources 16) |
 | Consensus decisions & escalation | Enterprise risk | Referral of a possible emergency | Decided 7 December 2026 (Risk & Compliance 2) |
-| Compliance | Governance | A remediation disagreement that does not rest on a legal obligation; control status, for the board; notice that an outside investigation of the Financial controller is open, and at its close the result (the established loss and the control failures found), for the board through board reporting | Decided 7 December 2026 (Risk & Compliance 8 and 9); open register 2, mgmt2-031 |
+| Compliance | Governance | A remediation disagreement that does not rest on a legal obligation; control status, for the board; notice whenever an outside investigation of anyone in Accounting & financial reporting is open, and at its close the result (the established loss and the control failures found), for the board through board reporting | Decided 7 December 2026 (Risk & Compliance 8 and 9); open register 2, mgmt2-031; CONFIRMATIONS points 4 and 20 (10 December 2026) |
 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | Decided 7 December 2026 (Risk & Compliance 9; Shared Operations 3) |
 | Disputes & claims | Governance | A settlement or pursuit above a limit, for the CEO's decision and signature; a material matter, for the board | Decided 7 December 2026 (Risk & Compliance 13) |
 | Disputes & claims | Procurement | Engagement of outside counsel as a corporate purchase | Decided 7 December 2026 (Risk & Compliance 14) |
@@ -155,9 +155,17 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Disputes & claims | Payables | Confirmation of receipt before an invoice is payable (for a purchase this subdomain raises) | Open register decision mgmt-074 |
 | Governance | Payables | Confirmation of receipt before an invoice is payable (for a purchase this subdomain raises) | Open register decision mgmt-074 |
 | Talent acquisition | Membership & hiring | The hire handed over on the first day | Open register decision mgmt-096 |
-| Compliance | Employment & separation | Findings of an outside fraud investigation that concern an employee, for any conduct outcome (controller-implicated branch of suspected-financial-fraud) | Decided 9 December 2026 (open register mgmt-065); open register 2, mgmt2-022 |
+| Compliance | Employment & separation | Findings of an outside fraud investigation that concern an employee, for any conduct outcome (the branch of suspected-financial-fraud where anyone in Accounting & financial reporting is implicated) | Decided 9 December 2026 (open register mgmt-065); open register 2, mgmt2-022 and mgmt2-033; CONFIRMATIONS points 4 and 20 (10 December 2026) |
 | Governance | Enterprise risk | The risk appetite Governance set and the board approved, and each revision, from Risk appetite setting; Enterprise risk applies it and does not originate it | Open register decisions mgmt-066 and mgmt-071; open register 2, mgmt2-037 (the row Enterprise risk to Governance stays) |
 | Responsibilities & TMLUs | Governance | The original Management TMLU record when a termination case opens (the team keeps a copy); where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores it, never the person it concerns | Open register 2, mgmt2-065, and Board answer 10 (10 December 2026); mirrors the Technical Team's row; between two Management Team domains, not between teams |
+| Compliance | Disputes & claims | From an outside fraud investigation, only what Disputes & claims must act on: the findings for a claim or an insurance claim | Disputes & claims is a reader of the outside investigator's findings (open register 2, mgmt2-031; CONFIRMATIONS point 20, 10 December 2026) |
+| Compliance | Enterprise risk | From an outside fraud investigation, only what Enterprise risk must act on: the loss and the risk entry | Enterprise risk is a reader of the outside investigator's findings (open register 2, mgmt2-031; CONFIRMATIONS point 20, 10 December 2026) |
+| Accounting & financial reporting | Employment & separation | Findings of a fraud investigation that concern an employee, for any conduct outcome (the main branch of suspected-financial-fraud, nobody in Accounting & financial reporting implicated) | Employment & separation is a reader of the findings in both branches (open register 2, mgmt2-033; CONFIRMATIONS point 20, 10 December 2026) |
+| Enterprise risk | Product portfolio management | Enterprise risk's register summary, for the portfolio review | On a new row (Strategy & Governance 11) |
+| Disputes & claims | Payables | A settlement, judgment or penalty the corporation owes, as a payment due | All payments due come through Payables (Risk & Compliance other 16; Finance & Investor Relations 4) |
+| Governance | Existing investor relations | The shareholder register, for those entitled to vote | The shareholder register sits with the corporate records in Governance (Strategy & Governance 8) |
+| Strategy | New investor relations | Support for diligence on a counterparty in a company-level transaction or product sale | Counterparty diligence is led from Strategy with Due diligence support (Strategy & Governance 9) |
+| Governance | Talent acquisition | The board's appointee as successor CEO or CTO, for the usual new-hire intake | The board chooses and appoints in Governance; the appointee joins through the usual new-hire intake (CONFIRMATIONS point 1, 10 December 2026; to be checked against the founding documents once they are in the RAG) |
 
 ## 2. Domain integration: tight coupling or anti-corruption layer
 
@@ -204,7 +212,7 @@ There is one diagram for the external parties and one for each other Durion team
 Every external interface goes through an anti-corruption layer. Outside models (a bank's covenant terms, a regulator's filing schema, a client's contract language) are translated at the edge and never become Management Team terms. Anything leaving the company passes the disclosure gate in Governance and Compliance.
 
 <!-- generated-diagrams:external -->
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Management Team external parties: 26 external parties with 45 interfaces to 22 subdomains" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Management Team external parties: 26 external parties with 46 interfaces to 22 subdomains" width="100%"></a>
 <!-- /generated-diagrams:external -->
 
 | External party | Subdomain | What flows | Direction |
@@ -244,7 +252,7 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | External auditors | Governance | The audit engagement Governance arranges; findings reported to the board | Two-way |
 | Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval; the team's budget view back to the board | Two-way |
 | Registered agent | Governance | Official mail and legal notices served on the corporation; the agent's appointment and contact details | Two-way |
-| Board of directors & advisors | Membership & hiring | A successor CEO or CTO when a founder leaves: the Management Team's view and its hiring journey's assistance to the board, which appoints (in Governance); a founder is not hired. Which hiring steps assist, and where the hand-over to the board sits, are to be confirmed (Board answer 1, 10 December 2026) | Two-way |
+| Board of directors & advisors | Membership & hiring | A successor CEO or CTO when a founder leaves: the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints (in Governance); the appointee then joins through the usual new-hire intake; a founder is not hired (Board answer 1; CONFIRMATIONS point 1, 10 December 2026; to be checked against the founding documents once they are in the RAG) | Two-way |
 | External legal counsel | New investor relations | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
 | External legal counsel | Capital planning | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
 | External legal counsel | Existing investor relations | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
@@ -252,7 +260,8 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Outplacement providers | Employment & separation | Outplacement services | Into the team |
 | State tax and unemployment authorities | Payroll & benefits | Payroll tax registration | Out of the team |
 | State new-hire reporting agency | Payroll & benefits | New-hire report | Out of the team |
-| Outside investigator | Compliance | Instruction to investigate fraud that implicates the Financial controller | Out of the team |
+| Outside investigator | Compliance | Instruction to investigate fraud that implicates anyone in Accounting & financial reporting (CONFIRMATIONS points 4 and 20, 10 December 2026) | Out of the team |
+| Board of directors & advisors | Governance | A matter a team still cannot agree after an escalation's outcome has returned it to the team, which Governance puts to the board (CONFIRMATIONS point 6, 10 December 2026) | Out of the team |
 | Screening provider (background check) | Employment & separation | Order of a background check; outcome back (bought by Procurement as a corporate purchase, subject to the vendor security and privacy checks and the sanctions check as conditions of signature) | Two-way |
 
 ### Other Durion teams
@@ -262,15 +271,15 @@ The Management Team publishes stable services and messages for the other teams. 
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 46 interfaces with 17 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 48 interfaces with 17 subdomains" width="100%"></a>
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Management Team interfaces with the Business Support Team: 72 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Management Team interfaces with the Business Support Team: 76 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Management Team interfaces with the Technical Team: 37 interfaces with 12 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Management Team interfaces with the Technical Team: 38 interfaces with 12 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 | Team | Subdomain | What flows | Direction |
@@ -321,6 +330,8 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Product portfolio management | Members' objections to a rebuild, with reasons; the answers on record | Two-way |
 | Product Teams | Employment & separation | Notice of any departure (in a termination, when the member is told) | Out to the team |
 | Product Teams | Talent acquisition | The hire handed over on the first day, to the team's Membership & hiring | Out to the team |
+| Product Teams | Governance | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Into the Management Team |
+| Product Teams | Governance | The original TMLU of a member when a termination case concerning the member starts, from the member's team's Responsibilities & TMLUs (each team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Into the Management Team |
 | Business Support Team | Shared services management | Service agreements | Two-way |
 | Business Support Team | Accounting & financial reporting | Team books and actuals, so Business Support can explain each team's numbers | Out to the team |
 | Business Support Team | Accounting & financial reporting | Profit participation rules out; calculated allocations back for confirmation against the books, and the confirmation of each calculated allocation, or its decline with the reason, out; disputes on the rules passed on | Two-way |
@@ -393,6 +404,10 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Accounting & financial reporting | Quality expectations (advice) and data-problem assessments for financial records, from Data governance & stewardship | Into the Management Team |
 | Business Support Team | Payroll & benefits | Privacy referral for the restricted store of the HR/payroll system, with Employment & separation recording employment facts and a named holder under the retention schedule | Out to the team |
 | Business Support Team | Talent acquisition | The hire handed over on the first day, to the team's Membership & hiring | Out to the team |
+| Business Support Team | Governance | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Into the Management Team |
+| Business Support Team | Governance | The original TMLU of a member when a termination case concerning the member starts, from the team's Responsibilities & TMLUs (each team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Into the Management Team |
+| Business Support Team | Compliance | Notice to suspend disposal in the outside investigation of suspected financial fraud, from Records management & retention: Compliance holds it, and Accounting & financial reporting is told only what to preserve (CONFIRMATIONS point 5, 10 December 2026) | Into the Management Team |
+| Business Support Team | Team budget & profit-share allocation | Usage reports, from Service usage & demand reporting, counted per team and per service only (no named individuals) (Team Management other 17; receiving subdomain to be confirmed) | Into the Management Team |
 | Business Support Team | The subdomain that asked (named in the message) | Compliant alternatives to a legal question raised in method help, from Regulatory & compliance advisory; one team-level row, the receiving subdomain named in the message (open register decision bss-064; open register 2, bss2-035) | Into the Management Team |
 | Technical Team | Shared services management | Service agreements for research, tools and methods, through Packaging & dissemination (Technical service offering) as the single contact point; the agreement names the subdomain that provides each service (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
@@ -431,6 +446,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Governance | The original TMLU when a termination case opens (the team keeps a copy) | Into the Management Team |
 | Technical Team | Shared services management | Service review reports and proposed improvements out, to the Technical subdomain that provides the reviewed service, reached through Packaging & dissemination (Technical service offering) as the single contact point; adoption or decline back, recorded for follow-up | Two-way |
 | Technical Team | Shared services management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Into the Management Team |
+| Technical Team | Governance | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Into the Management Team |
 
 ## Candidate roles by domain
 

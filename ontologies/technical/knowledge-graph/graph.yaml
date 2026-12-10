@@ -3832,7 +3832,7 @@ nodes:
           roles: ["tech:role/technology-researcher"]
         - name: "Alignment with strategic partnerships"
           roles: ["mgmt:role/chief-technology-officer"]
-          gap: "Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided."
+          gap: "Which Management subdomain agrees to a research partnership, and on which context-map row, is not decided (that Management Team agreement is needed is decided: Talent Development 11)."
         - name: "Research agreement"
           roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
           gap: "Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap)."
@@ -4903,7 +4903,6 @@ nodes:
           gap: "When reporting happens is not decided."
         - name: "Preparation of the aggregate report"
           roles: ["tech:role/talent-pathway-steward"]
-          gap: "The level of aggregation that keeps individual personnel data out of shared records is not defined."
         - name: "Intake by the Management Team"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Feedback into the team's talent practices"
@@ -24147,8 +24146,8 @@ edges:
     to: tech:capability/security-policy-incorporation
     type: precedes
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator); tech.undecided.generator-security-check-not-defined"
-      note: "Stage 2 before stage 3 of tech:journey/mcp-generator-release; mere order, since what stage 3 checks and whether release waits on it are undecided."
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator); ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3); open-register-2 CONFIRMATIONS.md point 16"
+      note: "Stage 2 before stage 3 of tech:journey/mcp-generator-release; mere order. Where the permission-mapping check sits is decided (AI & Agent Engineering 3: MCP tool generation tests each generator version against an approved permission-mapping standard before release); whether this edge is kept, becomes requires, or the stage is redrawn is not named by a decision."
   - from: tech:capability/ontology-check-integration
     to: tech:capability/pipeline-ontology-checks
     type: requires
