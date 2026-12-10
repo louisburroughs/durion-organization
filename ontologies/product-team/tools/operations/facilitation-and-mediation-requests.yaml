@@ -153,10 +153,12 @@ operations:
     kind: command
     when_to_use: >-
       Use it when Business Support reports that the consensus facilitation, coaching, advice or check of remaining steps the team asked for has ended
-      (Business Support steward survey, Coaching & Advice 4).
+      (Business Support steward survey, Coaching & Advice 4). For consensus facilitation the report is the event
+      bss:event/consensus-facilitation/help-ended (bss3-042, third open register).
     when_not_to_use: >-
       It does not record that the matter is decided or the disagreement settled, and it carries nothing that was said in the help.
       Do not use it for a request the team withdraws: that is withdraw-help-request.
+      "Help has ended" is never a precondition of the team's own decision (bss3-042).
     inputs:
       - fact: "Business Support's report that the help asked for has ended; never anything said"
         from: "bss:subdomain/consensus-facilitation-escalation-support"

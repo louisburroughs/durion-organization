@@ -57,7 +57,6 @@ operations:
     guarantees: [3, 6]
     errors:
       - "tech.not-found.nothing-to-report"
-      - "tech.undecided.long-unselected-not-defined"
     permission: "tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report"
     callers:
       roles:
@@ -65,7 +64,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What counts as a long time unselected is not set (contract open question 2)."
+    open_note: "A long time unselected is 12 months (P-80, third open register, draft); when reporting happens is open (contract open question 5)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/propose-outcome-report"
     purpose: "Compile a report of advancement and transfer outcomes and of ready members long unselected, for the Talent pathway steward to approve."

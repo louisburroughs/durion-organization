@@ -222,10 +222,18 @@ operations:
     open: true
     open_note: "New from the steward survey, Team Management 6. No error code is defined for a first TMLU marked pending, and no context-map row carries the pending mark to the Technical Team's report of the transfer or to Consensus facilitation & escalation support for the team's own TMLU."
 
-events: []
+events:
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: consumes
+    fact: "The TMLU procedures in force and their changes"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/tmlu-negotiation/record-negotiation-opened"
 
 open_questions:
-  - "No event is written and no operation asks TMLU facilitation for facilitation: no context-map row or cross-domain contract links the Business Support Team's own Responsibilities & TMLUs with TMLU facilitation (contract open question 3)."
-  - "record-negotiation-opened reads the TMLU procedures (Q-051 option B: the one Governance event tmlu-procedures-in-force gets this second consumer). The events entry (direction consumes, counterpart mgmt:subdomain/governance, operation record-negotiation-opened) is written once Governance's cross-domain contract for Responsibilities & TMLUs exists; then bss.undecided.own-tmlu-procedures-not-available is reviewed for retirement (contract open question 4)."
+  - "No operation asks TMLU facilitation for facilitation and no event is written for it: the internal row 'TMLU facilitation | Responsibilities & TMLUs' (Business Support context map) carries it inside one team, where a model may be shared, so no cross-domain contract applies (contract open question 3, settled; bss3-017)."
+  - "record-negotiation-opened consumes the TMLU procedures (Q-051 option B; events entry written in the third open register, bss3-012). bss.undecided.own-tmlu-procedures-not-available was reviewed for retirement and is kept, narrowed to the procedures' content not being recorded (contract open question 4)."
+  - "Whether a Management Team decision can stand in for the member's own agreement to a TMLU (contract guarantees 7, 11 and 12, as changed by E-0 to E-3) is a point to confirm (contract open question 10)."
   - "No operation receives a transferred member or the Technical Team's hand-over: no context-map row carries either to the Business Support Team (contract open question 7)."
   - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

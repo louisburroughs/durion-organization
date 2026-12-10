@@ -56,7 +56,7 @@ Settled by a catalog rule, the graph or the guidelines:
 
 Not settled (open questions):
 
-- How the product's existing stories reach this subdomain, and how specifications reach Product engineering for its tests: no context-map row carries either.
+- How the product's existing stories reach this subdomain, and how specifications reach Product engineering for its tests: no context-map row carried either. *Decided* 10 December 2026 (third open register, pt3-043.12): a two-way row Catalog stewardship & change control and Product engineering carries both.
 - Who approves meaning: the Catalog steward alone or the team by consensus (gap in `pt:journey/meaning-approval`, stage 4).
 
 ## Rules it depends on
@@ -82,7 +82,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. No context-map row carries the product's existing stories from Product engineering to Contracts & MCP tool catalog, or specifications from Contracts & MCP tool catalog to Product engineering for its tests; the row "contracts, MCP catalog" carries approved contracts and the MCP catalog only (`pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`).
+1. No context-map row carries the product's existing stories from Product engineering to Contracts & MCP tool catalog, or specifications from Contracts & MCP tool catalog to Product engineering for its tests; the row "contracts, MCP catalog" carries approved contracts and the MCP catalog only (`pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`). *Decided* (third open register, pt3-043.12, 10 December 2026): a new two-way row "Catalog stewardship & change control | Product engineering | Approved capability specifications (Gherkin) for building stories; stories back as evidence of behaviour". `pt.undecided.stories-and-specifications-link` retires once the row is drawn.
 2. The Technical Team's row "specification & contract templates" lands in Catalog stewardship & change control, while the graph relates this capability, in Contracts & MCP tool catalog, to Specification & contract methods for its methods and templates.
 3. Who approves meaning (gap in `pt:journey/meaning-approval`, stage 4). This capability prepares; its own approval is of the acceptance criteria only.
 4. Whether the curator's approval of acceptance criteria and the Catalog steward's preparation for approval are one check or two; the graph names both and no source orders them.

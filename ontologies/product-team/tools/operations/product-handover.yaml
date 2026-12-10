@@ -197,11 +197,50 @@ operations:
     callers:
       roles:
         - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: no context-map row carries the confirmation to Product portfolio management. The Portfolio steward confirms readiness (R-36, The Board's choice); the Continuity steward is no longer a caller. Collision to confirm: pt-059 said Product portfolio management only records the completed transfer. After confirmation the on-call and access overlap runs one full rotation, at most 30 days (P-54, guarantee 7)."
+
+  - id: "pt:operation/product-handover/record-hand-back-from-cover"
+    purpose: "Record that what changed while the product was in cover has been handed back to the team the product returns to."
+    kind: command
+    when_to_use: >-
+      Use it when a product handed to cover comes back to a team and the cover has handed back what changed while it ran the product (third open register pt3-039).
+      The receiving team's Continuity steward records receipt.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Not for a transfer, a rebuild or a sale: only for the return of a product from cover.
+      It decides nothing about the return, which is the Management Team's.
+    inputs:
+      - fact: "The return of the product to a team"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Consumed from mgmt:event/product-cover-arrangement/product-returned-to-team (open register 2, Q-052)."
+      - fact: "What changed while the product was in cover"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the cover; which role in the cover hands back is not decided (contract open question 6). Proposed content: releases, incidents and their reviews, changed runbooks, catalog changes with history and holds, commitments made to customers, open matters. Flagged as a precaution (contract open question 7)."
+    outputs:
+      - fact: "The hand-back from cover, recorded"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [10]
+    errors:
+      - "pt.not-ready.product-handover-not-decided"
+      - "pt.not-found.product-handover-not-found"
+      - "pt.undecided.product-handover-scope"
+    permission: "pt:permission/product-handover/record-hand-back-from-cover"
+    callers:
+      roles:
         - "pt:role/continuity-steward"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no context-map row carries the confirmation to Product portfolio management. The Portfolio steward confirms readiness (R-36, The Board's choice); the Continuity steward stays a caller to put the conditions forward. Collision to confirm: pt-059 said Product portfolio management only records the completed transfer. After confirmation the on-call and access overlap runs one full rotation, at most 30 days (P-54, guarantee 7)."
+    open_note: "Proposed operation (third open register pt3-039). Contract open questions 6 and 7: which role in the cover hands back; what personal data may pass."
 
   - id: "pt:operation/product-handover/read-product-handover"
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."

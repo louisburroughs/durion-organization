@@ -89,7 +89,12 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). Carried in on the row 'Shipped-component records, read for adoption'; an adoption from a team's own purchase of a recommended component comes this way too, never from the purchase order (open register 2, pt2-018)."
+        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). Carried in on the row 'Shipped-component records, read for adoption'; an adoption from a team's own purchase of a recommended component comes this way too, never from the purchase order (open register 2, pt2-018). Not needed for a corporate adoption."
+      - fact: "A corporate adoption of a recommended item"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: conditional
+        note: "For an adoption by the corporation, recorded by the Workplace technology administrator (R-28, third open register). No context-map row carries it yet."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
@@ -104,12 +109,12 @@ operations:
     permission: "tech:permission/recommendation-and-adoption-register/record-adoption"
     callers:
       roles:
-        - "tech:role/component-maintainer"
-        - "tech:role/innovation-disseminator"
+        - "pt:role/product-engineer"
+        - "mgmt:role/workplace-technology-administrator"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), and the records come in on the row 'Shipped-component records, read for adoption' (open register 2, pt2-018); the mode is deterministic while a role still calls the operation."
+    open_note: "Callers follow The Board's answer R-28 (third open register, 10 December 2026): the adopting team records an adoption, by the Product engineer in a Product Team and the Workplace technology administrator for a corporate adoption; the Component maintainer and Innovation disseminator no longer call it. How this sits with 'read, not reported' (Architecture & Standards 9) is a point to confirm, and no context-map row carries a corporate adoption in. A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), and the records come in on the row 'Shipped-component records, read for adoption' (open register 2, pt2-018); the mode is deterministic while a role still calls the operation."
 
   - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
     purpose: "List the teams the register shows as having adopted a recommended item."

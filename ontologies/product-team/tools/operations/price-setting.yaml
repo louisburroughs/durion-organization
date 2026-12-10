@@ -214,5 +214,5 @@ events:
 
 open_questions:
   - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
-  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). The contract id is the one the emitter names today; if bss-financial-advisory writes a separate contract for the row to Pricing & subscriptions (Q-089 b), this entry takes the new id."
+  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). The contract id is the one the emitter names today. Decided (third open register bss3-032): bss-financial-advisory writes a new contract for the row to Pricing & subscriptions and pricing-options-given switches to it; this entry takes the new id once it is written. The inbound request event is the Product Team's to name; Go-to-Market proposes pt:event/price-setting/pricing-advice-requested, emitted by a request operation not yet designed here, once the contract id exists."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."
