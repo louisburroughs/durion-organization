@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
 ---
 
 # Team usage reporting: capability contract

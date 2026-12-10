@@ -13,8 +13,8 @@
 # Not covered, because undecided: the format of permissions.yaml the MCP generators expect; what a proposed entry
 # holds; whether an out-of-step file is rejected.
 # See Open questions in capabilities/permissions-file-tooling.md. The route to a Product Team is settled: only the
-# row "pipeline tooling, CI checks" to DevOps (open register 2, Q-126, extending tech2-032; contract guarantee 6,
-# with no scenario yet).
+# row "pipeline tooling, CI checks and release practice" to DevOps (open register 2, Q-126, extending tech2-032;
+# contract guarantee 6; scenario added by the third open register, tech3-012).
 Feature: Permissions file tooling
 
   Scenario: The permissions file tooling is released only after it is tested in a tools-development sandbox
@@ -48,3 +48,10 @@ Feature: Permissions file tooling
     And a permissions file and an OpenAPI document that have not changed
     When the check is run on them again
     Then the permissions file findings are the same
+
+  Scenario: A release reaches a Product Team only through its DevOps on the pipeline tooling row
+    Given the API contract steward has released the permissions file tooling
+    When the release is made available to Product Teams
+    Then it reaches each Product Team's DevOps only on the row "pipeline tooling, CI checks and release practice" from CI/CD practices & pipeline tooling
+    And no release goes from API documentation & contract tooling straight to a Product Team
+    And the permissions file findings stay with the team

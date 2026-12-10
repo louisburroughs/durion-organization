@@ -95,7 +95,11 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Disposal is asked for and a legal hold covers the records (precondition 3) | `pt.declined.vendor-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention schedule sets no period for vendor and purchase records | `pt.undecided.vendor-record-retention-period` (*new*) | The records are kept | Stop and raise the open question (question 5) |
 | The team's vendor record is to be read by a subdomain outside Purchasing & outside services that no context-map row links for it | `pt.undecided.signed-vendor-contract-handover-not-agreed` (*new*; narrowed in open register 2: the signed contract's arrival is settled by Finance 12 and no longer raises it) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 3) |
-| A renewal, a renegotiation or an exit is to be recorded as decided | `pt.undecided.vendor-renewal-decision-route` (*new*) | Open: no rule says whether the accountable role or the team's consensus decides | Stop and raise the open question (question 1) |
+| A renegotiation or an exit is to be recorded and the team has not reached consensus on it (precondition 4) | `pt.declined.consensus-not-reached` (existing) | Nothing is recorded; the vendor relationship is unchanged (guarantee 10) | Bring it to the team's consensus decision; if the team cannot agree, the common route applies: Business Support's mediation, then the Management Team's decision, which binds the team |
+| A renewal on changed terms, or outside the team budget, is to be recorded on the Team purchasing coordinator's decision alone | New code needed (proposed in the third open register notes as pt.not-permitted.renewal-beyond-coordinator-authority) | Nothing is recorded (guarantee 10) | Bring it to the team's consensus as a renegotiation, or confirm the budget first |
+| A renewal is above the outside-buying limit and the Management Team has not decided it | `pt.not-ready.above-limit-item-not-decided` (existing) | Nothing is recorded as renewed | Send it to the Management Team for its decision (Above-limit purchase decision) |
+
+Retired here (third open register, pt3-030, once R-37 was answered): `pt.undecided.vendor-renewal-decision-route`, no replacement.
 
 ## Rules enforced
 
@@ -129,7 +133,7 @@ Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capa
 
 For the steward:
 
-1. **Who decides a renewal, a renegotiation or an exit**: settled in part (Legal 10): such decisions are taken in Purchasing & outside services. Whether the accountable role or the team by consensus takes them is still open; the answer would add an approval or a consensus precondition.
+1. Settled (Legal 10; third open register, R-37 and pt3-030, The Board, 10 December 2026): such decisions are taken in Purchasing & outside services. The Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus. Precondition 4, guarantee 10 and the operation `record-vendor-renewal-decision` follow. Scenarios for them are still to be written in the specification.
 
 Parked:
 

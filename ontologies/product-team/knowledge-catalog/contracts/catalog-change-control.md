@@ -65,6 +65,7 @@ Promises the team, and Product engineering in particular, that a change of meani
 7. A fault found by the checks is put before the approver as a finding and weighed under the team's decision rights; it stops the update only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A fault found by the checks is a finding weighed under the team's decision rights"; Product Ontology 10).
 8. Before a release, all findings are gathered into one pre-release report for Release planning and the team's release decision; a recurring unanswered support question is reported as a gap now, and missing support input as a separate gap (scenarios "The findings before a release are gathered into one report", "Support's unanswered questions are gaps in the pre-release report" and "Missing support input is a gap of its own"; Product Ontology 11).
 9. When a change of behaviour is rolled back, the catalog keeps the changed meaning unless the meaning is withdrawn (scenario "A rollback of behaviour leaves the catalog unless the meaning is withdrawn"; Product Ontology 14).
+10. A change is a change of meaning when it alters the wording of an accepted catalog entry, the outcome of an accepted specification scenario, or a contract guarantee; anything else is an ordinary fix. If the team disputes which it is, the team settles it by consensus under its decision rights (row 130, Consensus decisions & escalation to Catalog stewardship & change control), and until then the change is treated as a change of meaning, so the catalog is updated first (scenarios "A change that alters approved wording, a scenario's outcome or a guarantee is a change of meaning" and "A disputed change is treated as a change of meaning until the team settles it"; third open register, pt3-043.5, 10 December 2026; the test's wording is the round-1 answer the agents consented to; Product Ontology 1).
 
 ## Error behaviour
 
@@ -79,11 +80,11 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | The validation tooling cannot be run | `pt.provider-unavailable.validation-tooling-unavailable` (*new*) | No result of checks is given; the update is not put for approval as checked | Restore the tooling and check again |
 | The checks find a fault in the update and a blocking check applies | `pt.declined.blocking-check-failed` | The update does not stand (guarantee 7) | Correct the fault and check again |
 | Planned work needs behaviour the approved catalog and contracts do not describe | `pt.not-ready.behaviour-not-in-approved-catalog` (existing) | Not confirmed ready; the behaviour is not built (guarantee 4) | Take the change through Meaning approval and this capability |
-| Whether a change is a change of meaning or an ordinary fix is disputed | `pt.undecided.change-of-meaning-or-fix` (*new*) | Nothing is held or released on an assumption | Stop and raise the open question (open question 3) |
+| Whether a change is a change of meaning or an ordinary fix is disputed, and the team has not settled it | `pt.not-ready.change-of-meaning-not-approved` | Treated as a change of meaning: the behaviour does not change ahead of the catalog (guarantee 10) | Put the dispute to the team for consensus; or take the change through Meaning approval |
 
 ## Rules enforced
 
-- `pt:catalog/policy/catalog-updated-before-behavior-changes`: guarantees 1, 4 and 5.
+- `pt:catalog/policy/catalog-updated-before-behavior-changes`: guarantees 1, 4, 5 and 10.
 - `pt:catalog/invariant/consensus-not-voting`: the decision rights a change of meaning is approved under were agreed by consensus, and substantive changes need the team's consensus (Product Ontology 1).
 - Precondition 2 and guarantee 2 rest on the graph's candidate mode, not on a catalog rule.
 
@@ -111,7 +112,7 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 
 1. *Decided* (Product Ontology 1): under the team's decision rights.
 2. *Decided* (Product Ontology 10): guarantee 7.
-3. Where the line falls between a change of meaning and an ordinary fix (entry, open question 3).
+3. *Decided* (third open register, pt3-043.5, 10 December 2026): guarantee 10 gives the written test and how a dispute is settled. `pt.undecided.change-of-meaning-or-fix` retires with no replacement; a disputed case raises `pt.not-ready.change-of-meaning-not-approved` until the team settles it.
 4. No row carries planned work into this subdomain, or readiness back to Product engineering (entry, open question 4).
 5. Whether the team must use the Technical Team's validation tooling (entry, open question 5).
 6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, a rollback back here (Product Ontology 11 and 14), or the ontology results of adopted checks from Delivery pipeline operation (Product Development 8).

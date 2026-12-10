@@ -120,7 +120,7 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 6]
     errors:
       - "pt.not-found.environment-closure-not-found"
       - "pt.not-ready.environment-closure-not-approved"
@@ -128,7 +128,6 @@ operations:
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.withdrawn.closure-call-withdrawn"
       - "pt.undecided.deletion-from-backups"
-      - "pt.undecided.customer-access-closure-scope"
     permission: "pt:permission/customer-environment-closure/approve-environment-closure"
     callers:
       roles:

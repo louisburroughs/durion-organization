@@ -17,6 +17,7 @@ sources:
   - tech:catalog/capability/standards-proposal-drafting
   - pt:catalog/contract/architecture-and-framework-selection
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-047)
 ---
 
 # Standards publication and guidance

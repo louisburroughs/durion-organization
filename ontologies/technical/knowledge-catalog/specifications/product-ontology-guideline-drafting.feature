@@ -57,3 +57,10 @@ Feature: Product-ontology guideline drafting
     Then it is handed to Technical standards
     And Technical standards submits it to Standards
     And drafting submits nothing to Standards itself
+
+  Scenario: A returned guideline change goes forward again only with an answer to each reason
+    Given Standards has left a guideline change Proposed with its recorded reasons
+    When the change is redrafted as a new version and put forward again
+    Then it goes through the same route as a first change
+    And it is put forward only if it says how it answers each of Standards' recorded reasons
+    And the returned version stays on record as returned

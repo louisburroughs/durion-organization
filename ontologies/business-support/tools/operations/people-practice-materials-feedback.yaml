@@ -113,7 +113,7 @@ operations:
         to: "bss:subdomain/people-practice-training-materials"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 5]
     errors: []
     permission: "bss:permission/people-practice-materials-feedback/read-materials-feedback"
     callers:
@@ -137,3 +137,4 @@ open_questions:
   - "One event is consumed: the Technical Team's aggregated feedback, on the cross-domain contract from Mentoring & skill growth (open register bss2-042). The cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so Product Teams' feedback in has no contract and no event."
   - "What a training gap is was decided (open register bss2-040; Business Support glossary); bss.undecided.training-gap-not-defined is retired from record-training-gap."
   - "The mode is ai-assisted, so no approval block is written; the trainer decides what the gap is by being the caller (with a person present)."
+  - "Feedback is reviewed every quarter and at each scheduled review, and each piece is kept 2 years, then deleted; grouped summaries are kept as long as the materials version they changed (third open register, P-04; contract guarantees 5 and 6). No operation deletes feedback or keeps a summary with its materials version yet: adding one, and its permission, is work for a later run (then generate_tools.py)."

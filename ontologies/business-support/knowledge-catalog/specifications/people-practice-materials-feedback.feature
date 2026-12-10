@@ -3,8 +3,8 @@
 # steward: TBD
 # capability: bss:capability/people-practice-materials-feedback
 # Roles named here are candidate roles from the graph; none is agreed.
-# A training gap is as the Business Support glossary defines it (open register bss2-040). No scenario states how often feedback is reviewed: that is policy content (open register bss2-041).
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-038); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
+# A training gap is as the Business Support glossary defines it (open register bss2-040). The review cycle and the keeping period are The Board's policy answer P-04 (third open register, 10 December 2026; draft).
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-038); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-04)
 Feature: People-practice materials feedback
   Feedback on the people-practice materials is collected from teams and
   screeners, and the training gaps it shows are identified.
@@ -43,3 +43,14 @@ Feature: People-practice materials feedback
     Then it is collected by the Technical Team's own capability
     And feedback on the member's own development stays in the Technical Team
     And Business Support collects none of it
+
+  Scenario: Feedback is reviewed every quarter
+    Given feedback on the materials has been collected
+    When a quarter ends or a scheduled review of the materials falls due
+    Then the people-practice trainer reviews the feedback held
+
+  Scenario: Feedback is deleted after 2 years and its summary kept with the materials version
+    Given a piece of feedback on the materials has been held for 2 years
+    When the 2 years have passed
+    Then the piece of feedback is deleted
+    And a grouped summary that led to a change is kept as long as the materials version it changed

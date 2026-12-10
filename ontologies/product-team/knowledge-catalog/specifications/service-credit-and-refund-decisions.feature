@@ -63,6 +63,29 @@ Feature: Service credit and refund decisions
     Then the Management Team decides it, as for signature
     And nothing above the limit is passed to Revenue collection & billing operations on the team's decision
 
+  # Open register 3, pt3-025 and mgmt3-047 (ROUND-2-OUTCOME 2.1): the request command, the one answer event,
+  # and the exception travelling with the credit or refund on the existing contract.
+  Scenario: Governance's recorded exception travels with the above-limit credit or refund to central billing
+    Given the team has sent a planned credit or refund above the team pricing limit to Governance as a request
+    When Governance's answer arrives as a recorded exception
+    Then the Customer success partner approves the decision
+    And the decided credit or refund goes to Revenue collection & billing operations together with the recorded exception
+    And nothing goes from Governance straight to central billing
+
+  Scenario: A credit or refund Governance declines is not passed on
+    Given the team has sent a planned credit or refund above the team pricing limit to Governance as a request
+    When Governance's answer arrives as a decline
+    Then nothing is passed to Revenue collection & billing operations
+    And the team pricing limit is unchanged
+
+  # Open register 3, P-64 (The Board, 10 December 2026; draft): the measure against the limit.
+  Scenario: A credit or refund is measured with the customer's other discretionary credits and refunds of the last 12 months
+    Given a customer has received discretionary credits or refunds in the last 12 months
+    And a further credit or refund is considered for the same customer
+    When it is measured against the team pricing limit
+    Then the amount counted is the new amount plus every discretionary credit or refund to that customer in the last 12 months
+    And credits promised in the signed contract are not counted
+
   Scenario: A service credit after a breach is decided here within the team pricing limit
     Given a breach has affected a customer and a service credit, including one in a settlement, is asked for
     When the credit is within the team pricing limit

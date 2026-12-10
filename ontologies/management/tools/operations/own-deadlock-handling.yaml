@@ -170,7 +170,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: which matters are weighty enough is not set. Which matter falls under which subject is settled (open register mgmt-085, 9 December 2026; contract guarantees 13 and 14; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md), as is what the answer does by subject (Decisions from review, 7 December 2026; steward survey Team Management 2)."
+    open_note: "Contract open question 1 is settled: every matter coaching did not resolve may be referred, with no weight test (third open register P-28, mgmt3-072, 10 December 2026; contract guarantee 4), so mgmt.undecided.deadlock-decider-not-set is no longer raised. Which matter falls under which subject is settled (open register mgmt-085, 9 December 2026; contract guarantees 13 and 14), as is what the answer does by subject (Decisions from review, 7 December 2026; steward survey Team Management 2). Still open: no context-map row carries the referral, so its destination stays open."
 
   - id: "mgmt:operation/own-deadlock-handling/record-executive-decision"
     purpose: "Record what the CEO or the CTO answered on a referred deadlock: as settling the matter on strategy and product direction (CEO) or technical matters (CTO), as needing both on a reserved matter, and as direction to the team on people and hiring, finance and sales."
@@ -196,7 +196,6 @@ operations:
     guarantees: [4, 6, 8, 9, 10, 11, 12, 13, 14, 15]
     errors:
       - "mgmt.not-ready.deadlock-not-yet-coached"
-      - "mgmt.undecided.deadlock-decider-not-set"
       - "mgmt.undecided.reserved-matter-executives-disagree"
       - "mgmt.undecided.deadlock-decider-party-to-matter"
       - "mgmt.undecided.no-consensus-after-direction"
@@ -208,7 +207,78 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 6: which matters are weighty enough, and a team that still cannot reach consensus after direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
+    open_note: "Contract open question 1 is settled (no weight test, P-28). A team that still cannot reach consensus after direction goes to The Board (contract guarantee 17; refer-matter-to-board); open question 6 keeps only a hiring decision still without consensus after The Board's direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
+
+  - id: "mgmt:operation/own-deadlock-handling/refer-matter-to-board"
+    purpose: "Record that a Management Team matter still without consensus after the CEO's or the CTO's direction is referred to The Board."
+    kind: command
+    when_to_use: >-
+      Use it when the CEO or the CTO has given direction on one of the Management Team's own matters and the team
+      still cannot reach consensus on it (contract guarantee 17; D-02, 10 December 2026).
+    when_not_to_use: >-
+      Never for a matter the CEO's or the CTO's answer settled, and never before coaching and the executive step.
+      Never for another team's matter: a team other than the Management Team never sends a matter to The Board
+      (The Board, E-0, 10 December 2026). Never with any content of the coaching.
+    inputs:
+      - fact: "The matter without consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "The outcome of the deadlock"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "The direction the CEO or the CTO gave."
+    outputs:
+      - fact: "The referral"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [8, 17]
+    errors:
+      - "mgmt.not-ready.deadlock-not-yet-coached"
+      - "mgmt.not-permitted.coaching-content-in-referral"
+    permission: "mgmt:permission/own-deadlock-handling/refer-matter-to-board"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "E-3 (10 December 2026) says referrals to The Board are recorded on the Management side but names no Management role; the caller is a candidate only. No context-map row names the receiving side of the referral (the board), so the output stays open."
+
+  - id: "mgmt:operation/own-deadlock-handling/record-board-answer"
+    purpose: "Record The Board's answer on a Management Team matter it was referred: binding on the team, or direction on a hiring decision."
+    kind: command
+    when_to_use: >-
+      Use it when The Board has answered a matter referred with refer-matter-to-board.
+    when_not_to_use: >-
+      Never record The Board's answer on a hiring decision as the team's decision to open a vacancy or its
+      selection: there it is direction, and the team must still reach consensus (C-32). It is not the team's
+      decision record.
+    inputs:
+      - fact: "The Board's answer"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "The outcome of the deadlock"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [6, 8, 17]
+    errors:
+      - "mgmt.undecided.no-consensus-after-direction"
+    permission: "mgmt:permission/own-deadlock-handling/record-board-answer"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: a hiring decision still without consensus after The Board's direction is not decided. The recording role is a candidate only (E-3 names none for the Management side)."
 
 events: []
 

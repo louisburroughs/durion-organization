@@ -41,6 +41,8 @@ Promises that feedback on the people-practice materials from teams and screeners
 2. A training gap, as the Business Support glossary defines it (open register bss2-040: a need for people-practice training, shown by feedback from teams or screeners on the materials, that the current in-house people-practice materials do not cover; stated by the people-practice trainer and naming no member), is stated by the people-practice trainer and is available to External training programme sourcing; no gap is measured against a member's assessed need (scenarios "A training gap is identified from the feedback" and "The people-practice trainer decides what the feedback shows").
 3. Feedback is available to the alignment of the materials with the published frameworks (scenario "Feedback comes before alignment of the materials with the frameworks").
 4. No feedback of the Technical Team's own members is collected here; feedback on a member's own development stays in the Technical Team (scenario "The Technical Team's own members' feedback is not collected here"; open register bss-038, bss2-042).
+5. Feedback is reviewed every quarter and at each scheduled review of the materials (scenario "Feedback is reviewed every quarter"; third open register, P-04).
+6. Each piece of feedback is kept 2 years, then deleted; grouped summaries are kept as long as the materials version they changed (scenario "Feedback is deleted after 2 years and its summary kept with the materials version"; third open register, P-04).
 
 ## Error behaviour
 
@@ -48,7 +50,7 @@ No error row. `bss.undecided.training-gap-not-defined` is retired from this cont
 
 ## Rules enforced
 
-No rule entry. Guarantee 1 follows the principle that Business Support holds nothing about an individual here.
+No rule entry. Guarantee 1 follows the principle that Business Support holds nothing about an individual here. Guarantees 5 and 6 carry The Board's policy answer P-04 (third open register, 10 December 2026; draft, written in the capability entry, no policy entry of its own yet).
 
 ## Related capabilities
 
@@ -68,6 +70,6 @@ Both edges already exist in the graph.
 
 ## Open questions
 
-1. *Decided 10 December 2026 (open register bss2-040):* a training gap is defined in the Business Support glossary (guarantee 2). How often feedback is reviewed is policy content and stays open (open register bss2-041).
+1. *Decided 10 December 2026 (open register bss2-040):* a training gap is defined in the Business Support glossary (guarantee 2). *Decided 10 December 2026 (third open register, P-04):* feedback is reviewed every quarter and at each scheduled review (guarantee 5).
 2. Whether the cross-domain contract for the row "people-practice training" is widened to carry Product Team feedback in. *Decided for the Technical Team (open register bss2-042):* one narrowed contract and one context-map row in both teams' maps.
-3. How long feedback is kept (policy content, open register bss2-041).
+3. *Decided 10 December 2026 (third open register, P-04):* how long feedback is kept (guarantee 6). Still open: no operation deletes feedback when its 2 years have passed, and whether Records management & retention's schedule lists the period is for `bss-data-management-security`.

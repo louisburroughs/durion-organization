@@ -202,10 +202,10 @@ operations:
         required: conditional
         note: "For a Business Support service. For a Technical Team service, the agreement comes through Packaging & dissemination (tech:subdomain/packaging-dissemination)."
       - fact: "The renewal term"
-        from: "open"
+        from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "An agreement renews on a fixed term (The Board, C-21); the term length is policy content, not set (Q-076)."
+        note: "An agreement renews on a fixed term (The Board, C-21): 12 months, renewing for another 12 months after the service performance review, in step with the annual budget (The Board, P-46, mgmt3-087, third open register)."
     outputs:
       - fact: "The service agreement in force"
         to: "bss:subdomain/service-catalog-service-levels"
@@ -220,7 +220,6 @@ operations:
     errors:
       - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
       - "mgmt.not-ready.service-standards-check-not-finished"
-      - "mgmt.undecided.service-agreement-renewal-term"
     permission: "mgmt:permission/service-agreement-management/record-service-agreement"
     callers:
       roles:
@@ -228,7 +227,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (Q-111, W-55; The Board, C-21, 10 December 2026); draft name. The term length is policy content (Q-076); the new code service-agreement-renewal-term is to be defined in errors.md. The event to the Technical Team is not written: one event id carries one counterpart here, and the Technical side's consumer is not named."
+    open_note: "Added by the second confirmation cycle (Q-111, W-55; The Board, C-21, 10 December 2026); draft name. The term is 12 months (P-46, third open register). service-agreement-made is consumed by Business Support's propose-service-level (bss3-046). The event to the Technical Team is not written: one event id carries one counterpart here, and the Technical side's consumer is not named."
 
   - id: "mgmt:operation/service-agreement-management/record-agreement-renewal"
     purpose: "Record that a service agreement in force has renewed at the end of its fixed term, unchanged or with changes both sides agreed."
@@ -245,10 +244,15 @@ operations:
         personal_data: false
         required: always
       - fact: "The renewal term"
-        from: "open"
+        from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "Policy content, not set (Q-076)."
+        note: "12 months, renewing for another 12 months, in step with the annual budget (The Board, P-46, mgmt3-087, third open register)."
+      - fact: "The service performance review for the term"
+        from: "mgmt:capability/service-performance-review"
+        personal_data: false
+        required: always
+        note: "The agreement renews after the service performance review (P-46). What follows if the review is not made by the end of the term is not recorded."
     outputs:
       - fact: "The renewed service agreement"
         to: "bss:subdomain/service-catalog-service-levels"
@@ -258,7 +262,6 @@ operations:
     guarantees: [4, 13]
     errors:
       - "mgmt.not-found.service-agreement-not-found"
-      - "mgmt.undecided.service-agreement-renewal-term"
     permission: "mgmt:permission/service-agreement-management/record-agreement-renewal"
     callers:
       roles:
@@ -266,7 +269,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-21, 10 December 2026); draft name. The term length is policy content (Q-076). No event: a renewal that changes nothing leaves the agreement in force as it was; a renewal with changes emits through record-agreed-change."
+    open_note: "Added by the second confirmation cycle (The Board, C-21, 10 December 2026); draft name. The term is 12 months, renewing after the service performance review (P-46, third open register). No event: a renewal that changes nothing leaves the agreement in force as it was; a renewal with changes emits through record-agreed-change."
 
   - id: "mgmt:operation/service-agreement-management/record-agreement-realignment"
     purpose: "Record the change to an existing service agreement that a changed service standard makes, at once."
