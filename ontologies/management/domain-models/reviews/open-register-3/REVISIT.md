@@ -29,3 +29,16 @@ A Product Team does not send disputes to The Board itself.
 ## 2. Role questions not yet answered
 
 R-41, R-43 and R-44 were answered when asked again. R-42 (pt3-082) and R-55 (tech3-078) depend on point 1 and wait for the revisit.
+
+## 3. The Board's answers on the revisit (10 December 2026)
+
+The role survey was finished and the drift revisited at once. The Board's answers (E-1 to E-3) replace the recorded escalation path. They are to be carried through in the apply.
+
+| No. | Question | The Board's answer |
+|---|---|---|
+| E-0 | The path | A team that cannot reach consensus goes to Business Support for mediation, then to the **Management Team for a decision**. The Board weighs in only when the **Management Team** cannot reach consensus. A team does not send disputes to The Board itself. |
+| E-1 | Which teams | **All teams but the Management Team**: every Product Team, the Durion Product Team, the Business Support Team and the Technical Team. The Management Team's own disagreements keep their path: Business Support coaching, then the CEO or the CTO, then The Board. (recommended) |
+| E-2 | Is the Management Team's decision binding | **Binding, except on a hiring decision**, where it is direction and the team must still reach consensus (keeps C-32's hiring exception). (recommended) |
+| E-3 | Who sends the matter to the Management Team | In each team the **Consensus facilitator** sends it and records the Management Team's decision. Referrals to The Board are recorded on the Management side. R-40 is reworded to this, and the held R-42 (pt3-082) and R-55 (tech3-078) settle the same way. (recommended) |
+
+**What the apply must change:** Product Team domain map open question 2 and the "Consensus decisions & escalation" wording in every team's domain map; the context-map rows from each team to Governance and The Board (both teams' maps); the escalation journeys, capabilities, contracts and tool designs that send a matter to The Board from a team (among them `tech:journey/unresolved-issue-escalation` and its `record-board-referral` and `record-board-answer` operations); the recorded decisions this supersedes (open register 1 tech-066 and pt-116; open register 2 pt2-039, Strategy & Governance 6 and 7, confirmation 6; C-32 as far as it concerns the board's answer binding a team); `.claude/teams.yaml` and CLAUDE.md where they describe team escalation.

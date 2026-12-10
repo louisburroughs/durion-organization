@@ -55,7 +55,7 @@ owner: Management Team
 | R-37 | pt3-077 | Who decides vendor renewals and exits; who approves the exit plan | Team purchasing coordinator renews on unchanged terms within budget and limit; renegotiation, exit and the exit plan by team consensus (recommended) |
 | R-38 | pt3-078 | Who supplies contract evidence for a chargeback | Account executive (recommended) |
 | R-39 | pt3-079 | What the catalog version history records as approver | "The team" with the decision record id where consensus is needed; the role id for ordinary entries; never a person's name; the Catalog steward records it (recommended) |
-| R-40 | pt3-080 | Who sends an unresolved matter to the board and records the answer | **The Consensus facilitator sends and records** (The Board's choice; not the recommended option) |
+| R-40 | pt3-080 | Who sends an unresolved matter to the board and records the answer | **The Consensus facilitator sends and records** (The Board's choice; not the recommended option). Reworded by the revisit (`REVISIT.md`, E-3): the matter goes to the Management Team, not the board |
 | R-45 | tech3-068 | Who warns adopters when a delivery tool is faulty | The supplying engineering role (pipeline, observability or API contract tooling) warns its adopters; the Innovation disseminator is removed from the stage (recommended) |
 | R-46 | tech3-069 | Roles of stages added without roles | The role that owns each stage's capability is accountable; the Off-boarding automation engineer contributes (recommended) |
 | R-48 | tech3-071 | A role for a Technical Team member giving feedback; stage 2 of the talent-practice review | No new role; the Talent pathway steward is accountable, the Capability assessor contributes, the Business Support trainer is removed (recommended) |
@@ -69,5 +69,5 @@ owner: Management Team
 | R-41 | pt3-081 | Who covers the role keeping TMLU originals when its holder is the member concerned | Corporate secretary; if one person holds both roles, the team names another member by consensus (recommended) |
 | R-43 | pt3-083 | Who confirms a product retirement is complete | Portfolio steward, on the Retirement coordinator's report (recommended) |
 | R-44 | pt3-084 | Who brings a rule's meaning to approval | Catalog steward brings and records it; the approval is the team's, by consensus or its set decision rights (recommended) |
-| R-42 | pt3-082 | Which Product Team roles call the new hiring and escalation operations | **Held** for the escalation revisit (`REVISIT.md` point 1) |
-| R-55 | tech3-078 | Which Technical Team role records the board referral and the board's answer | **Held** for the escalation revisit (`REVISIT.md` point 1) |
+| R-42 | pt3-082 | Which Product Team roles call the new hiring and escalation operations | Membership coordinator calls screening, training and the other hiring operations; the **Consensus facilitator** calls the hand-over to the Management Team (settled by the revisit, `REVISIT.md` E-3) |
+| R-55 | tech3-078 | Which Technical Team role records the board referral and the board's answer | The **Consensus facilitator** records the referral to the Management Team and its decision (settled by the revisit, `REVISIT.md` E-3) |
