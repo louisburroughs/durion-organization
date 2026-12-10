@@ -63,8 +63,8 @@ Promises Business Support's Intellectual property support that an assignment or 
 6. It promises nothing about the validity of an assignment in law, or about which listed signatory signs it (entry, open questions 1 and 8; no scenario).
 7. Approval ends at "approved"; the assignment is signed afterwards by a signatory on Governance's list, outside this capability ("Approval ends at approved and a listed signatory signs").
 8. A registration is approved here, on Legal's advice, and shown in the one IP record ("A registration is approved on Legal's advice"). A prepared registration application the approver declines does not go forward, the decline is recorded with its reason, and preparing it again stays with Intellectual property support; approval ends at "approved", and nothing is filed by it ("A declined registration goes back to be prepared again"; Q-107).
-10. Every decision on a prepared assignment or registration goes back to Intellectual property support on the two-way row, as one decision event; no separate report of the IP record is sent, the one record being read where it is kept ("The decision goes back to Intellectual property support"; Q-107; Legal 16).
 9. A filing waits for an executed assignment ("A filing waits for an executed assignment"), and a venture's hand-over waits for the assignment of IP from outside Durion ("A venture's hand-over waits for the assignment of IP from outside Durion").
+10. Every decision on a prepared assignment or registration goes back to Intellectual property support on the two-way row, as one decision event; no separate report of the IP record is sent, the one record being read where it is kept ("The decision goes back to Intellectual property support"; Q-107; Legal 16).
 
 ## Error behaviour
 
@@ -111,7 +111,7 @@ Edges in other journeys implied by Strategy & Governance 13, reported in the sur
 
 ## Open questions
 
-1. No context-map row carries the decision back to Intellectual property support: the row is one-way, "Into the Management Team". The decision is held here and no hand-over is written.
+1. *Settled* (Q-107, confirmed by The Board in the second confirmation cycle): the decision goes back on the two-way row "IP assignments and registrations for approval; the decision back" (Strategy & Governance 13) under the widened cross-domain contract. The two event ids are draft names, Governance's to give; Intellectual property support's consuming operations are `bss-legal`'s.
 2. Settled on 7 December 2026 (Strategy & Governance 13): signing sits with a listed signatory in Governance, after approval. Which signatory is open.
 3. Settled on 9 December 2026 (conflict 11): one IP record, no second register; Product portfolio management owns the IP and approves, Intellectual property support keeps the record (`bss:capability/ip-recording`). `mgmt.undecided.ip-record-holder` stays retired.
 4. Settled on 7 December 2026 (Strategy & Governance 13): registrations are approved here.
