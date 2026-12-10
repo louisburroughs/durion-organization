@@ -258,10 +258,24 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
+  - id: "mgmt:event/investment-case-management/investment-case-sent"
+    direction: consumes
+    fact: "The investment case for a product and its Product Team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/capital-allocation/propose-allocation"
+  - id: "mgmt:event/strategic-theme-setting/strategic-priorities-published"
+    direction: consumes
+    fact: "The strategic priorities"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/strategy-to-capital-planning-strategic-priorities"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "mgmt:operation/capital-allocation/propose-allocation"
 
 open_questions:
   - "Approval is Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). No event carries the allocation to Board reporting or the consensus back from Team Management: no context-map row or cross-domain contract exists yet."
   - "The outputs to New investor relations (funding needs), Existing investor relations (use of capital) and the books stay inside Finance & Investor Relations and may share a model; no operation or event is defined for them."
-  - "The strategic priorities and the investment cases are consumed as input facts; the investment-case link is owned by Product portfolio management and has no cross-domain contract yet."
+  - "The investment case (event investment-case-sent) and the strategic priorities (event strategic-priorities-published) are consumed by propose-allocation, on their inputs of the same name (second confirmation cycle, Q-050, 10 December 2026; the strategic-priorities consumer is this domain's choice under that item)."
   - "No operation changes, releases or transfers an envelope between planning rounds; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
   - "The journey Setting the people strategy and workforce plan takes in funding envelopes at stage 1, but no context-map row lets Human Resources read them."

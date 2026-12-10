@@ -4,19 +4,23 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: bss:journey/recruiting-partner-engagement, stage 3, and the capability contract only.
-# Kept visible: the approval below is of the RESULT of a vendor check, before the team
-# receives it. It is never an approval of the team's request, of the vendor or of a purchase.
+# Second confirmation cycle (10 December 2026; Q-100 option (a), C-27 A, C-28 A): the vendor
+# check left this capability. It is held in Security policy & risk by
+# bss:capability/vendor-security-requirements, which signs off the result. This design keeps
+# only the explanation of the published requirements and the checklist, help working out which
+# evidence to gather, and a read of the result signed off there. Nothing here produces,
+# approves or declines a result, and nothing approves the team's request, a vendor or a purchase.
 # The team's request is an input fact.
 
 id: "bss:tools/operations/vendor-security-requirements-guidance"
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 
 capability: "bss:capability/vendor-security-requirements-guidance"
 contract: "bss:catalog/contract/vendor-security-requirements-guidance"
 
-mode: "ai-led-human-approved"
+mode: "ai-autonomous"
 provider: "in-house"
 
 realization: buy
@@ -28,14 +32,18 @@ operations:
     kind: query
     when_to_use: >-
       Use it when a team asks which security requirements a vendor must meet, at selection,
-      renewal or after a change at the vendor. It states the published requirements as
-      published and changes nothing.
+      renewal or after a change at the vendor, or which evidence it should gather from the
+      vendor for the check. It states the published requirements as published and changes
+      nothing.
     when_not_to_use: >-
       It never states a draft as a requirement and never sets, changes or waives one. It is
-      not a statement that a vendor meets the requirements: use the check for that. It does
-      not explain privacy requirements, which are published in Privacy & data protection.
+      not a statement that a vendor meets the requirements: for whether a vendor meets the
+      requirements, the team asks for the check in Security policy & risk (Vendor security
+      requirements, which signs off the result; Legal 3; second confirmation cycle, Q-100).
+      It does not explain privacy requirements, which are published in Privacy & data
+      protection.
     inputs:
-      - fact: "Request for an explanation or a check"
+      - fact: "Request for an explanation"
         from: "open"
         personal_data: false
         required: always

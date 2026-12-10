@@ -41,7 +41,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
         required: open
-        note: "Open: no agreed message exists (contract open question 1)."
+        note: "The published frameworks arrive on `mgmt:event/role-and-pay-frameworks/frameworks-published-for-training`, emitted on each approved revision (second confirmation cycle, Q-051 (3)). Whether a separate notice before a change takes effect is wanted stays open (contract open question 1)."
     outputs:
       - fact: "Whether the materials' role and pay wording matches the current frameworks, and where it differs"
         to: "bss:role/people-practice-trainer"
@@ -181,8 +181,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "mgmt:event/role-and-pay-frameworks/frameworks-published-for-training"
+    direction: consumes
+    fact: "The role and pay frameworks, as published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "bss:operation/role-and-pay-framework-alignment/check-materials-alignment"
+
 open_questions:
-  - "No cross-domain contract carries the role and pay frameworks into Business Support or the referral of a suspected fault back; it is the Management Team's to write, so no event is defined here."
-  - "How People Enablement learns of a framework change is open (contract open question 1); the notice is an open input."
+  - "The role and pay frameworks arrive under `mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`, consumed on check-materials-alignment (second confirmation cycle, Q-051 (3)). The other People Enablement capabilities read the published frameworks as a standing input and consume no event. The referral of a suspected framework fault back to Talent acquisition still has no cross-domain contract, so no event is defined for it."
+  - "Whether a separate notice before a framework change takes effect is wanted is open (contract open question 1); the notice stays an open input."
   - "What happens to a vacancy open when a framework changes is undecided (contract open question 3)."
   - "Whether the capability is used at stage 3 of the journey at all is open (contract open question 2)."

@@ -172,6 +172,8 @@ operations:
     when_not_to_use: >-
       It changes nothing and never returns an outline that is not approved.
       What it returns is a proposal, not an agreed model or approved meaning.
+      An outline not yet reviewed returns nothing and has no error code
+      (The Board's answer C-08 B, 10 December 2026).
     inputs:
       - fact: "The new product idea"
         from: "pt:subdomain/new-product-ontology-proposals"
@@ -188,7 +190,7 @@ operations:
     preconditions: [1]
     guarantees: [2, 3]
     errors:
-      - "pt.not-ready.proposed-ontology-not-approved"
+      - "pt.declined.ontology-outline-not-approved"
     permission: "pt:permission/proposed-ontology-drafting/read-proposed-ontology"
     callers:
       roles:

@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134, confirmed by The Board on 10 December 2026)
 ---
 
 # Opportunity management
@@ -53,11 +54,11 @@ Settled by a recorded rule:
 - A prospect for whom Compliance returns a blocked trade-screening result: the result binds and the opportunity is closed. A pending match does not stop the opportunity moving to negotiation ([Customer screening referral](customer-screening-referral.md); steward survey, Go-to-Market 2).
 - A customer whose subscription cannot be activated after signature is still won: the order stays taken and not active, and Customer success & accounts is told (steward survey, Go-to-Market 3).
 - An expansion opportunity ends on signature and subscription change, or on failure; pursuing one that commits capacity needs the team's consensus (Go-to-Market 15).
+- A new-customer opportunity is won at signature: when the customer contract is signed (within the delegated limit through Contract signature routing, or above it by the Management Team) and recorded in the [customer contract register](customer-contract-register.md). Until the register holds the signed contract it is not closed as won (`pt.not-found.customer-contract-not-in-register`). Second open register, Q-134, confirmed by The Board on 10 December 2026.
 
 Not settled; each is an open question:
 
 - What makes a lead qualified, and what an AI agent may decide alone for a self-service opportunity.
-- What makes an opportunity won, beyond the decision that an active subscription is not needed for it.
 - A prospect who withdraws.
 
 ## Rules it depends on
@@ -81,7 +82,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What makes an opportunity "won": the journey *Winning a customer* ends with a signed contract, recorded and handed over; the graph description says only "won or lost". By decision a failed activation leaves the customer still won (steward survey, Go-to-Market 3), so an active subscription is not part of it; whether agreed terms or a signed contract is the point is not recorded.
+1. Settled (second open register, Q-134): a new-customer opportunity is won when the customer contract is signed and recorded in the customer contract register, not when terms are agreed; an active subscription is not part of it (Go-to-Market 3).
 2. The "set rules" within which AI qualifies leads and handles self-service opportunities are not recorded. Until they are, no scenario lets an AI agent qualify or close an opportunity alone.
 3. Whether a lead can reach Sales & customer contracts other than from Marketing (the journey's trigger names a referral and self-service sign-up as well).
 4. A lead names a prospect and often a contact person. No privacy requirement for sales is published to this subdomain: the only privacy row into the Product Team lands in Knowledge acquisition & practitioner research. What US federal and state law, and Canadian law, require for contacting prospects and keeping their details is not in the RAG (evidence needed; the states are not listed).

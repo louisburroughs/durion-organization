@@ -140,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time (Team Management 14, guarantee 10) now has a context-map row but no operation (confirm-apply, point 21 proposal)."
+    open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time is recorded by record-readiness-notice (The Board, C-16, 10 December 2026)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-method-and-tooling"
     purpose: "Record, against a declared change, the method and the tooling the Technical Team supplies for it."

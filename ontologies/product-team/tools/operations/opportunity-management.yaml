@@ -87,17 +87,22 @@ operations:
         personal_data: false
         required: conditional
         note: "When an expansion opportunity commits capacity (Go-to-Market 15)."
+      - fact: "That the customer contract is signed and recorded in the customer contract register"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: conditional
+        note: "To close a new-customer opportunity as won: won at signature (second open register, Q-134)."
     outputs:
       - fact: "The recorded outcome"
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 4, 5, 6]
+    guarantees: [2, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.opportunity-not-qualified"
       - "pt.not-ready.capacity-commitment-not-agreed"
       - "pt.not-found.opportunity-not-found"
-      - "pt.undecided.opportunity-won-not-defined"
+      - "pt.not-found.customer-contract-not-in-register"
       - "pt.withdrawn.prospect-withdrew"
       - "pt.not-permitted.opportunity-agrees-and-signs-nothing"
       - "pt.declined.prospect-blocked-by-screening"
@@ -108,7 +113,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled for expansions: won on signature and subscription change, consensus before committing capacity (Go-to-Market 15). Still open: what makes a new-customer opportunity won (contract open question 1), and what follows a prospect's withdrawal."
+    open_note: "Settled: an expansion is won on signature and subscription change, with consensus before committing capacity (Go-to-Market 15); a new customer is won when the signed contract is recorded in the register (Q-134). Still open: what follows a prospect's withdrawal."
 
   - id: "pt:operation/opportunity-management/request-contract-for-deal"
     purpose: "Ask for a contract for the deal and hand the deal facts to Contract support."

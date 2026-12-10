@@ -46,11 +46,16 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
+      - fact: "Whether the licence allows evaluation use without signing"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "To start a trial before the vendor and licence checks: the licence allows evaluation use without anyone signing for Durion, or licence clearance has been given (precondition 6; Q-118, C-10). Who judges a given licence is evidence (contract open question 1)."
       - fact: "The vendor and licence assessment"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
-        required: open
-        note: "Open: whether the trial waits for it; no context-map row (contract open question 1)."
+        required: conditional
+        note: "When the trial does not start early; an early trial follows precondition 6."
       - fact: "Data to work on"
         from: "open"
         personal_data: false

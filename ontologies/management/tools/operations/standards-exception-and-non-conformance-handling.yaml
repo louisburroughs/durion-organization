@@ -4,6 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054).
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-07).
 
 capability: "mgmt:capability/standards-exception-and-non-conformance-handling"
 contract: "mgmt:catalog/contract/standards-exception-and-non-conformance-handling"
@@ -150,7 +151,6 @@ operations:
     guarantees: [1, 2, 6, 8, 11, 12]
     errors:
       - "mgmt.not-ready.exception-advice-not-received"
-      - "mgmt.undecided.exception-risk-link-not-agreed"
       - "mgmt.undecided.exception-register-and-review"
     permission: "mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception"
     callers:
@@ -159,7 +159,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The risk goes to the enterprise risk register (Shared Operations 3), but no context-map row carries it yet. Conditions, an end date and a review at lapse are recorded for every exception (mgmt2-054); the maximum length and the review interval are policy content and stay open (contract open questions 3 and 4)."
+    open_note: "The risk goes to the enterprise risk register on the row Standards to Enterprise risk (Shared Operations 3; exception-risk-link-not-agreed retired, The Board C-07, 10 December 2026). Conditions, an end date and a review at lapse are recorded for every exception (mgmt2-054); the maximum length and the review interval are policy content and stay open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
     purpose: "Record the review of a granted exception at its lapse: ended, renewed, or turned into a change to the standard."
@@ -191,7 +191,6 @@ operations:
     guarantees: [11, 12, 13]
     errors:
       - "mgmt.not-found.standard-not-published"
-      - "mgmt.undecided.exception-risk-link-not-agreed"
       - "mgmt.undecided.exception-register-and-review"
     permission: "mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
     callers:
@@ -200,7 +199,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by open register 2, mgmt2-054. The review interval is policy content and open; no context-map row to Enterprise risk yet (contract open question 4). Whether a renewal needs the Technical Team's advice again is not recorded."
+    open_note: "Added by open register 2, mgmt2-054. The review interval is policy content and open; the outcome reaches Enterprise risk on the row Standards to Enterprise risk (Shared Operations 3). Whether a renewal needs the Technical Team's advice again is not recorded."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
     purpose: "Refuse a team's request for an exception, after the Technical Team's advice, and tell the team."
@@ -289,4 +288,4 @@ events:
 open_questions:
   - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
   - "The Technical Team's advice arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "No context-map row to Enterprise risk, so no event carries the accepted risk."
+  - "The row Standards to Enterprise risk exists (Shared Operations 3), but no cross-domain contract realizes it yet, so no event carries the accepted risk (second confirmation cycle, C-07, 10 December 2026)."

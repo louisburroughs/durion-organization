@@ -33,8 +33,8 @@ operations:
       once the Ontology methodologist has approved it.
     when_not_to_use: >-
       Never for a rule whose wording comes from neither the operating model nor a recorded
-      decision, and never to tag a rule Established. Do not draft a guideline's retirement here
-      while that is undecided.
+      decision, and never to tag a rule Established. A guideline's retirement is drafted here as
+      a change whose content is withdrawal, and goes the same route as any change.
     inputs:
       - fact: "The case for change"
         from: "tech:role/ontology-methodologist"
@@ -58,13 +58,12 @@ operations:
       - fact: "A drafted guideline change"
         to: "tech:role/ontology-methodologist"
         personal_data: false
-    preconditions: [2, 3, 6]
+    preconditions: [2, 3]
     guarantees: [2, 3, 4]
     errors:
       - "tech.not-ready.guideline-rule-source-not-cited"
       - "mgmt.not-ready.guideline-not-approved-in-standards"
       - "tech.declined.outside-guideline-drafting"
-      - "tech.undecided.guideline-retirement-drafting-not-defined"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/product-ontology-guideline-drafting/propose-guideline-change"
     callers:

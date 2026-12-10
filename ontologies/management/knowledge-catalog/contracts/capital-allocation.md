@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-022)
 ---
 
 # Capital allocation: capability contract
@@ -101,7 +102,8 @@ Edges to other capabilities of the journey *Setting the people strategy and work
 | Capital allocation | precedes | People strategy (`mgmt:capability/people-strategy`) | Order only: funding envelopes are taken in at stage 1 and the people strategy drafted at stage 3 (journey map). No context-map row makes it a requirement |
 | Capital allocation | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 4: the Management Team agrees the allocation by consensus (Finance & Investor Relations 2). Proposed; not yet in the graph |
 | Capital allocation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 4: the board approves through Board reporting (Finance & Investor Relations 2). Proposed; not yet in the graph |
-| Investment case management (`mgmt:capability/investment-case-management`) | requires | Capital allocation | The decision back on a funding request waits for Capital planning's part (Confirmation 9; investment case management contract, precondition 4). Proposed; not yet in the graph |
+
+No `requires` edge runs from Investment case management to Capital allocation: it would make a cycle with the `requires` edge above (Strategy & Governance 12), and the proposed row is withdrawn (second confirmation cycle, Q-022, 10 December 2026). The decision back on a funding request waits for Capital planning's part only between operations: `mgmt:operation/investment-case-management/record-funding-request-decision` consumes `mgmt:event/capital-allocation/funding-request-part-given`, carried by precondition 4 of the investment case management contract and `mgmt.not-ready.funding-request-capital-planning-part-missing`.
 
 ## Links
 

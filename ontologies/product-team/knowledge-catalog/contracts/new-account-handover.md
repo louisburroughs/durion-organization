@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134, confirmed by The Board on 10 December 2026)
 ---
 
 # New account handover: capability contract
@@ -40,7 +41,7 @@ Promises Customer success & accounts that a won customer reaches it as a new acc
 
 ## Preconditions
 
-1. A customer has been won (`pt:capability/opportunity-management`; scenario "A won customer and its agreed terms are passed to customer success"). What makes it won is Open.
+1. A customer has been won (`pt:capability/opportunity-management`; scenario "A won customer and its agreed terms are passed to customer success"): its contract is signed and recorded in the customer contract register (Opportunity management guarantee 7; second open register, Q-134).
 2. The customer's signed contract has a confirmed entry in the customer contract register (`pt:capability/customer-contract-register`, its guarantees on confirmed entries; same scenario; *Winning a customer*, stage 6 before stage 8).
 
 ## Guarantees
@@ -52,12 +53,11 @@ Promises Customer success & accounts that a won customer reaches it as a new acc
 
 ## Error behaviour
 
-`pt.not-ready.register-entry-not-confirmed`, `pt.not-found.customer-contract-not-in-register`, `pt.undecided.opportunity-won-not-defined` and `pt.undecided.self-service-terms-in-register` exist; the other codes are new with this contract.
+`pt.not-ready.register-entry-not-confirmed`, `pt.not-found.customer-contract-not-in-register` and `pt.undecided.self-service-terms-in-register` exist; the other codes are new with this contract. `pt.undecided.opportunity-won-not-defined` was removed: a customer is won when the signed contract is recorded in the register (second open register, Q-134), so the case is covered by `pt.not-found.customer-contract-not-in-register`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A handover is asked for and the customer has not been won | `pt.not-ready.customer-not-won` | Nothing is handed over | Closes the opportunity first |
-| It must be known what makes the customer won | `pt.undecided.opportunity-won-not-defined` | Nothing is assumed | Stops and raises the open question |
 | The register holds no entry for the customer's contract | `pt.not-found.customer-contract-not-in-register` | Nothing is handed over | Has the signed contract entered |
 | Only a proposed register entry exists | `pt.not-ready.register-entry-not-confirmed` | Nothing is handed over from a proposed entry | Has the Account executive confirm the entry |
 | The customer signed up by self-service and has no signed contract in the register | `pt.undecided.self-service-terms-in-register` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |

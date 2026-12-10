@@ -96,7 +96,6 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "pt.not-ready.product-p-l-not-available"
-      - "bss.undecided.disputed-figure-route"
       - "pt.undecided.p-l-reading-found-wrong-at-review"
     permission: "pt:permission/product-p-l-review/record-p-l-reading"
     callers:
@@ -110,7 +109,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the recorded reading fairly states the period's results and what drove them, as Business Support explained them."
     open: true
-    open_note: "Contract open questions 4 and 5: what a reading must contain, and what follows a reading found wrong at review. Settled (Financial Advisory 2; confirmation 16): the reading carries the cost allocation method the view states and its provisional label (contract guarantee 6), so bss.undecided.cost-allocation-method-not-defined is no longer raised here."
+    open_note: "Contract open questions 4 and 5: what a reading must contain, and what follows a reading found wrong at review. Settled (Financial Advisory 2; confirmation 16): the reading carries the cost allocation method the view states and its provisional label (contract guarantee 6), so bss.undecided.cost-allocation-method-not-defined is no longer raised here. A disputed figure is not an error here (Q-095, second confirmation cycle, 10 December 2026): it stays as reported and the dispute goes to Product economics & profit participation (Financial Advisory 9), so bss.undecided.disputed-figure-route is no longer raised."
 
   - id: "pt:operation/product-p-l-review/read-p-l-reading"
     purpose: "Read the team's reading of its product P&L for a period, for the team's decisions on what to do about its results."

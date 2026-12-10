@@ -26,6 +26,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 15 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24, C-30)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-137, Q-141)
 ---
 
 # Incident intake and reporting: capability contract
@@ -41,7 +43,7 @@ Promises SRE that customer reports pointing to a product incident reach it as re
 | Status of the incident | What SRE knows and has done, for customers to be told | Incident coordinator (graph edge "Status updates to support during a live incident"). Open: no context-map row carries it from SRE (open question 3) | Open | Open |
 | Which customers are affected | The customers an incident or a data loss affects | SRE, Customer data loss handling (`pt:journey/incident-customer-communication`, stage 2). Open: no context-map row (open question 3) | yes; held in SRE | to notify affected customers |
 | The Support specialist's approval of a notice | That a customer incident notice may go out as drafted | Support specialist | no | always, before a notice goes out |
-| The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
+| The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team), from Emergency communications coordination only ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md); The Board's answer C-24) | no | in a declared emergency |
 
 Not an input: the breach notification decision and any notice for customers. They reach the Product Team's customers through Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`) in Customer success & accounts, which delivers the approved notice only through the Customer success partner and Customer support (open register, pt-056); they are not given through this capability.
 
@@ -123,7 +125,7 @@ Not reported: an edge with Out-of-hours security response (`bss:capability/out-o
 1. Whether a customer's report of a suspected security incident goes to SRE first or straight to Security operations & incident response; no context-map row links Customer support with Security operations.
 2. What makes customer reports point to an incident, and how they are told apart from ordinary support requests.
 3. No context-map row carries the incident's status or the list of affected customers from SRE to Customer support, though the graph and the journey map show both.
-4. Support request handling and this capability both carry delivery of the approved emergency message; which one holds it.
+4. Settled (The Board's answer C-24, second confirmation cycle, 10 December 2026; open register 2, Q-141): this capability alone delivers the approved emergency message, from the one emitter `mgmt:event/emergency-communications-coordination/emergency-message-approved` (Emergency communications coordination, Brand & corporate communications); Support request handling no longer delivers it, and Corporate communications no longer emits it.
 5. Settled (open register, pt-056; steward survey, Data Management & Security 7): customers are told of a breach through Customer success & accounts, by Customer breach notice delivery, on a row from Privacy & data protection; nothing of it passes through this capability. Who tells individuals under a business customer's contract and the law that governs it stay open there (open register 2, pt2-020).
 6. What the Customer success partner does directly with affected accounts, and whether that is part of this capability.
 7. How a customer's report reaches SRE out of hours.

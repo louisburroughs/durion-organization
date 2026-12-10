@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-095)
 ---
 
 # Product P&L review
@@ -73,7 +75,7 @@ From the journeys that use the capability (candidates):
 
 - **The period is not closed, or Business Support has not yet reported and explained the product P&L for it.** No reading is made for that period.
 - **The team wants to read its books directly.** No context-map row carries the books from Accounting & financial reporting to a Product Team, and the Management Team's contract gives nothing on an unrecorded link (`mgmt.undecided.team-books-readers`). The reading rests on what Business Support reports and explains.
-- **The team disagrees with a figure.** The figure stays as reported; where a disputed figure goes is undecided on Business Support's side (`bss.undecided.disputed-figure-route`).
+- **The team disagrees with a figure.** Not an error of this capability (open register 2, Q-095, second confirmation cycle, 10 December 2026). The figure stays as reported; the team raises the dispute with Product economics & profit participation, which takes up a dispute of any figure of an explained P&L first (Financial Advisory 9, wide reading); a dispute about the rules goes on to Accounting & financial reporting, where a wrong figure in the books is corrected.
 - **The team asks how a shared cost reached its product.** Until a cost allocation method is agreed, the P&L view is built on an interim method it states and is labelled provisional (Financial Advisory 2); the reading carries the method and the label and never presents a provisional figure as final. The content of the agreed method is still open (Product Team domain map, open question 4).
 - **The review after the reading finds it wrong.** Not recorded what follows (open question 5).
 

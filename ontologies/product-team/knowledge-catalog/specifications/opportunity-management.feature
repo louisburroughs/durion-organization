@@ -5,10 +5,11 @@
 # sources: ontologies/product-team/domain-models/context-map.md (Marketing to Sales & customer contracts, leads;
 #          Business Support Team, contract drafts for deals), ontologies/product-team/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2, 3 and 15),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Not covered, because undecided: what makes a lead qualified; what an AI agent may decide alone for a
-# self-service opportunity; what makes an opportunity won; a prospect who withdraws.
+# self-service opportunity; a prospect who withdraws.
 # See Open questions in capabilities/opportunity-management.md.
 Feature: Opportunity management
 
@@ -53,3 +54,17 @@ Feature: Opportunity management
     And the team has not reached consensus to pursue it
     When it is to be worked further
     Then it is not worked further until the team has reached consensus
+
+  Scenario: A new-customer opportunity is won at signature
+    Given a qualified opportunity for a new customer
+    And the customer contract has been signed within the delegated limit or by the Management Team
+    When the signed contract is recorded in the customer contract register
+    Then the opportunity can be closed as won
+    And whether the subscription is active does not change that it is won
+
+  Scenario: Agreed terms alone do not make a new-customer opportunity won
+    Given a qualified opportunity for a new customer whose terms are agreed
+    And the register holds no entry for a signed customer contract
+    When the Account executive asks to close the opportunity as won
+    Then it is not closed as won
+    And the Account executive is told the contract is not in the register

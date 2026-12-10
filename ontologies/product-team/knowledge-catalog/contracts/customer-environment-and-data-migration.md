@@ -11,9 +11,7 @@ sources:
   - pt:catalog/capability/customer-environment-and-data-migration
   - pt:catalog/specification/customer-environment-and-data-migration
   - pt:catalog/contract/production-infrastructure-operation
-  - pt:catalog/contract/outside-service-contracting
   - bss:catalog/contract/contract-ending-and-transfer-support
-  - mgmt:catalog/contract/supplier-risk-and-exit-planning
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 8 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-063)
 ---
 
 # Customer environment and data migration: capability contract
@@ -93,13 +93,13 @@ It promises nothing about how long a migration takes, what happens to a failed o
 
 ## Related capabilities
 
-Edges within `pt:journey/team-vendor-exit` only. All three are in the graph and rest on the old stage order alone; since stage 4 uses Vendor data recovery instead of this capability (pt2-051) and stage 5 uses Team risk reporting, none has a basis left. Whether each is kept, removed or redrawn is for The Board (open register 2, confirmation 8); `pt-product-development`'s proposal is in `ontologies/management/domain-models/reviews/open-register-2/confirm-apply/pt-product-development.md`.
+The three edges that tied this capability to `pt:journey/team-vendor-exit` rested on the old stage order alone (stage 4 now uses Vendor data recovery, pt2-051; stage 5 uses Team risk reporting). Second confirmation cycle, 10 December 2026: `outside-service-contracting` `precedes` this capability is redrawn as `outside-service-contracting` `precedes` `pt:capability/vendor-data-recovery` (Q-063, option A, consent confirmed by The Board); this capability `precedes` `mgmt:capability/supplier-risk-and-exit-planning` is removed with no redraw (Q-059; The Board, C-26 item 2). One edge is left, held:
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/outside-service-contracting` | precedes | `pt:capability/customer-environment-and-data-migration` | Stage 3 before stage 4. Mere order |
-| `pt:capability/customer-environment-and-data-migration` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both in stage 4; no source shows either using the other's output |
-| `pt:capability/customer-environment-and-data-migration` | precedes | `mgmt:capability/supplier-risk-and-exit-planning` | Stage 4 before stage 5. Mere order |
+| `pt:capability/customer-environment-and-data-migration` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both in stage 4 of the old order; no source shows either using the other's output. Held: its redraw as `vendor-data-recovery` `requires` `contract-ending-and-transfer-support` waits for `bss-legal`'s agreement (Q-064; The Board, C-26 item 3) |
+
+In the graph, `pt:capability/customer-integration-building` also `requires` this capability (the environment the integrations run in; output 3).
 
 ## Links
 

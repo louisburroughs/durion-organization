@@ -230,8 +230,17 @@ operations:
     open: true
     open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role has no agreed id (open register item mgmt-114, a role question, parked): the Financial controller is shown as a candidate caller because the Treasurer schedules and approves and the Payables specialist pays. Whether the mandate needs two authorizations is Governance's to record; until the mandate in Governance's list says, the release stops on mgmt.undecided.signing-authority-not-defined (mgmt.undecided.cash-movement-authority-not-defined retired, open register 2 Confirmation 16)."
 
+events:
+  - id: "mgmt:event/signing-authority-register/signing-authority-changed"
+    direction: consumes
+    fact: "That the signing authority or the bank mandate has changed"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/treasury-controls-administration/propose-control-change"
+
 open_questions:
-  - "No event is defined: this capability receives the signing authority from Governance (the emitting side of the cross-domain contract) and passes its outputs inside Finance & Investor Relations or to an external party."
+  - "Governance's change of the signing authority or the bank mandate is consumed by propose-control-change, on its input \"That the authority has changed\" (second confirmation cycle, Q-050, 10 December 2026), not by capital-allocation. The other outputs stay inside Finance & Investor Relations or go to an external party, so no other event is defined."
   - "The release of an approved payment run sits here, by a role separate from scheduling and paying (Finance & Investor Relations 4), the release is the operation issue-payment-run-release (open register item mgmt-040), whose permission is added with scripts/generate_tools.py, and the code for a releaser who scheduled or pays the run is mgmt.not-permitted.release-by-scheduler-or-payer. Whether the mandate needs two authorizations is Governance's to record."
   - "No operation serves Compliance: no context-map row links it to Capital planning for these controls. A payroll's funding is released through the same release operation as any approved run (Human Resources 14)."
   - "The personal-data flags follow the cross-domain contract (the authority names people); Data Management & Security has not reviewed them."

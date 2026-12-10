@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-049)
 ---
 
 # On-call and operating procedures: capability contract
@@ -90,12 +91,10 @@ Edges within `pt:journey/product-transfer` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/on-call-and-operating-procedures` | parallel_with | `pt:capability/production-infrastructure-operation` | Both in stage 3, "Transfer of operation and access"; no source shows either using the other's output |
-| `pt:capability/product-handover` | precedes | `pt:capability/on-call-and-operating-procedures` | Stages 1 and 2 before stage 3. Precondition 3 is the Management Team's decision, which Product handover does not produce, so not `requires` |
+| `pt:capability/product-handover` | requires | `pt:capability/on-call-and-operating-procedures` | Approved runbooks and receiving members on call, before a transfer's handover is confirmed (Product Evolution 14; `product-handover` precondition 3). Holds for a transfer's handover (stage 7 of `pt:journey/product-transfer`) only; it is not widened to the cover handover (`pt:journey/product-cover-handover`), which is for `pt-product-evolution` to say (open register 2, second confirmation cycle, Q-049) |
 | `pt:capability/on-call-and-operating-procedures` | precedes | `pt:capability/customer-contract-register` | Stage 3 before stage 4. Mere order |
 | `pt:capability/on-call-and-operating-procedures` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4. Mere order |
 | `pt:capability/on-call-and-operating-procedures` | precedes | `bss:capability/contract-ending-and-transfer-support` | Stage 3 before stage 4. Mere order |
-
-Not reported: `pt:capability/product-handover` (stage 7, confirmation) `requires` this capability. The handover contract names running procedures as an input needed "always" from the Site reliability engineer, but not among its preconditions; whether the handover can be confirmed without approved runbooks is open (open question 1).
 
 ## Links
 
@@ -109,7 +108,7 @@ Not reported: `pt:capability/product-handover` (stage 7, confirmation) `requires
 
 Question 2 is for the steward; the rest are parked.
 
-1. **Who answers for the product out of hours during a transfer.** *Settled* (Product Evolution 14 and 15; open register 2, confirmation 16): both teams hold on-call duty for an overlap, and the handover requires receiving members on call with production access and approved runbooks (guarantee 6). `pt.undecided.on-call-cover-during-product-transfer` is retired. When the overlap ends is not stated; a `requires` edge from Product handover to this capability is listed for the steward.
+1. **Who answers for the product out of hours during a transfer.** *Settled* (Product Evolution 14 and 15; open register 2, confirmation 16): both teams hold on-call duty for an overlap, and the handover requires receiving members on call with production access and approved runbooks (guarantee 6). `pt.undecided.on-call-cover-during-product-transfer` is retired. When the overlap ends is not stated.
 2. **What happens when no member agrees to take on on-call duty**, and whether the arrangement is a collective decision of the team (by consensus) or an agreement among the members concerned. Would change precondition 1 and scenarios 1 and 2.
 3. **The terms of on-call:** hours covered, how quickly a member answers, rotation, and how duty is compensated or balanced (gap on stage 1 of `pt:journey/on-call-arrangement`). No legal point is stated; no source is in the RAG.
 4. **Hand-overs with no context-map row:** the record of who has taken on on-call duty from SRE to Responsibilities & TMLUs; the approved runbooks from SRE to Product succession & continuity; the transfer decision to SRE.

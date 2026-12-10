@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134, confirmed by The Board on 10 December 2026)
 ---
 
 # Opportunity management: capability contract
@@ -35,13 +36,14 @@ Promises the Product Team that every lead handed to sales is either qualified or
 | A blocked trade-screening result | That Compliance has blocked the prospect | Sales & customer contracts (Customer screening referral) | no | when one is returned |
 | The team's consensus to pursue an expansion that commits capacity | That the team agreed to pursue it | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when an expansion opportunity commits capacity (steward survey, Go-to-Market 15) |
 | That the contract is signed and the subscription changed | The end of an expansion opportunity | Contract signature routing; Subscription order handling (same domain) | no | to close an expansion opportunity as won |
+| That the customer contract is signed and recorded in the customer contract register | The end of a new-customer opportunity: signed within the delegated limit through Contract signature routing, or above it by the Management Team, and entered in the register | Customer contract register (same domain) | no | to close a new-customer opportunity as won (second open register, Q-134) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The qualified opportunity | That a lead is being worked as a sales opportunity | Sales & customer contracts (held there) | yes, as the lead |
-| The recorded outcome | Won or lost. Open: what "won" means (entry, open question 1) | Sales & customer contracts (held there) | no |
+| The recorded outcome | Won or lost. Won means the customer contract is signed and recorded in the register (guarantees 6 and 7) | Sales & customer contracts (held there) | no |
 | The contract request and the deal facts | As the cross-domain contract's "Required" row states them | Contract support (Business Support Team; context-map row "contract drafts for deals") | Open, as the deal facts |
 
 ## Preconditions
@@ -57,10 +59,11 @@ Promises the Product Team that every lead handed to sales is either qualified or
 4. It agrees no commercial terms and signs nothing: an opportunity, whatever its outcome, binds nobody ("An opportunity binds nobody"; Business Support policy, points 1 to 3).
 5. An opportunity whose prospect has a blocked trade-screening result is closed, and is not worked further; a pending match does not stop it ("A blocked screening result closes the opportunity"; steward survey, Go-to-Market 2).
 6. An expansion opportunity ends when the contract is signed and the subscription changed, or when it fails; one that commits capacity is pursued only once the team has reached consensus to pursue it ("An expansion opportunity ends on signature and change"; "An expansion that commits capacity needs the team's consensus"; Go-to-Market 15).
+7. A new-customer opportunity is recorded as won only when the customer contract is signed (within the delegated limit through Contract signature routing, or above it by the Management Team) and recorded in the customer contract register; agreed terms alone do not make it won, and an active subscription is not needed for it ("A new-customer opportunity is won at signature"; second open register, Q-134; Go-to-Market 3).
 
 ## Error behaviour
 
-All codes below with the prefix `pt` are new with this contract. `pt.declined.prospect-blocked-by-screening` and `pt.not-ready.capacity-commitment-not-agreed` are new with the steward-survey decisions and are defined in `errors.md`.
+All codes below with the prefix `pt` are new with this contract, except `pt.not-found.customer-contract-not-in-register`, which exists (Customer contract register) and replaces `pt.undecided.opportunity-won-not-defined` here (second open register, Q-134). `pt.declined.prospect-blocked-by-screening` and `pt.not-ready.capacity-commitment-not-agreed` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -71,7 +74,7 @@ All codes below with the prefix `pt` are new with this contract. `pt.declined.pr
 | An opportunity is looked for and none is recorded | `pt.not-found.opportunity-not-found` | Nothing is returned | Checks whether the lead was handed over and qualified |
 | Opportunity management is asked to agree terms with the customer, or to treat a won opportunity as a signed contract | `pt.not-permitted.opportunity-agrees-and-signs-nothing` | Nobody is bound (guarantee 4) | Takes the terms to Customer terms negotiation and the final contract to Contract signature routing |
 | A lead is to be qualified, or a self-service opportunity closed, by an AI agent alone, and no rule says within what limits | `pt.undecided.opportunity-qualification-rules` | Nothing is qualified or closed without the Account executive | Stops and raises the open question (entry, open question 2) |
-| An opportunity is to be recorded as won and no rule says what makes it won | `pt.undecided.opportunity-won-not-defined` | The outcome recorded is the Account executive's statement only | Stops and raises the open question (entry, open question 1) |
+| A new-customer opportunity is to be recorded as won and the register holds no entry for the signed customer contract | `pt.not-found.customer-contract-not-in-register` | It is not recorded as won (guarantee 7) | Has the signed contract entered in the register (Customer contract register), then closes it as won |
 | It must be known what may be kept about a prospect or its contact person, or how a prospect may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 | The prospect withdraws | `pt.withdrawn.prospect-withdrew` | Open: whether the opportunity is then lost | Open |
 | The deal facts are not given clearly enough for a draft | `bss.not-ready.contract-deal-facts-not-given` (Business Support Team; existing) | Nothing is drafted | Gives the deal facts, then asks again |
@@ -81,6 +84,7 @@ All codes below with the prefix `pt` are new with this contract. `pt.declined.pr
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: guarantee 4 and the not-permitted error.
 - Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule.
 - Steward survey, Go-to-Market 2 (Product Team decisions): guarantee 5. Not yet a catalog rule.
+- Second open register, Q-134 (round-2 consent, confirmed by The Board on 10 December 2026): guarantee 7. Not yet a catalog rule.
 
 ## Related capabilities
 
@@ -102,7 +106,7 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`.
 
 ## Open questions
 
-1. What "won" means (entry, open question 1). Guarantee 2 records the word only.
+1. Settled (second open register, Q-134): a new-customer opportunity is won when the customer contract is signed and recorded in the register (guarantee 7).
 2. The rules for AI qualification and self-service opportunities (entry, open question 2). The secondary mode (AI-autonomous) has no scenario.
 3. The contract request reaches Business Support twice in the journey's stage 1: through Service request intake and as the "Required" row of the drafting link. Whether a contract request goes through Service request intake or straight to Contract support is not stated.
 4. No row carries the won opportunity to the contract register or the lost one anywhere; both sit in Sales & customer contracts, which needs none.

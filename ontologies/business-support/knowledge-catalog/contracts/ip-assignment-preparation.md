@@ -23,7 +23,7 @@ Promises Product portfolio management (Management Team) that an IP assignment re
 | The IP clauses that decide ownership | The clauses of the contracts concerned | Contract support, Contract counsel (context map, section 1, "IP clauses") | no | when a contract decides who owns what |
 | The record of the assets concerned | Which recorded IP assets the assignment must cover | Intellectual property support (`bss:capability/ip-recording`). Open: where the record is kept (entry, open question 5) | no | always |
 | The outside service's drafted assignment | The assignment as drafted, in the service's own terms | External party: the third-party expert service | yes, where the other party is a person | always |
-| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management. Open: no row carries it back (entry, open question 4) | no | when an assignment is to be prepared again |
+| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management, on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md`; Management `context-map.md`; Strategy & Governance 13; second confirmation cycle, Q-107). Open: the Management event that carries the decision is Governance's to name | no | when an assignment is to be prepared again |
 
 ## Outputs
 
@@ -62,7 +62,6 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | A licence of Durion's IP to others is asked for | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is prepared (guarantee 5) | None here: out of scope for now |
 | The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 8) |
 | The record of the assets concerned is needed and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Settled by conflict 11 (the one record is kept in Intellectual property support, `bss:capability/ip-recording`); the code is to be retired by the Management Team | Reads the one record (entry, open question 5, closed) |
-| The Management Team's decision is to come back and no agreed message carries it | `bss.undecided.ip-assignment-decision-return-message` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
 | The need for an assignment comes from another domain and no agreed message carries it | `bss.undecided.ip-assignment-need-message` (*new*) | Open | Stops and raises the open question (open question 2) |
 | The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 
@@ -97,7 +96,7 @@ No edge is reported to `bss:capability/contract-ending-and-transfer-support`: th
 
 1. Whether the third-party expert service is the context map's "External law firms" party (entry, open question 1).
 2. No context-map row carries the need for an assignment from Product portfolio management (or from any other domain) to Intellectual property support; the row "IP assignments for approval" runs one way, out.
-3. No row carries the decision back (entry, open question 4), so precondition 4 has no agreed message behind it.
+3. *Closed (second confirmation cycle, 10 December 2026, Q-107):* the decision comes back on the two-way row "IP assignments and registrations for approval; the decision back", and the cross-domain contract is widened to carry it; `bss.undecided.ip-assignment-decision-return-message` is retired with no replacement. Still open: the event Governance's `ip-ownership-and-assignment-approval` emits for the decision is not named (Governance's to name).
 4. Whether preparation waits for a recorded decision to sell, and whether it comes before or after the transaction contracts (entry, open questions 2 and 3).
 5. Personal data where the other party is a person: which subdomain holds it and what may go to the outside service (entry, open question 7).
 6. What the IP recorder's approval covers (entry, open question 9); guarantee 2 says only that it comes first.

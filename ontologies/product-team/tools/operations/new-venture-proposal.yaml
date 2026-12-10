@@ -182,9 +182,16 @@ events:
     cross_domain_contract: "pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals"
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "pt:operation/new-venture-proposal/hand-over-venture-proposal"
+  - id: "mgmt:event/new-venture-authorization/venture-decision-returned"
+    direction: consumes
+    fact: "The venture decision"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/new-venture-proposal/record-venture-decision"
 
 open_questions:
   - "No command carries an approval block: the mode is AI-assisted and the decision to propose is the team's consensus, which no single role approves."
-  - "The venture decision is named as an input fact; its event belongs to the Management Team's side of the cross-domain contract."
+  - "The venture decision is consumed from the Management Team's event (open register 2, Q-052, second confirmation cycle, 10 December 2026); the event belongs to the Management Team's side of the cross-domain contract."
   - "No operation withdraws or resubmits a proposal: no rule covers either (contract open question 4)."
   - "No operation serves a proposal from the Technical Team or the Management Team, which the journey's trigger also names (contract open question 1)."

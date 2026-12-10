@@ -61,7 +61,9 @@ An **agreed message** between two domains of one team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| No outline has been approved by the Venture proposer | `pt.not-ready.proposed-ontology-not-approved` | Waits; a draft outline is not the proposed ontology |
+| The Venture proposer reviewed the outline and did not approve it | `pt.declined.ontology-outline-not-approved` | Does not start from it; a declined outline is not the proposed ontology and supports no proposal |
+
+An outline not yet reviewed has no code: nothing is made available until the Venture proposer approves it (`pt:catalog/contract/proposed-ontology-drafting`, guarantee 2). `pt.not-ready.proposed-ontology-not-approved` was replaced by The Board's answer C-08 B (second confirmation cycle, 10 December 2026).
 
 ## Links
 

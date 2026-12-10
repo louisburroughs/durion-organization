@@ -132,7 +132,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "When an assignment is prepared again. Open: no row carries the decision back."
+        note: "When an assignment is prepared again. The decision comes back on the two-way row 'IP assignments and registrations for approval; the decision back' (second confirmation cycle, Q-107). Open: the Management event that carries it is Governance's to name."
     outputs:
       - fact: "The proposed prepared IP assignment, awaiting the IP recorder's approval"
         to: "bss:role/ip-recorder"
@@ -141,7 +141,6 @@ operations:
     guarantees: [2, 4]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
-      - "bss.undecided.ip-assignment-decision-return-message"
     permission: "bss:permission/ip-assignment-preparation/propose-prepared-ip-assignment"
     callers:
       roles:
@@ -241,6 +240,6 @@ events:
 
 open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "No context-map row carries the need for an assignment in or the Management Team's decision back (contract open questions 2 and 3); both are input facts here with no agreed message."
+  - "No context-map row carries the need for an assignment in (contract open question 2). The decision back travels the two-way row 'IP assignments and registrations for approval; the decision back' and the widened cross-domain contract (second confirmation cycle, Q-107; bss.undecided.ip-assignment-decision-return-message retired); no consumes entry is written until Governance names the event its ip-ownership-and-assignment-approval emits for the decision."
   - "What happens when the service cannot deliver, the draft is not accepted or the need falls away is open; no decline or withdraw operation is designed."
   - "Facts are marked personal data because the other party may be a person; to be reviewed by Data Management & Security."

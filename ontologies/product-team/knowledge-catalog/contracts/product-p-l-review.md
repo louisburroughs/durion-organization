@@ -25,6 +25,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-095)
 ---
 
 # Product P&L review: capability contract
@@ -64,7 +66,9 @@ The team books themselves are not an input: no context-map row carries them from
 6. The reading carries the cost allocation method the P&L view states and, while that method is the interim one, the view's "provisional" label; it never presents a provisional figure as final or as comparable like with like with another product (Financial Advisory 2).
 7. The reading reaches Product roadmap & improvement only as the agreed message "The team's P&L", from Team budget & P&L (Product Evolution 19).
 
-It promises nothing about what a reading contains, about the content of the agreed cost allocation method, or about a disputed figure (open questions 4 and 7).
+It promises nothing about what a reading contains or about the content of the agreed cost allocation method (open questions 4 and 7).
+
+A dispute of a figure is not an error of this capability (open register 2, Q-095, the wide reading of Financial Advisory 9, confirmed by The Board on 10 December 2026). The figure stays as reported (guarantee 4); the team raises the dispute, through Service request intake, with Product economics & profit participation, which takes up a dispute of any figure of an explained P&L first (`bss:catalog/contract/product-results-explanation`, guarantee 9); a dispute about the rules goes on to Accounting & financial reporting, and where the books are wrong the figure is corrected there. It travels on the row "Team budget & P&L | Dispute of a figure in an explained P&L" (Business Support table; widened from "a figure that feeds pay" under Q-095, to be drawn by the cartographer).
 
 ## Error behaviour
 
@@ -75,10 +79,9 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A reading is asked for a period that is not closed, or whose P&L Business Support has not explained (precondition 1) | `pt.not-ready.product-p-l-not-available` (*new*) | No reading is made for that period (guarantee 3) | Wait for the period close and Business Support's explanation |
 | A reading is looked for and none has been made for the period | `pt.not-found.p-l-reading-not-found` (*new*) | Nothing is returned as a reading | Have the P&L reviewed once it is available |
 | The team's books are to be read directly from Accounting & financial reporting | `mgmt.undecided.team-books-readers` (existing, Management Team) | Nothing is given on an unrecorded link; the reading rests on what Business Support explained | Stop and raise the open question (open question 2) |
-| The team disputes a figure in its product P&L | `bss.undecided.disputed-figure-route` (existing, Business Support) | The figure stays as reported (guarantee 4) | Stop and raise the open question |
 | The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
 
-No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; to be retired), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code stays Business Support's, where `profit-participation-calculation` still raises it).
+No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; to be retired), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code stays Business Support's, where `profit-participation-calculation` still raises it). Also no longer raised here (second confirmation cycle, 10 December 2026, Q-095): `bss.undecided.disputed-figure-route`, retired; a disputed figure takes the route stated under Guarantees.
 
 ## Rules enforced
 

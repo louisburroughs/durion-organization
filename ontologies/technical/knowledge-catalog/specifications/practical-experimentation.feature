@@ -14,11 +14,12 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The second scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a
-# recorded decision.
-# Not covered, because undecided: trial licences and whether a trial waits for licence clearance; which
-# data may enter the sandbox; where experiment records are kept and for how long; how this capability and
-# Agent framework evaluation divide a framework trial; how findings reach Build-or-buy evaluation; a reply
-# to an origin team. See Open questions in capabilities/practical-experimentation.md.
+# recorded decision. The sixth and seventh scenarios rest on AI & Agent Engineering 9, extended to every
+# technology trial (Q-118; The Board, C-10, 10 December 2026).
+# Not covered, because undecided: who judges that a given licence allows evaluation use (evidence); which
+# data may enter the sandbox; where experiment records are kept and for how long; how findings reach
+# Build-or-buy evaluation and Automation & agent tooling; a reply to an origin team. See Open questions in
+# capabilities/practical-experimentation.md.
 Feature: Practical experimentation
 
   Scenario: An experiment runs in a tools-development sandbox and nothing of it runs in production
@@ -49,3 +50,16 @@ Feature: Practical experimentation
     Given a learning member's plan includes joining an experiment
     When the Technology researcher running the experiment has not agreed to host the member
     Then the member does not join the experiment
+
+  Scenario: A trial starts before the full checks only where the licence allows evaluation use without signing
+    Given a technology has been chosen for a trial and its vendor and licence checks are not done
+    And the technology's own licence allows evaluation use without anyone signing for Durion
+    When a sandbox trial is asked for
+    Then the trial may start in a tools-development sandbox
+    And no customer data is used in it
+
+  Scenario: A trial waits for licence clearance where the licence needs someone to sign for Durion
+    Given a technology's licence does not allow evaluation use without someone signing for Durion
+    And licence clearance has not been given
+    When a sandbox trial is asked for
+    Then no trial starts

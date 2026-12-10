@@ -37,7 +37,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: no limit has a value, and no cross-domain contract realizes the row from Governance (contract open questions 2 and 5)."
+        note: "Arrives as the consumed event mgmt:event/delegated-limit-setting/limits-set, on mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits (second confirmation cycle, Q-051 (4), 10 December 2026). Open: no limit has a value (contract open question 5)."
       - fact: "Explanatory wording"
         from: "open"
         personal_data: false
@@ -63,7 +63,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3, 5 and 6: the limits' values, the message from Governance, the check of explanatory wording and whether publication passes through an approved catalog change are not decided."
+    open_note: "Contract open questions 3, 5 and 6: the limits' values, the check of explanatory wording and whether publication passes through an approved catalog change are not decided. The message from Governance is settled (limits-set, Q-051 (4))."
 
   - id: "bss:operation/delegated-limits-publication/read-published-limits"
     purpose: "Read the limits as they stand in the service catalog."
@@ -107,6 +107,13 @@ operations:
     open_note: "Contract open questions 1 and 4: the row to Contract support exists (open register bss-016); no context-map row carries the published limits to Product Team subdomains other than Purchasing & outside services, so roles of those subdomains are not listed as callers, and which route a team relies on when the Management Team also tells it a limit directly is not decided."
 
 events:
+  - id: "mgmt:event/delegated-limit-setting/limits-set"
+    direction: consumes
+    fact: "The delegated limits in force, as set"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/delegated-limits-publication/publish-limits"
   - id: "bss:event/delegated-limits-publication/published-limits"
     direction: emits
     fact: "The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog"
@@ -118,7 +125,7 @@ events:
 open_questions:
   - "No limit has a value; nothing can be published or checked until the Management Team sets one."
   - "No event carries the published limits to Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them. Contract support reads the limit by query (read-published-limits) on its existing row (open register bss-016); Sales & customer contracts calls Signature routing (Service Management 7)."
-  - "Point 23 (open register 2): the event published-limits has no consumer. Its Product Team receiver, pt:tools/operations/product-purchasing (pt-finance), takes the published outside-buying limit as an input fact of check-purchase-fit and declares no consumes; the consumes row is that file's to add."
-  - "The limit as set is named as an input fact, not a consumed event: the row from Governance has no cross-domain contract."
+  - "Point 23 (open register 2): closed. pt:tools/operations/product-purchasing (pt-finance) now consumes the event published-limits on check-purchase-fit."
+  - "Settled (second confirmation cycle, Q-051 (4), 10 December 2026): the limit as set arrives as the consumed event mgmt:event/delegated-limit-setting/limits-set on mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits, received by publish-limits. Its values stay open."
   - "The check of explanatory wording the graph names has no operation; who checks is not recorded (contract open question 3)."
   - "No operation announces a changed limit: no capability covers announcing catalog changes."

@@ -39,7 +39,7 @@ Candidate screening support (Business Support Team, People Enablement) owns the 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Screening request | That the team has an open role and asks for screening | no | To start; no request, no screening |
+| Screening request | That the team has an open role and asks for screening | no | To start; no request, no screening. The team's own event `pt:event/member-selection-and-hiring/screening-requested`, from `request-screening` (second confirmation cycle, Q-112) |
 | Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2); how they travel is open (capability entry, open question 2) |
 | End of the hiring | That the hiring has ended, so non-hire records fall under the retention schedule | no | *Proposed:* the disposal specification's "a Product Team's hiring has ended" needs it; no source says how it is told |
 | Notice of the hand-over | That the team has handed its selected person over; it carries no applicant record and triggers the transfer of the selected person's record from Candidate screening support to Human Resources | no | When the team hands over (decided 7 December 2026, Product Team steward survey Management 3) |
