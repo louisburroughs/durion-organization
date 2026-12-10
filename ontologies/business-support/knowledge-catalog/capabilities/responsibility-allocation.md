@@ -14,6 +14,7 @@ sources:
   - bss:catalog/contract/member-departure-handover
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Responsibility allocation
@@ -32,7 +33,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
 - **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "Matching of allocated responsibilities to the team's planned work".
-- **In `bss:journey/new-member-onboarding`, stage 3:** Business Support TMLU record keeper and Business Support work coordinator.
+- **In `bss:journey/new-member-onboarding`, stage 4:** Business Support TMLU record keeper and Business Support work coordinator.
 
 The member who takes a responsibility and the rest of the team are Business Support Team members; no role in the graph stands for "a member", so none is named.
 
@@ -44,7 +45,7 @@ Candidate, from the graph: mode **human-only**, with an **AI-assisted** secondar
 
 One of, from the journeys that use it:
 
-- A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output), or a member has arrived by transfer (`tech:journey/transfer-to-business-support`; steward survey, Team Management 5).
+- A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 4, after the identification of needs at stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output), or a member has arrived by transfer (`tech:journey/transfer-to-business-support`; steward survey, Team Management 5).
 - A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team (`bss:journey/responsibility-reallocation`, stages 1 and 2; `bss:journey/new-service-introduction`, stage 6).
 - A member leaves, or starts or returns from a long absence (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stages 2 and 4).
 - A covering member is to be agreed for a single-member dependency (`bss:journey/key-person-cover-planning`, stage 2), or capacity falls short of demand (`bss:journey/capacity-shortfall-response`, stage 4).

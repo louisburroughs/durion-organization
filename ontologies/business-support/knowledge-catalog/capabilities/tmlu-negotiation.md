@@ -92,7 +92,7 @@ Settled by the steward survey (7 December 2026):
 Not settled; each is an open question:
 
 - What becomes of a transferred member's earlier TMLU with the Technical Team, and whether anything of it comes with the member.
-- A new hire's first TMLU that the member and the team cannot agree. (A renegotiated TMLU that cannot be agreed follows the Team Management 6 route: bss-118.)
+- A new hire's first TMLU that the member and the team cannot agree. (A renegotiated TMLU that cannot be agreed follows the Team Management 6 route: bss-118. This rule is the Business Support Team's for its own members; Conflict 20 applies to the other teams, and the Technical Team keeps its own rule: The Board, answer 8, 10 December 2026; open register 2, tech2-017.)
 
 ## Rules it depends on
 
