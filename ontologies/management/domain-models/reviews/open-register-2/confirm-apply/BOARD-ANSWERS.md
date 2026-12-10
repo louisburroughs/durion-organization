@@ -49,3 +49,22 @@ All 31 choices are answered. With them, The Board confirms the round-2 and round
 | Question | Answer |
 | --- | --- |
 | C-32 Board answer on a hire (raised by `pt-management`: C-02 against the 5 December hiring decisions) | The Board's words: "For most decisions, the board can hand down a finalized decision that the team must abide. For hiring decisions, I don't want the board to force a team member on the team whom some team members do not want. They must reach consensus." So C-02 holds for every matter except hiring: on a hiring decision the board's answer is direction, the team must still reach consensus, and nobody is handed over on the board's answer alone (the 5 December rule stands). |
+
+## Points to confirm after the second apply (10 December 2026)
+
+Raised by the stewards, the cartographer and the domain agents in `apply-2/`. Answered by The Board on 10 December 2026.
+
+| Point | Answer |
+| --- | --- |
+| D-01 Emergency referral, stage 4 | A: `pt:journey/emergency-referral` stage 4 uses `pt:capability/incident-intake-and-reporting` in place of `pt:capability/support-request-handling` (follows C-24) |
+| D-02 Management matter unsettled after the CEO's or the CTO's direction | A: it goes to the board, whose answer binds the team (C-02), except on a hiring decision, where it is direction only (C-32) |
+| D-03 C-32 in the journeys | A: the hiring exception is shown in the outcome of `bss:journey/unresolved-issue-escalation` and `tech:journey/unresolved-issue-escalation` |
+| D-04 Key-person dependency, stage 5 | A: mirror C-25 in `mgmt:journey/mgmt-key-person-dependency`: stage 5 renamed "Input to the team's risk report"; `mgmt:capability/enterprise-risk-register` and `mgmt:role/enterprise-risk-officer` leave the stage; it hands to Team risk reporting (`mgmt-team-management`'s Proposal) |
+| D-05 New operations | All three added: `mgmt:operation/termination-decision/notify-team-of-case-start` (`mgmt-human-resources`, follows C-01), `mgmt:operation/offboarding/record-device-not-returned-decision` (`mgmt-human-resources`, follows C-20), `pt:operation/team-vendor-management/record-vendor-review` (`pt-finance`, Q-053) |
+| D-06 Capability links | Both drawn: `pt:capability/product-purchasing` `precedes` `mgmt:capability/above-limit-purchase-decision` (only above the outside-buying limit; `pt-finance`'s Proposal); `mgmt:capability/key-person-dependency-management` `precedes` `mgmt:capability/team-risk-reporting`, `mgmt:capability/team-risk-reporting` `precedes` `mgmt:capability/enterprise-risk-register` and `requires` `mgmt:capability/consensus-decision-making` (`mgmt-team-management`'s Proposal) |
+| D-07 Above-limit purchase decision in a journey | A: it is used by no journey; `pt-finance` and `mgmt-strategy-governance` propose the stage, and The Board confirms it |
+| D-08 Context-map wording | All three accepted: the Management Team's case-start notice is received by Responsibilities & TMLUs; "and Pricing & subscriptions" is dropped from the Product Team mirror of the P&L row; the Membership & hiring row (Product Team and Business Support) reads "screened candidates; the team's request for screening and notice that its hiring has ended" |
+| D-09 Billing integration event (Q-122) | A: the specific event `tech:event/component-maintenance-and-release/billing-integration-released` stays |
+| D-10 Technical interview code | A: `tech.not-ready.agent-interview-method-not-piloted` retires; `agent-conducted-practitioner-interviews` raises `tech.not-ready.method-version-not-trialled` |
+| D-11 Technical findings rows | A: both rows are agreed and drawn (Technology research & experiments to Component sourcing, and to Automation & agent tooling); `experiment-findings-handover-not-agreed` retires |
+| D-12 Business Support service-level code (Q-111) | A: `bss.undecided.service-level-without-service-agreement` stays open, for `bss-service-management` to reword later |
