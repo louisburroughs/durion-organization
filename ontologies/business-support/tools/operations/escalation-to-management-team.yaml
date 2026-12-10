@@ -89,7 +89,7 @@ operations:
         from: "bss:role/bss-consensus-steward"
         personal_data: false
         required: always
-        note: "The judgement is the members'; any member may escalate once facilitation has failed (Strategy & Governance 7). The graph has no role for a team member as such."
+        note: "The judgement is the members'; any member may call for escalation once facilitation has failed (Strategy & Governance 7; P-17), and the consensus steward sends it (E-3). The graph has no role for a team member as such."
       - fact: "Which steps the team has taken to resolve the issue (never the content of coaching)"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
@@ -120,7 +120,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the row and the receiving role are open (contract open questions 1 and 8). The steps that come first are settled (Strategy & Governance 7; open register 2, pt2-039), and no persistent-deadlock criteria are needed: any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; contract open question 4, settled; open register 2, CONFIRMATIONS point 16)."
+    open_note: "Only a hiring decision has a cross-domain contract; for any other matter the contract and the receiving role are open (contract open questions 1 and 8; the escalation rows are redrawn in the third open register's apply, E-0 to E-3). The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."

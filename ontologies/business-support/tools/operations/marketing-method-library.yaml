@@ -166,13 +166,16 @@ operations:
     purpose: "At the library's scheduled review, mark each published marketing method to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
-      Use it when the scheduled review point is reached and the usage and satisfaction
-      evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it. A method marked to retire stays readable, marked retired, for a notice period.
+      Use it when the scheduled review point is reached (once a year from the method's
+      publication, or earlier if usage reports show no use for six months) and the usage and
+      satisfaction evidence has been gathered. It proposes marks only; no mark stands until a
+      person approves it. A method marked to retire stays readable, marked retired, for 90 days
+      after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       It revises no method itself (a revision goes through a new release), judges no team's
       marketing and does not change the service catalog. It does not review templates or
-      training: their own capabilities do that at the same stage.
+      training: their own capabilities do that at the same stage. It marks no analytics
+      method: the Analytics methods steward marks those.
     inputs:
       - fact: "Usage and satisfaction evidence"
         from: "bss:subdomain/service-usage-demand-reporting"

@@ -34,17 +34,19 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-07)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17, P-40, R-20)
 ---
 
 # Escalated deadlock resolution: capability contract
 
-Promises a team that a decision it escalated because it could not reach consensus, after consensus facilitation, is resolved in Governance by the Management Team's consensus and the outcome returned to it as direction (binding only on a reserved matter), that only the steps already taken are learned from Business Support and never the content of coaching, and that the team is told if the Management Team stalls. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a team that a decision it escalated because it could not reach consensus, after Business Support's mediation, is decided in Governance by the Management Team's consensus and the decision returned to it, binding the team except on a hiring decision, where it is direction (The Board, E-0 and E-2, 10 December 2026); that only the steps already taken are learned from Business Support and never the content of coaching; that the team is told if the Management Team stalls; and that The Board weighs in only when the Management Team cannot reach consensus, with the referral recorded on the Management side (E-0, E-3). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The escalated decision | That a team could not reach consensus on a decision, and what the decision is. Open: what else it may hold (entry, open question 5) | Consensus decisions & escalation of the Product Team, the Business Support Team or the Technical Team | depends on the matter; held in the team's own records | always |
+| The escalated decision | That a team could not reach consensus on a decision, and what the decision is, sent by the team's Consensus facilitator (E-3). Open: what else it may hold (entry, open question 3) | Consensus decisions & escalation of the Product Team (every Product Team and the Durion Product Team), the Business Support Team or the Technical Team (E-1) | depends on the matter; held in the team's own records | always |
 | The steps already taken | Which earlier steps have been taken (direct discussion, renegotiation, conflict coaching), never the content of coaching; Business Support reports the steps it took part in, with the content-free fact of its suitability check (team, date and result, which may be "not the applicable step"; no person, content or reasons; kept only by Coaching & Advice and shown on escalation only, conflict 3), and the team supplies the steps Business Support never saw (Strategy & Governance 7, other 17) | Consensus facilitation & escalation support (Business Support Team), asked by this capability; the escalating team | no | always |
 | That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached; the only step Business Support requires or reports as required (conflict 4). Governance asks the team about direct discussion and records the answer as information; Business Support does not verify it | Consensus facilitation & escalation support (Business Support Team); the escalating team (direct discussion) | no | facilitation always (Strategy & Governance 7); direct discussion never required |
 | The outcome of the check for conflicts of interest | That the Management Team applied the conflict-of-interest check, and whether a CEO or CTO is party and steps aside. Open: what the rule requires of anyone else with a stake (entry, open question 4) | Consensus decisions & escalation (Management Team; `mgmt:capability/decision-conflict-handling`) | yes; held in Consensus decisions & escalation (Management Team) | always (Strategy & Governance 3) |

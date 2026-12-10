@@ -162,7 +162,6 @@ operations:
       - "mgmt.not-ready.deadlock-not-yet-coached"
       - "mgmt.not-ready.coaching-outcome-not-known"
       - "mgmt.not-permitted.coaching-content-in-referral"
-      - "mgmt.undecided.deadlock-decider-not-set"
       - "mgmt.undecided.deadlock-decider-party-to-matter"
     permission: "mgmt:permission/own-deadlock-handling/request-executive-decision"
     callers:

@@ -190,9 +190,10 @@ operations:
     purpose: "Warn the team, before its notice date passes, that renewal and exit advice is not ready."
     kind: command
     when_to_use: >-
-      Use it when the team has stated the notice date of a vendor relationship, the Vendor
-      relationship advisor has not yet approved the advice, and the notice date is near and has
-      not passed (contract guarantee 7; Procurement Advisory 3; open register bss-091).
+      Use it when the team has stated the notice date of a vendor relationship and the Vendor
+      relationship advisor has not yet approved the advice: 30 days before the notice date, and
+      again 7 days before if the advice is still not ready (contract guarantee 7; Procurement
+      Advisory 3; The Board, third open register P-06, bss3-054).
     when_not_to_use: >-
       It carries no advice, prepared or unapproved, and never releases unapproved advice. It
       does not decide, give notice or extend a notice date: whether to renew, renegotiate or

@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance other 16)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
 ---
 
 # Dispute settlement and resolution: capability contract

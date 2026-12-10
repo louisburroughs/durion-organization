@@ -63,10 +63,7 @@ Settled by a recorded rule or decision:
 - A changed price or plan does not move existing customers at once: they keep their terms until renewal, Customer success & accounts tells them and moves them at renewal, and this capability makes the subscription change (steward survey, Go-to-Market 14).
 - A self-service upgrade within the plan's rules comes straight here; a negotiated expansion comes through Sales & customer contracts as one request with any renewal, and the subscription changes only once its setup is agreed (steward survey, Go-to-Market 15).
 - A service credit or refund on a change or a cancellation is not decided here: Customer success & accounts decides it under the team pricing limit, and Revenue collection & billing operations issues it (Product Team domain map, Decisions from review).
-
-Not settled; each is an open question:
-
-- A change the plan's rules do not cover.
+- A change the plan's rules do not cover is declined (`pt.declined.subscription-change-outside-plan-rules`): the subscription is unchanged, and the request is referred to [Customer terms negotiation](customer-terms-negotiation.md) as a contract change (third open register pt3-048, 10 December 2026).
 
 ## Rules it depends on
 

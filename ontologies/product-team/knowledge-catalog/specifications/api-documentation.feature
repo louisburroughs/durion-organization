@@ -11,8 +11,10 @@
 # of step with the capability contract or the OpenAPI document (Product Ontology 8); missing or stale documentation is a
 # finding for the team's release decision, blocking only under an approved standard or a check the team adopted
 # (Product Ontology 10).
-# Not covered, because undecided: which source wins when the implementation metadata and the contract differ; the
-# limits on AI-written text. See Open questions in capabilities/api-documentation.md.
+# Decided 10 December 2026 (third open register, pt3-043.4): documentation is generated from the implementation
+# metadata and checked against the contracts; a difference is a finding, not a stop (covered by the stale-documentation
+# scenario).
+# Not covered, because undecided: the limits on AI-written text. See Open questions in capabilities/api-documentation.md.
 Feature: API documentation
 
   Scenario: Every API operation is documented completely

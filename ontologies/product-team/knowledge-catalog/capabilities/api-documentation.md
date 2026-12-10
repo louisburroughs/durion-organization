@@ -87,7 +87,7 @@ Not settled (open questions):
 ## Open questions
 
 1. *Decided (Product Ontology 8 and 10):* reported as a finding, not rejected unless a blocking check applies; an operation without complete documentation is left out of the MCP catalog and named.
-2. Guide 5 generates the documentation "from the same implementation metadata" as the code, while the graph says it is "generated from the contracts": which is the source when they differ is not recorded beyond "the contract defines the intended obligation; OpenAPI describes its exposed interface".
+2. Guide 5 generates the documentation "from the same implementation metadata" as the code, while the graph says it is "generated from the contracts": which is the source when they differ was not recorded beyond "the contract defines the intended obligation; OpenAPI describes its exposed interface". *Decided* (third open register, pt3-043.4, 10 December 2026): the documentation is generated from the implementation metadata and checked against the contracts; a difference is a finding in the pre-release report, not a stop (contract guarantee 8). The graph's mode reason is to be reworded to match.
 3. The graph relates this capability to the Technical Team's API documentation & contract tooling; the Product Team context map carries only "MCP generators" into Contracts & MCP tool catalog.
 4. What "set limits" bound the AI-written explanatory text (graph mode reason), and how often the review afterwards happens.
 5. Whether the documentation reaches Product engineering on the row "contracts, MCP catalog" or is Product engineering's own output (cross-domain contract, open question 3).

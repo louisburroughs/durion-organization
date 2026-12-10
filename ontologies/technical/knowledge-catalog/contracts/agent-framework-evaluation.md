@@ -86,7 +86,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | A trial is to start before the stage 2 checks and the framework's licence does not allow evaluation use without someone signing for Durion, and licence clearance has not been given | `tech.not-ready.trial-awaits-licence-clearance` | No trial starts (guarantee 6) | Waits for licence clearance (Vendor and licence assessment, with Open-source licence advice) |
 | Customer data is to be used in a trial that starts before the stage 2 checks | `tech.declined.customer-data-in-early-trial` | No customer data is used (guarantee 6) | Runs the trial without customer data |
 | A recommendation is to be decided and the stage 2 checks are not all done | `tech.not-ready.recommendation-awaits-stage-two-checks` | No recommendation is decided (guarantee 7) | Waits for the checks |
-| Customer or personal data is to be used in a trial after the checks, and what Business Support's policy allows is not recorded | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used (decisions-steward-survey, AI & Agent Engineering 12) | Stops and raises the open question (entry, open question 3) |
+| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used in a trial, before or after the checks (P-78) | `tech.declined.data-not-allowed-in-tools-development-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is trialled with it (guarantee 10) | Uses synthetic or made-up data or the Technical Team's own test accounts |
 | The reasons for not recommending a candidate are to be published, and no rule says where or by which capability | `tech.undecided.unrecommended-candidate-reasons-publication` | The reasons stay with the evaluation (guarantee 3); nothing is published on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
@@ -120,8 +120,8 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 ## Open questions
 
 1. What a candidate is evaluated against, and whether the Agent methods engineer's view is needed for every candidate (entry, open question 1).
-2. Decided: a trial waits for licence clearance unless the licence allows evaluation use without signing; the recommendation waits for all checks (decisions-steward-survey, AI & Agent Engineering 9). Open: who judges that the licence allows it (entry, open question 2).
-3. What Business Support's policy allows into a sandbox; no customer data in an early trial (decisions-steward-survey, AI & Agent Engineering 9 and 12; entry, open question 3).
+2. Decided: a trial waits for licence clearance unless the licence allows evaluation use without signing; the recommendation waits for all checks (decisions-steward-survey, AI & Agent Engineering 9). Decided (R-52, The Board's choice, third open register, tech3-075): the trial owner judges, here the Agent tooling engineer; unclear terms go to Contract counsel and the trial waits (guarantee 9). Open: whether waiting for Contract counsel needs its own error code (see the notes).
+3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data and the Technical Team's own test accounts go into the sandbox; no customer or personal data (guarantee 10).
 4. Where the reasons for not recommending are published; the third output has no destination (entry, open question 4).
 5. The candidate's arrival and the evaluation's departure cross domain boundaries with no context-map row (entry, open question 5).
 6. Decided: demonstrating is Adoption support's (decisions-steward-survey, AI & Agent Engineering 9; guarantee 8).
