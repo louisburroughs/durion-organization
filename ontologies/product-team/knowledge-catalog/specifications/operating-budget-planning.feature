@@ -116,6 +116,15 @@ Feature: Operating budget planning
     When the Product Team changes the budget by consensus first so that the hire would fit
     Then the vacancy is not opened
 
+  # Decision: pt2-024 (open register 2; Board answer 5).
+  Scenario: A revised budget never opens the vacancy in the hiring journey that gave "does not fit"
+    Given the Product Team's own check gives the result that the planned hire does not fit the team's existing operating budget
+    And the Product Team later agrees a revised budget by consensus
+    When the Product Team wants to hire for the same need
+    Then the vacancy of the hiring journey that gave "does not fit" is not opened
+    And the team starts a new hiring journey from the need
+    And the new check is made against the agreed budget in force at the time of that check
+
   # Rules: none recorded in the catalog yet. Rests on the operating model, section 09 (evidence, working draft).
   Scenario: A planned hire does not fit the budget and Business Support helps find a path
     Given the cost of a planned hire does not fit the team's operating budget

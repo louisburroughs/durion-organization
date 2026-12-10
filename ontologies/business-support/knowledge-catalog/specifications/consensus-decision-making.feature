@@ -7,9 +7,11 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 3 and 6);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-consensus-decision-making (the common version);
-#          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
+#          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 # Not specified because undecided: what counts as consensus; who must take part; criteria for persistent deadlock;
-#          facilitation of the team's own decisions on matters other than hiring; a member's personal stake.
+#          a member's personal stake.
 #          See Open questions in capabilities/consensus-decision-making.md.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the budget check.
@@ -17,12 +19,15 @@
 #          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
 # Decided 5 December 2026: a hiring decision (to open the vacancy, or to select a candidate) that the team cannot reach
 #          by consensus goes the same route as a Product Team's: Business Support's consensus facilitation first, then
-#          escalation to the Management Team (Governance). Not specified because undecided: how facilitation and
-#          escalation work, the criteria for persistent deadlock, and (parked) that Business Support would be
-#          facilitating its own disagreement.
+#          escalation to the Management Team (Governance). Not specified because undecided: the criteria for
+#          persistent deadlock. The team's own disagreement is facilitated by a Coaching & Advice member not party
+#          to it (steward survey, Coaching & Advice 6).
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
-#          returns the matter to the team. Not specified because undecided: what happens if the team still cannot
-#          reach consensus.
+#          returns the matter to the team.
+# Settled (Management Strategy & Governance 6 and 7; open register 2, pt2-039): the same route and reading hold for
+#          every other matter (binding only on a reserved matter), and a team that still cannot reach consensus after
+#          the matter has returned sends it to The Board with each member's position. Specified in
+#          escalation-to-management-team.feature.
 Feature: Consensus decision-making
   Making the Business Support Team's own collective decisions by consensus of its members.
 

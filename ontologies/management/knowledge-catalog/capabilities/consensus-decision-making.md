@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Consensus decision-making

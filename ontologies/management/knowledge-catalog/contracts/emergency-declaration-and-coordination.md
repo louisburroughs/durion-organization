@@ -23,6 +23,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency declaration and coordination: capability contract

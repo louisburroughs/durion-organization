@@ -1,7 +1,8 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/emergency-declaration-and-coordination.
 # Scope: recording the declaration of an emergency on a referral, or the decision not to declare,
-# recording binding decisions, and giving notice of a loss that may be insured
+# recording binding decisions, closing the emergency and recording the later review of its binding
+# decisions (open register 2, mgmt2-042), and giving notice of a loss that may be insured
 # (journey mgmt:journey/insurance-claim, stage 1).
 id: "mgmt:tools/operations/emergency-declaration-and-coordination"
 status: draft

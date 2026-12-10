@@ -1,4 +1,5 @@
-# Tool design for the capability "Billing service configuration" (Product Team). Draft.
+# Tool design for the capability "Agreed price and plan handover" (Product Team; id
+# pt:capability/billing-service-configuration, label from open register pt-071). Draft.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/billing-service-configuration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
