@@ -28,3 +28,7 @@ owner: Management Team
 | R-10 | bss3-078 | Who may read a product's P&L view outside Financial Advisory | The owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product (recommended) |
 | R-11 | bss3-079 | Who signs off a vendor security check | Security risk architect; Privacy officer contributes where personal data is involved (recommended) |
 | R-12 | bss3-080 | How the Business Support TMLU record keeper and consensus steward are held | Each chosen by the team's consensus, rotating at the quarterly TMLU review (recommended) |
+| R-13 | mgmt3-090 | Who releases an approved payment run | **The Financial controller**, provided it holds no payables or scheduling duty (The Board's choice; not the recommended new role) |
+| R-14 | mgmt3-091 | Who instructs financing counsel | By kind of financing: Investor relations officer for raises from new investors and shareholder matters; Treasurer for a credit facility or other planned capital (recommended) |
+| R-15 | mgmt3-092 | Who declares and closes an emergency | Continuity and emergency coordinator; Enterprise risk officer contributes; binding decisions stay with the CEO and CTO (recommended) |
+| R-16 | mgmt3-093 (A3) | Who approves changes to payroll, finance or billing access | **The owning function's role approves, and the Access administrator checks it against policy** (The Board's choice; not the recommended option) |
