@@ -10,15 +10,17 @@
 #          ontologies/management/domain-models/journey-map.md (Service agreement lifecycle, outcome),
 #          ontologies/business-support/knowledge-catalog/glossary.md (Service level),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics
-#          Enablement 13 and 14), ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+#          Enablement 13 and 14), ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111 and
+#          Q-051 (5), confirmed by The Board on 10 December 2026)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Limited to the journey bss:journey/method-library-review, stage 4, except the last scenario, which carries
-# Shared Operations 10.
-# Not covered, because undecided: what a service level promises and its values; whether a level may be
-# published for a service other than the method offer with no service agreement in force; what a retired or
-# revised method does to the offer's service level; how teams are told of a change; whether the capacity
-# planned in stage 3 binds the level; who sets a Technical Team service's level after the Technical Team drafts it.
+# Limited to the journey bss:journey/method-library-review, stage 4, except the scenario on Technical Team
+# drafts, which carries Shared Operations 10, and the last three, which carry Q-111 (any service).
+# Not covered, because undecided: what a service level promises and its values; what a retired method does to
+# the offer's service level during its notice period; how teams are told of a change; whether the capacity
+# planned in stage 3 binds the level; who sets a Technical Team service's level after the Technical Team drafts
+# it; which role records a level without the provisional mark (a role question).
 # See Open questions in capabilities/service-level-definition.md.
 Feature: Service level definition
 

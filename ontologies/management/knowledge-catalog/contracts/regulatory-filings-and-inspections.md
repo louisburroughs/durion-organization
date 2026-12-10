@@ -35,7 +35,6 @@ Promises the corporation that a routine compliance filing is submitted only with
 | The approval | That the accountable role holder has approved the whole filing (one approval, health and safety reports included), the triage of a notice, or the record of an inspection | Compliance officer | no | always |
 | A health and safety report due | The report the obligations require, drawn from day-to-day records, identifying no person | Compliance (`mgmt:capability/health-and-safety-obligation-tracking`; same domain), from Organizational well-being (context-map row "Compliance to Organizational well-being, Health and safety obligations; reporting back") | no: named records stay inside Human Resources (steward survey Risk & Compliance 7) | when a health and safety report falls due |
 | The signature | That an authorized signatory has signed the filing | Open: who signs is not recorded (entry, open question 3) | yes: the signatory's identity; the list is held in Governance | when a filing must be signed |
-| The request for Compliance's part in an offering filing | Open: what is asked of this capability in `mgmt:journey/capital-raise`, stage 6 (entry, open question 1) | New investor relations | Open | Open |
 
 ## Outputs
 
@@ -82,7 +81,8 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | Nobody is named to sign the filing for the corporation | `mgmt.undecided.filing-signatory-not-named` (*new*) | The filing is not submitted unsigned where a signature is needed | Stops and raises the open question with Governance, which keeps the list (entry, open question 3) |
 | It cannot be told whether a notice is routine or opens an inquiry or audit | `mgmt.undecided.routine-notice-or-inquiry` (*new*) | The notice is not answered as routine on an assumption | Stops and raises the open question (entry, open question 2) |
 | A filing is late, or the regulator rejects it or asks for more | `mgmt.undecided.filing-late-or-rejected` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
-| The capability is called beside Offering filings in a capital raise | `mgmt.undecided.compliance-part-in-offering-filing` (*new*) | No offering filing is prepared or submitted here (guarantee 4) | Stops and raises the open question (entry, open question 1) |
+
+`mgmt.undecided.compliance-part-in-offering-filing` is retired here (second confirmation cycle, Q-047, 10 December 2026): a call beside Offering filings in a capital raise is an offering filing brought here and is declined with `mgmt.declined.filing-kept-in-another-subdomain` (guarantee 4). Only that stop is retired: the compliance gate's clearance of offering material and the takeover of a regulator inquiry on a financing stay as they are (Finance & Investor Relations 14).
 
 ## Rules enforced
 
@@ -95,7 +95,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 
 ## Related capabilities
 
-Edges inside `mgmt:journey/capital-raise`, and only what the sources show. They are thin, because what this capability does in stage 6 is open (open question 1).
+Edges inside `mgmt:journey/capital-raise`, and only what the sources show. They are thin, because this capability prepares nothing for the offering filing in stage 6 (open question 1).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ No edge is reported to Outbound disclosure compliance check or Disclosure policy
 
 ## Open questions
 
-1. What this capability does beside Offering filings in the capital raise (entry, open question 1). Every operation stops on `mgmt.undecided.compliance-part-in-offering-filing` for such a call until it is decided.
+1. *Decided (second confirmation cycle, Q-047, 10 December 2026; Finance & Investor Relations 14):* beside Offering filings in the capital raise this capability prepares and submits nothing; Compliance's part in an offering is the securities and offering rules on the row "Compliance to New investor relations" and the compliance gate, and a regulator inquiry on a financing is taken over by the government inquiry response. `mgmt.undecided.compliance-part-in-offering-filing` is retired. Whether the stage 6 use of this capability in `mgmt:journey/capital-raise` should stay is a journey question for the steward.
 2. The line between routine and inquiry (entry, open question 2): guarantee 3 holds only once a notice is known to open an inquiry or audit. Decided for tax (steward survey Risk & Compliance 10): a routine question on a filed return stays in Tax & statutory filings, and an assessment, enquiry or audit runs the inquiry journey (guarantee 9). The line for other authorities stays open.
 8. *Decided (steward survey Risk & Compliance 10):* health and safety reports are submitted here with one approval of the whole filing (guarantee 8). No context-map row is needed inside Compliance.
 3. "On time" is in the journey's outcome and in no rule; no deadline is stated and nothing is promised for a late or rejected filing.

@@ -165,8 +165,9 @@ operations:
       same files.
     when_not_to_use: >-
       It corrects no documentation, adds or decides no permission, and does not by itself stop
-      the team's pipeline or release; that effect is undecided. It reports nothing as stale
-      while what stale means is not set.
+      the team's pipeline or release: a rejection is a finding the team weighs, and blocks only
+      where the team or an approved standard makes the check blocking (contract guarantee 9). It
+      reports nothing as stale while what stale means is not set.
     inputs:
       - fact: "The team's OpenAPI document"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
@@ -186,13 +187,12 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [3, 4, 5]
-    guarantees: [1, 2, 5, 6, 7]
+    guarantees: [1, 2, 5, 6, 7, 9]
     errors:
       - "tech.not-ready.documentation-and-permissions-checks-not-published"
       - "tech.not-found.openapi-document-not-found"
       - "tech.not-found.permissions-file-not-found"
       - "tech.undecided.staleness-meaning-not-defined"
-      - "tech.undecided.documentation-check-rejection-effect-not-defined"
       - "tech.declined.documentation-checks-correct-nothing"
       - "mgmt.undecided.shortfall-report-link-not-agreed"
     permission: "tech:permission/documentation-and-permissions-checks/check-documentation-and-permissions"
@@ -204,7 +204,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What stale means (contract open question 1) and how a rejection bears on the team's pipeline and release (open question 2) are open."
+    open_note: "What stale means is open (contract open question 1). How a rejection bears on the team's pipeline and release is decided (contract guarantee 9; open register 2, Q-006)."
 
 events:
   - id: "tech:event/documentation-and-permissions-checks/checks-available"
@@ -224,6 +224,6 @@ events:
 
 open_questions:
   - "No staleness rule can be built or run until what stale means is set (contract open question 1)."
-  - "Whether a rejection stops the team's pipeline or release is undecided (contract open question 2; pt:journey/pre-release-ontology-check, stage 6 gap)."
+  - "Settled (open register 2, Q-006, 10 December 2026): a rejection is a finding the team weighs; it blocks only where the team or an approved standard makes the check blocking, and then the Product Team raises pt.declined.blocking-check-failed (contract guarantee 9). The stage 6 gap of pt:journey/pre-release-ontology-check, where it states this as undecided, is for the Product Team steward."
   - "The cross-domain contract for the row \"pipeline tooling, CI checks\" lists only the dependency watch tooling in its Exposed table; these checks need a row there."
   - "Other journeys use this capability; those uses are outside this design."

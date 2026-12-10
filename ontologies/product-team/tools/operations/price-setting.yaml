@@ -43,7 +43,7 @@ operations:
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "When the team asked for it. Open: the row lands in Team budget & P&L."
+        note: "When the team asked for it, on the two-way row Pricing, budgeting & expense advisory to Pricing & subscriptions (second open register, Q-089 b). Advice, never a precondition (financial-advice-is-advisory)."
     outputs:
       - fact: "The price proposal"
         to: "pt:role/pricing-steward"
@@ -61,7 +61,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How advice reaches Pricing & subscriptions is open (contract open question 4). Settled: existing customers keep their terms until renewal (steward survey, Go-to-Market 14)."
+    open_note: "Settled: pricing advice reaches Pricing & subscriptions on its own two-way row (second open register, Q-089 b; Q-053); existing customers keep their terms until renewal (steward survey, Go-to-Market 14). Still open: no row lands the published team pricing limit in Pricing & subscriptions (contract open question 4)."
 
   - id: "pt:operation/price-setting/check-price-against-limit"
     purpose: "Tell whether a proposed price is within the published team pricing limit: Price setting's own step at stage 4 (steward survey, Go-to-Market 7)."
@@ -203,6 +203,16 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/pricing-advice/pricing-options-given"
+    direction: consumes
+    fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/price-setting/record-price-proposal"
+
 open_questions:
-  - "No event is defined: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
+  - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
+  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). The contract id is the one the emitter names today; if bss-financial-advisory writes a separate contract for the row to Pricing & subscriptions (Q-089 b), this entry takes the new id."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

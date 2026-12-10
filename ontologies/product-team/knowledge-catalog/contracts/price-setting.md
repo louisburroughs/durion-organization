@@ -43,7 +43,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | --- | --- | --- | --- | --- |
 | The plans to be priced | The plans and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | Findings for the proposal | Market, customer and usage findings | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
-| Pricing advice | Options and their financial effect, as advice | Pricing, budgeting & expense advisory (Business Support Team). Open: the context-map row lands in Team budget & P&L | no | when the team asked for it |
+| Pricing advice | Options and their financial effect, as advice (`bss:event/pricing-advice/pricing-options-given`) | Pricing, budgeting & expense advisory (Business Support Team), on its own two-way row to Pricing & subscriptions: the request out from Price setting, the advice back (second open register, Q-089 b and Q-053) | no | when the team asked for it; never a precondition |
 | Team P&L explained | Financial Advisory's explanations and analyses of the team's results, as advice, and the issued profit participation itself (open register 2 bss2-021) | Read in Team budget & P&L, where the one message "team P&L explained" lands (steward survey, Financial Advisory 3; the row is reworded to include the issued profit participation, open register 2 bss2-021) | no | when available |
 | The team pricing limit | The limit as published, or that it has no value | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
 | The team's agreement | That the team has agreed the proposal by consensus: each plan's prices and the discount range a role may grant on it (steward survey, Legal 10) | Consensus decisions & escalation (team decision record) | no | for prices to stand |
@@ -86,7 +86,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | A proposed price falls outside the published team pricing limit | `pt.declined.price-outside-team-pricing-limit` | The price is not the product's price (guarantee 1) | Changes the proposal, or sends the price to Governance as a request |
 | No team pricing limit is published | `bss.not-found.limit-not-published` | No check result is given; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Service catalog & service levels publishes the limit |
 | The limit has no value, or nothing says what it measures | `bss.undecided.delegated-limit-values` | No price is recorded as within the limit; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Governance publishes a value |
-| Pricing advice or the published limit is to arrive in Pricing & subscriptions and no context-map row carries it there | `pt.undecided.pricing-inputs-handover-not-agreed` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| The published team pricing limit is to arrive in Pricing & subscriptions and no context-map row carries it there | `pt.undecided.pricing-inputs-handover-not-agreed` (narrowed to the published limit: pricing advice has its own row, second open register Q-089 b) | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -114,7 +114,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 - Specification: [`../specifications/price-setting.feature`](../specifications/price-setting.feature)
 - Rules: [`../policies/prices-and-plans-within-the-team-pricing-limit.md`](../policies/prices-and-plans-within-the-team-pricing-limit.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
 - Decisions: Product Team domain map, "What the team decides, and what is reserved"; Decisions from review, "Is there a separate delegated limit for service credits and refunds?"
-- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-team-budget-pl-advice`](../../../business-support/knowledge-catalog/contracts/pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md) for the advice (it lands in Team budget & P&L). None carries the limit to Pricing & subscriptions.
+- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-team-budget-pl-advice`](../../../business-support/knowledge-catalog/contracts/pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md) for the advice, the contract the emitter names for `pricing-options-given`; under Q-089 (b) the advice reaches Pricing & subscriptions on its own row, and whether that row gets its own contract is `bss-financial-advisory`'s to say. None carries the limit to Pricing & subscriptions.
 
 ## Open questions
 

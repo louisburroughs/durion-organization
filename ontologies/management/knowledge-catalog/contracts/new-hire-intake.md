@@ -52,7 +52,8 @@ Promises a team that the person it has selected is approved against the publishe
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring (Product Team); Employment & separation | yes |
+| The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring of the handing-over team (Product Team; Business Support Team for its own hire, on the row "Talent acquisition: the outcome of a hire the team handed over", Q-104, second confirmation cycle, 10 December 2026); Employment & separation | yes |
+| That the selected person withdrew | The fact of the withdrawal only: no reason and no other personal data (guarantee 12; Q-104, Board answer C-06, 10 December 2026) | Membership & hiring of the handing-over team (Product Team or Business Support Team), on the same row | yes |
 | The employee, handed back to the team | That the person is employed by Durion and is a member of the team, on the first day after eligibility is verified (steward survey Human Resources 6) | Membership & hiring of the selecting team | yes |
 | The joiner signal | That a new hire has signed and is to be equipped; access follows by rule (steward survey Human Resources 6) | Workplace technology & support (joiner and leaver setup) only; joiner and leaver setup sends the one signal to Identity & access management, identity before accounts (conflict 1) | yes |
 | The new-hire handover | That a hire has become an employee to keep (context map) | Talent retention | yes |

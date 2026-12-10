@@ -29,7 +29,7 @@ Promises the team, Catalog stewardship & change control and later members that a
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The modeling choice | A modeling or context-boundary choice that has been made: a division of the domain, a context boundary, a relationship between contexts | Domain modeling & context mapping (Strategic domain modeling, Bounded context mapping); at stage 13, Catalog stewardship & change control (Rule classification and state modeling), for each business rule's decision (Product Ontology 3) | no | always |
-| A linked ADR | An architecture decision record that implements the choice, held in Product engineering's ADR set | Product engineering (Product Development domain). Open: no context-map row names the link | no | when an architecture decision implements the choice |
+| A linked ADR | An architecture decision record that implements the choice, held in Product engineering's ADR set | Product engineering (Product Development domain), on the row "Domain modeling & context mapping \| Product engineering \| Links between Domain Decision Records and ADRs, both ways" (Product Ontology 3); a technical choice set apart in Rule classification and state modeling reaches Product engineering this way (second confirmation cycle, 10 December 2026, Q-057) | no | when an architecture decision implements the choice |
 | The modeling discussion | The context of the choice and the options considered, as discussed | Domain modeler (`pt:role/domain-modeler`) and the members who made the choice | no | always |
 | The confirmation | That the people who made the choice confirm the record states their reasons correctly | The people who made the choice, through the Domain modeler. Open: whether the record names who confirmed (open question 5) | no | always, before a record stands |
 
@@ -95,7 +95,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 ## Open questions
 
 1. *Decided* (Product Ontology 3): business-rule decisions are recorded here as DDRs (precondition 1, guarantee 5).
-2. *Decided* (Product Ontology 3): ADRs stay in Product engineering's ADR set and are linked both ways (guarantee 5). No context-map row names the link.
+2. *Decided* (Product Ontology 3): ADRs stay in Product engineering's ADR set and are linked both ways (guarantee 5). The link travels on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways", which also carries a technical choice set apart in Rule classification and state modeling (second confirmation cycle, 10 December 2026, Q-057). No cross-domain contract for the row is written.
 3. How a record is revisited or superseded, and who confirms it once the people who made the choice have left the team.
 4. No context-map row carries the record to Product succession & continuity (graph: "use of the record when the product and its knowledge are handed over").
 5. Whether a record names the person who confirmed it (guide 8, step 16); that would be personal data held in Catalog stewardship & change control.

@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-129)
 ---
 
 # Ontology bundle setup: capability contract
@@ -73,7 +74,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A domain has no steward allocated | `pt.not-ready.domain-stewards-not-allocated` (*new*) | The bundle is not recorded as set up (guarantee 1) | Allocate the stewardship in Responsibility allocation |
 | A change of the prefix is asked for | `pt.not-permitted.ontology-prefix-change` (*new*) | The prefix stays (guarantee 3) | Keep the prefix; rename labels, never ids |
 | The licence is to assign intellectual property or license it to others | `pt.not-permitted.matter-reserved-outside-team` | Nothing is assigned or licensed (guarantee 5) | Take it to Business Support's Intellectual property support, which prepares assignments for the Management Team |
-| Licence advice or the recording of the ontology as an IP asset is to be sought and no route is recorded | `pt.undecided.bundle-licence-advice` (*new*) | The licence stays proprietary by default (guarantee 4) | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
@@ -101,13 +101,13 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Specification: [`../specifications/ontology-bundle-setup.feature`](../specifications/ontology-bundle-setup.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md); [`product-teams-stay-accountable-for-their-ontologies`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: steward survey, Product Ontology 1 and 15 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none exists. No row carries the team's decision, the stewardship allocation, the layout conventions or licence advice to this subdomain.
+- Cross-domain contracts it relies on: none exists. No row carries the team's decision, the stewardship allocation or the layout conventions to this subdomain. Licence advice for the bundle travels, on the team's request, on the two-way row with Business Support's Intellectual property support ("The approved inventory, for recording the bundle as Durion IP by notice", widened with "licence advice for the bundle, on the team's request"; second confirmation cycle, 10 December 2026, Q-129); no cross-domain contract for it is written.
 
 ## Open questions
 
 1. *Decided* (Product Ontology 1): guarantee 7.
 2. Whether a steward is recorded as a role or a named member (guide 8, step 2, *Proposed*, names a person); the second would be personal data in the bundle.
-3. No context-map row links this subdomain with Business Support's Intellectual property support; whether licence advice is sought at setup is not recorded. What is recorded as an IP asset, and when, is decided (Product Ontology 15; guarantee 8).
+3. *Decided* (second confirmation cycle, 10 December 2026, Q-129): licence advice for the bundle is sought only on the team's request, never as a step of setup (Legal 6, as cited in Q-129), on the existing two-way row with Intellectual property support, widened with "licence advice for the bundle, on the team's request"; the licence stays proprietary by default (guarantee 4). `pt.undecided.bundle-licence-advice` is retired with no replacement. What is recorded as an IP asset, and when, is decided (Product Ontology 15; guarantee 8).
 4. No row carries the consensus decision or the stewardship allocation from the team's Management domain into Product Ontology.
 5. Which Technical Team row carries the bundle layout, identifier and front-matter conventions.
 6. Whether a prefix must be unique across products, and where prefixes are listed.

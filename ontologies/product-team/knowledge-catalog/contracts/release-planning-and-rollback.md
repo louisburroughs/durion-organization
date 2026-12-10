@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-052)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-25)
 ---
 
 # Release planning and rollback: capability contract
@@ -115,7 +116,7 @@ Edges within `pt:journey/product-incident` only.
 | `pt:capability/release-planning-and-rollback` | parallel_with | `pt:capability/incident-response` | Both at stage 4, "Handling and resolution"; a roll-back is part of the team's handling, and no source makes either's output a precondition of the other |
 | `pt:capability/release-planning-and-rollback` | precedes | `pt:capability/post-incident-review` | Stage 4 before stage 7; mere order |
 
-Outside that journey (open register 2, pt2-036; not yet in the graph):
+Outside that journey (open register 2, pt2-036; in the graph). It is the edge behind stage 7 of `pt:journey/production-release`, "Periodic delivery-risk input to the team's risk report", which uses this capability with the Delivery engineer (approves the input, guarantee 10) and the Work coordinator (receives it for Team risk reporting), in place of Release deployment and Enterprise risk (The Board, 10 December 2026, C-25; Q-135):
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -141,4 +142,4 @@ Question 1 was for the steward; the rest are parked.
 4. No context-map row carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps.
 5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks". Product Ontology 10, 11 and 14 add two Product Team hand-overs, the pre-release report in and the notice of a roll-back out, between Catalog stewardship & change control and DevOps; both rows are in the Product Team context map ("Catalog stewardship & change control -> DevOps: The pre-release report", Product Ontology 11; "DevOps -> Catalog stewardship & change control: A rollback, with whether its meaning is withdrawn", Product Ontology 14; checked 10 December 2026, open register 2, pt2-052). Who determines that a meaning is withdrawn is not recorded.
 6. When a roll-back is chosen over a fix, and what becomes of data written by a release that is rolled back.
-7. What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103); that it comes from here, on the row DevOps -> Project management, is decided (open register 2, pt2-017 and pt2-036).
+7. What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103); that it comes from here, on the row DevOps -> Project management, is decided (open register 2, pt2-017 and pt2-036), and stage 7 of `pt:journey/production-release` now shows it (C-25).

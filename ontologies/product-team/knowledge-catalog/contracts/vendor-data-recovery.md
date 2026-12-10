@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-043)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-063)
 ---
 
 # Vendor data recovery: capability contract
@@ -73,7 +75,14 @@ None in the catalog.
 
 ## Related capabilities
 
-Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is in the graph since 10 December 2026). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation, precondition 1), `pt:capability/team-vendor-exit-planning` (the decision to leave, precondition 2). No typed edge ties this capability to either yet; `pt-product-development` proposes them to The Board under open register 2, confirmation 8 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/pt-product-development.md`).
+Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is in the graph since 10 December 2026). Typed edges confirmed in the second confirmation cycle (10 December 2026):
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/vendor-data-recovery` | requires | `pt:capability/team-vendor-exit-planning` | A recovery starts only once the team is leaving the vendor (precondition 2; Q-065; The Board, C-26 item 4) |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/vendor-data-recovery` | Stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract (Q-063, option A) |
+
+Held: `pt:capability/vendor-data-recovery` `requires` `bss:capability/contract-ending-and-transfer-support` (precondition 1; Legal 11), the redraw of the old `customer-environment-and-data-migration` `parallel_with` edge, waits for `bss-legal`'s agreement (Q-064; The Board, C-26 item 3). Until then precondition 1 holds as written, with no typed edge.
 
 ## Links
 

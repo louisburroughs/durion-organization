@@ -22,6 +22,10 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Credit and refund advice: capability contract
@@ -34,7 +38,7 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 | --- | --- | --- | --- | --- |
 | Request for advice | That a team asks for advice on the financial effect of a service credit or refund (entry, "Starts when"). An input fact; asking is the team's choice | Customer success & accounts (Product Team); candidate role Customer success partner | Open: yes where the request names a customer who is a person; whether the customer's identity is needed at all is not recorded (open question 6). Flagged yes until decided; held in Customer success & accounts | always |
 | The service credit or refund | What the team is considering or has promised: which product, and what the credit or refund is. Open: what it is stated in (entry, open question 2) | Customer success & accounts (Product Team) | Open, as above | always |
-| Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support; same domain; context-map row "product results") | no | always; when none exist, see Error behaviour |
+| Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support; same domain; context-map row "product results") | no | when the team has them; without them partial advice goes out (guarantee 8; second confirmation cycle, Q-090, 10 December 2026) |
 | The team pricing limit | The published limit credits and refunds fall under (glossary, "Team pricing limit") | Service catalog & service levels (Business Support). Its value is not defined | no | Open (entry, open question 5) |
 | The team's budget | Open: the graph has the Pricing and budget advisor contribute the fit "within the team pricing limit and budget"; no row for this advice carries a budget (entry, open question 7) | Open | no | Open |
 
@@ -51,7 +55,7 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 
 1. A Product Team has asked for the advice. Nothing requires a team to ask (policy `financial-advice-is-advisory`; scenario "A team is told the financial effect of a service credit or refund").
 2. The team has stated the service credit or refund it is considering or has promised (same scenario, Given).
-3. Product results for the team's product are available from Product economics & profit participation; made true by Product P&L reporting (`bss:capability/product-p-l-reporting`; specification, Background).
+3. *Removed by the second confirmation cycle (Q-090, 10 December 2026; an extension of Financial Advisory 5):* product results are no longer a precondition. They are used when the team has them (made available by Product P&L reporting, `bss:capability/product-p-l-reporting`); without them partial advice goes out (guarantee 8).
 
 ## Guarantees
 
@@ -62,8 +66,10 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 5. It issues no service credit or refund, records nothing in the books, and the team is not charged for the advice. Scenario: "Advice issues nothing and records nothing in the books".
 6. The only limit it refers to is the team pricing limit published in the service catalog; no separate limit for service credits and refunds is applied, and the advice never goes beyond the Management Team's limits. Scenario: "No limit of its own applies to a service credit or refund"; policy `financial-advice-is-advisory`, "What it does not change".
 7. It supplies nothing to the team's budget tracking: the cost of an issued credit or refund reaches the team from the books, as a cost that reduces net subscription profit. Scenario: "An issued credit or refund reaches the team's budget tracking from the books" (Product Team decisions, Finance 10).
+8. When the team has no product results, the advice still goes out, as partial advice on the effect the credit or refund itself has on the team's revenue and budget, naming the missing inputs; nothing about a credit's effect needs a results baseline. Scenario: "Without product results, partial advice still goes out" (second confirmation cycle, Q-090, 10 December 2026; an extension of Financial Advisory 5).
+9. When the credit or refund would fall above the team pricing limit, the advice states the effect and that the credit or refund is above the limit, nothing more. The credit or refund takes the Go-to-Market 7 route: a request to Governance (Management Team), which approves that one price, credit or refund as a recorded exception through `mgmt:capability/above-limit-price-decision` and does not change the limit; Revenue collection & billing operations applies it once Governance's recorded exception exists. The advice never makes that request on the team's behalf and is not part of Governance's answer. Scenario: "A credit or refund above the limit is advised on and goes to Governance as a request" (second confirmation cycle, Q-093, 10 December 2026; Strategy & Governance 5; `FINAL-SET.md` pt-022; mgmt2-010).
 
-It promises nothing about whether a credit or refund is within the team pricing limit (the limit has no value) or about the effect on profit participation (open questions 3 and 5).
+It promises nothing about whether a credit or refund is within the team pricing limit while the limit has no value, nor about what the limit measures for a credit or refund (`pt.undecided.credit-or-refund-against-pricing-limit`, the Product Team's, Q-130), nor about the effect on profit participation (open questions 3 and 5).
 
 ## Error behaviour
 
@@ -72,12 +78,12 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The service credit or refund has not been stated (precondition 2) | `bss.not-ready.credit-or-refund-not-stated` | No advice is given; nothing is decided for the team | States the credit or refund, then asks again |
-| No actual product results exist yet, for example a new product (precondition 3) | `bss.undecided.no-product-results-baseline` (existing) | No effect is given as if a baseline existed | Open: stops and raises the open question |
+| No actual product results exist yet, for example a new product | None: not an error. Partial advice on the effect of the credit or refund itself on the team's revenue and budget goes out, naming the missing inputs (guarantee 8). It replaces `bss.undecided.no-product-results-baseline`, which retires (second confirmation cycle, Q-090) | No effect on product results is given as if a baseline existed | The team reads the partial advice; its decision stays its own |
 | The team asks for the credit or refund to be decided, approved or refused here | `bss.declined.financial-effect-advice-decides-nothing` | Nothing is decided; the advice stands as advice (guarantees 2 and 3) | Decides itself, in Customer success & accounts |
 | The capability is asked to issue a credit or refund, or to record one in the books | `bss.not-permitted.credit-or-refund-issued-through-central-billing` | Nothing is issued or recorded here (guarantee 5) | Passes its decision to Revenue collection & billing operations (Management Team) |
 | The team asks here what the contract obliges | `bss.declined.contract-obligation-advised-in-contract-support` | Nothing is said on what the contract obliges (guarantee 4) | Asks Contract support (Contract obligation advice) |
 | Whether the credit or refund is within the team pricing limit is asked, and the limit has no value | `bss.undecided.delegated-limit-values` (existing) | The credit or refund is not presented as within or outside the limit | Open: the limits have no values yet |
-| The credit or refund would fall outside the team pricing limit | `bss.undecided.credit-or-refund-outside-pricing-limit` | No advice is given as if it were within the limit; nothing is assumed about where it goes | Stops and raises the open question (entry, open question 5) |
+| The credit or refund would fall above the team pricing limit | None: not an error. The advice states the effect and that it is above the limit (guarantee 9). It replaces `bss.undecided.credit-or-refund-outside-pricing-limit`, which retires (second confirmation cycle, Q-093) | No advice is given as if it were within the limit | Customer success & accounts sends the credit or refund to Governance as a request (`mgmt:capability/above-limit-price-decision`), if it still wants it |
 | The effect on the team's profit participation is asked for | `bss.undecided.credit-and-refund-effect-on-profit-participation` | No participation figure is given on an assumed rule | Stops and raises the open question (open question 3) |
 | The review afterwards finds advice already given to be wrong | `bss.undecided.financial-effect-advice-found-wrong-at-review` | Open; the team's decision stays its own | Stops and raises the open question (entry, open question 4) |
 | Advice is looked for and none has been given | `bss.not-found.no-financial-effect-advice-given` | Nothing is returned as advice | Asks for the advice |
@@ -85,7 +91,8 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 ## Rules enforced
 
 - `bss:catalog/policy/financial-advice-is-advisory`: precondition 1, guarantees 2, 3 and 6, and the "decides nothing" error.
-- `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog` (point 3): guarantee 6.
+- `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog` (point 3): guarantees 6 and 9.
+- Business Support decisions, Financial Advisory 5, extended to this advice by the second confirmation cycle (Q-090): guarantee 8. Product Team decisions, Go-to-Market 7, and Management decisions, Strategy & Governance 5 (`FINAL-SET.md` pt-022; mgmt2-010; Q-093): guarantee 9. Honoured from this side; the route is Governance's and the Product Team's.
 - Business Support domain map, Decisions from review ("Where does Business Support's advice on service credits and refunds sit?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Who handles finance transactions?") and scope decision "Funding": guarantees 2, 4 and 5. Not catalog rules of this team.
 - No external constraint is enforced: no accounting or tax source on credits and refunds is in the RAG.
 
@@ -104,7 +111,7 @@ Edges within `pt:journey/budget-tracking-and-variance` only. The capability leav
 | `mgmt:capability/employee-expense-reimbursement` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
 | `bss:capability/team-usage-reporting` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
 
-Not reported: `requires` on `bss:capability/product-p-l-reporting` (it makes precondition 3 true, but it is not a capability of this journey).
+Not reported: `requires` on `bss:capability/product-p-l-reporting` (product results are no longer a precondition, Q-090, and it is not a capability of this journey). No edge is reported to `mgmt:capability/above-limit-price-decision`: the request goes from the team's `pt:capability/service-credit-and-refund-decisions`, not from this advice (Q-093; that edge is `pt-customer-experience`'s).
 
 ## Links
 
@@ -126,7 +133,7 @@ For the steward (the answer would change a stage or a specification outcome):
 Parked:
 
 4. What the financial effect is measured in (entry, open question 2).
-5. The value of the team pricing limit, what it measures for a credit or refund, and a credit or refund outside it (entry, open question 5).
+5. The value of the team pricing limit and what it measures for a credit or refund (entry, open question 5). *Decided 10 December 2026 (second confirmation cycle, Q-093):* a credit or refund above the limit goes to Governance as a request (guarantee 9).
 6. Personal data in a request that names a customer who is a person (entry, open question 8).
 7. One joint answer with Contract support's advice, or two (entry, open question 6); the team's budget as an input (entry, open question 7).
 8. The record of the advice, the service level, and final credits and refunds when a product ends (entry, open questions 9 and 10).

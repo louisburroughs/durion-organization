@@ -7,11 +7,13 @@
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "ontology methods, coaching" and "knowledge-engineering method"),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 7),
 #          guidelines/product-ontology/02-lifecycle.md (steps 1 and 2, Established),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1, 11 and 12),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # decisions: Knowledge Engineering 11 (a "method revised" message on the row "knowledge-engineering method"),
-#            Knowledge Engineering 12 (the method is used at stage 8, drawing of the context map)
-# Not covered, because undecided: how Product Teams learn of a revised or retired method.
+#            Knowledge Engineering 12 (the method is used at stage 8, drawing of the context map),
+#            Q-126, second confirmation cycle, 10 December 2026 (teams learn of a revised or withdrawn method
+#            from the method event on the existing row; the notice binds no team)
 # See Open questions in capabilities/domain-modeling-and-context-mapping-method.md.
 Feature: Domain modeling and context mapping method
 
@@ -64,3 +66,10 @@ Feature: Domain modeling and context mapping method
     When the team draws its context map
     Then the team can take up the method for context mapping without asking for it
     And the Technical Team approves or changes nothing in the team's context map
+
+  Scenario: Teams learn of a revised or withdrawn method from the method event
+    Given the Ontology methodologist has set a new version of the method, or a version that withdraws it
+    When the version is made available
+    Then Product Teams learn of it from the method event on the row "ontology methods, coaching"
+    And no other notice is sent
+    And the notice requires nothing of any team

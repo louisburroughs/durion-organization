@@ -7,10 +7,11 @@
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Answering a team's request for Technical Team candidates),
 #          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture, stage 5),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10),
+#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
-# Not covered, because undecided: who selects for a new Product Team that does not exist yet, and what
-# the roles forming its first members may be shown; whether a member may decline to be put forward;
+# Not covered, because undecided: which Product portfolio management role asks and reads; whether a member may decline to be put forward;
 # what a profile holds and who may see it; when a listing ends other than on a lapsed finding; the
 # Business Support side of the link; use for cover, redeployment or a retired product's team.
 # See Open questions in capabilities/transfer-candidate-availability.md.
@@ -54,3 +55,15 @@ Feature: Transfer candidate availability
     When no member available for selection matches the need
     Then the Product Team knows that none is ready
     And no member who has not been found ready is put forward in place of one
+
+  Scenario: Product portfolio management is shown the members available when it forms a new team
+    Given Product portfolio management is forming a new Product Team's first members or rebuilding a team that has lost most of its people
+    When it asks which Technical Team members are available
+    Then it is shown the same view a selecting team is given, only ready members whose profile the member confirmed
+    And a member moves only if Product portfolio management selects the member and the member agrees
+
+  Scenario: The view to Product portfolio management does not replace a running team's selection
+    Given a Product Team is running and selects its own members
+    When members available are shown to Product portfolio management
+    Then the running Product Team's own selection of members from the Technical Team is not replaced
+    And that selection stays in Membership & hiring

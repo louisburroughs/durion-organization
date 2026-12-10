@@ -13,6 +13,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - bss:catalog/capability/breach-notification
   - bss:catalog/contract/breach-notification
@@ -40,7 +41,7 @@ This entry is written for one journey: *Notifying a personal data breach* (`bss:
 
 Customer support subdomain, Customer Experience domain, Product Team: "Answering customers and guiding resolution, using the product ontology to interpret questions" (domain map). (A subdomain says where the responsibility lives; it does not act.) Customer support shares one model of customer, account, request and feedback with the rest of Customer Experience (context map, section 2, "Customer Experience | Shared kernel").
 
-Customers reach it over the row "Customers | Customer support | support requests | Two-way" (context map, section 3), through an anti-corruption layer. It answers from the approved catalog over the row "Catalog stewardship & change control | Customer support | grounded answers" (published language). It passes "reported incidents" to SRE and "questions & complaints" to Customer feedback & discovery (section 1). From the Management Team it receives "Approved outside messages in a declared emergency, which the team delivers to its own customers" (section 4).
+Customers reach it over the row "Customers | Customer support | support requests | Two-way" (context map, section 3), through an anti-corruption layer. It answers from the approved catalog over the row "Catalog stewardship & change control | Customer support | grounded answers" (published language). It passes "reported incidents" to SRE and "questions & complaints" to Customer feedback & discovery (section 1). The Management Team's row "Approved outside messages in a declared emergency, which the team delivers to its own customers" (section 4) lands in Customer support but is received by Incident intake and reporting, not here (The Board's answer C-24).
 
 ## Roles
 
@@ -59,7 +60,6 @@ Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. P
 - In general: a customer raises a support request through a support channel (trigger of `pt:journey/support-request-resolution`, candidate).
 - Customer success & accounts opens a support case for the customer, with the customer's agreement, marked as raised by Customer success & accounts (Customer Experience 4; *Recovering an at-risk account*, stage 3).
 - In this journey: at stage 3 the customers whose data it is are told, through Customer success & accounts, on the decision Privacy & data protection carries there on a new row (Data Management & Security 7); nothing reaches Customer support for delivery.
-- In a declared emergency: Brand & corporate communications passes an approved outside message for the team's customers (Management cross-domain contract).
 - Catalog stewardship & change control sends a correction notice on "grounded answers": the customers given a wrong answer from the corrected entry are to be told (Product Ontology 13; *Correcting a wrong answer*).
 
 ## Ends when
@@ -78,7 +78,7 @@ Settled by a recorded source:
 - **Whether a breach is notified is not decided here, and no breach notice goes out from here.** The Privacy officer decides in Breach notification, Privacy & data protection (Business Support), on outside legal expertise ([`bss:catalog/contract/breach-notification`](../../../business-support/knowledge-catalog/contracts/breach-notification.md), guarantee 2). Notices are approved there, and the decision travels on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7).
 - **A customer's security report.** In hours it goes to SRE as a reported incident; out of hours it goes straight to Security operations & incident response (Business Support), where triage decides whether incident response starts (Data Management & Security 5).
 - **Customers given a wrong answer are told.** When Catalog stewardship & change control sends a correction notice on "grounded answers", Support request handling tells the customers who were given an answer from the corrected entry (Product Ontology 13).
-- **In a declared emergency the team delivers the approved message.** What Durion says outside is approved in Brand & corporate communications; the team still delivers messages to its own customers ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"). Outside a declared emergency the team's messages to its own customers are its own (Management cross-domain contract).
+- **The emergency message is not delivered here.** What Durion says outside in a declared emergency is approved in Brand & corporate communications and the team delivers it to its own customers ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"), through Incident intake and reporting alone, not through Support request handling (The Board's answer C-24, second confirmation cycle, 10 December 2026; open register 2, Q-141).
 - **A possible product incident goes to SRE** as a reported incident (context-map row; *Resolving a customer support request*, stage 3, through Incident intake and reporting).
 
 Not settled; each is an open question:
@@ -107,7 +107,7 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 
 ## Contract
 
-[`../contracts/support-request-handling.md`](../contracts/support-request-handling.md) (draft). Cross-domain contracts it relies on: [grounded answers](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md) (Product Team) and [approved outside messages in a declared emergency](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md) (Management Team).
+[`../contracts/support-request-handling.md`](../contracts/support-request-handling.md) (draft). Cross-domain contracts it relies on: [grounded answers](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md) (Product Team). The Management Team's [approved outside messages in a declared emergency](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md) is received by Incident intake and reporting, not here (The Board's answer C-24).
 
 ## Open questions
 
@@ -117,4 +117,4 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 4. **The set limits for AI.** Settled as to where they are set (steward survey, Customer Experience 6): in the agreed support service design, and until it is agreed a person handles every request. The limits a team agrees, and whether a breach-related request is a sensitive case, are not recorded.
 5. **Requests about an individual's personal data.** No Product Team capability routes them to Business Support's privacy request handling (Product Team journey map, *Resolving a customer support request*, "Leads to"); no context-map row carries them.
 6. **What is kept about a support request**, who may read it and for how long; whether a recorded resolution may name a person.
-7. **Whether the team may adapt an approved emergency message** for its customers (Management cross-domain contract, open question 3; needs agreement from `mgmt-strategy-governance`).
+7. **Whether the team may adapt an approved emergency message.** Settled (Management steward survey, Strategy & Governance 10; open register 2, confirmation 16): it may not. Since The Board's answer C-24 (10 December 2026) the message is no longer delivered through this capability at all: Incident intake and reporting delivers it. `pt:journey/emergency-referral` stage 4 still names this capability for the delivery in the graph; changing it is for the Product Team steward (see `apply-2/pt-customer-experience.md`).

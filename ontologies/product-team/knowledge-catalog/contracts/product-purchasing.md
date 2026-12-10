@@ -32,6 +32,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
 ---
 
 # Product purchasing: capability contract
@@ -45,7 +47,7 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | The need | The good or outside service the product needs, and from which supplier the team wants it | The Product Team; Team purchasing coordinator | Open: yes where the supplier or its contact is a person; held in Purchasing & outside services (question 7) | always |
 | The confirmation of budget headroom | Whether the purchase fits the team budget (fits / does not fit) | Team budget & P&L; Team finance steward (row "spend within budget"; graph, contributing role) | no | always |
 | The outside-buying limit | The published limit an order is tested against, by the one check of that limit against the value in the service catalog, which this capability calls (steward survey, Finance 11) | Governance sets it (Management Team); Business Support publishes it in the service catalog (row "service catalog, service levels"). Open: it has no value, and which capability holds the one check is not recorded (questions 2 and 4) | no | always |
-| The Management Team's decision on an above-limit purchase | Whether a purchase above the limit, which the team may plan, goes ahead (Finance 11) | Management Team, as for signature above the limit. Open: which subdomain decides it and by which route | no | when the purchase is above the limit |
+| The Management Team's decision on an above-limit purchase | Whether a purchase above the limit, which the team may plan, goes ahead: a recorded exception, or declined; the limit itself never changes (Finance 11) | Governance (Management Team), in `mgmt:capability/above-limit-purchase-decision` (The Board's answer C-15, 10 December 2026; open register 2, Q-024), on the row "Purchasing & outside services \| Above-limit purchases for decision and signature; the signature result back" (Management row "Product Teams \| Governance") | no | when the purchase is above the limit |
 | The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), row "Contracts with vendors every product depends on" | no | before a supplier is chosen |
 | Sourcing and vendor advice | Business Support's advice on options and suppliers; defined by `bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice` | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | when the team asked for it |
 | A quote-comparison correction notice | That a quote comparison the team relied on was found wrong, and the corrected comparison (Procurement Advisory 3) | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | whenever a comparison is corrected, even after the order is placed |
@@ -150,7 +152,7 @@ For the steward:
 
 Parked:
 
-2. **The outside-buying limit has no value.** What follows above it is settled (Finance 11): the team may plan the purchase and the Management Team decides it, as for signature; which Management subdomain decides, and by which route, is not recorded.
+2. **The outside-buying limit has no value.** What follows above it is settled (Finance 11): the team may plan the purchase and the Management Team decides it, as for signature. Settled (The Board's answer C-15, 10 December 2026; Q-024): Governance decides it in `mgmt:capability/above-limit-purchase-decision`, as a recorded exception or a decline, never changing the limit; the request goes and the decision comes back on the drawn two-way row "Above-limit purchases for decision and signature" (Management row "Product Teams | Governance"); Payables pays an above-limit purchase only with that recorded decision. The accountable role in Governance is a role question (Management open question 13). Still open: the code this contract raises while the decision is awaited (error table, "New code needed").
 3. **What a "small routine buy" is**, and whether such an order may be placed with no person present (graph, secondary mode).
 4. **How the limit reaches this subdomain**: settled in part (Finance 11): one check of each limit against the value published in the service catalog, which this capability calls. Which capability holds the check is not recorded. Needs agreement from `mgmt-strategy-governance` and `bss-service-management`.
 5. **Whether an order needs a signed contract first, and when.**

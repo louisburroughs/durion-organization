@@ -122,6 +122,6 @@ open_questions:
   - "No event is written: the row 'service usage' is inside the Service Management domain, and no context-map row or cross-domain contract carries recorded service usage across a domain boundary."
   - "Whether usage is recorded at the request, at delivery or both is not decided (contract open question 1); a second recording at delivery would need its own operation or input."
   - "The fixed rules the mode rests on are not recorded (contract open question 2); a builder or buyer cannot configure the recording until they are."
-  - "Recorded service usage holds no personal data: it is counted per team and per service, with no named individuals (Team Management other 17), subject to confirmation by Data Management & Security."
+  - "Recorded service usage holds no personal data: it is counted per team and per service, with no named individuals, and the requester's name and the request as the team worded it are never copied into it (Team Management other 17; confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026)."
   - "People Enablement 1: a screening is recorded after delivery from Candidate screening support's report, with no candidate data; no event is written for that report because both sides are in one team and no cross-domain contract carries it."
   - "Other journeys use this capability for coaching, unlisted requests, outside-buying questions and the Management Team's service performance review; those uses are outside this design."

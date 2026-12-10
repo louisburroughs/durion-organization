@@ -11,7 +11,11 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3; Talent Development 6;
 #          Experimentation & Innovation 12)
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
-# Not specified because undecided: when a failed consensus counts as a persistent deadlock.
+# Second confirmation cycle, 10 December 2026: the matter goes to the board through Governance (Q-087);
+#          the board's answer comes back through Governance and binds the team (Q-086; The Board's answer C-02);
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md.
+# No separate criteria for a persistent deadlock: any member may escalate once facilitation has failed
+#          (Management Strategy & Governance 7; second confirmation cycle, Q-045).
 # See Open questions in capabilities/escalation-to-management.md.
 Feature: Escalation to Management
   Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution.
@@ -62,8 +66,14 @@ Feature: Escalation to Management
     When the team still cannot reach consensus on it
     Then there is no second escalation to Governance
     And nothing is decided for the team and the status quo stands
-    And the team sends the matter to The Board with each member's position
+    And the team sends the matter, with each member's position, to Governance, which puts it to The Board
     And Business Support's consensus facilitation may be offered again
+
+  Scenario: The board's answer binds the team
+    Given the Technical Team has sent a matter it still cannot agree through Governance to The Board
+    When the board's answer comes back through Governance
+    Then the team records it as the board's answer, kept apart from the team's own consensus
+    And the answer binds the team
 
   Scenario: A drafted referral is not an escalation
     Given an AI agent has assembled the steps already taken and drafted a referral

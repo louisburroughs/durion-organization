@@ -89,7 +89,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 
 ## Open questions
 
-1. What starts the handover (entry, open question 1). Settled in part: not an active subscription (steward survey, Go-to-Market 3).
+1. What starts the handover (entry, open question 1). Settled in part: not an active subscription (steward survey, Go-to-Market 3); the customer is won when its signed contract is recorded in the register (second open register, Q-134). The fixed trigger the mode reason names is still not stated.
 2. No context-map row to Customer onboarding & education (entry, open question 2). Needs agreement from `pt-customer-experience`.
 3. What a handover holds, and personal data in it (entry, open question 3).
 4. Self-service customers (entry, open question 4).

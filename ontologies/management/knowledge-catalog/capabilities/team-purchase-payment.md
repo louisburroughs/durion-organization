@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
 ---
 
 # Team purchase payment
@@ -60,7 +62,7 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- The purchase is above the team's limit, or the limit is not defined (the values of the delegated limits are not yet defined).
+- The limit is not defined (the values of the delegated limits are not yet defined). Above the limit is settled: the purchase is paid only with the Management Team's recorded decision (Open questions 2).
 - The supplier's invoice differs from the purchase the team passed on, or no purchase was passed on for an invoice.
 - Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
 - The payments due do not fit within the cash plan, so the purchase waits.
@@ -98,7 +100,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Whether this capability pays the purchases of teams other than Product Teams: settled for the Business Support Team.** The Business Support Team places its own orders and confirms its own claims and card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The Technical Team's graph uses this capability too, and nothing says the same for the Technical Team or the Management Team's own budget; the contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` for those two only. No context-map row yet carries the Business Support Team's purchases to Payables.
-2. What happens to a purchase above the limit, and what the check uses while the limits have no values.
+2. **Above the limit: settled** (Product Team Finance 11; second confirmation cycle, Q-024 and C-15, 10 December 2026). Above a limit the team may plan the item but the Management Team decides it, in Governance (`mgmt:capability/above-limit-purchase-decision`, a recorded exception that never changes the limit). The purchase is paid here only when that recorded decision comes with it; Payables never weighs the purchase. Without it the contract stops on `mgmt.not-ready.above-limit-purchase-not-decided`, which replaces the retired `mgmt.undecided.team-purchase-above-limit`. Still open: what the check uses while the limits have no values.
 3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
 4. Whether receipt of what was bought is confirmed before payment, and by whom.
 5. **Release: settled.** Treasury controls administration releases the run, by a role separate from scheduling and paying (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" spans two capabilities that now need separate roles. Settled too: a purchase is paid only once it has cleared its security, privacy and sanctions checks (Finance & Investor Relations other 18); how that clearance reaches Payables for a team's own purchase is open.

@@ -247,7 +247,16 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/agent-led-domain-research/domain-research-method-approved"
+    direction: consumes
+    fact: "That an approved version of the research method is available to Product Teams"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "pt:operation/rag-source-curation/propose-source"
+
 open_questions:
-  - "No event: evidence passes to Catalog stewardship & change control inside the Product Ontology domain, and no row carries agent tooling, licence advice or a purchase request to or from this subdomain."
+  - "No event is emitted: evidence passes to Catalog stewardship & change control inside the Product Ontology domain, and no row carries agent tooling, licence advice or a purchase request to or from this subdomain. One method release is consumed on the row 'domain agent methods' (second confirmation cycle, 10 December 2026, Q-055): taking a method version stays the team's choice and is never a precondition of propose-source."
   - "Whether the domain agents run by adopted agent tooling read sources through read-source unattended, and with which scope, is open (contract open question 1)."
   - "The personal-data flags (none) assume no source holds personal data; not reviewed by Data Management & Security (contract open question 6)."

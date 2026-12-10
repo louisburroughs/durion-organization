@@ -60,6 +60,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
+        note: "Consumed as mgmt:event/venture-establishment/team-capacity-needs-stated under mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs (Q-050, second confirmation cycle, 10 December 2026). Roles, skills and timing for planning only: a capacity need never decides any team's hiring and never feeds vacancy design. Which capability states the needs of an existing product is open (that contract, open question 1)."
       - fact: "The signal of a collective measure"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
@@ -147,11 +148,18 @@ operations:
     open: true
     open_note: "Whether carrying the plan into the frameworks and procedures belongs to this capability or to the two framework capabilities is open (entry, open question 5), as is whether identifying who is affected by collective measures sits here (contract open question 6)."
 
-events: []
+events:
+  - id: "mgmt:event/venture-establishment/team-capacity-needs-stated"
+    direction: consumes
+    fact: "Team capacity needs"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/workforce-planning/propose-workforce-plan"
 
 open_questions:
-  - "No event is defined: the hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, and no cross-domain contract exists for anything that crosses a domain (contract open question 1)."
-  - "The team capacity needs arrive on a context-map row (Product portfolio management to Talent acquisition) that has no cross-domain contract yet; it is named as an input fact."
+  - "The hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources and need no event (contract open question 1)."
+  - "The team capacity needs arrive on the context-map row Product portfolio management to Talent acquisition under mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs, consumed by propose-workforce-plan (Q-050, second confirmation cycle, 10 December 2026); not by vacancy design, since a vacancy is opened by the hiring team on its own consensus after its budget check. This settles the venture case only; who states the needs of an existing product is open (that contract, open question 1)."
   - "The Management Team's agreement of the plan is reached and recorded in Consensus decisions & escalation, not here; this design takes it as an input fact."
   - "There is no operation to record a team's staffing intention: how intentions are gathered without becoming an approval gate is not decided (journey stage 2, gap)."
   - "What the handling is when the needs do not fit the funding envelopes is open; the code is listed where it can surface, with no operation to reopen an envelope."

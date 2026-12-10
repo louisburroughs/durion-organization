@@ -51,7 +51,6 @@ operations:
     guarantees: [1, 2, 3, 4]
     errors:
       - "pt.not-ready.customer-not-won"
-      - "pt.undecided.opportunity-won-not-defined"
       - "pt.not-found.customer-contract-not-in-register"
       - "pt.not-ready.register-entry-not-confirmed"
       - "pt.undecided.self-service-terms-in-register"
@@ -69,7 +68,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the handover received states the new account and its agreed terms, reviewed afterwards."
     open: true
-    open_note: "What starts the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2). Settled: an active subscription is not a condition (steward survey, Go-to-Market 3)."
+    open_note: "The fixed trigger of the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2). Settled: an active subscription is not a condition (steward survey, Go-to-Market 3); a customer is won when its signed contract is recorded in the register (second open register, Q-134)."
 
   - id: "pt:operation/new-account-handover/read-new-account-handover"
     purpose: "Read a handover: the new account and the agreed terms passed with it."

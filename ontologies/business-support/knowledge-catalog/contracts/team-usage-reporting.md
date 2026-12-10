@@ -64,7 +64,7 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 | A report is to be issued and no reporting period is defined | `bss.undecided.usage-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 | The use of a confidential service is to be shown in a usage report | `bss.undecided.confidential-service-use-in-usage-report` | No coaching or TMLU content is shown (guarantee 4) and no individual is named (guarantee 8); whether a count per team and per service is enough to keep a confidential service's use from pointing at a person in a small team is open until the rule on small-team counts exists (Business Support's data classification, Data Management & Security 18; Q-110) | Stops and raises the open question (entry, open question 6) |
 
-Settled and no longer raised: who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are to be retired in `errors.md`.
+Settled and no longer raised: who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are retired in `errors.md` with no replacement (Confirmation 16; for the readers code, also Q-110, 10 December 2026).
 
 ## Rules enforced
 

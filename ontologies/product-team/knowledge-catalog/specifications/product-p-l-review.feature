@@ -4,8 +4,12 @@
 # capability: pt:capability/product-p-l-review
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/contract/product-results-explanation; bss:catalog/policy/financial-advice-is-advisory
 # Roles are candidates from the graph. No figures, lines or periods are stated because none is recorded.
-# Not specified because undecided: reading the books directly; a disputed figure; how the reading reaches
-#          Product results reporting; what follows a reading found wrong at review.
+# Not specified because undecided: reading the books directly; what follows a reading found wrong at review.
+# Not specified here because decided elsewhere: a disputed figure stays as reported (scenario "Reading the P&L
+#          changes none of its figures") and goes to Product economics & profit participation (Financial
+#          Advisory 9, wide reading; open register 2, Q-095, 10 December 2026; Business Support's
+#          product-results-explanation specifies it); the reading reaches Product results reporting as
+#          "The team's P&L" (Product Evolution 19).
 Feature: Product P&L review
   Reading and interpreting the product's profit and loss from the books the
   Management Team keeps, so the team can act on it.

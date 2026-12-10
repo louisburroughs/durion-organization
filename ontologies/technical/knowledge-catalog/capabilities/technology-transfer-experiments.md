@@ -78,7 +78,7 @@ Not settled; each is an open question:
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), points 1 and 2.
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): why a tried method is not a recommendation.
 - [A mandatory cross-team change is declared and tracked in Shared services management](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md) (Management Team, draft), points 1 to 3.
-- No law is stated here. Whether a technology tried in a trial may be used under its licence for the trial has no source in the RAG; the existing code `tech.undecided.trial-licence-terms-not-defined` (Practical experimentation) covers the same gap.
+- No law is stated here. Whether a technology tried in a trial may be used under its licence for the trial has no source in the RAG. The rule for a technology trial is decided (AI & Agent Engineering 9, extended to every technology trial in Practical experimentation: Q-118, The Board's C-10, 10 December 2026): a trial starts before the licence checks only where the licence allows evaluation use without anyone signing for Durion, otherwise it waits for licence clearance (`tech.not-ready.trial-awaits-licence-clearance`, which replaces `tech.undecided.trial-licence-terms-not-defined`). Whether a given licence allows evaluation use stays evidence.
 
 ## Used by
 

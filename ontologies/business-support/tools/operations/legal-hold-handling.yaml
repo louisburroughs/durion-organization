@@ -125,7 +125,7 @@ operations:
       - fact: "The notice to suspend disposal, in an outside fraud investigation"
         to: "mgmt:subdomain/compliance"
         personal_data: true
-        note: "The Board, 10 December 2026, point 5 (mgmt2-034): Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve. No context-map row yet carries the notice to Compliance."
+        note: "The Board, 10 December 2026, point 5 (mgmt2-034): Compliance holds the hold notice. The notice goes on the row Records management & retention to Compliance (drawn in both maps). Compliance, not Records management & retention, tells Accounting & financial reporting which records to preserve, on its own row, never the hold notice (Q-028, second confirmation cycle, 10 December 2026); a disposal there still calls check-legal-hold when it takes effect. No cross-domain contract is written for the row."
       - fact: "The record of the hold"
         to: "bss:subdomain/records-management-retention"
         personal_data: true
@@ -243,7 +243,7 @@ events:
     operation: "bss:operation/legal-hold-handling/propose-hold-release"
 
 open_questions:
-  - "No event is defined: the hold-notice rows to each team's holders are drawn (Data Management & Security 14; open register bss-059, mgmt2-027), but no cross-domain contract says what the notice, the check or the notice of lifting carries (contract open question 2). The notice to Compliance in an outside fraud investigation (The Board, point 5) has no context-map row yet."
+  - "No event is defined: the hold-notice rows to each team's holders are drawn (Data Management & Security 14; open register bss-059, mgmt2-027), but no cross-domain contract says what the notice, the check or the notice of lifting carries (contract open question 2). The notice to Compliance in an outside fraud investigation (The Board, point 5) travels on the drawn row Records management & retention to Compliance; Compliance alone tells Accounting & financial reporting what to preserve (Q-028)."
   - "No operation receives a holder's confirmation that disposal is suspended: how a holder confirms is not described (contract open question 3)."
   - "No operation records the receipt of a hold request as its own step: the request is an input fact to propose-hold-scope. Whether receipt is acknowledged to the requester is not recorded."
   - "No decline or withdraw operation is designed, and none for changing a hold's scope while a matter runs: none is settled."

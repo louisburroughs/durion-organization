@@ -103,7 +103,7 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-found.retention-risk-review-not-found"
-      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.declined.outside-retention-risk-review"
     permission: "mgmt:permission/retention-risk-review/approve-retention-risk-review"
     callers:

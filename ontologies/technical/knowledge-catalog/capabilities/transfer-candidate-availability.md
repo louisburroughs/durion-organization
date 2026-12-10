@@ -18,6 +18,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-064)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, Availability)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29)
 ---
 
 # Transfer candidate availability
@@ -30,7 +33,7 @@ Subdomain **Advancement & transfer pathways**, in the Technical Team's **Talent 
 
 The graph relates the capability to **Membership & hiring** of a Product Team and of the Business Support Team ("selection of the member"). The Technical Team context map carries "members available for selection" out to the Product Teams and to the Business Support Team; the Product Team context map mirrors the row (Membership & hiring, "Into the Product Team"); the Business Support context map has no such row (Open questions 6).
 
-In the Management graph, Venture establishment (`mgmt:capability/venture-establishment`, Product portfolio management) relates to this subdomain as its "source of members available for transfer". No context-map row carries anything between Advancement & transfer pathways and Product portfolio management (Open questions 2).
+In the Management graph, Venture establishment (`mgmt:capability/venture-establishment`, Product portfolio management) relates to this subdomain as its "source of members available for transfer". Decided (C-29, 10 December 2026): a new row from Transfer candidate availability to Product portfolio management carries the same counts-and-consent view a selecting team is given, for forming a new team's first members or rebuilding a team that has lost most of its people. The row is for the cartographer to draw (Open questions 2).
 
 ## Roles
 
@@ -52,7 +55,7 @@ Which steps the secondary deterministic mode covers is not recorded (Open questi
 
 - A readiness review finds a member ready to transfer (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, trigger and stage 2, "Making the member available for selection").
 - A Product Team or the Business Support Team asks which Technical Team members are available for a need it has (`tech:journey/candidate-request-from-receiving-team`, stages 2 and 4).
-- In `mgmt:journey/new-venture-to-running-team`, stage 5, "Forming of the first members": a venture is authorized and funded, and its first members are being formed. What exactly is asked of this capability there is not recorded (Open questions 1 and 2).
+- In `mgmt:journey/new-venture-to-running-team`, stage 5, "Forming of the first members", or when Product portfolio management rebuilds a team that has lost most of its people: Product portfolio management asks which members are available and is given the same view as a selecting team (C-29).
 
 ## Ends when
 
@@ -71,10 +74,9 @@ Settled by a recorded decision:
 - **A person the Technical Team has declined is not marked unfit.** When the team declines a placed person (`tech:capability/placed-person-admission`), the decline limits the asking, not the person (leftover L2, 9 December 2026); the person's development plan continues where they are, and nothing about the decline is listed here as a fact about the person.
 - **No member is listed who has not been found ready.** Readiness is judged in Readiness review against the published criteria (graph description of `tech:capability/readiness-review`); this capability does not judge it.
 - **No member is listed on a lapsed finding.** A readiness finding lapses after a set period and needs a new review (Talent Development 3); a member whose finding has lapsed is not listed, and a listing resting on it ends. The transfer journeys start at the finding, so this capability is their first stage.
+- **Forming or rebuilding a team.** When Product portfolio management forms a new Product Team's first members or rebuilds a team that has lost most of its people, it is given the same counts-and-consent view as a selecting team and selects; the member must agree (Human Resources 10). The view never replaces a running Product Team's own selection of members from the Technical Team, which sits in Membership & hiring (C-29, 10 December 2026, with `pt-management`'s condition).
 
 Not settled; each is an open question:
-
-- Forming the first members of a new Product Team, where no team yet exists to select (Open questions 1).
 - The member does not confirm the profile, or does not want to be put forward (Open questions 4).
 - A ready member stays unselected for a long time: handled in `tech:journey/unselected-ready-member`. Decided (tech-064): a ready member left unselected for long is one whose readiness finding still stands (not lapsed), who is listed as available here, and whom no team has selected for the whole of the set period; Advancement and transfer reporting gives the count to the Management Team, not by name. The period is policy content (`tech-089`), not set.
 - A listed member is no longer ready, or leaves the team (Open questions 5).
@@ -108,13 +110,13 @@ No law is stated here. Which rules apply to passing an employee's assessment and
 
 ## Open questions
 
-1. **Who selects for a Product Team that does not exist yet.** One decision says a member "must be selected by a Product Team or the Business Support Team"; another says Product portfolio management forms the first members of a new Product Team; the Management graph gives the CTO "Selection of first members with technical skills". No source says whether the forming roles select in the new team's place, whether the first member must be selected some other way, or whether members available for transfer may be first members at all. No scenario covers it.
-2. **No context-map row carries members available for selection to Product portfolio management** (Management Team). The Management graph and journey map show the use; neither team's context map has the link, so no cross-domain contract was written for it and nothing says what the forming roles may be shown.
+1. *Closed (C-29, 10 December 2026):* Product portfolio management selects when it forms a new Product Team's first members or rebuilds a team that has lost most of its people, from the same view a selecting team is given; the member must agree. `tech.undecided.availability-outside-receiving-teams` is retired. Still open: which Product portfolio management role asks and selects (the Management graph gives the CTO "Selection of first members with technical skills"; a role question, parked in the Management domain map's open questions).
+2. **The row to Product portfolio management is decided but not yet drawn** (C-29): from Transfer candidate availability to Product portfolio management. No cross-domain contract and no event are written until it is.
 3. **What a profile holds, who may see it and for how long.** "Readiness evidence for the selecting team" is the only wording (graph). Whether remaining development needs are shown before selection (they are handed over after it, in Member transfer handover) is not recorded.
 4. **The member's say.** The graph's mode reason has the member confirm the profile before it is listed. Whether a member may decline to be put forward at all, for one team or for every team, is undecided (Technical journey map, *Answering a team's request*, stage 3, gap: "No capability covers asking a member whether they want to be put forward").
 5. **When a listing ends,** and which role ends it: on selection, on the member's withdrawal, or when the member leaves the team. Decided for one case: a listing ends when its readiness finding lapses (Talent Development 3); the period is not set.
 6. **The Business Support side.** The Technical context map shows "members available for selection" out to the Business Support Team; the Business Support context map has no such row, and the Technical journey map records that `bss:capability/member-selection` does not mention members made available by the Technical Team.
-7. **Use for cover, redeployment and retirement.** Four Management journeys use this capability (cover for a product, rebuilding a team, collective separation, a retired product's team). Their own gaps are open (whether Technical Team people may provide cover as individuals; whether affected people are offered places first). Not covered here.
+7. **Use for cover, redeployment and retirement.** Four Management journeys use this capability (cover for a product, rebuilding a team, collective separation, a retired product's team). Rebuilding a team is decided (C-29; Exceptions); the others are not, and no code is named for them since `tech.undecided.availability-outside-receiving-teams` retired. Their own gaps are open (whether Technical Team people may provide cover as individuals; whether affected people are offered places first). Not covered here.
 8. **How a receiving team selects** from those available is not yet defined (Product Team journey map, gap).
 9. **Which steps are deterministic** under the secondary mode is not recorded.
 10. **Role question, parked:** who holds the Talent pathway steward and Capability assessor roles is a role question for the Management domain map's open questions.

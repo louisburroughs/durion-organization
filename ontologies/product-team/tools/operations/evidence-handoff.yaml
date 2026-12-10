@@ -146,9 +146,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/ambiguity-detection/ambiguity-detection-method-approved"
+    direction: consumes
+    fact: "That an approved version of the ambiguity-detection method is available to Product Teams"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "pt:operation/evidence-handoff/record-evidence-package"
 
 open_questions:
-  - "No event: the row 'evidence' runs inside the Product Ontology domain (shared kernel), so no cross-domain contract carries it."
+  - "No event is emitted: the row 'evidence' runs inside the Product Ontology domain (shared kernel), so no cross-domain contract carries it. One method release is consumed on the row 'domain agent methods' (second confirmation cycle, 10 December 2026, Q-055): taking a method version stays the team's choice and is never a precondition of record-evidence-package."
   - "The personal-data flags (none) assume provenance does not name a practitioner; that is open (contract open question 1) and not reviewed by Data Management & Security."
   - "No operation records the outcome of the Catalog steward's review beyond the approval block; what the review decides is open (contract open question 3)."

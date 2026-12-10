@@ -32,6 +32,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01, C-05)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-038)
 ---
 
 # TMLU record keeping: capability contract

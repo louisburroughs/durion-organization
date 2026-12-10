@@ -8,9 +8,10 @@
 # escalation to Governance) and what is told of an engagement (Coaching & Advice 2) are decided.
 # Who may ask, and the offer after a failed facilitation, follow the Product Team's steward
 # survey, Management 11.
-# No scenario covers when a failed consensus is a persistent deadlock, what is kept of a check,
-# or the Business Support, Technical and Management Teams as the team guided: all are open
-# questions in the capability entry.
+# No scenario covers what is kept of a check, or the Business Support, Technical and Management
+# Teams as the team guided: both are open questions in the capability entry. No
+# persistent-deadlock criterion applies: the team's own statement that it cannot reach consensus
+# is taken (Conflict 4; second confirmation cycle, Q-045).
 # The wording on direct discussion follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4).
 Feature: Escalation readiness guidance
   A team that cannot reach consensus is helped, at its request,

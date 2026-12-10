@@ -133,7 +133,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared application, before it is put forward for Management Team approval."
     open: true
-    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). Still open: no cross-domain contract covers registrations on that row, so no event is defined."
+    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). The cross-domain contract for that row is widened to registrations, keeping its id, and the event prepared-ip-registration-for-approval is emitted here (second confirmation cycle, Q-107). Still open: Governance's consuming operations (approve-ip-registration, decline-ip-registration) are mgmt-strategy-governance's to write."
 
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
     purpose: "File an application the Management Team has approved with the offices."
@@ -249,7 +249,16 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/ip-registration-preparation/prepared-ip-registration-for-approval"
+    direction: emits
+    fact: "The prepared IP registration application"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application"
+
 open_questions:
-  - "No context-map row carries a registration to the Management Team or the decision back, and no cross-domain contract exists, so no event is defined (contract open question 1)."
+  - "Decided (second confirmation cycle, 10 December 2026, Q-107): the row 'IP assignments and registrations for approval; the decision back' carries the application out and the decision back, under the widened cross-domain contract (id kept). The event for the decision back is not named yet (Governance's); until then hand-over-ip-registration-filing takes the decision as an input fact with no consumes entry."
   - "Which IP Durion registers and where, who files, prosecution and office fees are open (contract open questions 2 to 4)."
   - "Personal data is marked false pending the open question on applications that identify a person; to be reviewed by Data Management & Security."

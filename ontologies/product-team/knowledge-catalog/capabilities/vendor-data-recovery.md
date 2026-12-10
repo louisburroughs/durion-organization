@@ -56,7 +56,7 @@ Settled by a recorded decision:
 
 - **The vendor's contract sets what the vendor must return.** Contract ending and transfer support passes this to DevOps on the Legal 11 row; this capability does not read the contract itself.
 - **The role approves before the team leaves the vendor.** Nothing is taken as recovered until the approval.
-- **Customer environment migration is another capability.** [Customer environment and data migration](customer-environment-and-data-migration.md) sets up a new customer's environment; whether it does anything at a vendor exit is its own open question 1, not settled here.
+- **Customer environment migration is another capability.** [Customer environment and data migration](customer-environment-and-data-migration.md) sets up a new customer's environment and does nothing at a vendor exit (its open question 1, settled by Product Development 11 and pt2-051).
 - **Disposal of the vendor's copies is not here.** Records disposal sits in Records management & retention and the holder's disposal capability.
 
 Not settled; each is an open question:

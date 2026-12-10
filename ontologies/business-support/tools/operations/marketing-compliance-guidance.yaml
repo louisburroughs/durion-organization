@@ -198,7 +198,17 @@ operations:
     open: true
     open_note: "Whether the constraints reach a team only inside the published method or template, or also on their own, is not recorded; the Management Team's roles are not callers while whether templates cross to it is open."
 
+events:
+  - id: "mgmt:event/obligations-register-publication/register-version-published"
+    direction: consumes
+    fact: "That a new version of the obligations register has been published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
+
 open_questions:
-  - "No event is written: no context-map row carries the constraints into Marketing methods & training, and what crosses to teams goes with the methods and templates (contract open question 1)."
-  - "No operation tells teams using a flagged or updated method or template: the route is not set out (contract open question 4)."
+  - "The consumed event register-version-published rests on the row 'Compliance to Marketing methods & training', the obligations register read directly (Q-097, second confirmation cycle, 10 December 2026). No cross-domain contract is written for that row; the event cites the register's contract with Regulatory & compliance advisory, which names the register's direct readers (as legal-awareness-training does). Whether the row gets its own contract, or that contract lists Marketing methods & training among its readers, is for mgmt-risk-compliance."
+  - "No event carries Legal's explained constraints or the published privacy requirements into Marketing methods & training: no context-map row carries them (contract open question 1). What crosses to teams goes with the methods and templates."
+  - "No operation sends teams a separate notice of a flagged or updated method or template: they are told by the flag on the published method, on the published-once row (Marketing & Analytics Enablement 3; contract open question 4, settled; confirmed by The Board, C-11 item 6)."
   - "No operation checks a team's campaign material: a new Product Team capability in Go-to-Market does, using this guidance (Marketing & Analytics Enablement 8; contract open question 7)."

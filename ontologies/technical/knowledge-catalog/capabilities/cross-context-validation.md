@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Cross-context validation

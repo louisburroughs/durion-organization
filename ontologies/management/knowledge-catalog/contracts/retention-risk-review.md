@@ -80,12 +80,12 @@ Promises the capabilities that decide retention actions that what reaches them f
 | A review is asked for and none is held for what is asked | `mgmt.not-found.retention-risk-review-not-found` | Nothing is returned; the absence is not a finding that there is no retention risk. *Proposed shape*; no scenario covers it | Checks what is asked for |
 | Anything about one person from a review is asked for from outside Human Resources | `mgmt.not-permitted.individual-retention-risk-requested` | Nothing about the person is returned (guarantee 5) | Asks for retention-risk trends in aggregate |
 | The review is asked to decide pay, reward, a benefit or a programme, or to have a ready member selected, placed or moved | `mgmt.declined.outside-retention-risk-review` | Nothing changes (guarantees 3 and 6) | Pay and reward decisions, Well-being programmes or Benefits programme design decide; the receiving team selects |
-| A group is so small that a retention-risk trend could point to one person | `mgmt.undecided.people-risk-aggregation-level` | No trend for that group is passed on (guarantee 4) | Stops and raises the open question (entry, open question 4) |
+| A group is so small that a retention-risk trend could point to one person | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.people-risk-aggregation-level`, second confirmation cycle, Q-044, 10 December 2026) | No trend for that group is passed on as it stands (guarantee 4): the group is merged with another or withheld, and the reason is given (Risk & Compliance 7) | Merges or withholds the group. The size below which a group is too small is policy content, still open (Management domain map open question 13) |
 | The Technical Team, or another team, asks what came of a review | `mgmt.undecided.retention-risk-findings-to-a-team` | Nothing is passed to the team | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4, 5 and 9 (anonymised patterns, point 4); the aggregation-level error.
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4, 5 and 9 (anonymised patterns, point 4); the small-group error (`mgmt.not-permitted.fact-identifies-a-person`).
 - `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 3 (the review sets no pay).
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team` and `pt:catalog/policy/team-selects-its-own-members`: guarantee 6 and the `declined` error.
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 7.

@@ -64,10 +64,12 @@ Feature: TMLU record keeping
 
   Scenario: Custody of the original passes to Governance when a termination case opens
     Given a member has a current TMLU in the Technical Team's own TMLU records
-    When a termination case concerning the member opens
+    And Employment & separation has told the team that a termination case concerning the member has started, after telling the member
+    When the team hands over the original
     Then the team sends the original to Governance
     And the person covering the governance role stores it
-    And the team keeps a copy
+    And the team keeps a copy in its own TMLU records, marked as a copy, with the fact and date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
 
   Scenario: No original passes to Governance without a termination case
     Given a member has a current TMLU in the Technical Team's own TMLU records

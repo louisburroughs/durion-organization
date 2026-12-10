@@ -37,7 +37,7 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Recorded service usage | That a team requested a Business Support service, and which service; as a record of use and never as a charge | Held in Service usage & demand reporting, for Team usage reporting, Demand and capacity planning and Service satisfaction measurement (same subdomain); read by the Service demand analyst and the Service request coordinator | no: per team and per service only, no named individuals (Team Management other 17), subject to confirmation by Data Management & Security |
+| Recorded service usage | That a team requested a Business Support service, and which service; as a record of use and never as a charge | Held in Service usage & demand reporting, for Team usage reporting, Demand and capacity planning and Service satisfaction measurement (same subdomain); read by the Service demand analyst and the Service request coordinator | no: per team and per service only, no named individuals (Team Management other 17); the requester's name and the request as the team worded it are never copied into it (confirmed with Data Management & Security, Q-110) |
 
 ## Preconditions
 
@@ -53,7 +53,7 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 5. Recorded service usage is there for the Service demand analyst to draw on, to report usage back to the team, to plan Business Support's capacity and to ask the team how its request was handled ("Recorded service usage is there for reporting, planning and satisfaction measurement"; precondition 1 of the contracts for Team usage reporting, Demand and capacity planning and Service satisfaction measurement).
 6. Recorded service usage says nothing about the team's vacancy, candidates or hiring decision (entry, Exceptions; journey outcome, "the team runs its own hiring"). No scenario: the specification states what the record rests on (guarantee 2).
 7. A screening is recorded as service usage after it is delivered, from Candidate screening support's report, as that a screening was delivered to the team; the record holds no candidate data ("A delivered screening is recorded as service usage with no candidate data"; People Enablement 1).
-8. Recorded service usage is counted per team and per service only and names no individual ("Recorded service usage names no individual"; Team Management other 17, subject to confirmation by Data Management & Security).
+8. Recorded service usage is counted per team and per service only and names no individual; the requester's name and the request as the team worded it are never copied into the usage record ("Recorded service usage names no individual"; Team Management other 17; confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
 
 ## Error behaviour
 
@@ -101,5 +101,5 @@ No edge to Hiring and interviewing training and materials (`bss:capability/hirin
 3. Which teams' requests are recorded (entry, open question 3), and whether hiring and interviewing training is a listed service (entry, open question 4).
 4. Who may read recorded service usage outside the Service Management domain; `mgmt:journey/service-performance-review` uses this capability and no context-map row carries service usage to the Management Team (entry, open question 6).
 5. Confidential services, unlisted requests, and a request withdrawn or changed (entry, open question 5).
-6. How long a usage record is kept (entry, open question 7). That it holds no personal data is decided (Team Management other 17) and awaits confirmation by Data Management & Security.
+6. How long a usage record is kept (entry, open question 7). That it holds no personal data is decided (Team Management other 17) and confirmed with Data Management & Security (Q-110, 10 December 2026); how small-team counts are shown is policy content still open (Data Management & Security 18).
 7. The codes `bss.not-found.no-service-request-recorded`, `bss.not-ready.service-usage-not-recorded` and `bss.undecided.service-request-withdrawn-or-changed` are reused; their recorded meanings name intake and the demand view, not usage recording.

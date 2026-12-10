@@ -18,7 +18,9 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - pt:catalog/capability/strategic-domain-modeling
   - pt:catalog/contract/strategic-domain-modeling
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1, 11 and 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
 ---
 
 # Domain modeling and context mapping method
@@ -55,7 +57,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-*Proposed* boundary, drawn from the candidate journeys and not from a decision: a person holding the Ontology methodologist role has set the method, new or revised, and it is available to Product Teams on the open host service and to Domain agent methods. What follows is not this capability: drawing a product's domain map and context map sits in the Product Team's Strategic domain modeling and Bounded context mapping; telling teams that a method changed or was retired has no capability (gap, `tech:journey/ontology-method-development`, stage 8).
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: a person holding the Ontology methodologist role has set the method, new or revised, and it is available to Product Teams on the open host service and to Domain agent methods. What follows is not this capability: drawing a product's domain map and context map sits in the Product Team's Strategic domain modeling and Bounded context mapping. Teams learn that a method was revised or withdrawn from the method event this capability emits when it sets a version (Exceptions); no further notice is sent.
 
 ## Exceptions
 
@@ -67,10 +69,7 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 - **The guidelines are not changed through the method.** The product-ontology guidelines are proposed by the Technical Team and approved in Standards (guidelines README). A method that should become a rule goes on as a proposal to revise the guidelines (`tech:journey/ontology-method-development`, hands to "Revision of the product-ontology guidelines").
 - **A revised method reaches Domain agent methods as a message.** It crosses as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 11).
 - **The method is used for the context map too.** Journeys that build or move an ontology use context mapping when drawing the map: in `pt:journey/existing-product-ontology-build` the method is used at stage 8, "Drawing of the context map", as well as at stage 7 (Knowledge Engineering 12).
-
-Not settled; each is an open question:
-
-- How teams learn that the method was revised or retired (open question 1).
+- **Teams learn of a revised or withdrawn method from the method events.** A Product Team learns of it from the method events on the existing row "ontology methods, coaching" (here `tech:event/domain-modeling-and-context-mapping-method/ontology-method-set`); a withdrawal is a method version that withdraws the method. The notice binds no team (second confirmation cycle, 10 December 2026: open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board in `BOARD-ANSWERS.md`; Technical survey decisions, Knowledge Engineering 1; Product Team survey decisions, Product Ontology 16).
 
 ## Rules it depends on
 
@@ -99,7 +98,7 @@ No legal point arises: the method is internal practice. Nothing here states a la
 
 ## Open questions
 
-1. **Notice of a changed method.** "No capability covers retiring a superseded ontology method or telling teams that still use it" (gap, `tech:journey/ontology-method-development`, stage 8); `tech.undecided.ontology-method-change-notice-not-defined`.
+1. **Notice of a changed method.** Settled 10 December 2026 (second confirmation cycle, Q-126): teams learn from the method events on the existing row, and the notice binds no team (Exceptions). `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. The gap at stage 8 of `tech:journey/ontology-method-development` ("No capability covers retiring a superseded ontology method or telling teams that still use it") is the Technical steward's to reword.
 2. **Hand-off to agent methods.** Decided 7 December 2026 (Knowledge Engineering 11): an agreed "method revised" message on the row "knowledge-engineering method", with no new capability (Exceptions). The row's cross-domain contract is not written; the message is to be added to the context map's row.
 3. **Stage 8.** Decided 7 December 2026 (Knowledge Engineering 12): stage 8 of `pt:journey/existing-product-ontology-build` uses the method (Exceptions); the graph's journey stage is to be changed.
 4. **Standing of the lifecycle.** Guide 2 tags the lifecycle *Established*, while the guidelines as a whole are `status: draft`, approved in Standards only as far as recorded. Whether any part of the method binds a team is therefore read from the policy above (point 3), not from the tag. Needs agreement from `mgmt-shared-operations`.

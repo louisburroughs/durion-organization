@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-066)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-032, confirmed by The Board on 10 December 2026)
 ---
 
 # Customer screening referral: capability contract
@@ -95,11 +96,11 @@ No edge is reported to Trade compliance advice (`bss:capability/trade-compliance
 - Specification: [`../specifications/customer-screening-referral.feature`](../specifications/customer-screening-referral.feature)
 - Rules: none written in the Product Team catalog
 - Decisions: Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"
-- Cross-domain contracts it relies on: none written yet. The context-map row "Sales & customer contracts: Trade-screening referrals; the result back" (Product Team map, Management Team table; Management map, "Product Teams / Compliance") carries the referral and the result (open question 1).
+- Cross-domain contracts it relies on: the screening half of [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](../../../management/knowledge-catalog/contracts/compliance-to-product-engineering-trade-compliance-programme-and-screening.md) (Management Team owns it), which by the second open register's Q-032 either is relinked to, or splits off a contract on, the row "Sales & customer contracts: Trade-screening referrals; the result back" (Product Team map, Management Team table; Management map, "Product Teams / Compliance"); `mgmt-risk-compliance` chooses the form (open question 1).
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 2; context-map row "Sales & customer contracts: Trade-screening referrals; the result back"): the referral and the result cross between Sales & customer contracts and Compliance on that row; `pt.undecided.screening-referral-handover-not-agreed` is no longer used here and is to be retired (open register 2, confirmation 16). The row "Product engineering: Trade-compliance programme and screening; the product's classification back" stays for the product's classification. No cross-domain contract is written for the referral row yet, so no event is defined.
+1. Settled (steward survey, Go-to-Market 2; context-map row "Sales & customer contracts: Trade-screening referrals; the result back"): the referral and the result cross between Sales & customer contracts and Compliance on that row; `pt.undecided.screening-referral-handover-not-agreed` is no longer used here and is to be retired (open register 2, confirmation 16). The row "Product engineering: Trade-compliance programme and screening; the product's classification back" stays for the programme and the product's classification, its label narrowed to "Trade-compliance programme". Settled (second open register, Q-032, confirmed by The Board on 10 December 2026): Sales & customer contracts receives the screening result and the match decision (`mgmt:event/sanctions-and-export-screening/screening-result`, `.../match-decision`), consumed by `record-screening-result`. Still open: whether the screening is carried by the existing Compliance contract relinked to this row or by a new contract split from it (`mgmt-risk-compliance`'s choice; the tool design names the existing contract id until then).
 2. Settled (steward survey, Go-to-Market 2): a result is a condition of signing and activating, not of agreeing terms.
 3. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result closes the opportunity and the prospect is told one fixed message (guarantee 7). Still open, for Compliance and Business Support's Legal: the wording of the message and what may lawfully be disclosed to a blocked party (E, US federal and state first, then Canada; no source in the RAG).
 4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups wait for a clear result before billing. Existing customers whose result changes are open.

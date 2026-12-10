@@ -39,7 +39,7 @@ Candidate. Mode: AI-led and human-approved, with an AI-assisted secondary mode. 
 
 - A compliance filing or notice falls due (`mgmt:journey/regulatory-filing`, trigger); or
 - a regulator or government agency announces an inspection or sends a routine notice (`mgmt:journey/regulatory-inspection`, trigger).
-- In `mgmt:journey/capital-raise`, stage 6, "Offering filing with securities regulators": the capability is used beside Offering filings. What starts it there is not stated; see Open questions, 1.
+- In `mgmt:journey/capital-raise`, stage 6, "Offering filing with securities regulators": the capability is used beside Offering filings, and prepares and submits nothing for the offering filing (second confirmation cycle, Q-047, 10 December 2026); see Open questions, 1.
 
 ## Ends when
 
@@ -62,7 +62,6 @@ Not settled; each is an open question:
 - Who signs a filing for the corporation (journey gap).
 - A filing is late, or the regulator rejects it or asks for more.
 - The content an owning domain supplies is missing or is disputed.
-- What this capability does in the capital raise beside Offering filings.
 
 ## Rules it depends on
 
@@ -87,7 +86,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What this capability does in stage 6 of the capital raise. The context map gives the offering filing to New investor relations ("Securities regulators and New investor relations, Offering filings") and gives Compliance only the rules ("Compliance to New investor relations, Securities and offering rules"), and the routine-filing journey excludes offering filings. The sources allow at least three readings, and none is chosen here: other compliance filings or notices the raise makes due; Compliance's part in preparing or reviewing the offering filing; or a stage that needs only Offering filings and the obligations register. For the steward: it changes the journey's stage 6. Needs agreement from `mgmt-finance-investor-relations`.
+1. *Decided (second confirmation cycle, Q-047, 10 December 2026; Finance & Investor Relations 14):* Compliance's part in an offering is the securities and offering rules on the row "Compliance to New investor relations" and the compliance gate; it does not take part in the submission, which is Offering filings'. `mgmt.undecided.compliance-part-in-offering-filing` is retired; the gate clearance and the takeover of a regulator inquiry stay. Still for the steward: whether this capability's use at stage 6 of `mgmt:journey/capital-raise` should stay, since it does nothing for the offering filing there.
 2. The line between a routine inspection or notice and an inquiry or audit (gap in `mgmt:journey/regulatory-inspection`, stage 2). For the steward: it decides which capability handles a notice. *Decided for tax (steward survey Risk & Compliance 10, 7 December 2026):* routine questions on a filed tax return stay in Tax & statutory filings; an assessment, enquiry or audit runs the inquiry journey. Also decided: routine filings and health and safety reports go through this capability with one approval of the whole filing, and Regulator relationship management keeps the record only.
 3. Who signs a filing for the corporation (gap in `mgmt:journey/regulatory-filing`, stage 4), and whether the law requires a named person's signature for a given filing.
 4. Which filings fall due: none is published in the obligations register, and the US states (and Canadian provinces) where people and customers are located are not listed.

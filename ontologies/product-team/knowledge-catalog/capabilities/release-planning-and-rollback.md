@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-25)
 ---
 
 # Release planning and rollback
@@ -91,7 +92,7 @@ Not settled; each is an open question:
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/product-incident` | 4, Handling and resolution |
-| `pt:journey/production-release` | 1, Planning of the release and its risk; 3, Notice of the change to support and customers; 6, Roll-back when the release fails |
+| `pt:journey/production-release` | 1, Planning of the release and its risk; 3, Notice of the change to support and customers; 6, Roll-back when the release fails; 7, Periodic delivery-risk input to the team's risk report (with the Delivery engineer and the Work coordinator, who receives it for Team risk reporting; The Board, 10 December 2026, C-25; the graph edge is for the Product Team steward) |
 | `pt:journey/feature-delivery` | 7, Release of the feature |
 | `pt:journey/help-content-update` | 1 |
 | `pt:journey/release-education-readiness` | 1 |

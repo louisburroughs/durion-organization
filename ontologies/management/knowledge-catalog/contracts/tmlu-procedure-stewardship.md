@@ -24,6 +24,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2, 15, 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036, Q-050)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-038, Q-051)
 ---
 
 # TMLU procedure stewardship: capability contract

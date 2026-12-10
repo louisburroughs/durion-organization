@@ -23,6 +23,7 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-006)
 ---
 
 # Documentation and permissions checks: capability contract
@@ -67,8 +68,9 @@ Promises every Product Team that runs the checks in its own pipeline a result, a
 6. The checks change nothing in the team's OpenAPI document or permissions file, and the result stays with the team (first scenario; cross-domain contract "pipeline tooling, CI checks", Permitted interactions).
 7. When a team changes a contract, it can run the checks in its own pipeline after it updates the API documentation and have the result before deployment (scenario "After a contract change the team runs the checks before deployment"; decision, Delivery Practices & Tooling 5, needs agreement from `pt-product-development`).
 8. A release of the checks carries a Semantic Versioning version number and is approved by a Pipeline tooling engineer other than its builder (scenario "A release of the checks is versioned and approved by an engineer other than its builder"; decision, Delivery Practices & Tooling 4).
+9. A rejection is a finding the Product Team weighs in its release decision; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check. Where it blocks, the Product Team raises `pt.declined.blocking-check-failed`; the Technical Team blocks nothing (guarantee 5) (open register 2, Q-006, confirmed 10 December 2026; Knowledge Engineering 2; Product Team decisions, Product Ontology 8 and 10; scenario "A rejection is a finding the team weighs, and blocks only where the team or an approved standard makes it blocking").
 
-Not promised, because nothing recorded supports it: what a stale entry is or that staleness is checked (precondition 5); that a rejection stops the team's pipeline or release; that any team must run the checks; that a team's result reaches Standards or the Technical Team.
+Not promised, because nothing recorded supports it: what a stale entry is or that staleness is checked (precondition 5); that a rejection stops the team's pipeline or release by default (guarantee 9); that any team must run the checks; that a team's result reaches Standards or the Technical Team.
 
 ## Error behaviour
 
@@ -85,7 +87,6 @@ Not promised, because nothing recorded supports it: what a stale entry is or tha
 | A team runs the checks and no OpenAPI document is given | `tech.not-found.openapi-document-not-found` (existing) | No result is given (precondition 4) | Generates the OpenAPI document or states which one is meant |
 | A team runs the checks and no permissions file is given | `tech.not-found.permissions-file-not-found` (new) | No result is given on permissions; no operation is reported as having its entry (precondition 4) | States which permissions file is meant, or records one in Permissions catalog maintenance |
 | A check on staleness is to run and what "stale" means is not set | `tech.undecided.staleness-meaning-not-defined` (new) | No entry is reported stale or current on an assumed meaning (precondition 5) | Stops and raises the open question (entry, open question 1) |
-| A rejection is to be treated as stopping, or not stopping, the team's pipeline or release | `tech.undecided.documentation-check-rejection-effect-not-defined` (new) | The result stands as the team's finding; the Technical Team approves or blocks nothing (guarantee 5) | Stops and raises the open question (entry, open question 2); the team decides its own release meanwhile |
 | A check is to be made mandatory in Product Team pipelines | `tech.undecided.standards-check-mandatory-or-offered` (existing) | The release stays available; nothing is imposed | Stops and raises the open question (entry, open question 3) |
 | The Technical Team is asked to run the checks in a team's pipeline or to report a team's shortfall | `tech.declined.standards-checks-are-run-by-teams` (existing) | Nothing is run or reported by the Technical Team (guarantee 5) | The team runs the checks in its own pipeline |
 | The checks are asked to correct documentation, add or decide a permission, or approve or block a release | `tech.declined.documentation-checks-correct-nothing` (new) | Nothing in the team's files or release is changed (guarantees 5 and 6) | The team corrects its documentation in API documentation and its permissions in Permissions catalog maintenance, and decides its own release |
@@ -107,9 +108,9 @@ Edges to other capabilities of `pt:journey/pre-release-ontology-check`. Report o
 | Documentation and permissions checks | parallel_with | Contract compatibility checking (`tech:capability/contract-compatibility-checking`) | Same stage (4); guide 6 lists both checks for every build; no source orders them |
 | Documentation and permissions checks | parallel_with | MCP catalog generation (`pt:capability/mcp-catalog-generation`) | Same stage (4); no source orders the check before generation |
 | Documentation and permissions checks | precedes | Catalog change control (`pt:capability/catalog-change-control`) | Stage 4 before stage 6, where findings go before the team. Not `requires`: no source says the result is an input it needs |
-| Documentation and permissions checks | precedes | Release planning and rollback (`pt:capability/release-planning-and-rollback`) | Stage 4 before stage 6. Not `requires`: how a rejection bears on the release decision is not decided (entry, open question 2) |
+| Documentation and permissions checks | precedes | Release planning and rollback (`pt:capability/release-planning-and-rollback`) | Stage 4 before stage 6. Not `requires`: a rejection is a finding the team weighs in its release decision, and blocks only where the team or an approved standard makes the check blocking (guarantee 9) |
 
-In `pt:journey/contract-change-implementation`, proposed from the decision (Delivery Practices & Tooling 5): API documentation (`pt:capability/api-documentation`) `precedes` Documentation and permissions checks, which `precedes` Release deployment (`pt:capability/release-deployment`). Not `requires`: how a rejection bears on deployment is not decided (entry, open question 2).
+In `pt:journey/contract-change-implementation`, proposed from the decision (Delivery Practices & Tooling 5): API documentation (`pt:capability/api-documentation`) `precedes` Documentation and permissions checks, which `precedes` Release deployment (`pt:capability/release-deployment`). Not `requires`: a rejection is a finding the team weighs before deployment, not a gate set here (guarantee 9).
 
 ## Links
 
@@ -123,7 +124,7 @@ In `pt:journey/contract-change-implementation`, proposed from the decision (Deli
 ## Open questions
 
 1. What "stale" means (entry, open question 1): precondition 5.
-2. The effect of a rejection on the team's pipeline and release (entry, open question 2).
+2. *Closed* (open register 2, Q-006, 10 December 2026): the effect of a rejection is guarantee 9; `tech.undecided.documentation-check-rejection-effect-not-defined` is no longer raised here (entry, open question 2).
 3. Whether a check may be made mandatory (entry, open question 3).
 4. Whether a sandbox trial comes before a release (entry, open question 4): precondition 3. What makes a release available is decided (Delivery Practices & Tooling 4).
 5. Whether guide 5's *Established* documentation rules can stand as the definition a check tests (entry, open question 5).

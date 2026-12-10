@@ -5,9 +5,11 @@
 # sources: ontologies/product-team/domain-models/context-map.md (section 1: "new accounts"),
 #          ontologies/product-team/domain-models/journey-map.md (Winning a customer, stages 6 to 8),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134:
+#          a customer is won when its signed contract is recorded in the register)
 # rules: pt:catalog/policy/team-keeps-its-customer-contract-register
-# Not covered, because undecided: what makes a customer won and starts the handover; a handover to
+# Not covered, because undecided: the fixed trigger that starts the handover once the customer is won; a handover to
 # Customer onboarding & education; a self-service customer; a handover found wrong on review.
 # See Open questions in capabilities/new-account-handover.md.
 Feature: New account handover

@@ -34,11 +34,6 @@ operations:
         personal_data: true
         required: always
         note: "From the subdomain that holds it; whether it may hold personal data is open (contract Inputs)."
-      - fact: "The request for Compliance's part in an offering filing"
-        from: "mgmt:subdomain/new-investor-relations"
-        personal_data: false
-        required: open
-        note: "Open: what is asked of this capability in a capital raise (contract open question 1)."
     outputs:
       - fact: "The prepared filing, for approval"
         to: "mgmt:role/compliance-officer"
@@ -50,7 +45,6 @@ operations:
       - "mgmt.declined.filing-kept-in-another-subdomain"
       - "mgmt.not-found.obligation-not-in-register"
       - "mgmt.undecided.jurisdictions-not-listed"
-      - "mgmt.undecided.compliance-part-in-offering-filing"
     permission: "mgmt:permission/regulatory-filings-and-inspections/propose-filing"
     callers:
       roles:
@@ -63,7 +57,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared filing, before it is treated as ready for the disclosure gate or for submission."
     open: true
-    open_note: "Which filings fall due is not published, by which link owning subdomains supply content is not recorded, and what the capability does beside Offering filings is open (contract open questions 1 and 6)."
+    open_note: "Which filings fall due is not published, and by which link owning subdomains supply content is not recorded (contract open question 6). Beside Offering filings this capability prepares nothing: Compliance's part in an offering is the securities and offering rules on the row to New investor relations and the compliance gate (Finance & Investor Relations 14); an offering filing brought here is declined as kept in another subdomain (second confirmation cycle, Q-047, 10 December 2026)."
 
   - id: "mgmt:operation/regulatory-filings-and-inspections/approve-filing"
     purpose: "Approve a prepared routine compliance filing, which submits it to the regulator or government agency and records it."
@@ -103,7 +97,6 @@ operations:
       - "mgmt.declined.prepared-filing-not-accepted"
       - "mgmt.undecided.filing-signatory-not-named"
       - "mgmt.undecided.filing-late-or-rejected"
-      - "mgmt.undecided.compliance-part-in-offering-filing"
     permission: "mgmt:permission/regulatory-filings-and-inspections/approve-filing"
     callers:
       roles:
@@ -231,7 +224,7 @@ operations:
     open_note: "The callers are roles the journeys name beside this capability; which roles may read the status is not recorded."
 
 open_questions:
-  - "What this capability does in stage 6 of the capital raise is open; no operation prepares, reviews or submits an offering filing (contract open question 1)."
+  - "Decided (second confirmation cycle, Q-047, 10 December 2026): in stage 6 of the capital raise no operation here prepares, reviews or submits an offering filing; Compliance's part is the securities and offering rules on the row to New investor relations, and the compliance gate and the takeover of a regulator inquiry stay as they are (Finance & Investor Relations 14). mgmt.undecided.compliance-part-in-offering-filing is retired (contract open question 1)."
   - "No operation records a signature: who signs a filing for the corporation is not recorded, and the list of signatories is kept in Governance (contract open question 4)."
   - "No operation records a decline: a prepared filing that is not accepted stays unsubmitted and is proposed again (mgmt.declined.prepared-filing-not-accepted)."
   - "Regulators and government agencies are an external party on the Management context map; no contract covers the link, so no event is defined for a submission or a notice."

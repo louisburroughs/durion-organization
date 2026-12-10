@@ -59,7 +59,7 @@ operations:
     errors:
       - "mgmt.not-ready.people-risk-signals-not-available"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
-      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.undecided.people-risk-report-content-and-timing"
       - "mgmt.not-permitted.people-risk-signal-outside-its-route"
     permission: "mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report"
@@ -101,7 +101,7 @@ operations:
     errors:
       - "mgmt.not-found.people-risk-report-not-found"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
-      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
     permission: "mgmt:permission/aggregate-people-risk-reporting/approve-people-risk-report"
     callers:
       roles:
@@ -114,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the report is aggregate, that no individual can be identified in it, and that it is passed to Enterprise risk."
     open: true
-    open_note: "The approving person has no recorded test for a small group: the level of aggregation is not decided (contract open question 1)."
+    open_note: "A group too small to hide a person is merged or withheld, with the reason given to Enterprise risk, under mgmt.not-permitted.fact-identifies-a-person (Risk & Compliance 7; Q-044, second confirmation cycle, 10 December 2026). The size below which a group is too small is policy content, not set (contract open question 1)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report"
     purpose: "Record that a compiled people-risk report is not approved, and why, so that nothing from it reaches Enterprise risk."
@@ -203,7 +203,7 @@ events:
     operation: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
 
 open_questions:
-  - "The level of aggregation that keeps a person unidentifiable in a small company is not decided; no operation applies a threshold, and the approval is the only safeguard recorded."
+  - "The size threshold that keeps a person unidentifiable in a small company is policy content, not set (Management domain map open question 13); until it is, the approval applies the merge-or-withhold rule (mgmt.not-permitted.fact-identifies-a-person; Q-044, 10 December 2026) and no operation applies a numeric threshold."
   - "Whether the contributing subdomains supply trends already in aggregate, or this capability reads their records, is open. If it reads records, propose-people-risk-report would touch personal data and its flags change."
   - "A team's own people-risk signal (for example a single-person dependency) and the Technical Team's outcome report have no route into this capability; no operation takes them in."
   - "Nothing comes back from Enterprise risk on the context-map row; risk insight sharing to Organizational well-being has no row and no input is defined for it."

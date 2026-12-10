@@ -42,7 +42,7 @@ People-practice training & materials (Business Support Team, People Enablement) 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for training | That the team wants training | no | For training; the materials need no request |
+| Request for training | That the team wants training | no | For training; the materials need no request. The team's own event `pt:event/member-selection-and-hiring/training-requested`, from `request-training` (second confirmation cycle, Q-112) |
 
 The link is "Out to the team" in both maps, so nothing else is required of the team.
 

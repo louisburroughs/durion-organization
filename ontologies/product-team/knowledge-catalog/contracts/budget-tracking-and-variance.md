@@ -27,6 +27,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-130)
 ---
 
 # Budget tracking and variance: capability contract
@@ -56,7 +58,7 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | A funding request for a running team's shortfall | The stated need, its cost and the shortfall (Finance 9; pt-055) | Product portfolio management (Management Team), as the event `pt:event/budget-tracking-and-variance/extra-funding-requested` under the two-way cross-domain contract `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests`, on the row "Funding requests; the decision back" (pt2-027) | no |
 | The recorded decision back | The decision on a funding request, recorded against the request it answers, for the team's consensus on any revision of its budget (confirmation 9) | Team budget & P&L; Team finance steward | no |
 
-Apart from the funding request, nothing leaves the team from this capability; the decision back returns here on the same two-way row. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
+Apart from the funding request, nothing leaves the team from this capability; the decision back returns here on the same two-way row. The comparison reaches Business Support's advisors only as part of the product results, forecast and recorded spend the team assembles and shares when it asks for advice, on the row "Team budget & P&L | expense, budget and funding advice" (Financial Advisory 7); a financial risk reaches Enterprise risk only inside the team's one risk report (L3). Neither is an output of this capability (question 4, settled).
 
 ## Preconditions
 
@@ -92,7 +94,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The caller asks which variances call for the team's decision, or whether one is a matter for the Management Team | `pt.undecided.variance-thresholds-undefined` (*new*) | Every variance is shown; none is ranked on an assumed threshold | Stop and raise the open question (question 1) |
 | The comparison is asked for a period no rule defines | `pt.undecided.budget-tracking-period-undefined` (*new*) | Open | Stop and raise the open question (question 2) |
 | The actuals for the period have not come back from the books (precondition 4) | New code needed (listed in the survey knock-on notes; replaces the earlier `undecided` code for the source of actuals, which Finance 8 settles) | No comparison is given for that period, and no remaining budget is worked out; earlier comparisons are unchanged | Ask again once the books have sent the actuals |
-| The comparison, or a stated need, is to pass outside the team | `pt.undecided.budget-comparison-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link | Stop and raise the open question (question 4) |
+
+No longer raised here (second confirmation cycle, 10 December 2026, Q-130): `pt.undecided.budget-comparison-handover-not-agreed`, retired with no replacement (open question 4).
 
 Failures of the spend report and the usage report themselves are defined by the Management and Business Support contracts, not here.
 
@@ -133,7 +136,7 @@ Parked:
 1. **Variance thresholds**, and when a variance becomes a matter for the Management Team.
 2. **The budget period and the reporting period.**
 3. Settled (Finance 8 and 10): revenue and cost actuals, with the cost of issued credits and refunds, come from Accounting & financial reporting. The context-map row and its cross-domain contract are not written yet; exactly how credits count in profit participation is `mgmt-finance-investor-relations`'s to confirm.
-4. **Whether the comparison may leave the team** (to Business Support's advisors, to Enterprise risk): no row carries it. Needs agreement from `bss-financial-advisory`.
+4. Settled (open register 2, Q-130, consent of `bss-financial-advisory`; confirmed by The Board, 10 December 2026): the comparison leaves the team only inside the team's own request for advice (Financial Advisory 7, on the row "Team budget & P&L | expense, budget and funding advice", narrowed under Q-089); the dispute row is not a second route; Enterprise risk receives only the team's risk report (L3). `pt.undecided.budget-comparison-handover-not-agreed` is retired with no replacement.
 5. **What the usage report adds to the comparison.**
 6. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting and the team makes the comparison from the actuals. Settled (conflict 6): the books register the agreed budget once; Payables reads it there and compares all spend, supplier spend included, against it, and does not hold it.
 7. **Who may state an unplanned need.**

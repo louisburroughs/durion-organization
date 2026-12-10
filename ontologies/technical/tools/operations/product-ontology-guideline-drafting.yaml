@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted guideline change goes forward for approval as a standard."
     open: true
-    open_note: "Contract open questions 3 and 4: redrafting a change left Proposed; retiring a guideline."
+    open_note: "Contract open question 3: redrafting a change left Proposed. Open question 4 settled 10 December 2026 (open-register-2 confirm-apply ROUND-2-OUTCOME.md Q-126, confirmed by The Board): a guideline's retirement is drafted here; tech.undecided.guideline-retirement-drafting-not-defined removed."
 
   - id: "tech:operation/product-ontology-guideline-drafting/approve-guideline-change"
     purpose: "Approve a drafted guideline change so that it can go forward for approval as a standard."

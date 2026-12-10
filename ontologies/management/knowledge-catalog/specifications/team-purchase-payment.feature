@@ -7,10 +7,11 @@
 #          Payables; Capital planning to Payables; Payables to Accounting & financial reporting),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1,
-#          4, 8, 18)
+#          4, 8, 18), ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024; C-15)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated, mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: a purchase by a team other than a Product Team (the Business Support
-# journey uses the capability, no source covers it); a purchase above the limit or with no limit defined;
+# journey uses the capability, no source covers it); a purchase checked against a limit with no value;
 # an invoice that differs from the purchase; confirmation of receipt before payment; how the clearance of
 # a team purchase's checks reaches Payables. See Open questions in capabilities/team-purchase-payment.md.
 Feature: Team purchase payment
@@ -53,6 +54,20 @@ Feature: Team purchase payment
     Given a supplier has been paid for a Product Team's purchase and the payment is recorded
     When the team's spend report is issued
     Then the payment is in it as supplier spend
+
+  Scenario: A purchase above the team's limit is paid only with the Management Team's recorded decision
+    Given a Product Team passes on for payment a purchase above its outside-buying limit
+    When no recorded decision of the Management Team on that purchase comes with it
+    Then the purchase is not recorded as a payment due and the supplier is not paid
+    And the purchase is not weighed in Payables
+
+  Scenario: A purchase above the team's limit with the Management Team's recorded decision is paid
+    Given a Product Team passes on for payment a purchase above its outside-buying limit
+    And the Management Team's recorded decision granting it as an exception comes with the purchase
+    And the purchase has cleared its checks and a payment run that includes it has been approved and released
+    When the payment run is executed
+    Then the supplier is paid for the purchase
+    And the team's limit is unchanged
 
   Scenario: Final invoices at a product's end are paid as the team's purchases
     Given a product is ending and its Product Team's product retirement execution has ended the team's vendors

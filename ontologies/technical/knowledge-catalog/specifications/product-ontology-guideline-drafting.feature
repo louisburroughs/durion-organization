@@ -14,7 +14,7 @@
 #          drafting hands over before that hearing, so no scenario here covers it.
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # "Guideline change" is a proposed name.
-# Not covered, because undecided: what happens to a draft left Proposed; whether a guideline's retirement is drafted here.
+# Not covered, because undecided: what happens to a draft left Proposed. A guideline's retirement is drafted here as a change whose content is withdrawal (second confirmation cycle, 10 December 2026, Q-126); the existing scenarios cover it, so no scenario is added.
 # See Open questions in capabilities/product-ontology-guideline-drafting.md.
 Feature: Product-ontology guideline drafting
 

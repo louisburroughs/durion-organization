@@ -45,8 +45,8 @@ operations:
       - fact: "The team's budget"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: always
-        note: "The agreed budget as registered in the team's books (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16). What is reported before a team has registered one is open (contract open question 2)."
+        required: conditional
+        note: "The agreed budget as registered in the team's books (Product Team Finance 8; Business Support Team Management 11; Technical Talent Development other 16). For a team that has not yet registered one, the report goes out with the spend only and states that no agreed budget is registered (contract guarantee 9; Proposal resting on Finance & Investor Relations 1 and conflict 6; second confirmation cycle, Q-047)."
       - fact: "The period the report covers"
         from: "open"
         personal_data: false
@@ -66,10 +66,9 @@ operations:
         to: "mgmt:subdomain/team-budget"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9]
     errors:
       - "mgmt.not-ready.team-accounts-not-opened"
-      - "mgmt.undecided.team-budget-not-available-for-spend-report"
       - "mgmt.undecided.spend-reporting-period"
     permission: "mgmt:permission/team-spend-reporting/issue-spend-report"
     callers:

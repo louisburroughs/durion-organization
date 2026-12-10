@@ -13,6 +13,7 @@ sources:
   - pt:catalog/contract/opportunity-management
   - pt:catalog/policy/team-keeps-its-customer-contract-register
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-134, confirmed by The Board on 10 December 2026)
 ---
 
 # New account handover
@@ -49,10 +50,11 @@ Settled by a recorded rule:
 
 - The handover agrees nothing and changes no term. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md); what the team owes the customer after signature is what the [contract register](customer-contract-register.md) holds ([the team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md)).
 - A failed activation does not stop the handover: the order stays taken and not active, the customer is still won, and Customer success & accounts is told (steward survey, Go-to-Market 3). The handover does not wait for an active subscription.
+- A customer is won when its contract is signed (within the delegated limit through Contract signature routing, or above it by the Management Team) and recorded in the customer contract register (second open register, Q-134, confirmed by The Board on 10 December 2026; [Opportunity management](opportunity-management.md)).
 
 Not settled; each is an open question:
 
-- What makes a customer "won", and so what starts the handover.
+- The fixed trigger that starts the handover once the customer is won.
 - A self-service customer, who has no signed contract in the register.
 - A handover that customer success finds wrong or incomplete when it reviews it.
 
@@ -76,7 +78,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What starts the handover: agreed terms, a signed contract or a confirmed register entry. Settled in part (steward survey, Go-to-Market 3): an active subscription is not a condition, since a customer whose activation failed is still won. What makes an opportunity "won" is itself open (Opportunity management, open question 1).
+1. What starts the handover: agreed terms, a signed contract or a confirmed register entry. Settled in part (steward survey, Go-to-Market 3): an active subscription is not a condition, since a customer whose activation failed is still won. A customer is won when its signed contract is recorded in the register (second open register, Q-134), so the handover can start no earlier; which fixed trigger starts it after that is not named.
 2. Whether the handover also goes to Customer onboarding & education. The graph relates the two and the journey names the Onboarding specialist; no context-map row carries it.
 3. What a handover holds beyond "the won customer and its agreed terms", and whether it names contact persons at the customer (personal data).
 4. How a self-service customer reaches Customer success & accounts: it has standard terms and no register entry of a signed contract.

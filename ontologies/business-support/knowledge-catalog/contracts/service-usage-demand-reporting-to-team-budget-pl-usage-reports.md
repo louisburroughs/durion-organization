@@ -81,7 +81,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | The team asks for its usage report and none has been issued for that reporting period | `bss.not-found.usage-report-not-issued` | Asks again once the report has been issued |
 | The usage report is asked for as a basis for charging the team | `bss.declined.usage-not-a-basis-for-charging` | Nothing; teams are not charged for Business Support's services |
 
-Settled and no longer raised: a team may read another team's usage report (Team Management other 17), so `bss.undecided.usage-report-readers` is not raised here and is to be retired in `errors.md`.
+Settled and no longer raised: a team may read another team's usage report (Team Management other 17), so `bss.undecided.usage-report-readers` is not raised here; it is retired in `errors.md` with no replacement (Confirmation 16; Q-110, 10 December 2026).
 
 ## Links
 
@@ -95,6 +95,6 @@ Settled and no longer raised: a team may read another team's usage report (Team 
 1. **Cross-team wording, reported and not resolved.** The Product Team journey `pt:journey/operating-budget-setting` has a stage "Collection of people, purchasing and Business Support usage costs" with the gap "Whether Business Support services are charged to a team's budget, and on what basis, is not recorded in the domain maps"; the Business Support domain map says "No charges to teams". Needs agreement from `pt-finance`.
 2. The reporting period, and whether a report is issued when a team used nothing.
 3. *(Closed, Team Management other 17.)* Every team may read every team's usage report.
-4. A usage report counts per team and per service with no named individuals, so no personal data (Team Management other 17), subject to confirmation by Data Management & Security. Whether a usage record names a person is still open; needs agreement from `bss-data-management-security`.
-5. Every team receives a usage report (Team Management other 17), but the rows to the Technical Team, the Management Team and the Business Support Team itself are not drawn yet; this contract covers Product Teams only.
-6. No Product Team tool design declares that it consumes `bss:event/team-usage-reporting/usage-report`; `pt:tools/operations/budget-tracking-and-variance` takes the report as an input fact (open register 2, point 23; for `pt-finance`).
+4. *(Closed, Q-110, second confirmation cycle, 10 December 2026.)* A usage record and a usage report hold no personal data when they keep only the team and the service and name no individual (Team Management other 17); the requester's name and the request as the team worded it are never copied into either. How counts that could point to one person in a small team are shown follows Business Support's data classification (Data Management & Security 18), policy content still open.
+5. Every team receives a usage report (Team Management other 17). The rows to Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team itself are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081); this contract still covers Product Teams only, and no cross-domain contract exists for the other three.
+6. *(Closed.)* `pt:tools/operations/budget-tracking-and-variance` consumes `bss:event/team-usage-reporting/usage-report` on `record-budget-comparison` (open register 2, point 23).

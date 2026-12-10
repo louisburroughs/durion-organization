@@ -96,6 +96,6 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 ## Open questions
 
 1. The notice period of a retired template and who marks a template to retire (entry, open question 2).
-2. Settled: teams using a flagged or updated template are told on the published-once row "marketing methods, templates, training", Out to the team, and each re-checks its own material (Marketing & Analytics Enablement 3 and 5); `bss.undecided.template-update-notice-to-teams` is retired (second open register, points confirmed, point 16). Still open: the missing register of obligations a template carries (entry, open question 3).
+2. Settled: teams using a flagged or updated template are told on the published-once row "marketing methods, templates, training", Out to the team, and each re-checks its own material (Marketing & Analytics Enablement 3 and 5); `bss.undecided.template-update-notice-to-teams` is retired (second open register, points confirmed, point 16; reading confirmed by The Board, second confirmation cycle, C-11 item 6). Still open: the missing register of obligations a template carries (entry, open question 3).
 3. Settled: the context-map rows now name templates (Business Support, Product Team and Management maps), and the review marks reach Service catalog & service levels on the row "Marketing methods & training → Service catalog & service levels, review marks (keep, revise, retire)" (entry, open question 4).
 4. How the template need reaches this subdomain from Service request intake (entry, open question 8).

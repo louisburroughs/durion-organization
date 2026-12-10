@@ -245,6 +245,7 @@ operations:
     open_note: "The retention schedule sets no period for TMLU records, so every call stops on tech.undecided.tmlu-record-retention-period until one is set (contract open question 2). Confirmation of a disposal to Records management & retention is open (open question 7)."
 
   # Proposal (open register 2, confirmation 2, 10 December 2026; confirm-apply notes of tech-team-management).
+  # Kept as a draft Proposal by The Board's answer C-05 (second confirmation cycle, 10 December 2026).
   - id: "tech:operation/tmlu-record-keeping/hand-over-tmlu-original"
     purpose: "Hand the original of a member's TMLU over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
     kind: command
@@ -257,10 +258,10 @@ operations:
       content to any other capability or team, and it ends no record: the team keeps a copy.
     inputs:
       - fact: "That a termination case concerning the member has opened"
-        from: "mgmt:subdomain/governance"
+        from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "As in the contract's input 'That a termination case has opened'."
+        note: "As in the contract's input 'That a termination case has opened': Employment & separation's own notice, after the member has been told, naming no grounds; no routine request comes from Governance (second confirmation cycle, C-01 and Q-036)."
       - fact: "The original of the member's TMLU, as recorded"
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -270,11 +271,11 @@ operations:
       - fact: "The original of the member's TMLU"
         to: "mgmt:subdomain/governance"
         personal_data: true
-      - fact: "That the original was handed over (the team keeps a copy)"
+      - fact: "That the original was handed over, and the date; the team's copy is kept marked as a copy, never sent elsewhere or offered in place of the original"
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 10, 11]
     errors:
       - "tech.not-found.tmlu-record-not-found"
       - "tech.not-permitted.tmlu-content-stays-in-the-team"

@@ -20,7 +20,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Screening request | That a team with an open role asks for screening | Membership & hiring (Product Team), straight to Candidate screening support; not through Service request intake (People Enablement 1) | no | always |
+| Screening request | That a team with an open role asks for screening; for a Product Team, its own event `pt:event/member-selection-and-hiring/screening-requested` (second confirmation cycle, Q-112) | Membership & hiring (Product Team), straight to Candidate screening support; not through Service request intake (People Enablement 1) | no | always |
 | Applications | What candidates submit for the role | Candidates (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when candidates apply directly |
 | Candidate shortlist | The candidates a recruiting partner the team engaged puts forward | Recruiting partners & agencies (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when the team uses a partner |
 | Screening guides | The practices screening follows | People-practice training & materials | no | always |

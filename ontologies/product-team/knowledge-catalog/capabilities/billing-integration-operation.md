@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-30)
 ---
 
 # Billing integration operation
@@ -102,7 +103,6 @@ Product Team journeys:
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/lead-to-signed-contract`, Winning a customer | 7, Activation of the subscription |
-| `pt:journey/price-and-plan-change`, Introducing or changing prices and plans | 6, Configuration in the billing service |
 | `pt:journey/subscription-change`, Changing or ending a subscription | 3, Change in the billing service |
 | `pt:journey/customer-environment-setup`, Preparing a new customer's environment | 5, Billing set-up for the customer |
 | `pt:journey/billing-integration-change`, Changing the embedded billing integration | 3, Configuration and change of the integration |
@@ -129,7 +129,7 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 1. **What the three capabilities of stage 7 each do.** Settled (Go-to-Market 3): Subscription order handling activates the subscription and puts it in place; this capability only keeps the integration running. The graph's `requires` edge from this capability to Subscription order handling no longer matches and is listed for the graph.
 2. **What happens when a subscription cannot be put in place** is now Subscription order handling's: a failed activation leaves the order taken and not active (Go-to-Market 3).
-3. **The split between the team's and central billing's configuration of the billing service.** Settled by Go-to-Market 5 (open register 2, confirmation 16): prices and plans are configured by Revenue collection & billing operations from the team's hand-over; this capability keeps the product's connection. Whether stage 6 of `pt:journey/price-and-plan-change` ("Configuration in the billing service") should still use this capability is listed for the steward.
+3. **The split between the team's and central billing's configuration of the billing service.** Settled by Go-to-Market 5 (open register 2, confirmation 16): prices and plans are configured by Revenue collection & billing operations from the team's hand-over; this capability keeps the product's connection. Stage 6 of `pt:journey/price-and-plan-change` no longer uses this capability (Q-138; The Board, 10 December 2026, C-30 item 2); `pt-go-to-market`'s Proposal to drop the Delivery engineer from that stage and rename it stays open.
 4. **Billing and payment data.** Which facts about a customer and its means of payment pass through the integration, whether any is held in the product, and which security and privacy policy applies, are not recorded. No legal or standards point is stated here: no source is in the RAG for US federal or state law (states not listed), for Canada, or for the payment-card industry's own standards. Needs agreement from `bss-data-management-security`.
 5. **Hand-overs with no context-map row ending in DevOps:** plans, prices and subscriptions from Pricing & subscriptions; billing data to Revenue collection & billing operations (the row starts in Pricing & subscriptions); the standard billing integration from the Technical Team (the row ends in Product engineering). No link is invented here.
 6. **Which changes to the integration need the role's approval.** The graph's reason has a role approve "each one". Whether taking in a new release of the standard billing integration unchanged counts as a change is not recorded.

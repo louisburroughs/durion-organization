@@ -33,9 +33,9 @@ Subdomain **Catalog stewardship & change control**, in the Product Team's **Prod
 The graph relates the capability to four other subdomains:
 
 - **Specification & contract methods** (Technical Team): "Source of the ADR and DDR practice". The nearest context-map row is "Catalog stewardship & change control | specification & contract templates | Into the Product Team"; whether it carries the decision-record practice is not recorded (Open questions, 5).
-- **Domain agent methods** (Technical Team): "Source of the method for agents' candidate rules for stewards". The context map carries "domain agent methods" to Knowledge acquisition & practitioner research, not to this subdomain (Open questions, 5).
+- **Domain agent methods** (Technical Team): "Source of the method for agents' candidate rules for stewards". The context map carries "domain agent methods" to Knowledge acquisition & practitioner research, which stays the receiving subdomain; the method release is consumed by this capability's proposing step, and no row to this subdomain is added (second confirmation cycle, 10 December 2026, Q-055).
 - **Knowledge acquisition & practitioner research** (Product Team, same domain): "Source citations for external constraints and invariants". Inside one domain the subdomains may share a model; the context-map row between them is "evidence".
-- **Product engineering** (Product Team, Product Development domain): "Destination of technical choices as architecture decisions". No context-map row carries anything from Catalog stewardship & change control to Product engineering (Open questions, 4).
+- **Product engineering** (Product Team, Product Development domain): "Destination of technical choices as architecture decisions". A technical choice set apart here passes inside the Product Ontology domain to Model decision record and reaches Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways" (second confirmation cycle, 10 December 2026, Q-057).
 
 ## Roles
 
@@ -73,10 +73,11 @@ Decided 7 December 2026 (steward survey):
 - The drafts' meaning is approved in Catalog stewardship & change control under the team's decision rights agreed in Ontology bundle setup; the first model needs team consensus (Product Ontology 1).
 - The decision behind each business rule is recorded in Model decision record as a Domain Decision Record; technical choices go to Product engineering's ADR set, and the two link both ways (Product Ontology 3).
 
+Decided 10 December 2026 (second confirmation cycle, Q-057): a technical choice set apart passes to Model decision record and reaches Product engineering on the existing Domain Decision Record and ADR row.
+
 Not settled; each is an open question:
 
 - What follows when the product's documents and its code state a rule differently (3).
-- By which row technical choices reach Product engineering (4).
 - Where a rule depends on the US state or the country a customer, an employee or the data is in: guide 7 proposes leaving the location as an open question or making the rule a configurable policy (*Proposed*); not decided here (6).
 
 ## Rules it depends on
@@ -109,8 +110,8 @@ Only the first journey has been taken through phases 5 to 8 for this capability.
 1. *Decided* (Product Ontology 3): Model decision record holds each business rule's decision as a Domain Decision Record.
 2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
 3. **Disagreeing sources.** What follows when the existing documents, the code and the stories state the same rule differently is not recorded. Guide 8, step 16 proposes that conflicts are reported and put to the steward only when they change a journey, an owner or an outcome (*Proposed*).
-4. **Technical choices.** They are recorded in Product engineering's ADR set (Product Ontology 3), but no context-map row carries technical choices from Catalog stewardship & change control to Product engineering.
-5. **Methods from the Technical Team.** Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain (its row goes to Knowledge acquisition & practitioner research), are not recorded.
+4. **Technical choices.** *Decided* (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057): recorded in Product engineering's ADR set; they pass inside the domain to Model decision record and reach Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways". `pt.undecided.technical-choice-destination` is retired with no replacement.
+5. **Methods from the Technical Team.** Whether the row "specification & contract templates" carries the ADR and DDR practice is not recorded. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules arrives on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by the proposing step here; no row to this subdomain is added.
 6. **Location-dependent rules.** How a rule that depends on the US state or the country involved is drafted (open question or configurable policy) is only proposed (guide 7).
 7. **State models in the graph.** The node and edge types for a product graph's states are not agreed (gap on stage 17 of the build journey); this entry drafts state models in the catalog only.
 8. **The roles are candidates.** Who holds "Catalog steward" is a role question, parked in the Management domain map's open questions.

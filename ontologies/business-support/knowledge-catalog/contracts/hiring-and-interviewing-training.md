@@ -18,7 +18,7 @@ Promises a team training in how to hire and interview, and the current materials
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for training or materials | That a team wants hiring and interviewing training, or picks up the published materials | Membership & hiring (Product Team) | no | always |
+| Request for training or materials | That a team wants hiring and interviewing training, or picks up the published materials; a Product Team's request for training is its own event `pt:event/member-selection-and-hiring/training-requested` (second confirmation cycle, Q-112) | Membership & hiring (Product Team) | no | always |
 | Published role and pay frameworks | The published roles and base pay rates the materials must match | Talent acquisition (Management Team) | no | always |
 | Outside programmes and materials | What training providers offer | Training & coaching providers (external party, through an anti-corruption layer) | no | when an outside programme is used |
 | Published obligations register | The employment obligations the materials rest on, and changes to them | Compliance (Management Team), read directly (People Enablement 3) | no | when an obligation changes |

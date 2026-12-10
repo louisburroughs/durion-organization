@@ -66,6 +66,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: true
         required: always
+        note: "The screening result, or the later decision on a pending match; both events are consumed here (second open register, Q-032)."
     outputs:
       - fact: "The recorded result"
         to: "pt:role/account-executive"
@@ -158,8 +159,24 @@ operations:
     open: true
     open_note: "The wording of the message is not fixed (open register pt-023): Compliance approves it once and Business Support's Legal advises; legal evidence on disclosure to a blocked party is needed."
 
+events:
+  - id: "mgmt:event/sanctions-and-export-screening/screening-result"
+    direction: consumes
+    fact: "The screening result for a prospective customer a Product Team referred"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "pt:operation/customer-screening-referral/record-screening-result"
+  - id: "mgmt:event/sanctions-and-export-screening/match-decision"
+    direction: consumes
+    fact: "The decision on a match for a prospective customer a Product Team referred"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "pt:operation/customer-screening-referral/record-screening-result"
+
 open_questions:
-  - "No event is defined: the context-map row between Sales & customer contracts and Compliance exists, but no cross-domain contract is written for it yet."
+  - "Sales & customer contracts receives the screening result and the match decision (second open register, Q-032). The contract id named on both events is the existing Compliance contract; if mgmt-risk-compliance splits the screening onto a new contract on the Compliance to Sales & customer contracts row, both entries take the new id. The referral itself (request-screening) has no event yet."
   - "The wording of the message to a blocked prospect is open (pt-023); Compliance approves it, Legal advises, and evidence is needed."
   - "A self-service sign-up has no person in the sale; whether the check runs unattended in the sign-up or billing flow is not recorded, so the callers are unchanged."
   - "The personal-data flags have not been reviewed by Data Management & Security."

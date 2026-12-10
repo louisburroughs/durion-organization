@@ -51,7 +51,6 @@ operations:
     preconditions: [1, 2]
     guarantees: [6, 7, 9, 10]
     errors:
-      - "bss.undecided.consensus-facilitation-for-team-without-link"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
     permission: "bss:permission/consensus-facilitation/record-facilitation-request"
@@ -61,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The context-map rows are decided but not yet recorded (contract open question 1); what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
+    open_note: "The context-map rows are drawn for every team (contract open question 1, closed; Q-103, C-09), but no cross-domain contract is written for them yet; what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
 
   - id: "bss:operation/consensus-facilitation/issue-facilitation-offer"
     purpose: "Offer a newly formed team facilitation of its first consensus decisions at start-up."
@@ -167,7 +166,6 @@ operations:
       - "bss.declined.facilitator-does-not-decide"
       - "pt.declined.vote-or-tie-breaker"
       - "pt.declined.consensus-not-reached"
-      - "pt.undecided.persistent-deadlock-criteria"
       - "bss.undecided.consensus-facilitation-end-and-note"
     permission: "bss:permission/consensus-facilitation/record-facilitation-given"
     callers:
@@ -176,7 +174,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No outcome is noted (steward survey, Coaching & Advice 2); what else may be kept is open (contract open question 4); the criteria for persistent deadlock are not defined (contract open question 7)."
+    open_note: "No outcome is noted (steward survey, Coaching & Advice 2); what else may be kept is open (contract open question 4). No persistent-deadlock criterion applies: any member may escalate once facilitation has failed (contract open question 7, closed; Q-045)."
 
   - id: "bss:operation/consensus-facilitation/record-help-ended"
     purpose: "Report to the team that Business Support's help with its request has ended, so that the team's record of the request closes."
@@ -249,7 +247,7 @@ operations:
 events: []
 
 open_questions:
-  - "The context-map rows that carry consensus facilitation to a Product Team through Service request intake are decided (steward survey, Coaching & Advice 4) but not yet recorded, so no cross-domain contract and no event exist (contract open question 1)."
+  - "The context-map rows that carry consensus facilitation through Service request intake are drawn for every team (steward survey, Coaching & Advice 4; Q-103 and C-09 retire bss.undecided.consensus-facilitation-for-team-without-link), but no cross-domain contract is written for them yet, so no event exists (contract open question 1)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 6)."
   - "What may be kept of a facilitation beyond that it took place and that help has ended is not decided; no operation stores anything said, an outcome or the team's decision (contract open question 4)."
   - "What AI may be given of what a team says is not decided (contract open question 5)."

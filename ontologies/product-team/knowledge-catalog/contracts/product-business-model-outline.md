@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/policy/financial-advice-is-advisory
 ---
 
 # Product business model outline: capability contract
@@ -31,6 +32,7 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 | Commercial analysis from the existing product | Analysis drawn from the existing product | Business analyst (candidate role) | no | Open |
 | Experience of plans, prices and subscriptions | What the existing product has shown | Pricing & subscriptions (graph edge). Open: no context-map row carries it | no | Open |
 | Explanation of product economics | How product economics work, for the outline | Product economics & profit participation (Business Support Team; graph edge). Open: no context-map row carries it into this subdomain | no | Open |
+| Pricing advice for the proposed product | Pricing options and the effect of each, as advice, given on the team's request | Pricing, budgeting & expense advisory (Business Support Team), on the two-way row "pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back" (open register 2, Q-089 (a), second confirmation cycle, 10 December 2026; context-map row still to be drawn) | no | when the team has asked for it; never a precondition of the outline or of the venture proposal (`bss:catalog/policy/financial-advice-is-advisory`) |
 | The approval of the outline | That the accountable role approves or declines the drafted outline | Venture proposer (candidate role) | no | always, before the outline is part of a proposal |
 
 ## Outputs
@@ -38,6 +40,7 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The business model outline | How the proposed product would earn, what it would need before it pays for itself, and the assumptions behind both | New product & ontology proposals (`pt:capability/new-venture-proposal`); with the proposal, Product portfolio management (Management Team) | no |
+| A request for pricing advice | That the team asks for pricing advice for the proposed product, with the pricing question; the team's choice, never a gate | Pricing, budgeting & expense advisory, Business Support Team (same two-way row; open register 2, Q-089 (a)) | no |
 
 `pt:journey/new-product-initial-budget` also has the outline received in Team budget & P&L of the new or receiving team; no context-map row carries it there (open question 4).
 
@@ -96,5 +99,5 @@ Not reported: an edge from Opportunity assessment (reported in that contract as 
 1. What an outline must contain; the incubation criteria are not defined.
 2. How a product that is not yet profitable is funded; the operating model's line on corporate retained funds and new-product incubation is marked proposed there.
 3. How the outline relates to the investment case prepared at stage 2.
-4. No context-map row carries Pricing & subscriptions' experience or Business Support's explanation of product economics into this subdomain, or the outline to Team budget & P&L of the new or receiving team.
+4. No context-map row carries Pricing & subscriptions' experience or Business Support's explanation of product economics into this subdomain, or the outline to Team budget & P&L of the new or receiving team. Pricing advice for the proposed product is settled (open register 2, Q-089 (a)): it comes and goes on its own two-way row with Pricing, budgeting & expense advisory, as a conditional input only.
 5. Whether pricing assumptions must fit the team pricing limit of the existing product.

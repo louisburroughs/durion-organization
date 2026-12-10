@@ -22,6 +22,7 @@ sources:
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
 ---
 
 # Ontology rule correction method: capability contract
@@ -61,7 +62,7 @@ Promises Product Teams an approved method for correcting an accepted catalog or 
 4. Following the method is required of no team; it binds teams only once Standards has approved it as a guideline (scenario "An approved correction method ...", last Then; Technical domain map, purpose and Decisions from review; policy, point 3).
 5. Nothing of a team's case reaches the Technical Team, and no revision is drafted from it, unless the team has chosen to share it (scenario "A team's case reaches the method only by the team's choice").
 
-Not promised, because nothing recorded supports it: any time to approve a revision; that a team is told of a new version; a step for telling customers given a wrong answer; when a catalog error counts as product risk.
+Not promised, because nothing recorded supports it: any time to approve a revision; a notice to a team of a new version other than a method event on the row "ontology methods, coaching", which this capability does not yet emit (open question 6); a step for telling customers given a wrong answer; when a catalog error counts as product risk.
 
 ## Error behaviour
 
@@ -76,8 +77,6 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A revision is to draw on a team's case the team has not shared, or no route for a shared case is defined | `tech.undecided.correction-case-sharing-not-defined` | Nothing of the case is used (guarantee 5) | Stops and raises the open question; the team keeps its case |
 | The method is to include a step for telling customers given a wrong answer | `tech.undecided.wrong-answer-customer-notice-not-decided` | No such step is drafted | Stops and raises the open question (open question 3) |
 | The method is to say which graph types tracing follows in a product graph | `tech.undecided.product-graph-schema-not-agreed` (existing) | No type is stated on an assumption | Stops and raises the open question |
-| A team is to be told that the method was revised | `tech.undecided.ontology-method-change-notice-not-defined` (existing) | Nobody is told on an assumed route | Reads the method again; raises the open question |
-
 ## Rules enforced
 
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies` (points 1 to 3): guarantees 3 and 4, and `tech.declined.outside-ontology-rule-correction-method`.

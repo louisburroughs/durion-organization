@@ -32,7 +32,9 @@ operations:
       researcher states what the experiment is to prove; an AI agent may help build it.
     when_not_to_use: >-
       Do not use it to run anything in production or in a Product Team's sandbox, or to accept a
-      trial licence on Durion's behalf. It decides nothing about buying or recommending.
+      trial licence on Durion's behalf. Do not start a trial before the vendor and licence checks
+      unless the licence allows evaluation use without anyone signing for Durion; otherwise wait
+      for licence clearance. It decides nothing about buying or recommending.
     inputs:
       - fact: "The item to investigate"
         from: "tech:subdomain/technology-research-experiments"
@@ -70,14 +72,15 @@ operations:
       - fact: "The experiment findings"
         to: "tech:role/technology-researcher"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 5]
+    preconditions: [1, 2, 3, 6]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "tech.not-ready.experiment-sandbox-not-ready"
       - "tech.not-ready.experiment-purpose-not-stated"
       - "tech.not-ready.researcher-has-not-agreed-to-host"
       - "tech.undecided.sandbox-data-rules-not-stated"
-      - "tech.undecided.trial-licence-terms-not-defined"
+      - "tech.not-ready.trial-awaits-licence-clearance"
+      - "tech.declined.customer-data-in-early-trial"
       - "tech.declined.outside-practical-experimentation"
     permission: "tech:permission/practical-experimentation/propose-experiment"
     callers:
@@ -87,7 +90,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Trial licences, data in the sandbox and whether the trial waits for the licence check are open (contract open questions 1 and 2)."
+    open_note: "Data in the sandbox is open (contract open question 2); whether a given licence allows evaluation use is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
 
   - id: "tech:operation/practical-experimentation/record-experiment-findings"
     purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."
@@ -104,7 +107,7 @@ operations:
         from: "tech:role/agent-tooling-engineer"
         personal_data: false
         required: conditional
-        note: "When the item is an agent framework or automation tool. Open: division with Agent framework evaluation (contract open question 3)."
+        note: "When the item is an agent framework or automation tool. A framework trial is recorded and decided in Agent framework evaluation (AI & Agent Engineering 9)."
     outputs:
       - fact: "The experiment findings"
         to: "tech:role/technology-researcher"
@@ -132,7 +135,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The route of findings to Component sourcing and the division with Agent framework evaluation are open (contract open question 3)."
+    open_note: "The route of findings to Component sourcing and to Automation & agent tooling is open (contract open question 3; code narrowed, Q-126)."
 
   - id: "tech:operation/practical-experimentation/read-experiment-findings"
     purpose: "Read the confirmed findings of one experiment."
