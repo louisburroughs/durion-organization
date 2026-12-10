@@ -196,6 +196,20 @@ events:
     cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice"
     counterpart: "tech:subdomain/automation-agent-tooling"
     operation: "pt:operation/live-product-maintenance/propose-live-product-change"
+  - id: "tech:event/component-maintenance-and-release/component-release-published"
+    direction: consumes
+    fact: "A release of the shared component"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"
+    counterpart: "tech:subdomain/reusable-frameworks-components"
+    operation: "pt:operation/live-product-maintenance/propose-live-product-change"
+  - id: "tech:event/technology-transfer-support/transfer-guidance-given"
+    direction: consumes
+    fact: "Transfer guidance given to a Product Team for its own transfer or for applying the method for a mandatory change"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support"
+    counterpart: "tech:subdomain/technology-portability-migration-methods"
+    operation: "pt:operation/live-product-maintenance/propose-live-product-change"
 
 open_questions:
   - "The disposal operation was removed: the disposal of product records held in production sits in Backup and restore operation (open register, bss-039; contract open question 1)."

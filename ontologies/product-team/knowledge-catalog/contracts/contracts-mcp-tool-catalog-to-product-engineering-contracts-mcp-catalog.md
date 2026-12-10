@@ -71,7 +71,7 @@ A **partnership** between two domains of the same team, as the context map names
 
 ## Links
 
-- Capability contracts on each side: [`contract-definition.md`](contract-definition.md) (exposing side); [`feature-implementation.md`](feature-implementation.md) (receiving side, input "The approved catalog and contracts"). None yet for MCP catalog generation or API documentation's part ([`api-documentation.md`](api-documentation.md) does not use this link).
+- Capability contracts on each side: [`contract-definition.md`](contract-definition.md) (exposing side); [`feature-implementation.md`](feature-implementation.md) (receiving side, input "The approved catalog and contracts"). [`mcp-catalog-generation.md`](mcp-catalog-generation.md) (exposing side, the generated MCP tool catalog). API documentation does not use this link ([`api-documentation.md`](api-documentation.md)). Both events on this link (`pt:event/contract-definition/contract-approved`, `pt:event/mcp-catalog-generation/mcp-tool-catalog-generated`) are consumed by the Feature implementation tool design (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/contract-definition.feature`](../specifications/contract-definition.feature)
 - Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); guidelines rule 7 (*Established*)
 - Decisions: none.

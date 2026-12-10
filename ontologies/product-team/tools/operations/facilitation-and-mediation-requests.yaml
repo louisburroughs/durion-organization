@@ -60,7 +60,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the team has not reached consensus on a matter, or members have not settled a disagreement on their own, and help is wanted.
-      For a hiring decision without consensus, use it for consensus facilitation before the matter is escalated.
+      For any matter without consensus, use it for consensus facilitation before the matter is escalated (Strategy & Governance 7).
     when_not_to_use: >-
       Never use it to have Business Support decide the matter, settle the disagreement or act as a go-between.
       Do not use it to take an unresolved issue to the Management Team: that is Deadlock escalation.
@@ -105,9 +105,7 @@ operations:
     errors:
       - "pt.not-ready.no-matter-to-ask-help-for"
       - "pt.not-permitted.business-support-not-asked-to-settle"
-      - "pt.undecided.facilitation-request-route-not-agreed"
       - "pt.undecided.help-request-content"
-      - "pt.undecided.persistent-deadlock-criteria"
     permission: "pt:permission/facilitation-and-mediation-requests/request-help"
     callers:
       roles:
@@ -116,7 +114,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 (the route to Business Support) and 3 (what the request says). The outputs are marked personal data until question 3 is settled. Who may ask was settled by the steward survey, Management 11 (7 December 2026): any member, alone."
+    open_note: "Contract open question 3 (what the request says). The outputs are marked personal data until it is settled. Settled: who may ask (any member, alone; steward survey, Management 11); the route (Service request intake, on the row 'Requests for consensus facilitation on any matter ...'; Coaching & Advice 4; contract open question 2); facilitation before every escalation (Strategy & Governance 7; open question 5). Second-register confirmation 16."
 
   - id: "pt:operation/facilitation-and-mediation-requests/withdraw-help-request"
     purpose: "Withdraw a request the team has made of Business Support."

@@ -341,6 +341,13 @@ events:
     cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents"
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
+  - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
+    direction: consumes
+    fact: "Offered agent observability tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
+    counterpart: "tech:subdomain/reliability-observability-practices"
+    operation: "pt:operation/production-ai-agent-oversight/propose-agent-control-change"
 
 open_questions:
   - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."

@@ -37,7 +37,7 @@ Promises the corporation that a suspicion of fraud that implicates the Financial
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A suspicion implicating someone in Accounting & financial reporting | That a fraud alert or a report of suspected fraud implicates the Financial controller or anyone else in Accounting & financial reporting, by name | Accounting & financial reporting, by named hand-over (Finance & Investor Relations 9; context-map row 117); or anyone who reports (journey trigger). Open: how a report arrives | yes | always |
-| The legal hold request | That Compliance has requested a legal hold covering the records, through `bss:capability/legal-hold-handling` (second open register, mgmt2-034) | Compliance (Compliance officer), at stage 3 of `mgmt:journey/suspected-financial-fraud` | no | before the investigator is instructed |
+| The legal hold request | That Compliance has requested a legal hold covering the records, through `bss:capability/legal-hold-handling` (second open register, mgmt2-034); Compliance holds the hold notice (confirmations of 10 December 2026, point 5) | Compliance (Compliance officer), at stage 3 of `mgmt:journey/suspected-financial-fraud` | no | before the investigator is instructed |
 | The decision to instruct an outside investigator | That the Compliance officer has decided an investigator is needed and which | Compliance officer | no | before the investigator is instructed |
 | The engagement of the investigator | That the investigator is engaged as a corporate purchase | Procurement (Corporate purchasing) | no | before the investigator is instructed |
 | The outside investigator's findings | The facts established and the loss | Outside investigator (external party, through Compliance's anti-corruption layer) | yes, flagged | always, to record findings |
@@ -50,7 +50,8 @@ Promises the corporation that a suspicion of fraud that implicates the Financial
 | The request for engagement | That an outside investigator is needed, as a corporate purchase | Procurement (Corporate purchasing) | no |
 | The instruction to the outside investigator | What is to be investigated and what is asked of the investigator | Outside investigator (external party, through the anti-corruption layer) | yes, flagged |
 | The investigation record | That a suspicion was taken up, who was instructed and where the investigation stands | Compliance (held in Compliance) | yes, flagged |
-| Notice that an investigation is open | That an investigation of the Financial controller is open, for the board through `mgmt:capability/board-reporting` (mgmt2-031) | Governance | no |
+| Notice that an investigation is open | That an investigation of someone in Accounting & financial reporting is open, whoever is investigated, for the board through `mgmt:capability/board-reporting` (mgmt2-031; confirmations of 10 December 2026, point 20) | Governance | no |
+| What to preserve | Only which records Accounting & financial reporting must preserve under the legal hold; never the hold notice itself, and never who is implicated (confirmations of 10 December 2026, point 5) | Accounting & financial reporting | no |
 | The findings | The facts and the loss as the investigator established them, as the Compliance officer recorded them | Compliance officer | yes, flagged |
 | The findings that concern an employee | The findings, for any conduct outcome | Employment & separation, over the row "Compliance -> Employment & separation" (mgmt2-022) | yes, flagged |
 | What a claim needs | The findings a claim or an insurance claim rests on | Disputes & claims (same domain) | yes, flagged |

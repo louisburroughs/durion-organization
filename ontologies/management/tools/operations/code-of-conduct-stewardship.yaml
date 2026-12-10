@@ -45,7 +45,6 @@ operations:
     preconditions: []
     guarantees: [2, 4, 5]
     errors:
-      - "mgmt.undecided.code-of-conduct-decision-authority"
       - "mgmt.not-permitted.code-of-conduct-set-outside-governance"
     permission: "mgmt:permission/code-of-conduct-stewardship/propose-code-change"
     callers:
@@ -54,7 +53,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The content of the code and who decides it are not recorded (contract open question 1)."
+    open_note: "The content of the code is not recorded (contract open question 1). Who decides is settled: the Management Team's consensus, then publication (Strategy & Governance 3)."
 
   - id: "mgmt:operation/code-of-conduct-stewardship/publish-code"
     purpose: "Bring a decided code of conduct into force and make it known to every team and to Employment & separation."
@@ -70,10 +69,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The decision on the code or the change"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: who decides (contract Inputs)."
+        note: "The Management Team's consensus; the change is in force once Operating procedure documentation publishes it (Strategy & Governance 3; Confirmation 16 of open register 2)."
     outputs:
       - fact: "The code of conduct in force"
         to: "mgmt:subdomain/employment-separation"
