@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: pt:capability/go-live-readiness-check
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043); ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-042)
-# Roles are candidates. The approving role is a Proposal (the Site reliability engineer); who holds it is a role question.
+# Roles are candidates. The approving role is the Delivery engineer, not the role that ran the check (third open register, R-35, 10 December 2026).
 # That the checks run automatically and a role approves the go-live rests on the mode decided in the open register (pt-043): AI-led and human-approved, deterministic secondary.
 # Not specified because undecided: what the approved backup and recovery requirements say; where the team's own recorded targets are kept.
 Feature: Go-live readiness check

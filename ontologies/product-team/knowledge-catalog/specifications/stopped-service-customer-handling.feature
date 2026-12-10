@@ -59,4 +59,11 @@ Feature: Stopped-service customer handling
     Given a customer's service is stopped for non-payment
     When the customer asks whether the subscription will end because of the stop
     Then the customer is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded
-    And no end date is stated while the period is not set
+    And no end date is stated while the period is not published to the team
+
+  # Open register 3, P-34 (The Board, 10 December 2026; draft, needs evidence).
+  Scenario: Once the period is published, the customer is told the subscription ends 90 days after the stop
+    Given a customer's service is stopped for non-payment
+    And the period of 90 days after the stop is published to the team
+    When the customer asks whether the subscription will end because of the stop
+    Then the customer is told that it ends 90 days after the stop unless paid, with reminders at 30 and 60 days

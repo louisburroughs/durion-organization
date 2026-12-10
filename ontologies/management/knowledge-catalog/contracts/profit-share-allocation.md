@@ -27,6 +27,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-42, R-23, bss3-035, E-1)
 ---
 
 # Profit-share allocation: capability contract
@@ -78,7 +79,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The share for the period has not been calculated | `mgmt.not-ready.management-profit-share-not-calculated` | Nothing is allocated | Waits for the calculation |
-| How the Management Team's share is set is needed and is tabled | `mgmt.undecided.management-profit-share-not-set` (exists; raised by profit participation rule-setting, passed on) | Open | Stops and raises the open question |
+| The Management Team's share is needed and the board has not set its percentage (the method is set: a percentage of distributable profit the team proposes yearly and the board sets, P-42; no percentage until the profit definitions are agreed) | `mgmt.undecided.management-profit-share-not-set` (exists; raised by profit participation rule-setting, passed on; to be narrowed to the percentage) | Open | Stops and raises the open question |
 | The team does not reach consensus on the allocation | `mgmt.declined.consensus-not-reached` (exists) | Nothing is put to the board | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO, whose answer is direction only (guarantee 9). Nothing is passed to Payroll & benefits (guarantee 7) |
 | Every member has a personal stake in the allocation, so no member can stand aside without leaving no one to decide (a stake of one or some members is declared and they stand aside in Decision conflict handling; guarantee 11) | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance (open question 4; parked as open by the second open register, Confirmation 19) |
 | The allocation is to be put to the board and no route is modelled | `mgmt.undecided.profit-share-allocation-route-to-board` | Open; the allocation does not stand meanwhile (guarantee 2) | Stops and raises the open question (open question 2) |

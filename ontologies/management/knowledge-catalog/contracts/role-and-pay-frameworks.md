@@ -72,13 +72,15 @@ No output states the pay of a named person: the rate belongs to the role.
 9. An announcement of the frameworks comes only after publication and names nobody ("Announcements follow publication and name nobody"; steward survey Human Resources 12).
 10. A loaded pay rate takes effect only after the configuration change that carries it has been tested; the testing sits in `mgmt:capability/hr-payroll-system-configuration` (precondition 4 there), the load stays here (open register mgmt-067).
 11. The frameworks set roles and base pay only and hold no bonus rules. The corporate bonus rules are drafted in `mgmt:capability/corporate-bonus-rule-setting` (Governance), and a team designs its bonus structure within them; this capability is not read at stage 1 of `pt:journey/bonus-structure-and-payout` and does not precede `pt:capability/bonus-structure-design` (open register-2 pt2-025, Board answer 6). The published frameworks still reach that stage through `bss:capability/role-and-pay-framework-alignment`.
+12. One published rate per role applies everywhere in the US; whether pay varies by high-wage area is to be decided later, once Durion has products and knows its people's states (third open register, P-41, mgmt3-081, The Board, 10 December 2026).
+13. The base pay of a successor CEO or CTO is set by the board at appointment, on a proposal benchmarked to the South Carolina market; the Corporate secretary records it (third open register, R-33, mgmt3-111, The Board, 10 December 2026). This capability prepares the benchmark only; it does not set that rate.
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: what the team does while it waits (entry, open question 4) | Requests the role; the Management Team decides (guarantee 8) |
-| The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
+| The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark; one rate applies everywhere in the US (guarantee 12) | Uses the published rate; the question is decided later (P-41; Management domain map, open question 4) |
 
 ## Rules enforced
 

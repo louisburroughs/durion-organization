@@ -103,20 +103,21 @@ operations:
       Use it once for each practitioner, before the method choice and before a session is held (Product Ontology 5).
     when_not_to_use: >-
       It records consent, not the practitioner's accounts. The practitioner's name stays in the restricted research
-      store and is never in the provenance of handed-over evidence (Product Ontology 4). The form of consent is not
-      decided here (policy content, open register pt-103).
+      store and is never in the provenance of handed-over evidence (Product Ontology 4). Never for spoken consent
+      alone: consent is written or electronic, and recording and an AI agent taking part each need a separate yes
+      (P-60, 10 December 2026).
     inputs:
       - fact: "The practitioner's consent"
         from: "external party: domain practitioners"
         personal_data: true
         required: always
-        note: "The form in which consent is obtained is policy content (pt-103)."
+        note: "Written or electronic, stating purpose, what is recorded, who sees it, how long it is kept and that it can be withdrawn; a separate yes for recording and for an AI agent (P-60; contract guarantee 14)."
     outputs:
       - fact: "The consent record"
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [1]
-    guarantees: [8, 10]
+    guarantees: [8, 10, 14]
     errors:
       - "pt.not-ready.practitioner-consent-not-recorded"
     permission: "pt:permission/research-privacy-safeguards/record-practitioner-consent"
