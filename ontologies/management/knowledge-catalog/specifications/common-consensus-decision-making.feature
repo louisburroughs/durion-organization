@@ -28,8 +28,8 @@
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
 #          returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself
 #          before anything proceeds. For the Management Team's own hires, what the CEO or the CTO decides on the team's
-#          deadlock is direction to the team, not the team's decision to open or its selection. Not specified because
-#          undecided: what happens if the team still cannot reach consensus.
+#          deadlock is direction to the team, not the team's decision to open or its selection.
+# Decided (open register tech-066, tech2-018): if the team still cannot reach consensus after an escalation returns the matter, there is no second escalation; the status quo stands and the team sends the matter to The Board with each member's position.
 Feature: Consensus decision-making (common)
   The team reaches a decision by consensus, never by voting.
 

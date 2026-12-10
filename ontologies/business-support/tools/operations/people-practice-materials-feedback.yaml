@@ -42,7 +42,7 @@ operations:
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: false
         required: conditional
-        note: "From tech:capability/learning-effectiveness-review; aggregated, no member names, no assessment, development-plan or coaching content (open register bss2-042). Its cross-domain contract is not yet written."
+        note: "From tech:capability/learning-effectiveness-review; aggregated, no member names, no assessment, development-plan or coaching content (open register bss2-042). Its cross-domain contract is tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback."
     outputs:
       - fact: "Feedback held on the materials"
         to: "bss:role/people-practice-trainer"
@@ -124,9 +124,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/learning-effectiveness-review/materials-feedback-handed-over"
+    direction: consumes
+    fact: "Technical Team's aggregated feedback on the materials and training"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback"
+    counterpart: "tech:subdomain/mentoring-skill-growth"
+    operation: "bss:operation/people-practice-materials-feedback/record-materials-feedback"
 
 open_questions:
-  - "No event is written: the cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so Product Teams' feedback in has no contract. The Technical Team's aggregated feedback gets one cross-domain contract from Mentoring & skill growth (open register bss2-042), written by tech-talent-development; an event is added once it exists."
+  - "One event is consumed: the Technical Team's aggregated feedback, on the cross-domain contract from Mentoring & skill growth (open register bss2-042). The cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so Product Teams' feedback in has no contract and no event."
   - "What a training gap is was decided (open register bss2-040; Business Support glossary); bss.undecided.training-gap-not-defined is retired from record-training-gap."
   - "The mode is ai-assisted, so no approval block is written; the trainer decides what the gap is by being the caller (with a person present)."

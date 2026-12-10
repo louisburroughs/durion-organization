@@ -6523,6 +6523,14 @@ nodes:
       kind: invariant
       rule_kind: invariant
     sources: ["mgmt:catalog/invariant/only-management-ends-employment"]
+  - id: mgmt:invariant/budget-check-result-binds-the-vacancy
+    type: Rule
+    label: "The result of the team's own budget check binds the vacancy"
+    props:
+      status: draft
+      kind: invariant
+      rule_kind: invariant
+    sources: ["mgmt:catalog/invariant/budget-check-result-binds-the-vacancy"]
   - id: mgmt:specification/conditions-of-employment-publication
     type: Document
     label: "Conditions of employment publication (specification)"
@@ -29906,6 +29914,9 @@ edges:
     props:
       basis: "Management domain map, decision of 5 December 2026; contracts/common-operating-budget-planning.md"
       note: ""
+  - from: mgmt:capability/common-operating-budget-planning
+    to: mgmt:invariant/budget-check-result-binds-the-vacancy
+    type: governed_by
   - from: mgmt:capability/common-vacancy-definition
     to: mgmt:capability/common-operating-budget-planning
     type: requires
