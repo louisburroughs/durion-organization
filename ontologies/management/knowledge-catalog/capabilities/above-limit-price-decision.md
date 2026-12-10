@@ -68,7 +68,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- Per the graph: `pt:capability/price-setting` `precedes` it, with the condition "only for a price, credit or refund outside the team pricing limit" (open register 2, mgmt2-010; basis FINAL-SET pt-022). No journey stage is placed here yet.
+- Per the graph: `pt:capability/price-setting` `precedes` it, with the condition "only for a price, credit or refund outside the team pricing limit" (open register 2, mgmt2-010; basis FINAL-SET pt-022). `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 4, on the branch `above-limit-price` only, where the price is outside the team's pricing limit; it rejoins at stage 5 (The Board, D-13, 10 December 2026).
 - Its records of exceptions are read at stage 1 of `mgmt:journey/delegated-limit-setting` (mgmt2-058).
 
 ## Specification

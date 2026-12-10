@@ -2721,6 +2721,4 @@ The one shape of hiring a team member for every team: from a need for a new memb
 
 ## Capabilities in no journey
 
-1 of this team's 216 capabilities are used by no journey of any team:
-
-- **Above-limit price decision** (Governance)
+Every one of this team's 216 capabilities is used by at least one journey.

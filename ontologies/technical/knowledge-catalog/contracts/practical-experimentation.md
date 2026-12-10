@@ -20,7 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9, extended to every technology trial)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-118, Q-126)
-  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-10, D-11)
 ---
 
 # Practical experimentation: capability contract
@@ -47,7 +47,7 @@ Promises the Technical Team that an experiment runs only in a ready tools-develo
 | The experiment findings | What was tried and what was learned, confirmed by a person | Technology researcher; held in Technology research & experiments | no |
 | Promising results | Findings that hold up, put forward for generalization and validation | Generalization & validation (context-map link "promising results", same domain) | no |
 | The reason for setting the item aside | Why an item is not taken further | Technology researcher; held in Technology research & experiments | no |
-| The findings for the build-or-buy judgement | What the trial showed, for stage 4 | Open: Build-or-buy evaluation, Component sourcing; no context-map row (entry, open question 5) | no |
+| The findings for the build-or-buy judgement | What the trial showed, for stage 4 | Component sourcing (build or buy), for Build-or-buy evaluation (context-map row "findings from an experiment on a candidate to buy or build"), and Automation & agent tooling for findings on agent tooling (context-map row "experiment findings: findings from an experiment on agent tooling"); both rows drawn, The Board, D-11 | no |
 
 ## Preconditions
 
@@ -67,7 +67,7 @@ Promises the Technical Team that an experiment runs only in a ready tools-develo
 5. A learning member joins an experiment only when the Technology researcher running it has agreed to host the member ("A learning member joins an experiment only when its researcher agrees to host"; steward survey decision, Talent Development 8).
 6. No trial starts before the vendor and licence checks unless the technology's own licence allows evaluation use without anyone signing for Durion, and no customer data is used in such a trial; nothing is accepted or signed on Durion's behalf here (precondition 6; AI & Agent Engineering 9, extended to every technology trial).
 
-Not promised, because nothing recorded supports it: any reply to an origin team (entry, open question 6); that findings reach Build-or-buy evaluation (entry, open question 5); how long findings are kept (entry, open question 3).
+Not promised, because nothing recorded supports it: any reply to an origin team (entry, open question 6); how long findings are kept (entry, open question 3).
 
 ## Error behaviour
 
@@ -84,7 +84,6 @@ Not promised, because nothing recorded supports it: any reply to an origin team 
 | The trial needs data, and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No such data is used | Stops and raises the open question (entry, open question 2) |
 | A trial is to start before the vendor and licence checks and the technology's licence does not allow evaluation use without someone signing for Durion, and licence clearance has not been given | `tech.not-ready.trial-awaits-licence-clearance` (existing; replaces `tech.undecided.trial-licence-terms-not-defined`, Q-118) | No trial starts; nothing is accepted on Durion's behalf (guarantee 6) | Waits for licence clearance (Vendor and licence assessment, with Open-source licence advice) |
 | Customer data is to be used in a trial that starts before the vendor and licence checks | `tech.declined.customer-data-in-early-trial` (existing) | No customer data is used (guarantee 6) | Runs the trial without customer data |
-| Findings are to go to Build-or-buy evaluation (Component sourcing) or to Automation & agent tooling, and no context-map row carries them there | `tech.undecided.experiment-findings-handover-not-agreed` (narrowed, Q-126: which capability records a framework trial is settled by AI & Agent Engineering 9) | The findings stand where they are recorded; nothing crosses on an assumed link | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -100,7 +99,7 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 | --- | --- | --- | --- |
 | `tech:capability/vendor-and-licence-assessment` | precedes | `tech:capability/practical-experimentation` | Order of the journey (stage 2, then stage 3) and of `tech:journey/technology-scouting-to-experiment` (stage 3 "Licence and vendor check for the trial", then stage 5). Not `requires`: a trial may start before the assessment where the licence allows evaluation use without signing (precondition 6; Q-118) |
 | `tech:capability/practical-experimentation` | parallel_with | `tech:capability/agent-framework-evaluation` | Both in stage 3 of the journey and in stage 5 of `tech:journey/technology-scouting-to-experiment`; the graph has the Agent tooling engineer contribute framework trials here |
-| `tech:capability/practical-experimentation` | precedes | `tech:capability/build-or-buy-evaluation` | Order of the journey (stage 3, then stage 4). Not `requires`: no context-map row carries the findings to Component sourcing (entry, open question 5) |
+| `tech:capability/practical-experimentation` | precedes | `tech:capability/build-or-buy-evaluation` | Order of the journey (stage 3, then stage 4). The findings reach Component sourcing on the context-map row drawn by D-11; the edge is left as `precedes`, and whether it becomes `requires` is not decided |
 
 ## Links
 
@@ -114,6 +113,6 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 
 1. *Decided* (Q-118; The Board, C-10, 10 December 2026): the trial rule of AI & Agent Engineering 9 applies to every technology trial (precondition 6, guarantee 6). Still open, as evidence: whether a given licence allows evaluation use without signing (licence text and governing law; US state contract law, state unknown; in Canada provincial law).
 2. Data in the sandbox (entry, open question 2): the data input is open.
-3. The route of findings to Component sourcing and to Automation & agent tooling (entry, open question 5): the fourth output is open (`tech.undecided.experiment-findings-handover-not-agreed`, narrowed). The division with Agent framework evaluation is settled: it records and decides a framework trial (AI & Agent Engineering 9).
+3. *Decided* (The Board, D-11, 10 December 2026): the route of findings to Component sourcing and to Automation & agent tooling (entry, open question 5) is the two rows inside the Technical context map, now drawn; the fourth output is no longer open, and `tech.undecided.experiment-findings-handover-not-agreed` is retired with no replacement. The division with Agent framework evaluation is settled: it records and decides a framework trial (AI & Agent Engineering 9).
 4. Guarantee 2 rests on the graph's candidate mode; the outcomes in guarantee 3 on candidate journeys, not on a recorded decision.
 5. No law is stated; evidence is needed on what evaluation and open-source licences permit in a trial, for the US (federal and the states involved, not listed) and Canada.
