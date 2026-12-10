@@ -32,7 +32,7 @@ The graph relates the capability to:
 - Enterprise risk, Management Team: "destination of the team's risks for the enterprise risk register".
 - Team budget & profit-share allocation, same domain: "source of the team's budget risks".
 
-**No context-map row carries it.** The Business Support context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)". The only risk row from Business Support into Enterprise risk is "Security policy & risk | security risk | Out to the team" (Management map: "Business Support Team | Enterprise risk | Security risk | Into the Management Team"). The Management domain map describes Enterprise risk as drawing risk "from every domain and team", and the Management context map says each domain "reports in its own terms" and Risk & Compliance translates (section 2, ACL in Risk & Compliance). The receiving capability in the journeys is the Enterprise risk register (`mgmt:capability/enterprise-risk-register`), whose contract stops a report that arrives over a link no context map records (`mgmt.undecided.risk-report-link-not-agreed`). See Open questions 1.
+**The link is now recorded** (third open register, bss3-044): the Management context map has a row from Business Support's Project management to Enterprise risk, and its cross-domain contract is [`mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report`](../../../management/knowledge-catalog/contracts/enterprise-risk-to-bss-project-management-team-risk-report.md). The Business Support context map does not yet mirror the row. The Management domain map describes Enterprise risk as drawing risk "from every domain and team", and the Management context map says each domain "reports in its own terms" and Risk & Compliance translates (section 2, ACL in Risk & Compliance). The receiving capability is the Enterprise risk register (`mgmt:capability/enterprise-risk-register`). Security risk keeps its own row, from Security policy & risk.
 
 ## Roles
 
@@ -53,7 +53,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 - A reporting period for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger; stage 1).
 - A key-person dependency remains after cover has been planned (`bss:journey/key-person-cover-planning`, stage 4, "Reporting of residual dependency risk"). Whether that is reported at all is open (Open questions 5).
 
-Whether the capability reports on each risk as it appears, at each reporting period, or both, and how the team learns that a period has opened, are not recorded (Open questions 3).
+The team reports every quarter, within 15 working days of the quarter's end; a reminder is sent on the due date, and a report still missing 10 working days later is shown as "not reported". This never stops the team's work (policy decision P-32, third open register, draft). Whether a new risk between quarters is also reported at once is not recorded (Open questions 3).
 
 ## Ends when
 
@@ -72,8 +72,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- By which link the report reaches Enterprise risk (Open questions 1).
-- What a team risk is and what a report holds (Open questions 2).
+- What a team risk is (Open questions 2). What a report holds is set by headings (P-32): top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes since the last report, and treatments. A quarter with nothing to report still gets a report saying so.
 - Whether the team's treatment must be agreed before the report goes (Open questions 4).
 - Whether a key-person dependency is reported to the register (Open questions 5).
 
@@ -97,7 +96,7 @@ No catalog policy or invariant governs this capability, and none was written: no
 
 ## Contract
 
-[`../contracts/team-risk-reporting.md`](../contracts/team-risk-reporting.md) (draft). No cross-domain contract: no context-map row carries the report (Open questions 1).
+[`../contracts/team-risk-reporting.md`](../contracts/team-risk-reporting.md) (draft). Cross-domain contract: [`mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report`](../../../management/knowledge-catalog/contracts/enterprise-risk-to-bss-project-management-team-risk-report.md) (bss3-044).
 
 ## Personal data
 
@@ -107,8 +106,8 @@ No law is stated here.
 
 ## Open questions
 
-1. **No context-map row carries the team's own risks from Project management to Enterprise risk**, in either team's map. The graph relation and three candidate journeys are the only sources; the register's contract stops such a report as arriving over a link not agreed.
-2. **What a team risk is, and what a report holds.** No definition is recorded; "The enterprise risk taxonomy itself is not yet defined" (gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2), and no rating scale is set. The register's contract needs only that the report says which team it comes from (precondition 1).
+1. **Settled (bss3-044):** the row from Project management to Enterprise risk is in the Management context map with its cross-domain contract. Still to do: the mirror row in the Business Support context map.
+2. **What a team risk is.** The report's headings are set (P-32), but no definition of a team risk is recorded; "The enterprise risk taxonomy itself is not yet defined" (gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2), and no rating scale is set. The register's contract needs only that the report says which team it comes from (precondition 1).
 3. **When reporting happens**, how the team learns that a reporting period has opened, and whether a report is given when there is nothing to report.
 4. **Whether the team's own treatment is agreed by consensus before the report goes** (`bss:journey/team-risk-reporting`, stage 2 before stage 3), or the report may go without it; and whether the report itself needs the team's consensus beyond the Work coordinator's approval. The graph has one member answer for what is reported.
 5. **Whether a residual key-person dependency is reported to the enterprise risk register** (`bss:journey/key-person-cover-planning`, stage 4), given the decision that nobody holds the company-wide view of key-person dependency and each team manages its own; and how it is put without pointing to a member.

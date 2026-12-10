@@ -146,11 +146,11 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-      - fact: "Facilitation and escalation when consensus fails"
+      - fact: "Mediation and escalation when consensus fails"
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "When consensus on a new agenda fails: the previous agenda stands until the team agrees itself (Experimentation & Innovation 12). The context-map rows carry facilitation and escalation for hiring only (contract open question 7)."
+        note: "When consensus on a new agenda fails: the previous agenda stands; after Business Support's mediation the Consensus facilitator sends the matter to the Management Team, whose decision binds the team and is recorded by the Consensus facilitator (E-0 to E-3, third open register; supersedes Experimentation & Innovation 12). The context-map rows carry mediation and escalation for hiring only (contract open question 7)."
     outputs:
       - fact: "The agreed research agenda"
         to: "tech:subdomain/technology-research-experiments"
