@@ -107,7 +107,7 @@ operations:
       - fact: "The TMLU procedures in force"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
-        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn."
+        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn. Every publication carries the identifier of the version in force, which record-tmlu-agreed stores beside the TMLU (open register 3, mgmt3-060; confirmed by Governance, R2-4.15)."
     preconditions: [1]
     guarantees: [1, 2, 7]
     errors:

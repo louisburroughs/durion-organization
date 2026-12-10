@@ -18,12 +18,12 @@ Feature: Go-live readiness check
     And it is checked whether the product's monitoring is working
     And the result is drafted for approval
 
-  # pt-043: a role approves the go-live.
+  # pt-043: a role approves the go-live; R-35: the Delivery engineer, not the role that ran the check.
   Scenario: The product serves its first customers only once the role has approved the go-live
     Given both checks have passed
     And the go-live has not been approved
     Then the product does not serve its first customers
-    When the role approves the go-live
+    When the Delivery engineer, who did not run the check, approves the go-live
     Then the product may serve its first customers
 
   # Product Development 6.

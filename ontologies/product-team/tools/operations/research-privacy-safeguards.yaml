@@ -127,7 +127,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 9 December 2026 (open register pt-102). Open: the form of consent (pt-103, policy content) and the personal-data flag review by Data Management & Security."
+    open_note: "Added 9 December 2026 (open register pt-102). The form of consent was decided 10 December 2026 (third open register, P-60, draft, needs evidence; contract guarantee 14). Open: the law behind it (states not known) and the personal-data flag review by Data Management & Security."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-withdrawal"
     purpose: "Record that a practitioner has withdrawn from the research, so that nothing more is recorded from them."
@@ -284,7 +284,7 @@ events:
 
 open_questions:
   - "No event is emitted. Two are consumed (added 10 December 2026 under point 23 of The Board's confirmations): Business Support's published privacy requirements, which bind, and the Technical Team's safeguards, offered for adoption and binding only where Standards approves them or they carry Business Support's privacy policy (contract guarantee 9)."
-  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; the form in which it is obtained is not defined (contract open question 1; policy content)."
+  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; its form was decided 10 December 2026 (P-60: written or electronic, a separate yes for recording and for an AI agent; contract guarantee 14)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
   - "Research personal data is kept in the team's restricted research store, held in Knowledge acquisition & practitioner research, at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Usability and research session material is kept in the product research repository, held by Product design & UX, not here (open register 2, bss2-014; contract guarantee 12)."

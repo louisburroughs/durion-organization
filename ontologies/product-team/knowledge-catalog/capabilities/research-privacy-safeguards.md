@@ -76,7 +76,7 @@ Decided 10 December 2026 (open register 2, tech2-049): a practitioner may withdr
 
 Not settled (open questions):
 
-- In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3).
+- In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3). *Decided* 10 December 2026 for the form (third open register, P-60, draft, needs evidence): written or electronic, with a separate yes for recording and for an AI agent taking part. Under which law stays open.
 - Which US state privacy law applies, which depends on where practitioners are (same gap); whether Canadian law applies.
 - How long research records are kept: no retention period is written anywhere in the repository.
 - What happens to records already made when a practitioner withdraws (Business Support's privacy policy; policy content), and a practitioner who asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).

@@ -82,7 +82,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A trial would use a copy of a product's own application or another non-personal artifact, and whether P-78 allows it is not yet confirmed | `tech.undecided.sandbox-data-rules-not-stated` (existing; narrowed, P-78) | Nothing of the product enters the sandbox for the trial | Stops and raises the point to confirm (entry, open question 3) |
 | A trial is asked to make the change in a product, or the Technical Team to run or track the change | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is done in a product (guarantee 4) | Each team makes its own change; Shared services management tracks it |
 | A trial is asked to supply the method, recommend it or require it of a team | `tech.declined.outside-technology-transfer-experiments` | Nothing is supplied, recommended or required (guarantee 4) | Cross-team migration method supplies; the register records recommendations; only the standards path binds |
-| The declared change or the replacement vendor is to reach this subdomain by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+| The replacement vendor is to come from Component sourcing by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` (existing; narrowed, tech3-043) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -112,6 +112,6 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 
 1. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application is marked "ontology check missing" and never shown as preserving the ontology. Settled (open register 2, FINAL-SET tech2-041): where a catalog exists, the check in a Technical Team trial is run by Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering); this capability only reads the result. Which role runs it is a role question (parked).
 2. Settled (Experimentation & Innovation 8): a method for a mandatory change is tried here before it is supplied (guarantee 5).
-3. What is transferred and with what data (entry, open question 3): the fourth input is open.
-4. How the declared change and the replacement vendor reach this subdomain (entry, open question 4): the fifth and sixth inputs are open.
+3. What is transferred (entry, open question 3): the source of the fourth input is open. Its data is decided (The Board, P-78): synthetic or made-up data and the Technical Team's own test accounts only; whether a copy of a product's own application may be used is a point to confirm.
+4. The declared change: *settled* (tech3-043, third open register): it reaches this subdomain on the two-way row with Shared services management. The replacement vendor (sixth input) still has no row; `tech.undecided.migration-method-route-not-agreed` is narrowed and still raised for it.
 5. Guarantee 2 rests on the graph's candidate mode; guarantees 1, 3 and 4 on draft catalog rules, the draft domain map and candidate journeys.

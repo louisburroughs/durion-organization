@@ -61,7 +61,7 @@ The data in the billing service (customers' identities and payment records) is n
 3. For a change to be in effect: a role holder has approved the prepared change ("A configuration change takes effect only once a role holder has approved it"; rests on the capability's candidate mode).
 4. For a new plan to go live: its sales tax treatment has been set here ("A new plan's sales tax treatment is set before the plan goes live"; Finance & Investor Relations 13).
 5. For a correction of a sales tax difference: Tax & statutory filings has decided the difference (Finance & Investor Relations 13).
-6. For billing of a product being wound down to end: its unused prepayments have been refunded (Finance & Investor Relations 7).
+6. For billing of a product being wound down to end: its unused prepayments have been refunded (Finance & Investor Relations 7), and customers were given notice 60 days before the end date (P-35, draft).
 
 ## Guarantees
 
@@ -74,7 +74,8 @@ The data in the billing service (customers' identities and payment records) is n
 7. Nothing here holds or changes the contract with the billing provider (entry, Exceptions; no scenario).
 8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
-10. No cap on an unattended first fee is required. If the owner of billing sets one, it is a single optional value held in this configuration, a person confirms any charge above it, and no figure is recorded here; it is an exception threshold, not a second pricing limit (point 3).
+10. The cap on an unattended first fee is held in this configuration: it is the highest first-period price in the approved offering, with no fixed dollar figure, and a person decides any first fee above it; it is an exception threshold, not a second pricing limit (point 3; The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft, replacing the optional cap).
+11. When a product is wound down, customers are given notice 60 days before billing ends (The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); no operation sends it yet.
 
 ## Error behaviour
 
