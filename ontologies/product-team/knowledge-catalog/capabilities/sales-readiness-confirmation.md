@@ -52,12 +52,13 @@ Settled by decision (open register pt-109; Go-to-Market 10):
 - If sales is not ready, the team decides by consensus to wait or to go without it, as for any area (Go-to-Market 10).
 - The acceptance of the hand-over (configured, or returned with reasons) comes back from Revenue collection & billing operations to `pt:capability/billing-service-configuration` on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way, and this capability reads it there, inside Go-to-Market. The acceptance is that the prices and plans are configured, not a re-check of the price (open register 2 pt2-030, part 1; Go-to-Market 5).
 
+- What "ready" means for sales (third open register P-51, pt3-056; policy content set by The Board, 10 December 2026, draft): a minimum list of four items: the billing hand-over accepted; standard terms available; the sales roles briefed; and, for new markets abroad, the trade-screening route in place. The team may add items for a launch.
+
 **Proposal** (open register 2 pt2-030, part 3; not a decision): a launch "sells" when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.
 
 Not settled; each is an open question:
 
-- What else sales needs to be ready (contract forms, channels, sales material) beyond the accepted billing hand-over: the readiness criteria, policy content parked as pt2-021 (P).
-- Which role confirms (a role question; parked).
+- Where the minimum list is written as a catalog rule (a policy entry); for the steward.
 
 ## Rules it depends on
 
@@ -77,7 +78,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What conditions beyond the accepted billing hand-over make sales ready: policy content, parked as pt2-021 (P) (open register 2 pt2-030, part 2).
+1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (Exceptions). Earlier parked as pt2-021 (P) (open register 2 pt2-030, part 2).
 2. (Answered: the Account executive is accountable, confirmed by The Board on 9 December 2026, point 18.)
 3. How a launch that does not sell (for example a release with no new plan or price) is recognised, so that the billing condition does not apply to it: a **Proposal** stands (see Exceptions; open register 2 pt2-030, part 3), not yet a decision.
 4. Settled (open register 2 pt2-030, part 1): how the acceptance of the hand-over comes back (see Exceptions).

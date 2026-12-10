@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.13)
 ---
 
 # Agent tool exposure: capability contract
@@ -68,6 +69,7 @@ No input or output is personal data.
 6. The capability generates no tool, keeps no `permissions.yaml` and halts or restricts no agent in production (entry, "Ends when"; no scenario).
 7. An exposure made while no AI agent standard is approved is recorded as provisional, and is rechecked once a standard is approved; it stays only if it falls within the standard or Standards grants an exception ("A provisional exposure is rechecked once a standard is approved"; Product Ontology 9).
 8. Nothing is exposed without the team's consensus; no single member or vote decides it ("An exposure is decided by the team's consensus"; Product Ontology 1).
+9. An exposed action needs a person's confirmation when its capability's mode is "AI-led and human-approved" or "human-only", when it changes recorded data or touches personal data, or when it acts outside the product. Each operation's `approvals` field in the tool design states which applies, and the team agrees it with the exposure by consensus. The rule is checked against Business Support's security and privacy policies, provisionally where no standard exists yet (scenario "An exposed action needs a person's confirmation in the stated cases"; third open register, pt3-043.13, 10 December 2026; Product Ontology 1 and 9). Stricter triggers in those policies prevail, since teams accept them as they are.
 
 ## Error behaviour
 
@@ -88,7 +90,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | No AI agent standard is approved and the exposure does not meet Business Support's security and privacy policies | `pt.declined.provisional-exposure-outside-security-policies` | Nothing is exposed (precondition 2) | Changes the exposure, or asks Data Management & Security |
 | A provisional exposure, rechecked against a newly approved standard, falls outside it | `pt.declined.exposure-outside-ai-standards` | It does not stay exposed unless Standards grants an exception (guarantee 7) | Changes the exposure, or asks Standards for an exception |
 | The team has not reached consensus on the exposure | `pt.declined.consensus-not-reached` | Nothing is exposed (guarantee 8) | Keeps seeking consensus, or asks for facilitation |
-| It must be known which of a tool's actions need a person's confirmation | `pt.undecided.tool-confirmation-not-decided` (*new*) | Nothing is exposed on an assumed rule | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
 
@@ -119,7 +120,7 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 
 1. *Decided* (Product Ontology 9): provisional exposure after a check against Business Support's security and privacy policies, rechecked once a standard is approved (precondition 2, guarantee 7).
 2. *Decided* (Product Ontology 1): the team by consensus (precondition 4, guarantee 8).
-3. Which tool actions need a person's confirmation (journey gap, stage 4).
+3. *Decided* (third open register, pt3-043.13, 10 December 2026): guarantee 9. `pt.undecided.tool-confirmation-not-decided` retires with no replacement; the gap on stage 4 of `pt:journey/agent-tool-exposure-request` can be removed. The rule has not yet been checked by Data Management & Security against Business Support's policies.
 4. The approved AI standards, Standards' decision on an exception and the request for one cross between Standards and Contracts & MCP tool catalog with no context-map row; the rows end in Product engineering.
 5. Whether the exposure decision travels on the row "contracts, MCP catalog" to Product engineering; that contract does not list it.
 6. A wrong action traced to a tool, and the hand-over to agent oversight, cross between SRE and Contracts & MCP tool catalog with no context-map row.

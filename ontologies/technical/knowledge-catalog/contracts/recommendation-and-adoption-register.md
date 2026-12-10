@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-28)
 ---
 
 # Recommendation and adoption register: capability contract
@@ -38,7 +39,8 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
 | A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome); or, for a vendor every product depends on, that it stands as "returned: checks failed" with the failed check named, until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation (L4, 9 December 2026) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
-| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`), on the row Product engineering to Reusable frameworks & components, "Shipped-component records, read for adoption" (Technical context map); a team's own purchase of a recommended component reaches the register on this row too, and on no other (open register 2, pt2-018) | no | always, to record an adoption |
+| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`), on the row Product engineering to Reusable frameworks & components, "Shipped-component records, read for adoption" (Technical context map); a team's own purchase of a recommended component reaches the register on this row too, and on no other (open register 2, pt2-018) | no | always, to record a Product Team's adoption. The adopting team's Product engineer records it (The Board, R-28, third open register) |
+| A corporate adoption of a recommended item | That the corporation has adopted a recommended item | Workplace technology & support, Management Team; recorded by the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; The Board, R-28, third open register). No context-map row carries it yet (entry, open question 9) | no | for a corporate adoption |
 | A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
@@ -56,7 +58,7 @@ The register names teams, never a person.
 
 1. To enter a recommendation: the Technical Team recommends the item, and it is a component, a framework or a packaged innovation (specification, first scenario, Given; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
 2. To record an adoption: the register shows the recommended item (second scenario, Given).
-3. To record an adoption: the product's shipped-component record shows that it embeds the item (second scenario, Given; steward survey, Architecture & Standards 9).
+3. To record an adoption: the product's shipped-component record shows that it embeds the item (second scenario, Given; steward survey, Architecture & Standards 9); for a corporate adoption, the Workplace technology administrator states it. The adopting team's role records it: the Product engineer in a Product Team, the Workplace technology administrator for the corporation (The Board, R-28, third open register, 10 December 2026).
 4. To dispose of an entry: the retention schedule allows it and no legal hold covers the entry (fifth scenario; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2). Open: no period is set.
 
 ## Guarantees

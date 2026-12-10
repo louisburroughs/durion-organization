@@ -7,8 +7,10 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1, L2),
 #          ontologies/technical/domain-models/journey-map.md (graduate-and-developing-employee-placement)
 # rules: none in the catalog; recorded decisions L1 and L2
-# Not covered, because undecided: how long decline records are kept; any limit or waiting period before a
-# further ask; where the record is kept.
+# Policy content decided by The Board, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md,
+#          section 4): P-73 (no waiting period before a further ask) and P-74 (a decline record is kept 2 years, or until
+#          1 year after employment ends if later; draft, evidence still needed).
+# Not covered, because undecided: where the record is kept; how disposal is confirmed.
 # See Open questions in capabilities/placed-person-admission.md.
 Feature: Placed person admission
 
@@ -58,3 +60,10 @@ Feature: Placed person admission
     And a further placement of the same person into the same team has been asked for, stating what has changed against the record
     When the team considers the admission
     Then the team admits or declines by a new consensus, not as an appeal
+
+  Scenario: No waiting period applies to a further ask
+    Given the team has declined a placed person
+    And a new readiness finding for the person has been made since the decline
+    When a further placement of the same person into the same team is asked for soon after the decline
+    Then the ask is considered, because the new finding counts as a change
+    And no waiting period is applied

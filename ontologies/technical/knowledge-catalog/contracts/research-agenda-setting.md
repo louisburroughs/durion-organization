@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-75, tech3-058)
 ---
 
 # Research agenda setting: capability contract

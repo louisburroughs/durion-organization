@@ -16,6 +16,7 @@ sources:
   - bss:catalog/contract/retention-schedule-management
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76, P-78)
 ---
 
 # Sandbox upkeep
@@ -96,4 +97,4 @@ Not settled by any recorded decision; each is an open question:
 5. Which contents of a sandbox count as records, and which may be discarded with the sandbox as working material. *Settled in part* (The Board, P-71): write-ups and agent logs are records, with set periods. Other contents are not named in P-71's wording (the round-1 Proposal treated build files, caches and test data as working material; not decided).
 6. Whether a sandbox kept for agent tooling may be retired before migration help to adopters (stage 4) has ended, for example when an architecture demonstration still runs in it. The stages give an order; no source says retirement waits.
 7. What "current" means for a sandbox (updates to what, and how often). Not recorded; no time limit or frequency is stated.
-8. No outside evidence has been gathered on whether any US federal or state rule, or a Canadian federal or provincial one, bears on disposing of the contents of a non-production environment (see the run notes, `evidence_needed`).
+8. P-71 needs evidence. No outside evidence has been gathered on whether any US federal or state rule, or a Canadian federal or provincial one, bears on disposing of the contents of a non-production environment (see the run notes, `evidence_needed`).

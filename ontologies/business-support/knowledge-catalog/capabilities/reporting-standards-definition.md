@@ -15,6 +15,7 @@ sources:
   - bss:catalog/capability/analytics-method-library
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Reporting standards definition
@@ -65,6 +66,10 @@ Settled by decision (Business Support, `decisions-steward-survey.md`, Marketing 
 - Business Support publishes reporting standards as shared definitions; a team adopts one by choice and may report differently.
 - Only a standard needed for company-wide reporting goes to the Management Team's Standards for approval (`bss:journey/reporting-standard-lifecycle`, stage 4); once approved it binds every team, as a Management-approved standard. Until then it is a shared definition.
 
+Settled by the third open register (10 December 2026; policy content and role answers, draft):
+
+- **Review and retirement**: the library's review may mark a standard to retire (Marketing & Analytics Enablement 4); a retired standard stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (P-02, bss3-050); each standard is reviewed once a year from its publication, earlier if usage reports show no use for six months (P-03, bss3-051); the Analytics methods steward proposes and approves the mark (R-04, bss3-072).
+
 Resting on the graph's mode (candidate):
 
 - A draft standard or metric definition the Analytics methods steward has not settled is not presented as a published one.
@@ -73,7 +78,7 @@ Not settled; each is an open question:
 
 - Which standards count as needed for company-wide reporting, and who says so.
 - Whether an inconsistency comes from an unclear standard or from a team's data (gap in `bss:journey/reporting-inconsistency-resolution`, stage 2).
-- How long a retired standard stays readable: the library's review may mark a standard to retire (Marketing & Analytics Enablement 4); the notice period is not recorded.
+- How the retirement of a standard sits with a standard Standards has approved for company-wide reporting (Marketing & Analytics Enablement 10).
 
 ## Rules it depends on
 

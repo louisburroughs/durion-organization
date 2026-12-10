@@ -6,12 +6,13 @@
 #          ontologies/business-support/domain-models/context-map.md (Product Teams, row "Advice on the financial effect of a service credit or refund"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (bss:journey/credit-refund-financial-effect),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10; Go-to-Market 7),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario is written for: how the effect on profit participation is worked out; the review after the effect;
-# what the team pricing limit measures for a credit or refund. Each is an open question in the capability entry.
+# No scenario is written for: the review after the effect; the measure against the team pricing limit
+# (decided, P-31 and P-64, but not yet published with its dollar cap). Each is an open question in the capability entry.
 Feature: Credit and refund advice
   Advises a team on the financial effect of the service credits and refunds it is considering or has promised.
   The team decides; advice never becomes approval.
@@ -75,3 +76,12 @@ Feature: Credit and refund advice
     Then the advice states the effect and that the credit or refund is above the limit
     And the advice does not make a request to Governance on the team's behalf
     And a credit or refund the team still wants goes to Governance as a request for a recorded exception
+
+  # Third open register, P-20 (10 December 2026).
+  Scenario: A credit or refund counts in profit participation through the P&L
+    Given the team asks what a service credit or refund does to its profit participation
+    When the advice on the financial effect is given
+    Then the advice states that the credit or refund lowers revenue in the period the books record it
+    And that it so lowers that period's profit and the team's profit participation
+    And that a closed period is never reopened
+    And no profit participation figure is calculated or issued by the advice

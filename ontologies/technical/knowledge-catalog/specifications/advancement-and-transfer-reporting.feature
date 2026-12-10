@@ -13,9 +13,9 @@
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay
 # Open register (open-register/FINAL-SET.md, tech-059, tech-063, tech-064): the definition of a ready member
 # left unselected for long, the report of agreed criteria and a request about the role and pay framework.
-# Not covered, because undecided: the period that makes a wait long (the fifth scenario holds only once
-# it has been set; tech-089); the measure a mentor shortfall is held against (set by the team; its value is not
-# recorded); when reporting happens; whether a transfer outcome says anything about role and pay; the
+# Third open register (open-register-3/FINAL-SET.md): the period that makes a wait long is 12 months (P-80);
+# the measure a mentor shortfall is held against is P-81 (applied in Mentor capacity monitoring). Both draft.
+# Not covered, because undecided: when reporting happens; whether a transfer outcome says anything about role and pay; the
 # member's say in being reported.
 # See Open questions in capabilities/advancement-and-transfer-reporting.md.
 Feature: Advancement and transfer reporting

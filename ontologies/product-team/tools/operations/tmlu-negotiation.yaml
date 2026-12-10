@@ -210,9 +210,19 @@ events:
     cross_domain_contract: "bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews"
     counterpart: "bss:subdomain/tmlu-facilitation"
     operation: "pt:operation/tmlu-negotiation/request-facilitation"
+  # Third open register, pt3-014 (work item): the request is emitted. The id is the Product Team's to name, as the
+  # emitter; Business Support's contract (open question 6) leaves it to be agreed with pt-management, so
+  # bss-coaching-advice confirms it and adds the consumes entry on its side.
+  - id: "pt:event/tmlu-negotiation/facilitation-requested"
+    direction: emits
+    fact: "That the team asks for facilitation of a TMLU negotiation"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews"
+    counterpart: "bss:subdomain/tmlu-facilitation"
+    operation: "pt:operation/tmlu-negotiation/request-facilitation"
 
 open_questions:
-  - "Settled in part (Q-052, 10 December 2026): Business Support's cross-domain contract for the row 'TMLU negotiation & reviews' now exists, and facilitation-ended is consumed where the team closes its own request record (request-facilitation), never by record-negotiated-commitments. The request itself is still written as an output with no event: no emitted event id is agreed with Business Support."
+  - "Settled in part (Q-052, 10 December 2026): Business Support's cross-domain contract for the row 'TMLU negotiation & reviews' now exists, and facilitation-ended is consumed where the team closes its own request record (request-facilitation), never by record-negotiated-commitments. Third open register (pt3-014): the request is emitted as pt:event/tmlu-negotiation/facilitation-requested; Business Support is to confirm the id and consume it (bss:operation/tmlu-commitment-negotiation-support/request-facilitation is its likely receiver; for bss-coaching-advice to say)."
   - "The team's bonus structure is consumed (event bonus-structure-agreed, open register 2, confirmation 23) by record-negotiated-commitments; the emitting side is Profit participation allocation. What the negotiation does with it stays open (contract open question 10)."
   - "No operation here records the team's agreement to a TMLU: that is Consensus decision-making (team consensus with the member as a decider, steward survey Management 8) and then TMLU record keeping, in pt:journey/tmlu-agreement; neither is yet a stage of the rebuild journeys (listed for the graph)."
   - "The graph's secondary mode (ai-assisted: AI may draft wording) is not designed here: every operation has ai_agent none until it is decided what an agent may see of a member's commitments (capability entry, open question 8)."

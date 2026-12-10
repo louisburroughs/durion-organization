@@ -361,13 +361,14 @@ access_capabilities:
   - pt:role/site-reliability-engineer
 - id: tech:access/agent-observability-tooling-stewardship
   label: Steward agent observability tooling
-  description: Build, approve or decline agent observability tooling and see what is offered to Product Teams.
+  description: Build, approve or decline agent observability tooling, see what is offered to Product Teams, and send a security-relevant finding about it once to Security operations.
   described: true
   permissions:
   - tech:permission/agent-action-observability/propose-agent-observability-tooling
   - tech:permission/agent-action-observability/approve-agent-observability-tooling
   - tech:permission/agent-action-observability/decline-agent-observability-tooling
   - tech:permission/agent-action-observability/list-agent-observability-tooling
+  - tech:permission/agent-action-observability/refer-security-relevant-finding
   basis: owned_by
   roles:
   - tech:role/observability-tooling-engineer

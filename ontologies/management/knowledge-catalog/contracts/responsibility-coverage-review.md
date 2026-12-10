@@ -28,7 +28,7 @@ Promises the Management Team that a confirmed coverage finding says which of its
 | The allocation of responsibilities | Which member is responsible for which of the team's subdomains | Responsibilities & TMLUs (Responsibility allocation); Management Team responsibilities steward | yes (ties a responsibility to a member); held in Responsibilities & TMLUs | always |
 | The Management Team's subdomains | The subdomains the team is responsible for, as the Management domain map lists them | Responsibilities & TMLUs, which reads the list from the Management domain map. Open: no source says where a change of the domain map is made known to the team | no | always |
 | Evidence of member overcommitment | What the work plan shows of a member's planned work against their commitments | Project management; Management Team work coordinator | yes; held in Project management | when overcommitment is reviewed. Open: no measure is defined (Open questions, 2) |
-| Members' commitments | What each member has committed to | Open: Management Team members have TMLUs (Coaching & Advice 13; Q-001), but whether the commitment facts are read from Member TMLU record keeping is not recorded | yes | Open |
+| Members' commitment facts | Each member's capacity and availability, never TMLU content (third open register mgmt3-061, option B, 10 December 2026) | Responsibilities & TMLUs ([Member TMLU record keeping](member-tmlu-record-keeping.md), `check-member-tmlu-record`), same subdomain | yes | always |
 | The confirmation of a finding | That the member concerned confirms a proposed coverage finding (steward survey decision, Team Management 6) | The member concerned; the graph has no role for a member as such, so the Management Team responsibilities steward records it. Open: who confirms a finding that names no member | yes, where the finding is about a member | always, before a finding stands |
 | The outcome of reallocation | Whether Responsibility allocation closed a confirmed gap | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`), same subdomain | no | before a gap goes to Membership & hiring |
 
@@ -96,7 +96,7 @@ Responsibility allocation (precondition 1; and, since the steward survey decisio
 
 1. *Settled (steward survey decision, Team Management 6):* the member concerned confirms. Still open: which role proposes, and who confirms a finding that names no member (entry, open question 3).
 2. What overcommitted means; no measure is defined, so the overcommitment output is open (entry, open question 2).
-3. Where members' commitments come from (entry, open question 4). Management Team members now have TMLUs (Q-001); whether the review reads the commitment facts from [Member TMLU record keeping](member-tmlu-record-keeping.md) is not recorded.
+3. *Settled (third open register mgmt3-061, option B, 10 December 2026):* the review reads the commitment facts (capacity and availability, never TMLU content) from [Member TMLU record keeping](member-tmlu-record-keeping.md) (Inputs).
 4. Whether coverage is checked per subdomain, per role or per responsibility, and whether a missing deputy is a finding (entry, open questions 5 and 6).
 5. *Settled (steward survey decision, Team Management 6):* only a gap reallocation has not closed goes to Membership & hiring.
 6. How often the review is made (entry, open question 1).

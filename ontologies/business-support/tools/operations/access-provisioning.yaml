@@ -186,7 +186,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the access asked for, outside the policy's rules or privileged, is granted to the new employee."
     open: true
-    open_note: "What counts as privileged access, and whether the role that approves may be the role that asked, are not written (contract open question 3)."
+    open_note: "What counts as privileged access, and whether the role that approves may be the role that asked, are not written (contract open question 3). For payroll, finance or billing access (contract guarantee 6), R-16 (The Board, 10 December 2026) has the owning function's role approve and the Access administrator check it against policy; no role id is named for the owning function's approver, so this operation is unchanged until R-16 is confirmed against mgmt-081 (entry open question 10)."
 
   - id: "bss:operation/access-provisioning/decline-access-request"
     purpose: "Decline a request outside the access policy's rules, naming the policy and offering a path within it."

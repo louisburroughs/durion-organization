@@ -66,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted restriction or restoration, before it takes effect."
     open: true
-    open_note: "Contract open questions 1 and 2: who agrees a return to service after a halt, and which actions halt the agent automatically."
+    open_note: "Contract open question 2: which actions halt the agent automatically. Who agrees a return to service is settled: the Security incident responder after a halt in a security incident (Data Management & Security 3), the Product engineer after any other halt (third open register, R-35)."
 
   - id: "pt:operation/production-ai-agent-oversight/approve-agent-control-change"
     purpose: "Approve a drafted restriction, restoration, trail disposal or risk report, so that it takes effect."

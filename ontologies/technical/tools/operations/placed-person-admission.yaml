@@ -87,7 +87,7 @@ operations:
         from: "tech:role/membership-coordinator"
         personal_data: true
         required: always
-        note: "The reason compares no people. How long the record is kept is open (contract open question 1)."
+        note: "The reason compares no people. The record is kept 2 years from the decline, or until 1 year after employment ends if later (P-74, 10 December 2026; contract guarantee 8)."
     outputs:
       - fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
         to: "mgmt:subdomain/talent-acquisition"
@@ -105,7 +105,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "How long a decline record is kept, and where it is kept, are open (contract open questions 1 and 4)."
+    open_note: "Where a decline record is kept is open (contract open question 4). How long it is kept is decided (P-74: 2 years, or 1 year after employment ends if later); there is no waiting period before a further ask (P-73)."
 
   - id: "tech:operation/placed-person-admission/read-admission-status"
     purpose: "Read whether a placed person's admission is awaiting a decision, admitted or declined."
@@ -145,5 +145,5 @@ events: []
 
 open_questions:
   - "No event is written for the decline's crossing to Talent acquisition: the context-map row exists, no cross-domain contract is written (contract open question 2)."
-  - "How long a decline record is kept, and where it is kept, are open (contract open questions 1 and 4)."
+  - "Where a decline record is kept is open (contract open question 4); how long it is kept is decided by P-74 (10 December 2026), and no operation yet disposes of it."
   - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

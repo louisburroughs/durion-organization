@@ -386,6 +386,16 @@ permissions:
   ai_agent: with_person
   description: See which agent observability tooling is offered to Product Teams; shows no agent's trail or log.
   described: true
+- id: tech:permission/agent-action-observability/refer-security-relevant-finding
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/refer-security-relevant-finding
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Send a security-relevant finding about offered agent observability tooling once to Security operations & incident response, after the Observability tooling engineer approves it; carries no personal data and no run-time agent activity.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command

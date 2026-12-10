@@ -126,7 +126,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
         required: conditional
-        note: "After the hand-over. Never the findings of a check. Emitted as mgmt:event/new-hire-intake/hire-approved (approve-hire) and mgmt:event/new-hire-intake/hire-declined-on-condition (decline-hire), with bss:subdomain/membership-hiring among their outputs' receivers, on the row 'Talent acquisition | The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring' (open register 2 confirm-apply, Q-104). No events entry: no cross-domain contract covers a Business Support hire."
+        note: "After the hand-over. Never the findings of a check. Emitted as mgmt:event/new-hire-intake/hire-approved (approve-hire) and mgmt:event/new-hire-intake/hire-declined-on-condition (decline-hire), with bss:subdomain/membership-hiring among their outputs' receivers, on the row 'Talent acquisition | The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring' (open register 2 confirm-apply, Q-104). Consumed on mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes (events below; third open register, mgmt3-058 and bss3-013)."
       - fact: "That the person is employed by Durion"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
@@ -136,7 +136,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
         required: conditional
-        note: "Emitted as mgmt:event/new-hire-intake/selected-person-withdrew by mgmt:operation/new-hire-intake/record-withdrawal (Q-104; confirmed by The Board, C-06 A, 10 December 2026), on the same row. What the team does next (reopen selection or close the vacancy) sits in Membership & hiring and is not part of the message (contract open question 5)."
+        note: "Emitted as mgmt:event/new-hire-intake/selected-person-withdrew by mgmt:operation/new-hire-intake/record-withdrawal (Q-104; confirmed by The Board, C-06 A, 10 December 2026), on the same row and the same contract (mgmt3-058: the fact only, no reason). What the team does next (reopen selection or close the vacancy) sits in Membership & hiring and is not part of the message (contract open question 5)."
     outputs:
       - fact: "That the person is employed by Durion and placed in the Business Support Team"
         to: "bss:subdomain/membership-hiring"
@@ -156,12 +156,33 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: the approval, a decline and a withdrawal come back on their own row from Talent acquisition, each with an emitting operation (Q-104; The Board, C-06 A), so bss.undecided.own-hire-handover-message is no longer raised here. Still open: contract open questions 5, 6 and 7 (what the team does after a decline or a withdrawal, what it is told with a decline, when a person counts as placed in the team), and the cross-domain contract and events entries for the Business Support Team's own hire."
+    open_note: "Settled: the approval, a decline and a withdrawal come back on their own row from Talent acquisition, each with an emitting operation (Q-104; The Board, C-06 A), so bss.undecided.own-hire-handover-message is no longer raised here. Still open: contract open questions 5, 6 and 7 (what the team does after a decline or a withdrawal, what it is told with a decline, when a person counts as placed in the team). The three outcome events are consumed on the Business Support contract (mgmt3-058; bss3-013)."
 
-events: []
+events:
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: consumes
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "bss:operation/hiring-under-corporate-procedures/record-hire-outcome"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: consumes
+    fact: "The decline and the published condition it rests on, never the findings of a check"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "bss:operation/hiring-under-corporate-procedures/record-hire-outcome"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: consumes
+    fact: "That the selected person withdrew; no reason and no other personal data"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "bss:operation/hiring-under-corporate-procedures/record-hire-outcome"
 
 open_questions:
-  - "No event is written: the context-map rows for the hand-over, the outcome coming back (Q-104, drawn in the second confirmation apply) and the first-day hand-back exist, but no cross-domain contract carries the Business Support Team's own hire. The Management Team's cross-domain contract for hiring procedures and hires covers Product Teams only; once one covers Business Support, record-hire-outcome consumes hire-approved, hire-declined-on-condition and selected-person-withdrew."
+  - "The outcome coming back is consumed on mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes (third open register, mgmt3-058 (c) and bss3-013). No event is written for the hand-over or the first-day hand-back: no cross-domain contract carries them for the Business Support Team's own hire."
   - "The hire approval, the decline, the withdrawal and the employee handed back are emitted by the Management Team's New-hire intake; they are named here as input facts with their event ids."
   - "The operation record-budget-confirmation was removed by the decision of 5 December 2026 (no budget confirmation; no budget condition on the hand-over). The Business Support budget steward is no longer a caller of any operation here; the graph still lists that role as contributing to this capability."
   - "No operation tells the candidates not selected, or the selected person, what happens next: who does so is not recorded (entry, open question 7)."

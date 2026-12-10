@@ -88,7 +88,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The team asks here what the contract obliges | `bss.declined.contract-obligation-advised-in-contract-support` | Nothing is said on what the contract obliges (guarantee 4) | Asks Contract support (Contract obligation advice) |
 | Whether the credit or refund is within the team pricing limit is asked, and the limit is not yet published with its values | `bss.undecided.delegated-limit-values` (existing) | The credit or refund is not presented as within or outside the limit | Waits for publication: the values are decided (P-31), the dollar cap is set at the first operating budget |
 | The credit or refund would fall above the team pricing limit | None: not an error. The advice states the effect and that it is above the limit (guarantee 9). It replaces `bss.undecided.credit-or-refund-outside-pricing-limit`, which retires (second confirmation cycle, Q-093) | No advice is given as if it were within the limit | Customer success & accounts sends the credit or refund to Governance as a request (`mgmt:capability/above-limit-price-decision`), if it still wants it |
-| The effect on the team's profit participation is asked for | `bss.undecided.credit-and-refund-effect-on-profit-participation` | No participation figure is given on an assumed rule | Stops and raises the open question (open question 3) |
+| The effect on the team's profit participation is asked for | None: not an error. The advice states the effect through the P&L (guarantee 10). It replaces `bss.undecided.credit-and-refund-effect-on-profit-participation`, which retires (third open register, P-20) | No participation figure is calculated here | Reads the advice; the figure comes from the participation calculation for the period the books record the credit or refund in |
 | The review afterwards finds advice already given to be wrong | `bss.undecided.financial-effect-advice-found-wrong-at-review` | Open; the team's decision stays its own | Stops and raises the open question (entry, open question 4) |
 | Advice is looked for and none has been given | `bss.not-found.no-financial-effect-advice-given` | Nothing is returned as advice | Asks for the advice |
 
@@ -96,6 +96,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 
 - `bss:catalog/policy/financial-advice-is-advisory`: precondition 1, guarantees 2, 3 and 6, and the "decides nothing" error.
 - `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog` (point 3): guarantees 6 and 9.
+- The Board's policy answers of 10 December 2026 (third open register, P-20; P-31 and P-64): guarantees 10 and 11. Written into the Management Team's profit rules and limits by the Management Team; honoured from this side.
 - Business Support decisions, Financial Advisory 5, extended to this advice by the second confirmation cycle (Q-090): guarantee 8. Product Team decisions, Go-to-Market 7, and Management decisions, Strategy & Governance 5 (`FINAL-SET.md` pt-022; mgmt2-010; Q-093): guarantee 9. Honoured from this side; the route is Governance's and the Product Team's.
 - Business Support domain map, Decisions from review ("Where does Business Support's advice on service credits and refunds sit?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Who handles finance transactions?") and scope decision "Funding": guarantees 2, 4 and 5. Not catalog rules of this team.
 - No external constraint is enforced: no accounting or tax source on credits and refunds is in the RAG.
@@ -132,12 +133,12 @@ For the steward (the answer would change a stage or a specification outcome):
 
 1. *Decided 7 December 2026 (Product Team, Finance 10):* the capability does not belong in stage 2 of `pt:journey/budget-tracking-and-variance`; an issued credit or refund reaches the team from the books (guarantee 7). The graph's stage and edges are still to change.
 2. Whether the advice reaches a team before or after a role has reviewed it, and what follows when the review finds it wrong (entry, open question 4). Would add a scenario and change the operations.
-3. How a credit or refund enters profit participation, so that its effect can be advised (entry, open question 3). Would add a scenario.
+3. *Decided 10 December 2026 (third open register, P-20):* through the P&L, in the period the books record it; a closed period is never reopened (guarantee 10).
 
 Parked:
 
 4. What the financial effect is measured in (entry, open question 2).
-5. The value of the team pricing limit and what it measures for a credit or refund (entry, open question 5). *Decided 10 December 2026 (second confirmation cycle, Q-093):* a credit or refund above the limit goes to Governance as a request (guarantee 9).
+5. The value of the team pricing limit and what it measures for a credit or refund (entry, open question 5). *Decided 10 December 2026 (second confirmation cycle, Q-093):* a credit or refund above the limit goes to Governance as a request (guarantee 9). *Decided 10 December 2026 (third open register, P-31, P-64):* one month's fees under a dollar cap, measured on a 12-month total (guarantee 11). Still open: publication, the dollar cap, and where the 12-month history comes from.
 6. Personal data in a request that names a customer who is a person (entry, open question 8).
 7. One joint answer with Contract support's advice, or two (entry, open question 6); the team's budget as an input (entry, open question 7).
 8. The record of the advice, the service level, and final credits and refunds when a product ends (entry, open questions 9 and 10).

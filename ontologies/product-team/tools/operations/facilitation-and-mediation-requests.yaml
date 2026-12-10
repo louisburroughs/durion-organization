@@ -188,7 +188,18 @@ operations:
     open: false
     open_note: ""
 
+events:
+  # Third open register, bss3-042 (ROUND-2-OUTCOME 2.1): each receiving side adds its own consumes in the
+  # operation that closes the request.
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: consumes
+    fact: "Business Support's report that the help asked for has ended; never anything said"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
+    operation: "pt:operation/facilitation-and-mediation-requests/record-help-request-closed"
+
 open_questions:
-  - "No event is written: no cross-domain contract carries a request from Consensus decisions & escalation to Business Support. The rows 'conflict coaching' and 'Requests for consensus facilitation on any matter ...' are in the Product Team context map; their contracts are the Business Support Team's to write (it owns the service exposed)."
+  - "No emitted event is written for the request itself: the Business Support contract for the consensus-facilitation row carries the request as a required fact and names no request event id. The 'conflict coaching' row has no contract of its own yet; it is the Business Support Team's to write (it owns the service exposed). Settled (bss3-042): help-ended is consumed by record-help-request-closed."
   - "A request passes through Business Support's Service request intake as a catalog service (Coaching & Advice 4); the outputs still name the Coaching & Advice subdomains as destination, as the row does. Whether an output should be addressed to the intake subdomain instead is for bss-coaching-advice to say with its cross-domain contract."
   - "Contract open question 4: whether requests for individual and team coaching are made here is not recorded; no operation is designed for them."

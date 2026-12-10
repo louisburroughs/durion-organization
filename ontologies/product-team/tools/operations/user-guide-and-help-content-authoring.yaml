@@ -35,7 +35,7 @@ operations:
         from: "pt:role/education-content-author"
         personal_data: false
         required: always
-        note: "May come from Help content currency, the Support specialist or Product launch coordination; no context-map row carries a request from Marketing (contract open question 2)."
+        note: "May come from Help content currency, the Support specialist or Product launch coordination; a launch request arrives on the row 'Marketing → Customer onboarding & education' (Go-to-Market 10; open register 3, pt3-046 code 71)."
       - fact: "The published language"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false

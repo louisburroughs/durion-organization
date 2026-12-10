@@ -90,8 +90,8 @@ operations:
       - fact: "The product's user stories"
         from: "pt:role/product-engineer"
         personal_data: false
-        required: open
-        note: "No context-map row carries them (contract open question 1)."
+        required: conditional
+        note: "On the two-way row Catalog stewardship & change control and Product engineering (decided 10 December 2026, pt3-043.12)."
     outputs:
       - fact: "The specification"
         to: "pt:role/contract-and-tool-curator"
@@ -244,5 +244,5 @@ events:
     operation: "pt:operation/capability-and-specification-writing/propose-capability-record"
 
 open_questions:
-  - "No event is emitted: no context-map row carries stories in from, or specifications out to, Product engineering (contract open question 1); the row to Catalog stewardship is inside the Product Ontology domain. Two Technical Team method releases are consumed (added 10 December 2026 under point 23 of The Board's confirmations); both are optional inputs (Product Development 3)."
+  - "No event is emitted: the two-way row Catalog stewardship & change control and Product engineering that carries specifications out and stories back was decided 10 December 2026 (pt3-043.12), but no cross-domain contract or event id is written for it yet; the row to Catalog stewardship is inside the Product Ontology domain. Two Technical Team method releases are consumed (added 10 December 2026 under point 23 of The Board's confirmations); both are optional inputs (Product Development 3)."
   - "Where Gherkin files sit for a product (one file per capability, or under specifications/<slug>/) is not decided (entry open question 6)."
