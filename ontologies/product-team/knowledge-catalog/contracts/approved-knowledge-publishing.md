@@ -37,7 +37,6 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 | --- | --- | --- | --- |
 | The published language | The approved catalog, as the product's language | Customer support ("grounded answers"), Marketing ("accurate positioning") and Customer onboarding & education ("approved knowledge"): the three context-map rows | no |
 | That the published language has changed | A fact about the published language, with the catalog version it was published from (*Proposed* shape) | The same three subdomains; Catalog steward | no |
-| The published language, for a receiving team or successors | Open (open question 1) | Open: no context-map row carries it | Open |
 
 ## Preconditions
 
@@ -52,6 +51,7 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 4. When approved meaning changes, the published language states the changed meaning, and the three subdomains can tell that it has changed (scenario "The published language follows a change of approved meaning").
 5. It makes the catalog available to the three subdomains of the team only. It is not a decision to publish catalog content outside the team (capability entry, Exceptions; guidelines rule 15; no scenario).
 6. Publishing does not put a change of meaning in force: a changed entry is in force from release, and the published language shows the version recorded at approval (scenario "Published meaning is in force from release"; Product Evolution 16).
+7. In a product transfer the capability does nothing of its own: the published language stays published as it is, the bundle passes by Product handover, and the complete version history with its holds passes on the row Catalog stewardship & change control to Product succession & continuity (third open register, pt3-043.3, 10 December 2026; Product Evolution 14 and 15). No scenario.
 
 ## Error behaviour
 
@@ -64,7 +64,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | Publishing is asked to add to, reword or correct the meaning of an entry | `pt.not-permitted.publishing-changes-no-meaning` (new) | The published language is unchanged (guarantee 3) | Take the change to Catalog change control, or the error to Catalog error correction |
 | A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` (new) | Nothing is changed | Check whether the entry is approved; if not, it is evidence or a proposal and no answer may rest on it as a rule |
 | Catalog content is to be published outside the team | `pt.undecided.publication-outside-the-team` (new) | Nothing is published outside the team (guarantee 5) | Stop and raise the open question (open question 2) |
-| The published language is to be made available to a receiving team or successors by this capability | `pt.undecided.published-language-in-product-transfer` (new) | Open: the ontology passes by Product handover | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 

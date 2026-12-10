@@ -81,11 +81,11 @@ Settled by the sources:
 - The Management Team has not reached consensus, or the CTO does not agree: nothing is approved (decisions-steward-survey.md, Shared Operations 1).
 - The check against Business Support's security policies and Compliance's obligations has not been made: nothing is decided (Shared Operations 2).
 - A Product Team asks Standards to consult it separately: Standards runs no consultation of its own; the team's comments reach Standards in the Technical Team's proposal (Shared Operations 2).
+- A returned proposal is redrafted and sent again: it may be, as a new version through the same route, answering each of Standards' recorded reasons, with no limit; one that does not answer each reason is declined (third open register, tech3-046, 10 December 2026).
 
 Not settled; each is an open question:
 
 - A security standard written in Security policy & risk: whether it binds as Business Support's policy or only once incorporated and approved here.
-- A returned proposal is redrafted and sent again.
 
 ## Rules it depends on
 

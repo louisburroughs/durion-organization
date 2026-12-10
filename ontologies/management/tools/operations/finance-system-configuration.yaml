@@ -309,15 +309,16 @@ operations:
     callers:
       roles:
         - "mgmt:role/financial-controller"
+        - "bss:role/records-manager"
       ai_agent: with_person
       on_behalf_of: required
     approval:
       required: true
-      approver: "The role holder who carries out the preservation (a role question, mgmt2-091, parked in Management open question 13)"
+      approver: "The Financial controller (mgmt:role/financial-controller), who also carries out the preservation; where Accounting may be implicated, the Records manager (bss:role/records-manager) places the hold instead (The Board, R-27, third open register, 10 December 2026)"
       moment: before_effect
       what_is_approved: "That exactly the records Compliance named are kept from change and disposal, and nothing else is taken in."
     open: true
-    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries out the preservation is a role question (mgmt2-091): the Financial controller is shown as the capability's candidate caller only, and because someone in Accounting & financial reporting may be implicated on this route, the role that acts must be settled there. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
+    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges that Accounting may be implicated is not recorded. R-27 is listed for confirmation against Risk & Compliance 10, mgmt2-034 and R-13 (open-register-3/FINAL-SET.md section 9, point 4). The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
 
 events: []
 

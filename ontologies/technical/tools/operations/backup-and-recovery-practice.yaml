@@ -196,7 +196,7 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-        note: "None is approved yet; the route to this subdomain is open (contract open question 4)."
+        note: "None is approved yet; they come in on the row from Standards to Reliability & observability practices (third open register, tech3-010)."
     outputs:
       - fact: "An offered backup and recovery practice"
         to: "pt:subdomain/sre"
@@ -301,6 +301,6 @@ operations:
 
 open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
-  - "No operation takes in the approved requirements or check definitions by event: no row carries them to this subdomain (contract open question 4)."
+  - "No operation takes in the approved requirements by event: the row from Standards is drawn (tech3-010) but no cross-domain contract or event realizes it. No row carries the check definitions from Technical standards (contract open question 4)."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

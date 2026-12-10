@@ -48,9 +48,8 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: []
-    guarantees: [1, 6]
-    errors:
-      - "pt.undecided.production-change-approval-scope"
+    guarantees: [1, 6, 10]
+    errors: []
     permission: "pt:permission/production-infrastructure-operation/propose-production-change"
     callers:
       roles:
@@ -63,8 +62,8 @@ operations:
       approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "The drafted change to production, before it takes effect."
-    open: true
-    open_note: "Contract open question 2: which changes need approval when infrastructure runs itself."
+    open: false
+    open_note: "Settled (third open register pt3-047, contract guarantee 10): an automatic adjustment inside approved limits needs no approval and is not drafted here; a change outside them is."
 
   - id: "pt:operation/production-infrastructure-operation/approve-production-change"
     purpose: "Approve a drafted change to production, or a drafted access request, so that it takes effect or is passed on."

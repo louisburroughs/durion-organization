@@ -78,7 +78,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | A draft to accept or decline is not found | `tech.not-found.ontology-drafts-not-found` | Nothing changes | Names the drafts |
 | The Domain modeler declines a draft | `tech.declined.ontology-drafts-not-accepted` | The draft does not enter the team's working drafts (guarantee 2) | Drafts by hand, or runs again with other artifacts |
 | The tooling is asked to approve meaning, put a draft in the catalog as accepted, change the product's ontology or code, or mark an artifact's currency | `tech.declined.outside-reverse-engineer-existing-product` | Nothing is approved, changed or marked (guarantees 2 and 5) | The team decides in Existing knowledge inventory, Meaning approval and its own change control |
-| Artifacts are to be read that may hold personal data and no handling is set | `tech.undecided.artifact-personal-data-handling-not-defined` | No personal data is carried into a draft on an assumption | Stops and raises the open question (entry, open question 2) |
+| The tooling is asked to read artifacts outside the Product Team's own environment, or to copy a value from an artifact into a draft | `tech.declined.outside-reverse-engineer-existing-product` (meaning widened, third open register, P-69) | Nothing is read or copied (precondition 3, guarantee 8) | Runs the tooling inside the team's environment; drafts from structure and wording |
 | The Technical Team is to read a product's artifacts without the Product Team's request | `tech.declined.outside-reverse-engineer-existing-product` | Nothing of the product's artifacts is read by the Technical Team (guarantees 6 and 7) | The team asks, or runs the tooling itself with coaching |
 
 ## Rules enforced
@@ -110,7 +110,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 ## Open questions
 
 1. Who reads the artifacts: settled for code and stories (Product Ontology 17; guarantee 6) and, on 10 December 2026, for decision records and business-rule documents (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board; guarantee 7). `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` is no longer cited and retires with no replacement (entry, open question 1).
-2. Personal data in the artifacts (entry, open question 2): precondition 3.
+2. Personal data in the artifacts (entry, open question 2): set on 10 December 2026 as policy content, draft (third open register, P-69 A, The Board; precondition 3 and guarantee 8). `tech.undecided.artifact-personal-data-handling-not-defined` is no longer cited here. Still open: the decision is marked "needs evidence" (no RAG note covers personal data in product artifacts; US state privacy laws depend on states not listed; Canada PIPEDA not checked), and `bss-data-management-security` preferred the option of masking before hand-over.
 3. Receiving subdomains beyond Domain modeling & context mapping (entry, open question 3).
 4. Where a recovered rule's decision is drafted (entry, open question 4).
 5. Currency of drafts made before stage 6 (entry, open question 5).

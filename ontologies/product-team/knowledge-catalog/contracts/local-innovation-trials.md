@@ -55,7 +55,8 @@ No input or output is personal data as the sources describe them. That a trial r
 2. Before a trial is recorded: the Innovation liaison has chosen to try the innovation on a small scale (scenario "A trial ends with the Innovation liaison's judgement of the innovation's value", second Given; graph mode reason, "Choosing what to try ... needs a person").
 3. Before a trial result is recorded: the Innovation liaison has judged whether the trial showed value (same scenario, When; scenario "An assessment drafted by AI is not a trial result"; graph mode reason, "judging its value needs a person").
 4. Before a trial is recorded: the trial is funded, from the R&D share in an agreed split once a profit share exists, otherwise from the team's operating budget (scenarios "A trial is funded from the R&D share once a profit share exists" and "Until a profit share exists, a trial is funded from the operating budget"; Product Evolution 6).
-5. Before a trial is recorded: it is to run in the Product Team's own sandbox, and any customer data it uses is allowed by Business Support's privacy rules (scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14).
+5. Before a trial is recorded: it is to run in the Product Team's own sandbox, or in production behind a switch for customers who have consented, and it uses only the data the sandbox policy allows (scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14; widened by third open register P-66, pt3-070, 10 December 2026: see the collision noted under Open questions).
+6. Before a trial is recorded: the trial is small-scale in the other senses P-66 sets: it changes no contract, price, data rule or approved standard; it can be switched off at once; and it ends by a set date (third open register P-66, pt3-070; draft; no scenario yet).
 
 ## Guarantees
 
@@ -64,10 +65,11 @@ No input or output is personal data as the sources describe them. That a trial r
 3. A trial hands nothing to the Technical Team, passes nothing on as a new product idea, and records or assigns no intellectual property ("A trial shares and passes on nothing"; `pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
 
 4. A trial draws on the R&D share only through a split the team has agreed by consensus, and asks for no separate consensus of its own; before a profit share exists it draws on the operating budget (precondition 4; Product Evolution 6).
-5. A trial runs only in the Product Team's own sandbox, never on the live product, and uses customer data only as Business Support's privacy rules allow (precondition 5; scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14).
+5. A trial runs only in the Product Team's own sandbox, or in production behind a switch for consenting customers, and uses only the data the sandbox policy allows (precondition 5; scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14 as widened by P-66).
 6. A trial is optional: an innovation may be shared or referred without one, and when a trial was run the shared write-up carries its result (scenario "An innovation may be shared without a trial"; Experimentation & Innovation 14).
+7. A recorded trial is small-scale: paid from money already committed (guarantee 4), changing no contract, price, data rule or approved standard, able to be switched off at once, and ending by a set date (precondition 6; third open register P-66, pt3-070, 10 December 2026; draft).
 
-It promises nothing about what a trial costs (open question 3).
+It promises nothing about what a trial costs; P-66 sets no figure.
 
 ## Error behaviour
 

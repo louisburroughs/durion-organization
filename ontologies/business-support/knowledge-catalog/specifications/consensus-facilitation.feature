@@ -30,12 +30,24 @@ Feature: Consensus facilitation
     And no vote and no tie-breaker settles it
     And the Consensus facilitator does not settle it
 
-  Scenario: A matter the team cannot settle goes to consensus facilitation first, then to Governance
-    Given a team cannot reach consensus on a matter
+  # The Board, 10 December 2026 (E-0 to E-3, open-register-3/REVISIT.md): after facilitation the
+  # Management Team decides; binding except on a hiring decision. Supersedes "escalation to Governance;
+  # the outcome only returns the matter to the team". P-17 (bss3-064): no test of when a team is stuck.
+  Scenario: A matter the team cannot settle goes to consensus facilitation first, then to the Management Team for a decision
+    Given a team other than the Management Team cannot reach consensus on a matter
     When the team asks for consensus facilitation
     Then the discussion is facilitated before the matter is escalated
-    And a matter still unresolved after facilitation is escalated to the Management Team (Governance)
-    And the outcome of the escalation only returns the matter to the team, which must reach consensus itself
+    And a matter still unresolved after facilitation is sent by the team's own Consensus facilitator to the Management Team for a decision
+    And Business Support sends nothing and approves nothing
+    And the Management Team's decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus
+    And the team does not send the matter to The Board itself
+
+  Scenario: Business Support checks only that facilitation took place before a member escalates
+    Given a team's facilitated discussion has ended without consensus
+    When any member says the team is still stuck and wants to escalate
+    Then the member may escalate on the team's own statement
+    And Business Support checks only that facilitation took place
+    And no test of how stuck the team is applies
 
   Scenario: Any member may ask alone
     Given one member of a team asks for consensus facilitation through the team's own request

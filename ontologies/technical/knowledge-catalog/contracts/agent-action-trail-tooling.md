@@ -72,7 +72,7 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 
 ## Error behaviour
 
-`tech.not-ready.tooling-sandbox-not-ready` and `tech.undecided.sandbox-data-rules-not-stated` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.tooling-sandbox-not-ready` exists; `tech.declined.data-not-allowed-in-tools-development-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 | A validation or packaging of approved tooling fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the tooling is not available as released (guarantee 9) | Corrects the tooling and puts it for approval again |
 | Tooling is to be approved and it is needed what a complete trail must contain beyond the action, the tool and the ontology rule | `tech.undecided.trail-completeness-not-defined` | The tooling is not declared complete on an assumption (guarantee 1) | Stops and raises the open question (entry, open question 6) |
 | Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
-| Customer or personal data is to be used to test the tooling and what Business Support's policy allows is not recorded | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used on an assumption (decisions-steward-survey, AI & Agent Engineering 12) | Stops and raises the open question |
+| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-tools-development-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data or the Technical Team's own test accounts |
 | Tooling is asked for, or is to be relied on, and the Agent tooling engineer has not approved it | `tech.not-ready.agent-action-trail-tooling-not-approved` | It is available to no team (guarantee 1) | Puts the built tooling to the Agent tooling engineer |
 | The Agent tooling engineer declines the built tooling | `tech.declined.agent-action-trail-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-action-trail-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
@@ -125,4 +125,4 @@ Not reported: edges with Identity lifecycle management, Access provisioning, Per
 3. Decided: the trail and its reader are built here and fitted by Reliability & observability practices after sandbox demonstration and release; agent activity reaches Security monitoring as Business Support decides (decisions-steward-survey, AI & Agent Engineering 6). Open: the context-map rows (entry, open question 3).
 4. Whether the tooling serves agents and services in corporate systems (entry, open question 4).
 5. What a complete trail contains beyond action, tool and rule (entry, open question 6).
-6. What Business Support's policy allows as test data; otherwise no customer or personal data (decisions-steward-survey, AI & Agent Engineering 12).
+6. Decided (P-78, third open register, tech3-061; draft): test data is synthetic or made-up data and the Technical Team's own test accounts only; no customer or personal data.

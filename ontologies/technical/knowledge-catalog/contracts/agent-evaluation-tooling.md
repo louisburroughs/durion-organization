@@ -38,7 +38,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | The evaluation criteria | What counts as a correct action, drawn from the team's own catalog and from approved standards (approved AI agent requirements among them); never drafted or proposed requirements | The Product Team, when it runs the tooling (decisions-steward-survey, AI & Agent Engineering 5) | no | to run |
 | The ontology consistency checks | The checks the evaluation builds on | Ontology quality & validation tooling (graph relation). Open: no context-map row (entry, open question 5) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
-| Test data | Data used to test the tooling | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded | Open | Open |
+| Test data | Data used to test the tooling | Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | no | to test |
 | The approval or the decline | The Agent tooling engineer's decision on the built tooling | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the tooling |
 
 ## Outputs

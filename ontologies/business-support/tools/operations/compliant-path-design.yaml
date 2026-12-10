@@ -133,7 +133,7 @@ operations:
         personal_data: false
         note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); Legal makes no referral and keeps no gate (third open register, bss3-039). The receiving Compliance capability is not named."
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.undecided.reserved-matter-referral"
       - "bss.not-permitted.compliant-path-without-role-holder"

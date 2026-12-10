@@ -96,12 +96,12 @@ No edge to the capabilities of stages 1 to 4 or 6 is reported: only the order of
 
 ## Open questions
 
-1. Closed (steward survey, Coaching & Advice 4; second confirmation cycle, Q-103 and The Board's C-09, 10 December 2026): the context-map rows that carry consensus facilitation to a Product Team and to the other teams for every matter are drawn, and `bss.undecided.consensus-facilitation-for-team-without-link` is retired with no replacement. No cross-domain contract is written for the rows yet (entry, open question 1).
+1. Closed (steward survey, Coaching & Advice 4; second confirmation cycle, Q-103 and The Board's C-09, 10 December 2026): the context-map rows that carry consensus facilitation to a Product Team and to the other teams for every matter are drawn, and `bss.undecided.consensus-facilitation-for-team-without-link` is retired with no replacement. The cross-domain contracts for the four rows are written, with one event, "help has ended" (third open register, bss3-042).
 2. Closed (steward survey, Coaching & Advice 4): a request is routed through Service request intake as a catalog service.
 3. Closed (steward survey, Coaching & Advice 4): a new team is offered facilitation and accepts it by asking. How Coaching & Advice learns that the team exists is still open (entry, open question 2).
 4. Partly closed: Business Support reports when its help ends and notes no outcome (steward survey, Coaching & Advice 2 and 4); what else is kept is open (entry, open question 4).
 5. What AI may be given of what the team says (entry, open question 6; policy, open question 4).
 6. What intake, service usage and usage reports may record of a request for a confidential service (existing undecided codes of Service Management).
-7. Closed for persistent deadlock (second confirmation cycle, Q-045, 10 December 2026): no criteria are needed, because any member may escalate once facilitation has failed (steward survey, Conflict 4 and Coaching & Advice 1); `pt.undecided.persistent-deadlock-criteria` is no longer raised here. A criterion, if one were ever wanted, would be policy content held by Governance with Coaching & Advice. The escalation procedure itself is not this capability's (entry, open question 5).
+7. Closed for persistent deadlock (second confirmation cycle, Q-045; The Board, P-17, bss3-064, third open register): no test applies; any member may escalate once facilitation was tried and brought no consensus, and Business Support checks only that facilitation took place; `pt.undecided.persistent-deadlock-criteria` is no longer raised here. The escalation procedure itself is not this capability's (entry, open question 5).
 8. Whether a facilitated team discussion is behind the confidentiality wall in the same way as coaching (entry, open question 8).
 9. The other journeys that use this capability are not covered where they differ (entry, open question 7).

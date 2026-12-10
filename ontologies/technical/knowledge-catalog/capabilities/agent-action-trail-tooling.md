@@ -97,7 +97,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. A trail kept in a product may hold what a customer or user asked the agent (Product Team glossary, "Action trail (of an AI agent)": whether it holds personal data is not defined); that stays in the team's product, never here. No customer or personal data is used to test the tooling in a sandbox unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12); what that policy allows is not recorded.
+None is needed to build the tooling. A trail kept in a product may hold what a customer or user asked the agent (Product Team glossary, "Action trail (of an AI agent)": whether it holds personal data is not defined); that stays in the team's product, never here. Only synthetic or made-up data and the Technical Team's own test accounts are used to test the tooling in a sandbox; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12).
 
 ## Open questions
 

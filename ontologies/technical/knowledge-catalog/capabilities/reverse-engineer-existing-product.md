@@ -18,6 +18,7 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052)
 ---
 
 # Reverse engineer existing product

@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not recorded, so the flag is false on the footing that none is used."
+        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built trail tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
@@ -65,7 +65,7 @@ operations:
       - "tech.not-ready.no-trail-call-stated"
       - "tech.undecided.agent-log-retention-rules-not-received"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
       - "tech.undecided.agent-tooling-for-corporate-systems"
       - "tech.declined.outside-agent-action-trail-tooling"
     permission: "tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling"

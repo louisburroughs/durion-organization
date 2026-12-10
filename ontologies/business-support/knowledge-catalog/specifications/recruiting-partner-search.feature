@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/recruiting-partner-search
 # Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11; Data Management & Security 12)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11; Data Management & Security 12); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-025)
 Feature: Recruiting partner search
   Outside recruiting partners and agencies that fit a team's hiring need
   are found, so the team can choose one.
@@ -36,6 +36,13 @@ Feature: Recruiting partner search
     When the team is to choose that partner
     Then the partner's privacy impact check and vendor security check results are known first
     And the team chooses only after the checks
+
+  Scenario: Check results go back with the fitting partners and without assessment detail
+    Given a Product Team has asked Business Support to find recruiting partners
+    And a fitting partner will handle candidates' personal data
+    When the fitting partners are handed back to the team
+    Then the same hand-back gives each check's result for that partner as passed, not passed or not yet done
+    And it gives no detail of the assessment
 
   Scenario: No partner fits the need
     Given a Product Team has asked Business Support to find recruiting partners

@@ -60,7 +60,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: always
-        note: "Which elements is not yet listed (contract open question 1)."
+        note: "Eight elements: total cost over the term; pricing basis and currency; fit to each requirement; term and notice; start date; service level; payment terms; quote validity. A missing element is flagged as a gap, never assumed (contract guarantee 6; The Board, third open register P-08, bss3-055, 10 December 2026)."
       - fact: "The quote-comparison template"
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false

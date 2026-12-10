@@ -92,7 +92,7 @@ operations:
         from: "pt:role/team-finance-steward"
         personal_data: false
         required: conditional
-        note: "When a team reads its own or another team's report (Team Management other 17). An input fact, not a request Business Support approves. The reading roles of the other teams are not named (contract open question 1)."
+        note: "When a team reads its own or another team's report (Team Management other 17). An input fact, not a request Business Support approves. Each team's budget steward reads its own team's report (R-09, bss3-077, The Board, 10 December 2026): pt:role/team-finance-steward, bss:role/bss-budget-steward, tech:role/team-budget-steward and mgmt:role/management-budget-steward."
       - fact: "The reporting period"
         from: "open"
         personal_data: false
@@ -102,11 +102,20 @@ operations:
       - fact: "The usage report"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
+      - fact: "The usage report"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+      - fact: "The usage report"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+      - fact: "The usage report"
+        to: "mgmt:subdomain/team-budget"
+        personal_data: false
       - fact: "The usage reports issued"
         to: "bss:role/service-demand-analyst"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 3, 5, 6, 8]
+    guarantees: [2, 3, 5, 6, 8, 9]
     errors:
       - "bss.not-found.usage-report-not-issued"
       - "bss.declined.usage-not-a-basis-for-charging"
@@ -115,10 +124,13 @@ operations:
       roles:
         - "bss:role/service-demand-analyst"
         - "pt:role/team-finance-steward"
+        - "bss:role/bss-budget-steward"
+        - "tech:role/team-budget-steward"
+        - "mgmt:role/management-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: every team may read every team's report (Team Management other 17), but which roles of the Technical, Management and Business Support Teams read them is a role question, parked; only the roles already named are listed as callers."
+    open_note: "Contract open questions 3 and 6: the reporting period and a team with no usage are not decided. Readers settled (R-09, bss3-077, The Board, 10 December 2026): each team's budget steward reads its own team's report; every team may still read every team's report (Team Management other 17)."
 
 events:
   - id: "bss:event/team-usage-reporting/usage-report"

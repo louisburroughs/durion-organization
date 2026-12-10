@@ -138,6 +138,7 @@ operations:
       - "mgmt.not-permitted.emergency-binding-decision-not-by-founder-role"
       - "mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk"
       - "mgmt.not-permitted.defence-not-directed-from-enterprise-risk"
+      - "mgmt.not-permitted.emergency-decision-beyond-closure"
       - "mgmt.undecided.emergency-binding-decision-scope"
       - "mgmt.undecided.personal-data-in-emergency-record"
     permission: "mgmt:permission/emergency-declaration-and-coordination/record-binding-decision"
@@ -149,7 +150,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The CEO or the CTO takes binding decisions by domain (steward survey Risk & Compliance 1); where both domains are touched the shared part is decided together or by the board (open register, mgmt-087, contract guarantee 11). What a decision may cover is open (contract open question 4); whether a decision may name people is open (open question 7)."
+    open_note: "The CEO or the CTO takes binding decisions by domain (steward survey Risk & Compliance 1); where both domains are touched the shared part is decided together or by the board (open register, mgmt-087, contract guarantee 11). A decision lapses at closure; only an irreversible outside commitment made under it and the records outlast it (third open register, P-23; contract guarantee 13). What a decision may cover during the emergency within a team's own decisions is open (contract open question 4); whether a decision may name people is open (open question 7)."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/record-joined-referral"
     purpose: "Record that a further referral of a situation already open joins the case the first referral opened."
@@ -211,8 +212,13 @@ operations:
       - fact: "The closure of the emergency"
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
+        note: "Records which irreversible outside commitments made under the binding decisions stand; every other measure lapses (third open register, P-23; contract guarantee 13)."
+      - fact: "The closure of the emergency"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        note: "When a Product Team referred the emergency: the event emergency-closed-for-product-team on the declared-emergencies contract (third open register, pt3-037)."
     preconditions: [2]
-    guarantees: [9]
+    guarantees: [9, 13]
     errors:
       - "mgmt.not-found.declared-emergency-not-found"
       - "mgmt.not-permitted.emergency-decision-only-by-a-person"

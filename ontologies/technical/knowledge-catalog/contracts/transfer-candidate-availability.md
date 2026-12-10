@@ -63,7 +63,7 @@ Promises a Product Team and the Business Support Team that the members shown as 
 3. Availability decides nothing: the member remains a member of the Technical Team, and nobody is selected, assigned, placed or moved by this capability ("Being available moves nobody"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`).
 4. A team that asks learns which available members match its need, or that none is ready; a member not found ready is never put forward in place of one ("A team that asks learns that no ready member matches its need").
 5. A receiving team is shown nothing about a member that the member has not confirmed ("No profile is listed before the member and the Talent pathway steward have confirmed it"; entry, Personal data).
-6. A listing ends when the readiness finding it rests on lapses; the member is listed again only on a new finding ("A listing ends when its readiness finding lapses"; Talent Development 3).
+6. A listing ends when the readiness finding it rests on lapses; the member is listed again only on a new finding ("A listing ends when its readiness finding lapses"; Talent Development 3). A finding lapses 12 months after it is made, and a listed ready member still unselected after the same period counts as "unselected for long" (P-80, third open register, 10 December 2026; `status: draft`).
 7. Product portfolio management is given the same view as a selecting team, and only when it forms a new Product Team's first members or rebuilds a team that has lost most of its people; it then selects, and the member must agree (Human Resources 10). The view never replaces a running Product Team's own selection of members from the Technical Team, which sits in Membership & hiring (C-29, with `pt-management`'s condition; "Product portfolio management is shown the members available when it forms a new team"; "The view to Product portfolio management does not replace a running team's selection").
 
 ## Error behaviour
@@ -77,8 +77,9 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | The capability is asked to assign, place or move a member, or to decide a transfer | `tech.declined.transfer-decided-by-receiving-team` | Nothing changes (guarantee 3) | The receiving team selects the member itself |
 | A team asks and no available member matches its need | `tech.not-found.no-ready-member-available` | The team knows that none is ready (guarantee 4) | Its own choice: hire within corporate procedures, or ask again later |
 | A listed member has been selected, has withdrawn or has left the team. Open: the handling (entry, open question 5) | `tech.withdrawn.member-no-longer-available` | The member is no longer shown as available | Chooses among the members still available |
+| The view of members available is asked for cover of a product (`mgmt:journey/product-cover-arrangement`) or for redeployment in a collective separation (`mgmt:journey/collective-separation`), which C-29 does not cover | `tech.undecided.availability-for-cover-or-redeployment-not-defined` | Nothing is shown for that purpose (guarantee 7) | Stops and raises the open question (open question 8) |
 
-`tech.undecided.availability-outside-receiving-teams` is no longer raised here: Product portfolio management's forming and rebuilding are decided (C-29, guarantee 7). No code is named for a request from Product portfolio management for a team that is already running, or for cover and redeployment (open questions 1 and 8).
+`tech.undecided.availability-outside-receiving-teams` is no longer raised here: Product portfolio management's forming and rebuilding are decided (C-29, guarantee 7). Cover and redeployment raise `tech.undecided.availability-for-cover-or-redeployment-not-defined` (third open register, tech3-038). No code is named for a request from Product portfolio management for a team that is already running (open question 1).
 
 ## Rules enforced
 
@@ -88,11 +89,12 @@ Promises a Product Team and the Business Support Team that the members shown as 
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/new-venture-to-running-team` only.
+Edges to other capabilities of `mgmt:journey/new-venture-to-running-team` and `mgmt:journey/product-team-rebuild`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Transfer candidate availability | parallel_with | Venture establishment (`mgmt:capability/venture-establishment`) | Both are used in stage 5, "Forming of the first members"; the Management graph relates Venture establishment to Advancement & transfer pathways as its "source of members available for transfer". Not `requires`: first members can also come through New-hire intake. What this capability gives Product portfolio management is now decided (guarantee 7, C-29); the edge type is unchanged |
+| Transfer candidate availability | parallel_with | Product Team rebuilding (`mgmt:capability/product-team-rebuilding`) | When Product portfolio management rebuilds a team, it is given the view of members available (guarantee 7, C-29). Not `requires`: a team can also be rebuilt from new hires (third open register, tech3-030). Proposed edge; not yet in the graph |
 
 No edge to New-hire intake, Workforce planning or Member selection and hiring (Product Team) is reported: no source shows a member available for transfer passing through any of them.
 
