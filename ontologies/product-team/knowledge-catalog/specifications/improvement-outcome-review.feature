@@ -5,11 +5,21 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted outcome conclusion" and "outcome judgement" are proposed names (shape only).
-# Not specified because undecided: the form of a measurable intended result; which evidence must be present and how long after release;
+# The form of the intended result: third open register P-55 (pt3-060), 10 December 2026
+#          (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md).
+# Not specified because undecided: which evidence beyond the named measure must be present;
 #          how the release reaches the review; whether the team agrees a judgement by consensus.
 Feature: Improvement outcome review
   Checking, after an improvement or a new release reaches customers, whether it achieved
   what the roadmap intended, and feeding the result back into the roadmap.
+
+  # Third open register, P-55 (pt3-060).
+  Scenario: The conclusion reads the named measure against its baseline and target
+    Given a roadmap improvement has been released to customers
+    And its roadmap item named one measure and its source, the baseline at hand-off, the target and when it is checked
+    When the time the item stated for the check has come
+    Then a drafted outcome conclusion compares the measure, read from its stated source, with the baseline and the target
+    And the conclusion names no person and holds only aggregates
 
   # Journeys: pt:journey/improvement-outcome-review stage 4; pt:journey/roadmap-cycle stage 4. Graph mode reason.
   Scenario: An accepted conclusion is recorded and fed back into the roadmap

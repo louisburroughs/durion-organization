@@ -42,7 +42,7 @@ operations:
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: always
-        note: "The measurable intended result every roadmap item states when handed on (Product Evolution 18); its form is not recorded (contract open question 1)."
+        note: "The measurable intended result every roadmap item states when handed on (Product Evolution 18), in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (P-55, pt3-060)."
       - fact: "Usage insights after release"
         from: "pt:subdomain/business-analytics"
         personal_data: false
@@ -52,7 +52,7 @@ operations:
         from: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
         required: open
-        note: "Whether the row 'feedback & needs' carries it, and whether it is required, are open (contract open questions 2 and 4)."
+        note: "Only as stated needs, with no person named (Q-140; pt3-024). Whether it is required is open (contract open questions 2 and 4); an aggregated, anonymised fallback event is accepted as optional but not yet designed."
     outputs:
       - fact: "A drafted outcome conclusion"
         to: "pt:role/roadmap-steward"
@@ -62,7 +62,6 @@ operations:
     errors:
       - "pt.not-ready.improvement-not-released"
       - "pt.not-ready.intended-result-not-stated"
-      - "pt.undecided.intended-result-form-not-defined"
       - "pt.undecided.outcome-evidence-required-not-defined"
       - "pt.not-found.usage-insights-not-found"
       - "pt.not-ready.analytics-data-not-prepared"
@@ -80,7 +79,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted outcome conclusion, before it is a judgement and before anything is fed back into the roadmap."
     open: true
-    open_note: "Contract open questions 1 to 4: the form of the intended result, the evidence required, the release link and the feedback link. Settled: the result is stated and measurable, and kaizen walks are not reviewed here (Product Evolution 18)."
+    open_note: "Contract open questions 2 to 4: the evidence required beyond the named measure, the release link and the feedback link. Settled: the result is stated and measurable, and kaizen walks are not reviewed here (Product Evolution 18); its form has five parts (P-55)."
 
   - id: "pt:operation/improvement-outcome-review/approve-outcome-conclusion"
     purpose: "Accept a drafted outcome conclusion so that it is recorded as the outcome judgement."
@@ -203,6 +202,6 @@ operations:
     open_note: ""
 
 open_questions:
-  - "Every roadmap item states a measurable intended result (Product Evolution 18), but its form is not decided (contract open question 1); a builder cannot fix the shape of the comparison until it is."
+  - "Every roadmap item states a measurable intended result (Product Evolution 18) in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (P-55, pt3-060, 10 December 2026); the comparison reads that measure against baseline and target."
   - "No context-map row carries the release from DevOps; the input is named, but no event or agreed message can be designed for it."
   - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7); not reviewed by Data Management & Security."

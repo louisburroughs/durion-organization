@@ -86,7 +86,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 
 ## Open questions
 
-1. The accountable role (Management domain map, open question 13; Q-024 names none).
-2. The value of the outside-buying limit (policy content).
-3. Whether the recorded exceptions are read as evidence when the limit is reviewed, as for prices (mgmt2-058 covers prices only).
+1. *Settled* (The Board, R-31): the CEO decides; the Corporate secretary records and returns.
+2. *Draft value set* (P-31); the upper dollar cap is set at the first operating budget.
+3. *Settled* (mgmt3-062): guarantee 6.
 4. No cross-domain contract carries the team's request; the row exists in both context maps but no contract is written.

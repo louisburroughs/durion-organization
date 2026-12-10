@@ -203,8 +203,17 @@ events:
     cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
     counterpart: "mgmt:subdomain/governance"
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
+  # Third open register, bss3-042: Business Support's "help has ended", consumed by the receiving side.
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: consumes
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
+    operation: "tech:operation/escalation-to-management/hand-over-escalation"
 
 open_questions:
+  - "No Technical operation asks for or closes a facilitation request; help-ended is consumed by hand-over-escalation as the nearest step, and never as a precondition of the team's own decision (bss3-042). Whether a team-level operation should close the request is not decided."
   - "No event is written for an escalated matter that is not a hiring decision, or for the Management Team's decision coming back: the context-map row for any matter now carries both, but no cross-domain contract does yet (contract open question 1)."
   - "What follows when the team still cannot reach consensus after the Management Team's direction on a hiring decision is not recorded: the earlier route to The Board (open register tech-066) is superseded by E-0, and nothing replaces it (contract open question 9)."
   - "The emitted event hiring-decision-escalated has no consumer: the receiving side is mgmt:capability/escalated-deadlock-resolution (Governance), whose tool design declares no events (open register 2, confirmation 23; for mgmt-strategy-governance)."

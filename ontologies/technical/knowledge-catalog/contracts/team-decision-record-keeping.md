@@ -103,7 +103,7 @@ No edge to `tech:capability/research-agenda-setting`: it needs the team's consen
 
 1. Whether an entry an AI agent records stands as the team's record before the review, or members confirm its wording first as in the Product and Management Teams.
 2. What the review afterwards does with an entry that does not state what the team decided.
-3. Whether outcomes the team did not reach itself (an escalation's outcome on other matters, a binding emergency decision) are kept in the record, and how they are marked apart.
+3. Whether outcomes the team did not reach itself (an escalation's outcome on other matters, a binding emergency decision) are kept in the record, and how they are marked apart. *Narrowed (E-2, E-3, 10 December 2026):* the Management Team's decision is recorded as such by the Consensus facilitator in Escalation to Management and binds the team except on a hiring decision; whether this record also keeps it is still open.
 4. How a recorded decision is revisited, changed or replaced, and whether an entry carries a status.
 5. No context-map row carries the retention schedule or a legal hold to Consensus decisions & escalation, or a confirmation back; no retention period is set.
 6. No context-map row carries the recorded decision to Technology research & experiments.

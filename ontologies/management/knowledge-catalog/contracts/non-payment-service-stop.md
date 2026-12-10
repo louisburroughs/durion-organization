@@ -19,6 +19,7 @@ sources:
   - pt:catalog/contract/payment-terms-and-service-suspension
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
@@ -116,7 +117,7 @@ Proposed from Finance & Investor Relations 5 and 6, not yet in the graph: Non-pa
 ## Open questions
 
 1. Settled: Revenue collection sets the stop, the billing integration applies it, and the Product Team's payment terms capability drops "service suspension" (Finance & Investor Relations 5). `pt-go-to-market` carries that into its own files.
-2. Settled except the period: a subscription stopped past a set period ends and Customer success & accounts off-boards (Finance & Investor Relations 6). The period, and the time after which a pending resumption becomes an incident, are policy content and parked.
+2. *Settled* (Finance & Investor Relations 6; The Board, P-33 and P-34, third open register, 10 December 2026, draft, "needs evidence"): a subscription stopped for 90 days ends, after reminders at 30 and 60 days, and Customer success & accounts off-boards; a pending resumption becomes an incident 4 hours after the payment is confirmed. `mgmt.undecided.stopped-subscription-period-not-set` is no longer raised (to retire). The reminders at 30 and 60 days are sent from here, as the customer is told here (policy, point 3); no operation sends them yet.
 3. The route is settled (set here, applied and reported back by the product's billing integration), but no context-map row carries the stop or resumption to DevOps or the report back, the end of a subscription to Customer success & accounts, or a dispute from Customer support back here.
 4. What a stop withholds and what the notice says (entry, open questions 3 and 4).
 5. Where the team reads the status: Customer support (context-map row) or also Customer success & accounts (graph; Product Team account health contract).

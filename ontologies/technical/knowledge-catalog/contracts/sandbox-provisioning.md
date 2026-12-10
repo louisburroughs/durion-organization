@@ -36,7 +36,7 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 | Sandbox requirements | What the sandbox must offer for the work | Agent tooling engineer (agent framework trials); Ontology quality toolsmith (validation tool development) | no | when the work has requirements of its own |
 | The sandbox definition | The definition from which the sandbox is set up. Open: what it holds (entry, open question 5) | Sandbox steward; Tools-development sandboxes | no | always |
 | That sandbox infrastructure is available | A fact about the infrastructure the sandbox is set up on | Open: the Technical Team's own budget or the Management Team's workplace technology and procurement (entry, open question 4) | no | always |
-| The rules for data in a sandbox | Which data may enter a sandbox: no customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12) | Security policy & risk (Business Support Team). Open: what that policy allows, and no context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
+| The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; sandbox policy, point 4). Point to confirm: public data and Durion's own non-personal artifacts | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
 
 ## Outputs
 
@@ -63,7 +63,7 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 4. No sandbox is set up for a Product Team's product development ("No sandbox is set up here for a Product Team's product development").
 5. No new sandbox is set up for a person being onboarded, and this capability grants no access: it makes the lab-access request, and the access is granted in Identity & access management ("A person being onboarded joins an existing sandbox, with access granted in Identity & access management"; same decision; `bss:catalog/policy/access-follows-access-policy`).
 
-Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production and holding no customer or personal data unless Business Support's policy allows it (entry, open question 3); how long provisioning takes (entry, open question 8); how long Identity & access management takes to grant the access.
+Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production and holding only synthetic or made-up data and the Technical Team's own test accounts (P-78; entry, open question 3); how long provisioning takes (entry, open question 8); how long Identity & access management takes to grant the access.
 
 ## Error behaviour
 

@@ -223,9 +223,16 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The point at which an issue becomes a claim is not recorded. No cross-domain contract realizes the row, so no event is emitted."
+    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The point at which an issue becomes a claim is not recorded (mgmt3-044). Realized by mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018)."
 
 events:
+  - id: "mgmt:event/shared-vendor-contract-ownership/contract-facts-handed-over"
+    direction: emits
+    fact: "Contract facts for a vendor claim"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/disputes-claims"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/hand-over-contract-facts"
   - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held"
     direction: emits
     fact: "The contract with a vendor every product depends on"
@@ -249,7 +256,7 @@ events:
     operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
 open_questions:
   - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."
-  - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026). No operation escalates with a shared vendor: no rule exists to write it from (contract open question 6). The end of the contract is recorded by record-shared-vendor-contract-end (open register 2, mgmt2-051; guarantees 8 and 12)."
+  - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026), under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record, for mgmt-risk-compliance to add. Escalation with a vendor every product depends on is decided by Management Team consensus, prepared by the Corporate buyer with the CTO taking part (third open register, mgmt3-037); it is recorded by corporate-vendor-management's record-vendor-escalation, not here (how the two capabilities divide the work stays open, contract open question 6). The end of the contract is recorded by record-shared-vendor-contract-end (open register 2, mgmt2-051; guarantees 8 and 12)."
   - "Accounts per team under a shared AI model provider contract (AI & Agent Engineering 7, guarantee 10) have no operation: no context-map row carries them."
   - "The draft comes from Business Support on bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors; it is consumed as an input fact upstream of this capability and is not an operation here."
   - "Whether the signed contract carries personal data (a named signatory) is open; the record operation is flagged as touching personal data until it is settled."

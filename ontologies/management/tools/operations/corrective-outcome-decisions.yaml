@@ -50,10 +50,10 @@ operations:
         required: conditional
         note: "When the complaint is about a Management Team member. Open: no context-map row carries it."
       - fact: "The outcome decided by a person"
-        from: "open"
+        from: "mgmt:role/employment-and-separation-officer"
         personal_data: true
         required: conditional
-        note: "When the complaint is not about a Management Team member. Open: who decides."
+        note: "When the complaint is not about a Management Team member: the Employment and separation officer decides, never on a case it investigated or is named in (third open register, R-21; contract guarantee 9)."
     outputs:
       - fact: "The corrective outcome"
         to: "mgmt:subdomain/employment-separation"
@@ -62,7 +62,7 @@ operations:
         to: "mgmt:role/well-being-and-safety-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 4, 5, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.complaint-not-investigated"
       - "mgmt.not-permitted.outcome-would-end-employment"
@@ -75,11 +75,12 @@ operations:
     permission: "mgmt:permission/corrective-outcome-decisions/record-corrective-outcome"
     callers:
       roles:
+        - "mgmt:role/employment-and-separation-officer"
         - "mgmt:role/employee-relations-investigator"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Someone other than the investigator decides (steward survey Human Resources 5; contract guarantee 7); which role, which outcomes exist and what the people concerned are told are open (contract open question 1; entry open questions 2 and 5). The calling role records a decision made by whoever decides; it is not thereby the decider."
+    open_note: "Someone other than the investigator decides (steward survey Human Resources 5; contract guarantee 7): the Employment and separation officer, never on a case it investigated or is named in; for Management Team members the CEO and CTO or the board (third open register, R-21; guarantee 9). Who decides when that officer is named in the complaint, which outcomes exist and what the people concerned are told are open (entry open questions 2 and 5). The Employee relations investigator may record a decision made by another; it is not thereby the decider."
 
   - id: "mgmt:operation/corrective-outcome-decisions/hand-over-pay-correction"
     purpose: "Pass the correction of pay from an upheld wage complaint to Payroll & benefits for a pay run."
@@ -177,7 +178,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No operation makes the decision: it is made by a person, and who that is for a complaint not about a Management Team member is not decided (contract open question 1). record-corrective-outcome records it."
+  - "No operation makes the decision: it is made by a person. For a complaint not about a Management Team member it is the Employment and separation officer (third open register, R-21); record-corrective-outcome records it."
   - "No event is defined. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
   - "The hand-overs to Payroll & benefits, to Organizational well-being and to the termination decision stay inside Human Resources (one domain, shared model)."
   - "No operation tells the person who complained, the person complained about or a team anything: what they are told is open."

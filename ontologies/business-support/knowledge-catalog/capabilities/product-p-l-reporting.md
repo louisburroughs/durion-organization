@@ -16,6 +16,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
 ---
 
 # Product P&L reporting
@@ -99,7 +100,7 @@ Only the first was examined for this draft.
 4. **The report definitions are not recorded.** The mode rests on them ("built by rule"); what lines a product-level P&L view has is not stated anywhere. Until they are, the interim method applies (Financial Advisory 2).
 5. **What the team books and actuals contain.** The Management context map records payroll costs in each team's books. Whether what is handed over shows any one person's pay is not recorded; if it does, the input is personal data. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
 6. **Teams without a product.** The journey's stage 1 gap says it is not stated whether the Technical, Business Support and Management Teams use financial advice for their own budgets. A product-level P&L has no meaning for them; what replaces it is open.
-7. **Who may read the view.** The Product economics analyst, the Profit participation calculator and the Pricing and budget advisor have graph edges to it. A team receives it through the message "team P&L explained" (Financial Advisory 3); whether the Management Team's portfolio journeys read it is not recorded.
+7. *Decided 10 December 2026 (third open register, R-10):* **who may read the view.** Inside Financial Advisory, the Product economics analyst, the Profit participation calculator and the Pricing and budget advisor. Outside it, only the owning team (it receives the view through the message "team P&L explained", Financial Advisory 3), the Financial controller, and the Portfolio steward only for a portfolio decision on that product. Any other reader is refused (contract guarantee 9).
 8. *Decided 7 December 2026 (steward survey, Financial Advisory 3):* the explained P&L arrives in Team budget & P&L. The Product Team context map's row is still to be changed.
 9. **Whether the view is kept, and for how long.** Retention would sit with Records management & retention (`bss-data-management-security`).
 10. **The mode and the role names are candidates.**

@@ -75,6 +75,7 @@ operations:
       - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
       - "mgmt.not-permitted.claim-pursued-outside-disputes-claims"
       - "mgmt.undecided.claim-pursuit-decision-authority"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/supplier-claim-pursuit/record-pursuit-decision"
     callers:

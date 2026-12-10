@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-70, P-77, P-78; tech3-021, tech3-034)
 ---
 
 # Cross-context validation
@@ -98,7 +99,7 @@ None is described. A validation result describes an item and where it works; it 
 2. **What "beyond its origin" means here. Decided** (The Board, P-70, tech3-053, 10 December 2026): products other than the origin team's, each with its own ontology; at least two, one of them a real Product Team's product. For agent tooling also (AI & Agent Engineering 11; The Board, P-77): in use by at least one Product Team other than the origin team. Which record shows the use is not said.
 3. **Product Teams' sandboxes. Decided** (Q-126, confirmed by The Board on 10 December 2026): allowed at a willing Product Team's choice, on the terms of Experimentation & Innovation 14 (Exceptions above; contract guarantee 10); `tech.undecided.validation-in-product-team-sandbox` retires with no replacement, and the stage 3 gap of `tech:journey/innovation-generalization-and-validation` goes (tech3-021, third open register; The Board confirms the stage change). *Decided* (tech3-034, round 3): the two-way row Generalization & validation to a willing Product Team's SRE (Sandbox environment provisioning) carries the item and its checks out and the run's outcome back.
 4. **An item that does not hold up. Settled for agent tooling** (AI & Agent Engineering 11): it returns to Automation & agent tooling. For other items, whether it returns, ends or is recorded somewhere is not recorded.
-5. **Data in validation runs. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; what that policy allows is not stated. Needs agreement from `bss-data-management-security`.
+5. **Data in validation runs. Decided** (AI & Agent Engineering 12; The Board, P-78, 10 December 2026; `bss-data-management-security`'s answer governs, FINAL-SET A6): only synthetic or made-up data and the Technical Team's own test accounts in a Technical Team sandbox. Point to confirm: whether public data and Durion's own non-personal artifacts are also allowed. Until it is, a real product's context for P-70 is tried in that Product Team's own sandbox.
 6. **Readiness before packaging. Settled for agent tooling** (AI & Agent Engineering 11): Reuse readiness assessment follows validation. The journey's stages still need the change (graph changes listed by `tech-ai-agent-engineering`).
 7. **Ontology validation tooling.** The graph has the Ontology quality toolsmith contribute validation tooling for innovations that touch product ontologies, as domain agent tooling does; no context-map row links Ontology quality & validation tooling to Generalization & validation. Needs agreement from `tech-knowledge-engineering`.
 8. **Role question, parked:** who holds the Innovation generalizer role belongs in the Management domain map's open questions.

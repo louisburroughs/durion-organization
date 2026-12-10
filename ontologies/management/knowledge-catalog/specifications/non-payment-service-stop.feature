@@ -13,9 +13,11 @@
 #        mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service,
 #        pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
 # Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5, 6)
-# Not covered, because undecided: the set period after which a stopped subscription ends, and the set
-# time after which a pending resumption becomes an incident (policy content, parked); what a stop
-# withholds; what the notice says. See Open questions in capabilities/non-payment-service-stop.md.
+# Also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33: the set time is
+#       4 hours after the payment is confirmed; P-34: the set period is 90 days after the stop, with
+#       reminders at 30 and 60 days; draft figures The Board accepted, "needs evidence")
+# Not covered, because undecided: what a stop withholds; what the notice says. See Open questions in
+# capabilities/non-payment-service-stop.md.
 Feature: Non-payment service stop
 
   Scenario: The billing integration applies the stop and reports back

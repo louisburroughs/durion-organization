@@ -355,12 +355,20 @@ operations:
     open: true
     open_note: "The retention schedule sets no period for TMLU records, so every call stops on bss.undecided.own-tmlu-record-retention-period until one is set (contract open question 2)."
 
-events: []
+events:
+  - id: "mgmt:event/termination-decision/case-start-notified"
+    direction: consumes
+    fact: "Notice that a case under the TMLU procedures concerning a member has started and that the original TMLU is to be handed to Governance; no grounds"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-bss-responsibilities-tmlus-case-start-notice"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "bss:operation/tmlu-record-keeping/hand-over-tmlu-original"
 
 open_questions:
-  - "No event is written: no context-map row links the team's own Responsibilities & TMLUs with Records management & retention, and no cross-domain contract carries the case notice from Employment & separation or the original to Governance (contract open question 1)."
+  - "The case notice is consumed on its contract (third open register, bss3-015). No other event is written: no context-map row links the team's own Responsibilities & TMLUs with Records management & retention, and no cross-domain contract carries the original to Governance (contract open question 1)."
+  - "The Business Support TMLU record keeper is held by a member the team chooses by consensus, rotating at the quarterly TMLU review; the keeper never keeps their own record alone (The Board, R-12, 10 December 2026; bss3-080)."
   - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts) and kept as a draft Proposal by The Board (C-05 A, 10 December 2026); bss.undecided.own-original-tmlu-custody is no longer raised. Governance's receiving side is mgmt:operation/tmlu-procedure-stewardship/record-original-custody (open register 2 confirm-apply, Q-038: bss:capability/tmlu-record-keeping precedes mgmt:capability/tmlu-procedure-stewardship, for the steward to draw)."
-  - "Two operations were added by the open register (bss-092): read-commitment-facts (capacity and availability to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). Which facts beyond capacity and availability count is still not listed (contract open question 8). Their permissions, access capabilities and lexicon entries need generate_tools.py."
+  - "Two operations were added by the open register (bss-092): read-commitment-facts (commitment facts to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). The commitment facts are settled by The Board, P-09 (capacity, availability and the names of the responsibilities held or covered)."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."
   - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
