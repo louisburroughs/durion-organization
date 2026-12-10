@@ -11,6 +11,8 @@ sources:
   - mgmt:catalog/capability/bonus-payout
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 25)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-056)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
 ---
 
 # Corporate bonus rule setting
@@ -40,11 +42,13 @@ The rules are decided and in force, and available to Payroll & benefits and to t
 ## Exceptions
 
 - The content of the rules is policy, not set here (pt-051): eligibility as a current employee and team member and the bonus portion of a team's allocation are named as the kind of content only.
-- Not settled: who decides the rules (default, Strategy & Governance 1: Management Team consensus) and how often they are reviewed.
+- **Who decides** (settled, open register 2, mgmt2-056, citing Strategy & Governance 1): the Management Team decides the corporate bonus rules by consensus, drafted in this capability; the board approves only where they are the profit rules the Management Team is paid under.
+- **Teams read them at stage 1** (open register 2, pt2-025, Board answer 6): stage 1 of `pt:journey/bonus-structure-and-payout`, "Reading of the corporate bonus rules", uses this capability (with `bss:capability/role-and-pay-framework-alignment`), and the team designs its bonus structure within the corporate rules. Role and pay frameworks set roles and base pay only and hold no bonus rules.
+- Not settled: how often the rules are reviewed (mgmt2-057, policy content).
 
 ## Used by
 
-- `pt:journey/bonus-structure-and-payout`, stage 1 (to be added to the Product Team graph by `pt-finance`; see the notes file).
+- `pt:journey/bonus-structure-and-payout`, stage 1, "Reading of the corporate bonus rules" (open register 2, pt2-025: the use of `mgmt:capability/role-and-pay-frameworks` at that stage is dropped).
 - `mgmt:capability/bonus-payout` `requires` it (Human Resources' capability; see the notes file).
 
 ## Specification

@@ -20,11 +20,13 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-071)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 ---
 
-# Billing service configuration (Product Team)
+# Agreed price and plan handover
 
-Label (decided, open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged): "Agreed price and plan handover".
+Label (decided, open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged): "Agreed price and plan handover". Older notes that call it "Billing service configuration (Product Team)" mean this capability; the Management Team's capability `mgmt:capability/billing-service-configuration` keeps the name "Billing service configuration" (open register 2 pt2-035).
 
 Hands over the team's agreed and published prices and plans to Revenue collection & billing operations, which configures them in the billing service without re-checking the price. (Graph description, kept as it is; candidate capability, `props.basis: proposal`.) By decision, the team's part is the hand-over of its agreed prices and plans: the team agrees and publishes them in Pricing & subscriptions and hands them over, and Revenue collection & billing operations (Management Team) configures them in the billing service as a service, without re-checking the price (steward survey, Go-to-Market 5). The configuration itself is the Management Team's capability of the same name (`mgmt:capability/billing-service-configuration`).
 
@@ -62,6 +64,8 @@ Settled by a recorded rule, a decision, or resting on the candidate mode:
 - A changed price or plan does not reach existing customers at once: they keep their terms until renewal, and Customer success & accounts moves them then (steward survey, Go-to-Market 14).
 - The approved offering is what is handed over and configured: the price, the plan and the self-service first fee. A first fee the paying customer starts, within that offering, runs unattended; a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. This is the rule of Management decision SO 15 (conflict 15). No separate cap is required: the approved offering bounds a first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap, it is one optional value in `mgmt:capability/billing-service-configuration` (Revenue collection & billing operations), and a person confirms any charge above it; it is an exception threshold, not a second pricing limit, and the team's own price and plan decisions stay within the one team pricing limit. No figure is recorded (open points, point 3).
 
+- Revenue collection & billing operations sends back its acceptance of each hand-over (configured, or returned with reasons) on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way; this capability receives and holds it, and [Sales readiness confirmation](sales-readiness-confirmation.md) reads it inside Go-to-Market. The acceptance is that the prices and plans are configured, not a re-check of the price (open register 2 pt2-030).
+
 Not settled; each is an open question:
 
 - A setup found wrong after customers were billed.
@@ -89,11 +93,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; Revenue collection & billing operations configures them as a service without re-checking the price. Open register pt-071 fixes the label "Agreed price and plan handover" (id unchanged), keeps the description and gives the mode reason above; the graph carries them once the steward applies them.
+1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; Revenue collection & billing operations configures them as a service without re-checking the price. Open register pt-071 fixes the label "Agreed price and plan handover" (id unchanged), keeps the description and gives the mode reason above; the graph carries them (open register 2 pt2-035).
 2. Settled (steward survey, Go-to-Market 5): central billing configures what is handed over and does not re-check the price. How the Management Team approves and confirms its own configuration change, sales tax included, stays with `mgmt-finance-investor-relations`.
 3. Settled (steward survey, Go-to-Market 14): existing subscribers keep their terms until renewal.
 4. What is done when a configuration is found wrong after customers were billed: credits and refunds are decided in Customer success & accounts and issued by central billing; nothing links a configuration error to them.
 5. When the secondary mode (deterministic) applies, that is, which hand-overs need no approval.
 6. What law applies to how a price is charged and shown, and to sales tax on a plan (US states, which are not listed; then Canada). Not in the RAG; no rule is stated.
 7. Whether a card charge with no person present is an "outward" effect is for `mgmt-finance-investor-relations`, not decided here. Settled (open points, point 3): no separate cap on a first fee is required; the approved offering bounds it, a start outside the offering goes to a person, and an optional cap, if the owner of billing sets one, is one value in `mgmt:capability/billing-service-configuration` with a person confirming any charge above it. No figure is recorded.
-8. No context-map row carries the hand-over from Pricing & subscriptions to Revenue collection & billing operations; the only row between them is "billing data".
+8. Settled (open register 2 pt2-030): the row Pricing & subscriptions to the Management Team, "Agreed prices and plans for configuration in central billing, without re-checking the price", carries the hand-over and is widened to two-way to carry the acceptance back. Still open: its cross-domain contract.

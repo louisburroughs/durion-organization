@@ -15,6 +15,10 @@ sources:
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
 ---
 
 # Financial fraud investigation
@@ -62,9 +66,12 @@ Settled by a map, a decision or the graph:
 - The investigation does not take in or pursue a claim: every claim by or against the corporation, whoever the other party, is handled in Disputes & claims ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), points 1 and 3).
 - The investigation books nothing: booking the loss is provision and liability accounting (`mgmt:journey/suspected-financial-fraud`, stage 6; `mgmt:journey/supplier-or-third-party-claim`, stage 5).
 
+- A suspicion that implicates anyone in Accounting & financial reporting, the Financial controller included, is not investigated here: it passes to Compliance by named hand-over and is investigated by an outside investigator in `mgmt:capability/controller-fraud-outside-investigation`, which replaces this capability at stages 4 and 5 of `mgmt:journey/suspected-financial-fraud` on the branch `controller-implicated` (Finance & Investor Relations 9, amended; open register mgmt-065; second open register mgmt2-032, mgmt2-097).
+- On that branch, Accounting & financial reporting receives only the established loss amount and the control failures it must correct, for stage 6 ("Correction of controls and booking of the loss"), never the findings in full (second open register, mgmt2-031).
+
 Not settled; each is an open question:
 
-- The suspicion concerns the Financial controller or someone who works on the investigation (Open questions 1).
+- The suspicion concerns someone outside Accounting & financial reporting who works on the investigation, or a C-level executive (Open questions 1 and 7).
 - The investigation involves an employee: how it joins HR's own investigation (Open questions 2; gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
 - The findings are to reach another domain (Open questions 3).
 - Records must be preserved: Accounting & financial reporting is not among those who may request a legal hold (Open questions 4; gap in `mgmt:journey/suspected-financial-fraud`, stage 3).
@@ -81,7 +88,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/supplier-or-third-party-claim`, stage 1, "Report of the failure" (the journey's trigger names Finance among those who report; "Comes from: Accounting: financial fraud investigation").
-- `mgmt:journey/suspected-financial-fraud`, stages 4 ("Investigation of the facts and loss") and 5 ("Reporting of findings and follow-on action").
+- `mgmt:journey/suspected-financial-fraud`, stages 4 ("Investigation of the facts and loss") and 5 ("Reporting of findings and follow-on action"), on the main route only; on the branch `controller-implicated` both stages use `mgmt:capability/controller-fraud-outside-investigation` in its place (open register mgmt-065; second open register mgmt2-097).
 - `mgmt:journey/insurance-claim`, stage 1, "Notice of the loss or claim to Enterprise risk".
 - `mgmt:journey/fraud-prevention-strategy-cycle`, stage 4, "Intake of fraud findings".
 

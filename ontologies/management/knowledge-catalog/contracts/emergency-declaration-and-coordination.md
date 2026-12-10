@@ -51,12 +51,14 @@ Promises the teams, Brand & corporate communications and Insurance programme man
 | The record that a referral was not declared | That the incident stays with the team below the level of a declared emergency | The referring team | no |
 | The record of binding decisions | Each binding decision and the teams it binds | Held in Enterprise risk; made known to the teams it binds | Open (as the input) |
 | Notice of a loss from the emergency | That a loss or incident that may be insured has occurred in a declared emergency | Enterprise risk officer, for Insurance programme management (same subdomain) | no |
-| The closure of the emergency | That Enterprise risk has closed the emergency, that its binding decisions stop binding and are marked for review afterwards | Held in Enterprise risk; made known to the teams (the referral rows); where the review sits is open (open question 3) | no |
+| The closure of the emergency | That Enterprise risk has closed the emergency, that its binding decisions stop binding and are marked for review afterwards | Held in Enterprise risk; made known to the teams (the referral rows) and to Brand & corporate communications | no |
+| The review of the binding decisions | The later review of the binding decisions taken during the emergency, recorded after closure in Enterprise risk (second open register, mgmt2-042) | Governance, over row 42, for the board through `mgmt:capability/board-reporting`; lessons to the continuity plan and the risk register (same subdomain) | no |
 
 ## Preconditions
 
 1. For a declaration, or a decision not to declare: an incident has been referred to the Management Team (journey trigger, `mgmt:journey/cross-team-emergency`; context-map rows; scenarios "A referred incident is declared an emergency and coordinated in Enterprise risk" and "A referred incident that is not declared an emergency stays with its team", Given).
 2. For a binding decision, a notice of a loss or a closure: an emergency is declared and recorded in Enterprise risk (scenarios "A loss from a declared emergency that may be insured is made known for the insurance programme" and "Binding decisions taken during a declared emergency are recorded with it", Given).
+3. For the review of the binding decisions: the emergency has been closed in Enterprise risk (scenario "The binding decisions are reviewed in Enterprise risk after closure and the result goes to Governance for the board", Given; second open register, mgmt2-042).
 
 ## Guarantees
 
