@@ -130,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows a disagreement, and who accepts a residual risk above the appetite, are open (contract open questions 2 and 3)."
+    open_note: "A disagreement goes to Governance for direction and a treatment meeting a legal obligation binds (Strategy & Governance other 18; contract guarantee 9); nobody accepts a residual risk above the appetite (domain map, Decisions from review, 7 December 2026; guarantee 10). Open: how the owner's agreement arrives, and which row carries a disagreement to Governance (contract open questions 3 and 5)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/record-treatment-progress"
     purpose: "Record the progress of an agreed treatment until it is done, so the register shows the risk's current state."
@@ -152,10 +152,10 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [4]
+    guarantees: [4, 10]
     errors:
       - "mgmt.not-ready.risk-treatment-not-agreed"
-      - "mgmt.undecided.risk-position-above-appetite"
+      - "mgmt.not-permitted.risk-above-appetite-accepted"
     permission: "mgmt:permission/risk-assessment-and-treatment/record-treatment-progress"
     callers:
       roles:

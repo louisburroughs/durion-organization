@@ -23,10 +23,12 @@ operations:
       conditions of employment are published (steward survey Human Resources 6 and 8).
     when_not_to_use: >-
       Do not use it for a candidate the team has not selected, or before the conditions of
-      employment are published. A founder is not hired: a successor CEO or CTO is appointed by
-      the board, in Governance, when a founder leaves, not selected by a team (Board answer 1, open
-      register-2 mgmt2-011); whether and how an appointed successor is recorded here is a point to
-      confirm. It never weighs or replaces the team's choice, and it does not approve the hire.
+      employment are published. A founder is not hired: when a founder leaves, the Management Team
+      states the need, describes the role, and screens and proposes candidates, giving its view by
+      consensus; the board chooses and appoints the successor CEO or CTO (Governance), not a team
+      (Board answer 1, open register-2 mgmt2-011; Confirmation 1, 10 December 2026). The appointee
+      then joins through this usual intake; the appointment, not a team's selection, is what is
+      recorded here. It never weighs or replaces the team's choice, and it does not approve the hire.
     inputs:
       - fact: "The selected hire"
         from: "pt:subdomain/membership-hiring"
@@ -281,7 +283,7 @@ operations:
     open_note: "What the joiner signal carries is not recorded; no context-map row carries it from Talent acquisition to Workplace technology & support (listed in the knock-on notes)."
 
 events:
-  - id: "mgmt:event/new-hire-intake/selected-hire-handed-over"
+  - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
     direction: consumes
     fact: "The selected hire and the published role the person was selected for"
     personal_data: true
@@ -315,5 +317,7 @@ open_questions:
   - "Intake starts the offer and, where a published condition calls for it, the background check (contract Related capabilities, triggers). Both sit in Human Resources and may share a model, so no event is defined; the order between them is to be decided."
   - "The new-hire handover to Talent retention stays inside Human Resources; no cross-domain contract is needed or referenced."
   - "The cross-domain contract covers Product Teams only; the hand-over of a selected hire from the Business Support, Technical and Management Teams' own hiring has no contract."
+  - "The consumed event id was changed on 10 December 2026 (second open register, Confirmation 23) from mgmt:event/new-hire-intake/selected-hire-handed-over to the Product Team's emitted id pt:event/member-selection-and-hiring/selected-hire-handed-over, so both sides use the same id. The emitted events hire-approved, hire-declined-on-condition and employee-handed-back are for pt:capability/member-selection-and-hiring (approval, decline) and pt:capability/new-member-onboarding (hand-back) to consume; their designs name the facts but write no consuming event yet (Other domains' files)."
+  - "A successor CEO or CTO appointed by the board reaches intake from Governance (Confirmation 1, 10 December 2026); no context-map row from Governance to Talent acquisition carries the appointment, and no event is written for it until one is drawn. To be checked against the founding documents once they are in the RAG."
   - "The applicant record of the selected person reaches Talent acquisition (this capability) directly from Candidate screening support on a new context-map row (open register mgmt-078, mgmt-096; the row is for the cartographer to draw); its cross-domain contract is not written here (contract open question 4)."
   - "What the handling is when the selected person withdraws is open; mgmt.withdrawn.selected-person-withdrew is listed where it can surface, with no operation to record the withdrawal."

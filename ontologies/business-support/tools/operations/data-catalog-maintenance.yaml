@@ -88,7 +88,7 @@ operations:
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
         required: always
-        note: "A change that settles a disagreement between two records, or changes an asset's owner, classification or meaning (contract guarantee 8)."
+        note: "A change that settles a disagreement between two records, or changes an asset's owner, classification or meaning (contract guarantee 8). A disagreement with the Technical Team's registry arrives as the listed difference (event tech:event/registry-and-data-catalog-alignment/alignment-difference-listed); only a difference on the catalog's side is changed here."
     outputs:
       - fact: "The approval of the catalog change"
         to: "bss:subdomain/data-governance-stewardship"
@@ -219,10 +219,24 @@ operations:
     open: true
     open_note: "How many entries are sampled, how often, and what follows an entry found wrong are open (contract open question 4)."
 
-events: []
+events:
+  - id: "bss:event/data-catalog-maintenance/data-asset-retired"
+    direction: emits
+    fact: "That an asset the data catalog recorded has been retired"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "bss:operation/data-catalog-maintenance/record-catalog-entry"
+  - id: "tech:event/registry-and-data-catalog-alignment/alignment-difference-listed"
+    direction: consumes
+    fact: "That a comparison found a difference between a registry entry and a data catalog entry, with the side it lies on"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "bss:operation/data-catalog-maintenance/approve-catalog-change"
 
 open_questions:
-  - "No event is defined: the data inventory passes inside the domain, and no cross-domain contract exists for the two-way row with the Technical Team's Shared semantic model registry (contract open question 5)."
+  - "The data inventory passes inside the domain, so no event carries it. On the two-way row with the Technical Team's Shared semantic model registry, the cross-domain contract is the Technical Team's (tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship, tech-056): record-catalog-entry emits 'Data asset retired' when it records an asset's retirement, and approve-catalog-change receives a listed difference, since settling a disagreement between two records needs the Data steward's approval (open register bss-078; Data Management & Security 17: only the owner's side changes). Named 10 December 2026 under The Board's point 23 (open-register-2 tech2-051)."
   - "The secondary modes are deterministic and, for approve-catalog-change only, ai-led-human-approved (open register-2 bss2-011); the template cannot express a call with nobody calling it, so recording is written as unattended. The graph's mode_secondary now includes ai-led-human-approved."
   - "The Privacy officer's marking is written as a command an agent may make unattended with the Privacy officer's review afterwards, to fit the mode; whether the Privacy officer marks every entry personally is not decided."
   - "Who may read which entry is open (contract open question 6); only this journey's roles are listed as callers."

@@ -30,6 +30,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # TMLU record keeping: capability contract
@@ -55,7 +57,7 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 | That the TMLU is closed on transfer | That a member who transfers out no longer has a Technical Team TMLU, and that the record stays closed in the team; never its content | Advancement & transfer pathways (`tech:capability/advancement-and-transfer-reporting`), before the outcome is reported (Talent Development 4). No context-map row inside the team carries it yet | yes |
 | A fact about a record | That a member has, or has no longer, a current TMLU in the team, and when it was last agreed; never its content | Roles of the Technical Team that need it (Work coordinator, Consensus facilitator, Membership coordinator) | yes |
 | That a record is held, kept or disposed of | That a legal hold is applied or lifted on the team's TMLU records, or that a record has been disposed of | Responsibilities & TMLUs. Confirmation to Records management & retention is Open (open question 7) | Open |
-| The original TMLU, in a termination case | Custody of the original of the member's TMLU; the team keeps a copy | Governance, Management Team, only when a termination case opens (Team Management 10) | yes |
+| The original TMLU, in a termination case | Custody of the original of the member's TMLU; the team keeps a copy | Governance, Management Team, only when a termination case opens, sent by the member's own team; the person covering the governance role stores it (Team Management 10; open register 2, confirmation 2). Technical context map, Management Team, row "The original TMLU when a termination case opens (the team keeps a copy)" | yes |
 
 ## Preconditions
 

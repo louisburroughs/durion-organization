@@ -173,10 +173,31 @@ operations:
     open: true
     open_note: "No context-map row carries the outcome back to a team (contract open question 1), so the receiving subdomain is open: Consensus decisions & escalation of the team that escalated."
 
-events: []
+events:
+  - id: "pt:event/deadlock-escalation/issue-escalated"
+    direction: consumes
+    fact: "That a Product Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
+  - id: "tech:event/escalation-to-management/hiring-decision-escalated"
+    direction: consumes
+    fact: "Hiring decisions the Technical Team escalated when consensus is still not reached after facilitation"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
+  - id: "bss:event/escalation-to-management-team/own-hiring-decision-escalated"
+    direction: consumes
+    fact: "Business Support's own hiring decisions escalated when consensus is still not reached after facilitation"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated"
+    counterpart: "bss:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
 
 open_questions:
-  - "No event is defined: the only cross-domain contract on this link is the Technical Team's, for the escalation coming in; nothing carries the outcome going out (contract open question 1)."
+  - "Escalations come in as the three teams' events (consumed by read-escalated-decision; confirm-apply of open register 2, point 23). Nothing carries the outcome going out: no event and no cross-domain contract for the return (contract open question 1)."
   - "A team's escalation is an input fact, not a command of this capability: taking it up must not read as a gate on the team's decisions."
-  - "The escalation procedure and the criteria for persistent deadlock are not defined; no operation tests them."
+  - "Persistent deadlock means failed facilitation (Strategy & Governance 7; mgmt.undecided.persistent-deadlock-criteria retired under Confirmation 16); record-steps-already-taken tests it with mgmt.not-ready.consensus-facilitation-not-tried."
   - "What an escalation may hold, and so whether these operations touch personal data, depends on the matter and is open; the flags are set to true as the cautious reading."

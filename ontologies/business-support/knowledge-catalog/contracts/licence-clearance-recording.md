@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/licence-clearance-recording
 graph_nodes: [bss:capability/licence-clearance-recording]
-sources: [bss:catalog/capability/licence-clearance-recording, bss:catalog/specification/licence-clearance-recording, bss:catalog/contract/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)"]
+sources: [bss:catalog/capability/licence-clearance-recording, bss:catalog/specification/licence-clearance-recording, bss:catalog/contract/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)"]
 ---
 
 # Licence clearance recording: capability contract
@@ -95,7 +95,7 @@ The edge to `tech:capability/licence-clearance-record-keeping` is now decided as
 1. *Closed by Procurement Advisory 6 and Architecture & Standards 7 and 8:* two records, this one authoritative on the licence (guarantee 6). Which message carries the Technical Team's pointer to this record is not recorded (entry, open question 2).
 2. Whether the team's decision is part of the record (entry, open question 3).
 3. Who may read a record, and on which link it reaches a Product Team or the Technical Team (entry, open question 4).
-4. The retention period for clearance records, and how the schedule and legal holds reach Intellectual property support (entry, open question 5).
+4. The retention period for clearance records (entry, open question 5). *Closed in part by Data Management & Security 14 (second open register, confirmation 16, 10 December 2026):* legal hold handling notifies every holder, Intellectual property support included, and each disposal checks for holds again; `bss.undecided.legal-hold-notice-handover-message` no longer applies here. The in-team context-map row is a link to draw, not a question.
 5. Changed licence terms, or new advice on the same component and use (entry, open question 6).
 6. Personal data in a record (entry, open question 7).
 7. Outside law on keeping evidence of licence compliance: no source in the RAG (US federal and states first, then Canada).

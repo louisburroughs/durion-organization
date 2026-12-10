@@ -43,16 +43,15 @@ operations:
         from: "mgmt:role/management-consensus-facilitator"
         personal_data: true
         required: always
-        note: "Open: when a failed consensus counts as a deadlock (contract open question 2)."
+        note: "A consensus sought by direct discussion and not reached is a deadlock to take to coaching (contract guarantee 16; steward survey decision, Strategy & Governance 7)."
     outputs:
       - fact: "That the team has not reached consensus"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 7, 8]
+    guarantees: [2, 7, 8, 16]
     errors:
       - "mgmt.not-ready.consensus-not-yet-sought"
-      - "mgmt.undecided.persistent-deadlock-criteria"
       - "mgmt.not-permitted.deadlock-not-the-teams-own"
     permission: "mgmt:permission/own-deadlock-handling/record-deadlock"
     callers:
@@ -60,8 +59,8 @@ operations:
         - "mgmt:role/management-consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: the criteria for a deadlock are not defined."
+    open: false
+    open_note: "Settled (steward survey decision, Strategy & Governance 7; second open register, Confirmation 16): mgmt.undecided.persistent-deadlock-criteria removed (contract guarantee 16)."
 
   - id: "mgmt:operation/own-deadlock-handling/request-deadlock-coaching"
     purpose: "Take a deadlocked matter to Business Support for coaching through it."
@@ -108,7 +107,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Open: who judges that coaching has not resolved the matter (contract open question 2). Never the content of coaching."
+        note: "Once coaching has failed, any member may refer the matter (contract guarantee 16; steward survey decision, Strategy & Governance 7). Never the content of coaching."
     outputs:
       - fact: "The outcome of the deadlock"
         to: "mgmt:subdomain/consensus-decisions-escalation"

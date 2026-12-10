@@ -32,7 +32,7 @@ operations:
         from: "pt:subdomain/marketing"
         personal_data: false
         required: conditional
-        note: "Also from Business analytics (Product Team) and from the Management Team's Strategy (Marketing & Analytics Enablement 12); the row to Strategy is not yet in the context maps (contract open question 1)."
+        note: "Also from Business analytics (Product Team) and from the Management Team's Strategy (Marketing & Analytics Enablement 12); the row to Strategy is drawn in both teams' context maps, with no cross-domain contract yet (contract open question 1)."
       - fact: "Analysis methods for what the research produces"
         from: "bss:role/analytics-methods-steward"
         personal_data: false

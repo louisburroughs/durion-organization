@@ -20,6 +20,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (bss-041)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
@@ -122,10 +124,10 @@ Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 re
 
 Questions 1 and 6 are for the steward (the answer would change a stage, a capability's owner or a specification outcome); question 2 was settled by the steward survey; the rest are parked.
 
-1. Which of this capability and Vendor security requirements holds the vendor check, and which role approves its result (entry, open question 1). Would change a capability's owner and the approving role in the second scenario. People Enablement 10 leaves it to `bss-data-management-security` to name.
+1. Settled where the check sits (Legal 3; open register bss-041): in Security policy & risk, by Vendor security requirements, which signs off the result. Not yet carried through, and listed for the steward (second open register, confirm-apply notes of `bss-procurement-advisory`): this contract, its specification ("The result of a vendor check reaches the team only once it is approved") and its tool design (propose-, approve-, decline- and read-vendor-check-result, and the event `vendor-check-result`) still describe a check prepared and approved here. Whether those parts are removed, leaving this capability the explanation of the requirements and the checklist, or kept as the team-facing side of the check held there, changes stage 3 of `bss:journey/recruiting-partner-engagement` and the other journeys that use this capability for a check; it needs agreement from `bss-data-management-security`. Which role approves is a role question (entry, open question 1).
 2. Settled: the check comes before the team's choice (guarantee 8; Data Management & Security 12); for a recruiting partner who handles personal data it is a condition of engaging the partner (guarantee 9; People Enablement 10); for the Management Team's own purchases a condition of signature (Shared Operations 6). Whether the team's choice (`pt:capability/team-vendor-management`) `requires` the result waits for the holder of the check (question 1).
 3. Settled in part: the row "Vendor management advice" carries the security part of supplier-risk guidance and the checklist out to a Product Team (bss-022; contract written, bss2-051). No row carries a request or evidence from a Product Team, or anything between Vendor management advice and the Technical Team or the Management Team (entry, open question 3).
-4. What follows a result of "not met"; which evidence is acceptable; and no row carries a result on to Security policy & risk (entry, open question 4).
+4. Settled (Legal 3): what follows a result of "not met" (guarantee 10). Still open: which evidence is acceptable, and no row carries a result on to Security policy & risk (entry, open question 4).
 5. Which teams may ask (entry, open question 5).
 6. How the security check and the privacy impact check at stage 3 relate: one result to the team or two, and whether either waits for the other (entry, open question 6).
 7. Whether a vendor's evidence holds personal data, and whether a vendor can be one person (entry, open question 7).
