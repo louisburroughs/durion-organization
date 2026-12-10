@@ -24,7 +24,7 @@ sources:
 
 # Security policy incorporation: capability contract
 
-Promises Standards (Management Team), and every team a standard may later bind, that a proposed technical standard carries Business Support's published security policy with nothing lost or altered, confirmed by the Standards proposer; and promises Security policy & risk that Technical standards uses only published policies, keeps no version of its own and changes none. Written for `tech:journey/mcp-generator-release`, stage 3; the generator check that stage names sits in MCP tool generation (guarantee 6; open question 1). The names "mapped draft" and "confirmed incorporation" are *Proposed*.
+Promises Standards (Management Team), and every team a standard may later bind, that a proposed technical standard carries Business Support's published security policy with nothing lost or altered, confirmed by the Standards proposer; and promises Security policy & risk that Technical standards uses only published policies, keeps no version of its own and changes none. Written first for `tech:journey/mcp-generator-release`, stage 3, which no longer uses this capability (Q-119 option B; C-30 item 3, 10 December 2026); the generator check sits in MCP tool generation (guarantee 6; open question 1). The names "mapped draft" and "confirmed incorporation" are *Proposed*.
 
 ## Inputs
 

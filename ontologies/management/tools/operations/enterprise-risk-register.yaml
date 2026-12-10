@@ -42,7 +42,12 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The rows are not yet in the context maps."
+        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The Management Team's own report is assembled by mgmt:capability/team-risk-reporting in its Project management and agreed by consensus (The Board, second confirmation cycle, C-14). Each team's report comes from its Project management on its own context-map row (Management context map: Product Teams, Business Support Team and Technical Team tables, and the row Project management to Enterprise risk)."
+      - fact: "From a fraud investigation where nobody in Accounting & financial reporting is implicated, the loss and the risk entry"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "Only what Enterprise risk must act on, never the findings in full, on the row Accounting & financial reporting to Enterprise risk (second confirmation cycle, Q-026). The same facts from an outside investigation come from Compliance (row Compliance to Enterprise risk, CONFIRMATIONS point 20). A loss that may be insured is also notice to Insurance programme management."
       - fact: "Financial exposure"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false
@@ -76,7 +81,6 @@ operations:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
-      - "mgmt.undecided.risk-report-link-not-agreed"
       - "mgmt.undecided.risk-register-review-not-defined"
       - "mgmt.undecided.financial-exposure-content-not-defined"
     permission: "mgmt:permission/enterprise-risk-register/record-risk-report"
@@ -89,6 +93,7 @@ operations:
         - "mgmt:role/portfolio-steward"
         - "mgmt:role/treasurer"
         - "mgmt:role/corporate-buyer"
+        - "mgmt:role/financial-controller"
         - "bss:role/security-risk-architect"
         - "tech:role/reference-architect"
         - "pt:role/team-finance-steward"

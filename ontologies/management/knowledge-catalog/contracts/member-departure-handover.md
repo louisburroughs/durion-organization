@@ -36,7 +36,7 @@ Promises the Management Team that when a member leaves or is absent for a long p
 | That a member's employment is ending otherwise | That the member is leaving for a reason other than resignation. Open: no capability and no context-map row carries it (entry, open questions 2 and 6) | Open (Employment & separation) | yes | when the member leaves that way |
 | That a member is or will be absent for a long period | The fact of the long absence and of the return, fact only. Open: what makes an absence long; whether the expected length is told (entry, open question 5) | Payroll & benefits (Leave administration), at the start of the absence and at return, on the row "Payroll & benefits -> Responsibilities & TMLUs" (steward survey decision, Human Resources 16) | yes | when cover is planned for a long absence |
 | The allocation of responsibilities | Which responsibilities the member holds | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs | always |
-| The member's open commitments | What the member has under way or has promised | Project management (the work plan); Management Team work coordinator. Open: the member's TMLU, not ratified (entry, open question 8) | yes; held in Project management | always |
+| The member's open commitments | What the member has under way or has promised | Project management (the work plan); Management Team work coordinator. Open: whether the member's TMLU record is read too (entry, open question 8) | yes; held in Project management | always |
 | The member's knowledge | What the member knows that the responsibilities need, documented or passed on in person | The departing or absent member; where the member cannot hand over in person, what is documented (steward survey decision, Team Management 5) | yes | when the member can give it |
 | Who takes each responsibility | The allocation the team decided by consensus | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`), same subdomain (steward survey decision, Team Management 5) | yes | before the handover is carried out |
 | The confirmation of the handover | That a person has confirmed the handover is done | Management Team responsibilities steward (candidate owner) | yes | always, before the handover is recorded as done (rests on the candidate mode) |
@@ -83,6 +83,8 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | Whether an absence counts as long is asked | `mgmt.undecided.long-absence-not-defined` | No cover is planned on an assumed length | Stops and raises the open question (entry, open question 5) |
 | How the team learns of a departure other than a resignation, or what it is told, is asked | `mgmt.undecided.team-notification-of-departure` (existing) | Nothing about the person is assumed | Stops and raises the open question (entry, open question 6) |
 
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
+
 ## Rules enforced
 
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5 and the error `mgmt.not-permitted.employment-leave-or-access-outside-handover`.
@@ -112,4 +114,4 @@ None is reported. The journey places this capability at stage 6, after the leave
 4. *Settled (steward survey decision, Team Management 5):* guarantee 8.
 5. What makes an absence long, and the return from it (entry, open questions 5 and 9).
 6. Who confirms the handover: the responsibilities steward is the candidate owner; whether the members who take the responsibilities on confirm too is not recorded.
-7. Where a member's open commitments are read from while a TMLU for Management Team members is not ratified (entry, open question 8).
+7. Where a member's open commitments are read from (entry, open question 8). Management Team members now have TMLUs (Coaching & Advice 13; Q-001); whether the handover reads the member's commitment facts from [Member TMLU record keeping](member-tmlu-record-keeping.md) as well as the work plan is not yet recorded as an input.

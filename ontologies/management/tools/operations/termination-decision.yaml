@@ -76,8 +76,8 @@ operations:
       - fact: "The request for the original TMLU"
         to: "mgmt:subdomain/governance"
         personal_data: true
-    preconditions: [1]
-    guarantees: [5, 6]
+    preconditions: [1, 4]
+    guarantees: [5, 6, 8]
     errors:
       - "mgmt.not-ready.termination-case-not-prepared"
     permission: "mgmt:permission/termination-decision/request-original-tmlu"
@@ -175,5 +175,5 @@ open_questions:
   - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
   - "The original TMLU crosses from Governance under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus; the consumed event is Governance's own id (second open register, Confirmation 23, 10 December 2026). Governance receives the original from the member's own team only when a termination case starts, and the person covering the governance role stores it (Confirmation 2)."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
-  - "No operation tells the person's team anything: what the team is told is open (contract Outputs)."
+  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). No source names the operation that sends it, so none is written here; the notice output is listed for the steward. What the team is told of the decision itself stays open."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

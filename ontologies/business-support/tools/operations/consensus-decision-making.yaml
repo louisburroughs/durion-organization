@@ -9,7 +9,7 @@
 #   A matter ends as a decision the team reached by consensus, or as no decision; a matter the
 #   team still could not agree after an escalation ends with the board's answer, which binds the
 #   team and is recorded as the board's answer, never as the team's decision (The Board, C-02 A,
-#   10 December 2026: the rule against a tie-breaker applies inside a team, not above it).
+#   10 December 2026; Q-086 option B).
 # - No AI agent may call any operation here (mode human-only), and nothing here lets
 #   an AI agent, a role or a tool decide or agree for the team or for a member.
 # - No operation has an approval block: nobody approves the team's decision.

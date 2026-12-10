@@ -19,11 +19,12 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-18, C-19)
 ---
 
 # Corporate vendor management: capability contract
 
-Promises the Management Team subdomains that use a vendor of the corporation that the relationship with that vendor is held in Procurement, that its performance is reviewed from the experience they report with a person holding the conversation, and that vendor management places no order, decides no renewal and holds no fact about an employee.
+Promises the Management Team subdomains that use a vendor of the corporation that the relationship with that vendor is held in Procurement, that its performance is reviewed from the experience they report with a person holding the conversation, that an issue is escalated with the vendor and an exit is decided where The Board placed it (C-18), that a claim's contract facts reach Disputes & claims (C-19), and that vendor management places no order, decides no renewal and holds no fact about an employee.
 
 ## Inputs
 

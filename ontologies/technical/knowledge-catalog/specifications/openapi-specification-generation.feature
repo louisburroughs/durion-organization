@@ -9,9 +9,11 @@
 #          (Building the ontology of an existing product, stage 19), guidelines/product-ontology/05-contracts-and-tools.md
 #          (Established parts), graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: which context-map row carries the tooling to a Product Team; what generation does
-# when an operation's documentation is incomplete; generation for other technologies; the OpenAPI specification version.
-# See Open questions in capabilities/openapi-specification-generation.md.
+# Not covered, because undecided: what generation does when an operation's documentation is incomplete; generation
+# for other technologies; the OpenAPI specification version.
+# See Open questions in capabilities/openapi-specification-generation.md. The route to a Product Team is settled:
+# only the row "pipeline tooling, CI checks" to DevOps (open register 2, Q-126, extending tech2-032; contract
+# guarantee 6, with no scenario yet).
 Feature: OpenAPI specification generation
 
   Scenario: The generation tooling is released only after it is tested in a tools-development sandbox

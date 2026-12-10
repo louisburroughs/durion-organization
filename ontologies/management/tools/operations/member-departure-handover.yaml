@@ -59,7 +59,7 @@ operations:
         from: "mgmt:subdomain/project-management"
         personal_data: true
         required: always
-        note: "From the work plan. The member's TMLU is not ratified (contract open question 7)."
+        note: "From the work plan. Management Team members have TMLUs (Q-001); whether the member's TMLU record is read too is open (contract open question 7)."
       - fact: "What the member knows that the responsibilities need, documented or passed on in person"
         from: "open"
         personal_data: true
@@ -76,7 +76,6 @@ operations:
       - "mgmt.not-ready.allocation-of-responsibilities-missing"
       - "mgmt.undecided.long-absence-not-defined"
       - "mgmt.undecided.team-notification-of-departure"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/member-departure-handover/propose-handover-inventory"
     callers:
       roles:

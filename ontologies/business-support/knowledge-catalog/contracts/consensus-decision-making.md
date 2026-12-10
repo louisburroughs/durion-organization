@@ -24,6 +24,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051, Q-086)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-03)
 ---
 
 # Consensus decision-making: capability contract
@@ -39,7 +41,8 @@ Promises whoever brings a collective matter to the Business Support Team that it
 | The result of the budget check | Whether the planned vacancy fits the team's operating budget (fits / does not fit). The team's own check, which it weighs in this decision; not an approval and not a budget confirmation (decision of 5 December 2026, Management domain map, Decisions from review). Its result binds: the decision to open a vacancy can only be taken on "fits" (precondition 5) | Team budget & profit-share allocation (Operating budget management) | no | at stage 3 of the hiring journey |
 | The candidates for the vacancy | Who the candidates are and what the team learned of them | Membership & hiring (Member selection) | yes; held in the team's own records, in Membership & hiring | at stage 6 of the hiring journey |
 | Each member's position on the matter | Agreement or not | The team's members | yes; held by the team | always |
-| The code of conduct and the conflict-of-interest rule | The rule the team applies; content not in a catalog | Governance, Management Team (context map, "Code of conduct and conflict-of-interest rule", into Business Support) | no | Open: how it changes a decision |
+| The code of conduct and the conflict-of-interest rule | The rule the team applies; content not in a catalog | Governance, Management Team (context map, "Code of conduct and conflict-of-interest rule", into Business Support; cross-domain contract `mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule`; received when a matter is brought to the team, Q-051 common ground 1) | no | Open: how it changes a decision |
+| The board's answer | The board's answer on a matter the team still could not agree after an escalation's outcome returned it | Governance, Management Team, which brings it in from the board and sends it on (`mgmt:capability/escalated-deadlock-resolution`), on the outward row to the board made two-way, "...; the board's answer back through Governance" (open register 2 confirm-apply, Q-086 option B) | depends on the matter | when the board has answered |
 
 ## Outputs
 
@@ -49,6 +52,7 @@ Promises whoever brings a collective matter to the Business Support Team that it
 | The decision to open a vacancy | That the team has agreed to open a vacancy for the staffing need | Membership & hiring (Vacancy definition) | no |
 | The team's selection | The selected person's identity | Membership & hiring (Member selection) | yes; held in Membership & hiring |
 | No decision | That the matter is undecided | The subdomain that raised the matter | no |
+| The board's answer, as recorded | The board's answer, recorded as its own outcome kind and never as "What the team decided"; it binds the team (guarantee 9) | The subdomain that raised the matter; recording in `bss:capability/team-decision-log` | depends on the matter |
 
 ## Preconditions
 
