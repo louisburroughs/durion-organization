@@ -56,3 +56,6 @@ owner: Management Team
 | R-38 | pt3-078 | Who supplies contract evidence for a chargeback | Account executive (recommended) |
 | R-39 | pt3-079 | What the catalog version history records as approver | "The team" with the decision record id where consensus is needed; the role id for ordinary entries; never a person's name; the Catalog steward records it (recommended) |
 | R-40 | pt3-080 | Who sends an unresolved matter to the board and records the answer | **The Consensus facilitator sends and records** (The Board's choice; not the recommended option) |
+| R-45 | tech3-068 | Who warns adopters when a delivery tool is faulty | The supplying engineering role (pipeline, observability or API contract tooling) warns its adopters; the Innovation disseminator is removed from the stage (recommended) |
+| R-46 | tech3-069 | Roles of stages added without roles | The role that owns each stage's capability is accountable; the Off-boarding automation engineer contributes (recommended) |
+| R-48 | tech3-071 | A role for a Technical Team member giving feedback; stage 2 of the talent-practice review | No new role; the Talent pathway steward is accountable, the Capability assessor contributes, the Business Support trainer is removed (recommended) |
