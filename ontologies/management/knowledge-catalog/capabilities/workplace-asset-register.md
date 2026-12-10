@@ -7,7 +7,7 @@ graph_nodes: [mgmt:capability/workplace-asset-register]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation; where granting a new employee's access sits, 4 December 2026)
   - ontologies/management/domain-models/context-map.md
-  - ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 5; Recovering technology from a leaver; Equipping a new joiner; Device from purchase to disposal)
+  - ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 6; Recovering technology from a leaver; Equipping a new joiner; Device from purchase to disposal)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/capability/joiner-and-leaver-setup
   - mgmt:catalog/contract/offboarding
@@ -34,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`; record of what was bought, with licences and renewals).
-- In this journey's stage 5, Business Support's Access administrator (`bss:role/access-administrator`) works beside them on removing access.
+- In this journey's stage 6, Business Support's Access administrator (`bss:role/access-administrator`) works beside them on removing access.
 
 ## How it is done
 
@@ -42,7 +42,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: t
 
 ## Starts when
 
-In this journey: at stage 5, "Recovery of devices and removal of access", once Employment & separation has asked Workplace technology & support to recover a departing employee's devices and close the accounts (Offboarding contract, guarantee 3; the leaver signal, a proposed term). The register is first read for what the departing employee holds.
+In this journey: at stage 6, "Removal of access, then recovery of devices" (renamed and renumbered, open register 2, mgmt2-014), once Employment & separation has asked Workplace technology & support to recover a departing employee's devices and close the accounts (Offboarding contract, guarantee 3; the leaver signal, a proposed term). The register is first read for what the departing employee holds.
 
 ## Ends when
 

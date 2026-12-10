@@ -138,7 +138,7 @@ operations:
       moment: before_effect
       what_is_approved: "The result of the vendor check, before it is passed to the team that asked."
     open: true
-    open_note: "Which of this capability and Vendor security requirements holds the check, and which role approves, is open (contract open question 1); which evidence is acceptable is open (4)."
+    open_note: "The check is held in Security policy & risk by Vendor security requirements, which signs off the result (Legal 3; open register bss-041). Whether this operation is removed or kept as the team-facing side of that check is listed for the steward (contract open question 1); which role approves is a role question; which evidence is acceptable is open (4)."
 
   - id: "bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result"
     purpose: "Approve a proposed result of a vendor check so that it is passed to the team that asked."
@@ -148,8 +148,9 @@ operations:
       against the vendor's evidence and the published requirements.
     when_not_to_use: >-
       An AI agent never calls it. It chooses or refuses no vendor and approves or refuses no
-      purchase; the team decides what to do with the result. It says nothing about what a
-      vendor that does not meet a requirement must do.
+      purchase; the team decides what to do with the result. A "not met" is a risk the owning
+      team handles by an exception in Security policy & risk, a compensating control, or not
+      buying (contract guarantee 10; Legal 3); this operation chooses none of them.
     inputs:
       - fact: "The proposed result of the vendor check, awaiting approval"
         from: "bss:subdomain/vendor-management"
@@ -163,10 +164,8 @@ operations:
         to: "bss:subdomain/vendor-management"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 6, 8, 9]
+    guarantees: [3, 4, 5, 6, 8, 9, 10]
     errors:
-      - "bss.undecided.vendor-non-conformance-handling"
-      - "bss.undecided.vendor-check-holder"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result"
     callers:
@@ -180,7 +179,7 @@ operations:
       moment: before_effect
       what_is_approved: "The result of the vendor check, before it is passed to the team that asked."
     open: true
-    open_note: "No context-map row carries a result to the team that asked or on to Security policy & risk (contract open questions 3 and 4); what follows a result of not met is settled only for a recruiting partner who handles personal data (guarantee 9) and is open otherwise (4). The result reaches the team before its choice (guarantee 8)."
+    open_note: "No context-map row carries a result to the team that asked or on to Security policy & risk (contract open questions 3 and 4). What follows a result of not met is settled (guarantees 9 and 10; Legal 3). The result reaches the team before its choice (guarantee 8). The check is held in Security policy & risk by Vendor security requirements, which signs off the result (Legal 3; bss-041); whether this approval is removed in favour of that sign-off is listed for the steward (contract open question 1)."
 
   - id: "bss:operation/vendor-security-requirements-guidance/decline-vendor-check-result"
     purpose: "Decline a proposed result of a vendor check so that it is not passed on."

@@ -37,7 +37,7 @@ The graph ties the capability to four subdomains in other domains, as destinatio
 - Disputes & claims (Risk & Compliance): "destination of cases that lead to a claim".
 - Enterprise risk (Risk & Compliance): "destination of the loss for risk reporting and insurance".
 
-No context-map row carries any of these hand-overs yet (Open questions 3).
+Rows to Compliance, Disputes & claims and Employment & separation are decided (Finance & Investor Relations 9; Risk & Compliance 15; Confirmation 20, 10 December 2026); none is decided to Enterprise risk on this capability's route (Open questions 3).
 
 ## Roles
 
@@ -68,13 +68,14 @@ Settled by a map, a decision or the graph:
 - The investigation books nothing: booking the loss is provision and liability accounting (`mgmt:journey/suspected-financial-fraud`, stage 6; `mgmt:journey/supplier-or-third-party-claim`, stage 5).
 
 - A suspicion that implicates anyone in Accounting & financial reporting, the Financial controller included, is not investigated here: it passes to Compliance by named hand-over and is investigated by an outside investigator in `mgmt:capability/controller-fraud-outside-investigation`, which replaces this capability at stages 4 and 5 of `mgmt:journey/suspected-financial-fraud` on the branch `controller-implicated` (Finance & Investor Relations 9, amended; open register mgmt-065; second open register mgmt2-032, mgmt2-097).
-- On that branch, Accounting & financial reporting receives only the established loss amount and the control failures it must correct, for stage 6 ("Correction of controls and booking of the loss"), never the findings in full (second open register, mgmt2-031).
+- On that branch, Accounting & financial reporting receives only the established loss amount and the control failures it must correct, for stage 6 ("Correction of controls and booking of the loss"), never the findings in full (second open register, mgmt2-031). Compliance holds the legal hold notice there, and Accounting & financial reporting is told only what to preserve, since someone in it may be implicated (Confirmation 5, 10 December 2026). Governance is told whenever someone in Accounting & financial reporting is investigated (Confirmation 20); that notice goes from the outside route, not from here.
+- On the main route, findings that concern an employee's conduct go to Employment & separation, which decides any conduct outcome (Confirmation 20).
 
 Not settled; each is an open question:
 
 - The suspicion concerns someone outside Accounting & financial reporting who works on the investigation, or a C-level executive (Open questions 1 and 7).
-- The investigation involves an employee: how it joins HR's own investigation (Open questions 2; gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
-- The findings are to reach another domain (Open questions 3).
+- The investigation involves an employee: whether Human Resources also investigates the same facts on the main route (Open questions 2; gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
+- The findings are to reach Enterprise risk on the main route (Open questions 3).
 - Records must be preserved: Accounting & financial reporting is not among those who may request a legal hold (Open questions 4; gap in `mgmt:journey/suspected-financial-fraud`, stage 3).
 - A finding shows a supplier or another party owes the corporation: when it becomes a claim (Open questions 5).
 - The facts may need reporting to an authority (Open questions 6).

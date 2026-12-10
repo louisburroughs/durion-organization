@@ -68,7 +68,7 @@ A **published language**, as the context map names the pattern.
 
 ## Links
 
-- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). No capability contract exists yet on the receiving side (Ontology-grounded answering is used at the same journey stage and has no catalog entry).
+- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). Receiving side: [`ontology-grounded-answering.md`](ontology-grounded-answering.md) and, for the correction notice, [`support-request-handling.md`](support-request-handling.md). The event `pt:event/approved-knowledge-publishing/published-language-for-grounded-answers` has no consuming tool design yet; which consumes it is for `pt-customer-experience` (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
 - Rules: none in a catalog. Product ontology guidelines, rules 2 and 3 (Established).
 - Decisions: none.

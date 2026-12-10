@@ -334,7 +334,7 @@ operations:
       what_is_approved: "That the request states the need and cost the team means to ask funding for."
 
     open: true
-    open_note: "Added from FINAL-SET.md (pt-055). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/extra-funding-requested under the two-way pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests. Open: the decision back has no event id or receiving operation, and the Management side (mgmt:capability/investment-case-management) is a Proposal."
+    open_note: "Added from FINAL-SET.md (pt-055). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/extra-funding-requested under the two-way pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests. Settled (The Board's confirmation 9, 10 December 2026): mgmt:capability/investment-case-management answers with Capital planning and emits mgmt:event/investment-case-management/funding-request-decided, which pt:operation/budget-tracking-and-variance/record-funding-decision receives for this request too; nothing is received here."
 
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
@@ -343,12 +343,13 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
-  - id: "pt:event/operating-budget-planning/budget-advice-received"
+  - id: "bss:event/budget-planning-advice/budget-advice"
     direction: consumes
     fact: "Budget advice, and the offer of alternatives when the plan does not fit"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/operating-budget-planning/record-alternative-decision"
   - id: "pt:event/operating-budget-planning/agreed-budget-handed-over"
     direction: emits
     fact: "The operating budget, or an agreed change to it, as the team recorded it after its consensus (Finance 8; pt2-027)"

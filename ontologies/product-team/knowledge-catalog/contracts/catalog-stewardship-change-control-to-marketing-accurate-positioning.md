@@ -68,7 +68,7 @@ A **published language**, as the context map names the pattern.
 
 ## Links
 
-- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). No capability contract exists yet on the receiving side (Marketing materials production is used at the same journey stages and has no catalog entry).
+- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). Receiving side: [`marketing-materials-production.md`](marketing-materials-production.md). The event `pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning` has no consuming tool design yet; the consumer is for `pt-go-to-market` (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
 - Rules: none in a catalog. Product ontology guidelines, rules 2, 3 and 15 (Established).
 - Decisions: none.

@@ -129,14 +129,23 @@ Feature: New-hire intake
     And intake waits for the team's own hand-over of its selected hire
 
   # Board answer 1, open register-2 mgmt2-011: a founder is not hired; founders found the company.
-  # Which hiring steps assist the board, where the hand-over to the board sits and how an appointed
-  # successor reaches intake are points to confirm, so no scenario states them.
+  # Second open register, Confirmation 1 (10 December 2026): the team states the need, describes the
+  # role, and screens and proposes candidates, giving its view by consensus; the board chooses and
+  # appoints (Governance); the appointee joins through the usual new-hire intake. To be checked
+  # against the founding documents once they are in the RAG.
   Scenario: A founder is not hired; the board appoints a successor CEO or CTO
     Given a founder leaves the CEO or the CTO role
     When the role is to be filled
-    Then the board appoints the successor CEO or CTO, in Governance
-    And the Management Team's hiring journey assists and gives the board its view
+    Then the Management Team states the need, describes the role, and screens and proposes candidates
+    And the Management Team gives the board its view by consensus
+    And the board chooses and appoints the successor CEO or CTO, in Governance
     And the team does not make the appointment
+
+  Scenario: An appointed successor CEO or CTO joins through the usual intake
+    Given the board has appointed a successor CEO or CTO
+    When the appointee is to be taken on as an employee
+    Then the appointee is taken in through new-hire intake like any hire
+    And intake does not weigh or replace the board's choice
 
   Scenario: Any other C-suite role is filled through the Management Team's own hiring
     Given the board has set a C-suite role other than the CEO or the CTO

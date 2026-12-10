@@ -18,14 +18,14 @@ Promises a team approved methods for sizing a market and analysing competitors a
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Method need | That a team lacks a research method, or that one no longer fits | Marketing, Business analytics (Product Team); Strategy (Management Team; decided, Marketing & Analytics Enablement 12; the context-map row is not yet added, entry, open question 2) | no | when a method is drafted or revised on a team's need; picking a method up needs no request |
+| Method need | That a team lacks a research method, or that one no longer fits | Marketing, Business analytics (Product Team); Strategy (Management Team; decided, Marketing & Analytics Enablement 12; the context-map row carries the methods out to Strategy, and no row carries a need back, entry, open question 2) | no | when a method is drafted or revised on a team's need; picking a method up needs no request |
 | Analysis methods for what the research produces | Which analytics methods fit the market and customer data a study produces | Business analytics methods & training (candidate role `bss:role/analytics-methods-steward`, same domain) | no | when a method is drafted or revised |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Market and competitor research methods | The approved methods; no study, market size or finding about any competitor | Marketing, Business analytics (Product Team); Strategy (Management Team; Marketing & Analytics Enablement 12, row not yet in the context maps). Whether they are published through the Marketing method library is open (entry, open question 3) | no |
+| Market and competitor research methods | The approved methods; no study, market size or finding about any competitor | Marketing, Business analytics (Product Team); Strategy (Management Team; Marketing & Analytics Enablement 12, on the row "Market and competitor research methods, for Strategy"). Whether they are published through the Marketing method library is open (entry, open question 3) | no |
 | Proposed method awaiting approval | A drafted new or revised method | Marketing methods steward | no |
 
 ## Preconditions
@@ -73,7 +73,7 @@ Edges within `mgmt:journey/corporate-strategy-cycle`.
 - Specification: [`../specifications/market-and-competitor-research-methods.feature`](../specifications/market-and-competitor-research-methods.feature)
 - Rules: [`../policies/marketing-and-analytics-methods-and-training-only.md`](../policies/marketing-and-analytics-methods-and-training-only.md)
 - Decisions: Business Support domain map, Scope decisions, "Marketing and business analytics".
-- Cross-domain contracts it relies on: none exists for this hand-over. The new row to Strategy (Marketing & Analytics Enablement 12) is not yet in the context maps, so no cross-domain contract could be written for it. The Product Team's side is `pt:catalog/contract/market-and-competitor-analysis`.
+- Cross-domain contracts it relies on: none exists for this hand-over. The row to Strategy (Marketing & Analytics Enablement 12) is now in both context maps; no cross-domain contract is written for it yet. The Product Team's side is `pt:catalog/contract/market-and-competitor-analysis`.
 
 ## Open questions
 

@@ -130,7 +130,6 @@ operations:
       - "mgmt.not-ready.venture-decision-not-made"
       - "mgmt.not-permitted.venture-authorization-outside-management-team"
       - "mgmt.undecided.venture-decision-other-than-authorized-or-declined"
-      - "mgmt.undecided.personal-stake-in-decision"
     permission: "mgmt:permission/new-venture-authorization/record-venture-decision"
     callers:
       roles:
@@ -138,7 +137,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The authorization is the Management Team's consensus decision (Strategy & Governance 1, 12). How this record sits beside the Management Team's own decision record is open (contract open question 6)."
+    open_note: "The authorization is the Management Team's consensus decision (Strategy & Governance 1, 12). A member with a personal stake declares it and stands aside; it is judged and recorded only if disputed, in the Management Team's decision conflict handling (Team Management 10; Confirmation 16 of open register 2). How this record sits beside the Management Team's own decision record is open (contract open question 6)."
 
   - id: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
     purpose: "Return the recorded venture decision, with the reasons for a decline, to the proposing team."
@@ -172,6 +171,13 @@ operations:
     open_note: ""
 
 events:
+  - id: "pt:event/new-venture-proposal/venture-proposal-submitted"
+    direction: consumes
+    fact: "The venture proposal: a proposal for a new ontology or application, with its opportunity assessment, proposed ontology and business model outline"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals"
+    counterpart: "pt:subdomain/new-product-ontology-proposals"
+    operation: "mgmt:operation/new-venture-authorization/propose-proposal-evaluation"
   - id: "mgmt:event/new-venture-authorization/venture-decision-returned"
     direction: emits
     fact: "The venture decision"

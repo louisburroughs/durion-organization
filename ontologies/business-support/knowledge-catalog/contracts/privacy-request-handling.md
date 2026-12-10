@@ -67,8 +67,7 @@ Promises the Management Team's Compliance that, in a data protection authority's
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Privacy & data protection is to answer a data protection authority directly in an inquiry led from Compliance | `bss.not-permitted.privacy-inquiry-answered-through-compliance` (*new*) | Nothing goes to the authority from Privacy & data protection (guarantee 1) | Supplies the facts and records to Compliance |
-| An authority's follow-up questions after a breach notice arrive and it is not decided whether they are an inquiry led from Compliance or answered under the Data protection authorities row | `bss.undecided.authority-follow-up-route` (*new*) | Nothing is answered to the authority on an assumption | Stops and raises the open question (open question 1) |
+| Privacy & data protection is to answer a data protection authority directly in an inquiry led from Compliance, a follow-up after a breach notice included (Data Management & Security 7) | `bss.not-permitted.privacy-inquiry-answered-through-compliance` (*new*) | Nothing goes to the authority from Privacy & data protection (guarantee 1) | Supplies the facts and records to Compliance |
 | Facts and records are to go to Compliance and no context-map row carries them | `bss.undecided.privacy-inquiry-facts-handover` (*new*) | Nothing is handed over on an assumed link | Stops and raises the open question (open question 2) |
 | Something drafted is to be released, or data deleted, and the Privacy officer has not approved it | `bss.not-ready.privacy-release-not-approved` (*new*) | Nothing is released or deleted (guarantee 2) | Takes the draft to the Privacy officer |
 | The Privacy officer declines a drafted release, response or deletion | `bss.declined.privacy-release-not-accepted` (*new*) | Nothing is released or deleted | Has it drafted again |
@@ -106,7 +105,7 @@ Edges to capabilities of this journey only.
 
 ## Open questions
 
-1. Whether an authority's follow-up questions after a breach notice are an inquiry led from Compliance, or are answered from Privacy & data protection under the Data protection authorities row (entry, open question 1). Needs agreement from `mgmt-risk-compliance`.
+1. Decided (Business Support steward survey, Data Management & Security 7; confirmed 10 December 2026 under The Board's point 16): an authority's later inquiries after a breach notice are led from Compliance, with Privacy & data protection supplying the facts, so they fall under guarantee 1 and `bss.undecided.authority-follow-up-route` is no longer raised (entry, open question 1). Needs agreement from `mgmt-risk-compliance`.
 2. The route for facts and records to Compliance (entry, open question 2).
 3. What may go to Compliance about a person, and whether it is reviewed for personal data first (entry, open question 3).
 4. The approving role: read as the Privacy officer (entry, open question 4).

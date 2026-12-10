@@ -117,8 +117,8 @@ operations:
       standards path.
     when_not_to_use: >-
       It submits nothing to Standards and makes nothing binding: AI agent standards proposal hands the
-      finished draft to Technical standards, which submits it, and Standards decides. Do not use it while
-      no context-map row carries the draft to Technical standards.
+      finished draft to Technical standards, which submits it, and Standards decides. The draft crosses
+      only on the row "finished AI agent requirements draft, for submission".
     inputs:
       - fact: "The confirmed draft of the AI agent requirements"
         from: "tech:subdomain/automation-agent-tooling"
@@ -129,11 +129,10 @@ operations:
         to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 7]
     errors:
       - "tech.not-ready.agent-requirements-draft-not-confirmed"
       - "tech.not-found.agent-requirements-draft-not-found"
-      - "tech.undecided.agent-requirements-route-to-technical-standards"
       - "tech.declined.outside-agent-requirements-drafting"
     permission: "tech:permission/agent-requirements-drafting/propose-agent-requirements"
     callers:
@@ -141,8 +140,8 @@ operations:
         - "tech:role/agent-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: no context-map row carries the draft to Technical standards yet. Settled: the draft goes to AI agent standards proposal (AI & Agent Engineering 5; Architecture & Standards 4)."
+    open: false
+    open_note: "Settled: the draft goes to AI agent standards proposal on the context-map row to Technical standards (AI & Agent Engineering 5; Architecture & Standards 4; contract guarantee 7). The row has no cross-domain contract yet (contract open question 1)."
 
   - id: "tech:operation/agent-requirements-drafting/read-agent-requirements"
     purpose: "Read the confirmed draft of the AI agent requirements, to propose it or to consider a revision."

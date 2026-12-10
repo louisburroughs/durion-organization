@@ -69,7 +69,6 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | No obligation is published for the subject and place of the material | `mgmt.undecided.compliance-check-without-published-obligations` (*new*) | Nothing is cleared, and the absence is not a statement that no obligation exists (see `mgmt.not-found.obligation-not-in-register`) | Stops and raises the open question (entry, open question 3) |
 | An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 | It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| Compliance's and Governance's halves are to be combined into one decision, or disagree | `mgmt.undecided.disclosure-gate-two-halves` | Compliance's outcome stands as its half only (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | The material was changed after it was cleared against obligations | `mgmt.undecided.material-changed-after-compliance-clearance` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
 | Material is found to have left the company without passing the gate | `mgmt.undecided.material-left-without-passing-gate` | Open | Stops and raises the open question |
 
@@ -101,7 +100,7 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 ## Open questions
 
 1. No context-map row carries material to Compliance for the check, or the outcome back, for any subdomain, and none links Governance and Compliance for the shared gate (entry, open question 8). The same gap is recorded on Governance's side (disclosure policy contract, open question 1).
-2. How the two halves combine (entry, open question 1). Until it is decided, guarantee 4 is all this contract can say about the gate as a whole.
+2. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy gives one decision with Compliance's check as an input and tells the submitter (guarantee 4); `mgmt.undecided.disclosure-gate-two-halves` is no longer raised here. The capability entry's open question 1 and the specification still describe two halves; they are not changed here (entry and specification are history until retested).
 3. Precondition 2 cannot be met today for a capital raise: nothing on securities and offering rules is published in the register (entry, open question 3).
 4. Guarantees 5 and 6 have no scenario; guarantee 3 rests on a candidate mode.
 5. The Management glossary's "Disclosure gate" and "Cleared for release" are marked to be confirmed by this domain and by Strategy & Governance. As used here they are consistent with the glossary; "cleared against obligations" (this half only) is narrower than "cleared for release" (both halves) and is a new term in this run's notes.
