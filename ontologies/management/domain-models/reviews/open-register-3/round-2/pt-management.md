@@ -1,0 +1,29 @@
+---
+id: mgmt:review/open-register-3-round-2/pt-management
+status: draft
+owner: Product Team
+---
+
+# Round 2: pt-management
+
+I answer for the Product Team's Management domain: Consensus decisions & escalation, Membership & hiring, Responsibilities & TMLUs, and Project management. Thirteen items, in the order of my row in `ROUND-2.md`. I raise no objection.
+
+| Id | Response | Option or wording | Reason, and what would change my mind |
+| --- | --- | --- | --- |
+| bss3-024 | Can live with | candidate | My stake is that the recruiting-partner capabilities can read the result, so the team learns it when it chooses a partner (see bss3-025). The Purchasing & outside services side belongs to `pt-finance`. The event is a conditional input and never a precondition, which keeps it from becoming a gate on the team (context-map rule: Product Teams are customers). |
+| bss3-025 | Can live with | candidate | On the receiving side (Membership & hiring), one hand-back with the partners and their check status suits the team. It adds no message to handle, and the choice of partner stays the team's. Draw the row "Recruiting partner sourcing to Membership & hiring" on both maps. Business Support's privacy and security policies are a constraint the team accepts as it is (`CLAUDE.md`), so "not yet choosable" is acceptable here. |
+| bss3-027 | Can live with | candidate (pt3-036 option B: the existing `hiring-ended` event, with a reason) | This answers open question 8 of `member-selection-and-hiring` from my side. `record-hiring-ended` with the reason "given up with nobody selected" is sent only once the team's consensus to end the hiring is in its decision record (my round-1 pt3-082 proposal). A separate event would change only the event id, so it adds nothing. |
+| bss3-039 | Can live with | candidate | Under Q-046 a reserved matter is referred, not escalated. `pt:capability/deadlock-escalation` covers a failed consensus only, so the stage 6 `uses` edge to it is wrong and should go. The team still makes the referral itself, and Legal keeps no gate. |
+| bss3-042 | Can live with | candidate | On our side, the Consensus decisions & escalation operation that closes a facilitation request consumes `help-ended`, and that operation is named in the apply. The contract shows only the offer, the facilitated discussion and that help has ended. It never shows what was said, so the team's own decision record stays the team's. "Help has ended" is never a precondition of the team's decision (principle 10; Coaching & Advice 4). |
+| mgmt3-041 | Can live with | candidate (a), row from Responsibilities & TMLUs | Whether a different role holds the authorisation (C-17, the two-person rule) depends on how the team has allocated its responsibilities, so the request fits Responsibilities & TMLUs. The critical accounts are recorded in Key dependency tracking (Product succession & continuity), which `pt-product-evolution` owns. If it wants the row to start there instead, I could live with that too. |
+| pt3-035 | Can live with | candidate (B) | This was my round-1 answer. Vacancy definition fills a slot of the common hiring shape and has no tool design, so it cannot consume events. The team reads the procedures, framework and conditions when it uses them. |
+| pt3-040 | Can live with | candidate | A succession case is submitted on the team's consensus, and failure takes the common route (facilitation, then Governance). In `succession-case-preparation` I name `pt.declined.consensus-not-reached` and `pt.not-ready.consensus-facilitation-not-tried` as the replacement codes, so retiring `pt.undecided.succession-case-team-agreement` loses nothing. |
+| pt3-045 | Can live with | candidate (all bundled rows; my stake is open question 4) | Open question 4: row 130 already carries the consensus half. On the stewardship half, Responsibilities & TMLUs allocates every responsibility, so the new row "Responsibilities & TMLUs \| Catalog stewardship & change control \| Stewardship of each domain allocated as a responsibility, by role" is right. Writing it "by role" keeps individual TMLUs and personal data out of the bundle. I stand aside on the other bundled rows. |
+| tech3-029 | Can live with | candidate | The edge `pt:capability/member-exchange` `precedes` `tech:capability/member-transfer-handover` is order only, which fits. The exchange is agreed by the teams concerned and the member (C-29) before anything is handed over, and `precedes` puts no gate on the team. |
+| tech3-037 | Can live with | candidate | For a member exchange, the fact comes from `pt:capability/member-exchange`, and the receiver is the Membership & hiring of the team the member joins. That keeps each team's membership its own decision. The Management Team receiver is `mgmt-team-management`'s to confirm. |
+| tech3-049 | Can live with | candidate | The new point 3 says that Product portfolio management's selection "never replaces a running Product Team's own selection". That protects Membership & hiring. Once a formed or rebuilt team is running, its own Membership & hiring selects from then on. |
+| pt3-046 / code 91 | Can live with | Keep | No row between Customer support and Consensus decisions & escalation carries the proposed design or the decision, so the code correctly stops the hand-over. A later row could be drawn on the pattern of pt3-047. I would accept one if `pt-customer-experience` proposes it, but none is needed in this round. |
+
+## Cross-team conflicts
+
+None. One point inside the Product Team: on mgmt3-041, `pt-product-evolution` may prefer the break-glass row to start from Product succession & continuity rather than Responsibilities & TMLUs. This would change only which subdomain the row starts from, not a journey's stages, a capability's owner or a specification's outcome. If it comes up, park it in the Product Team domain map's open questions.
