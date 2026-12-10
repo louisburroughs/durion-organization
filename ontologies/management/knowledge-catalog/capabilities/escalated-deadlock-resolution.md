@@ -52,7 +52,7 @@ A Product, Business Support or Technical Team escalates a decision it could not 
 
 ## Ends when
 
-The outcome has been returned to the team that escalated. The outcome is direction that returns the matter to the team, which must then reach consensus itself; it binds the team only on a reserved matter (Strategy & Governance 6; for hiring, the decision of 5 December 2026). The journey's outcome adds that the matter is recorded; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
+The outcome has been returned to the team that escalated. The outcome is direction that returns the matter to the team, which must then reach consensus itself; it binds the team only on a reserved matter (Strategy & Governance 6; for hiring, the decision of 5 December 2026). A team that still cannot agree sends the matter to The Board with each member's position; there is no second escalation (FINAL-SET tech-066; confirmed as already settled by open register 2, pt2-039). The journey's outcome adds that the matter is recorded; recording is stage 7 ([Team decision recording](team-decision-recording.md) and the team's own decision record).
 
 ## Exceptions
 
@@ -70,7 +70,8 @@ Not settled; each is an open question:
 
 - How long a matter may stall before the escalating team is told (policy content).
 - What the conflict-of-interest rule requires of a person with a personal stake who is not a CEO or CTO party to the matter: its content is not recorded.
-- The team still cannot reach consensus after the matter is returned to it.
+
+Settled by FINAL-SET tech-066 (confirmed by open register 2, pt2-039): a team that still cannot reach consensus after the matter is returned to it sends the matter to The Board with each member's position; the status quo stands meanwhile and there is no second escalation.
 
 ## Rules it depends on
 
