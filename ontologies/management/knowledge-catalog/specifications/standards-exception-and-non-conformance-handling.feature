@@ -7,9 +7,10 @@
 #          Team to Standards, advice), ontologies/management/knowledge-graph/graph.yaml (description, relates_to edges),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
-# Not covered, because undecided: conditions, end dates and review of exceptions; requests from teams other
-# than Product Teams.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
+# Not covered, because undecided: the maximum length of an exception and the review interval (policy content);
+# requests from teams other than Product Teams.
 # See Open questions in capabilities/standards-exception-and-non-conformance-handling.md.
 Feature: Standards exception and non-conformance handling
 
@@ -61,6 +62,21 @@ Feature: Standards exception and non-conformance handling
     When the decision is recorded
     Then it is recorded in Standards with its reasons, as the exceptions register
     And Enterprise risk's register holds only the risk entry the exception creates
+
+  Scenario: A granted exception records its conditions, an end date and a review at lapse
+    Given Standards grants a team's request for an exception after the Technical Team's advice
+    When the decision is recorded
+    Then it records the exception's conditions, or "none beyond the stated scope"
+    And it records an end date
+    And it records a review at lapse
+    And no exception is open-ended
+
+  Scenario: At lapse an exception ends unless renewed
+    Given a granted exception reaches its end date
+    When the review at lapse is recorded
+    Then the exception ends, unless it is renewed or the review turns it into a change to the standard
+    And Enterprise risk's risk entry for the exception is closed or reassessed with it
+    And the team is told the outcome
 
   Scenario: A legal obligation cannot be excepted
     Given a team cannot meet a legal obligation that an approved standard carries

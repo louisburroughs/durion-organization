@@ -30,6 +30,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Support request handling: capability contract
@@ -43,13 +46,13 @@ Promises a customer that its support request is triaged and answered, or guided 
 | The support request | A customer's question or problem, and who raised it for the customer | External party: customers, through a support channel (context map, section 3, "support requests", two-way, through an anti-corruption layer) | yes (the customer contact; the request may describe a person); held in Customer support | always |
 | A support case raised for the customer | A case Customer success & accounts opens for the customer with its agreement, marked as raised by Customer success & accounts | Customer success & accounts, Customer success partner (same domain; steward survey, Customer Experience 4) | yes (the customer contact) | when Customer success & accounts raises one |
 | The agreed support service design | The AI answering limits and what makes a case escalated, disputed or sensitive, designed against the service levels promised to each customer | Support service design (same subdomain; Customer Experience 6) | no | always, to let AI answer; until one is agreed, a person handles every request |
-| The service levels promised to the customer | What the customer's contract promises | Sales & customer contracts (contract register). The context-map row "service levels promised (read)" is to be drawn (open register, pt-092; the agreement of `pt-go-to-market` is not recorded) (Customer Experience 6) | Open: yes where the customer is a person | for the design; Open for single requests |
+| The service levels promised to the customer | What the customer's contract promises | Sales & customer contracts (contract register), read on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (Customer Experience 6; open register pt-092; open register 2, pt2-023) | Open: yes where the customer is a person | for the design; Open for single requests |
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers contract](catalog-stewardship-change-control-to-customer-support-grounded-answers.md)) | no | always, to answer |
 | Reusable answers and help content | Answers and help content for common requests | Education content author (graph, contributing role) | no | when there are any |
 | The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
 | The correction notice | That a catalog entry was corrected, and which answers given from it were wrong | Catalog stewardship & change control, on the row "grounded answers" (steward survey, Product Ontology 13) | no | to tell customers given a wrong answer |
 
-Not an input: the breach notification decision and any notice for customers. They sit in Privacy & data protection (Business Support) and travel on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7); they do not reach Customer support for delivery.
+Not an input: the breach notification decision and any notice for customers. They sit in Privacy & data protection (Business Support) and travel on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7); they do not reach Customer support for delivery. The copy of the approved notice posted to a customer's open support channel is part of Customer breach notice delivery, so that customers' replies reach this capability (open register 2, pt2-019); the replies are support requests.
 
 ## Outputs
 
@@ -116,7 +119,9 @@ Edges to capabilities of `bss:journey/personal-data-breach-notification` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Breach notification (`bss:capability/breach-notification`) | precedes | Support request handling | Stage 2 (assessment of notification duties) comes before stage 3 (notification of customers whose data it is). Mere order. By the steward survey (Data Management & Security 7) customers are told through Customer success & accounts, not Customer support; this edge and the journey's use of Support request handling at stage 3 are to be reviewed once the Customer success & accounts capability that tells customers is named |
+| Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`) | triggers | Support request handling | Customers' replies to the approved notice (open register, pt-056) |
+
+The older edge Breach notification (`bss:capability/breach-notification`) `precedes` Support request handling (basis "stage 2 before stage 3") is retired: customers are told through Customer success & accounts, and Customer breach notice delivery `requires` Breach notification instead (open register 2, pt2-001).
 
 Not reported: an edge with Contract obligation advice (`bss:capability/contract-obligation-advice`), also at stage 3; who notifies under the customer's contract no longer concerns Customer support. No edge with Emergency communications coordination (`mgmt:capability/emergency-communications-coordination`) in this journey: Support request handling is not used at stage 4 here.
 
@@ -130,7 +135,7 @@ Not reported: an edge with Contract obligation advice (`bss:capability/contract-
 
 ## Open questions
 
-1. Settled (steward survey, Data Management & Security 7; open register, pt-056): customers are told of a breach through Customer success & accounts, by `pt:capability/customer-breach-notice-delivery`, which delivers the approved notice only through the Customer success partner and Customer support and `triggers` this capability for customers' replies. The graph's use of this capability at stage 3 of the breach journey is to be moved to the new capability.
+1. Settled (steward survey, Data Management & Security 7; open register, pt-056): customers are told of a breach through Customer success & accounts, by `pt:capability/customer-breach-notice-delivery`, which delivers the approved notice only through the Customer success partner and Customer support and `triggers` this capability for customers' replies; the older edge from Breach notification to this capability is retired (open register 2, pt2-001). Stage 3 of the breach journey now uses the new capability in the Business Support graph.
 2. Settled (Data Management & Security 7): a new row carries the decision from Privacy & data protection to Customer success & accounts; it does not reach Customer support.
 3. Partly settled (Data Management & Security 7): notices are approved in Privacy & data protection, and in a declared emergency Brand & corporate communications approves only public messages. Who tells the individuals when Durion serves a business customer is still open, and no longer a question for Customer support.
 4. Settled as to where (steward survey, Customer Experience 6): the agreed support service design sets the AI limits and what makes a case escalated, disputed or sensitive; until it is agreed, a person handles every request. The limits a team agrees are not recorded.

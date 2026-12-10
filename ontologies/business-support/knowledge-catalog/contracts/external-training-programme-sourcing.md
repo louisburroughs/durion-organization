@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/external-training-programme-sourcing
 graph_nodes: [bss:capability/external-training-programme-sourcing]
-sources: [bss:catalog/capability/external-training-programme-sourcing, bss:catalog/specification/external-training-programme-sourcing, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7; 8; 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031)]
+sources: [bss:catalog/capability/external-training-programme-sourcing, bss:catalog/specification/external-training-programme-sourcing, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7; 8; 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040)]
 ---
 
 # External training programme sourcing: capability contract
@@ -105,7 +105,7 @@ Outside this journey: the capability requires `mgmt:capability/role-and-pay-fram
 1. *Decided 7 December 2026 (People Enablement 7):* two capabilities; gap identification moves to the materials feedback and upkeep work. The new capability now has its node, entry, specification, contract and tool design (open register bss-031).
 2. *Decided (People Enablement 9):* the people-practice trainer decides adoption (guarantee 8).
 3. *Decided (People Enablement 9):* the people-practice trainer buys from the Business Support Team's agreed budget; the outside-buying limits still have no values.
-4. What a training gap is belongs to the materials feedback capability (entry, open question 4); `bss.undecided.training-gap-not-defined` is now raised by that capability's contract, not this one.
+4. What a training gap is belongs to the materials feedback capability (entry, open question 4). *Decided 10 December 2026 (open register bss2-040):* it is defined in the Business Support glossary, and `bss.undecided.training-gap-not-defined` is retired; no contract raises it.
 5. Sourcing advice and the quote comparison reach this subdomain on no context-map row (entry, open question 5).
 6. Whether the provider's check and the contract are conditions of adaptation (entry, open question 6). Precondition 4 says only that the programme has been obtained.
 7. What the provider permits Durion to change (entry, open question 7). United States federal law first, then Canada; no source in the RAG.

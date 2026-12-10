@@ -85,7 +85,7 @@ What follows in Governance (who signs, a return with reasons, a withdrawn counte
 
 ## Related capabilities
 
-Only edges to capabilities of `bss:journey/contract-request-to-signature`.
+Edges to capabilities of `bss:journey/contract-request-to-signature`, and the Product Team's two callers of the one check.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -96,9 +96,11 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | `bss:capability/signature-routing` | precedes | `pt:capability/team-vendor-management` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/shared-vendor-contract-ownership` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/corporate-records-keeping` | As above |
-| `bss:capability/delegated-contract-signing` | requires | `bss:capability/signature-routing` | A contract is signed within the limit only on the result of the check (bss-013). Edge not yet in the graph |
+| `bss:capability/delegated-contract-signing` | requires | `bss:capability/signature-routing` | A contract is signed within the limit only on the result of the check (bss-013) |
+| `pt:capability/contract-signature-routing` | requires | `bss:capability/signature-routing` | The Product Team's routing calls the one check and has none of its own (Legal 1; conflict 10) |
+| `pt:capability/outside-service-contracting` | requires | `bss:capability/signature-routing` | As above, for a team's vendor contract (conflict 10) |
 
-After Legal 1 and conflict 10, edges follow that the graph does not yet hold (listed in `apply/bss-legal.md`): `pt:capability/contract-signature-routing` and `pt:capability/outside-service-contracting` each `require` this capability (they call the one check and have none of their own). After bss-013, the requirement on `mgmt:capability/signing-authority-register` (the signer within the limit must be on Governance's list) moves to `bss:capability/delegated-contract-signing`, which `requires` both this capability and the register; this capability keeps no edge to the register. Listed in `apply/bss-legal.md` (open register).
+After bss-013, the requirement on `mgmt:capability/signing-authority-register` (the signer within the limit must be on Governance's list) sits with `bss:capability/delegated-contract-signing`, which `requires` both this capability and the register; this capability keeps no edge to the register. The older `pt:capability/contract-signature-routing` `parallel_with` this capability (stage 6, "which does what for a customer contract is open") is superseded by the `requires` edge of conflict 10 and is removed from the Product Team graph (open register 2, pt2-007, 10 December 2026; listed in `open-register-2/apply/bss-legal.md`).
 
 ## Links
 

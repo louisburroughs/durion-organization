@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor dependency advice: capability contract
@@ -34,7 +36,7 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for advice | That a Product Team asks for advice on a vendor dependency (entry, "Starts when") | Purchasing & outside services (Product Team). The only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 4) | no | always |
+| Request for advice | That a Product Team asks for advice on a vendor dependency (entry, "Starts when") | Purchasing & outside services (Product Team). Both rows to a Product Team ("sourcing and vendor advice", and "Vendor management advice" for supplier-risk guidance and the checklist) are one-way, out to the team (Open question 4) | no | always |
 | The vendor dependency | Which team vendor it is and what of the product depends on it, as the team states it (specification, Background) | Purchasing & outside services (Product Team); the Team purchasing coordinator | no. Whether a vendor can be one person is not recorded (Open question 11) | always |
 | What brings the request | Whether the team is preparing, or the vendor has failed, announced the end of a service or model, or is not being renewed (journey trigger) | Purchasing & outside services (Product Team) | no | Open (Open question 3) |
 | Whether the vendor is one every product depends on | That the vendor's contract and relationship are held in the Management Team's Procurement | Open: no context-map row joins Vendor management advice and Procurement (Open question 5) | no | always, before advice is prepared |
@@ -121,7 +123,7 @@ Edges within `pt:journey/team-vendor-exit` only.
 - Specification: [`../specifications/vendor-dependency-advice.feature`](../specifications/vendor-dependency-advice.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md)
 - Decisions: Business Support domain map, scope decisions "Procurement" and "Funding"; Decisions from review, "Who buys, and who advises?"; Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
-- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Vendor advice" line is Open). No context-map row joins Vendor management advice and Procurement (Management Team) or Contract support, so no cross-domain contract is written for those hand-overs.
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Vendor advice" line is Open); [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md), over the row "Vendor management advice", for supplier-risk guidance and the checklist (guarantee 9; bss-022, bss2-051). No context-map row joins Vendor management advice and Procurement (Management Team) or Contract support, so no cross-domain contract is written for those hand-overs.
 
 ## Open questions
 
@@ -130,7 +132,7 @@ Questions 1, 3 and 5 are for the steward (the answer would change a stage, an ow
 1. Whether the capability exists: it is a proposal, not in the domain map's wording for the subdomain (entry, open question 1).
 2. Settled: advice only (guarantee 8; Finance 15).
 3. Settled in part: Renewal and exit advice advises on the way out from a vendor already failing (guarantee 8; Finance 15). Whether this capability then leaves stage 2 of `pt:journey/team-vendor-exit` and stage 4 of `bss:journey/vendor-failure-advice` is a graph change not made here (entry, open question 3).
-4. No context-map row runs from Vendor management advice to a Product Team (entry, open question 4).
+4. Settled in part (open register bss-022; second open register bss2-051): the row "Vendor management advice" carries supplier-risk guidance and the checklist out to the team, under [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md). The rest of the advice still travels on "sourcing and vendor advice", which names Sourcing & purchasing advice, and the team's request travels against a one-way row (entry, open question 4).
 5. How it is known that a vendor is one every product depends on, with no row to Procurement (Management Team) (entry, open question 5). Would decide whether precondition 3 can be met and whether stage 2 needs a Management capability before it.
 6. What "cannot run without" means and who determines it (entry, open question 7).
 7. What the advice is prepared from, and how the team's vendor record, dependency list and exit plan reach Vendor management advice (entry, open question 8).

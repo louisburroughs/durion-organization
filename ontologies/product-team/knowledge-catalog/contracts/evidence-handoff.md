@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-057)
 ---
 
 # Evidence handoff: capability contract
@@ -68,7 +69,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 | An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
 | The handoff is asked to approve the meaning the evidence supports | `pt.not-permitted.evidence-handoff-approves-no-meaning` | Nothing is approved (guarantee 3) | Take the meaning to Meaning approval |
 | The provenance of practitioner evidence would name a practitioner | `pt.not-permitted.practitioner-named-in-provenance` | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
-| Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 8) | The package is unchanged (guarantee 8) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
+| Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 8; id kept unchanged, decided 10 December 2026, open register 2, pt2-057) | The package is unchanged (guarantee 8) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
 
 ## Rules enforced
 

@@ -51,7 +51,7 @@ operations:
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
         required: open
-        note: "Open: no context-map row carries them here (contract open question 4)."
+        note: "Read only: the check is run in Ontology consistency checking and Ontology coverage measurement where a catalog exists; this capability runs none (open register 2, tech2-041). Open: no context-map row carries the result here (contract open question 4)."
     outputs:
       - fact: "A drafted pattern, awaiting approval"
         to: "tech:role/portability-method-steward"
@@ -100,7 +100,7 @@ operations:
         from: "tech:subdomain/generalization-validation"
         personal_data: false
         required: conditional
-        note: "For the pattern to be offered for the pattern catalog (Experimentation & Innovation 10)."
+        note: "For the pattern to be offered for the pattern catalog (Experimentation & Innovation 10). Generalized in tech:capability/innovation-generalization (open register 2, tech2-042)."
       - fact: "Use in a product"
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
@@ -128,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the pattern is made available to Reference architectures & patterns as it stands."
     open: true
-    open_note: "Experimentation & Innovation 10 decides the gate: offered for the pattern catalog only once generalized beyond one team and used in a product, marked 'ontology check missing' until the measure is in use. Use in a product is shown by the adopting team's record in the innovation adoption register (open register, tech-054); the error code for a pattern not yet generalized or used is to be defined (survey knock-on notes)."
+    open_note: "Experimentation & Innovation 10 decides the gate: offered for the pattern catalog only once generalized beyond one team and used in a product, marked 'ontology check missing' until the measure is in use. Use in a product is shown by the adopting team's record in the innovation adoption register (open register, tech-054); the pattern is generalized in Innovation generalization (open register 2, tech2-042). The route of the ontology check results stays open (contract open question 4)."
 
   - id: "tech:operation/portability-pattern-capture/decline-portability-pattern"
     purpose: "Decline a drafted pattern, so that it never becomes a pattern."

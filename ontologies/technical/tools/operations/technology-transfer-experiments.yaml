@@ -128,8 +128,8 @@ operations:
       approver_role: "tech:role/portability-method-steward"
       moment: before_effect
       what_is_approved: "The steward's judgement of the trial, as recorded with the method it tried."
-    open: true
-    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer; open register, tech-053: a trial on a sample application is marked 'ontology check missing'). Open: who runs the check in a Technical Team trial (contract open question 1)."
+    open: false
+    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer; open register, tech-053: a trial on a sample application is marked 'ontology check missing'). Where a catalog exists, the check is run by Ontology consistency checking and Ontology coverage measurement, and this operation only reads the result (open register 2, tech2-041); which role runs it is a role question."
 
   - id: "tech:operation/technology-transfer-experiments/decline-trial-result"
     purpose: "Decline a trial result as not a reliable account of the trial, so that nothing is recorded as judged."

@@ -91,10 +91,11 @@ operations:
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: always
-      - fact: "The approval or the decline of the change"
+      - fact: "The decline of the change"
         from: "tech:role/component-maintainer"
         personal_data: false
         required: always
+        note: "A decline only: this capability gives no approval of its own; the one approval is the release approval in Component maintenance and release (tech-048; open register 2, tech2-029)."
     outputs:
       - fact: "That a change is in no release"
         to: "tech:subdomain/reusable-frameworks-components"
@@ -114,7 +115,7 @@ operations:
       required: true
       approver_role: "tech:role/component-maintainer"
       moment: before_effect
-      what_is_approved: "That the drafted change does not stand."
+      what_is_approved: "That the drafted change does not stand. This is the Component maintainer's confirmation of a decline only, not an approval of a change: the integration has no approval of its own (tech-048; tech2-029)."
     open: false
     open_note: ""
 
@@ -133,10 +134,11 @@ operations:
         personal_data: false
         required: always
         note: "Approved changes only."
-      - fact: "The approval or the decline of the change"
+      - fact: "The release approval"
         from: "tech:role/component-maintainer"
         personal_data: false
         required: always
+        note: "Given in Component maintenance and release (approve-component-release), the one approval of the integration (tech-048; open register 2, tech2-029)."
     outputs:
       - fact: "A release of the standard billing integration"
         to: "pt:subdomain/product-engineering"

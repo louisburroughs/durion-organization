@@ -64,7 +64,53 @@ operations:
       moment: after_effect
       what_is_approved: "A sample of entries, reviewed after they were recorded."
     open: true
-    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (open register bss-078, 9 December 2026, source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): the Data steward approves a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (contract guarantee 8); routine additions and refreshes stay unattended with a sample reviewed after the effect. The validator allows only unattended commands with review after effect in an AI-autonomous capability, so the approval before the effect for those kinds of change is stated in the contract and specification and not shown as an operation here (listed for the Technical Team's tool-design proposal)."
+    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (open register bss-078, 9 December 2026): the Data steward approves a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (contract guarantee 8); routine additions and refreshes stay unattended with a sample reviewed after the effect. Decided (open register-2 bss2-011, 10 December 2026, source ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md): for those kinds of change only, this command records the change after approve-catalog-change has approved it, the capability's ai-led-human-approved secondary mode (same pattern as mgmt-082 (b))."
+
+  - id: "bss:operation/data-catalog-maintenance/approve-catalog-change"
+    mode: ai-led-human-approved
+    purpose: "Approve, before it takes effect, a catalog change that settles a disagreement between two records or changes an asset's owner, classification or meaning."
+    kind: command
+    when_to_use: >-
+      Use it before record-catalog-entry records a change that settles a disagreement between
+      the catalog and another record, or that changes an asset's owner, classification or
+      meaning. This is the AI-led and human-approved secondary mode of the capability
+      (open register bss-078 and bss2-011; same pattern as mgmt-082 (b)).
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for a routine addition or refresh of an entry,
+      which stands unattended and is sampled afterwards (list-entries-for-review). It changes
+      no product ontology and grants no access.
+    inputs:
+      - fact: "The catalog entry"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "The change proposed"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "A change that settles a disagreement between two records, or changes an asset's owner, classification or meaning (contract guarantee 8)."
+    outputs:
+      - fact: "The approval of the catalog change"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [7, 8]
+    errors:
+      - "bss.not-ready.data-catalog-change-not-approved"
+      - "bss.not-found.data-asset-not-in-catalog"
+    permission: "bss:permission/data-catalog-maintenance/approve-catalog-change"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "That this change, which settles a disagreement between two records or changes an asset's owner, classification or meaning, is recorded in the catalog."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/data-catalog-maintenance/record-personal-data-marking"
     purpose: "Mark a catalog entry as describing an asset that holds personal data, so that it is part of the data inventory."
@@ -177,6 +223,6 @@ events: []
 
 open_questions:
   - "No event is defined: the data inventory passes inside the domain, and no cross-domain contract exists for the two-way row with the Technical Team's Shared semantic model registry (contract open question 5)."
-  - "The secondary mode is deterministic; the template cannot express a call with nobody calling it, so recording is written as unattended."
+  - "The secondary modes are deterministic and, for approve-catalog-change only, ai-led-human-approved (open register-2 bss2-011); the template cannot express a call with nobody calling it, so recording is written as unattended. The graph's mode_secondary needs ai-led-human-approved added (listed for the Business Support steward)."
   - "The Privacy officer's marking is written as a command an agent may make unattended with the Privacy officer's review afterwards, to fit the mode; whether the Privacy officer marks every entry personally is not decided."
   - "Who may read which entry is open (contract open question 6); only this journey's roles are listed as callers."

@@ -142,10 +142,17 @@ operations:
       - fact: "Screening guides"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: false
+      - fact: "Release version and 'under revision' mark"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Release version and 'under revision' mark"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 6]
     errors:
       - "bss.not-ready.frameworks-not-published"
+      - "bss.not-ready.materials-release-under-revision"
     permission: "bss:permission/hiring-and-interviewing-training/read-current-materials"
     callers:
       roles:
@@ -155,7 +162,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: ""
+    open_note: "bss.not-ready.materials-release-under-revision is a notice, not a refusal: on every read of a release marked 'under revision' the read succeeds and returns the release with its mark (open register bss2-047)."
 
   - id: "bss:operation/hiring-and-interviewing-training/record-training-delivered"
     purpose: "Record that a team that asked for hiring and interviewing training has been trained."

@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 ---
 
 # Practitioner interviews and observation: capability contract
@@ -38,7 +39,8 @@ Promises the team, Catalog stewardship & change control and the practitioners wh
 | The research methods and interview-agent tooling | How to interview and observe practitioners, and the tooling for agent-led interviews, each in a piloted version (Product Ontology 6) | Practitioner research methods and Domain agent methods (Technical Team), rows "practitioner research methods" and "domain agent methods". Adopted by demonstrated value; not a condition | no | when the team adopts them |
 | The practitioners' accounts and observed work | What practitioners say about their work and what they are observed doing | External party: domain practitioners (context map, "interviews, observation", two-way), through an anti-corruption layer | yes | always |
 | The practitioner's consent record | That a practitioner's consent to take part and to be recorded has been recorded | Research privacy safeguards (same subdomain; Product Ontology 5). Open: in what form consent is obtained (open question 1) | yes | always, before a practitioner is recorded |
-| Recruitment of practitioners | Who is invited to take part, and any incentive offered | This capability (Product Ontology 5). Open: the rules for any incentive (open question 2) | yes | always |
+| Recruitment of practitioners | Who is invited to take part, and any incentive offered | This capability (Product Ontology 5), also in a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). Open: the rules for any incentive (open question 2) | yes | always |
+| The withdrawal record | That a practitioner has withdrawn; nothing more is recorded from them | Research privacy safeguards (same subdomain; open register 2, tech2-049) | yes | when a practitioner withdraws |
 
 ## Outputs
 
@@ -67,6 +69,7 @@ Promises the team, Catalog stewardship & change control and the practitioners wh
 7. Recruitment, and any incentive, is part of this capability and comes after the safeguards are recorded (scenario "Practitioners are recruited here, after the safeguards and with consent recorded"; Product Ontology 5).
 8. No AI-run session is held without a person from the team present (scenario "An AI-run session always has a person present"; Product Ontology 6).
 9. Only a piloted method version is used; a round finishes on the version it chose unless the safeguards change, and the team is told of a new version either way (scenarios "Only a piloted method version is used", "A round finishes on the method version it chose" and "A change of safeguards moves the round to a new version"; Product Ontology 6).
+10. In a pilot of a Technical Team research method that the team hosts, the team recruits its practitioners here, after the safeguards and consent are recorded in Research privacy safeguards; Practitioner research methods recruits nobody. Once a practitioner's withdrawal is recorded in Research privacy safeguards, no further session is recorded with them (scenario "Nothing more is recorded from a practitioner who has withdrawn"; open register 2, tech2-049). A pilot with too few practitioners, or one weakened by a withdrawal, is recorded as "pilot incomplete" by `tech:capability/research-method-piloting`, not here.
 
 ## Error behaviour
 
@@ -81,7 +84,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | An incentive is to be offered and no rule for incentives is recorded | `pt.undecided.practitioner-recruitment` | Recruitment goes ahead without an incentive on an assumed rule | Stop and raise the open question (open question 2) |
 | An AI-run session is to be held with no person from the team present | `pt.not-permitted.ai-session-without-person` | The session is not held (guarantee 8) | Have a person join the session |
 | A method version that has not been piloted is to be used | `pt.not-ready.research-method-version-not-piloted` | It is not used (guarantee 9) | Use a piloted version |
-| Too few practitioners take part, or one withdraws | `pt.undecided.practitioner-participation-shortfall-or-withdrawal` (*new*) | What has been gathered stays a research record; nothing more is assumed | Stop and raise the open question (open question 4) |
+| A session is to be recorded with a practitioner whose withdrawal has been recorded | `pt.not-permitted.practitioner-withdrawn` (*new*) | Nothing more is recorded from the practitioner (guarantee 10) | Stop; records already made are handled under Business Support's privacy policy |
+| Too few practitioners take part in a round that is not a pilot | `pt.undecided.practitioner-participation-shortfall-or-withdrawal` (id kept; now covers only the shortfall outside a pilot, open register 2, tech2-049) | What has been gathered stays a research record; nothing more is assumed | Stop and raise the open question (open question 4) |
 | A finding or interpretation is to be used as a rule of the product | `pt.not-permitted.research-finding-is-not-a-rule` (*new*) | Nothing is treated as a rule (guarantees 1 and 3) | Take it to the catalog through Evidence handoff and Meaning approval |
 | Findings are to be passed on with a practitioner's personal details | `pt.not-permitted.practitioner-details-in-findings` (*new*) | The details stay in the research records (guarantee 5) | Remove them and pass the findings on |
 | Research records asked for are not held | `pt.not-found.research-records-not-found` | Nothing is returned | Check which records are meant |
@@ -116,7 +120,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 1. Where consent is recorded is decided (Research privacy safeguards; precondition 3; Product Ontology 5). In what form it is obtained is still open (guide 4, *Proposed*).
 2. Recruitment and any incentive sit here (Product Ontology 5; guarantee 7). The rules for an incentive are not recorded; no tool operation recruits yet.
 3. Which US states' (and whether Canadian federal or provincial) law applies to interviewing, observing and recording practitioners; the RAG holds no source.
-4. What follows when too few practitioners take part, or one withdraws or asks about their data.
+4. *Partly decided 10 December 2026 (open register 2, tech2-049):* a withdrawal is recorded in Research privacy safeguards and nothing more is recorded (guarantee 10); in a hosted pilot, a shortfall or withdrawal is "pilot incomplete" in the Technical Team's Research method piloting. Still open: a shortfall in a round that is not a pilot, what happens to records already made (Business Support's privacy policy, policy content), and a practitioner who asks about their data.
 5. *Decided* (Product Ontology 4): a pseudonymous research record (guarantee 6).
 6. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy (`pt:catalog/contract/research-privacy-safeguards`, guarantee 9).
 7. What the anti-corruption layer with domain practitioners translates (context map rule; nothing describes it).

@@ -10,7 +10,8 @@
 #        tech:catalog/contract/practitioner-research-safeguards (guarantee 2)
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
 # decisions: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
-# Not covered, because undecided: which Product Team capability records a team's decision on a pilot invitation; how practitioners are found and what follows if too few take part or one withdraws; how the
+# decisions: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-048, tech2-049)
+# Not covered, because undecided: what happens to records already made when a practitioner withdraws, and incentive rules (policy content); how the
 # pilot result reaches Adoption documentation; whether a data protection impact check is required.
 # See Open questions in capabilities/research-method-piloting.md.
 Feature: Research method piloting
@@ -63,6 +64,27 @@ Feature: Research method piloting
     Then the invitation carries the method description, the success criteria and what is kept as de-identified findings
     And a Product Team accepts or declines by its own consensus, recorded as its own decision
     And no gate applies and no team is obliged to host the pilot
+
+  Scenario: The hosting team's decision on a pilot invitation is read from its decision record
+    Given a Product Team has reached its decision on a pilot invitation by its own consensus
+    And the decision is recorded in the team's decision record
+    When Research method piloting checks whether the team will host the pilot
+    Then it reads the accept or decline from the team's decision record
+    And it asks the team for nothing more
+
+  Scenario: The hosting Product Team finds its practitioners and handles a withdrawal
+    Given a Product Team has accepted to host a pilot
+    When practitioners are needed for the pilot
+    Then the hosting Product Team recruits them in its own research after the safeguards and consent are recorded
+    And Practitioner research methods recruits nobody
+    And a practitioner's withdrawal is recorded in the team's research, and nothing more is recorded from that practitioner
+
+  Scenario: A pilot with too few practitioners or weakened by a withdrawal is recorded as incomplete
+    Given a pilot has too few practitioners, or a practitioner has withdrawn
+    When the Practitioner research methodologist records the pilot
+    Then the pilot is recorded as "pilot incomplete", a finding against its success criteria
+    And it is never recorded as a result about the method
+    And only de-identified findings already made are kept
 
   Scenario: A pilot does not start without success criteria written first
     Given a new interview or observation method is ready to pilot

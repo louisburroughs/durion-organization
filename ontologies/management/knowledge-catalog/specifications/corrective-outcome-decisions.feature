@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 2;
 #          mgmt:journey/wage-complaint stages 4 and 5; mgmt:journey/conduct-complaint stage 5;
 #          mgmt:journey/termination stage 1),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: which role, other than the investigator, decides the outcome of a
 # complaint that is not about a Management Team member; which outcomes exist and on what grounds; what a correction of pay holds and by when it is
@@ -53,3 +54,13 @@ Feature: Corrective outcome decisions
     Given a complaint about a C-level executive has been investigated by an external investigator managed by the board
     When the outcome is decided
     Then the board decides the outcome
+
+  # open register-2 mgmt2-033 (with mgmt2-022 and mgmt2-032)
+  Scenario: Findings of an outside fraud investigation are acted on without re-investigating
+    Given an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed
+    And Compliance has passed the findings that concern an employee to Employment & separation
+    When the conduct outcome is decided
+    Then Employment & separation decides an outcome short of termination on those findings, or refers the case to the Management Team's reserved termination decision
+    And Human Resources does not re-investigate the same facts
+    And Human Resources does not instruct or join the outside investigator
+    And the outside investigator decides nothing about employment

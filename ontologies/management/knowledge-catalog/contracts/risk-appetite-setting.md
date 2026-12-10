@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-009)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
 ---
 
 # Risk appetite setting: capability contract
@@ -35,7 +38,7 @@ Promises the board that the risk appetite it is asked to approve is a draft that
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted risk appetite, for approval | A draft, never the appetite | Board reporting (Governance), for the board | no |
-| The risk appetite in force | The appetite the board approved | Delegated limit setting; Enterprise risk (applied in assessment and in Risk appetite reporting) | no |
+| The risk appetite in force | The appetite the board approved, and each revision | Delegated limit setting (same domain); Enterprise risk, on the context-map row Governance to Enterprise risk (open register 2, mgmt2-037), applied in assessment (stage 4 of `mgmt:journey/enterprise-risk-reporting-cycle` reads it) and in Risk appetite reporting; Enterprise risk does not originate it | no |
 
 ## Preconditions
 
@@ -47,8 +50,9 @@ Promises the board that the risk appetite it is asked to approve is a draft that
 1. A risk appetite in force is one the board approved ("Only the board's approval makes a risk appetite the one in force").
 2. A draft is never given as the appetite (same scenario).
 3. Enterprise risk applies the appetite and does not originate it ("Enterprise risk does not originate the risk appetite").
-4. A risk that cannot be brought within the appetite leads to a new draft; the appetite in force stands until the board approves it ("A risk that cannot be brought within the appetite leads to a new draft").
+4. A risk that cannot be brought within the appetite leads to a new draft; the appetite in force stands until the board approves it ("A risk that cannot be brought within the appetite leads to a new draft"). The risk reaches Governance on row 42 as Enterprise risk's report, and the new draft is made at stage 2 of `mgmt:journey/delegated-limit-setting` or as a separate act of this capability, never inside Enterprise risk's assessment (open register 2, mgmt2-038).
 5. No delegated limit is drafted before the appetite is approved ("Delegated limits wait for the approved appetite").
+6. The approved appetite and each revision reach Enterprise risk from Governance ("The approved appetite and each revision reach Enterprise risk"; mgmt2-037).
 
 ## Error behaviour
 
@@ -71,6 +75,8 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the two bel
 | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | requires | Risk appetite setting | Precondition 3 of that contract |
 | Risk appetite reporting (`mgmt:capability/risk-appetite-reporting`) | requires | Risk appetite setting | It reports against the appetite set here and only reports (mgmt-066) |
 | Risk appetite setting | relates_to | Board reporting (`mgmt:capability/board-reporting`) | The draft goes to the board and its approval comes back through it |
+
+The capability also `relates_to` the subdomain Enterprise risk (`mgmt:subdomain/enterprise-risk`), which "gives the input the appetite is drafted from, and applies the approved appetite; does not originate it" (open register 2, mgmt2-009).
 
 ## Links
 

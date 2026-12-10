@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/people-practice-materials-feedback]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)]
 ---
 
 # People-practice materials feedback
@@ -28,7 +28,7 @@ Candidates from the graph; none is agreed.
 
 ## Starts when
 
-Teams (through Membership & hiring) or screeners (through Candidate screening support) give feedback on the people-practice materials, or the scheduled review of the materials falls due (`bss:journey/people-practice-materials-upkeep`, stage 1). It also starts `bss:journey/external-training-programme-adoption` at stage 1, when a training gap is found.
+Teams (through Membership & hiring; the Technical Team through Mentoring & skill growth, as an aggregated report from `tech:capability/learning-effectiveness-review`, open register bss2-042) or screeners (through Candidate screening support) give feedback on the people-practice materials, or the scheduled review of the materials falls due (`bss:journey/people-practice-materials-upkeep`, stage 1). It also starts `bss:journey/external-training-programme-adoption` at stage 1, when a training gap is found.
 
 ## Ends when
 
@@ -36,10 +36,10 @@ The feedback is held and grouped, and any training gap it shows is stated for th
 
 ## Exceptions
 
-- **The Technical Team collects its own members' feedback.** Business Support adds no capability for it; the Technical Team widens `tech:capability/learning-effectiveness-review` to collect it, used at stage 2 of `tech:journey/talent-practice-review` (open register bss-038; `tech-talent-development` holds that side).
+- **The Technical Team collects its own members' feedback.** Business Support adds no capability for it; the Technical Team widens `tech:capability/learning-effectiveness-review` to collect it, used at stage 2 of `tech:journey/talent-practice-review` (open register bss-038; `tech-talent-development` holds that side). Only feedback on Business Support's people-practice materials and training crosses to this capability, aggregated, with no member names and no assessment, development-plan or coaching content, on one cross-domain contract and one context-map row from Mentoring & skill growth (open register bss2-042); feedback on a member's own development stays in the Technical Team.
 - **Feedback on the materials, not on people.** It holds nothing about an individual member or how a team's interview or onboarding went. Feedback names no person.
 - **No separate hiring-procedure feedback here.** In stage 1 of `mgmt:journey/hiring-procedure-maintenance`, the use of Recruiting partner performance review for "team feedback" is replaced by a use of this capability (open register bss-038).
-- A gap is stated as the people-practice trainer judged it; what counts as a training gap is not defined by any source (open question 1).
+- **What a training gap is** (decided 10 December 2026, open register bss2-040): "A need for people-practice training, shown by feedback from teams (among them the Technical Team's aggregated report from `tech:capability/learning-effectiveness-review`) or screeners on the materials, that the current in-house people-practice materials do not cover; it is stated by the people-practice trainer and names no member." It is never measured against a member's assessed need.
 
 ## Rules it depends on
 
@@ -61,7 +61,7 @@ No rule entry of People Enablement's own. It leans on [`../policies/screening-is
 
 ## Open questions
 
-1. What a training gap is, and how often the feedback is grouped and reviewed, are not defined (`bss.undecided.training-gap-not-defined` stays for this contract).
+1. *Decided 10 December 2026 (open register bss2-040):* what a training gap is (Exceptions); `bss.undecided.training-gap-not-defined` is retired from the contract. How often the feedback is grouped and reviewed is policy content and stays open (open register bss2-041).
 2. Whether screeners' feedback and teams' feedback are kept apart is not stated.
 3. How long feedback is kept: the retention schedule sets no period any source records.
 4. Whether the Management Team's own use of the materials gives feedback here: no context-map row carries it.

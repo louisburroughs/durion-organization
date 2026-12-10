@@ -20,11 +20,13 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-054)
 ---
 
 # Product Team innovation intake
 
-Receiving innovations that Product Teams discover locally and investigating them through experiments, and sending the origin team the outcome of generalization and validation with the credit back to Local innovation (open register, tech-079 and pt-075). It receives, investigates and reports back; it approves nothing in a Product Team, offers nothing to other teams for reuse and runs nothing in production.
+Receiving innovations that Product Teams discover locally and investigating them through experiments, and sending the origin team the outcome of generalization and validation with the credit back to Local innovation (open register, tech-079 and pt-075). It also sends the origin team an experiment's findings and carries the Innovation generalizer's meaning query to it (open register 2, tech2-044, Board choice C). It receives, investigates and reports back; it approves nothing in a Product Team, offers nothing to other teams for reuse and runs nothing in production.
 
 ## Where it sits
 
@@ -35,7 +37,7 @@ One row carries what arrives, shown in both teams' context maps:
 - Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team".
 - Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team".
 
-The coupling is recorded as "Product Teams to Experimentation & Innovation: ACL in Experimentation & Innovation. Innovations arrive in a team's own terms and are generalized before anyone else reuses them" (Technical context map, section 2). The reply to the origin team is carried by a row from Technical generalization & validation to Local innovation, drawn by the decision of open register tech-079 and pt-075; this capability is the one sender (Open questions 2).
+The coupling is recorded as "Product Teams to Experimentation & Innovation: ACL in Experimentation & Innovation. Innovations arrive in a team's own terms and are generalized before anyone else reuses them" (Technical context map, section 2). The reply to the origin team is carried by a row from Technical generalization & validation to Local innovation, drawn by the decision of open register tech-079 and pt-075; this capability is the one sender (Open questions 2). The row names three messages: the outcome and the credit, the experiment's findings, and the meaning query (open register 2, tech2-044 and pt2-054; the wording of the row is the cartographer's).
 
 Inside the team, promising results pass from this subdomain to Generalization & validation (subdomain link "promising results"), and the sandboxes for experiments come from Tools-development sandboxes (subdomain link "sandboxes for experiments").
 
@@ -63,7 +65,9 @@ A local trial is not needed before an innovation is received (steward survey dec
 
 *Proposed* boundary, drawn from the candidate journeys and not from a decision: the innovation is recorded as received, with its origin team and in that team's own terms, and is available as a candidate topic for the research agenda (`tech:journey/research-agenda-cycle`, stage 1; `tech:journey/innovation-intake-and-experiment`, stages 2 and 3).
 
-The graph description also gives this capability "investigating them through experiments". In the candidate journey the experiment itself is run in Practical experimentation (stage 5) and its findings recorded there (stage 6), ending with the innovation "either put forward for generalization or closed with what was learned". Where intake ends and Practical experimentation begins is not recorded (Open questions 1).
+The graph description also gives this capability "investigating them through experiments". In the candidate journey the experiment itself is run in Practical experimentation (stage 5) and its findings recorded there (stage 6), ending with the innovation "either put forward for generalization or closed with what was learned". At stage 6 this capability sends the experiment's findings to the origin team on the existing row to Local innovation (open register 2, tech2-044). Where intake ends and Practical experimentation begins is not recorded (Open questions 1).
+
+Two further hand-overs end with this capability, both on the same row to Local innovation: the outcome of generalization and validation and the credit, at stage 5 of `tech:journey/innovation-generalization-and-validation` (open register tech-079, pt-075; open register 2, pt2-054); and the Innovation generalizer's query to the origin team about the meaning of its innovation, sent before a draft is approved, whose answer comes back as advice (open register 2, tech2-044).
 
 ## Exceptions
 
@@ -72,6 +76,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **Intake is not a gate.** Product Teams are customers; an interface to them is a service or a published constraint, never a routine approval gate (context-map design rules). The Technical Team demonstrates and does not police (Technical domain map, purpose). Receiving an innovation asks no approval of the Product Team and changes nothing about the team's use of its innovation in its own product.
 - **Nothing is run in production.** The Technical Team runs nothing in production; it runs only its own tools-development sandboxes (Technical domain map, purpose and scope decision "Production operations"; [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md), draft).
 - **Nothing is reused as received.** An innovation arrives in its origin team's terms and is generalized before anyone else reuses it (Technical context map, design principle 3 and section 2). Intake offers nothing to other teams; generalizing sits in Generalization & validation and packaging in Packaging & dissemination.
+- **The origin team's answer to a meaning query is advice.** The Innovation generalizer's approval of a draft does not wait for it, and "The origin team's advice does not bind it to adopt the generalized result (FINAL-SET pt-076: an offer, not an obligation)" (open register 2, tech2-044, condition of `pt-product-evolution`). Who answers for the origin team is a role question (`pt:role/innovation-liaison` is a candidate only).
 - **Intake assigns no intellectual property.** Assigning Durion's intellectual property is reserved to the Management Team ([policy](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md), draft).
 - **A local trial is optional and is the Product Team's.** A trial of a local innovation is optional; when one is run, it runs in the Product Team's own sandbox, using customer data only as Business Support's privacy rules allow, and the shared write-up carries its result when there is one (steward survey decision, Experimentation & Innovation 14; needs agreement from `pt-product-evolution`). Intake receives an untrialled innovation the same way, and runs no local trial itself.
 
@@ -100,7 +105,7 @@ No rule was written for this capability. The operating model gives the lifecycle
 
 - `pt:journey/product-retirement`, "Retiring a product", stage 8, Harvest of reusable knowledge and innovations (this run).
 - `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 5, Handoff to the Technical Team.
-- `tech:journey/innovation-intake-and-experiment`, "Investigating an innovation a Product Team discovered", stage 2, Intake of the innovation.
+- `tech:journey/innovation-intake-and-experiment`, "Investigating an innovation a Product Team discovered", stage 2, Intake of the innovation, and stage 6, where it sends the experiment's findings to the origin team (open register 2, tech2-044; graph change listed in the run notes).
 - `tech:journey/innovation-generalization-and-validation`, stage 5, "Report to the origin team": the reply and credit back (open register, tech-079 and pt-075).
 - `tech:journey/research-agenda-cycle`, "Setting the research agenda", stage 1, Collection of candidate topics.
 - `tech:journey/ontology-method-development`, stage 1, Identification of the method gap.

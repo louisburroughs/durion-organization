@@ -3,10 +3,11 @@
 # steward: TBD
 # capability: pt:capability/customer-breach-notice-delivery
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7),
 #          bss:catalog/contract/breach-notification (guarantee 2)
 # Not covered, because undecided: who tells the individuals when Durion serves a business customer; the law and
-# timing of telling customers; the channel and the record of delivery. See Open questions in
+# timing of telling customers (open register 2, pt2-020). See Open questions in
 # capabilities/customer-breach-notice-delivery.md.
 Feature: Customer breach notice delivery
 
@@ -32,6 +33,29 @@ Feature: Customer breach notice delivery
     Given the row from Privacy & data protection to Customer success & accounts is not recorded
     When delivery of a notice is asked for
     Then nothing is delivered on an unrecorded route
+
+  Scenario: The notice goes in writing to the recorded notice contact and to the open support channel
+    Given an approved breach notice for an affected customer
+    When the notice is delivered
+    Then the Customer success partner sends it in writing to the customer's notice contact recorded in the customer contract register
+    And the same text is posted to the customer's open support channel
+    And the customer's replies reach Support request handling
+
+  Scenario: The record of delivery is kept per customer
+    Given an approved breach notice has been sent to an affected customer
+    When the delivery is recorded
+    Then the record of delivery in Customer success & accounts holds the notice id and version, the contact, the channel, the time sent, and delivered or failed
+
+  Scenario: A failed delivery is retried and reported
+    Given the delivery of an approved notice to a customer's notice contact has failed
+    When the failure is recorded
+    Then the notice is sent again to the account's other recorded contact
+    And a delivery that still fails is reported to Privacy & data protection
+
+  Scenario: Notice delivered is returned for the breach record
+    Given an approved breach notice has been delivered to an affected customer
+    When the delivery is recorded
+    Then "notice delivered" for that customer is returned to Privacy & data protection for the breach record
 
   Scenario: Service credits after a breach are not decided by the delivery
     Given customers have been told of a breach

@@ -20,6 +20,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-007)
 ---
 
 # Contract signature routing
@@ -60,6 +63,9 @@ Settled by a recorded rule:
 - Routing signs nothing. Only a person signs, and above the limit only a person on the list of who may bind the company ([signing authority rule](../../../management/knowledge-catalog/policies/signing-authority-kept-in-governance.md)).
 - The check against the delegated limit for a customer contract is the one check in Business Support's Signature routing; this capability calls it and makes no check of its own (conflict 10, replacing steward survey Go-to-Market 1 on this point).
 - No contract is signed while the customer's trade-screening result is pending; a blocked result binds, and the contract is not signed (steward survey, Go-to-Market 2).
+- A contract within the limit stays within delegated authority (open register 2 bss2-026): if the listed signer cannot sign, it passes to another holder of the Contract support signing role on Governance's list; if a listed signer declines on the merits, or no listed holder can sign, it returns to the team with the reason (`bss.declined.within-limit-signature-declined`), and the team may revise it and ask again. It never goes to Governance as above the limit.
+- The signature record of a within-limit signing (who signed, when, under which entry of the signing authority register and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing`; the team receives the signed contract and the [Customer contract register](customer-contract-register.md) keeps it with the fact that it was signed and under which authority (open register 2 bss2-027).
+- The earlier `parallel_with` edge to Signature routing is removed; only the `requires` edge stands (open register 2 pt2-007; conflict 10).
 
 Not settled; each is an open question:
 

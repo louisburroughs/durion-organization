@@ -94,12 +94,27 @@ operations:
         personal_data: false
         required: conditional
         note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Open: by which link. A matter about a person is personal data, held in Governance."
+      - fact: "Notice that an outside fraud investigation is open"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "Open register 2, mgmt2-031 (contract guarantee 9): when an outside investigation of a suspected fraud implicating someone in Accounting & financial reporting opens. Not the findings. Open: no context-map row carries it."
+      - fact: "The result of a closed outside fraud investigation"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "The established loss and the control failures found, for the board; Governance acts on none of it (mgmt2-031)."
+      - fact: "The result of the later review of binding emergency decisions"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "Over row 42, after Enterprise risk's record-binding-decision-review (open register 2, mgmt2-042; contract guarantee 10)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 6, 7]
+    guarantees: [2, 6, 7, 9, 10]
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
       - "mgmt.not-permitted.matter-not-reserved-to-board"

@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
 ---
 
 # Service level definition
@@ -105,7 +106,7 @@ A service level describes what a service promises, not a person. No source has i
 2. **A service with no service agreement in force.** *(Closed for the method offer, Marketing & Analytics Enablement 14: published marked provisional until the agreement is in force.)* For other services it is not decided. Who marks the level no longer provisional, and on what notice from Shared services management, is not recorded.
 3. **How the level and the agreement are kept in step.** The Management Team's journey has a service level *proposed* in stage 2 and *agreed* in stage 4, in Service agreement management, then published in stage 5. Whether a change in this journey must go through that lifecycle first is not recorded.
 4. **What a retired or revised method does to the offer's service level** (stage 2 marks methods "keep, revise or retire"). Not recorded.
-5. **Telling teams of a change.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 7).
+5. **Telling teams of a change.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 8; the journey's stages are unchanged, bss2-054).
 6. **How Product Teams are heard** on service levels beyond satisfaction feedback (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
 7. **Whether the capacity planned in stage 3 binds the service level** set in stage 4, or only informs it. The graph names "demand evidence for the review of service levels" as a contribution; no source says it is a condition.
 8. **No cross-domain contract** realizes the Management row "Service catalog & service levels | service agreements | Two-way"; the agreements sit in Shared services management, so the contract belongs on the Management side.

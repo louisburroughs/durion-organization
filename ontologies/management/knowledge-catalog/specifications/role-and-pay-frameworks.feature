@@ -4,7 +4,8 @@
 # capability: mgmt:capability/role-and-pay-frameworks
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources hiring and pay model;
 #          Decisions from review: roles and base pay, earning more than base pay, other countries, South Carolina rates),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11, Human Resources 12)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11, Human Resources 12),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: adjustment bands for high-wage US areas, the inflation measure,
 # the pay data sources, what a team does while a requested role is decided, and whether a rate is
@@ -49,6 +50,13 @@ Feature: Role and pay frameworks
     When the adjustment is put to the Management Team
     Then the frameworks are not changed
     And they are changed only once the costed adjustment is agreed by Management Team consensus
+
+  # open register-2 pt2-025 (Board answer 6)
+  Scenario: The frameworks hold no bonus rules
+    Given a team designs its bonus structure
+    When it reads the rules it must design within
+    Then it reads the corporate bonus rules drafted in Governance
+    And the role and pay frameworks give it roles and base pay only, and no bonus rules
 
   Scenario: Competencies are published with each role
     Given the Management Team publishes a role

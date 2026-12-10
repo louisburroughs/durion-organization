@@ -18,6 +18,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
 ---
 
 # Risk assessment and treatment: capability contract
@@ -29,7 +30,7 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The risk | A risk in the enterprise risk register, in the enterprise risk taxonomy | Enterprise risk (`mgmt:capability/enterprise-risk-register`) | no; people risk in aggregate only | always |
-| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Open: its form and how it arrives | Governance | no | to measure against the appetite |
+| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Drafted in `mgmt:capability/risk-appetite-setting` and approved by the board; it arrives, with each revision, over the Management context-map row Governance to Enterprise risk, and Enterprise risk applies it and does not originate it (second open register, mgmt2-037). Open: its form (policy content, mgmt2-036) | Governance | no | to measure against the appetite |
 | Control status | The state of the controls that bear on the risk | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | The owner's agreement to a treatment | That the owning domain or team agrees how the risk is to be treated | The owning domain or team: Product portfolio management, Capital planning, Security policy & risk (Business Support Team) and others (graph edges). Open: how it arrives (entry, open question 5) | no | before a treatment is recorded as agreed |
 | Progress of the treatment | That the treatment is under way or done | The owning domain or team. Open: how it arrives | no | for follow-up |

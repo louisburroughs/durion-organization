@@ -128,6 +128,38 @@ operations:
     open: true
     open_note: "Added 9 December 2026 (open register pt-102). Open: the form of consent (pt-103, policy content) and the personal-data flag review by Data Management & Security."
 
+  - id: "pt:operation/research-privacy-safeguards/record-practitioner-withdrawal"
+    purpose: "Record that a practitioner has withdrawn from the research, so that nothing more is recorded from them."
+    kind: command
+    when_to_use: >-
+      Use it as soon as a practitioner says they no longer take part, in any round of practitioner research,
+      including a pilot of a Technical Team research method the team hosts.
+    when_not_to_use: >-
+      It does not decide what happens to records already made: that follows Business Support's privacy policy
+      (policy content, not decided). It does not record a pilot as incomplete: that is recorded by the Technical
+      Team's Research method piloting.
+    inputs:
+      - fact: "A practitioner's withdrawal"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The withdrawal record"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: []
+    guarantees: [10, 13]
+    errors:
+      - "pt.not-found.research-records-not-found"
+    permission: "pt:permission/research-privacy-safeguards/record-practitioner-withdrawal"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added 10 December 2026 (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner. Open: what happens to records already made (Business Support's privacy policy, policy content) and the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
+
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
     kind: command
@@ -235,7 +267,7 @@ operations:
 
 open_questions:
   - "No event: the only cross-domain contract on this capability's links (privacy requirements) is owned and emitted by Business Support; the team consumes it as an input fact."
-  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), but the form in which it is obtained is not defined, so no operation records it yet (contract open question 1)."
+  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; the form in which it is obtained is not defined (contract open question 1; policy content)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
-  - "The personal-data flags on research records have not been reviewed by Data Management & Security."
-  - "Research personal data is kept in the team's own restricted store at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Where the store sits is not recorded."
+  - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
+  - "Research personal data is kept in the team's restricted research store, held in Knowledge acquisition & practitioner research, at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Usability and research session material is kept in the product research repository, held by Product design & UX, not here (open register 2, bss2-014; contract guarantee 12)."

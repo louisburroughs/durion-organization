@@ -25,6 +25,7 @@ sources:
   - bss:catalog/capability/profit-participation-calculation
   - bss:catalog/specification/profit-participation-calculation
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
 ---
 
 # Profit participation to a Product Team: cross-domain contract
@@ -38,7 +39,9 @@ The two maps word the row identically:
 - Business Support context map, section 4, "Product Teams": `| Product economics & profit participation | team P&L explained, profit participation | Out to the team |` (`ontologies/business-support/domain-models/context-map.md`). This table does not name the Product Team subdomain.
 - Product Team context map, section 4, "Business Support Team": `| Profit participation allocation | team P&L explained, profit participation | Into the Product Team |` (`ontologies/product-team/domain-models/context-map.md`). This table does not name the Business Support subdomain.
 
-**Re-pointed (open register bss-095; Financial Advisory 3):** the row's Product Team end is Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read the message. This contract's front matter is re-pointed to `pt:subdomain/team-budget-pl`; the contract id keeps its old name (ids are stable). Both maps' rows still end in Profit participation allocation until the cartographer redraws them (needs agreement from `pt-finance`).
+**Re-pointed (open register bss-095; Financial Advisory 3):** the row's Product Team end is Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read the message. This contract's front matter is re-pointed to `pt:subdomain/team-budget-pl`; the contract id keeps its old name (ids are stable).
+
+**Decided 10 December 2026 (open register 2, bss2-021):** the issued profit participation itself, not only the explanation, lands in Team budget & P&L, where Profit participation allocation (and Pricing & subscriptions) reads it; the edge `bss:capability/profit-participation-calculation` `relates_to` `pt:subdomain/team-budget-pl` stays. The Business Support row already reads "team P&L explained, profit participation, to Team budget & P&L"; the Product Team row (line 272, "team P&L explained") is to be reworded in both maps to include the issued profit participation, by the cartographer.
 
 The two ends were joined by the identical text and by the graph, which relates `bss:capability/profit-participation-calculation` to `pt:subdomain/profit-participation-allocation` ("destination of the amount allocated there"). At domain level the pattern is **Open host service** in the Business Support map: "Financial Advisory → Product Teams ... each team's P&L explained. The team decides; advice never becomes approval."
 
@@ -52,7 +55,7 @@ Not this link: the Technical Team's row "profit participation" (out to that team
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The team's profit participation | The team's share as calculated under the profit participation rules in force (capability contract, guarantees 1 and 2). The profit participation statement that would carry it is not defined | no: per team. Open whether it can ever name a member (Open question 4) | Once calculated and approved by the accountable role (capability contract, guarantee 6; a candidate mode). When and how often: Open (Open question 3) |
+| The team's profit participation | The team's share as calculated under the profit participation rules in force (capability contract, guarantees 1 and 2), issued itself into Team budget & P&L (open register 2, bss2-021). The profit participation statement that would carry it is not defined | no: per team. Open whether it can ever name a member (Open question 4) | Once calculated and approved by the accountable role (capability contract, guarantee 6; a candidate mode). When and how often: Open (Open question 3) |
 | That no figure can be issued, and why | That no rule is in force, or that a case is returned as undecided | no | When it arises (capability contract, guarantees 3 and 4) |
 | Team P&L explained | Open: in the graph that is Product results explanation's hand-over (`bss:capability/product-results-explanation`), which has no catalog entry | Open | Open |
 

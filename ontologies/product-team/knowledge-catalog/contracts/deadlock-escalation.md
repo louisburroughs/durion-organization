@@ -26,6 +26,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 ---
 
 # Deadlock escalation: capability contract
@@ -50,7 +52,7 @@ Guidance from Business Support on which resolution steps remain (`bss:capability
 | --- | --- | --- | --- |
 | The escalated issue | That the team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken | Governance, Management Team (context-map row "limits, contract signature, escalations"; Management map: "escalated deadlocks in"); submitted by the Team governance liaison (`pt:role/team-governance-liaison`) | depends on the matter; what it may hold is Open (open question 5) |
 | That the issue is escalated and still undecided | A fact about the issue | Consensus decisions & escalation (Consensus facilitator) | no |
-| The outcome as returned to the team | For a hiring decision: direction to the team. For any other matter: Open (open question 6) | Consensus decisions & escalation, for the team's own consensus (`pt:capability/consensus-decision-making`); routed by the Team governance liaison | depends on the matter |
+| The outcome as returned to the team | Direction that returns the matter to the team: for a hiring decision, and for any other matter, binding only on a reserved matter (Management Strategy & Governance 6; open register 2, pt2-039) | Consensus decisions & escalation, for the team's own consensus (`pt:capability/consensus-decision-making`); routed by the Team governance liaison | depends on the matter |
 
 ## Preconditions
 
@@ -64,7 +66,7 @@ Guidance from Business Support on which resolution steps remain (`bss:capability
 1. An issue that meets the preconditions is taken to the Management Team (Governance) for resolution (scenario "An issue the team cannot resolve by consensus is taken to the Management Team"; domain map, "unresolved issues go to the Management Team").
 2. The issue stays undecided in the team while it is escalated; no vote or tie-breaker settles it (same scenario; `pt:catalog/invariant/consensus-not-voting`).
 3. A hiring decision is not escalated before Business Support's consensus facilitation has been tried (scenario "A hiring decision is escalated only after consensus facilitation").
-4. An outcome the Management Team gives is routed back to the team. For a hiring decision it is direction and is never recorded or used as the team's decision: the team must reach consensus itself, and no vacancy is opened and nobody is handed over for employment on the outcome alone (scenario "The outcome of an escalated hiring decision returns the matter to the team"; Management domain map, Decisions from review, 5 December 2026).
+4. An outcome the Management Team gives is routed back to the team. For a hiring decision it is direction and is never recorded or used as the team's decision: the team must reach consensus itself, and no vacancy is opened and nobody is handed over for employment on the outcome alone (scenario "The outcome of an escalated hiring decision returns the matter to the team"; Management domain map, Decisions from review, 5 December 2026). On a matter that is not a hiring decision the outcome is likewise direction that returns the matter to the team, binding only on a reserved matter; Governance reaches it by Management Team consensus (scenario "The outcome on a matter other than a hiring decision returns the matter to the team"; Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). A team that still cannot agree after the return sends the matter to The Board with each member's position (open question 7; tech-066).
 5. Nothing is taken to the Management Team on a draft alone: an AI agent may assemble the record of steps already taken and draft the escalation, and the members decide and own the case (scenario "A drafted escalation is not an escalation").
 6. The escalation and the record of steps already taken name the steps and never hold the content of coaching (scenario "The escalation names the steps taken and never the content of coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 7. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, "It resolves issues escalated when teams cannot reach consensus"). No scenario.
@@ -86,8 +88,7 @@ Codes with the prefix `pt` are new with this contract unless marked (exists); th
 | It matters what the escalation may hold about named members or candidates | `pt.undecided.escalation-content` | Open: only what the issue is and which steps were taken is passed on | Stop and raise the open question (open question 5) |
 | The record of steps or the escalation would hold what was said in coaching | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | No coaching content is held or passed on (guarantee 6) | Name the steps only |
 | A matter is to be escalated on which the team has not failed to reach consensus (a reserved matter referred from compliant-path design) | `pt.undecided.escalation-without-failed-consensus` | Open | Stop and raise the open question (open question 8) |
-| The outcome of an escalated hiring decision is to be recorded or used as the team's decision | `pt.declined.escalation-outcome-not-the-teams-decision` | Nothing stands as the team's decision; no vacancy is opened and nobody is handed over | Take the matter, with the direction, back to the team's consensus decision |
-| An outcome is returned on a matter that is not a hiring decision, and no rule says whether it binds the team or returns the matter | `pt.undecided.escalation-outcome-for-other-matters` | Open | Stop and raise the open question (open question 6) |
+| The outcome of an escalated matter that is not a reserved matter (a hiring decision or any other) is to be recorded or used as the team's decision | `pt.declined.escalation-outcome-not-the-teams-decision` | Nothing stands as the team's decision; for a hiring decision no vacancy is opened and nobody is handed over (guarantee 4) | Take the matter, with the direction, back to the team's consensus decision |
 | An outcome is to be recorded, or an escalation read, and no such issue has been drafted or escalated | `pt.not-found.no-escalated-issue` | Nothing is recorded | Check which issue is meant |
 | The team reaches consensus on the issue, or the matter falls away, after it has been escalated | `pt.withdrawn.escalated-issue-resolved-in-team` | Open; the handling is not recorded | Tell Governance; raise the open question (open question 7) |
 
@@ -132,7 +133,7 @@ No edge to `bss:capability/escalation-to-management-team` or `tech:capability/es
 3. Which steps must come first for a matter that is not a hiring decision (direct discussion, renegotiation, facilitation, conflict coaching, escalation readiness guidance). Settled for an unfulfilled commitment: a TMLU review or direct renegotiation, and never conflict coaching as a condition (precondition 4; steward survey, Management 10). Whether the Management Team may send an escalation back for more steps is for `mgmt-strategy-governance`.
 4. How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 5. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
-6. What the Management Team's resolution is for the team when the matter is not a hiring decision.
+6. Settled (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039): on a matter that is not a hiring decision the Management Team's outcome is direction that returns the matter to the team, binding only on a reserved matter (guarantee 4). The row for `pt.undecided.escalation-outcome-for-other-matters` was removed.
 7. What happens when the team resolves the issue itself after escalating. Settled for a matter returned to the team that it still cannot agree (open register, tech-066, Board choice): there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. It applies to every matter, as the hiring route does.
 8. Whether a reserved matter is referred here without a failed consensus (`bss:journey/compliant-path-design`, stage 6, gap). Precondition 1 cannot be checked for that use until it is decided.
 9. Which Management Team role receives the escalation.

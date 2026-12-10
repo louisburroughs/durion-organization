@@ -16,6 +16,7 @@ graph_nodes:
   - mgmt:subdomain/accounting-financial-reporting
   - bss:subdomain/product-economics-profit-participation
   - mgmt:capability/profit-participation-rule-setting
+  - mgmt:capability/calculated-allocation-confirmation
 sources:
   - ontologies/management/domain-models/context-map.md (Business Support Team and Accounting & financial reporting, two-way)
   - ontologies/business-support/domain-models/context-map.md (Management Team; Product economics & profit participation, "profit rules ⇄ allocations")
@@ -28,6 +29,9 @@ sources:
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-020)
 ---
 
 # Profit participation rules: cross-domain contract
@@ -55,6 +59,8 @@ Source capability: `mgmt:capability/profit-participation-rule-setting`. The link
 | --- | --- | --- | --- |
 | The profit participation rules in force | The rules, with the period from which each applies. Open: what the rules contain | no | When at least one rule is in force (capability contract, precondition 1 and guarantee 1) |
 | A change to the rules in force | The changed rules and the stated period from which they apply | no | When the change is approved and published (outcome of `mgmt:journey/profit-participation-rule-change`) |
+| The confirmation of a calculated allocation | That the allocation was confirmed against the books (the confirmed outcome only); event `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, consumed by `bss:operation/profit-participation-calculation/issue-profit-participation` | no | When a person in Accounting & financial reporting confirms it (`mgmt:catalog/contract/calculated-allocation-confirmation`; second open register, bss2-020) |
+| The decline of a calculated allocation, with its reason | That the allocation was not confirmed, which of the three tests failed and the difference found, naming no person; event `mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined`, consumed by `bss:operation/profit-participation-calculation/propose-profit-participation` to start the recalculation | no | When a person in Accounting & financial reporting declines it (second open register, mgmt2-005, mgmt2-006) |
 
 ## Required
 
@@ -92,7 +98,8 @@ A team's dispute goes first to Product economics & profit participation, then to
 | --- | --- | --- |
 | The rules are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Business Support calculates nothing and waits |
 | A case arises that no rule covers | `mgmt.undecided.profit-share-apportionment-in-year-of-move` | Business Support stops on that case and the open question is raised. The year of a move is no longer such a case once Accounting & financial reporting publishes the time-split rule (Human Resources 14); until it is published, the code still applies to it |
-| Calculated figures are to be issued before Accounting & financial reporting has confirmed them against the books | `mgmt.not-ready.calculated-allocation-not-confirmed` (*new*, open register item mgmt-077) | Business Support holds the figures until they are confirmed |
+| Calculated figures are to be issued before Accounting & financial reporting has confirmed them against the books | `mgmt.not-ready.calculated-allocation-not-confirmed` (open register item mgmt-077) | Business Support holds the figures until they are confirmed |
+| Accounting & financial reporting declines to confirm a calculated allocation | `mgmt.declined.calculated-allocation-not-confirmed` (open register item mgmt-077; reason carried, second open register mgmt2-005) | Business Support corrects what the reason names and calculates again |
 | A rule turns on a definition that is not set (distributable profit, losses, reserves) | `mgmt.undecided.profit-definitions-not-set` | Business Support stops on that case and the open question is raised |
 
 ## Links
@@ -107,5 +114,5 @@ A team's dispute goes first to Product economics & profit participation, then to
 1. The two context maps word the row differently; neither wording is chosen here.
 2. Who governs the returning half. This contract is written by the side that owns the rules; the meaning of a calculated allocation is produced in Business Support, and whether it needs a contract of its own there is open.
 3. Whether a calculated allocation is always per team, or can name a member (which would make it personal data). The maps say "each team's share".
-4. *Settled* (Business Support decision Financial Advisory 9): a Business Support role reviews the figures that feed pay and Accounting & financial reporting confirms them against the books before issue; a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. *Settled* (open register items mgmt-077 and bss-027, confirmed 9 December 2026): the confirming capability is `mgmt:capability/calculated-allocation-confirmation`, `part_of` Accounting & financial reporting, mode ai-led-human-approved (secondary deterministic), provider in-house; its entry, specification, contract and tool design are written ([contract](calculated-allocation-confirmation.md)).
+4. *Settled* (Business Support decision Financial Advisory 9): a Business Support role reviews the figures that feed pay and Accounting & financial reporting confirms them against the books before issue; a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. *Settled* (open register items mgmt-077 and bss-027, confirmed 9 December 2026): the confirming capability is `mgmt:capability/calculated-allocation-confirmation`, `part_of` Accounting & financial reporting, mode ai-led-human-approved (secondary deterministic), provider in-house; its entry, specification, contract and tool design are written ([contract](calculated-allocation-confirmation.md)). *Settled* (second open register, mgmt2-006 and bss2-020, confirmed 10 December 2026): the confirmation and the decline travel back on two events, both carried by this contract (Exposed); the context-map row wording is for the cartographer.
 5. How the rules are made known to the teams themselves. The graph relates the capability to the Product Team's Profit participation allocation ("allocation of the team's resulting share"), but no context-map row carries the rules from Accounting & financial reporting to a team; the teams' maps show profit participation coming from Business Support.

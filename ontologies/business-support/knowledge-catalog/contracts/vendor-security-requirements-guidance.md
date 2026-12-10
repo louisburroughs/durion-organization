@@ -21,6 +21,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor security requirements guidance: capability contract
@@ -109,7 +112,7 @@ Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 re
 - Specification: [`../specifications/vendor-security-requirements-guidance.feature`](../specifications/vendor-security-requirements-guidance.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
 - Decisions: none recorded on this capability. Business Support domain map, Scope decisions, "Procurement" and "Data management & security"; Decisions from review, "Who buys, and who advises?".
-- Cross-domain contracts it relies on: [`security-policy-risk-to-vendor-management-vendor-security-requirements.md`](security-policy-risk-to-vendor-management-vendor-security-requirements.md), over the row "vendor security requirements" (exists; this capability is its customer side). Towards a Product Team the only row is "sourcing and vendor advice", realized by [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (exists; its "Vendor advice" line is Open and its row names another subdomain). No cross-domain contract is written from this side.
+- Cross-domain contracts it relies on: [`security-policy-risk-to-vendor-management-vendor-security-requirements.md`](security-policy-risk-to-vendor-management-vendor-security-requirements.md), over the row "vendor security requirements" (exists; this capability is its customer side). Towards a Product Team: "sourcing and vendor advice", realized by [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (exists; its "Vendor advice" line is Open and its row names another subdomain), and "Vendor management advice", which carries the security part of supplier-risk guidance and the checklist out to the team (open register bss-022), realized by [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051).
 
 ## Open questions
 
@@ -117,7 +120,7 @@ Questions 1 and 6 are for the steward (the answer would change a stage, a capabi
 
 1. Which of this capability and Vendor security requirements holds the vendor check, and which role approves its result (entry, open question 1). Would change a capability's owner and the approving role in the second scenario. People Enablement 10 leaves it to `bss-data-management-security` to name.
 2. Settled: the check comes before the team's choice (guarantee 8; Data Management & Security 12); for a recruiting partner who handles personal data it is a condition of engaging the partner (guarantee 9; People Enablement 10); for the Management Team's own purchases a condition of signature (Shared Operations 6). Whether the team's choice (`pt:capability/team-vendor-management`) `requires` the result waits for the holder of the check (question 1).
-3. No context-map row carries a request, evidence or a result between Vendor management advice and a Product Team, the Technical Team or the Management Team (entry, open question 3).
+3. Settled in part: the row "Vendor management advice" carries the security part of supplier-risk guidance and the checklist out to a Product Team (bss-022; contract written, bss2-051). No row carries a request or evidence from a Product Team, or anything between Vendor management advice and the Technical Team or the Management Team (entry, open question 3).
 4. What follows a result of "not met"; which evidence is acceptable; and no row carries a result on to Security policy & risk (entry, open question 4).
 5. Which teams may ask (entry, open question 5).
 6. How the security check and the privacy impact check at stage 3 relate: one result to the team or two, and whether either waits for the other (entry, open question 6).

@@ -28,7 +28,13 @@ operations:
       - fact: "The investigation findings"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
-        required: always
+        required: conditional
+        note: "Always, except where the findings are those of an outside fraud investigation (next input; contract precondition 1)."
+      - fact: "Findings of an outside fraud investigation that concern an employee"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: conditional
+        note: "When Compliance's outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee; on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022, mgmt2-033). Acted on without re-investigating (contract guarantee 8)."
       - fact: "Whom the complaint is about"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -51,7 +57,7 @@ operations:
         to: "mgmt:role/well-being-and-safety-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6, 7]
+    guarantees: [1, 2, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.complaint-not-investigated"
       - "mgmt.not-permitted.outcome-would-end-employment"

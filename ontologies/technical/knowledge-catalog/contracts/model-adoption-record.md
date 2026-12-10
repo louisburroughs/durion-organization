@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
 ---
 
 # Model adoption record: capability contract
@@ -35,7 +36,7 @@ Promises the registry's own capabilities, and the teams that adopt registered mo
 | An adopted model | That a registered model, in a version, is part of an adopting team's product model, approved by its Domain modeler | Domain modeling & context mapping of the adopting Product Team (Shared model registration, output "An adopted model", `pt:catalog/contract/shared-model-registration`). An input fact, not a request to approve | no | to record |
 | The registry entry | The registered model with its governing team (and its version, once a versioning convention exists) | Shared semantic model registry (Semantic model registration) | no | always |
 | A request for the recorded adopters | Which registered model is asked about | Shared semantic model registry (Shared model fault notification; Semantic registry curator) | no | to read |
-| A shared decision not to adopt | That a team decided not to adopt a registered model, with its reason, put forward by the team's own choice | Domain modeling & context mapping of the Product Team (Knowledge Engineering 6). Open: how it reaches the record, as for an adoption (open question 2) | no | only when the team chooses to share it |
+| A shared decision not to adopt | That a team decided not to adopt a registered model, with its reason, put forward by the team's own choice | Domain modeling & context mapping of the Product Team (Knowledge Engineering 6), sent by its Shared model registration (`pt:operation/shared-model-registration/record-adoption-decline`) and recorded by the operation `record-shared-non-adoption` (open-register-2 tech2-022) | no | only when the team chooses to share it |
 
 ## Outputs
 
@@ -108,7 +109,7 @@ Outside this journey and not reported as an edge here: `tech:capability/shared-m
 
 ## Open questions
 
-1. Settled 7 December 2026 (Knowledge Engineering 6): a decision not to adopt is recorded only when the team chooses to share it, with its reason (guarantee 6).
+1. Settled 7 December 2026 (Knowledge Engineering 6): a decision not to adopt is recorded only when the team chooses to share it, with its reason (guarantee 6). It arrives from the Product Team's `record-adoption-decline` and is recorded by `tech:operation/model-adoption-record/record-shared-non-adoption` (open-register-2 FINAL-SET tech2-022).
 2. How an adoption reaches this record: the cross-domain contract's "Required" table lists the team's decision to adopt only for adoption help; adding "An adopted model" there needs agreement from `pt-product-ontology` (entry, open question 2).
 3. The versioning convention (entry, open question 3).
 4. How a team leaves the record or changes its version outside `tech:journey/shared-model-version-update` (entry, open question 4).

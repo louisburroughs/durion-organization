@@ -16,6 +16,9 @@ sources:
   - tech:catalog/capability/cross-team-migration-method
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9; open register tech-053)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
 ---
 
 # Migration method development
@@ -60,12 +63,12 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 - **A method developed here asks nothing of any team by itself.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Supplying a method as the method of a declared mandatory change sits in Cross-team migration method; whether even that method binds a team is that capability's open question 1.
 - **It sets no date, selects no vendor and supplies no tooling.** The date is declared in Shared services management (Management contract `mandatory-cross-team-change-coordination`); the replacement vendor is selected in Component sourcing; the tooling comes from CI/CD practices & pipeline tooling (Technical domain map, Decisions from review).
 - **A person decides.** A draft prepared with AI help is not a method (graph mode reason; candidate).
+- **A method tried only on a sample application is not shown as preserving the ontology.** "Without losing its ontology" is measured against the product's catalog and graph before the transfer (Technical `decisions-steward-survey.md`, Experimentation & Innovation 9); a trial on a sample application has no product catalog, so its result is marked "ontology check missing" (open register tech-053; `tech.not-ready.ontology-check-missing`). Where a catalog exists, the check is run in Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering), not here (open register 2, FINAL-SET tech2-041).
 - **A drafted method is not shown as tried.** The method is drafted (stage 2) before transfer experiments try it (stage 3) and before the ontology check (stage 4); the journey's outcome is "a tried migration method" (`tech:journey/migration-method-development`; candidate).
 
 Not settled; each is an open question:
 
 - Which capability drafts the method of a mandatory change (open question 1).
-- What "without losing its ontology" is measured against (open question 2).
 - Whether a method for a mandatory change must be tried before it is supplied (open question 3).
 - How the portability need and the ontology checks reach this subdomain (open questions 4 and 5).
 
@@ -96,7 +99,7 @@ None. A migration method describes how an application is moved between technolog
 ## Open questions
 
 1. **Division with Cross-team migration method.** In `mgmt:journey/mandatory-cross-team-change` stage 3 uses both this capability and Cross-team migration method; in `tech:journey/mandatory-change-method-supply` stage 3, "Development and trial of the method", uses Cross-team migration method only, and its tool design drafts the method itself. In `pt:journey/mandatory-change-implementation` stage 3 the Product Team uses this capability, not Cross-team migration method. Whether this capability drafts the method of a mandatory change (and Cross-team migration method supplies it), or Cross-team migration method does both and this capability has no place in that stage, is not recorded. Until it is, a method is not drafted here as the method of a declared mandatory change (`tech.undecided.migration-method-development-for-mandatory-change`).
-2. **What "without losing its ontology" means.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). No method is recorded as preserving the ontology until it is.
+2. **What "without losing its ontology" means.** Closed: measured against the product's catalog and graph before the transfer (Experimentation & Innovation 9); a method tried only on a sample application is marked "ontology check missing" (open register tech-053; open register 2, tech2-010, which replaces `tech.undecided.ontology-preservation-measure-not-defined` here); the check runs in Ontology consistency checking and Ontology coverage measurement (FINAL-SET tech2-041). The stage 4 gap of `tech:journey/migration-method-development` still says the measure is not defined (graph, for the Technical steward). Which role runs the check is a role question (parked).
 3. **Tried before supplied.** Whether a method for a mandatory change must be tried first (Cross-team migration method, open question 6); `mgmt:journey/mandatory-cross-team-change` has no trial stage.
 4. **Ontology checks.** The Ontology quality toolsmith contributes checks; no context-map row links Ontology quality & validation tooling (Knowledge Engineering) to this subdomain. Needs agreement from `tech-knowledge-engineering`.
 5. **The portability need.** Stage 1 of `tech:journey/migration-method-development` uses Model provider watch (AI & Agent Engineering), Recommended component watch (Architecture & Standards) and Tooling needs gathering (same domain); no context-map row carries a portability need from the first two to this subdomain, and no row carries the declared mandatory change into the Technical Team (Cross-team migration method, open question 3). Needs agreement from `tech-ai-agent-engineering` and `tech-architecture-standards`.

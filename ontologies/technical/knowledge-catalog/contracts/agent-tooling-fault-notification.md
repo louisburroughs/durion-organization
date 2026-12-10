@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-004)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -129,7 +130,7 @@ Not reported: an edge with Incident practice guidance, which replaces Product Te
 
 ## Open questions
 
-1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open.
+1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open. Decided (open-register-2 tech2-004): the gap at stage 2 of `tech:journey/agent-incident-learning` is kept, worded "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."; stage 2 keeps its use of Incident practice guidance and does not use Product Team innovation sharing. The row itself is not drawn, so `tech.undecided.agent-incident-findings-route` stays.
 2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2). Closed (open-register tech-039): no new capability `agent-tooling-fault-correction`; the correction is the existing journey, using this capability.
 3. The route of the notice to Product engineering (entry, open question 3); the second output is open.
 4. The rows to Reusable frameworks & components and Packaging & dissemination (entry, open question 4).

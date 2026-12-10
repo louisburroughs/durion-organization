@@ -100,6 +100,8 @@ operations:
       - "tech.not-ready.person-not-a-team-member"
       - "tech.not-ready.first-responsibilities-not-allocated"
       - "tech.not-permitted.tmlu-negotiation-by-ai-agent"
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.not-ready.member-has-no-mentor"
     permission: "tech:permission/tmlu-negotiation/record-negotiation-opened"
     callers:
       roles:
@@ -107,7 +109,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched has no error code yet."
+    open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched raises the reused codes of Mentoring & skill growth (open register 2, tech2-034)."
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
     purpose: "Record that the member and the team have negotiated the member's commitments, ready for the agreement of the member and the affected colleagues."

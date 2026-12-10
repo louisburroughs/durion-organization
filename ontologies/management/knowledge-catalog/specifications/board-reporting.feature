@@ -7,7 +7,9 @@
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance; External parties),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1;
-#          Finance & Investor Relations 2)
+#          Finance & Investor Relations 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031, mgmt2-042, mgmt2-043)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Not covered, because undecided: what follows when the board does not approve; a matter between
 # meetings; whether the board pack passes the disclosure gate.
@@ -58,3 +60,28 @@ Feature: Board reporting
     When the matter is put to the board for approval
     Then it is not put for approval
     And the board may see it in its reporting for oversight
+
+  Scenario: The board is told at once of a shared emergency decision the executives cannot agree
+    Given Enterprise risk has declared an emergency that touches both the CEO's and the CTO's domains
+    And the CEO and the CTO cannot agree the shared part in the time the emergency allows
+    When the notice to the board has been approved
+    Then the board is told at once, outside the board-pack cycle, that the shared part is the board's to decide
+    And board reporting decides nothing on the shared part
+
+  Scenario: No notice goes to the board while the executives have not said they cannot agree
+    Given Enterprise risk has declared an emergency that touches both the CEO's and the CTO's domains
+    And the CEO and the CTO have not said they cannot agree the shared part
+    When a notice to the board is asked for
+    Then nothing is sent to the board as a shared emergency decision
+
+  Scenario: The result of an outside fraud investigation reaches the board
+    Given Compliance has told Governance that an outside investigation of a suspected fraud implicating someone in Accounting & financial reporting is open
+    When the investigation closes
+    Then the established loss and the control failures found go to the board in the board pack
+    And Governance neither investigates nor decides any outcome on them
+
+  Scenario: The review of an emergency's binding decisions reaches the board
+    Given an emergency has been closed and Enterprise risk has reviewed its binding decisions
+    When the review's result comes to Governance as Enterprise risk's reporting
+    Then the result goes to the board in the board pack
+    And board reporting does not review the decisions

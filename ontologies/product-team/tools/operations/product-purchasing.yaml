@@ -169,9 +169,6 @@ operations:
       - fact: "The expected spend the order commits against the team budget"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
-      - fact: "That the team bought a component Durion has recommended, as an adoption"
-        to: "tech:subdomain/component-sourcing-build-or-buy"
-        personal_data: false
     preconditions: [1, 2, 3, 4]
     guarantees: [1, 3, 4, 5, 12]
     errors:
@@ -194,7 +191,57 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted order, before anything is placed with the supplier."
     open: true
-    open_note: "Contract open questions 1 and 6: whether consensus is needed, and suppliers of goods have no external party in the context map."
+    open_note: "Contract open questions 1 and 6: whether consensus is needed, and suppliers of goods have no external party in the context map. No adoption output is sent from here (open register 2, pt2-018): a team's purchase of a recommended component reaches tech:capability/recommendation-and-adoption-register from the product's shipped-component record, on the row Product engineering to Reusable frameworks & components. For a need a shared vendor's contract covers, the approved order goes to Procurement through request-order-under-shared-contract, not to the supplier."
+
+  - id: "pt:operation/product-purchasing/request-order-under-shared-contract"
+    purpose: "Pass an order the Team purchasing coordinator approved, for a need a shared vendor's contract covers, to Procurement to place under that contract."
+    kind: command
+    when_to_use: >-
+      Use it after the order is approved, when the supplier is a vendor every
+      product depends on and the shared contract covers the need (pt-085).
+    when_not_to_use: >-
+      Never called by an AI agent. Not for a purchase from another vendor or of
+      what the shared contract does not cover: that stays the team's own order
+      within its limits (approve-order). It adds no approval gate on
+      Procurement's side, pays nothing and signs no contract.
+    inputs:
+      - fact: "The approved order"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: "Approved by the Team purchasing coordinator in approve-order."
+      - fact: "The list of shared vendors and what each shared contract covers, published by Procurement"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "Row 'Contracts with vendors every product depends on ... a team orders under a shared vendor's contract through Procurement' (pt-085)."
+    outputs:
+      - fact: "The order under the shared contract, for Procurement to place with the shared vendor"
+        to: "mgmt:subdomain/procurement"
+        personal_data: true
+      - fact: "The record that the order was passed to Procurement under the shared contract"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [3, 4, 11]
+    errors:
+      - "pt.not-found.order-not-found"
+      - "pt.not-ready.order-not-approved"
+      - "pt.declined.purchase-not-within-budget"
+      - "pt.not-permitted.need-outside-shared-contract"
+    permission: "pt:permission/product-purchasing/request-order-under-shared-contract"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "That the approved order is passed to Procurement to place under the shared contract. This is the team's own approval; no gate is added on Procurement's side (pt-085)."
+    open: true
+    open_note: "Work row pt2-026 (open register 2). Procurement's operation that receives and places the order is not designed in mgmt:tools/operations/shared-vendor-contract-ownership.yaml, and the context-map row carrying it runs only out to the team today."
 
   - id: "pt:operation/product-purchasing/decline-order"
     purpose: "Decline the drafted order so that it does not stand and nothing is ordered."
@@ -276,7 +323,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: the order goes to an external party through an anti-corruption layer, and no cross-domain contract carries anything out of this capability."
+  - "No event is written: the order goes to an external party through an anti-corruption layer. The order under a shared contract goes to Procurement (pt2-026), but no cross-domain contract carries it yet and Procurement has no operation that receives it."
   - "The secondary mode (AI-autonomous for small routine buys) is not designed: no source says what a small routine buy is (contract open question 3)."
   - "No operation cancels or changes an order already placed: no source describes it."
   - "The personal-data flags are set true wherever a supplier or its contact may be a person; Data Management & Security has not reviewed them."

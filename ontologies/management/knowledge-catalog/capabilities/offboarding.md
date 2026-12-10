@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-014)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-015)
 ---
 
 # Offboarding
@@ -83,7 +85,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/collective-separation`, stage 8, "Offboarding of each person".
-- `mgmt:journey/termination`, stage 6; `mgmt:journey/voluntary-separation`, stage 2; `mgmt:journey/death-in-service`, stage 1.
+- `mgmt:journey/termination`, stage 6, "Offboarding: removal of access, then recovery of devices" (open register-2 mgmt2-014: the same order as stage 6 of `mgmt:journey/voluntary-separation`, with the hold re-checked when the disposal takes effect); `mgmt:journey/voluntary-separation`, stage 2; `mgmt:journey/death-in-service`, stage 1. Both the termination and the voluntary separation journeys hand to `mgmt:journey/workplace-leaver-recovery`, which alone holds the hold-check stage (stage 5, "Check for legal holds before any disposal"; open register-2 mgmt2-015).
 - `mgmt:journey/workplace-leaver-recovery`, stage 1, "Signal of offboarding"; `mgmt:journey/signing-authority-change`, stage 1, "Signal of the change"; `mgmt:journey/company-card-lifecycle`, stage 5; `mgmt:journey/mgmt-member-departure-handover`, stage 2.
 - The other teams' journey maps: the passing of a resignation to Employment & separation (Product Team, Business Support Team, Technical Team) and the leaver signal and revocation in Business Support's person access lifecycle.
 

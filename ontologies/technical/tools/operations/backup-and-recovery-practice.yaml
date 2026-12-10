@@ -75,38 +75,65 @@ operations:
     open_note: "The routes for the approved requirements and check definitions, a practice before any approval, and the split with Monitoring tooling provision are open (contract open questions 2, 4 and 5)."
 
   - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements"
-    purpose: "Draft the backup and recovery requirements a product must meet, for Technical standards to submit to Standards after Business Support's review (open register tech-042)."
+    purpose: "Draft the backup and recovery requirements a product must meet, the only drafting of them, for Backup and recovery requirements proposal to submit to Standards after Business Support's review (open register tech-042; open register 2, tech2-030)."
     kind: command
     when_to_use: >-
-      Use it when requirements for backup and recovery are to be proposed or revised. An AI agent may
-      help draft, in a session a person is driving. The draft is a proposal only: Records management &
-      retention and Security policy & risk review it, and Standards approves.
+      Use it when requirements for backup and recovery are to be proposed, or when an incident or a
+      change shows the approved ones need revising. An AI agent may help draft, in a session a person is
+      driving. The draft is a proposal only: Records management & retention and Security policy & risk
+      review it, the Standards proposer reads it from this subdomain and submits it, and Standards approves.
     when_not_to_use: >-
       Do not use it to submit or approve the requirements (submitting is Backup and recovery
-      requirements proposal's; approval is Standards'), to set a retention period or to bind a team.
+      requirements proposal's; approval is Standards'), to set a retention period, to set or change the
+      corporate continuity plan or to bind a team.
     inputs:
       - fact: "A drafted backup and recovery practice"
         from: "tech:subdomain/reliability-observability-practices"
         personal_data: false
         required: conditional
         note: "The practice the requirements are drafted beside, where one exists."
-    outputs:
-      - fact: "The drafted backup and recovery requirements"
-        to: "tech:subdomain/technical-standards"
+      - fact: "Backup and recovery patterns"
+        from: "tech:subdomain/reference-architectures-patterns"
         personal_data: false
+        required: conditional
+        note: "When a pattern applies. Taken over from the removed drafting operation of Backup and recovery requirements proposal (open register 2, tech2-030)."
+      - fact: "Security and privacy policies built into the draft"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: conditional
+        note: "When a policy applies; built in by Security policy incorporation. Taken over (open register 2, tech2-030)."
+      - fact: "The approved backup and recovery requirements in force"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a revision. Taken over (open register 2, tech2-030)."
+      - fact: "The corporate continuity plan the requirements sit beside"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Graph source is Enterprise risk; no context-map row carries it. Stays open (open register 2, tech2-030)."
+    outputs:
+      - fact: "Drafted backup and recovery requirements"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+        # Held in Reliability & observability practices; after Business Support's review,
+        # approve-backup-requirements-proposal (Backup and recovery requirements proposal) reads it
+        # from here (open register 2, tech2-030).
     preconditions: []
-    guarantees: [8]
+    guarantees: [7, 8]
     errors:
       - "tech.declined.backup-retention-is-set-in-records-management"
       - "tech.declined.backup-recovery-practice-is-not-a-requirement"
+      - "tech.declined.continuity-plan-not-set-here"
+      - "tech.undecided.backup-requirements-input-route"
     permission: "tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements"
     callers:
       roles:
         - "tech:role/reliability-practice-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: false
-    open_note: ""
+    open: true
+    open_note: "The continuity-plan input stays open (open register 2, tech2-030)."
 
   - id: "tech:operation/backup-and-recovery-practice/record-recovery-demonstration"
     purpose: "Record that backing up, restoring and recovering with a drafted practice was demonstrated in a tools-development sandbox, and whether it worked."

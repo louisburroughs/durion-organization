@@ -8,6 +8,9 @@
 #          one check of each limit against the service catalog, above it the Management Team decides; shared vendors first.
 # Decided 9 December 2026 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, pt-084 and pt-085):
 #          ordering under a shared vendor's contract goes through Procurement; licence advice is never a precondition.
+# Decided 10 December 2026 (open register 2, ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-018):
+#          the adoption is read from the product's shipped-component record; this capability sends no adoption output.
+#          Work row pt2-026 (register-product-team.md): the approved order under a shared contract is passed to Procurement.
 # Not specified because undecided: whether an order needs the team's consensus; which buys may be placed without a
 #          person; whether a contract must be signed before an order; which Management Team subdomain decides an
 #          above-limit purchase.
@@ -81,6 +84,7 @@ Feature: Product purchasing
     And the need is covered by the shared vendor's contract
     When the team places its order
     Then it orders under the shared contract through Procurement
+    And the order the Team purchasing coordinator approved is passed to Procurement to place
     And the team holds no separate contract with that vendor for what the shared contract covers
     And ordering under the shared contract adds no approval gate on the team's purchase
 
@@ -90,11 +94,13 @@ Feature: Product purchasing
     And the need is not covered by the shared vendor's contract
     Then the purchase stays the team's own within its limits
 
-  # Decision: pt-085
+  # Decision: pt-085; pt2-018 (open register 2)
   Scenario: A recommended component bought by a team is recorded as an adoption
     Given Durion has recommended a component
     When the Product Team buys that component itself
     Then the purchase is recorded as an adoption in the recommendation and adoption register
+    And the adoption is read from the product's shipped-component record
+    And Product purchasing sends no adoption output of its own
 
   # Decision: pt-084 (agreed with bss-legal)
   Scenario: Licence advice is an optional input and never a precondition

@@ -89,6 +89,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: guarantee 5 and `tech.declined.outside-pipeline-ontology-checks`.
 - `tech:catalog/policy/tools-development-sandboxes-are-non-production`: guarantee 4.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 9.
 
 ## Related capabilities
 

@@ -12,6 +12,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)
 ---
 
 # Role and pay frameworks
@@ -22,7 +24,7 @@ Here "role" means a published role with a pay rate that a person is hired into. 
 
 ## Where it sits
 
-Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The yearly inflation adjustment changes the frameworks here, agreed by Management Team consensus once costed (steward survey Human Resources 11); applying the rates to employees' pay sits in Talent retention (Pay and reward decisions).
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The yearly inflation adjustment changes the frameworks here, agreed by Management Team consensus once costed (steward survey Human Resources 11); the costing, at stage 2 of `mgmt:journey/yearly-pay-rate-adjustment`, uses Business Support's `bss:capability/budget-planning-advice` (open register-2 mgmt2-007), and how the adjustment reaches each team's budget and P&L is still not decided (that stage's gap); applying the rates to employees' pay sits in Talent retention (Pay and reward decisions).
 
 ## Roles
 
@@ -56,6 +58,7 @@ Settled by recorded decisions:
 - A team may request a role that is not published; the Management Team decides (steward survey Human Resources 12). How fast it is answered is not decided.
 - The Technical Team's skills framework is read here and must fit the published competencies (steward survey Human Resources 12).
 - Announcements of the frameworks follow publication and name nobody (steward survey Human Resources 12).
+- The frameworks set roles and base pay only and hold no bonus rules. The corporate bonus rules are drafted in `mgmt:capability/corporate-bonus-rule-setting` (Governance), and a team designs its bonus structure within them; a Product Team's reading of the corporate bonus rules (stage 1 of `pt:journey/bonus-structure-and-payout`) does not use this capability, which does not precede `pt:capability/bonus-structure-design` (open register-2 pt2-025, Board answer 6).
 
 Other cases:
 
@@ -73,7 +76,7 @@ Other cases:
 
 - `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures".
 - `mgmt:journey/role-and-pay-framework-publication`, stages 3 and 6.
-- Also, per the journey maps: "Adding a role a team needs" (Management, stages 3 and 4); the yearly pay rate adjustment (Management, stages 1 and 4); the company-wide people strategy journey (stage 6); employee HR enquiries (stage 2); the Management Team's own member hiring (stage 3); Business Support's training-material and framework-change journeys and its own hiring; a Product Team's reading of the corporate bonus and pay rules; the Technical Team's role-framework intake and advancement check.
+- Also, per the journey maps: "Adding a role a team needs" (Management, stages 3 and 4); the yearly pay rate adjustment (Management, stages 1 and 4); the company-wide people strategy journey (stage 6); employee HR enquiries (stage 2); the Management Team's own member hiring (stage 3); Business Support's training-material and framework-change journeys and its own hiring; the Technical Team's role-framework intake and advancement check.
 
 ## Specification
 

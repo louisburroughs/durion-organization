@@ -2,9 +2,9 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/plan-service-level-confirmation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
-# Roles and mode are Proposals (AI-led and human-approved; the Site reliability engineer confirms).
-# Not specified because undecided: what a confirmation holds; how it reaches Pricing & subscriptions.
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
+# Roles and mode confirmed by The Board on 9 December 2026 (AI-led and human-approved; the Site reliability engineer confirms).
+# What a confirmation holds and how it reaches Pricing & subscriptions (the requires edge, no context-map row) are decided (open register 2, pt2-032).
 Feature: Plan service level confirmation
   Confirming that the service levels a plan offers can be kept.
 
@@ -39,6 +39,15 @@ Feature: Plan service level confirmation
     When the Site reliability engineer declines it
     Then the plan's service levels are not confirmed
     And the plan is not the product's plan
+
+  # Open register 2, pt2-032: what a confirmation records.
+  Scenario: A confirmation records each service level with its basis
+    Given a drafted plan offers service levels
+    When the Site reliability engineer approves or declines the drafted confirmation
+    Then the confirmation records the drafted plan it refers to
+    And for each service level the plan offers it records the level, whether it can be met and its basis
+    And the basis is measured reliability with the period measured, or the team's recorded target where nothing is measured
+    And it records whether the Site reliability engineer approved or declined it, and the date
 
   # pt-052: Reliability monitoring stays as it is.
   Scenario: Reliability monitoring confirms nothing

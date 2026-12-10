@@ -147,6 +147,8 @@ operations:
       - "tech.not-permitted.employment-side-outside-the-team"
       - "tech.undecided.transfer-move-date"
       - "tech.undecided.membership-change-route-not-defined"
+      - "tech.not-ready.transfer-handover-not-made"
+      - "tech.declined.move-not-agreed-by-member"
     permission: "tech:permission/membership-change-handling/record-membership-change"
     callers:
       roles:

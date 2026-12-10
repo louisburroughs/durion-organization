@@ -9,8 +9,9 @@
 #          ontologies/product-team/domain-models/domain-map.md (Purchasing & outside services; SRE),
 #          pt:catalog/contract/customer-support-to-sre-reported-incidents
 # rules: pt:catalog/invariant/consensus-not-voting
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
-# Not covered, because undecided: how promised service levels are read (the read link has no row yet);
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6),
+#            ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
+# Not covered, because undecided:
 # how the proposal reaches and the decision returns from Consensus decisions & escalation; escalation alignment
 # with SRE beyond reported incidents; support hours and on-call; what else a design contains.
 # See Open questions in capabilities/support-service-design.md.
@@ -60,4 +61,5 @@ Feature: Support service design
   Scenario: A design is made against the promised service levels
     Given service levels have been promised to customers and are kept in the contract register
     When a support service design is proposed
-    Then it is designed against those promised service levels
+    Then the promised service levels are read from the contract register in Sales & customer contracts
+    And it is designed against those promised service levels

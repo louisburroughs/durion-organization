@@ -34,7 +34,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "To measure against the appetite. Open: its form and how it arrives."
+        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Open: its form (policy content, mgmt2-036)."
       - fact: "Control status"
         from: "mgmt:subdomain/compliance"
         personal_data: false

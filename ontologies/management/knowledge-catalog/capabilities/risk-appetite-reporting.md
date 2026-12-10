@@ -14,6 +14,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-071)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
 ---
 
 # Risk appetite reporting
@@ -52,6 +54,8 @@ Settled by a recorded statement of the domain map:
 - A cash shortfall above the risk appetite is reported at once, outside the period; a shortfall within appetite waits for the period's report (steward survey Finance & Investor Relations 4).
 - *Decided 9 December 2026 (open register, mgmt-066):* the appetite is set by `mgmt:capability/risk-appetite-setting` in Governance, which drafts it from Enterprise risk's input, and again when a risk cannot be brought within appetite, and submits it for the board's approval. This capability `requires` that capability: it reports against the appetite and stays a report only.
 - *Decided 9 December 2026 (open register, mgmt-071):* the appetite that crosses from Enterprise risk to Procurement (context-map row 102, with the accepted assessment going back) is the one Governance has set and the board has approved, applied in Enterprise risk's assessment. Enterprise risk does not originate it.
+- *Decided 10 December 2026 (second open register, mgmt2-037):* the approved appetite reaches Enterprise risk over its own Management context-map row, Governance to Enterprise risk: "the risk appetite Governance set and the board approved, and each revision, from `mgmt:capability/risk-appetite-setting`; Enterprise risk applies it and does not originate it". Row 42 (Enterprise risk to Governance, reporting) stays.
+- *Decided 10 December 2026 (second open register, mgmt2-038):* `risk-appetite-setting` is used at stage 2 of `mgmt:journey/delegated-limit-setting`, not in `mgmt:journey/enterprise-risk-reporting-cycle`, whose stage 4 reads the approved appetite over that row. A risk that cannot be brought within appetite reaches Governance on row 42 as Enterprise risk's report; the revision is drafted at stage 2 of `delegated-limit-setting` or as a separate act of `risk-appetite-setting`, not inside stage 4.
 
 Resting on the candidate mode:
 
@@ -59,7 +63,7 @@ Resting on the candidate mode:
 
 Not settled; each is an open question:
 
-- No risk appetite has yet been set by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate; gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 4).
+- No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated is policy content (second open register, mgmt2-036).
 - The position is above the risk appetite: who accepts a residual risk above appetite for the corporation is not decided (gap, `mgmt:journey/risk-treatment`, stage 3).
 - A domain or team has not reported for the period: no rule says whether the position may be reported without it.
 
@@ -85,7 +89,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. Still open: the form in which it is stated, and the context-map row by which it reaches Enterprise risk (the existing row runs from Enterprise risk to Governance only). Needs agreement from `mgmt-strategy-governance`.
+1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk, with each revision. Still open: the form in which it is stated (policy content, mgmt2-036).
 2. What follows when the position is above the appetite, and who accepts a residual risk above appetite.
 3. The reporting period, and whether an event other than a shortfall above appetite starts a report outside it. *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report.
 4. Whether the position may be reported when a domain's or team's report is missing.

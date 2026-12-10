@@ -3,6 +3,8 @@
 # Written from mgmt:catalog/contract/member-tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035).
+# Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064): an AI agent reads facts only.
+# Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065): hand-over of the original.
 #
 # Kept visible: the graph mode is deterministic, with ai-led-human-approved as the secondary mode
 # (the graph holds mode_secondary; no tool-design key does). Only the disposal operation, the one

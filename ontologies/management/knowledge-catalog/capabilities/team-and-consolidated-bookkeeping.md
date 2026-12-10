@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002)
 ---
 
 # Team and consolidated bookkeeping

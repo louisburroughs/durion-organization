@@ -21,6 +21,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-010)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 ---
 
 # Research privacy safeguards
@@ -68,12 +70,16 @@ Decided 7 December 2026 (steward survey, Knowledge Engineering 1, Technical Team
 
 Decided 7 December 2026 (steward survey, Data Management & Security 18, Business Support Team): the team records consent and keeps the personal data from its research in its own restricted store under the retention schedule; its sensitivity follows Business Support's data classification; a privacy referral to Privacy & data protection runs alongside the research and does not stop it.
 
+Decided 10 December 2026 (open register 2, bss2-014): there are two restricted stores, each with one named holder under the retention schedule, and this entry names both once. The **restricted research store**, for practitioner-research personal data, is held in Knowledge acquisition & practitioner research (open register bss-061). The **product research repository**, for usability and research session material, is held by Product design & UX (Conflict 24). They are not the same store. Who holds each is a role question, parked.
+
+Decided 10 December 2026 (open register 2, tech2-049): a practitioner may withdraw at any time; the withdrawal is recorded here and nothing more is recorded from that practitioner. In a pilot of a Technical Team research method the team hosts, the team recruits in Practitioner interviews and observation after the safeguards and consent are recorded here (Practitioner research methods recruits nobody), and the Technical Team's Research method piloting records a pilot with too few practitioners, or one weakened by a withdrawal, as "pilot incomplete".
+
 Not settled (open questions):
 
 - In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3).
 - Which US state privacy law applies, which depends on where practitioners are (same gap); whether Canadian law applies.
 - How long research records are kept: no retention period is written anywhere in the repository.
-- A practitioner who withdraws, or asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).
+- What happens to records already made when a practitioner withdraws (Business Support's privacy policy; policy content), and a practitioner who asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).
 
 ## Rules it depends on
 
@@ -102,5 +108,5 @@ Not settled (open questions):
 4. Settled (Knowledge Engineering 1): the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy. Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold from Records management & retention to Knowledge acquisition & practitioner research; the graph has the relation ("the retention and legal-hold rules the team carries out for the research records it holds").
 6. The privacy requirements row lands in Knowledge acquisition & practitioner research only, while `bss:journey/privacy-requirements-lifecycle`, stage 5, also names the Product engineer (Business Support cross-domain contract, open question 1).
-7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`), or usability session material, which may sit in the research repository with restricted access and its own retention (Product Development 15).
-8. *Decided 9 December 2026 (open register bss-061, pt-010):* the team's own restricted store for research personal data sits in Knowledge acquisition & practitioner research, and it has a named holder under the retention schedule (who holds it is a role question, parked). The product research repository is not a catalog entry of its own: it is described once, here (open register pt-010). `pt-product-development` adds the glossary term "product research repository", held by Product design & UX; whether the restricted store is that repository stays with that term.
+7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`). Usability session material is settled: it sits in the product research repository held by Product design & UX, not in this capability's restricted research store (open register 2, bss2-014); its retention is policy content.
+8. *Decided 9 and 10 December 2026 (open register bss-061, pt-010; open register 2, bss2-014):* two stores. The team's restricted research store for practitioner-research personal data sits in Knowledge acquisition & practitioner research; the product research repository for usability and research session material is held by Product design & UX; each has one named holder under the retention schedule (who holds each is a role question, parked). The repository is not a catalog entry of its own: it is described once, here (open register pt-010), and in the glossary term "product research repository".

@@ -190,6 +190,10 @@ operations:
       - fact: "A released version, for the register"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
+      - fact: "A released design system version"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+        note: "When the release is of a design system, on the row 'design methods & systems'; moved here from design-system-maintenance (open register 2, tech2-028)."
     preconditions: [1, 3]
     guarantees: [1, 2, 5, 6, 7, 8, 9, 12]
     errors:
@@ -254,6 +258,13 @@ events:
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"
     counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/component-maintenance-and-release/publish-component-release"
+  - id: "tech:event/component-maintenance-and-release/design-system-released"
+    direction: emits
+    fact: "A released design system version"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "pt:subdomain/product-design-ux"
     operation: "tech:operation/component-maintenance-and-release/publish-component-release"
 
 open_questions:

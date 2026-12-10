@@ -20,6 +20,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-002)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-004)
 ---
 
 # Team and consolidated bookkeeping: capability contract
@@ -34,7 +37,7 @@ Promises every team and the corporation that the revenue, payments and payroll c
 | A payment | A payment made, with the team it belongs to (context map: "Payments") | Payables (same domain) | Open; flagged yes until decided: an expense belongs to an employee and a card to a card holder (entry, Personal data) | when a payment is recorded |
 | Payroll costs | Payroll costs, with the team they belong to (context map: "Payroll costs") | Payroll & benefits (Human Resources) | Open; flagged yes until decided: whether they arrive per person or per team (entry, open question 8). Held in Payroll & benefits | when payroll costs are recorded |
 | The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting. Open: which capability opens them (entry, open question 2) | no | always |
-| A team's agreed operating budget | The operating budget the team agreed by consensus and recorded, as an agreed message (Finance 8; Team Management 11; Talent Development other 16) | Team budget & P&L (Product Team; candidate role Team finance steward); the Business Support, Technical and Management Teams' own budget subdomains | no | when a team has agreed or revised its budget |
+| A team's agreed operating budget | The operating budget the team agreed by consensus and recorded, as an agreed message (Finance 8; Team Management 11; Talent Development other 16) | Team budget & P&L (Product Team; candidate role Team finance steward; event `pt:event/operating-budget-planning/agreed-budget-handed-over`, emitted by `pt:operation/operating-budget-planning/hand-over-agreed-budget`, under the cross-domain contract on the row "The team's agreed budget, registered"; second open register, pt2-027); the Business Support, Technical and Management Teams' own budget subdomains | no | when a team has agreed or revised its budget |
 | An issued service credit or refund | A credit or refund issued to a team's customer, with the team it belongs to | Revenue collection & billing operations (same domain) | no | when it is issued (Finance 10) |
 | The wish to read a team's books and actuals | Which team and which period; an input fact, not a request that is approved | Product economics & profit participation (Business Support Team); subdomains of Finance & Investor Relations | no | when the books are read |
 
@@ -47,6 +50,7 @@ Promises every team and the corporation that the revenue, payments and payroll c
 | Actuals | Spending and results as recorded in the books (context map: "Actuals") | Capital planning (same domain) | no |
 | The team's actuals | Revenue and cost actuals from the books: payroll cost, supplier, expense and card spend, and issued credits and refunds as costs that reduce net subscription profit (Finance 8 and 10; Team Management 11) | Team budget & P&L (Product Team); the Business Support, Technical and Management Teams' own budget subdomains | Open; flagged yes until decided (entry, Personal data) |
 | Financial records | The records filings come from (context map: "Financial records") | Tax & statutory filings (same domain) | Open |
+| Closed results for the confirmation | Each team's closed results for the period and the closed consolidated results, which a calculated profit participation allocation is tested against | Calculated allocation confirmation (same subdomain; `mgmt:capability/calculated-allocation-confirmation` `requires` this capability, second open register mgmt2-002 and mgmt2-004) | no |
 | Entries held for review at the close | Entries recorded without a posting rule | Financial controller | follows the input |
 
 ## Preconditions
@@ -97,6 +101,7 @@ Edges to other capabilities of the journey *Setting the team's operating budget*
 | --- | --- | --- | --- |
 | Consensus decision-making (`pt:capability/consensus-decision-making`) | precedes | Team and consolidated bookkeeping | The budget is agreed at stage 5, the registration is stage 6. Precondition 4 now rests on the agreement (Finance 8); a change to `requires` is for the graph (pass 2 notes) |
 | Team decision record (`pt:capability/team-decision-record`) | precedes | Team and consolidated bookkeeping | Stage 5 before stage 6; as above |
+| Calculated allocation confirmation (`mgmt:capability/calculated-allocation-confirmation`) | requires | Team and consolidated bookkeeping | The calculated profit participation allocation is confirmed against the closed books (second open register, mgmt2-002) |
 
 ## Links
 
@@ -108,7 +113,7 @@ Edges to other capabilities of the journey *Setting the team's operating budget*
 
 ## Open questions
 
-1. *Settled* (Finance 8; Team Management 11; Talent Development other 16): the agreed budget is registered (guarantee 8). Still open: the context-map rows carrying it, and the actuals, between the books and each team's budget subdomain.
+1. *Settled* (Finance 8; Team Management 11; Talent Development other 16): the agreed budget is registered (guarantee 8). *Settled* (second open register, pt2-027): a Product Team's agreed budget arrives as the event `pt:event/operating-budget-planning/agreed-budget-handed-over` under one cross-domain contract on the existing row "The team's agreed budget, registered" (Product Team context map; Management context map). Still open: the rows and contracts carrying the actuals back to each team, and the agreed budget from the Business Support, Technical and Management Teams' budget subdomains.
 2. Precondition 1 has no capability recorded that makes it true (entry, open question 2).
 3. The personal-data cells follow from what Payroll & benefits and Payables hand over, which is not stated (entry, Personal data and open question 8).
 4. Guarantee 5 rests on the graph's reason for the candidate mode only; what the review tests is not recorded (entry, open question 6).

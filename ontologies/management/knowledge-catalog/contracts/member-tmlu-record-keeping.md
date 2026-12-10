@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # Member TMLU record keeping: capability contract
@@ -39,15 +41,17 @@ Promises a Management Team member and the team that, if the proposal that member
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
 | The agreed TMLU as the member's current TMLU | The content, in the team's own records | Responsibilities & TMLUs | yes; never leaves the team's records |
-| That a member has, or no longer has, a current TMLU, and when it was last agreed | A fact about a record, never its content | Management Team responsibilities steward; work coordinator (Project management) | yes |
+| The facts of a record: that a TMLU exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts (capacity and availability) | Facts about a record, never its content (open register mgmt2-064) | Management Team responsibilities steward; work coordinator (Project management) | yes |
 | That a legal hold is applied or lifted; that a record is disposed of | A fact | Responsibilities & TMLUs | yes |
-| The original, for a termination case | The original TMLU | Governance (`mgmt:journey/termination-tmlu-custody`, stage 2), only when a termination case has opened. Open: how it is handed over | yes |
+| The original, for a termination case | The original Management TMLU record | Governance, the Management Team's own subdomain where it keeps the original (`mgmt:journey/termination-tmlu-custody`, stage 2), only when a termination case has opened; the context-map row "Responsibilities & TMLUs -> Governance" carries it (open register mgmt2-065) | yes |
+| That the original was handed over | Only the fact of the hand-over; the team keeps a copy | Responsibilities & TMLUs | yes |
 
 ## Preconditions
 
 1. The proposal that Management Team members have TMLUs is ratified (domain map, open question 2). **Not true today.**
 2. The person is a member of the Management Team.
 3. For a disposal: the period the retention schedule sets has passed, no legal hold covers the record, and a person has approved it.
+4. For a hand-over of the original: a termination case concerning the member has opened (`mgmt:journey/termination-tmlu-custody`, stage 1, request from Employment & separation; open register mgmt2-065).
 
 ## Guarantees
 
@@ -56,9 +60,9 @@ Promises a Management Team member and the team that, if the proposal that member
 3. The content stays in the team's own records; only a fact about a record leaves it ("The content of a TMLU stays in the team's own records").
 4. A record under a legal hold is not disposed of; a record is not disposed of before the retention schedule allows ("A legal hold suspends the disposal of TMLU records"; "A TMLU record is not disposed of before the retention schedule allows it").
 5. A disposal takes effect only after a person approves it ("A disposal is approved by a person before it takes effect").
-6. An original passes to Governance only when a termination case opens, and the team keeps its own record ("Custody of the original passes to Governance only when a termination case opens").
+6. An original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, by the same route as the other teams' originals; the team keeps a copy and records only the fact of the hand-over ("Custody of the original passes to Governance only when a termination case opens"; open register mgmt2-065). Governance is a subdomain of the Management Team, not a team: both the copy and the original stay with the Management Team. Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original; the record is never kept by the person it concerns (Board answer 10). Who covers the role is a role question and stays open.
 7. The record of a member who leaves is closed and its content passes to no other team ("The TMLU of a member who leaves the team is closed").
-8. No AI agent changes a record's content or reads it without a person (the capability's candidate mode).
+8. No AI agent changes a record's content or reads it without a person (the capability's candidate mode). An AI agent reads only the facts of a record (that a TMLU exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts: capacity and availability), never its content, only with a person accountable, and only to prepare a disposal list a person approves or a commitment match; every other operation is closed to AI agents (open register mgmt2-064; mirrors Business Support, Team Management 8). The access grant lists exactly these facts.
 
 ## Error behaviour
 
@@ -73,6 +77,8 @@ New codes are listed in the run's notes for `contracts/errors.md`.
 | A record is asked for and none exists | `mgmt.not-found.member-tmlu-record-not-found` (new) | Nothing changes | Checks the member |
 | A disposal is asked for while a hold covers the record | `mgmt.declined.member-tmlu-records-under-legal-hold` (new) | The record is kept (guarantee 4) | Waits until the hold is lifted |
 | A disposal is asked for and no retention period is set | `mgmt.undecided.member-tmlu-record-retention-period` (new) | The record is kept | Stops and raises the open question |
+| The original is to be handed over and no termination case concerning the member has opened | `mgmt.declined.original-tmlu-for-termination-cases-only` (exists) | Nothing passes to Governance; the record stays in the team's records (guarantee 6) | Keeps the record in the team's own TMLU records |
+| An AI agent asks for the content of a record, or for a fact outside the agreed list or purpose | `mgmt.not-permitted.member-tmlu-content-stays-in-team-records` (exists) | No content is given (guarantee 8) | Reads the listed facts only, with a person accountable |
 
 ## Rules enforced
 
@@ -91,13 +97,13 @@ New codes are listed in the run's notes for `contracts/errors.md`.
 - Capability entry: [`../capabilities/member-tmlu-record-keeping.md`](../capabilities/member-tmlu-record-keeping.md)
 - Specification: [`../specifications/member-tmlu-record-keeping.feature`](../specifications/member-tmlu-record-keeping.feature)
 - The same capability in other teams: [Technical](../../../technical/knowledge-catalog/contracts/tmlu-record-keeping.md)
-- Cross-domain contracts it relies on: none exists; no context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs.
+- Cross-domain contracts it relies on: none exists; no context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs. The row "Responsibilities & TMLUs -> Governance" (open register mgmt2-065) is between two subdomains of the Management Team's own domains; no contract is written for it here.
 
 ## Open questions
 
 1. Ratification of Management Team TMLUs (entry, open question 1).
 2. The retention period and its start (entry, open question 2).
 3. No context-map row for the schedule, a hold or the TMLU procedures (entry, open question 3).
-4. Whether an AI agent may read the records (entry, open question 4).
-5. How custody of the original passes to Governance (entry, open question 6).
+4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads facts only, never content (guarantee 8).
+5. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody passes at stage 2 of `mgmt:journey/termination-tmlu-custody` when a termination case opens; the team keeps a copy (guarantee 6). Still open: who covers the governance role (a role question).
 6. Law on a TMLU as an employment record: none is stated.

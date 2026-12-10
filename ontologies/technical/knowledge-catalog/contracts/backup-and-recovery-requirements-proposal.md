@@ -29,12 +29,10 @@ Promises the Management Team's Standards subdomain that every set of proposed ba
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A specialist draft | Backup and recovery requirements drafted by a specialist subdomain (steward survey, Architecture & Standards 4) | Reliability & observability practices (Delivery Practices & Tooling), through `tech:capability/backup-and-recovery-practice`, on a Technical-internal context-map row to Technical standards (tech-042, 9 December 2026); Business Support's Records management & retention and Security policy & risk review the draft before it is submitted | no | always |
-| Backup and recovery patterns | Patterns in the reference architectures | Reference architectures & patterns, same domain (row "proven patterns"; Reference architect) | no | when a pattern applies |
-| The corporate continuity plan the requirements sit beside | What the corporation's own plan relies on from products | Enterprise risk (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
-| Reliability practices | Practices that help teams meet the requirements | Reliability & observability practices (graph edge). Open: no context-map row (entry, open question 3) | no | Open |
-| Security and privacy policies built into the draft | The policies the requirements must meet | Technical standards (`tech:capability/security-policy-incorporation`) | no | when a policy applies |
+| A specialist draft | Backup and recovery requirements drafted by a specialist subdomain (steward survey, Architecture & Standards 4) | Reliability & observability practices (Delivery Practices & Tooling), drafted by `tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements` in `tech:capability/backup-and-recovery-practice`, the only drafting of them, on a Technical-internal context-map row to Technical standards (tech-042, 9 December 2026; open register 2, tech2-030); Business Support's Records management & retention and Security policy & risk review the draft before it is read here and submitted | no | always |
 | The approved backup and recovery requirements in force | The requirements and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision |
+
+The drafting inputs (backup and recovery patterns from Reference architectures & patterns, the security and privacy policies built in by `tech:capability/security-policy-incorporation`, the requirements in force for a revision, and the corporate continuity plan, whose route stays open) are inputs of the drafting operation in `tech:capability/backup-and-recovery-practice`, not of this capability, which only submits (open register 2, tech2-030).
 | The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |
 | Standards' decision on the proposal | Approved, or returned with reasons | Standards (`mgmt:role/standards-steward`) | no | after submission |
 
@@ -42,7 +40,7 @@ Promises the Management Team's Standards subdomain that every set of proposed ba
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Drafted backup and recovery requirements | Requirements drafted with AI, awaiting the Standards proposer | Standards proposer | no |
+| Drafted backup and recovery requirements, declined | A draft the Standards proposer does not own as a proposal, returned unsubmitted (guarantee 3) | Reliability & observability practices (the drafter) | no |
 | Proposed backup and recovery requirements | The Technical Team's proposal, as the Standards proposer approved it | Standards (`tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`) | no |
 | The proposal with Standards' decision | A submitted proposal and the decision returned on it | Technical standards (Standards proposer; Reference architect) | no |
 

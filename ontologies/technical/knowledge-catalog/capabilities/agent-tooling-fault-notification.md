@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-004)
 ---
 
 # Agent tooling fault notification
@@ -104,7 +105,7 @@ None is needed. A warning names the tooling, the fault and the corrected version
 
 ## Open questions
 
-1. **How the incident findings arrive.** Partly decided: a lesson from an incident goes directly into Incident practice guidance (Reliability & observability practices), and Product Team innovation intake leaves the route, so stage 2 of the journey uses Incident practice guidance (decisions-steward-survey, Delivery Practices & Tooling 3 and 7; this domain agrees to the stage change). Still open: no context-map row carries the findings about agent tooling on from there to Automation & agent tooling. Needs agreement from `tech-delivery-practices-tooling`.
+1. **How the incident findings arrive.** Partly decided: a lesson from an incident goes directly into Incident practice guidance (Reliability & observability practices), and Product Team innovation intake leaves the route, so stage 2 of the journey uses Incident practice guidance (decisions-steward-survey, Delivery Practices & Tooling 3 and 7; this domain agrees to the stage change). Still open: no context-map row carries the findings about agent tooling on from there to Automation & agent tooling. Needs agreement from `tech-delivery-practices-tooling`. Decided (open-register-2 tech2-004): the journey's stage 2 keeps a gap, worded "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."; stage 2 keeps its use of Incident practice guidance and does not use Product Team innovation sharing. Drawing the row is not decided.
 2. **This journey or the fault-correction journey.** Decided: incident learning hands confirmed faults to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2). Closed (open-register tech-039): there is no new capability `agent-tooling-fault-correction`; the correction of agent tooling is that existing journey, which runs from report to corrected version using this capability, widened to warn at once, supply the corrected version and take confirmed faults handed over from incident learning. The graph's stage 4 of `tech:journey/agent-incident-learning` still names "Correction of tooling and notice to adopters"; renaming it is a graph change listed in the open-register notes.
 3. **Route to the Product Team.** No context-map row in either team carries a fault warning or a corrected version of agent tooling to Product engineering. Needs agreement from `pt-product-development`.
 4. **Rows inside the Technical Team.** No row carries the adopting teams from Reusable frameworks & components, or the corrected version to Packaging & dissemination for adoption help. Needs agreement from `tech-architecture-standards` and `tech-experimentation-innovation`.

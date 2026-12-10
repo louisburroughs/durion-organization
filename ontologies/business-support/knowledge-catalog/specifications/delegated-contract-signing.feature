@@ -5,12 +5,14 @@
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Roles named here are candidate roles from the graph; none is agreed (which role signs is bss-014, parked).
+# Roles named here are candidate roles from the graph; none is agreed (which role signs is bss-014 and bss2-025, parked).
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
-# Not covered, because undecided: a person on the list who does not sign; where the signed contract is kept.
+# Not covered, because undecided: how long the record of the signing is kept (Records management & retention sets it).
 # See Open questions in capabilities/delegated-contract-signing.md.
 Feature: Delegated contract signing
   A contract found within the delegated signature limit is signed by a Contract support role on Governance's list of signatories.
@@ -55,3 +57,32 @@ Feature: Delegated contract signing
     When an AI agent is asked to sign it
     Then nothing is signed
     And the signature is given only by a person on the list
+
+  Scenario: An unavailable signer's contract passes to another person on the list
+    Given a final contract has been found within the delegated signature limit
+    And the person on Governance's list who was to sign it is unavailable
+    When the contract is to be signed under the delegated authority
+    Then it passes to another holder of the Contract support signing role on Governance's list
+    And it is not sent to Governance as above the limit
+
+  Scenario: A signer who declines on the merits returns the contract to the team
+    Given a final contract has been found within the delegated signature limit
+    When a person on Governance's list declines to sign it on the merits
+    Then nothing is signed
+    And the contract returns to the team that asked with the reason
+    And it is not sent to Governance as above the limit
+    And the team may revise it and ask again
+
+  Scenario: A contract nobody on the list can sign returns to the team
+    Given a final contract has been found within the delegated signature limit
+    And no holder of the Contract support signing role on Governance's list can sign it
+    When the contract is to be signed under the delegated authority
+    Then nothing is signed
+    And the contract returns to the team that asked with the reason
+
+  Scenario: The record of the signing is kept in Contract support
+    Given a final contract was signed within the limit by a person on Governance's list
+    When the signing is recorded
+    Then Contract support keeps a record of who signed, when, under which entry of Governance's signing authority register and which limit
+    And the signed contract itself goes to the team that asked
+    And the record is kept for as long as Records management & retention sets

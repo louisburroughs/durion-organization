@@ -228,6 +228,10 @@ operations:
       Never on an assumed period and never while a hold applies. It disposes of
       no closed customer's data (Customer environment closure), sets no period
       and places or lifts no hold. Backups are disposed of by dispose-backup.
+      Entries in the AI agent's action trail are disposed of in
+      production-ai-agent-oversight (dispose-agent-action-trail), not here;
+      this capability covers them only as part of a backup it disposes of
+      (open register 2, pt2-047).
     inputs:
       - fact: "The retention schedule and legal holds"
         from: "bss:subdomain/records-management-retention"

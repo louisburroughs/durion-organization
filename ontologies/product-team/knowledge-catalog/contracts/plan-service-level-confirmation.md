@@ -48,6 +48,7 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 2. Where there are no measurements, the confirmation states that it rests on the team's recorded targets; with neither, nothing is confirmed (scenarios in precondition 1; open register, pt-052).
 3. A drafted confirmation is not a confirmation until approved; a declined one leaves the plan not the product's plan (scenarios "A drafted confirmation that is not approved is not a confirmation", "A declined confirmation does not stand").
 4. Reliability monitoring confirms nothing (scenario "Reliability monitoring confirms nothing").
+5. A confirmation records the drafted plan, and for each service level the level, whether it can be met and its basis, with the approval or decline and the date (scenario "A confirmation records each service level with its basis"; open register 2, pt2-032).
 
 ## Error behaviour
 

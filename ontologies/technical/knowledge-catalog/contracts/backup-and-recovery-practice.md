@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-030)
 ---
 
 # Backup and recovery practice: capability contract
@@ -42,6 +43,10 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | Check definitions for the approved requirements | The requirements in testable form | Technical standards (`tech:catalog/contract/standards-check-definition`). Open: no context-map row to this subdomain (entry, open questions 4 and 5) | no | Open |
 | A recovery demonstration | That backing up, restoring and recovering with the practice was demonstrated in a tools-development sandbox | Reliability & observability practices (graph mode reason "demonstrate recovery") | no | Open: whether before acceptance (entry, open question 7) |
 | The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
+| Backup and recovery patterns | Proven patterns the drafted requirements draw on | Reference architectures & patterns (row "proven patterns"); taken over from the removed drafting operation of Backup and recovery requirements proposal (open register 2, tech2-030) | no | when drafting requirements and a pattern applies |
+| Security and privacy policies built into the draft | Business Support's security and privacy policies, as built in by Security policy incorporation | Technical standards; taken over (open register 2, tech2-030) | no | when drafting requirements and a policy applies |
+| The approved backup and recovery requirements in force | The requirements a revision starts from | Standards, Management Team; taken over (open register 2, tech2-030) | no | when revising requirements |
+| The corporate continuity plan the requirements sit beside | The plan in Enterprise risk | Open: graph source is Enterprise risk; no context-map row carries it (open register 2, tech2-030, stays open) | no | Open |
 | That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); DevOps asks through SRE and the "pipeline tooling, CI checks" row (open register, tech-074) | no | when a team asks |
 
 ## Outputs
@@ -52,7 +57,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | A recorded recovery demonstration | That a recovery was demonstrated with the practice in a named tools-development sandbox, and whether it worked | Reliability & observability practices | no |
 | An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1), and through SRE and the "pipeline tooling, CI checks" row to DevOps (open register, tech-074); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
-| The drafted backup and recovery requirements | The requirements this capability drafts, for `tech:capability/backup-and-recovery-requirements-proposal` to submit to Standards (open register, tech-042); Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards | Technical standards, on a Technical-internal row (`tech-architecture-standards` holds the receiving side) | no |
+| Drafted backup and recovery requirements | The requirements this capability drafts, the only drafting of them, for `tech:capability/backup-and-recovery-requirements-proposal` to submit to Standards (open register, tech-042); Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards | Standards proposer (`tech:role/standards-proposer`), Technical standards, on the Technical-internal row "drafted backup and recovery requirements, for submission"; the draft is held here and `approve-backup-requirements-proposal` reads it from Reliability & observability practices after Business Support's review (open register 2, tech2-030; `tech-architecture-standards` holds the receiving side) | no |
 
 ## Preconditions
 
@@ -72,7 +77,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 6. An offered practice binds no team and adds nothing to the approved requirements; only the requirements approved in Standards bind (scenario "An offered practice binds no team and adds nothing to the approved requirements"; Technical domain map, purpose and Decisions from review; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
 7. A practice sets no retention period for backups, overrides no legal hold and sets nothing in the corporate continuity plan (scenario "A practice leaves retention and legal holds to Records management & retention"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; Management policy above, point 1).
 
-8. This capability drafts the backup and recovery requirements and approves none: the draft goes to Technical standards through `tech:capability/backup-and-recovery-requirements-proposal`, which only submits it; Records management & retention and Security policy & risk (Business Support) review the draft before it goes to Standards; Standards approves (open register, tech-042; needs agreement from `bss-data-management-security` for the review).
+8. This capability drafts the backup and recovery requirements, and is the only place they are drafted, and approves none: `tech:capability/backup-and-recovery-requirements-proposal` reads the draft from this subdomain and only submits it (open register 2, tech2-030: its own drafting operation is removed and its inputs merged here); Records management & retention and Security policy & risk (Business Support) review the draft before it goes to Standards; Standards approves (open register, tech-042; needs agreement from `bss-data-management-security` for the review).
 
 It promises nothing about what the requirements hold, how often a team backs up or rehearses, whether a rehearsal may touch production, what is checked before acceptance, or how a superseded practice is withdrawn (entry, open questions 2, 7, 8 and 9).
 
@@ -93,6 +98,8 @@ All `tech.` codes are new and proposed in this run's notes, except those marked 
 | The capability is asked to require a team to use a practice, or to treat it as adding to the approved requirements | `tech.declined.backup-recovery-practice-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement comes only from Standards, proposed through Technical standards |
 | A practice is asked to set a retention period for backups or to lift or override a legal hold | `tech.declined.backup-retention-is-set-in-records-management` | Nothing is set or lifted here (guarantee 7) | Takes it to Records management & retention (Business Support Team) |
 | The approved requirements or their check definitions are to be drawn on and no row carries them to this subdomain | `tech.undecided.approved-backup-requirements-route-to-practice` | Nothing is drawn on an assumed route | Stops and raises the open question (entry, open question 4) |
+| Drafted requirements are to draw on the corporate continuity plan and no row carries it to this subdomain | `tech.undecided.backup-requirements-input-route` (existing; meaning to be reworded for the drafting here, open register 2, tech2-030) | Nothing is drawn on an assumed route | Stops and raises the open question (open question 8) |
+| Drafting the requirements is asked to set or change the corporate continuity plan | `tech.declined.continuity-plan-not-set-here` (existing) | The plan is unchanged (guarantee 7) | Takes it to Enterprise risk (Corporate continuity planning) |
 | It is needed whether backup and restore tooling is provided here or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` (existing) | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 6) |
 | It is needed what is checked, and whether a recovery is demonstrated, before a practice is accepted | `tech.undecided.backup-recovery-practice-checks-before-acceptance` | Nothing is accepted on an assumed check | Stops and raises the open question (entry, open question 7) |
 | A practice would say whether a team's rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 8) |
@@ -134,3 +141,5 @@ Not reported: an edge with Recovery exercising (`pt:capability/recovery-exercisi
 5. The line with Standards check definition and with Monitoring tooling provision (entry, open questions 5 and 6).
 6. What is checked before acceptance, and whether a demonstration comes first (entry, open question 7).
 7. Withdrawing a superseded practice (entry, open question 9).
+8. How the corporate continuity plan reaches the drafting of the requirements: no context-map row carries it from Enterprise risk (open register 2, tech2-030, which left this input open).
+9. *Closed* (open register 2, tech2-030, 10 December 2026): the drafting of the requirements sits only here; Backup and recovery requirements proposal's drafting operation is removed and its inputs merged into `propose-backup-recovery-requirements`.

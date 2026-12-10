@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor selection guidance
@@ -33,7 +34,7 @@ Subdomain **Vendor management advice**, in the **Procurement Advisory** domain o
 The graph relates the capability to three other places:
 
 - **Sourcing & purchasing advice** (same domain), "hand-over of the vendors under consideration". The Business Support context map carries the row "Sourcing & purchasing advice | Vendor management advice | vendors chosen | Advice follows a vendor from selection into the relationship". The two subdomains are in one domain and may share a model (shared kernel: "Vendor, sourcing option"). The row says "vendors chosen" and the graph "vendors under consideration" (Open questions, 3).
-- **Purchasing & outside services** (Product Team, Finance), "destination of the guidance; the choice of vendor". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team (Open questions, 2).
+- **Purchasing & outside services** (Product Team, Finance), "destination of the guidance; the choice of vendor". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side. Vendor management advice has one row of its own to a Product Team, "Vendor management advice", but it carries supplier-risk guidance and the checklist only (open register bss-022; cross-domain contract `vendor-management-to-purchasing-outside-services-vendor-management-advice`, second open register bss2-051), not this guidance (Open questions, 2).
 - **Compliance** (Management Team), "the sanctions and export screening of the parties Durion deals with, vendors included". No context-map row links Vendor management advice and Compliance (Open questions, 5).
 
 ## Roles
@@ -114,7 +115,7 @@ Nothing in the Business Support or Management RAG covers how a vendor is chosen,
 ## Open questions
 
 1. **The content of the standing guidance.** The graph has "criteria and steps" as standing guidance and a "vendor selection checklist" kept by the Procurement guidance curator. None is written, so no criterion can be stated or applied today.
-2. **No context-map row runs from Vendor management advice to a Product Team.** The row "sourcing and vendor advice" names Sourcing & purchasing advice only (that cross-domain contract, open question 2). Whether vendor guidance crosses on that row, or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
+2. **No context-map row carries this guidance from Vendor management advice to a Product Team.** The subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The row "sourcing and vendor advice" names Sourcing & purchasing advice only (that cross-domain contract, open question 2). Whether vendor selection guidance crosses on one of those rows, or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
 3. **"Vendors chosen" or "vendors under consideration".** The context-map row from Sourcing & purchasing advice carries "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice. Which is meant is not recorded.
 4. **Settled: the checks come before the team's choice** (Data Management & Security 12; People Enablement 10 for recruiting partners; Shared Operations 6 for the Management Team's own purchases). In `pt:journey/outside-service-contracting` selection guidance, the vendor security requirements and a security risk assessment still share stage 2; ordering that stage is a journey change for the graph, not made in this entry.
 5. **How a team's vendor reaches sanctions and export screening.** `bss:journey/vendor-selection-advice` stage 5 records the gap: "How a team's vendor reaches Management's screening (request, list, or self-check) is not defined." Neither journey examined here has a screening stage. Needs agreement from `mgmt-risk-compliance`.

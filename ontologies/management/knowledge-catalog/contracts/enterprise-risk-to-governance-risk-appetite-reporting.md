@@ -22,6 +22,8 @@ sources:
   - mgmt:catalog/capability/risk-appetite-reporting
   - mgmt:catalog/specification/risk-appetite-reporting
   - mgmt:catalog/contract/board-reporting
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
 ---
 
 # Risk appetite reporting: cross-domain contract
@@ -50,7 +52,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The risk appetite | What Governance has set. Open: its form, and how it reaches Enterprise risk; the row runs one way and no capability in Governance names the setting (open question 1) | no | Before a position can be measured against it |
+| The risk appetite | What Governance has set in `mgmt:capability/risk-appetite-setting` and the board has approved, and each revision. It does not travel on this row: it reaches Enterprise risk over its own row, Governance to Enterprise risk (second open register, mgmt2-037). Open: its form (policy content, mgmt2-036) | no | Before a position can be measured against it |
 
 ## Permitted interactions
 
@@ -61,7 +63,7 @@ Kind of interface: an agreed message between two domains of one team.
 | Enterprise risk | Report the approved risk position against the appetite | Set or change the risk appetite; pass a draft as the report; include a fact about one person |
 | Governance | Read the report; use it in the board's reporting; set and check the risk appetite | Be given, or ask for, individual people data through the report |
 
-Whether Governance may send a report back, or ask for one outside the period, is Open (open question 3).
+Whether Governance may send a report back, or ask for one outside the period, is Open (open question 3). A risk that cannot be brought within appetite reaches Governance on this row as Enterprise risk's report; the revision of the appetite is drafted in Governance (stage 2 of `mgmt:journey/delegated-limit-setting` or a separate act of `risk-appetite-setting`), never in Enterprise risk (second open register, mgmt2-038).
 
 ## Shared meaning
 
@@ -86,11 +88,11 @@ Codes are raised by the capability contract; all are new in this run.
 - Capability contracts on each side: Enterprise risk: [`risk-appetite-reporting`](risk-appetite-reporting.md). Governance: [`board-reporting`](board-reporting.md), which takes the risk appetite reporting as an input.
 - Specifications: [`../specifications/risk-appetite-reporting.feature`](../specifications/risk-appetite-reporting.feature)
 - Rules: none in the catalog; the context-map row above.
-- Decisions: none recorded for this link.
+- Decisions: open register mgmt-066 and mgmt-071; second open register mgmt2-037 (the row back) and mgmt2-038.
 
 ## Open questions
 
-1. How the risk appetite is set and reaches Enterprise risk. Needs agreement from `mgmt-strategy-governance`.
+1. *Decided (open register mgmt-066; second open register mgmt2-037):* the appetite is set in Governance by `risk-appetite-setting`, approved by the board, and reaches Enterprise risk over the row Governance to Enterprise risk. Still open: the form in which it is stated (policy content, mgmt2-036).
 2. What the reported position contains; the enterprise risk taxonomy is not defined.
 3. The reporting period; whether Governance may ask for a report outside it or send one back.
 4. What follows a position above the appetite.

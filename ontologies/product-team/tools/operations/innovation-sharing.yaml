@@ -133,12 +133,13 @@ operations:
     open_note: "Contract open questions 5 and 7: whether the Technical Team may decline at intake, and which Technical subdomain receives it. Settled: the Innovation liaison approves alone (Product Evolution 1); the outcome and credit come back (Product Evolution 5)."
 
   - id: "pt:operation/innovation-sharing/record-innovation-outcome-and-adoption-report"
-    purpose: "Record, against the innovation in Local innovation, the outcome and credit and the adoption report the Technical Team sent back."
+    purpose: "Record, against the innovation in Local innovation, the outcome and credit, the experiment's findings and the adoption report the Technical Team sent back."
     kind: command
     when_to_use: >-
       Use it when the Technical Team's innovation intake has sent the origin team the outcome of validating and generalizing the innovation and the credit for the discovery, or Innovation adoption reporting has sent the adoption report.
+      Also use it when the same intake sends the findings of a Technical Team experiment on the innovation.
       Nothing in the hand-over waits for it.
-      (Open register, pt-062, pt-075, tech-079.)
+      (Open register, pt-062, pt-075, tech-079; open register 2, tech2-044.)
     when_not_to_use: >-
       Do not use it before the innovation has been handed over.
       It changes nothing in what was shared, assigns no intellectual property and asks the Technical Team to approve nothing.
@@ -153,12 +154,17 @@ operations:
         personal_data: false
         required: conditional
         note: "Sent by Innovation adoption reporting (tech:capability/innovation-adoption-register) on the 'innovations discovered locally' link."
+      - fact: "The experiment's findings"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: conditional
+        note: "When the Technical Team ran an experiment on the innovation; sent by tech:capability/product-team-innovation-intake at stage 6 of tech:journey/innovation-intake-and-experiment on the row to Local innovation (open register 2, tech2-044)."
     outputs:
-      - fact: "The outcome, credit and adoption report attached to the innovation's record"
+      - fact: "The outcome, credit, experiment's findings and adoption report attached to the innovation's record"
         to: "pt:subdomain/local-innovation"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 7, 8]
+    guarantees: [4, 7, 8, 11]
     errors:
       - "pt.not-found.innovation-not-found"
     permission: "pt:permission/innovation-sharing/record-innovation-outcome-and-adoption-report"
@@ -219,6 +225,7 @@ events:
 
 open_questions:
   - "The operation record-innovation-outcome-and-adoption-report records the outcome and credit the Technical Team's innovation intake sends back (Product Evolution 5; open register, pt-075, tech-079) and the adoption report sent on the 'innovations discovered locally' link (Experimentation & Innovation 2; contract guarantee 7) (open register, pt-062). permissions.yaml and access-capabilities.yaml need reassembling by generate_tools.py. Whether the Technical Team may decline at intake is open (contract open question 5)."
+  - "Open register 2, tech2-044: the Innovation generalizer may ask the origin team about the innovation's meaning through tech:capability/product-team-innovation-intake; the answer is advice that does not bind the team to adopt the generalized result (contract guarantee 12). No operation here gives that answer yet: which one does, and who answers for the team, are open (contract open question 9). The outcome of pt:journey/local-innovation-sharing is decided (open register 2, pt2-054)."
   - "Verify the subdomain ids tech:subdomain/generalization-validation and tech:subdomain/reusable-frameworks-components exist in the Technical graph before the operation's inputs are assembled."
   - "The Technology researcher is a caller of the read operation because the Technical Team's intake receives what is shared; the graph gives the role no edge to this capability."
   - "The personal-data flags assume a write-up names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."

@@ -15,8 +15,14 @@
 # safeguards are offered for adoption and bind only where Standards approves them or they carry Business Support's
 # privacy policy. (Data Management & Security 18): personal data is kept in the team's own restricted store under the
 # retention schedule, at the data classification's sensitivity; a privacy referral runs alongside the work.
+# Decided 10 December 2026 (open register 2, bss2-014): two restricted stores, each with one holder: the restricted
+# research store in Knowledge acquisition & practitioner research, the product research repository in Product design & UX.
+# (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner.
+# Sources: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 # Not covered, because undecided: in what form a practitioner's consent is obtained; which US state
-# (or Canadian) law applies; how long research records are kept; a practitioner who withdraws.
+# (or Canadian) law applies; how long research records are kept; what happens to records already made when a
+# practitioner withdraws (Business Support's privacy policy).
 # See Open questions in capabilities/research-privacy-safeguards.md.
 Feature: Research privacy safeguards
 
@@ -82,3 +88,17 @@ Feature: Research privacy safeguards
     Given the team's research has been referred to Privacy & data protection
     When the referral has not yet been answered
     Then the research goes on under the safeguards applied to it
+
+  Scenario: Practitioner research data and usability session material are kept in two stores, each with its holder
+    Given the team holds personal data from practitioner research
+    And the team holds usability and research session material
+    When the team keeps them
+    Then the practitioner research personal data is kept in the restricted research store held in Knowledge acquisition & practitioner research
+    And the usability and research session material is kept in the product research repository held by Product design & UX
+    And each store has one named holder under the retention schedule
+
+  Scenario: A withdrawal is recorded and nothing more is recorded from the practitioner
+    Given a practitioner's consent has been recorded
+    When the practitioner withdraws
+    Then the withdrawal is recorded as part of the safeguards
+    And nothing more is recorded from that practitioner

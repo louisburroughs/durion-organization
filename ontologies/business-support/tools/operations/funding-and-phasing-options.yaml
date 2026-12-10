@@ -85,7 +85,6 @@ operations:
       - "bss.not-ready.plan-and-shortfall-not-stated"
       - "bss.undecided.plan-against-funding-envelope"
       - "bss.undecided.funding-for-not-yet-profitable-product"
-      - "bss.undecided.funding-beyond-budget-route"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/funding-and-phasing-options/propose-alternatives"
@@ -107,8 +106,9 @@ operations:
       exist, the effect of each on them.
     when_not_to_use: >-
       It is never an approval, a refusal or a funding decision, and it records no choice for the
-      team: the team decides by consensus and may take none. Do not use it to tell a team that
-      an alternative needing more funding is available: that route is undecided.
+      team: the team decides by consensus and may take none. Do not use it to present an
+      alternative needing more funding as funded: the advice names the team's separate funding
+      request to Product portfolio management as the route, and makes no request itself.
     inputs:
       - fact: "Proposed alternatives, and the modelled effect of each on product results"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
@@ -122,14 +122,18 @@ operations:
       - fact: "The effect of each alternative on product results"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
+      - fact: "That no option fits, and what is missing: the remaining shortfall, or the inputs, funding or scope it lacked (when no alternative makes the plan fit; never a refusal)"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "The route for more funding, named in the advice: a separate funding request from the team to Product portfolio management"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
       - fact: "Record of the alternatives (open: whether, where and for how long they are recorded is not decided; contract open question 7)"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
-    errors:
-      - "bss.undecided.no-fitting-alternative"
-      - "bss.undecided.funding-beyond-budget-route"
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors: []
     permission: "bss:permission/funding-and-phasing-options/issue-alternatives"
     callers:
       roles:
@@ -137,7 +141,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The record of the alternatives is open, and so is what is issued when no alternative fits (contract open questions 4 and 7)."
+    open_note: "When no alternative fits, advice still goes out saying so and naming what is missing, never a refusal, and the route for more funding is named as the team's separate funding request to Product portfolio management (open register 2, bss2-023; Product Team decisions, Finance 9); `bss.undecided.no-fitting-alternative` and `bss.undecided.funding-beyond-budget-route` are no longer raised. Still open: the record of the alternatives (contract open question 7)."
 
 events:
   - id: "bss:event/funding-and-phasing-options/alternatives-set-out"
@@ -152,7 +156,7 @@ open_questions:
   - "No operation for the team to make the request: it arrives as an input fact over the cross-domain contract, so that it does not read as a gate."
   - "A newly authorized product (this journey): whether the capability applies to needs set against a funding envelope with no budget yet is undecided (contract open question 1); the propose operation stops."
   - "The funding envelope has no context-map row to this subdomain and no defined content (contract open question 2): no read operation on it is designed."
-  - "An alternative that needs more funding has no recorded route to the Management Team (contract open question 4): no hand-over operation or event is designed."
+  - "An alternative that needs more funding: the route is the team's own separate funding request to Product portfolio management (Product Team decisions, Finance 9; open register 2, bss2-023). The advice names it; no hand-over operation or event is designed here, because the request is the team's, not Financial Advisory's."
   - "The team's choice is not reported back by any recorded message (cross-domain contract, open question 7): no record operation for it is designed."
   - "Record of the alternatives (contract open question 7): no read or list operation is designed, because nothing says they are kept."
   - "The secondary mode (ai-led-human-approved) would add an approve operation before the alternatives are issued; nothing decides when it applies."

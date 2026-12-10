@@ -9,7 +9,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
 #          cross-team change, stage 9 and outcome),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9 and 10),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053, tech-054)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053, tech-054),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041, tech2-042)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The first two scenarios rest on the graph's candidate mode (AI-led and human-approved) and its reason,
 # not on a recorded decision.
@@ -62,3 +63,9 @@ Feature: Portability pattern capture
     When the pattern is shown
     Then it is marked "ontology check missing"
     And it is not shown as preserving the ontology
+
+  Scenario: The ontology check of a pattern's transfers is read, not run, here
+    Given a pattern draws on a transfer of an application that has a product catalog
+    When the pattern is drafted
+    Then the result of the check run in Ontology consistency checking and Ontology coverage measurement is read
+    And Portability pattern capture runs no ontology check of its own

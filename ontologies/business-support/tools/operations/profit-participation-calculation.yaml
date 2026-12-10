@@ -62,6 +62,11 @@ operations:
         personal_data: false
         required: always
         note: "The period of the product-level P&L view (survey decision, Financial Advisory 1); how often the calculation is made is open (contract open question 3)."
+      - fact: "A decline of the calculated allocation, with its reason: which team's figure or which total does not agree with the books (which test failed and the difference found)"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "Only for a recalculation after a decline; it arrives on `mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined` and starts the recalculation (open register 2, mgmt2-005 and mgmt2-006)."
     outputs:
       - fact: "The calculated result: the team's profit participation under the rules in force, awaiting approval"
         to: "bss:role/profit-participation-calculator"
@@ -183,7 +188,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team."
     open: true
-    open_note: "Added by open register bss-081. The event it consumes is this file's proposed id for the Management side; `mgmt-finance-investor-relations` is to mirror it. The issued fact lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095); whether the issued fact can name a member is open (contract open question 6)."
+    open_note: "Added by open register bss-081. The event it consumes, `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, is the id the Management side emits and carries the confirmed outcome only; a decline travels on its own event to `propose-profit-participation` (open register 2, bss2-020, mgmt2-006). The issued profit participation itself lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095; open register 2, bss2-021). Still open: whether the issued fact can name a member (contract open question 6) and the approver role (open register 2, bss2-019, a role question)."
 
   - id: "bss:operation/profit-participation-calculation/hand-over-rules-dispute"
     purpose: "Passes a team's dispute of an issued figure that turns on the profit participation rules to Accounting & financial reporting, after it has been taken up first in Product economics & profit participation."
@@ -277,15 +282,22 @@ events:
     operation: "bss:operation/profit-participation-calculation/approve-profit-participation"
   - id: "mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed"
     direction: consumes
-    fact: "That Accounting & financial reporting has confirmed the calculated allocation against the books, or has not confirmed it"
+    fact: "That Accounting & financial reporting has confirmed the calculated allocation against the books (the confirmed outcome only; open register 2, bss2-020)"
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
     counterpart: "mgmt:subdomain/accounting-financial-reporting"
     operation: "bss:operation/profit-participation-calculation/issue-profit-participation"
+  - id: "mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined"
+    direction: consumes
+    fact: "That Accounting & financial reporting has declined to confirm the calculated allocation, with the reason: which team's figure or which total does not agree with the books (open register 2, mgmt2-005 and mgmt2-006)"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "bss:operation/profit-participation-calculation/propose-profit-participation"
 
 open_questions:
   - "A product with no profit gets no figure (survey decision, Financial Advisory 10); stage 5 of bss:journey/new-product-economics leaves the journey."
-  - "Accounting & financial reporting confirms the figures before they are issued (survey decision, Financial Advisory 9; open register bss-081): returning and issuing are two operations, `approve-profit-participation` (returns the calculated allocation) and `issue-profit-participation` (runs only after the confirmation event is consumed). The confirming step is `mgmt:capability/calculated-allocation-confirmation`, mode ai-led-human-approved with secondary deterministic, provider in-house (open register bss-027); a person in Accounting & financial reporting confirms before the figures issue."
+  - "Accounting & financial reporting confirms the figures before they are issued (survey decision, Financial Advisory 9; open register bss-081): returning and issuing are two operations, `approve-profit-participation` (returns the calculated allocation) and `issue-profit-participation` (runs only after the confirmation event is consumed). The confirming step is `mgmt:capability/calculated-allocation-confirmation`, mode ai-led-human-approved with secondary deterministic, provider in-house (open register bss-027); a person in Accounting & financial reporting confirms before the figures issue. Decided 10 December 2026 (open register 2): this capability `requires` it, used at stage 4 of bss:journey/profit-participation-calculation (bss2-018); the confirmed event carries the confirmed outcome only, and a decline carries its reason on `calculated-allocation-declined`, consumed by `propose-profit-participation` (bss2-020, mgmt2-005, mgmt2-006)."
   - "A team's dispute of an issued figure comes first to Product economics & profit participation, then goes to Accounting & financial reporting on the rules (survey decision, Financial Advisory 9): `hand-over-rules-dispute` passes the second step (open register bss-088); no operation for taking up a dispute here is designed."
   - "The profit participation rules arrive as an input fact over the Management Team's cross-domain contract; no read operation on the rules is designed here, they are Accounting & financial reporting's."
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."

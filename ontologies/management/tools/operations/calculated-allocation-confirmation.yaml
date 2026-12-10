@@ -33,16 +33,20 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-      - fact: "The books"
+      - fact: "The books: each team's closed results for the period and the closed consolidated results"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The rules version in force for the period"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
     outputs:
-      - fact: "Where the figures differ from the books"
+      - fact: "The result of each of the three tests (team results against closed results; sum of shares against the participation total; rules version against the version in force), with any difference found"
         to: "mgmt:role/financial-controller"
         personal_data: false
     preconditions: [1]
-    guarantees: [3]
+    guarantees: [3, 6]
     errors:
       - "mgmt.not-ready.calculated-allocation-not-returned"
     permission: "mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books"
@@ -51,8 +55,8 @@ operations:
         - "mgmt:role/financial-controller"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What the comparison tests is open (contract open question 1). Added from open register items mgmt-077 and bss-027."
+    open: false
+    open_note: "Added from open register items mgmt-077 and bss-027. What the comparison tests is settled: the three tests of contract guarantee 6 and nothing else (second open register, mgmt2-004)."
 
   - id: "mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation"
     purpose: "Confirm a calculated allocation against the books, so that Business Support may issue the figures to the team."
@@ -77,7 +81,7 @@ operations:
         to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "mgmt.not-ready.calculated-allocation-not-returned"
     permission: "mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation"
@@ -111,12 +115,16 @@ operations:
         from: "mgmt:role/financial-controller"
         personal_data: false
         required: always
+      - fact: "The reason: which of the three tests failed and the difference found, in words, naming no person"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
     outputs:
-      - fact: "That the calculated allocation is not confirmed"
+      - fact: "That the calculated allocation is not confirmed, with the reason"
         to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 7]
     errors:
       - "mgmt.declined.calculated-allocation-not-confirmed"
       - "mgmt.not-ready.calculated-allocation-not-returned"
@@ -132,18 +140,25 @@ operations:
       moment: before_effect
       what_is_approved: "That the allocation is not confirmed, nothing is issued and the calculation is made again."
     open: true
-    open_note: "Added from open register items mgmt-077 and bss-027. Whether a reason accompanies a decline is open (contract open question 2)."
+    open_note: "Added from open register items mgmt-077 and bss-027. A decline carries a reason (second open register, mgmt2-005) and is told on its own event (mgmt2-006). What bounds repeated declines is open (contract open question 2)."
 
 events:
   - id: "mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed"
     direction: emits
-    fact: "That Accounting & financial reporting has confirmed the calculated allocation against the books, or has not confirmed it"
+    fact: "That Accounting & financial reporting has confirmed the calculated allocation against the books (the confirmed outcome only)"
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
     counterpart: "bss:subdomain/product-economics-profit-participation"
     operation: "mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation"
+  - id: "mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined"
+    direction: emits
+    fact: "That Accounting & financial reporting has declined to confirm the calculated allocation, with the reason (which test failed and the difference found)"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation"
 
 open_questions:
-  - "The event id is the one Business Support's tool design for profit participation calculation already consumes. It carries both outcomes (confirmed or not confirmed); the event names only the approve operation, and whether the decline operation needs its own event id is left to the steward."
+  - "Settled (second open register, mgmt2-006, bss2-020): calculated-allocation-confirmed carries the confirmed outcome only and is consumed by bss:operation/profit-participation-calculation/issue-profit-participation; calculated-allocation-declined carries the decline and its reason and is consumed by bss:operation/profit-participation-calculation/propose-profit-participation to start the recalculation."
   - "No operation recalculates a figure or takes a team's dispute of an issued figure: the first is Business Support's and the second goes first to Product economics & profit participation (Financial Advisory 9)."
   - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."

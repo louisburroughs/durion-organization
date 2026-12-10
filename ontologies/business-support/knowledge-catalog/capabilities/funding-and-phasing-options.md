@@ -18,6 +18,8 @@ sources:
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/capability/funding-envelope-accounting
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 ---
 
 # Funding and phasing options
@@ -64,11 +66,11 @@ Settled by a recorded source:
 - **In the hiring journeys:** taking an alternative does not by itself open a vacancy; the vacancy needs the team's own check to give "fits" against the existing budget (decision of 5 December 2026, Management domain map, Decisions from review; `pt:catalog/contract/operating-budget-planning`, guarantee 6). Not examined further here.
 
 - **The product has no product results and the team has no forecast** (the usual case for a newly authorized product). The alternatives still go out, as partial advice on the budget effect alone, naming the missing inputs; the forecast is used when the team has one and is not required (open register bss-053, 9 December 2026; the same rule as Budget planning advice and Expense advice, Financial Advisory 5). Needs agreement from `pt-finance`.
+- **No fitting alternative can be found.** The capability still hands over advice: it states that no funding, phasing or lower-cost alternative makes the plan fit and names what is missing (the remaining shortfall, or the inputs, funding or scope it lacked). It is never a refusal. The team decides by its own consensus what to do next (decided 10 December 2026, open register 2, bss2-023, with `pt-finance`).
+- **More funding is what the plan needs.** The advice names the route: a separate funding request from the team to Product portfolio management (Management Team), which decides with Capital planning (Product Team decisions, Finance 9; open register 2, bss2-023). The advice does not make the request; the team decides whether to make it.
 
-Not settled; each is an open question:
+Not settled; an open question:
 
-- No fitting alternative can be found.
-- An alternative needs funding beyond the team's budget or the product's funding envelope.
 - The funding envelope is not known in Pricing, budgeting & expense advisory.
 
 ## Rules it depends on
@@ -107,8 +109,8 @@ No outside evidence is in the RAG for this capability, and nothing in this entry
 2. **Funding for products that are not yet profitable** is still to define (Product Team domain map, open question 4, profit definitions; the gap on this journey's stage 2). Until it is, the funding alternatives for a newly authorized product cannot be named.
 3. *Decided 9 December 2026 (open register bss-053):* **no product results or forecast.** The alternatives go out as partial advice on the budget effect alone, naming the missing inputs; the Product economics analyst models each option's effect on product results only where the team has results. Whether the business model outline or the investment case is also used as the plan is a separate point (open question 7).
 4. **How the funding envelope is known here.** No context-map row carries a funding envelope from Capital planning, or the envelope as recorded in the books from Accounting & financial reporting, to Pricing, budgeting & expense advisory or to a Product Team. The maps carry funding to Product Teams only through Product portfolio management ("portfolio decisions, funding, capacity", to Product roadmap & improvement). What a funding envelope contains (amount, period, conditions, phasing) is also not defined (Management glossary, "Funding envelope"). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
-5. **An alternative that needs more funding.** The candidate journey `bss:journey/plan-does-not-fit` ends with the team choosing an alternative "or takes a funding case to the Management Team", handing to Investment case management. How a team asks for funding beyond its budget or envelope is a recorded gap (Operating budget planning entry, Product Team), and no context-map row carries a funding case from a team or from Financial Advisory to Product portfolio management.
-6. **No fitting alternative.** Nothing says what follows when no funding, phasing or lower-cost alternative makes the plan fit.
+5. *Decided (Product Team decisions, Finance 9; restated in open register 2, bss2-023, 10 December 2026):* **an alternative that needs more funding.** Extra funding is a separate funding request from the team to Product portfolio management, which decides with Capital planning; the advice names that route and does not make the request. The request is the team's (its row is Team budget & P&L to Product portfolio management, "Funding requests; the decision back", Product Team context map; open register 2, pt2-027); Financial Advisory sends no funding case of its own.
+6. *Decided 10 December 2026 (open register 2, bss2-023):* **no fitting alternative.** The advice still goes out, says no option fits and names what is missing (the remaining shortfall, or the inputs, funding or scope it lacked); it is never a refusal, and the team decides by its own consensus what to do next.
 7. **The business model outline.** The journey starts from it, and it sets out "what it would need before it pays for itself" (Product Team glossary). Whether it is handed to this capability as the plan, and by which link, is not recorded (no context-map row carries it to Team budget & P&L either: Product business model outline entry, open question 5).
 8. **Lower-cost sourcing alternatives.** The graph has the Sourcing advisor contribute them. The only context-map row between the two subdomains runs the other way (Pricing, budgeting & expense advisory to Sourcing & purchasing advice, "team budgets").
 9. **Pricing as an alternative.** The operating model lists "funding, phasing, pricing or cost alternatives"; the domain map's subdomain text and the graph description list funding, phasing and cost (lower-cost) alternatives. Whether a pricing alternative belongs here or in pricing advice is not settled.

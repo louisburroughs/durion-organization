@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
 ---
 
 # Contract compatibility checking: capability contract
@@ -40,14 +41,14 @@ Promises CI/CD practices & pipeline tooling a release of the contract compatibil
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A release of the contract compatibility check | The check, with what it compares and which kinds of change it reports as incompatible | CI/CD practices & pipeline tooling, same domain (graph: "running of the checks in pipelines"; Pipeline tooling engineer contributes). To Product Teams: *Proposed* on the row "pipeline tooling, CI checks" (entry, open question 1) | no |
+| A release of the contract compatibility check | The check, with what it compares and which kinds of change it reports as incompatible | CI/CD practices & pipeline tooling, same domain (graph: "running of the checks in pipelines"; Pipeline tooling engineer contributes). To Product Teams: only on the row "pipeline tooling, CI checks", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline; no row runs from API documentation & contract tooling to a Product Team (open register 2, tech2-032) | no |
 | Contract compatibility findings | For two versions of a contract, each incompatible change the release detects, or that none was found | The Product Team running it (Contract and tool curator, Product engineer); it stays with the team | no |
 
 ## Preconditions
 
 1. For a release: the check has been developed and tested in a tools-development sandbox (scenario "The compatibility check is released only after it is tested in a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
 2. For a release: the check reads contracts in the approved form of the contract method, not a draft (scenarios "The compatibility check is released only after it is tested in a tools-development sandbox" and "The check is not built on a contract method that is not approved"; cross-domain contract on the row "capability & cross-domain contracts", permitted interactions).
-3. For a team's run: the team has taken a release into its own pipeline (scenario "A Product Team checks a changed contract in its own pipeline"). Open: by which row (entry, open question 1).
+3. For a team's run: the team's DevOps has taken a release, received on the row "pipeline tooling, CI checks", into the team's own pipeline (scenario "A Product Team checks a changed contract in its own pipeline"; open register 2, tech2-032).
 4. For a team's run: the earlier and the changed version of the contract are both given (same scenario; graph mode reason, "Comparing two versions of a contract").
 
 ## Guarantees

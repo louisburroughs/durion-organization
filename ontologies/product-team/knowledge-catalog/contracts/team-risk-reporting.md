@@ -25,6 +25,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-031)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
 ---
 
 # Team risk reporting: capability contract
@@ -36,9 +39,9 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's financial risks | The approved financial risk report (`pt:capability/financial-risk-reporting`; L3). It stands on the approval of the Team finance steward alone, with no separate consensus on the input (pt-028) | Team budget & P&L (context-map row to Project management, pt-031); Team finance steward | no | when there is one |
-| The team's delivery risk | A periodic delivery-risk input (pt-029) | DevOps, through the existing row | no | when there is one |
-| The team's AI-agent risk | A periodic AI-agent-risk input from `pt:capability/production-ai-agent-oversight` (pt-029); an AI-agent incident keeps its own route | SRE, sent through Project management | no | when there is one |
-| The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendors, including exit planning (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; open point 2) | Purchasing & outside services; Team purchasing coordinator | no | when the team has vendors |
+| The team's delivery risk | A periodic delivery-risk input from `pt:capability/release-planning-and-rollback`, which `precedes` this capability (pt-029; open register 2, pt2-036); an event keeps its own route | DevOps, by the Product Team context-map row DevOps to Project management, "Periodic delivery risk (from release planning and rollback), an input to the team's risk report" (open register 2, pt2-017) | no | when there is one |
+| The team's AI-agent risk | A periodic AI-agent-risk input from `pt:capability/production-ai-agent-oversight`, which `precedes` this capability (pt-029; open register 2, pt2-036); an AI-agent incident keeps its own route | SRE, by the row SRE to Project management (pt-029) | no | when there is one |
+| The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendors, including exit planning (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; open point 2). In `pt:journey/team-vendor-exit` it is stage 5, "Input to the team's risk report", which no longer uses `mgmt:capability/supplier-risk-and-exit-planning` (open register 2, pt2-005) | Purchasing & outside services; Team purchasing coordinator | no | when the team has vendors |
 | The residual key-person dependency and continuity input | Where the product rests on a single holder, as aggregates with no personal data (`pt:capability/key-dependency-tracking`; Risk & Compliance 5; pt-030) | Product succession & continuity (Product Evolution), by a row to Project management | Open: may point to one member in a small team; never reported as a named member | when there is one |
 | A reporting cycle | That a reporting cycle for enterprise risk has opened. An input fact, not a request to approve | Enterprise risk (Management Team); no context-map row carries it back to the team yet | no | always |
 | The team's agreement | That the team has agreed the report by consensus (`pt:capability/consensus-decision-making`) | Consensus decisions & escalation | no | always |
@@ -101,6 +104,8 @@ Edges proposed in the notes file for the knowledge steward.
 | Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Team risk reporting | Its approved report is an input (L3); its edges to `mgmt:subdomain/enterprise-risk` and `mgmt:capability/enterprise-risk-register` are removed (pt-032) |
 | Team vendor exit planning (`pt:capability/team-vendor-exit-planning`) | precedes | Team risk reporting | The vendor risk result is an input (open point 2) |
 | Key dependency tracking (`pt:capability/key-dependency-tracking`) | precedes | Team risk reporting | The residual key-person dependency is an aggregate input (pt-030) |
+| Release planning and rollback (`pt:capability/release-planning-and-rollback`) | precedes | Team risk reporting | An input to the team's risk report: the periodic delivery risk, where deployment risk is weighed (pt-029; open register 2, pt2-036). Not `triggers`: an event keeps its own route |
+| Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | precedes | Team risk reporting | An input to the team's risk report: the periodic AI-agent risk (pt-029; open register 2, pt2-036). Not `triggers`: an AI-agent incident keeps its own route |
 | Team risk reporting | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | The team's agreement is a precondition |
 
 ## Links
@@ -116,7 +121,7 @@ Edges proposed in the notes file for the knowledge steward.
 1. The cycle's length and the report's content are Enterprise risk's policy content (L3).
 2. What a team risk is; the enterprise risk taxonomy is not defined.
 3. Which role records the team's consensus and sends the report (role question, parked).
-4. Closed (pt-029): delivery risk and AI-agent risk join the periodic report; what the report holds stays Enterprise risk's policy content (mgmt-103).
+4. Closed (pt-029): delivery risk and AI-agent risk join the periodic report; what the report holds stays Enterprise risk's policy content (mgmt-103). Closed (open register 2, pt2-017 and pt2-036): delivery risk comes from `pt:capability/release-planning-and-rollback` by a new row DevOps to Project management, and both inputs reach this capability by `precedes` edges.
 5. What comes back from Enterprise risk (risk insight) and how it reaches the team.
 6. Closed (pt-030): Key dependency tracking `precedes` this capability.
 7. Realization (pt-038): see the tool design; a proposal, not a decision.

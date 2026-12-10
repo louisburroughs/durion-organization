@@ -28,6 +28,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-064)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-055)
+  - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-056)
 ---
 
 # Advancement and transfer reporting
@@ -82,6 +84,8 @@ Settled by a recorded decision or a catalog rule:
 
 - **Agreed criteria are reported** (tech-063, Board choice, Option B). The report also tells the Management Team of agreed advancement criteria, with no member names, and is also sent to Talent acquisition's role and pay frameworks. Readiness review no longer feeds `mgmt:journey/pay-change-after-advancement` stage 1: a readiness finding never crosses.
 - **A request about the role and pay framework travels in the next report** (tech-059, Board choice, Option B), when criteria do not match the published framework; a request for a missing role also goes to Talent acquisition and the Management Team decides.
+- **The second destination has its own event and contract** (open register 2, tech2-056). Agreed criteria and a request about the framework reach Talent acquisition on the event `tech:event/advancement-and-transfer-reporting/advancement-criteria-reported`, under the cross-domain contract [Advancement & transfer pathways to Talent acquisition, agreed advancement criteria](../contracts/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria.md) (draft); the context-map row is proposed and not yet drawn.
+- **Agreed criteria come before the next report** (open register 2, tech2-055): Advancement criteria definition `precedes` this capability. Order only: a report also runs for transfers with no new criteria.
 - **A ready member left unselected for long** is a member whose readiness finding still stands (not lapsed), who is listed as available in Transfer candidate availability, and whom no team has selected for the whole of the set period; reported as a count, not by name (tech-064). The period is policy content (`tech-089`), not set.
 
 Not settled; each is an open question:

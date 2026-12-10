@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
 ---
 
 # Standard billing integration
@@ -39,7 +40,7 @@ The graph relates the capability to:
 
 Candidates from the graph; none is agreed.
 
-- **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each change (graph mode reason).
+- **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each change through the one release approval given in Component maintenance and release, and may decline a drafted change here; this capability gives no approval of its own (graph mode reason; tech-048; open register 2, tech2-029).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Integration design for the selected billing service".
 - **On the embedding side:** Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), named in `tech:journey/billing-service-sourcing-and-integration`, stage 7; in the Product Team's catalog the Delivery engineer approves each change to the embedded integration ([Billing integration operation](../../../product-team/knowledge-catalog/capabilities/billing-integration-operation.md), Product Team, draft).
 

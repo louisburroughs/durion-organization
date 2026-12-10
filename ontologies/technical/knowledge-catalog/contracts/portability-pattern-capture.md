@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-042)
 ---
 
 # Portability pattern capture: capability contract
@@ -34,9 +36,9 @@ Promises Reference architectures & patterns that a portability pattern reaches i
 | A judged trial | A trial transfer with the Portability method steward's judgement | Technology transfer experiments, same subdomain (`tech:catalog/contract/technology-transfer-experiments`, output "The judged trial") | no | at least one transfer record of either kind |
 | The record of support | The support given to a team's transfer, with the team and the method | Technology transfer support, same subdomain (`tech:catalog/contract/technology-transfer-support`, output "The record of support") | no | at least one transfer record of either kind |
 | The method the transfers used | The migration method or the method for a mandatory change | Same subdomain (Migration method development; Cross-team migration method) | no | when the pattern concerns a method |
-| Ontology check results | Whether an ontology survived a transfer | Ontology quality & validation tooling, Knowledge Engineering. Open: no context-map row (entry, open question 4) | no | Open |
+| Ontology check results | Whether an ontology survived a transfer, read only; this capability runs no check of its own | Ontology consistency checking and Ontology coverage measurement, Ontology quality & validation tooling, Knowledge Engineering, which run the check where a catalog exists (open register 2, FINAL-SET tech2-041). Open: no context-map row (entry, open question 4) | no | for a pattern to be shown as preserving the ontology |
 | The steward's approval | The Portability method steward's approval or refusal of a drafted pattern | Portability method steward (`tech:role/portability-method-steward`) | no | for a pattern to be available |
-| The generalized pattern | The pattern generalized beyond the team whose transfer it came from | Generalization & validation, same domain (steward survey decision, Experimentation & Innovation 10) | no | for the pattern to be offered for the pattern catalog |
+| The generalized pattern | The pattern generalized beyond the team whose transfer it came from | Innovation generalization (`tech:capability/innovation-generalization`), Generalization & validation, same domain (steward survey decision, Experimentation & Innovation 10; open register 2, FINAL-SET tech2-042) | no | for the pattern to be offered for the pattern catalog |
 | Use in a product | That the pattern has been used in at least one product | The adopting team's own record of the shipped component, read in the one register in Reusable frameworks & components (`tech:capability/innovation-adoption-register`); optionally also a shared architecture decision record of the Product Team (open register, tech-054) | no | for the pattern to be offered for the pattern catalog |
 
 ## Outputs
@@ -92,7 +94,7 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 | --- | --- | --- | --- |
 | `tech:capability/technology-transfer-experiments` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 3, then stage 9); judged trials are one source of transfer records. Not `requires`: either kind of record meets precondition 1 |
 | `tech:capability/technology-transfer-support` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 7, then stage 9); records of support are one source of transfer records. Not `requires`, as above |
-| `tech:capability/portability-pattern-capture` | requires | `tech:capability/innovation-generalization` | A pattern is offered for the pattern catalog only once generalized beyond one team (precondition 4; steward survey decision, Experimentation & Innovation 10). Proposed in the survey knock-on notes; not yet in the graph |
+| `tech:capability/portability-pattern-capture` | requires | `tech:capability/innovation-generalization` | A pattern is offered for the pattern catalog only once generalized beyond one team (precondition 4; steward survey decision, Experimentation & Innovation 10). In the graph; it is the edge by which Innovation generalization generalizes a pattern (open register 2, FINAL-SET tech2-042) |
 | `mgmt:capability/mandatory-cross-team-change-coordination` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 8, then stage 9; outcome "lessons are captured once the change closes"). Not `requires` or `triggers`: what closes a change is not recorded and no row tells this subdomain (entry, open question 3) |
 
 ## Links
@@ -106,8 +108,8 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 ## Open questions
 
 1. Settled (open register, tech-053): a pattern on a sample application is marked "ontology check missing" (guarantee 5).
-2. Settled (Experimentation & Innovation 10; guarantee 4; open register, tech-054: the record of use in a product is the adopting team's record read through the innovation adoption register). Still open: which capability of Generalization & validation generalizes a pattern (entry, open question 2).
+2. Settled (Experimentation & Innovation 10; guarantee 4; open register, tech-054: the record of use in a product is the adopting team's record read through the innovation adoption register). Settled (open register 2, FINAL-SET tech2-042): Innovation generalization generalizes a pattern, through the existing `requires` edge.
 3. When a mandatory change closes (entry, open question 3).
-4. Ontology check results (entry, open question 4): the fourth input is open.
+4. Ontology check results (entry, open question 4): who runs the check is settled (Knowledge Engineering's Ontology consistency checking and Ontology coverage measurement; this capability only reads the result; open register 2, FINAL-SET tech2-041); the route that carries the result here, with no context-map row, stays open, and which role runs the check is a role question (parked).
 5. What comes back from Reference architectures & patterns (entry, open question 5).
 6. Guarantee 2 rests on the graph's candidate mode; guarantees 1 and 3 on the draft context and domain maps and a draft catalog rule.

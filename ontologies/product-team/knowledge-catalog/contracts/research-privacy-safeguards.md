@@ -23,6 +23,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-010)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 ---
 
 # Research privacy safeguards: capability contract
@@ -39,9 +41,10 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | The safeguards practitioner research must follow | The safeguards set by the Technical Team | Practitioner research methods (Technical Team; `tech:capability/practitioner-research-safeguards`), on the "practitioner research methods" row. They are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy (Knowledge Engineering 1; guarantee 9) | no | where they bind, always; otherwise when the team adopts them |
 | The retention period for research records | How long each kind of research record is kept | Records management & retention (Business Support Team). Open: no context-map row carries it, and no period is set (open questions 3 and 5) | no | before records are disposed of |
 | A legal hold on research records | That a hold covers the records | Records management & retention. Open: no row carries it (open question 5) | no | when one is placed |
-| The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research, in the team's own restricted store (Data Management & Security 18) | yes | when records are kept or disposed of |
+| The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research, in the team's restricted research store (Data Management & Security 18; held there, open register bss-061 and open register 2 bss2-014). Usability and research session material is not held here: it sits in the product research repository, held by Product design & UX (guarantee 12) | yes | when records are kept or disposed of |
 | The data classification | How sensitive each kind of personal data is | Data governance & stewardship (Business Support Team; `bss:capability/data-classification`). No context-map row named for it here | no | when personal data is kept |
 | The practitioner's consent | That the practitioner agreed to take part and to be recorded | External party: domain practitioners; recorded here, as part of the safeguards (Product Ontology 5). Open: in what form it is obtained (open question 1) | yes | always, before a practitioner is recorded |
+| A practitioner's withdrawal | That a practitioner no longer takes part | External party: domain practitioners, or the Practitioner researcher who received it; recorded here (open register 2, tech2-049) | yes | when a practitioner withdraws |
 
 ## Outputs
 
@@ -49,6 +52,7 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | --- | --- | --- | --- |
 | The safeguards applied to the research | Which published requirements the research applies, and how the team meets them (what is collected, how it is kept), recorded before the research method is chosen (Product Ontology 5) | Practitioner researcher; Practitioner interviews and observation | no |
 | The consent record | That a practitioner's consent to take part and to be recorded has been recorded | Practitioner interviews and observation (same subdomain) | yes |
+| The withdrawal record | That a practitioner has withdrawn, and from when; nothing more is recorded from them | Practitioner interviews and observation (same subdomain) | yes |
 | A question about a requirement | What the team wants to know, or what help it asks for | Privacy & data protection (the "Required" of the cross-domain contract) | no |
 | Research records kept or disposed of | That a record has been kept for its period, or disposed of when its period has passed | Held in Knowledge acquisition & practitioner research. Open: whether Records management & retention is told (open question 5) | yes |
 
@@ -71,6 +75,8 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 9. The Technical Team's safeguards are offered for adoption: they bind the team only where Standards has approved them or where they carry Business Support's privacy policy; otherwise the team decides whether to adopt them, and the published privacy requirements apply either way (scenario "The Technical Team's safeguards bind only where Standards approves them or they carry the privacy policy"; Knowledge Engineering 1).
 10. Personal data from the research is kept in the team's own restricted store, under the retention schedule, at the sensitivity Business Support's data classification gives it (scenario "Research personal data is kept in the team's own restricted store"; Data Management & Security 18).
 11. A privacy referral of the research to Privacy & data protection runs alongside the research and does not stop it (scenario "A privacy referral runs alongside the research and does not stop it"; Data Management & Security 18).
+12. Two restricted stores, each with one named holder under the retention schedule, are named here once: the **restricted research store**, for practitioner-research personal data, held in Knowledge acquisition & practitioner research (`pt:subdomain/knowledge-acquisition-practitioner-research`); and the **product research repository**, for usability and research session material, held by Product design & UX (`pt:subdomain/product-design-ux`). They are not the same store (scenario "Practitioner research data and usability session material are kept in two stores, each with its holder"; decided 10 December 2026, open register 2, bss2-014; open register bss-061; Conflict 24). Who holds each is a role question, parked.
+13. A practitioner may withdraw at any time. The withdrawal is recorded here, and nothing more is recorded from that practitioner after it; what happens to records already made follows Business Support's privacy policy and is not decided here (scenario "A withdrawal is recorded and nothing more is recorded from the practitioner"; decided 10 December 2026, open register 2, tech2-049). In a pilot of a research method hosted by the team, `tech:capability/research-method-piloting` records a pilot with too few practitioners, or one weakened by a withdrawal, as "pilot incomplete" and keeps only de-identified findings already made; that record is the Technical Team's.
 
 ## Error behaviour
 
@@ -88,6 +94,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 | Disposal is asked for before the period set has passed | `pt.not-ready.research-records-retention-period-not-passed` (*new*) | The records are kept (guarantee 4) | Wait until the period has passed |
 | A practitioner is to be recorded and the form in which consent is obtained is not defined | `pt.undecided.practitioner-consent-recording` | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1); where consent is recorded is decided (guarantee 8) |
 | A practitioner is to be recorded and no consent has been recorded | `pt.not-ready.practitioner-consent-not-recorded` | The practitioner is not recorded (guarantee 8) | Record the consent first |
+| Anything more is to be recorded from a practitioner whose withdrawal has been recorded | `pt.not-permitted.practitioner-withdrawn` (*new*) | Nothing more is recorded from the practitioner (guarantee 13) | Stop; records already made are handled under Business Support's privacy policy |
 
 ## Rules enforced
 
@@ -95,6 +102,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3, guarantees 4 and 5.
 - Guide 4, Safeguards (*Proposed*, not ratified): shown only as open question 1; no guarantee rests on it.
 - Knowledge Engineering 1 (Technical Team, steward survey): guarantee 9. Data Management & Security 18 (Business Support Team, steward survey): guarantees 10 and 11.
+- Open register 2, bss2-014 (with open register bss-061 and Conflict 24): guarantee 12. Open register 2, tech2-049: guarantee 13.
 
 ## Related capabilities
 
@@ -123,4 +131,5 @@ Edges within `bss:journey/privacy-requirements-lifecycle` only. Proposed; not in
 4. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind only where Standards approves them or where they carry Business Support's privacy policy (guarantee 9). Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold to Knowledge acquisition & practitioner research, or reports a disposal back (entry, open question 5).
 6. Whether "the safeguards applied to the research" should be recorded as evidence alongside the research's provenance for Evidence handoff is not recorded.
-7. *Partly decided 9 December 2026 (open register bss-061, pt-010):* the team's restricted store sits in Knowledge acquisition & practitioner research and has a named holder under the retention schedule; the research repository has no catalog entry of its own and is described once, in the entry of this capability. Still open: whether the restricted store is the research repository that usability session material may sit in, with restricted access and its own retention (Product Development 15).
+7. *Decided 10 December 2026 (open register 2, bss2-014; with open register bss-061, pt-010 and Conflict 24):* two stores, not one. The restricted research store (practitioner-research personal data) is held in Knowledge acquisition & practitioner research; the product research repository (usability and research session material) is held by Product design & UX; each has one named holder under the retention schedule, and both are named once here (guarantee 12). The repository has no catalog entry of its own. Who holds each store is a role question, parked; retention periods are policy content.
+8. *Partly decided 10 December 2026 (open register 2, tech2-049):* a withdrawal is recorded here and nothing more is recorded from the practitioner (guarantee 13). Still open: what happens to records already made (Business Support's privacy policy, policy content) and any rule for incentives (policy content).

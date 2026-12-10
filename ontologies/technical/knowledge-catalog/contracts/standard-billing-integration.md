@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
 ---
 
 # Standard billing integration: capability contract
@@ -35,7 +36,8 @@ Promises every Product Team, and Revenue collection & billing operations which c
 | Integration design for the selected billing service | How the integration is to reach the service | Sourcing analyst (`tech:role/sourcing-analyst`; graph, contributing role) | no | Open: when it is given is not recorded |
 | The billing requirements | What the integration must make possible for revenue collection | Open: they arrive in Component sourcing from Revenue collection & billing operations; no row brings them to Reusable frameworks & components (entry, open question 5) | no | Open |
 | A drafted change to the integration | What is to change in the integration, drafted with AI | Reusable frameworks & components, same subdomain | no | always |
-| The approval or the decline of the change | The Component maintainer's decision on the drafted change | Component maintainer (`tech:role/component-maintainer`) | no | always, before a change is in a release |
+| The release approval | The Component maintainer's release approval, given in Component maintenance and release; the one approval of the integration (guarantee 1; tech-048) | Component maintainer (`tech:role/component-maintainer`), in Component maintenance and release | no | always, before a change is in a release |
+| The decline of the change | The Component maintainer's decline of a drafted change, here; a decline only, since this capability gives no approval of its own (guarantee 3; open register 2, tech2-029) | Component maintainer (`tech:role/component-maintainer`) | no | when a drafted change is not accepted |
 
 ## Outputs
 

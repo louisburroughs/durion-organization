@@ -11,7 +11,7 @@ context_map_link:
   carries: people-practice training
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/people-practice-training-materials, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/capability/role-and-pay-framework-alignment, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
 
 # People-practice training & materials to Membership & hiring, people-practice training: cross-domain contract
@@ -73,6 +73,7 @@ This is a **service the team requests**, with materials published for any team t
 | No framework is published for the role the team is hiring for | `bss.not-ready.frameworks-not-published` | Takes it to Talent acquisition (Management Team) |
 | The team asks Business Support to take part in the selection | `bss.declined.selection-stays-with-team` | Selects by consensus itself |
 | The materials and a framework differ and the fault looks like the framework's | `bss.declined.framework-fault-referred` | Uses the published framework; waits for the Management Team |
+| The team reads a release marked "under revision" (a notice, not a refusal; open register bss2-047) | `bss.not-ready.materials-release-under-revision` | Receives the release with its mark; uses it knowing it is under revision, or waits for the revised release |
 | A framework changes while the team's vacancy is open | `bss.undecided.framework-change-during-open-vacancy` | Raises the open question |
 
 ## Links

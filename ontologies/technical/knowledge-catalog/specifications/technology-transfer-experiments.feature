@@ -12,8 +12,9 @@
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3)
 # The second scenario rests on the graph's candidate mode (AI-led and human-approved) and its reason, not
 # on a recorded decision.
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
-# Not covered, because undecided: who runs the ontology check in a Technical Team trial;
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
+# Not covered, because undecided: which role runs the ontology check (a role question);
 # what is transferred in a trial and with what data. See Open questions in
 # capabilities/technology-transfer-experiments.md.
 Feature: Technology transfer experiments
@@ -54,6 +55,12 @@ Feature: Technology transfer experiments
     When the trial result is judged and recorded
     Then the result is marked "ontology check missing"
     And it is not shown as preserving the ontology
+
+  Scenario: The ontology check of a trial is read, not run, here
+    Given a trial transfer has been carried out on an application that has a product catalog
+    When the trial result is judged
+    Then the result of the check run in Ontology consistency checking and Ontology coverage measurement is read
+    And Technology transfer experiments runs no ontology check of its own
 
   Scenario: A method for a mandatory change is tried before it is supplied
     Given a method for a declared mandatory change has been decided in Cross-team migration method

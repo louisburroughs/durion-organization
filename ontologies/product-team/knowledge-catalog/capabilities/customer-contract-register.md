@@ -19,6 +19,9 @@ sources:
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - mgmt:catalog/contract/above-limit-contract-signature
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-057)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Customer contract register
@@ -53,7 +56,9 @@ The signed contract is in the register with what it obliges the team to do and t
 
 Settled by a recorded rule or decision:
 
-- **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). It stays the operation `hand-over-chargeback-evidence` of this capability, with no new capability, and stage 2 of `mgmt:journey/card-chargeback` keeps its use of this capability; stage 2 still names the hand-over to Revenue collection & billing operations (open register pt-057, Board choice B). Which role supplies the evidence is a parked role question (pt-058).
+- **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). It stays the operation `hand-over-chargeback-evidence` of this capability, with no new capability, and stage 2 of `mgmt:journey/card-chargeback` keeps its use of this capability; stage 2 still names the hand-over to Revenue collection & billing operations (open register pt-057, Board choice B). Which role supplies the evidence is a parked role question (pt-058). The request and the evidence travel on the existing two-way row Sales & customer contracts to the Management Team, "Requests for chargeback evidence; the evidence back"; no new row is drawn (open register 2 pt2-034).
+
+- **Signature record of a within-limit signing.** The register keeps the signed contract and the fact that it was signed and under which authority; the signature record itself (who signed, when, under which entry of the signing authority register and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing` (open register 2 bss2-027).
 
 - **Customer non-renewal.** A customer non-renewal is recorded here and goes to off-boarding (Customer success & accounts). The team's own choice not to renew needs its consensus; a renewal not agreed or not signed comes back from Renewal management as a non-renewal; an automatic renewal passes without a decision. A written notice is drafted and signed only where the contract requires one (steward survey, Legal 9 and 10).
 
@@ -92,10 +97,10 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What a register entry holds and what a "promised service level" consists of. Neither is defined; no state model for a contract (signed, amended, ended) was written.
-2. How the signed contract reaches the register: from the delegated signatory, from Governance or from Contract support. The Management contract leaves "where a signed contract is registered" open, and Corporate records keeping (Management Team) shares the journey's stage 8; whether a signed customer contract is also kept in the corporation's records is not stated.
+2. How the signed contract reaches the register: from the delegated signatory, from Governance or from Contract support. (Settled in part, open register 2 bss2-027: the signature record of a within-limit signing stays with Contract support; the register keeps the contract and the fact and authority of signing.) The Management contract leaves "where a signed contract is registered" open, and Corporate records keeping (Management Team) shares the journey's stage 8; whether a signed customer contract is also kept in the corporation's records is not stated.
 3. A self-service customer: *Self-service sign-up*, stage 4, records "the customer and accepted terms" here, with a gap on how acceptance of standard terms is captured.
 4. Signed partner contracts have no register (journey gap, stage 8). Whether this register holds them is not decided.
 5. No retention period is written for contract records, and no context-map row carries the retention schedule or a legal-hold notice to Sales & customer contracts.
 6. The register names customers, and a signed contract shows who signed. No privacy requirement for it is published to this subdomain. What US federal and state law, and Canadian law, require for keeping contract records is not in the RAG (the states are not listed).
-7. Readers outside Go-to-Market with no context-map row: Customer success & accounts, Customer support (its reading of promised service levels is decided, Customer Experience 6; the row is to be added), Product succession & continuity, and Business Support's Contract support when it advises on obligations. Only the rows to SRE and to Pricing & subscriptions exist.
+7. Readers outside Go-to-Market with no context-map row: Customer success & accounts, Product succession & continuity, and Business Support's Contract support when it advises on obligations. The rows to SRE, to Pricing & subscriptions and to Customer support exist; the row to Customer support, for the promised service levels (Customer Experience 6), is agreed by Go-to-Market (open register 2 pt2-023).
 8. Whether confirming an entry is ever the team's consensus (for example where the entry records an obligation the whole team must meet).

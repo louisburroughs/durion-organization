@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor security requirements guidance
@@ -112,7 +113,7 @@ Only the first was examined for this draft; `bss:journey/vendor-security-check` 
 
 ## Contract
 
-[`../contracts/vendor-security-requirements-guidance.md`](../contracts/vendor-security-requirements-guidance.md) (draft). The published requirements arrive under [`../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md`](../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md) (draft). The only row towards a Product Team is realized by [`../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (draft; its "Vendor advice" line is marked Open).
+[`../contracts/vendor-security-requirements-guidance.md`](../contracts/vendor-security-requirements-guidance.md) (draft). The published requirements arrive under [`../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md`](../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md) (draft). The rows towards a Product Team are realized by [`../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (draft; its "Vendor advice" line is marked Open) and, for the security part of supplier-risk guidance, [`../contracts/vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](../contracts/vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (draft; second open register bss2-051).
 
 ## Evidence
 
@@ -122,7 +123,7 @@ Nothing in the Business Support or Management RAG covers security requirements f
 
 1. **Two capabilities check vendors.** This one is "helping a team check a vendor against them", where "a role approves each assessment"; Vendor security requirements (Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. This journey's stage 3 uses only this one; `pt:journey/outside-service-contracting` stage 2 uses only the other. Which holds the check, and which role approves its result, is not recorded; People Enablement 10 leaves it to `bss-data-management-security` to name. This entry describes the check as the graph describes it here, with the accountable role approving.
 2. **Settled: the check comes before the team's choice** (Data Management & Security 12), and for a recruiting partner who handles personal data it is a condition of engaging the partner, with the risk-acceptance and exception route and a re-check on a changed requirement (People Enablement 10). For the Management Team's own purchases it is a condition of signature (Shared Operations 6). Whether a Product Team's other vendors may be contracted while a check is still outstanding, beyond "before the choice", is not recorded.
-3. **No context-map row carries a request, the vendor's evidence or a result between Vendor management advice and a Product Team**, the Technical Team or the Management Team. The row "sourcing and vendor advice" names Sourcing & purchasing advice and is one-way. Needs agreement from `pt-finance`.
+3. **Settled in part: one row out to a Product Team** (open register bss-022; cross-domain contract written, second open register bss2-051): "Vendor management advice" carries the security part of supplier-risk guidance and the checklist, out to the team. No row carries a request or the vendor's evidence from a Product Team, or anything between Vendor management advice and the Technical Team or the Management Team; both rows to a Product Team are one-way. Needs agreement from `pt-finance`.
 4. **What follows a result of "not met"**, and which evidence is acceptable: both are recorded gaps in `bss:journey/vendor-security-check`. No context-map row carries a result on to Security policy & risk for a risk assessment or a non-conformance. Needs agreement from `bss-data-management-security`.
 5. **Which teams may ask.** Business Support's own buying, the Technical Team (`tech:journey/technology-scouting-to-experiment`) and the Management Team's corporate buyer (`bss:journey/vendor-security-assessment`, stage 1) appear as users of guidance the domain map scopes to Product Teams.
 6. **How the security check and the privacy impact check at stage 3 relate.** They sit in two domains and are approved by two roles; whether the team receives one result or two, and whether either waits for the other, is not recorded. Needs agreement from `bss-data-management-security`.

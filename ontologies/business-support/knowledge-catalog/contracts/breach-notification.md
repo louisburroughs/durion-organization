@@ -21,6 +21,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Breach notification: capability contract
@@ -38,6 +40,7 @@ Promises Security operations & incident response, and through it the affected te
 | The terms of the contracts involved | Who notifies under the vendor's contract and any customer contract | Open: the team holds its vendor contracts; Contract obligation advice (Legal) is used at stage 3 of the breach journey (open question 3) | no | when a vendor or a customer is involved |
 | The facts of a breach at a team's vendor | What the vendor reported and what it touched | The team that holds the vendor contract (Procurement Advisory 9, answered with Data Management & Security 7) | Open | when the breach is at a team's vendor |
 | The emergency status | That the Management Team has declared an emergency the breach is part of | Enterprise risk (Management Team), through Security incident escalation | no | when there is one |
+| Notice delivered, per customer | For each customer told: "notice delivered", or a failed delivery after a retry on the account's other recorded contact | The affected Product Team's Customer success & accounts, `pt:capability/customer-breach-notice-delivery` (open register-2 pt2-019, decided 10 December 2026) | no (the customer, not an affected person; the record of delivery itself stays in Customer success & accounts) | when customers of a product were to be told |
 
 ## Outputs
 
@@ -73,6 +76,7 @@ Promises Security operations & incident response, and through it the affected te
 9. Where customers of a product are to be told, the decision reaches the Product Team's Customer success & accounts, which tells its customers; Privacy & data protection does not tell a team's customers itself ("The affected team tells its customers").
 10. For a breach at a team's vendor, the facts come from the team that holds the vendor contract ("For a breach at a team's vendor, the team supplies the facts").
 11. For a breach at a team's vendor, a summary of the notification decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record does not ("Vendor failure advice receives the notification decision in summary"; Business Support steward survey, Procurement Advisory 10).
+12. Where customers of a product were told, the breach record shows, for each customer, "notice delivered" or a failed delivery, as returned by the team's Customer success & accounts; notification is recorded as completed only from those returns ("The breach record shows each customer's notice delivered or failed"; open register-2 pt2-019, decided 10 December 2026). Who tells individuals under a business customer's contract is not settled (open question 3).
 
 ## Error behaviour
 
@@ -105,6 +109,7 @@ Edges to capabilities of this journey only.
 | --- | --- | --- | --- |
 | Breach notification | requires | Security incident response (`bss:capability/security-incident-response`) | Precondition 1 holds only because Security incident response handed on the triggers (context-map row "breach notification triggers"). Reported also, from the other side, as Security incident response `triggers` Breach notification |
 | Breach notification | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; who notifies under a contract (open question 3) is not shown to rest on that stage's advice in this journey |
+| Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`, Product Team) | requires | Breach notification | Delivery rests on the notice approved in Privacy & data protection (precondition 5; open register-2 pt2-001, decided 10 December 2026, drawn in the Product Team graph). It replaces the older Business Support edge Breach notification `precedes` `pt:capability/support-request-handling`, which is retired |
 
 ## Links
 

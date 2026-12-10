@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
 ---
 
 # Role and pay frameworks: capability contract
@@ -69,6 +70,7 @@ No output states the pay of a named person: the rate belongs to the role.
 8. A team's request for a role that is not published is decided by the Management Team ("A team may request a role that is not published"; steward survey Human Resources 12).
 9. An announcement of the frameworks comes only after publication and names nobody ("Announcements follow publication and name nobody"; steward survey Human Resources 12).
 10. A loaded pay rate takes effect only after the configuration change that carries it has been tested; the testing sits in `mgmt:capability/hr-payroll-system-configuration` (precondition 4 there), the load stays here (open register mgmt-067).
+11. The frameworks set roles and base pay only and hold no bonus rules. The corporate bonus rules are drafted in `mgmt:capability/corporate-bonus-rule-setting` (Governance), and a team designs its bonus structure within them; this capability is not read at stage 1 of `pt:journey/bonus-structure-and-payout` and does not precede `pt:capability/bonus-structure-design` (open register-2 pt2-025, Board answer 6). The published frameworks still reach that stage through `bss:capability/role-and-pay-framework-alignment`.
 
 ## Error behaviour
 

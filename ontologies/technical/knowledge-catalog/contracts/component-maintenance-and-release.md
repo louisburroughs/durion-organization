@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-028)
 ---
 
 # Component maintenance and release: capability contract
@@ -36,6 +37,7 @@ Promises every Product Team that a release of a shared framework or component is
 | The approval or the decline of the release | The Component maintainer's decision on the drafted release | Component maintainer (`tech:role/component-maintainer`) | no | always, before a release is available |
 | That a corrected release is needed | That a released component was found faulty | Reusable frameworks & components, same subdomain (Component advisory and withdrawal) | no | when a release corrects a fault |
 | An approved change to the standard billing integration | The integration as built and approved in Standard billing integration | Reusable frameworks & components, same subdomain (Standard billing integration) | no | when the release is of the billing integration (steward survey, Architecture & Standards 10) |
+| The design quality check of a drafted change | The Design system steward's check of a drafted design system change for design quality and consistency (guarantee 13) | Design systems & UX practices (Design system maintenance, `record-design-quality-check`), same domain | no | when the release is of a design system (tech-048; open register 2, tech2-028) |
 
 ## Outputs
 
@@ -45,6 +47,7 @@ Promises every Product Team that a release of a shared framework or component is
 | A release of the shared component | The component as products may embed it, identified by its version | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 | That a drafted release is not available | That the draft was declined or is not approved | Whoever drafted or asked for the release | no |
 | A released version, for the register | Which version of which item was released | Reusable frameworks & components, same subdomain (Recommendation and adoption register) | no |
+| A released design system version | A design system version containing only changes the Design system steward checked and the Component maintainer approved; the event `design-system-released` is emitted here (guarantee 13; open register 2, tech2-028) | Product design & UX, Product Teams (context-map row "design methods & systems") | no |
 
 Data of a product's customers is neither an input nor an output: the Technical Team runs the component nowhere.
 

@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Vendor selection guidance: capability contract
@@ -118,7 +119,7 @@ In `bss:journey/recruiting-partner-engagement`:
 Questions 1, 5 and 6 are for the steward (the answer would change a stage or a specification outcome); question 4 was settled by the steward survey; the rest are parked.
 
 1. The content of the standing guidance: no criteria, steps or checklist are written (entry, open question 1). Until they are, guarantee 1 has nothing agreed to tailor from.
-2. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 2).
+2. No context-map row carries this guidance from Vendor management advice to a Product Team: the subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 2).
 3. "Vendors chosen" (context-map row) or "vendors under consideration" (graph) (entry, open question 3).
 4. Settled: the vendor security and privacy checks come before the team's choice (guarantee 6; Data Management & Security 12). Stage 2 of `pt:journey/outside-service-contracting` still holds the guidance, the requirements and the security risk assessment together; ordering it is a graph change.
 5. How a team's vendor reaches the Management Team's sanctions and export screening (entry, open question 5). Would add a stage to both journeys, or a scenario here.

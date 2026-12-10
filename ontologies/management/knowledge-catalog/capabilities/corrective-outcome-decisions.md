@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/termination-decision
   - mgmt:catalog/capability/payroll-processing
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
 ---
 
 # Corrective outcome decisions
@@ -58,6 +59,7 @@ Settled by recorded decisions:
 - A complaint about a C-level executive is investigated by an external investigator managed by the board; nobody investigates a complaint about themselves (Decisions from review).
 - Conduct is measured against the code of conduct that Governance sets (Decisions from review, "Who sets the code of conduct ...?"; context-map row "Code of conduct").
 - Someone other than the person who investigated the complaint decides its outcome (steward survey Human Resources 5).
+- **Findings of an outside fraud investigation** (open register-2 mgmt2-033, with mgmt2-022 and mgmt2-032): the outside investigation that Compliance has made of suspected fraud implicating someone in Accounting & financial reporting (`mgmt:capability/controller-fraud-outside-investigation`) stays apart from Human Resources' own investigation. Its findings that concern an employee reach Employment & separation from Compliance on the context-map row of mgmt2-022, and the conduct outcome is decided here on them: an outcome short of termination, or a referral to the Management Team's reserved termination decision through `mgmt:journey/termination`. Human Resources does not re-investigate the same facts and does not instruct or join the outside investigator, and the investigator does not decide employment.
 
 Not settled; each is an open question:
 
@@ -100,6 +102,6 @@ This entry was written for the first journey; the others are listed from the gra
 7. Whether the outcome of a complaint about a Management Team member, when it is the end of employment, is the termination decision or comes before it (termination decision entry, Exceptions).
 8. What happens when the person who would decide the outcome is named in the complaint, or decided the pay that is complained about. The decision "Nobody investigates a complaint about themselves" covers investigating, not deciding.
 9. Whether an outcome can be challenged, and where.
-10. In `mgmt:journey/suspected-financial-fraud`, stage 5, the Employment and separation officer is the role beside this capability, not the investigator. Not covered here.
+10. In `mgmt:journey/suspected-financial-fraud`, stage 5, the Employment and separation officer is the role beside this capability, not the investigator. **Closed for the outside-investigation branch** (open register-2 mgmt2-033): the findings come from Compliance, and the outcome is decided here without re-investigating (Exceptions). How findings of the main-branch investigation in Accounting & financial reporting reach this capability is not covered here.
 11. Complaint intake, complaint investigation and complainant protection and support have no catalog entry yet, so the inputs from them rest on the graph and the journey map only.
 12. No state model is written: the states of a complaint and its outcome are not defined.

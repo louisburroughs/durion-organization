@@ -16,6 +16,10 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-043)
 ---
 
 # Board reporting
@@ -53,6 +57,7 @@ From the graph and the context map:
 - Corporate performance measures, from Strategy (graph: "source of the corporate performance measures").
 - Risk appetite reporting, from Enterprise risk (context map: "Governance sets and checks risk appetite").
 - Audit and control findings, from Compliance (graph: "source of audit and control findings"), and the findings of the outside auditor, who reports to the board (domain map, Decisions from review; context map, External auditors and Governance).
+- From Compliance, notice that an outside fraud investigation is open and, at its close, its result (mgmt2-031); from Enterprise risk, the result of the review of an emergency's binding decisions (mgmt2-042); and the notice of a shared emergency part the CEO and the CTO cannot agree (mgmt-087, mgmt2-043).
 
 ## Exceptions
 
@@ -65,6 +70,12 @@ Settled by a recorded decision or a map (each is a matter the board decides or a
 - A complaint about a C-level executive goes to the board, which manages an external investigator and decides the outcome (Decisions from review). Such a complaint is personal data.
 - The outside auditor reports to the board (Decisions from review, "Is there an independent audit of Durion's books and controls?"); the board appoints the auditor (steward survey decisions, Strategy & Governance 1 and 8).
 - The board's reserved set (Strategy & Governance 1; Finance & Investor Relations 2): only these matters are put to the board for approval, each after the Management Team's consensus; see open question 2. A recorded decision on a larger capital item reaches Procurement before Corporate purchasing buys (Shared Operations 9).
+
+Settled by the open registers (9 and 10 December 2026):
+
+- **A shared emergency decision the CEO and the CTO cannot agree in time** goes to the board, and Governance tells the board at once through this capability, outside the board-pack cycle (open register mgmt-087; the operation `issue-shared-emergency-notice`, open register 2, mgmt2-043).
+- **An outside investigation of a suspected fraud implicating someone in Accounting & financial reporting**: Governance is told that it is open and, when it closes, its result (the established loss and the control failures found) goes to the board through the board pack. Governance reports it and acts on none of it (open register 2, mgmt2-031, mgmt2-032).
+- **The later review of an emergency's binding decisions** sits in Enterprise risk; its result comes to Governance over row 42 and reaches the board through the board pack (open register 2, mgmt2-042). Who reviews is a role question.
 
 Settled by the capability's candidate mode:
 

@@ -128,7 +128,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
         required: always
-        note: "The team is asked by an open invitation (request-pilot-host) and accepts or declines by its own consensus (FINAL-SET.md tech-055)."
+        note: "The team is asked by an open invitation (request-pilot-host) and accepts or declines by its own consensus (FINAL-SET.md tech-055), reached in pt:capability/consensus-decision-making; the accept or decline is read from pt:capability/team-decision-record (open-register-2 tech2-048). The hosting team recruits its practitioners in pt:capability/practitioner-interviews-and-observation and records any withdrawal there (open-register-2 tech2-049)."
       - fact: "Observations on how the method worked"
         from: "tech:role/practitioner-research-methodologist"
         personal_data: false
@@ -138,14 +138,13 @@ operations:
         to: "tech:subdomain/practitioner-research-methods"
         personal_data: false
     preconditions: [1, 2, 3, 6, 7]
-    guarantees: [1, 3, 4, 6]
+    guarantees: [1, 3, 4, 6, 9]
     errors:
       - "tech.not-ready.research-safeguards-not-set"
       - "tech.undecided.consent-recording-not-defined"
       - "tech.declined.outside-research-method-piloting"
       - "bss.not-found.no-retention-period-published"
       - "bss.undecided.privacy-jurisdictions-in-scope"
-      - "tech.undecided.pilot-practitioner-recruitment-not-defined"
       - "tech.undecided.pilot-participation-shortfall-or-withdrawal"
       - "tech.not-permitted.practitioner-details-in-pilot-report"
     permission: "tech:permission/research-method-piloting/record-pilot-observations"
@@ -156,7 +155,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Consent, recruitment and withdrawal are open (contract open questions 3 and 7). How a willing team is asked and agrees is settled (FINAL-SET.md tech-055). The holder of the records is settled (Knowledge Engineering 7)."
+    open_note: "How consent is obtained and recorded, what happens to records already made when a practitioner withdraws (policy content) and the retention period are open (contract open questions 3 and 7). Settled: how a willing team is asked and agrees (FINAL-SET.md tech-055), where its decision is read (open-register-2 tech2-048), that the hosting team recruits and handles a withdrawal and that too few or a withdrawal gives 'pilot incomplete' (open-register-2 tech2-049), and the holder of the records (Knowledge Engineering 7)."
 
   - id: "tech:operation/research-method-piloting/propose-pilot-assessment"
     purpose: "Draft an assessment of how a piloted method worked, from the recorded observations, for the methodologist to judge."
@@ -216,8 +215,9 @@ operations:
         to: "tech:subdomain/practitioner-research-methods"
         personal_data: false
     preconditions: [4, 6]
-    guarantees: [2, 3, 4, 5, 7, 8]
+    guarantees: [2, 3, 4, 5, 7, 8, 9]
     errors:
+      - "tech.undecided.pilot-participation-shortfall-or-withdrawal"
       - "tech.not-ready.pilot-assessment-not-made"
       - "tech.not-ready.pilot-success-criteria-not-written"
       - "tech.not-permitted.practitioner-details-in-pilot-report"
@@ -266,5 +266,5 @@ open_questions:
   - "No operation holds, restricts or disposes of a pilot's recordings, transcripts or consent: the piloting Product Team holds them (Knowledge Engineering 7)."
   - "No operation records the success criteria before a pilot starts; they are an input fact from the methodologist (Knowledge Engineering 8)."
   - "No operation passes the pilot result to Adoption documentation: no context-map row carries it (contract open question 5)."
-  - "No operation finds practitioners for a pilot: no route is defined (contract open question 3)."
+  - "No operation finds practitioners for a pilot or handles a withdrawal, by decision: the hosting Product Team does both in its own research (open-register-2 FINAL-SET tech2-049; contract guarantee 9). A pilot with too few practitioners, or weakened by a withdrawal, is recorded by record-pilot-result as 'pilot incomplete'."
   - "Other journeys use this capability; those uses are outside this design."

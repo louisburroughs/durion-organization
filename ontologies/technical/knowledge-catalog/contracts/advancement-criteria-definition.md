@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-055)
 ---
 
 # Advancement criteria definition: capability contract
@@ -108,6 +109,8 @@ Edges to other capabilities of `tech:journey/advancement-criteria-setting` only.
 No edge is reported to the stage 2 capabilities (Member selection, Business Support; Technical Team member selection, Product Team): they select members; the views on the criteria are invited inside this capability (Talent Development 1), so stage 2 needs no capability of its own. No edge is reported to Advancement outcome intake (stage 3): it receives outcomes, not criteria (its open question 6).
 
 Outside this journey, and so not reported as edges: Readiness review (`tech:capability/readiness-review`) requires the published criteria (its precondition 1).
+
+Decided outside this journey (open register 2, tech2-055): Advancement criteria definition `precedes` Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`): agreed criteria, and a request about the role and pay framework when they do not match it, go into the next report (guarantees 6 and 7; basis open register tech-063 and tech-059). Order only: a report also runs for transfers with no new criteria, so not `requires`; agreeing criteria does not start a report, so not `triggers`.
 
 ## Links
 

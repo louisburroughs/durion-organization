@@ -58,19 +58,19 @@ Promises Business Support that no figure that feeds a team's profit participatio
 
 1. No calculated allocation is issued until a person in Accounting & financial reporting has confirmed it against the books ("An unconfirmed allocation is not issued"; Financial Advisory 9).
 2. Only an allocation Business Support has reviewed and returned is confirmed ("Nothing is confirmed that Business Support has not reviewed and returned").
-3. A confirmation takes effect only on the person's decision; the comparison with the books, which may run by rule, confirms nothing by itself (mode ai-led-human-approved with secondary deterministic; open register item bss-027). No scenario states the comparison.
-4. A declined confirmation issues nothing and sends the calculation back to Business Support to be made again ("A person declines to confirm and the calculation is made again").
+3. A confirmation takes effect only on the person's decision; the comparison with the books, which may run by rule, confirms nothing by itself (mode ai-led-human-approved with secondary deterministic; open register item bss-027) ("The comparison with the books confirms nothing by itself").
+4. A declined confirmation issues nothing and sends the calculation back to Business Support to be made again, with a reason stating which test failed and the difference found, and no personal data ("A person declines to confirm and the calculation is made again"; mgmt2-005).
 5. The calculated figures are not changed by confirming or declining ("Confirmation does not change the figures").
+6. The confirmation tests three things and nothing else: (1) each team's results the calculation used equal that team's closed results for the period in `mgmt:capability/team-and-consolidated-bookkeeping`; (2) the sum of the teams' shares equals the participation total the rules give on the closed consolidated results; (3) the rules version applied is the one in force for the period in `mgmt:capability/profit-participation-rule-setting`. It does not re-judge how the rules were applied to a team; that dispute keeps the Financial Advisory 9 route (scenarios "Each team's results are tested against its closed results", "The sum of the shares is tested against the participation total", "The rules version is tested against the version in force", "How the rules were applied to a team is not re-judged"; mgmt2-004).
+7. A confirmation and a decline travel on separate events: `calculated-allocation-confirmed` carries the confirmed outcome only; `calculated-allocation-declined` carries the decline and its reason ("A confirmation is told on the confirmation event only", "A decline is told on its own event"; mgmt2-006, bss2-020).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes of open register item mgmt-077 and are not in `errors.md` yet. No scenario covers the not-ready code.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Confirmation is asked for and no reviewed, returned calculated allocation exists | `mgmt.not-ready.calculated-allocation-not-returned` (*new*) | Nothing is confirmed (guarantee 2) | Waits for Business Support to return the allocation |
-| Figures are to be issued before the allocation is confirmed | `mgmt.not-ready.calculated-allocation-not-confirmed` (*new*) | Business Support holds the figures (guarantee 1) | Waits for the confirmation |
-| The person declines to confirm | `mgmt.declined.calculated-allocation-not-confirmed` (*new*) | Nothing is issued; the calculation is made again (guarantee 4) | Business Support calculates again |
+| Confirmation is asked for and no reviewed, returned calculated allocation exists | `mgmt.not-ready.calculated-allocation-not-returned` | Nothing is confirmed (guarantee 2) | Waits for Business Support to return the allocation |
+| Figures are to be issued before the allocation is confirmed | `mgmt.not-ready.calculated-allocation-not-confirmed` | Business Support holds the figures (guarantee 1) | Waits for the confirmation |
+| The person declines to confirm | `mgmt.declined.calculated-allocation-not-confirmed` | Nothing is issued; the reason goes with the decline; the calculation is made again (guarantee 4) | Business Support corrects what the reason names and calculates again |
 
 ## Rules enforced
 
@@ -80,13 +80,13 @@ Codes marked *new* are proposed in the notes of open register item mgmt-077 and 
 
 ## Related capabilities
 
-Edges proposed in the notes of open register item mgmt-077; the graph is not changed here.
+The first two rows are decided (second open register, mgmt2-002; bss2-018, Board answer 2); the graph change is for the steward.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Calculated allocation confirmation | requires | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | The figures are confirmed against the books |
-| Calculated allocation confirmation | relates_to | Profit participation calculation (`bss:capability/profit-participation-calculation`) | Business Support returns the allocation and issues it only after the confirmation (order: propose, review, confirmation, issue) |
-| Calculated allocation confirmation | relates_to | Profit participation rule-setting (`mgmt:capability/profit-participation-rule-setting`) | The rules the confirmed figures were calculated under |
+| Calculated allocation confirmation | requires | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | The figures are confirmed against the books (mgmt2-002; basis FINAL-SET mgmt-077, bss-027) |
+| Profit participation calculation (`bss:capability/profit-participation-calculation`) | requires | Calculated allocation confirmation | Business Support issues only after the confirmation (order: propose, review, confirmation, issue); replaces the reverse `relates_to` this contract proposed earlier (bss2-018, Board answer 2) |
+| Calculated allocation confirmation | relates_to | Profit participation rule-setting (`mgmt:capability/profit-participation-rule-setting`) | The rules the confirmed figures were calculated under; the rules version is test 3 (guarantee 6) |
 
 ## Links
 
@@ -97,7 +97,7 @@ Edges proposed in the notes of open register item mgmt-077; the graph is not cha
 
 ## Open questions
 
-1. What the confirmation tests against the books (entry, open question 1).
-2. Whether a declined confirmation carries a reason (entry, open question 2).
+1. *Settled* (mgmt2-004): what the confirmation tests is guarantee 6.
+2. *Settled* (mgmt2-005): a decline carries a reason (guarantee 4). What bounds repeated declines stays open (entry, open question 2).
 3. Whether an allocation can name a member (entry, open question 3).
-4. The edges above and the journey use are proposals until the steward adds them to the graph.
+4. *Settled* (mgmt2-002, bss2-018): the edges above are decided; the steward adds them to the graph.

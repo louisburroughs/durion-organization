@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Team work planning: capability contract
@@ -80,7 +81,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the seven below are new with this contract.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the first seven below were new with this contract. The three named in open register 2 (tech2-034) were already defined: `tech.not-ready.allocation-not-agreed` is reused from Responsibility allocation, and `tech.not-ready.work-plan-not-agreed-by-team` and `tech.not-ready.responsibilities-not-reallocated` were proposed in the survey knock-on for these rows.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -89,9 +90,9 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Work for a mandatory cross-team change is to be planned and Shared services management has not declared the change mandatory or stated its date | `tech.not-ready.mandatory-change-not-declared` | No work is planned as work for a mandatory change | Wait for the declaration and the date from Shared services management |
 | Work to run a mandatory cross-team change in a team, or to track it, is put forward for the plan | `tech.declined.running-or-tracking-a-mandatory-change` | That work is not planned (guarantee 5) | The change is tracked in Shared services management; each team makes its own change |
 | A draft is to stand as the team's work plan and no person holding the Work coordinator role has taken it up | `tech.not-ready.work-plan-draft-not-taken-up` | The work plan is unchanged (guarantee 6) | Put the draft to the Work coordinator |
-| The cycle's plan is to stand and the team has not agreed it by consensus | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Put the plan to the team's consensus (Consensus decision-making) |
-| A replanning within the cycle is to stand and a member whose commitment changes has not agreed | No code is defined (open register tech-065; the former code `tech.undecided.work-plan-agreement-not-defined` is no longer used here) | The plan is unchanged | Reach the agreement of the members whose commitments change (Responsibility allocation); a dispute goes to the team's consensus |
-| Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
+| The cycle's plan is to stand and the team has not agreed it by consensus | `tech.not-ready.work-plan-not-agreed-by-team` (open register 2, tech2-034) | The plan is unchanged | Put the plan to the team's consensus (Consensus decision-making) |
+| A replanning within the cycle is to stand and a member whose commitment changes has not agreed | `tech.not-ready.allocation-not-agreed` (open register 2, tech2-034; open register tech-065; the former code `tech.undecided.work-plan-agreement-not-defined` is no longer used here) | The plan is unchanged | Reach the agreement of the members whose commitments change (Responsibility allocation); a dispute goes to the team's consensus |
+| Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | `tech.not-ready.responsibilities-not-reallocated` (open register 2, tech2-034) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
 | The method or tooling work for a mandatory change cannot be planned to be ready in time for its fixed date | `tech.undecided.fixed-date-cannot-be-met` | The work is not shown as ready in time; Shared services management is told at once and decides what gives way (guarantee 8) | Tell Shared services management; replan as it decides |
 
 ## Rules enforced

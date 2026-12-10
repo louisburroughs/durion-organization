@@ -194,6 +194,45 @@ operations:
     open: false
     open_note: ""
 
+  - id: "tech:operation/ontology-check-integration/issue-fault-warning"
+    purpose: "Warn the adopters of released pipeline steps that they are faulty, using the one register of recommendations and adoptions."
+    kind: command
+    when_to_use: >-
+      Use it when a fault is found in pipeline steps released here. The warning says what is affected
+      and what teams can do; corrected steps follow through publish-pipeline-steps.
+    when_not_to_use: >-
+      Not for a packaged innovation (that goes through Adopter fault notification) and not for a fault in
+      tooling supplied by another subdomain. It runs and repairs nothing in any team's pipeline, sets no
+      blocking effect and requires no team to move.
+    inputs:
+      - fact: "Approved pipeline steps"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: "The released steps found faulty."
+    outputs:
+      - fact: "A warning of a fault in delivery tooling"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "tech.not-found.pipeline-steps-not-found"
+      - "tech.declined.outside-pipeline-ontology-checks"
+    permission: "tech:permission/ontology-check-integration/issue-fault-warning"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the adopters named in the one register are warned of the fault (decision, Experimentation & Innovation 4; open register 2, tech2-021)."
+    open: false
+    open_note: ""
+
   - id: "tech:operation/ontology-check-integration/read-pipeline-steps"
     purpose: "Find approved pipeline steps and the checks each runs."
     kind: query
@@ -242,3 +281,4 @@ open_questions:
   - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."
   - "Automation from Automation & agent tooling has no cross-domain contract (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
+  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."

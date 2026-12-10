@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
 ---
 
 # Production AI agent oversight
@@ -39,7 +41,7 @@ The graph relates the capability to:
 - **Technical standards** (Technical Team), proposal of the AI agent standards, and **Standards** (Management Team), their approval. Rows "Product engineering | approved standards" and "technical standards", into the Product Team (they land in Product engineering, not SRE).
 - **Automation & agent tooling** (Technical Team): agent tooling, watch on AI model providers and notice of a model change. Rows "SRE | observability practices & tooling" (Reliability & observability practices) and "Product engineering | Notice when an AI model provider changes a model or ends support".
 - **Catalog stewardship & change control** (Product Team, Product Ontology): correction of the catalog rule an agent acted on. No context-map row links SRE with it.
-- **Enterprise risk** (Management Team): the team's report of its own agents' risk. Row "SRE | The risk from the team's own AI agents | Out to the Management Team", carried by [`sre-to-enterprise-risk-risk-from-own-ai-agents`](../contracts/sre-to-enterprise-risk-risk-from-own-ai-agents.md). Decided (open register, pt-029; confirmed 9 December 2026): AI-agent risk also joins the team's periodic risk report (`pt:capability/team-risk-reporting`) as a periodic input from this capability, sent through Project management; an event (an AI-agent incident, customer data loss, an emergency) keeps its own route to Enterprise risk. What the periodic report holds is Enterprise risk's policy content (P) and is not fixed here.
+- **Enterprise risk** (Management Team): the team's report of its own agents' risk. Row "SRE | The risk from the team's own AI agents | Out to the Management Team", carried by [`sre-to-enterprise-risk-risk-from-own-ai-agents`](../contracts/sre-to-enterprise-risk-risk-from-own-ai-agents.md). Decided (open register, pt-029; confirmed 9 December 2026): AI-agent risk also joins the team's periodic risk report (`pt:capability/team-risk-reporting`) as a periodic input from this capability, sent through Project management on the row "SRE -> Project management" and the edge `precedes` `pt:capability/team-risk-reporting` ("An input to the team's risk report."; open register 2, pt2-036); an event (an AI-agent incident, customer data loss, an emergency) keeps its own route to Enterprise risk and has no edge. What the periodic report holds is Enterprise risk's policy content (P) and is not fixed here.
 - **Records management & retention** (Business Support Team): the retention schedule and legal holds the agent's logs are kept under. No context-map row carries either to the Product Team.
 
 ## Roles
@@ -71,6 +73,7 @@ Candidate, from the graph: **mode** AI-led and human-approved, with deterministi
 Settled by a recorded decision or a catalog rule:
 
 - **Legal holds** reach AI agent logs ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)): a log under a hold is not disposed of.
+- **Agent logs are disposed of here** (open register 2, pt2-047, Board answer 7, decided 10 December 2026): entries in the AI agent's action trail are disposed of in this capability at the end of their retention period. It keeps its `requires` edges to `bss:capability/retention-schedule-management` and `bss:capability/legal-hold-handling` and its stage 5 use in `bss:journey/retention-and-disposal-cycle`; [Backup and restore operation](backup-and-restore-operation.md) covers trail entries only as part of a backup it disposes of; evidence of disposal still goes to `bss:capability/records-disposal`.
 - **The rule an agent acted on is corrected elsewhere**, in Catalog stewardship & change control (graph edge; `pt:journey/ai-agent-misbehaviour`, stage 4).
 - **Model providers are watched by the Technical Team**, not here ([`tech:catalog/policy/model-providers-watched-in-automation-agent-tooling`](../../../technical/knowledge-catalog/policies/model-providers-watched-in-automation-agent-tooling.md)).
 
@@ -113,7 +116,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 2. **Automatic halts.** Which wrong actions halt the agent with no person's approval; the mode reason calls them "rule-based" and no rule is written. Needs agreement from `tech-ai-agent-engineering` (proposal) and `mgmt-shared-operations` (Standards).
 3. **The AI standards** that oversight works within are not written.
 4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
-5. **No retention period is published** for AI agent logs; what evidence of disposal is returned is not described (journey gap on stage 6).
+5. **No retention period is published** for AI agent logs; what evidence of disposal is returned is not described (journey gap on stage 6). Where the logs are disposed of is decided (open register 2, pt2-047: in this capability).
 6. **The agent risk report:** its content, how often, and which role sends it (`mgmt:catalog/capability/enterprise-risk-register`, open question 3).
 7. **The trail may hold personal data** (what a customer asked the agent, for instance); no privacy requirement is published to SRE.
 8. **Outside law** on AI systems and on keeping or deleting their logs (US federal and the states involved; Canada): no source in the RAG.

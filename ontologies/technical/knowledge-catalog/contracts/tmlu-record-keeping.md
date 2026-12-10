@@ -29,6 +29,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # TMLU record keeping: capability contract
@@ -84,7 +85,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Negotiated commitments are to be recorded as a member's TMLU and those affected have not agreed the TMLU | `tech.not-ready.tmlu-not-agreed-by-team` | Nothing is recorded as the member's TMLU; a current TMLU stands | Have the member and affected colleagues agree it; without agreement nothing is recorded, and a dispute goes to the team's consensus, then facilitation, then escalation (conflict 20) |
 | A record is asked for, closed, held or disposed of, and the team keeps no TMLU record for that member | `tech.not-found.tmlu-record-not-found` | Nothing changes | Check which member is meant; a member with no agreed TMLU has no record |
 | The content of a member's TMLU is asked for outside the team's own TMLU records | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing of the content is given | Ask for a fact about the record only; originals for termination cases are Governance's |
-| The content of a member's TMLU is asked for by a member of the team who is neither the member nor an affected colleague, and does not hold the TMLU record | No code is defined | Nothing of the content is given (guarantee 7) | Ask for a fact about the record only (Talent Development other 12) |
+| The content of a member's TMLU is asked for by a member of the team who is neither the member nor an affected colleague, and does not hold the TMLU record | `tech.not-permitted.tmlu-content-stays-in-the-team` (open register 2, tech2-034) | Nothing of the content is given (guarantee 7) | Ask for a fact about the record only (Talent Development other 12) |
 | The content of a member's TMLU is asked for by an AI agent for gap and dependency analysis | `tech.undecided.tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
 | A record is to be closed and the member has not left, and is not leaving, the team's membership | `tech.not-ready.membership-change-not-recorded` | The record stays current | Have the membership change recorded first (Membership change handling) |
 | The record of a member who has transferred out is asked to move to the receiving team | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing passes; the record stays closed in the team (guarantee 9) | The receiving team negotiates a new TMLU with the member (Talent Development 4) |

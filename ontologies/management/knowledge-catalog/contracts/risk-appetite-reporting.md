@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-071)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
 ---
 
 # Risk appetite reporting: capability contract
@@ -30,7 +31,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The risk appetite | What Governance has set: drafted by `mgmt:capability/risk-appetite-setting` and approved by the board (open register, mgmt-066). Open: its form and how it arrives (entry, open question 1) | Governance | no | always |
+| The risk appetite | What Governance has set: drafted by `mgmt:capability/risk-appetite-setting` and approved by the board (open register, mgmt-066), with each revision. It arrives over the Management context-map row Governance to Enterprise risk (second open register, mgmt2-037). Open: its form (policy content, mgmt2-036; entry, open question 1) | Governance (`mgmt:capability/risk-appetite-setting`) | no | always |
 | The enterprise risk picture | The risks in the enterprise risk register, as assessed and ranked | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no; people risk in aggregate only | always |
 | Control status | The state of the controls behind the position | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning, through the register (cross-domain contract `capital-planning-to-enterprise-risk-financial-exposure`) | no | when reported |
@@ -46,7 +47,7 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 
 ## Preconditions
 
-1. Governance has set a risk appetite, and it is known in Enterprise risk (scenario "Governance receives the risk position measured against the risk appetite"; entry, open question 1). The setting is `mgmt:capability/risk-appetite-setting` (open register, mgmt-066); until the board has approved an appetite and it has reached Enterprise risk, the capability stops on `mgmt.undecided.risk-appetite-not-set`.
+1. Governance has set a risk appetite, and it is known in Enterprise risk (scenario "Governance receives the risk position measured against the risk appetite"; entry, open question 1). The setting is `mgmt:capability/risk-appetite-setting` (open register, mgmt-066), and the approved appetite reaches Enterprise risk over the row Governance to Enterprise risk (second open register, mgmt2-037); until the board has approved an appetite and it has reached Enterprise risk over that row, the capability stops on `mgmt.undecided.risk-appetite-not-set`.
 2. The enterprise risk register holds the risks the domains and teams have reported (`mgmt:capability/enterprise-risk-register`; same scenario).
 3. Before the report reaches Governance: the Enterprise risk officer has approved it (scenario "A report that is not approved does not reach Governance").
 
@@ -102,7 +103,7 @@ No edge is reported to `mgmt:capability/credit-facility-management` (same stage)
 
 ## Open questions
 
-1. *Decided in part (open register, mgmt-066):* the appetite is set by `risk-appetite-setting` and approved by the board. How it is stated and reaches Enterprise risk is open (entry, open question 1); until then precondition 1 cannot hold.
+1. *Decided in part (open register, mgmt-066):* the appetite is set by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk. How it is stated is open (policy content, mgmt2-036; entry, open question 1); until the board has approved one, precondition 1 cannot hold.
 2. What follows a position above the appetite (entry, open question 2).
 3. The reporting period (entry, open question 3). *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report (guarantee 6), so Cash flow and treasury management `triggers` this capability; `mgmt.undecided.forecast-shortfall-escalation` is no longer raised here.
 4. Reporting with a domain's report missing (entry, open question 4).

@@ -21,6 +21,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-043)
 ---
 
 # Board reporting: capability contract
@@ -38,6 +41,10 @@ Promises the board that what it receives as its reporting has been approved by t
 | Technology reporting | Open: what it covers (graph, candidate role edge only) | Chief technology officer | no | Open |
 | A matter for the board's approval | What the board is asked to approve, and where the matter sits. Only a matter in the board's reserved set (Strategy & Governance 1): signatories and the bank mandate, company-level transactions, a product sale or spin-off, appointing the outside auditor, rules defining reserved authority (the executive decision list among them), the risk appetite, the profit rules the Management Team is paid under, larger capital spending, the C-level roles, changes to the board's own membership, and capital allocation for the portfolio, borrowing and capital-raise terms (Finance & Investor Relations 2), plus any a later recorded decision adds. Each comes after the Management Team's consensus. Open: how each reaches Governance (open question 3) | The subdomain where the matter sits: Team budget & profit-share allocation (larger items of the corporation's own capital spending; the team's profit share), Accounting & financial reporting (the profit rules the Management Team is paid under), Capital planning (capital allocation, borrowing, capital-raise terms), Governance and Product portfolio management for their own reserved matters | no for these; yes for a matter about a person (a complaint about a C-level executive, a C-level role), held in Governance | when a matter is put |
 | The approval of the board pack | That the accountable role holder has approved the assembled pack | Corporate secretary | no | always, before anything passes to the board |
+| Notice that an outside fraud investigation is open | That an outside investigation of a suspected fraud implicating someone in Accounting & financial reporting (the Financial controller among them) is open; not the findings (open register 2, mgmt2-031, mgmt2-032). Open: no context-map row carries it from Compliance to Governance | Compliance | no (named by kind; the person is not named here) | when such an investigation opens |
+| The result of a closed outside fraud investigation | The established loss and the control failures found, for the board (mgmt2-031). Governance reports it and acts on none of it | Compliance | no | when the investigation closes |
+| The result of the later review of binding emergency decisions | The result of the review that sits in Enterprise risk (`mgmt:capability/emergency-declaration-and-coordination`, operation `record-binding-decision-review`), for the board (mgmt2-042) | Enterprise risk, over row 42 | no | after an emergency is closed and its binding decisions reviewed |
+| A shared emergency part the executives cannot agree | That Enterprise risk has declared an emergency touching both the CEO's and the CTO's domains and that the CEO and the CTO cannot agree the shared part in the time it allows (open register mgmt-087; mgmt2-043) | Chief executive officer or Chief technology officer; the declared emergency from Enterprise risk | no | when the shared part goes to the board |
 
 ## Outputs
 
@@ -46,12 +53,14 @@ Promises the board that what it receives as its reporting has been approved by t
 | The board pack | The board's reporting and the matters put for approval, as approved by the accountable role holder | Board of directors & advisors (external party, through an anti-corruption layer; context map: "board reporting") | depends on the matters; none in the capital allocation journey |
 | The board's oversight and approvals, brought back | What the board decided on a matter, as the board gave it (graph description; context map: "Oversight, approvals") | The subdomain where the matter sits. Team budget & profit-share allocation is on the map; Capital planning for capital allocation, borrowing and raise terms (Finance & Investor Relations 2); Procurement, for a recorded decision on a larger capital item before Corporate purchasing buys (Shared Operations 9); for the others no context-map row carries it (Open) | depends on the matter |
 | The board's decisions, for the corporate record | What is to be minuted and recorded as resolutions (`mgmt:journey/board-reporting-cycle`, stage 5) | Governance (Corporate records keeping; same subdomain) | depends on the matter |
+| Notice to the board of a shared emergency decision | That the shared part of a declared emergency is the board's to decide, because the CEO and the CTO cannot agree it in time; sent at once, outside the board-pack cycle (operation `issue-shared-emergency-notice`; mgmt2-043) | Board of directors & advisors (external party, through an anti-corruption layer) | no |
 
 ## Preconditions
 
 1. A board meeting is due, or a matter needs the board's approval between meetings (trigger of `mgmt:journey/board-reporting-cycle`; entry, Starts when).
 2. For the board's reporting: the corporate performance measures, the risk appetite reporting and the audit and control findings have been supplied by Strategy, Enterprise risk and Compliance (graph edges of this capability; `mgmt:journey/board-reporting-cycle`, stage 1; specification, "The board receives its reporting").
 3. For a matter for approval: the matter has been put by the subdomain where it sits after the Management Team's consensus, and it is in the board's reserved set (Strategy & Governance 1; Finance & Investor Relations 2).
+4. For a notice of a shared emergency decision: Enterprise risk has declared the emergency, it touches both the CEO's and the CTO's domains, and the CEO and the CTO have said they cannot agree the shared part in the time the emergency allows (open register mgmt-087; mgmt2-043).
 
 ## Guarantees
 
@@ -62,7 +71,9 @@ Promises the board that what it receives as its reporting has been approved by t
 5. The outside auditor's findings reach the board ("The outside auditor's findings reach the board"; domain map, Decisions from review, "an outside auditor who reports to the board").
 6. Board reporting decides nothing: it does not take the board's decision, and it does not take or change the decision of the subdomain that puts the matter (graph description, "reports ... and brings back"; entry, How it is done; no scenario).
 7. A matter outside the board's reserved set is never put to the board for approval; it is decided by the Management Team's consensus and the board oversees it through its reporting ("A matter outside the reserved set is reported for oversight, not put for approval"; Strategy & Governance 1).
-8. Governance tells the board at once, through board reporting, when an emergency touches both the CEO's and the CTO's domains and the shared part goes to the board because the executives cannot agree it in the time the emergency allows ("A shared emergency decision the executives cannot agree goes to the board", executive decision list specification; open register mgmt-087). Board reporting only tells the board; the shared part is the board's to decide.
+8. Governance tells the board at once, through board reporting, when an emergency touches both the CEO's and the CTO's domains and the shared part goes to the board because the executives cannot agree it in the time the emergency allows ("A shared emergency decision the executives cannot agree goes to the board", executive decision list specification; open register mgmt-087). Board reporting only tells the board; the shared part is the board's to decide. The notice is its own operation, `issue-shared-emergency-notice`, made by a person and approved before it is sent (open register 2, mgmt2-043).
+9. When Compliance's outside investigation of a suspected fraud implicating someone in Accounting & financial reporting is open, Governance is told, and when it closes the result (the established loss and the control failures found) goes to the board through the board pack. Governance receives it to report it to the board and acts on none of it; it neither investigates nor decides any outcome (open register 2, mgmt2-031; "The result of an outside fraud investigation reaches the board").
+10. The result of the later review of the binding decisions of a closed emergency, which sits in Enterprise risk, reaches the board through the board pack after it comes to Governance over row 42 (open register 2, mgmt2-042; "The review of an emergency's binding decisions reaches the board"). Board reporting does not review the decisions.
 
 ## Error behaviour
 
@@ -78,6 +89,8 @@ Codes marked *new* are proposed in this contract's notes and are not in `errors.
 | The outcome is asked for a matter that was never put to the board | `mgmt.not-found.board-decision-not-found` (*new*) | Nothing is returned as a decision of the board | Check with the subdomain where the matter sits whether it was put |
 | A matter is put for the board's approval and it is not in the board's reserved set | `mgmt.not-permitted.matter-not-reserved-to-board` | The matter is not put for approval; it may be reported for oversight (guarantee 7) | Takes the matter to the Management Team's consensus |
 | The pack is to be passed and no rule says whether it passes the disclosure gate, or what the gate tests | `mgmt.undecided.board-pack-disclosure-gate` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
+| A notice of a shared emergency decision is asked for and the emergency is not declared | `mgmt.not-found.declared-emergency-not-found` | Nothing is sent to the board as a shared emergency decision | Check the emergency with Enterprise risk |
+| A notice of a shared emergency decision is asked for and the CEO and the CTO have not said they cannot agree the shared part | `mgmt.not-ready.shared-emergency-part-not-referred` (*new*, open register 2 notes) | Nothing is sent to the board; the shared part stays with the CEO and the CTO (precondition 4) | Wait until the executives agree the shared part or say they cannot |
 
 Other journeys' own codes for the same kind of gap (for example `mgmt.undecided.strategy-board-approval`, `mgmt.undecided.corporate-transaction-approval`, `mgmt.undecided.product-sale-decision-authority`) stay with the contracts that raise them.
 
@@ -111,6 +124,6 @@ No edge is reported between Board reporting and Consensus decision-making (`mgmt
 1. *Settled* (Finance & Investor Relations 2): capital allocation, borrowing and capital-raise terms are agreed by the Management Team's consensus and approved by the board through Board reporting. `mgmt.undecided.capital-allocation-approval-not-defined` is no longer raised here.
 2. Whether the link with the Board of directors & advisors (an external party) should have a contract of its own, and of which kind: the template allows an external party as one end of a cross-domain contract, but the standing brief covers hand-overs to another domain only.
 3. No context-map row carries a matter for approval to Governance from Capital planning, Accounting & financial reporting or Team budget & profit-share allocation, or the board's decision back; and the map connects the board straight to Team budget & profit-share allocation as well as to Governance (entry, open question 3). The inputs and outputs for those matters are Open.
-4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source.
+4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source. The same gap holds for the notice that an outside fraud investigation is open and its result (guarantee 9; open register 2, mgmt2-031): a row Compliance to Governance is listed for the cartographer in the open register 2 apply notes.
 5. Corporate performance measures come from Strategy, in the same domain (shared kernel), so no cross-domain contract is needed for them; the term is in no glossary.
 6. What the board must be given and what must be minuted depends on Delaware law and the corporate documents, which are not in the RAG (entry, open question 8). No guarantee here rests on a legal rule.

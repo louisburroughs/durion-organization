@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 26)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # Member TMLU record keeping
@@ -57,7 +59,8 @@ Settled by a source:
 - **The record is the team's.** "Teams keep their own records otherwise" (Management domain map, Responsibilities confirmed in review). Business Support's facilitation holds none.
 - **Nothing is recorded as a member's TMLU before it is agreed** between the member and the team ([Member TMLU agreement](member-tmlu-agreement.md), guarantee 2).
 - **The content stays in the team's own records.** Only a fact about a record leaves it.
-- **Originals for termination cases are Governance's** (`mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`, point 4); the team keeps its own record.
+- **Originals for termination cases are kept in Governance** (`mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`, point 4). Decided 10 December 2026 (open register mgmt2-065, amended by Board answer 10): custody of the original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, by the same route as the other teams'; the team keeps a copy and records only the fact of the hand-over. Governance is a subdomain of the Management Team, not a team, so the Management Team keeps both. Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original; the record is never kept by the person it concerns.
+- **An AI agent reads facts only** (open register mgmt2-064, 10 December 2026): that a TMLU exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts (capacity and availability); never the content, only with a person accountable, and only to prepare a disposal list a person approves or a commitment match. Every other operation is closed to AI agents. Mirrors Business Support's decision for its own records (Team Management 8).
 - **Retention and legal holds reach these records and the team carries them out** (Management domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 - **A disposal is approved by a person** before it takes effect (secondary mode).
 - **No individual TMLU is ever recorded in this repository.**
@@ -72,7 +75,7 @@ Not settled; each is an open question below.
 
 ## Used by
 
-`mgmt:journey/mgmt-member-tmlu` (record stage, a candidate journey) and `bss:journey/tmlu-establishment-for-new-member` (stage 4, which names the missing Management record keeping as its gap). The graph edges are listed in the apply notes.
+`mgmt:journey/mgmt-member-tmlu` (record stage, a candidate journey) and `bss:journey/tmlu-establishment-for-new-member` (stage 4, which names the missing Management record keeping as its gap). By open register mgmt2-065 also `mgmt:journey/termination-tmlu-custody`, stage 2, "Transfer of the original from the team", alongside the other teams' record keeping. The graph edges are listed in the apply notes.
 
 ## Specification
 
@@ -91,8 +94,8 @@ A member's TMLU and its earlier versions are personal to the member and confiden
 1. **Ratification.** Whether Management Team members have TMLUs (domain map, open question 2). Everything here waits on it.
 2. **Retention period.** How long a TMLU record is kept and from when the period runs; the retention schedule has no catalog entry.
 3. **Context-map rows.** None carries the retention schedule or a legal hold to Responsibilities & TMLUs, or the TMLU procedures from Governance to it (Member TMLU agreement, open question 4).
-4. **AI access.** Whether an AI agent may read TMLU records for analysis is not decided.
+4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads the facts of a record only, never its content (Exceptions).
 5. **Who reads.** The member, the affected colleagues and whoever holds the record (as decided for the Technical Team; not recorded for the Management Team).
-6. **Original for a termination case.** How custody is handed to Governance (`mgmt:journey/termination-tmlu-custody`, stage 2, gap).
+6. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* see Exceptions. Still open: who covers the governance role, a role question (domain map, open question 7).
 7. **Law.** Which law applies to a TMLU as an employment record: none is stated (US federal and the states involved, not listed; Canada by province); the RAG holds no source.
 8. **Role question, parked:** who holds the responsibilities steward role (domain map, open question 7).

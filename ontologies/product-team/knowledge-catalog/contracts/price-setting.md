@@ -26,6 +26,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
 ---
 
 # Price setting: capability contract
@@ -49,7 +52,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | --- | --- | --- | --- |
 | The price proposal | Proposed prices and what they rest on | The team (Consensus decision-making); Pricing steward | no |
 | The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), with the discount range the team agreed for each plan (Legal 10), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration, which hands them over for configuration; Revenue expectation forecasting) | no |
-| The request for a price outside the limit | The price the team prefers and why | Governance (Management Team; steward survey, Go-to-Market 7). Open: no context-map row from Pricing & subscriptions | no |
+| The request for a price outside the limit | The price the team prefers and why | Governance (Management Team; steward survey, Go-to-Market 7), received by `mgmt:capability/above-limit-price-decision`, on the existing two-way row Pricing & subscriptions to the Management Team, "Requests for a price outside the team pricing limit; the answer back" (open register 2 pt2-028) | no |
 
 ## Preconditions
 
@@ -67,10 +70,11 @@ Promises the team that the product's prices are the ones it has agreed by consen
 7. A revised price leaves existing customers on their terms until renewal ("A revised price leaves existing customers on their terms until renewal"; Go-to-Market 14).
 8. Each plan's prices are agreed together with the discount range a role may grant on them, both by the team's consensus; a discount range stands only once agreed, and Customer terms negotiation grants nothing outside it without consensus ("Prices and the discount range are agreed together by consensus"; steward survey, Legal 10).
 9. Governance's answer to a request for a price outside the limit approves that one price (or credit or refund) as a recorded exception and does not change the team pricing limit. A change of the limit is a separate act under reserved authority (`mgmt:capability/delegated-limit-setting`), published through `bss:capability/delegated-limits-publication`, after which prices are re-checked ("Governance's answer to a price request approves one price only"; open register pt-022). The decision is taken in `mgmt:capability/above-limit-price-decision` (Governance, proposed in the same answer).
+10. Pricing & subscriptions records no count of exceptions to the team pricing limit and owes no report of them: each above-limit price decision is already recorded once, as an exception, in `mgmt:capability/above-limit-price-decision`, from which Governance reads the number of exceptions when it reviews the limit (open register 2 mgmt2-058). No scenario.
 
 ## Error behaviour
 
-`bss.undecided.delegated-limit-values` and `bss.not-found.limit-not-published` exist; the other codes are new with this contract. By decision (steward survey, Go-to-Market 7) the route for a price outside the limit and the treatment of a limit with no value are no longer undecided.
+`bss.undecided.delegated-limit-values` and `bss.not-found.limit-not-published` exist; the other codes are new with this contract. By decision (steward survey, Go-to-Market 7) the route for a price outside the limit and the treatment of a limit with no value are no longer undecided. `pt.undecided.price-request-to-governance-handover-not-agreed` is no longer used: the existing two-way row carries the request (open register 2 pt2-028); it is retired under the first-register mgmt-099 rule once no contract or tool design uses it.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -81,7 +85,6 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | No team pricing limit is published | `bss.not-found.limit-not-published` | No check result is given; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Service catalog & service levels publishes the limit |
 | The limit has no value, or nothing says what it measures | `bss.undecided.delegated-limit-values` | No price is recorded as within the limit; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Governance publishes a value |
 | Pricing advice or the published limit is to arrive in Pricing & subscriptions and no context-map row carries it there | `pt.undecided.pricing-inputs-handover-not-agreed` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| A request for a price outside the limit is to go to Governance and no context-map row carries it | `pt.undecided.price-request-to-governance-handover-not-agreed` | The price is not the product's price | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -101,6 +104,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 | Delegated limits publication (`bss:capability/delegated-limits-publication`) | triggers | Price setting | Prices stand while the limit has no value, and a published value starts their re-check (precondition 2; steward survey, Go-to-Market 7). Replaces the earlier `requires` from Price setting |
 | Price setting | parallel_with | Pricing advice (`bss:capability/pricing-advice`) | Both are stage 3; advice is given while the proposal is prepared and binds nothing |
 | Price setting | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | The proposal comes before the team's agreement (stages 3 and 5) |
+| Price setting | precedes | Above-limit price decision (`mgmt:capability/above-limit-price-decision`) | Only for a price, credit or refund outside the team pricing limit, sent as a request (guarantee 9). Not `requires`: most prices never leave the team (open register 2 mgmt2-010; basis FINAL-SET pt-022) |
 
 ## Links
 
@@ -113,7 +117,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 ## Open questions
 
 1. The limit's value and what it measures (entry, open question 1).
-2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request, and Governance's answer approves that one price as a recorded exception without changing the limit (guarantee 9). Still open: the context-map row that carries the request from Pricing & subscriptions (the answer of pt-021 concerns the contract row only).
+2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request, and Governance's answer approves that one price as a recorded exception without changing the limit (guarantee 9). Settled (open register 2 pt2-028): no new row; the existing two-way row Pricing & subscriptions to the Management Team, "Requests for a price outside the team pricing limit; the answer back" (Management map: Product Teams to Governance), carries the request from this capability to `mgmt:capability/above-limit-price-decision`. Pricing & subscriptions records no count of exceptions (guarantee 10; open register 2 mgmt2-058).
 3. Settled (steward survey, Go-to-Market 6): every new price and price change needs the team's consensus.
 4. No rows land the advice or the limit in Pricing & subscriptions (entry, open question 4). Needs agreement from `bss-financial-advisory` and `bss-service-management`.
 5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. The law on price changes is not stated (entry, open question 5).

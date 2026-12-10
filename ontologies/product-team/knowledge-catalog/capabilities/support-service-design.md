@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
 ---
 
 # Support service design
@@ -67,7 +68,7 @@ Settled by the sources:
 - **A reported incident in the escalation procedure.** Customer reports that point to an incident pass to SRE through the existing row and contract (`pt:catalog/contract/customer-support-to-sre-reported-incidents`); incident handling sits in SRE, and out-of-hours answering for the product is on-call in SRE (`pt:catalog/capability/on-call-and-operating-procedures`), not part of this design.
 - **AI answering in support.** The product's AI agent is overseen by the team within approved AI standards ([team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md)); no standard is written.
 - **The agreed design governs request handling.** It is an input to Support request handling: it sets the limits within which AI answers and what makes a case escalated, disputed or sensitive; until the first design is agreed, a person handles every request (Decisions from review, steward survey, Customer Experience 6).
-- **Promised service levels.** The design is made against the service levels promised to each customer in the contract register, read from Sales & customer contracts (Customer Experience 6; the context-map row "service levels promised (read)" is to be drawn, open register pt-092; `pt-go-to-market`'s agreement is not recorded).
+- **Promised service levels.** The design is made against the service levels promised to each customer in the contract register, read from Sales & customer contracts on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (Customer Experience 6; open register pt-092; open register 2, pt2-023).
 - **Self-service channel.** Approved help content reaches customers from one source, through the support desk's help centre and as in-product help (steward survey, Shared Operations other 19, answered by Customer Experience).
 
 Not settled; each is an open question:
@@ -79,7 +80,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Consensus, not voting](../invariants/consensus-not-voting.md) (Product Team, draft): the design takes effect only once the team agrees it.
-- [The team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): promised service levels are kept in Sales & customer contracts; SRE and Pricing & subscriptions read them, and no row lets Customer support read them (open question 1).
+- [The team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): promised service levels are kept in Sales & customer contracts; SRE and Pricing & subscriptions read them, and Customer support reads them on the row Sales & customer contracts to Customer support (open register 2, pt2-023).
 - [The team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md) (Product Team, draft): AI answering in support is within approved AI standards, none written.
 - Buying a tool sits in Purchasing & outside services (domain map, Finance: "Buying for the product and managing the team's own vendors within its limits"); no catalog policy entry states it for this capability.
 
@@ -101,11 +102,11 @@ This entry was written for the first journey; the others were read for inputs an
 
 ## Contract
 
-[`../contracts/support-service-design.md`](../contracts/support-service-design.md) (draft). No new cross-domain contract: reported incidents use the existing `pt:catalog/contract/customer-support-to-sre-reported-incidents`, help content stays inside the Customer Experience domain, and no row carries the alignment of escalation with SRE, promised service levels, or the team's proposal and decision between Customer support and Consensus decisions & escalation.
+[`../contracts/support-service-design.md`](../contracts/support-service-design.md) (draft). No new cross-domain contract: reported incidents use the existing `pt:catalog/contract/customer-support-to-sre-reported-incidents`, help content stays inside the Customer Experience domain, and promised service levels are read on a row inside the Product Team, and no row carries the alignment of escalation with SRE or the team's proposal and decision between Customer support and Consensus decisions & escalation.
 
 ## Open questions
 
-1. **Promised service levels.** Settled that the design is made against them (steward survey, Customer Experience 6). The read link from Sales & customer contracts to Customer support is to be drawn as a context-map row (open register, pt-092); `pt-go-to-market`'s agreement is not recorded.
+1. **Promised service levels.** Settled that the design is made against them (steward survey, Customer Experience 6), read on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (open register pt-092; open register 2, pt2-023).
 2. **AI answering limits.** Settled (Customer Experience 6): set in this design, which Support request handling takes as an input; until a design is agreed, a person handles every request.
 3. **The team's agreement.** No context-map row carries a proposed design from Customer support to Consensus decisions & escalation, or the team's decision back; the journey goes from stage 3 to the team's agreement at stage 5.
 4. **Escalation alignment with SRE.** The graph relates the design to SRE for "alignment of support escalation procedures with incident handling"; only reported incidents have a row.

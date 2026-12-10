@@ -219,6 +219,9 @@ operations:
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.not-ready.work-plan-draft-not-taken-up"
       - "tech.undecided.fixed-date-cannot-be-met"
+      - "tech.not-ready.work-plan-not-agreed-by-team"
+      - "tech.not-ready.allocation-not-agreed"
+      - "tech.not-ready.responsibilities-not-reallocated"
     permission: "tech:permission/team-work-planning/record-work-plan"
     callers:
       roles:

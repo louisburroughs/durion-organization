@@ -4,8 +4,8 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: every command waits for the Standards proposer BEFORE it takes effect. No operation
-# approves or publishes requirements, runs or rehearses a product's backups, or touches the corporate
-# continuity plan.
+# drafts, approves or publishes requirements, runs or rehearses a product's backups, or touches the
+# corporate continuity plan; the requirements are drafted in Backup and recovery practice (tech2-030).
 
 id: "tech:tools/operations/backup-and-recovery-requirements-proposal"
 status: draft
@@ -22,67 +22,13 @@ realization: buy
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
-  - id: "tech:operation/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft"
-    purpose: "Draft, with AI, backup and recovery requirements every product must meet, and put them to the Standards proposer."
-    kind: command
-    when_to_use: >-
-      Use it when products need backup and recovery requirements, or when an incident or a change in the
-      corporate continuity plan shows the approved ones need revising. The draft goes to the Standards proposer only.
-    when_not_to_use: >-
-      It sends nothing to Standards, binds no team, runs no product's backups and changes nothing in the
-      corporate continuity plan. Do not draw on the plan or reliability practice while no route is agreed.
-    inputs:
-      - fact: "Backup and recovery patterns"
-        from: "tech:subdomain/reference-architectures-patterns"
-        personal_data: false
-        required: conditional
-        note: "When a pattern applies (row 'proven patterns')."
-      - fact: "The corporate continuity plan the requirements sit beside"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Graph source is Enterprise risk; no context-map row (contract open question 2)."
-      - fact: "Reliability practices"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Graph source is Reliability & observability practices; no context-map row (contract open question 3)."
-      - fact: "Security and privacy policies built into the draft"
-        from: "tech:subdomain/technical-standards"
-        personal_data: false
-        required: conditional
-        note: "When a policy applies; built in by Security policy incorporation."
-      - fact: "The approved backup and recovery requirements in force"
-        from: "mgmt:subdomain/standards"
-        personal_data: false
-        required: conditional
-        note: "For a revision."
-    outputs:
-      - fact: "Drafted backup and recovery requirements"
-        to: "tech:role/standards-proposer"
-        personal_data: false
-    preconditions: [3, 4]
-    guarantees: [2, 5, 6]
-    errors:
-      - "mgmt.not-found.standard-not-published"
-      - "tech.undecided.backup-requirements-input-route"
-      - "tech.declined.product-backup-and-recovery-stays-with-team"
-      - "tech.declined.continuity-plan-not-set-here"
-    permission: "tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft"
-    callers:
-      roles:
-        - "tech:role/standards-proposer"
-        - "tech:role/reference-architect"
-        - "tech:role/reliability-practice-engineer"
-      ai_agent: unattended
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "tech:role/standards-proposer"
-      moment: before_effect
-      what_is_approved: "The drafted requirements, before anything is submitted to Standards."
-    open: true
-    open_note: "Contract open question 2: route from Enterprise risk. Decided (tech-042, 9 December 2026): Reliability & observability practices drafts the requirements (backup-and-recovery-practice) and this capability only submits them, so whether this drafting operation stays here is for the owner to settle when the operation is next written; no operation is removed in this pass."
+# The operation propose-backup-requirements-draft is removed (open register 2, tech2-030, carried as a merge;
+# tech-042): tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements in Reliability &
+# observability practices is the only drafting of the requirements and has taken over the inputs this operation
+# had (patterns, security and privacy policies, the requirements in force for a revision; the continuity-plan
+# input stays open there). This capability only submits. Its permission
+# tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft goes with it
+# (permissions.yaml and access-capabilities.yaml are assembled by generate_tools.py).
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal"
     purpose: "Approve drafted backup and recovery requirements as the Technical Team's proposal and submit them to Standards."
@@ -95,9 +41,10 @@ operations:
       a testable form, the content or consultation first is undecided where the draft needs it.
     inputs:
       - fact: "Drafted backup and recovery requirements"
-        from: "tech:subdomain/technical-standards"
+        from: "tech:subdomain/reliability-observability-practices"
         personal_data: false
         required: always
+        note: "Drafted by propose-backup-recovery-requirements in Backup and recovery practice and read from there after Records management & retention and Security policy & risk have reviewed it (tech-042; open register 2, tech2-030)."
       - fact: "The Standards proposer's decision"
         from: "tech:role/standards-proposer"
         personal_data: false
@@ -140,17 +87,19 @@ operations:
       Never called by an AI agent. It withdraws nothing already submitted and changes no requirement in force.
     inputs:
       - fact: "Drafted backup and recovery requirements"
-        from: "tech:subdomain/technical-standards"
+        from: "tech:subdomain/reliability-observability-practices"
         personal_data: false
         required: always
+        note: "The draft of propose-backup-recovery-requirements in Backup and recovery practice (open register 2, tech2-030)."
       - fact: "The Standards proposer's decision"
         from: "tech:role/standards-proposer"
         personal_data: false
         required: always
     outputs:
       - fact: "Drafted backup and recovery requirements"
-        to: "tech:subdomain/technical-standards"
+        to: "tech:subdomain/reliability-observability-practices"
         personal_data: false
+        note: "Returned, not submitted, to the drafter in Reliability & observability practices (open register 2, tech2-030)."
     preconditions: [1]
     guarantees: [3]
     errors:
@@ -218,7 +167,7 @@ events:
 
 open_questions:
   - "What a form each Product Team can test against requires is not recorded (contract open question 1)."
-  - "No row carries the corporate continuity plan or reliability practice into Technical standards (contract open questions 2 and 3)."
+  - "No row carries the corporate continuity plan into the drafting (contract open question 2); the input now sits on propose-backup-recovery-requirements in Backup and recovery practice. Contract open question 3 is decided (tech-042; tech2-030): Reliability & observability practices drafts, this capability only submits."
   - "The Management side (mgmt:capability/backup-and-recovery-requirements-approval) has no contract or event id yet; the two sides' ids are to be aligned by the main session."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."
