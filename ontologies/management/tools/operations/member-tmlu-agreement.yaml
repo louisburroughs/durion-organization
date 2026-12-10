@@ -90,7 +90,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force (Q-050: one event, second consumer in Responsibilities & TMLUs; the form is Governance's to choose). Stays open until the procedures' content is recorded; the context-map row Governance to Responsibilities & TMLUs waits for mgmt-strategy-governance's agreement and no cross-domain contract names this consumer, so no consumes entry is written under events (contract open question 3)."
+        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force (Q-050: one event, second consumer in Responsibilities & TMLUs; the form is Governance's to choose). Stays open until the procedures' content is recorded; the event is consumed on the row Governance to Responsibilities & TMLUs (agreed by mgmt-strategy-governance; cross-domain contract governance-to-responsibilities-tmlus-tmlu-procedures; contract open question 3)."
     outputs:
       - fact: "A draft of commitments, or a flag that a term is stale, binding nobody"
         to: "mgmt:role/management-responsibilities-steward"
@@ -159,11 +159,18 @@ operations:
     open: true
     open_note: "Contract open question 4: whether the team agrees a TMLU by consensus. What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
 
-events: []
+events:
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: consumes
+    fact: "The TMLU procedures in force and their changes"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/member-tmlu-agreement/propose-tmlu-draft"
 
 open_questions:
   - "Management Team members have TMLUs (Coaching & Advice 13); mgmt.undecided.management-tmlu-not-ratified was removed from every operation with no replacement (second confirmation cycle, Q-001)."
   - "The record is kept by mgmt:capability/member-tmlu-record-keeping (open register bss-035; mgmt2-016), not by an operation here."
   - "No event is written and no operation asks TMLU facilitation for anything: the context-map row from TMLU facilitation to Responsibilities & TMLUs is drawn (advice only, no approval; open register bss-065, mgmt2-067), but no cross-domain contract names its messages."
-  - "propose-tmlu-draft consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force as its procedures input (second confirmation cycle, Q-050). No consumes entry is written under events: the row Governance to Responsibilities & TMLUs is not drawn (it waits for mgmt-strategy-governance's agreement) and no cross-domain contract names this consumer. The procedures' content is not in a catalog."
+  - "propose-tmlu-draft consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force as its procedures input (second confirmation cycle, Q-050, 10 December 2026), on the row Governance to Responsibilities & TMLUs and the cross-domain contract governance-to-responsibilities-tmlus-tmlu-procedures. The input stays required: open until the procedures' content is recorded."
   - "The member's own proposals and agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

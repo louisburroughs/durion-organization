@@ -109,3 +109,12 @@ Feature: Consensus decision-making
     When the board's answer comes back through Governance
     Then the matter is settled for the team by the board's answer
     And it is recorded as the board's answer, not as what the team decided
+
+  # The Board, C-32 (10 December 2026): on a hiring decision the board's answer is direction, not a decision.
+  Scenario: On a hiring decision the board's answer is direction and the team still reaches consensus
+    Given the team still could not agree a hiring decision after an escalation's outcome returned it
+    And the matter was put to the board through Governance
+    When the board's answer comes back through Governance
+    Then it is recorded as the board's answer, not as what the team decided
+    And the team must still reach consensus itself
+    And nobody is handed over for employment on the board's answer alone

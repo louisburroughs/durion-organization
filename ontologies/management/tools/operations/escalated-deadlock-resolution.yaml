@@ -144,7 +144,7 @@ operations:
     when_to_use: >-
       Use it once a resolution has been recorded, to return the outcome to the team that escalated.
       Use it also when Board reporting has brought in the board's answer on a matter the team sent
-      to Governance after the outcome; that answer goes back as the board's answer and binds the team.
+      to Governance after the outcome; that answer goes back as the board's answer and binds the team (on a hiring decision it is direction only and the team must still reach consensus: The Board, C-32).
     when_not_to_use: >-
       Never before a resolution is recorded or the board has answered. For a hiring decision the
       Management Team's outcome goes back as direction only; it opens no vacancy and hands nobody
@@ -159,7 +159,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "For the board's answer (kind b), brought in by mgmt:operation/board-reporting/record-board-decision (Q-086 option B; The Board, second confirmation cycle, C-02: it binds the team)."
+        note: "For the board's answer (kind b), brought in by mgmt:operation/board-reporting/record-board-decision (Q-086 option B; The Board, second confirmation cycle, C-02: it binds the team; except on a hiring decision, where it is direction, C-32)."
     outputs:
       - fact: "The outcome, returned to the team"
         to: "pt:subdomain/consensus-decisions-escalation"

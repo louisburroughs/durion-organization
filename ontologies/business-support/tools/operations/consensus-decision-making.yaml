@@ -102,7 +102,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the members themselves have reached consensus on a matter, or when they have not and the matter stays undecided, so the subdomain that raised it knows the outcome.
-      Use it also when the board's answer on a matter the team still could not agree after an escalation comes back through Governance: it is recorded as its own outcome kind, "the board's answer", and binds the team (open register 2 confirm-apply, Q-086 option B; The Board, C-02 A).
+      Use it also when the board's answer on a matter the team still could not agree after an escalation comes back through Governance: it is recorded as its own outcome kind, "the board's answer", and binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus and nobody is handed over on it alone (open register 2 confirm-apply, Q-086 option B; The Board, C-02 A and C-32).
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
@@ -130,7 +130,7 @@ operations:
       - fact: "What the team decided"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
-      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team"
+      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team, except on a hiring decision, where it is direction only (The Board, C-32)"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
       - fact: "That the team has agreed to open a vacancy for the staffing need"

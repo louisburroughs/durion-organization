@@ -82,13 +82,14 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 
 ## Related capabilities
 
-Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
+Edges to capabilities of `mgmt:journey/product-sale-or-spin-off`, and the edge from `pt:capability/vendor-data-recovery` (second confirmation cycle, 10 December 2026; The Board, C-26 item 3, with `bss-legal`'s agreement).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `mgmt:capability/product-sale-and-spin-off` | triggers | `bss:capability/contract-ending-and-transfer-support` | The decision to sell or spin off is what starts the preparation (precondition 1; trigger of `bss:journey/contract-ending-on-product-retirement-or-sale`). Not `requires`: a decision to retire a product stands in its place |
 | `bss:capability/contract-ending-and-transfer-support` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4; in the Business Support journey, preparation (stage 4) before signature routing (stage 5) |
 | `bss:capability/contract-ending-and-transfer-support` | precedes | `pt:capability/product-handover` | Stage 3 before stage 5; in the Business Support journey, preparation before "Carrying out of the retirement or transfer" (stage 6) |
+| `pt:capability/vendor-data-recovery` | requires | `bss:capability/contract-ending-and-transfer-support` | Precondition 1 of `vendor-data-recovery` holds only because this capability passed what the vendor contract obliges on data return (guarantee 7; Legal 11; open register bss-037). Only the data-return terms of the ending vendor contract, passed after the team asked for support. This capability approves nothing about the recovery and decides nothing for the team. It replaces `pt:capability/customer-environment-and-data-migration` `parallel_with` this capability. The edge is drawn in the Product Team graph |
 
 No edge is reported to `bss:capability/ip-assignment-preparation` (the two journeys order them differently; entry, open question 8), nor to `bss:capability/contract-drafting` and `bss:capability/contract-negotiation-support`, which share stage 3 with no recorded order.
 

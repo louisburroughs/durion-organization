@@ -39,6 +39,11 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
+      - fact: "The board's appointee as successor CEO or CTO, for the usual new-hire intake"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Only for a successor CEO or CTO appointed by the board, on drawn row 168 (Q-018; second confirmation cycle, 10 December 2026): consumes mgmt:event/board-reporting/successor-appointed. Not a team's selection."
     outputs:
       - fact: "The selected hire, received at intake"
         to: "mgmt:subdomain/talent-acquisition"
@@ -341,6 +346,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "pt:subdomain/membership-hiring"
     operation: "mgmt:operation/new-hire-intake/record-selected-hire"
+  - id: "mgmt:event/board-reporting/successor-appointed"
+    direction: consumes
+    fact: "The board's appointee as successor CEO or CTO, for the usual new-hire intake"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/new-hire-intake/record-selected-hire"
   - id: "mgmt:event/new-hire-intake/hire-approved"
     direction: emits
     fact: "The hire approval"
@@ -376,6 +388,6 @@ open_questions:
   - "The new-hire handover to Talent retention stays inside Human Resources; no cross-domain contract is needed or referenced."
   - "The cross-domain contract covers Product Teams only; the hand-over of a selected hire from the Business Support, Technical and Management Teams' own hiring has no contract."
   - "The consumed event id was changed on 10 December 2026 (second open register, Confirmation 23) from mgmt:event/new-hire-intake/selected-hire-handed-over to the Product Team's emitted id pt:event/member-selection-and-hiring/selected-hire-handed-over, so both sides use the same id. The emitted events hire-approved, hire-declined-on-condition and employee-handed-back are for pt:capability/member-selection-and-hiring (approval, decline) and pt:capability/new-member-onboarding (hand-back) to consume; their designs name the facts but write no consuming event yet (Other domains' files)."
-  - "A successor CEO or CTO appointed by the board reaches intake from Governance (Confirmation 1, 10 December 2026) on the drawn row Governance to Talent acquisition (board-reporting precedes new-hire-intake, only for a successor CEO or CTO; Q-018, second confirmation cycle, 10 December 2026). The event id is Governance's to name, so no consumed event is written here yet. To be checked against the founding documents once they are in the RAG."
+  - "A successor CEO or CTO appointed by the board reaches intake from Governance (Confirmation 1, 10 December 2026) on the drawn row Governance to Talent acquisition (board-reporting precedes new-hire-intake, only for a successor CEO or CTO; Q-018, second confirmation cycle, 10 December 2026). record-selected-hire consumes mgmt:event/board-reporting/successor-appointed, which Governance names (cross-domain contract governance-to-talent-acquisition-board-appointees). To be checked against the founding documents once they are in the RAG."
   - "The applicant record of the selected person reaches Talent acquisition (this capability) directly from Candidate screening support on a new context-map row (open register mgmt-078, mgmt-096; the row is for the cartographer to draw); its cross-domain contract is not written here (contract open question 4)."
   - "Settled (Q-104; Board answer C-06, second confirmation cycle, 10 December 2026): record-withdrawal records the selected person's withdrawal and emits selected-person-withdrew to the handing-over team's Membership & hiring, the fact only. The event entry names the Product Team counterpart; the same event goes to bss:subdomain/membership-hiring for the Business Support Team's own hire, as hire-approved and hire-declined-on-condition do (one event naming more than one counterpart is a format point the events list cannot show). The cross-domain contract named covers Product Teams only (open question 4)."

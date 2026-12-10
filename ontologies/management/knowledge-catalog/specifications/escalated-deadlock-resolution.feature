@@ -122,6 +122,15 @@ Feature: Escalated deadlock resolution
     And the answer binds the team
     And the team records it as the board's answer, apart from its own consensus
 
+  # confirm-apply/BOARD-ANSWERS.md (C-32)
+  Scenario: The board's answer on a hiring decision is direction, not a decision
+    Given a team has sent Governance a hiring decision it still could not agree after an escalation's outcome
+    And the board has answered it
+    When board reporting brings the answer in
+    Then Governance returns it to the team on the row that carried the matter out as direction
+    And the team must still reach consensus itself
+    And no vacancy is opened and nobody is handed over on the board's answer alone
+
   Scenario: The outcome of an escalated hiring decision is direction to the team
     Given a team has escalated a hiring decision after consensus facilitation
     When the escalated decision is resolved in Governance

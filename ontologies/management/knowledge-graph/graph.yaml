@@ -2297,7 +2297,7 @@ nodes:
   - id: mgmt:capability/member-tmlu-agreement
     type: Capability
     label: "Member TMLU agreement"
-    description: "Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified."
+    description: "Agreeing and keeping current a TMLU for each Management Team member."
     props:
       status: candidate
       basis: proposal
@@ -2754,7 +2754,7 @@ nodes:
   - id: mgmt:role/management-responsibilities-steward
     type: Actor
     label: "Management Team responsibilities steward"
-    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs once the TMLU is ratified for Management Team members."
+    description: "Responsibility for keeping the allocation of responsibilities among Management Team members current, including reallocation and cover planning for a member's long absence, and for the team's own TMLUs."
     props:
       status: candidate
       basis: proposal
@@ -5001,7 +5001,7 @@ nodes:
         - name: "Check for legal holds before any disposal"
         - name: "Recovery of devices from a remote location"
           roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/workplace-support-agent"]
-          gap: "What happens when a device is not returned is not set (who decides, whether a wipe is forced). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
+          gap: "Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
         - name: "Release of licences and update of the asset register"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator"]
           gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
@@ -5157,7 +5157,7 @@ nodes:
           roles: ["mgmt:role/enterprise-risk-officer", "pt:role/continuity-steward"]
         - name: "Request to use emergency access"
           roles: ["mgmt:role/workplace-technology-administrator"]
-          gap: "Who may ask for emergency access and who authorises its use is not set."
+          gap: "Two-person rule (The Board, C-17): the dependent team asks, a holder of a different role authorises; which roles is a role question (Q-070)."
         - name: "Recovery and hand-over to the authorised holder"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Record and reset after use"
@@ -5318,7 +5318,7 @@ nodes:
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer"]
         - name: "Hand-over as a claim"
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
-          gap: "The point at which a vendor issue becomes a claim is not defined (unlike chargebacks)."
+          gap: "The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19)."
   - id: mgmt:journey/spend-overview-cycle
     type: Journey
     label: "Reviewing company-wide vendor spend"
@@ -6116,7 +6116,6 @@ nodes:
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-work-coordinator", "mgmt:role/workplace-technology-administrator", "bss:role/people-practice-trainer"]
         - name: "Allocation of responsibilities to the new member"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
-          gap: "TMLUs for Management Team members are proposed in the operating model but not ratified."
   - id: mgmt:journey/mgmt-member-departure-handover
     type: Journey
     label: "Handing over a departing Management Team member's responsibilities"
@@ -6215,7 +6214,7 @@ nodes:
   - id: mgmt:journey/mgmt-member-tmlu
     type: Journey
     label: "Agreeing and reviewing a Management Team member's TMLU"
-    description: "Gives each Management Team member an agreed and current TMLU, if the proposal that Management Team members have TMLUs is ratified."
+    description: "Gives each Management Team member an agreed and current TMLU."
     props:
       status: candidate
       basis: proposal
@@ -6227,12 +6226,10 @@ nodes:
       stages:
         - name: "Identification of what the TMLU must cover"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
-          gap: "TMLUs for Management Team members are not ratified; the whole journey depends on that decision."
         - name: "Negotiation of the commitments"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Agreement and keeping of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/governance-rules-steward"]
-          gap: "Whether Management Team members have TMLUs is not ratified; until it is nothing is recorded as established practice."
         - name: "Periodic review of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Conflict coaching over a disputed commitment"
@@ -6442,7 +6439,7 @@ nodes:
           roles: ["mgmt:role/management-membership-steward"]
         - name: "Reporting of the aggregate people-risk signal"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/enterprise-risk-officer"]
-          gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9); the Management Team has no context-map row to Enterprise risk for its own report and no capability is named to send it."
+          gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5)."
   - id: mgmt:journey/mgmt-code-of-conduct-in-team
     type: Journey
     label: "Applying the code of conduct within the Management Team"
@@ -10992,7 +10989,7 @@ nodes:
     type: Document
     label: "Trade screening for a Product Team: cross-domain contract"
     props:
-      status: draft
+      status: retired
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"]
@@ -14434,6 +14431,28 @@ nodes:
       provider: in-house
       mode_reason: "AI checks the request against the limit; an accountable person decides."
     sources: ["mgmt:catalog/capability/above-limit-price-decision", "mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:capability/above-limit-purchase-decision
+    type: Capability
+    label: "Above-limit purchase decision"
+    description: "Decides a team's request for a purchase above the outside-buying limit: approves that one case as a recorded exception or declines it, and never changes the limit."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI checks the request against the limit; an accountable person decides."
+    sources: ["mgmt:catalog/capability/above-limit-purchase-decision", "mgmt:catalog/contract/above-limit-purchase-decision"]
+  - id: mgmt:capability/team-risk-reporting
+    type: Capability
+    label: "Team risk reporting"
+    description: "Assembling the Management Team's own one risk report per cycle ('no risk' when none), agreed by consensus, and sending it to Enterprise risk."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI gathers the inputs and drafts the report; the team agrees it by consensus before anything is sent, and nobody outside the team approves it."
+    sources: ["mgmt:catalog/capability/team-risk-reporting", "mgmt:catalog/contract/team-risk-reporting"]
   - id: mgmt:capability/corporate-bonus-rule-setting
     type: Capability
     label: "Corporate bonus rule setting"
@@ -14532,6 +14551,68 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:specification/above-limit-purchase-decision
+    type: Document
+    label: "Above-limit purchase decision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/above-limit-purchase-decision"]
+  - id: mgmt:contract/above-limit-purchase-decision
+    type: Document
+    label: "Above-limit purchase decision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/above-limit-purchase-decision"]
+  - id: mgmt:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-risk-reporting"]
+  - id: mgmt:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-risk-reporting"]
+  - id: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: Document
+    label: "TMLU procedures in force, Governance to Responsibilities & TMLUs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"]
+  - id: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: Document
+    label: "TMLU procedures, Governance to Business Support Responsibilities & TMLUs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures"]
+  - id: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: Document
+    label: "The board's appointee for new-hire intake: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"]
+  - id: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: Document
+    label: "Trade screening for a Product Team: referrals and results: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening"]
   - id: mgmt:specification/corporate-bonus-rule-setting
     type: Document
     label: "Corporate bonus rule setting (specification)"
@@ -24708,11 +24789,6 @@ edges:
     props:
       stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
-    to: tech:capability/migration-method-development
-    type: uses
-    props:
-      stage: 4
-  - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
@@ -31912,16 +31988,10 @@ edges:
       note: "Contract precondition 2: a health and safety obligation is applied only as Compliance has published it."
   - from: mgmt:capability/leave-administration
     to: mgmt:capability/responsibility-deputy-cover
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stages 1 and 3; mgmt:journey/mgmt-member-long-absence-cover)"
-      note: "Notice of the absence (stage 1) comes before cover in the team (stage 3); mgmt-member-long-absence-cover 'Comes from: Leave administration'. Mere order: no context-map row carries the notice and what the team is told is undecided."
-  - from: mgmt:capability/leave-administration
-    to: pt:capability/long-absence-cover
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/leave-administration (guarantee 5)"
-      note: "Stages 1 and 2 of mgmt:journey/long-absence before stage 3. Order only: leave administration's contract promises no notice to the team, so the cover's precondition is not shown to rest on it."
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-048, W-24); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed); second confirmation cycle, 10 December 2026"
+      note: "Condition: only the notice of a long absence (leave-administration guarantee 7). Not requires: deputy cover also runs for sudden unavailability and as standing cover. Replaces precedes."
   - from: mgmt:capability/pay-and-reward-decisions
     to: tech:capability/tmlu-review
     type: precedes
@@ -34800,7 +34870,7 @@ edges:
     type: precedes
     props:
       basis: "Risk & Compliance 9; Shared Operations 3; context-map row Standards to Compliance"
-      note: "Journey order only (control-testing-cycle stage 3, then stage 4; also certification-and-external-audit stage 4, then 5). Not requires: no agreed link carries a certification audit's findings to Compliance."
+      note: "Journey order only (control-testing-cycle stage 3, then stage 4; certification-and-external-audit stage 4, then 5). A certification audit's findings reach Compliance as shortfalls over the row Standards to Compliance (Risk & Compliance 9). Not requires: control remediation also starts from control testing, an outside auditor's findings or a government inquiry, so it does not wait on a certification audit. Note reworded in the second confirmation cycle, 10 December 2026 (Q-041)."
   - from: mgmt:capability/strategic-partnership-planning
     to: mgmt:capability/strategic-theme-setting
     type: requires
@@ -37335,3 +37405,115 @@ edges:
     type: governed_by
     props:
       basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2); contracts/termination-decision.md precondition 3 and guarantee 5"
+
+  # Second confirmation cycle, 10 December 2026 (apply-2, Management steward)
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/project-management
+    type: part_of
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)"
+      role: "destination of the Management Team's one risk report per cycle"
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)"
+      role: "source of the residual key-person dependency and continuity input"
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083); apply-2/mgmt-risk-compliance.md"
+      note: "The report is agreed by the Management Team and then received at enterprise-risk-register/record-risk-report."
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:specification/team-risk-reporting
+    type: documented_by
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:contract/team-risk-reporting
+    type: documented_by
+  - from: mgmt:journey/mgmt-key-person-dependency
+    to: mgmt:capability/team-risk-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/delegated-limit-setting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the limit it works within; changed only there"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/above-limit-contract-signature
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the counterpart for a contract"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:capability/team-purchase-payment
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); apply-2/mgmt-strategy-governance.md"
+      role: "the recorded decision comes to Payables with the purchase"
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:specification/above-limit-purchase-decision
+    type: documented_by
+  - from: mgmt:capability/above-limit-purchase-decision
+    to: mgmt:contract/above-limit-purchase-decision
+    type: documented_by
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/new-hire-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, W-22); ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (1); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed)"
+      note: "Condition: only for a successor CEO or CTO appointed by the board, on the drawn row Governance to Talent acquisition. Not requires."
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/responsibilities-tmlus
+    to: mgmt:contract/governance-to-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: bss:subdomain/responsibilities-tmlus
+    to: mgmt:contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/governance-to-talent-acquisition-board-appointees
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: pt:subdomain/sales-customer-contracts
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:contract/compliance-to-sales-customer-contracts-trade-screening
+    type: documented_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-031); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06 item 4)"
+      role: "hands over a condition of employment an insurer requires, with its source"
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-031); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 consent confirmed)"
+      role: "hands over a condition of employment the risk position requires, with its source, when an agreed treatment is one"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/procurement
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19); apply-2/mgmt-risk-compliance.md"
+      role: "source of the contract facts for a vendor claim"
