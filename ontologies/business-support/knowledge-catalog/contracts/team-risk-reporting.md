@@ -64,7 +64,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 5. A report decides nothing about a risk: it is no assessment or ranking against the risk appetite, and the team's own treatment stays the team's decision ("Reporting decides nothing about the risk and changes neither plan nor budget"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 7).
 6. A report changes neither the team's work plan nor its operating budget (same scenario).
 7. A security risk is not reported as a team risk: it is reported from Security policy & risk (Business Support context map, "security risk"). No scenario.
-8. One approved report goes each quarter, within 15 working days of quarter end, and says "no risk" when there is none. It holds the team's top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments. A missing report is marked "not reported" by Enterprise risk and is never a gate on the team's work (The Board, P-32, 10 December 2026; mgmt3-076). No scenario yet.
+8. One approved report goes each quarter, within 15 working days of quarter end, and says "no risk" when there is none. It holds the team's top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments. A missing report is marked "not reported" by Enterprise risk and is never a gate on the team's work (The Board, P-32, 10 December 2026; mgmt3-076). Specification, scenarios "One report goes each quarter, even when there is no risk" and "A late report is marked but never stops the team's work".
 
 ## Error behaviour
 

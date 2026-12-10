@@ -8,10 +8,11 @@
 #          ontologies/business-support/domain-models/journey-map.md (Reporting the team's own risks),
 #          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position, stage 1),
 #          ontologies/management/domain-models/context-map.md (section 2)
-# Not specified because undecided: by which link the report reaches Enterprise risk (no context-map row); what a team
-# risk is and what a report holds; when reporting happens; whether the team's treatment must be agreed before the
-# report goes; whether a residual key-person dependency is reported to the register. See Open questions in
-# capabilities/team-risk-reporting.md.
+# Third open register: the link is mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report
+# (bss3-044); when the report goes and its headings are set by The Board's policy decision P-32 (mgmt3-076).
+# Not specified because undecided: what a team risk is; whether a new risk between quarters is reported at once;
+# whether the team's treatment must be agreed before the report goes; whether a residual key-person dependency is
+# reported beyond "key-person risk in aggregate". See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
   Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the
   Management Team's enterprise risk owner.
@@ -41,3 +42,15 @@ Feature: Team risk reporting
     Then nothing is decided by the report
     And the team's own treatment of a risk stays the team's decision
     And assessment against the risk appetite stays in Enterprise risk
+
+  Scenario: One report goes each quarter, even when there is no risk
+    Given a quarter has ended
+    And the team has no risk to its delivery or budget to report
+    When 15 working days have passed since the quarter's end
+    Then an approved team risk report saying "no risk" is with the Management Team, in Enterprise risk
+
+  Scenario: A late report is marked but never stops the team's work
+    Given the team's quarterly risk report was due and has not been given
+    When 10 more working days have passed after the due date
+    Then the team is shown as "not reported" for that quarter
+    And none of the team's work waits on the report

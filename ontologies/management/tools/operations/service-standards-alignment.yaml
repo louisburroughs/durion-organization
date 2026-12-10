@@ -142,7 +142,7 @@ operations:
       moment: before_effect
       what_is_approved: "The alignment amendment that passes to Service agreement management."
     open: true
-    open_note: "Decided (Service Management 5): the check is finished before a new service's agreement is made (guarantee 8); the new code mgmt.not-ready.service-standards-check-not-finished is to be defined in errors.md before it is listed here. Whether an agreement may be made with a gap open is still open (contract open question 2)."
+    open_note: "Decided (Service Management 5): the check is finished before a new service's agreement is made (guarantee 8); its code mgmt.not-ready.service-standards-check-not-finished is raised in service agreement management when the agreement is made. Whether an agreement may be made with a gap open is still open (contract open question 2)."
 
   - id: "mgmt:operation/service-standards-alignment/decline-alignment-amendment"
     purpose: "Decline a drafted alignment amendment, so that nothing passes on and the agreement stays as it was."
