@@ -22,6 +22,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Experiment-based learning
@@ -66,6 +68,7 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
 - A member joins an experiment only once the Technology researcher who owns it has agreed to host the member (Talent Development 8).
 - A member a Product Team hired directly learns here only with a Technical Team mentor, matched on that Product Team's request (Talent Development 10).
+- A member who needs access to the experiment's sandbox has it requested as part of Sandbox provisioning; Identity & access management grants it, and this capability grants none (Talent Development other 14; confirmed as settling the question by The Board's confirmation of 10 December 2026, point 16).
 
 Settled by the catalog:
 
@@ -77,7 +80,6 @@ Not settled; each is an open question:
 
 - No experiment fits the member's plan. A skill that mentoring and experiments do not cover is the case for External training and certification (`tech:capability/external-training-and-certification`, graph description); whether this capability passes the gap on, and how, is not recorded.
 - The experiment ends, or is set aside, before the member has shown the growth sought.
-- The member needs access to the experiment's sandbox: whether access is granted in Sandbox provisioning or in Business Support's Access provisioning is open (`tech.undecided.sandbox-access-for-a-person`).
 - The member leaves, or the placement ends, during the learning (`tech:journey/departure-during-development`).
 
 ## Rules it depends on

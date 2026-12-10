@@ -12,8 +12,11 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Decided (open-register/FINAL-SET.md, tech-061): the member's own agreement is needed before the member joins.
+# Decided (decisions-steward-survey.md, Talent Development other 14; open-register-2/CONFIRMATIONS.md, 16): access to
+# the experiment's sandbox is requested in Sandbox provisioning and granted in Identity & access management (no scenario
+# here: this capability grants none).
 # Not covered, because undecided: what happens when no experiment fits the plan or an experiment ends early; what the
-# Mentor's evidence of growth holds; access to the experiment's sandbox; a member a Product Team hired directly.
+# Mentor's evidence of growth holds; a member a Product Team hired directly.
 # See Open questions in capabilities/experiment-based-learning.md.
 Feature: Experiment-based learning
 

@@ -112,15 +112,18 @@ operations:
       - fact: "That a notice was issued, and to which teams"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
+      - fact: "A security-relevant finding about the tooling"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        note: "Once, to Vulnerability tracking, which tells the owning team (Experimentation & Innovation 5; contract guarantee 10). The context-map row is implied, not yet drawn."
     preconditions: [4, 5]
-    guarantees: [1, 3, 4, 5, 6, 8, 9]
+    guarantees: [1, 3, 4, 5, 6, 8, 9, 10]
     errors:
       - "tech.not-found.agent-tooling-fault-notice-not-found"
       - "tech.not-found.recommendation-not-in-register"
       - "tech.undecided.agent-tooling-adopters-beyond-register"
       - "tech.undecided.agent-tooling-notice-without-corrected-version"
       - "tech.undecided.agent-tooling-fault-notice-route"
-      - "tech.undecided.agent-tooling-fault-security-referral"
     permission: "tech:permission/agent-tooling-fault-notification/approve-agent-tooling-fault-notice"
     callers:
       roles:
@@ -133,7 +136,7 @@ operations:
       moment: before_effect
       what_is_approved: "The confirmation of the fault and the warning and corrected version sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 3, 4, 5, 6 and 8: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show; a security effect. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2)."
+    open_note: "Contract open questions 3, 4, 5 and 6: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2); a security-relevant finding goes once to Business Support's Vulnerability tracking (Experimentation & Innovation 5; its context-map row is not yet drawn)."
 
   - id: "tech:operation/agent-tooling-fault-notification/decline-agent-tooling-fault-notice"
     purpose: "Record that the fault is not confirmed, or that the drafted warning or corrected version is not accepted, so that nothing is sent."

@@ -20,6 +20,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-047)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 15)
 ---
 
 # Product-ontology guideline drafting
@@ -64,10 +67,10 @@ Settled by a domain map, the graph, the guidelines or a catalog rule:
 - **AI drafts; a person decides.** Guidelines rule 5 (Established): "AI-generated work stays subject to human accountability"; rule 6 (Established): "Don't treat a plausible AI-generated rule as an established industry fact."
 - **It changes nothing in a team's ontology.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3. Conforming is the Product Team's own work (`pt:journey/guideline-change-adoption`, stages 2 to 5), and an exception is asked of Standards (Technical domain map, Decisions from review on exceptions).
 - **The draft goes to Technical standards for submission.** Specialist subdomains draft product ontology guideline proposals; Technical standards submits them; Standards decides them in its one approval capability (decided 7 December 2026, Technical survey decisions, Architecture & Standards 4). This capability hands an approved draft to Technical standards and submits nothing to Standards itself.
+- **Product Teams' ontology stewards are heard before the change goes to Standards.** They are heard through the Technical Team's proposal, which records their comments, with no separate Standards consultation (Product Team steward-survey decisions, Product Ontology 18; Management steward-survey decisions, Shared Operations 2). The hearing sits in `tech:capability/standards-proposal-drafting`, after this capability hands the approved draft over (Open questions 2).
 
 Not settled; each is an open question:
 
-- Whether Product Teams' ontology stewards are heard before a draft is put forward (Open questions 2).
 - What happens to a draft Standards leaves Proposed with reasons (Open questions 3).
 - Whether retiring a guideline is drafted here (Open questions 4).
 
@@ -99,7 +102,7 @@ None. Guidelines are rules for every product ontology; a draft names no person.
 ## Open questions
 
 1. **Route to Standards.** Settled 7 December 2026 (Architecture & Standards 4): through Technical standards, which submits the draft (Exceptions). Decided 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` is the capability that submits product ontology guideline proposals, with this capability handing its draft to it, and the context-map row Ontology engineering methods to Technical standards (customer-supplier) is drawn in the Technical map only. Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-047): the direct `relates_to` `mgmt:subdomain/standards` is removed; the route to Standards is the `precedes` edge to `standards-proposal-drafting` (removal in the graph by the Technical steward).
-2. **Hearing Product Teams first.** "How Product Teams' ontology stewards are heard before approval is not set" (gap, `mgmt:journey/product-ontology-guideline-approval`, stage 2); existing code `tech.undecided.standards-consultation-before-submission`. Needs agreement from `pt-product-ontology`.
+2. **Hearing Product Teams first.** Settled (Product Ontology 18; Shared Operations 2): stewards are heard before the change goes to Standards, through the Technical Team's proposal assembled and submitted by `tech:capability/standards-proposal-drafting` (code there `tech.not-ready.binding-teams-not-heard`, tech2-034). `tech.undecided.standards-consultation-before-submission` is no longer cited by this capability (open-register-2 `CONFIRMATIONS.md` point 15). The gap at stage 2 of `mgmt:journey/product-ontology-guideline-approval` is Management's to update.
 3. **A draft left Proposed.** Standards may leave a guideline "Proposed with reasons" (outcome, `mgmt:journey/product-ontology-guideline-approval`); whether and how it is redrafted is not recorded (existing code `tech.undecided.standard-proposal-resubmission-after-decline`).
 4. **Retiring a guideline.** The Technical Team proposes a standard's retirement (Technical domain map, Decisions from review), and the graph description says "drafts and revises"; whether a guideline's retirement is drafted here or in Technical standards is not recorded (new code `tech.undecided.guideline-retirement-drafting-not-defined`).
 5. **What reaches the Product Teams with an approved change.** *Proposed* above: the case for change and each rule's source. The row "ontology methods, coaching" carries methods, not guidelines; approved guidelines reach teams through Standards' publication. Whether anything goes from here directly is not recorded.

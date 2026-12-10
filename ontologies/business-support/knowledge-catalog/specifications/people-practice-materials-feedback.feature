@@ -27,13 +27,6 @@ Feature: People-practice materials feedback
     And the gap names no member and is not measured against any member's assessed need
     And the gap is available to external training programme sourcing
 
-  Scenario: The Technical Team's aggregated feedback on the materials is received
-    Given the Technical Team has aggregated its feedback on Business Support's people-practice materials and training
-    When the Technical Team sends it to People-practice training & materials
-    Then the feedback is held for the people-practice trainer
-    And it names no member and carries no assessment, development-plan or coaching content
-    And it is feedback for the people-practice trainer, not a gate on any team
-
   Scenario: The people-practice trainer decides what the feedback shows
     Given AI has grouped the feedback and drafted a training gap
     When the people-practice trainer reviews it

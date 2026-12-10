@@ -32,8 +32,8 @@ operations:
       is approved.
     when_not_to_use: >-
       Do not use it to install or operate anything in a product: that is the Product Team's
-      Reliability monitoring. Do not use it to set what is fitted for an agent's trail while the
-      line with Agent action observability is open.
+      Reliability monitoring. Do not use it to build practices, dashboards or alerts for an
+      agent's actions: that is Agent action observability, on top of the fitted trail component.
     inputs:
       - fact: "The call for a version"
         from: "open"
@@ -59,7 +59,6 @@ operations:
     errors:
       - "tech.not-ready.no-monitoring-tooling-call-stated"
       - "tech.undecided.observability-tooling-split"
-      - "tech.undecided.monitoring-and-agent-observability-split"
       - "tech.undecided.monitoring-need-from-product-team-no-link"
       - "tech.undecided.telemetry-personal-data-handling"
     permission: "tech:permission/monitoring-tooling-provision/propose-monitoring-tooling-version"
@@ -75,7 +74,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built version, before any team is offered it."
     open: true
-    open_note: "The lines with Observability pattern adoption and Agent action observability, a team's need and personal data are open (contract open questions 1, 2, 3 and 5)."
+    open_note: "The line with Observability pattern adoption, a team's need and personal data are open (contract open questions 1, 3 and 5)."
 
   - id: "tech:operation/monitoring-tooling-provision/approve-monitoring-tooling-version"
     purpose: "Approve a built version of the monitoring tooling, so that it is offered to every Product Team's SRE."

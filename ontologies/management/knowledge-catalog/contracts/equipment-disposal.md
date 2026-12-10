@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Equipment disposal: capability contract
@@ -32,7 +33,7 @@ Promises the corporation, and Records management & retention as the setter of th
 | --- | --- | --- | --- | --- |
 | The equipment to be taken out of use | Which piece of workplace equipment is due to leave use | Workplace technology planner (retirement schedule from the workplace technology plan); Workplace technology & support | no | always |
 | The equipment as the register holds it | That the equipment is in the workplace asset register, and its state | Workplace asset register (Workplace technology & support) | no: the equipment, not its last holder | always |
-| Whether a legal hold covers company data on the equipment | That a hold covers it, or that none does; never the matter behind the hold | Records management & retention (Business Support Team; `bss:capability/legal-hold-handling`). Open: no context-map row carries it (entry, open question 2) | yes where it names the person whose data is covered | always |
+| Whether a legal hold covers company data on the equipment | That a hold covers it, or that none does; never the matter behind the hold | Records management & retention (Business Support Team; `bss:capability/legal-hold-handling`), on the Management context-map row from the Business Support Team to Workplace technology & support ("Notice to suspend disposal and a hold check at disposal"; Data Management & Security 14, open register bss-059) | yes where it names the person whose data is covered | always |
 | The security policies data removal works within | Published policies | Security policy & risk (Business Support Team). Open: not in the repository; no context-map row carries them | no | always |
 | The outside disposal vendor | That a vendor is arranged for the disposal | Procurement (Corporate buyer) | no | when an outside vendor is used |
 
@@ -70,7 +71,6 @@ Promises the corporation, and Records management & retention as the setter of th
 | --- | --- | --- | --- |
 | The equipment is not in the workplace asset register | `mgmt.not-found.asset-not-in-register` (existing) | Nothing is disposed of | Checks which equipment is meant; registration is outside this draft |
 | A legal hold covers company data on the equipment | `bss.declined.records-under-legal-hold` (existing, Business Support) | The data is not removed and the equipment is kept (guarantee 4) | Waits for the hold to be lifted |
-| Whether a hold covers the data is to be asked or told and no hand-over is defined | `bss.undecided.legal-hold-notice-handover-message` (existing, Business Support) | Nothing is disposed of on an assumed answer | Stops and raises the open question (entry, open question 2) |
 | Disposal is asked for and no role holder has confirmed that company data is removed | `mgmt.not-ready.data-removal-not-confirmed` (new) | Nothing is disposed of (guarantee 2) | Takes the removal to the Workplace technology administrator |
 | The role holder does not accept that company data has been removed | `mgmt.declined.data-removal-not-accepted` (new) | Nothing is disposed of; the equipment stays out of use. Open: what follows (entry, open question 6) | Removes the data again and puts it forward |
 | The security policies for data removal are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 5) |
@@ -104,12 +104,12 @@ Only edges to capabilities of `bss:journey/retention-and-disposal-cycle`.
 - Specification: [`../specifications/equipment-disposal.feature`](../specifications/equipment-disposal.feature)
 - Rules: [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md), [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md), [`../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions: Management domain map, Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?" and "How far do legal holds and the retention schedule reach?"
-- Cross-domain contracts it relies on: none. No context-map row carries the hold check, the evidence of disposal or the disposal report for the books; Procurement is in the same domain.
+- Cross-domain contracts it relies on: none written. The hold notice and check cross on the context-map row from the Business Support Team to Workplace technology & support; no row carries the evidence of disposal or the disposal report for the books; Procurement is in the same domain.
 
 ## Open questions
 
 1. Decided (Data Management & Security 14): wiping is the disposal of copies once the records are preserved; no retention period has to pass. How preservation is confirmed is open (entry, open question 1).
-2. No context-map row carries the hold notice or check, or evidence of disposal, between Records management & retention and Workplace technology & support (entry, open questions 2 and 3).
+2. Decided (Data Management & Security 14; open register bss-059): the hold notice and the hold check at disposal reach Workplace technology & support on the context-map row from the Business Support Team, so `bss.undecided.legal-hold-notice-handover-message` is no longer used here (confirm-apply, 10 December 2026). Still open: no context-map row carries evidence of disposal to Records management & retention (entry, open question 3).
 3. No context-map row carries the disposal report to Accounting & financial reporting (entry, open question 4).
 4. The data-removal method and the security policies behind it (entry, open question 5).
 5. What follows when data cannot be removed or a vendor fails (entry, open question 6).

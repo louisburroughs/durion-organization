@@ -6,6 +6,7 @@ version: 0.1.0
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
@@ -85,7 +86,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
+- When a failed consensus counts as a persistent deadlock ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only). The procedure itself is settled by Team Management 3 (open register 2, confirmation 16).
 - *Settled (open register tech-066, 9 December 2026, Board choice B):* if the team still cannot reach consensus after an escalation returns a matter, there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position. Facilitation may be offered again. It applies to every matter, as the hiring route does.
 
 ## Rules it depends on
@@ -117,9 +118,9 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 
 ## Open questions
 
-1. **No context-map row carries the escalation of a matter that is not a hiring decision.** The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. The route for every matter is decided (Team Management 3); the rows wait for the context maps. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row's direction is "Out to the team" only.
+1. *Narrowed (open register 2, confirmation 16):* the route for every matter is decided (Team Management 3), and the Technical context map now has the row "Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself" (two-way). What is left is work: the cross-domain contract covers hiring decisions only, so no contract or event yet covers another matter or the outcome coming back. `tech.undecided.escalation-procedure-not-defined` is no longer used.
 2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability, which the decision changes (survey knock-on notes).
-3. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `mgmt:catalog/contract/common-consensus-decision-making`, open question 2).
+3. **The criteria for persistent deadlock** are still to define (operating model; `mgmt:catalog/contract/common-consensus-decision-making`, open question 2). The escalation procedure is settled by Team Management 3 and the row for any matter (open register 2, confirmation 16).
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
 5. *Closed (Team Management 3):* the outcome returns every matter to the team, which must then agree itself. The outcome of `tech:journey/unresolved-issue-escalation` ("The Management Team has resolved the issue") now states the old position (see the survey knock-on notes).
 6. *Closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the team sends the matter to The Board with each member's position (the slot's open question 12 is the Management catalog's to close).

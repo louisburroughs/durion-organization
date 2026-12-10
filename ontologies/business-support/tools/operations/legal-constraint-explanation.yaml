@@ -56,7 +56,6 @@ operations:
     guarantees: [3, 6]
     errors:
       - "bss.not-ready.legal-question-not-stated"
-      - "bss.undecided.obligation-change-message"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/legal-constraint-explanation/hand-over-legal-question"
     callers:

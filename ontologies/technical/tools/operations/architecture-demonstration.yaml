@@ -31,8 +31,9 @@ operations:
       innovation working. A person holding the Reference architect role sets the aim before anything is
       built.
     when_not_to_use: >-
-      Never called by an AI agent. Do not use it for an item that is not an architecture while that is
-      undecided: stop and raise the question. It asks nothing of any team.
+      Never called by an AI agent. Do not use it for an item that is not an architecture: a packaged
+      tool or method is demonstrated by Adoption support (Experimentation & Innovation 6). It asks
+      nothing of any team.
     inputs:
       - fact: "The item to demonstrate"
         from: "tech:subdomain/packaging-dissemination"

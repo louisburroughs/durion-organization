@@ -74,7 +74,7 @@ operations:
         from: "bss:subdomain/identity-access-management"
         personal_data: true
         required: always
-        note: "An input fact, not a request to be approved. Retirement requires access revocation, which Joiner and leaver setup triggers for a leaver (Data Management & Security 8); no context-map row yet carries that leaver signal (contract open question 2)."
+        note: "An input fact, not a request to be approved. Retirement requires access revocation, which Joiner and leaver setup triggers for a leaver with the one signal it sends (Data Management & Security 8; Conflict 1), on the Workplace technology & support row of the context map (contract open question 2)."
     outputs:
       - fact: "The identity retired"
         to: "bss:subdomain/identity-access-management"
@@ -85,7 +85,6 @@ operations:
     preconditions: [2, 3]
     guarantees: [3, 4, 5, 6, 10]
     errors:
-      - "bss.undecided.leaver-signal-not-defined"
       - "bss.not-ready.identity-still-holds-access"
       - "bss.not-found.no-identity-held-for-person"
       - "bss.undecided.retired-identity-record"
@@ -96,7 +95,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Decided that retirement waits for access revocation (Data Management & Security 8). Still open: the row that carries the leaver signal, what is kept of a retired identity and who is told (contract open questions 2, 4 and 6). Proposed, not decided: an AI agent may retire an identity by rule with no person present (entry open question 9)."
+    open_note: "Decided that retirement waits for access revocation (Data Management & Security 8). Still open: which facts the leaver signal carries, what is kept of a retired identity and who is told (contract open questions 2, 4 and 6). Proposed, not decided: an AI agent may retire an identity by rule with no person present (entry open question 9)."
 
   - id: "bss:operation/identity-lifecycle-management/record-agent-identity-suspension"
     purpose: "Suspend an AI agent's identity once triage confirms a security incident involving it, and lift the suspension once the owning team restores the agent with the Security incident responder's agreement."

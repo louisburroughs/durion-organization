@@ -237,8 +237,7 @@ operations:
         personal_data: false
     preconditions: [3]
     guarantees: [9]
-    errors:
-      - "bss.undecided.breach-decision-to-team-handover-message"
+    errors: []
     permission: "bss:permission/breach-notification/notify-breach-decision-to-team"
     callers:
       roles:
@@ -246,7 +245,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The row to Customer success & accounts is decided (Data Management & Security 7) but not yet in the context maps, and no cross-domain contract carries it (contract open question 9); needs agreement from pt-customer-experience."
+    open_note: "The row to Customer success & accounts is decided (Data Management & Security 7) and drawn in the Business Support context map (open register 2, pt2-019); no cross-domain contract carries it yet (contract open question 9); needs agreement from pt-customer-experience."
 
   - id: "bss:operation/breach-notification/record-notice-delivery"
     purpose: "Record in the breach record, for each customer told, the 'notice delivered' or the failed delivery that the team's Customer success & accounts returns."

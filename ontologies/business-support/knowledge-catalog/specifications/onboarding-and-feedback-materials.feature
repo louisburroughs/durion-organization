@@ -46,13 +46,6 @@ Feature: Onboarding and feedback training and materials
     And revision of the materials starts from the register
     And it does not wait for an explanation from Regulatory & compliance advisory
 
-  Scenario: A release under revision is read with a notice, not refused
-    Given the current onboarding and feedback materials are marked "under revision"
-    When a team reads the current materials
-    Then the read succeeds and returns the release with its "under revision" mark
-    And the notice "bss.not-ready.materials-release-under-revision" is given with it
-    And the team may use the release or wait for the revised release
-
   Scenario: Teams and screeners are told what changed
     Given a revised release of the onboarding and feedback materials has been approved
     When the release is published

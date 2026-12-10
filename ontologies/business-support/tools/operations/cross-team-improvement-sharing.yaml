@@ -78,7 +78,6 @@ operations:
     errors:
       - "bss.not-ready.own-improvement-not-carried-out"
       - "bss.not-permitted.own-walk-participation-by-ai-agent"
-      - "bss.undecided.own-walk-handover-route"
     permission: "bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk"
     callers:
       roles:
@@ -86,7 +85,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route to Team & individual coaching is open (contract open question 1). Settled by the steward survey: showing needs no consensus of its own (Team Management 4), only the process is shown (Team Management 14), and the offer, saying the change is in use, starts an optional walk (Coaching & Advice 9 and 10); no error code is yet defined for a showing that would break guarantee 5."
+    open_note: "The route to Team & individual coaching is decided (steward survey, open register bss-066; contract open question 1, settled). Settled by the steward survey: showing needs no consensus of its own (Team Management 4), only the process is shown (Team Management 14), and the offer, saying the change is in use, starts an optional walk (Coaching & Advice 9 and 10); no error code is yet defined for a showing that would break guarantee 5."
 
   - id: "bss:operation/cross-team-improvement-sharing/record-improvement-brought-back"
     purpose: "Record an improvement another team showed at a walk as brought back, and pass it to team process improvement."
@@ -102,7 +101,7 @@ operations:
         from: "bss:subdomain/team-individual-coaching"
         personal_data: false
         required: always
-        note: "Shown by the other teams' work coordinators at a walk hosted there; no context-map row for Project management (contract open question 1)."
+        note: "Shown by the other teams' work coordinators at a walk hosted there; the walk route with Project management is decided (steward survey, open register bss-066)."
     outputs:
       - fact: "A process improvement another team showed at a walk, recorded as a starting point for a proposal"
         to: "bss:subdomain/project-management"
@@ -114,7 +113,6 @@ operations:
       - "bss.declined.own-process-change-not-adopted-by-team"
       - "bss.not-permitted.own-improvement-adoption-directed-from-outside"
       - "bss.not-permitted.own-walk-participation-by-ai-agent"
-      - "bss.undecided.own-walk-handover-route"
     permission: "bss:permission/cross-team-improvement-sharing/record-improvement-brought-back"
     callers:
       roles:
@@ -122,7 +120,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route from Team & individual coaching into Project management is open, and so is whether an AI agent may record (contract open questions 1 and 4)."
+    open_note: "Whether an AI agent may record is open (contract open question 4). The route from Team & individual coaching into Project management is decided (steward survey, open register bss-066)."
 
   - id: "bss:operation/cross-team-improvement-sharing/list-improvements-brought-back"
     purpose: "List the improvements of other teams the team brought back from walks, as starting points for proposals."
@@ -157,6 +155,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Business Support's Project management with Team & individual coaching (contract open question 1)."
+  - "No event is written: the route between Business Support's Project management and Team & individual coaching is decided (steward survey, open register bss-066), but no event id is named on either side; Team & individual coaching's kaizen-and-gemba-walk-organization design would be the other side (bss-coaching-advice)."
   - "Mode human-only allows no AI agent here, while the graph's mode reason says AI may prepare and record (contract open question 4)."
   - "No approval block: the mode is human-only and adoption of anything brought back is the team's consensus, made through Team process improvement and Consensus decision-making."

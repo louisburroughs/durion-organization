@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (open register bss-066)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Cross-team improvement sharing: capability contract
@@ -30,14 +32,14 @@ Promises the Business Support Team that it shows at kaizen and gemba walks only 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's process changes | The changes the team adopted and whether each has been carried out | Project management (`bss:capability/team-process-improvement`, output "The team's process changes") | no | when the team shows an improvement |
-| A walk organized | That a kaizen and gemba walk is organized, and when | Team & individual coaching (`bss:capability/kaizen-and-gemba-walk-organization`; domain map, Decisions from review). No context-map row (open question 1) | no | when the team brings an improvement back; an offer needs none, since the team's offer starts a walk (steward survey, Coaching & Advice 9) |
-| Improvements other teams show | Process improvements another team showed at the walk | The other teams' work coordinators, at a walk hosted in Team & individual coaching (`bss:journey/kaizen-gemba-walk`, stage 3). No context-map row for Business Support's Project management (open question 1) | no | when the team brings an improvement back |
+| A walk organized | That a kaizen and gemba walk is organized, and when | Team & individual coaching (`bss:capability/kaizen-and-gemba-walk-organization`; domain map, Decisions from review), on the route of open question 1 | no | when the team brings an improvement back; an offer needs none, since the team's offer starts a walk (steward survey, Coaching & Advice 9) |
+| Improvements other teams show | Process improvements another team showed at the walk | The other teams' work coordinators, at a walk hosted in Team & individual coaching (`bss:journey/kaizen-gemba-walk`, stage 3), back to Project management on the route of open question 1 (bss-066) | no | when the team brings an improvement back |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| An improvement to show | A process change the team adopted and carried out, offered to show at a walk, with the team's statement that it is in use as part of the offer; the offer starts a walk: the process only, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14; Coaching & Advice 9 and 10) | Team & individual coaching (Improvement walk host). No context-map row (open question 1) | no, unless a member has agreed to be identified |
+| An improvement to show | A process change the team adopted and carried out, offered to show at a walk, with the team's statement that it is in use as part of the offer; the offer starts a walk: the process only, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14; Coaching & Advice 9 and 10) | Team & individual coaching (Improvement walk host), on the context-map row "Project management | Team & individual coaching" (open question 1) | no, unless a member has agreed to be identified |
 | An improvement brought back from a walk | A process improvement another team showed at a walk, recorded as a starting point for a proposal | Project management (`bss:capability/team-process-improvement`, input of the same name) | no |
 
 ## Preconditions
@@ -58,7 +60,7 @@ Promises the Business Support Team that it shows at kaizen and gemba walks only 
 
 ## Error behaviour
 
-All codes below are new with this contract, except where marked (exists).
+All codes below are new with this contract, except where marked (exists). `bss.undecided.own-walk-handover-route` is no longer used here: the route between Project management and Team & individual coaching is decided (steward survey, open register bss-066; context map, Business Support internal links, "Project management | Team & individual coaching"), and it is retired (open register 2, confirmation point 16).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -71,7 +73,6 @@ All codes below are new with this contract, except where marked (exists).
 | Another team, the walk host or anyone outside the team directs the team to adopt an improvement | `bss.not-permitted.own-improvement-adoption-directed-from-outside` | The direction adopts nothing (guarantee 3) | Offer it to the team as an improvement brought back |
 | An AI agent is asked to show an improvement or choose what to bring back for the team | `bss.not-permitted.own-walk-participation-by-ai-agent` | Nothing is shown or brought back on its output (guarantee 4) | A member does it in person |
 | An improvement to show would show coaching or conflict-coaching content, or identify a member who has not agreed | Open: no code is defined yet (listed for the error vocabulary) | Only the process is shown; the content or the member's identity is left out (guarantee 5) | Offer the process alone, or ask the member's agreement |
-| An improvement is to pass from Project management to Team & individual coaching, or back | `bss.undecided.own-walk-handover-route` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -96,11 +97,11 @@ Not reported: the return of an improvement brought back to Team process improvem
 - Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Business Support domain map, Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?", "Who organizes the kaizen and gemba walks through which teams share process improvements?" and "Which Coaching & Advice subdomain organizes the kaizen and gemba walks?".
 - Capability contracts it follows or feeds: [`team-process-improvement.md`](team-process-improvement.md).
-- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links Business Support's Project management with Team & individual coaching.
+- Cross-domain contracts it relies on: none exists, and none was written. The context-map row "Project management | Team & individual coaching" (Business Support internal links; steward survey, open register bss-066) carries the route.
 
 ## Open questions
 
-1. No context-map row carries improvements between Project management and Team & individual coaching (both directions).
+1. Settled; no longer open: the route is decided (steward survey, open register bss-066: Project management to Team & individual coaching, request for a walk, open host service, the same as the two-way walk rows for the other teams), and the context map carries it ("Project management | Team & individual coaching | a process improvement to show at a walk, process only"). The row is drawn in one direction only; bss-066 makes it two-way, which is the cartographer's to draw. No cross-domain contract is needed: both subdomains are in the Business Support Team, so the message is an agreed one between its domains.
 2. Settled; no longer open: showing needs no consensus of its own (guarantee 6; steward survey, Team Management 4).
 3. Settled; no longer open: only the process is shown (guarantee 5; steward survey, Team Management 14). Still open: how a member's agreement to be identified is asked for and recorded, and no error code is defined for a showing that would break guarantee 5.
 4. Whether an AI agent may prepare the team's material or record what was brought back (graph mode reason against mode human-only).

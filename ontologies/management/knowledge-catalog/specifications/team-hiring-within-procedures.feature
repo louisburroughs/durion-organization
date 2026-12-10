@@ -15,8 +15,11 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)): a founder is not hired;
 #          when a founder leaves, the board appoints the successor CEO or CTO (in Governance) and the Management Team's
 #          hiring journey assists and gives the board its view. Other C-suite roles are hired as for any member.
-# Not covered, because not settled: which hiring steps assist the board's appointment, where the hand-over to the board
-#          sits, and whether the appointee is handed over for employment here.
+#          Confirmed 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 1): the team states the need, describes
+#          the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints
+#          (Governance); the appointee joins through the usual new-hire intake.
+# Not covered, because not settled: which capability passes the appointee to new-hire intake, and whether the team's
+#          own budget check takes part.
 # Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own,
 #          at stage 2, in Operating budget planning).
 # Decided 5 December 2026: for the Management Team's own hires, what the CEO or the CTO decides on the team's deadlock is
@@ -61,12 +64,15 @@ Feature: Team hiring within procedures
 
   # Board answer 1 (open register mgmt2-011, 10 December 2026) replaces the scenario
   # "A founder role's selected person is handed over on the board's selection".
+  # Confirmation 1 of the second open register (10 December 2026) names the assisting steps.
   Scenario: A founder is not hired; the board appoints a successor CEO or CTO
     Given a founder holding the CEO or the CTO role has left
     When the role is filled
-    Then the board appoints the successor
-    And the Management Team assists through its own hiring journey and gives the board its view
+    Then the Management Team states the need, describes the role, and screens and proposes candidates
+    And the Management Team gives the board its view by consensus
+    And the board chooses and appoints the successor
     And no consensus of the Management Team selects the successor
+    And the appointee joins through the usual new-hire intake
 
   Scenario: Another C-suite role is hired as for any member
     Given the board has set a C-suite role other than the CEO or the CTO

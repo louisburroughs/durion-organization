@@ -121,6 +121,6 @@ Not reported: `requires` on AI agent standards approval (precondition 1), which 
 3. Tooling built on proposed, not approved, AI agent requirements (entry, open question 3).
 4. A Product Team's need, with no row (entry, open question 4).
 5. Personal data in the trail and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law say about keeping AI agents' action logs has no source in the RAG.
-6. The line with Monitoring tooling provision (entry, open question 6).
+6. *Closed* (Delivery Practices & Tooling 7; AI & Agent Engineering 6): agent observability is separate from Monitoring tooling provision, which fits the released trail component (entry, open question 6).
 7. What the approval checks, and the Reliability practice engineer's part (entry, open question 7).
 8. How the retention rules reach the tooling, and whether it must support legal holds (entry, open question 8).

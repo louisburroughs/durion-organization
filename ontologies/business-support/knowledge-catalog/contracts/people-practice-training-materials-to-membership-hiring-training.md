@@ -73,7 +73,6 @@ This is a **service the team requests**, with materials published for any team t
 | No framework is published for the role the team is hiring for | `bss.not-ready.frameworks-not-published` | Takes it to Talent acquisition (Management Team) |
 | The team asks Business Support to take part in the selection | `bss.declined.selection-stays-with-team` | Selects by consensus itself |
 | The materials and a framework differ and the fault looks like the framework's | `bss.declined.framework-fault-referred` | Uses the published framework; waits for the Management Team |
-| The team reads a release marked "under revision" (a notice, not a refusal; open register bss2-047) | `bss.not-ready.materials-release-under-revision` | Receives the release with its mark; uses it knowing it is under revision, or waits for the revised release |
 | A framework changes while the team's vacancy is open | `bss.undecided.framework-change-during-open-vacancy` | Raises the open question |
 
 ## Links
@@ -87,5 +86,5 @@ This is a **service the team requests**, with materials published for any team t
 
 1. Whether the people-practice trainer's place at stage 5 means more than equipping the team beforehand (capability entry, open question 1).
 2. Whether the aligned materials reach the team at stage 3 through this link, or the team simply relies on materials already aligned (alignment entry, open question 2).
-3. *Decided 7 December 2026 (People Enablement 5):* People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams what changed; the service catalog only lists the service.
+3. *Decided 7 December 2026 (People Enablement 5):* People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams what changed; the service catalog only lists the service. *Decided 10 December 2026 (open register bss2-047):* a read of a release so marked is not refused; the release comes with its mark (Exposed) and the notice `bss.not-ready.materials-release-under-revision`, listed on the capability's `read-current-materials` operation. No error-behaviour row is written for it here (second open register, points confirmed, point 13).
 4. The same link carries onboarding and feedback training; a contract for those waits for their journeys.

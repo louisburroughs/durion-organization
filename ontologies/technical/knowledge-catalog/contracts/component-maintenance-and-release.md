@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-028)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Component maintenance and release: capability contract
@@ -91,7 +92,6 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
 | It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether an item the decision does not name is released here. The billing integration, the design system and tooling products do not embed are settled (guarantees 9, 10 and 13) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
 
 ## Rules enforced
 
@@ -126,7 +126,6 @@ No edge to Shared vendor contract ownership, Contract drafting or Billing provid
 2. What is checked before a release is approved (entry, open question 2).
 3. What a version means and how long an earlier release stays available (entry, open question 3).
 4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
-5. Decided for tooling (guarantees 10 and 11); the design system is released here (tech-048; guarantee 13); whether other assets the decisions do not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
-6. Planned retirement of a healthy component has no capability (entry, open question 6).
+5. Decided (Architecture & Standards 10, amended; AI & Agent Engineering 8; tech-048): what is released here is what is in the maintained reusable set (precondition 1), including the billing integration, the design system and an AI & Agent Engineering item agreed to be a shared component (guarantees 9, 11 and 13); tooling products do not embed is released by the domain that builds it (guarantee 10). An item not in the set is refused with `tech.not-found.component-not-in-reusable-set`; `tech.undecided.component-release-scope` is retired (open register 2, confirmations point 16, 10 December 2026).6. Planned retirement of a healthy component has no capability (entry, open question 6).
 7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
 8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

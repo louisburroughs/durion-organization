@@ -8,11 +8,14 @@
 #          guidelines/product-ontology/README.md (Standards approves; Established and Proposed tags; rules 5 and 6),
 #          CLAUDE.md (Product ontology guidelines: source of wording; no upgrade to Established without a recorded decision),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+# decisions: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 15): Product Teams' ontology stewards
+#          are heard before a guideline change goes to Standards, through the Technical Team's proposal, which
+#          tech:capability/standards-proposal-drafting assembles and submits (Product Ontology 18; Shared Operations 2; tech2-034);
+#          drafting hands over before that hearing, so no scenario here covers it.
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # "Guideline change" is a proposed name.
-# Not covered, because undecided: which Technical standards capability submits a draft; whether Product Teams' ontology stewards are heard
-# first; what happens to a draft left Proposed; whether a guideline's retirement is drafted here. See Open questions
-# in capabilities/product-ontology-guideline-drafting.md.
+# Not covered, because undecided: what happens to a draft left Proposed; whether a guideline's retirement is drafted here.
+# See Open questions in capabilities/product-ontology-guideline-drafting.md.
 Feature: Product-ontology guideline drafting
 
   Scenario: An approved guideline change goes forward for approval as a standard

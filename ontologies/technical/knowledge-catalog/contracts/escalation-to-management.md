@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-019)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - tech:catalog/capability/escalation-to-management
@@ -41,15 +42,15 @@ Promises the Technical Team's members that an issue they cannot resolve by conse
 | The unresolved issue | A matter the team must decide collectively and has not decided | Consensus decisions & escalation (`tech:capability/consensus-decision-making`, its output "No decision") | depends on the matter; held in the team's own records | always |
 | The members' judgement | That the team's members judge that consensus has failed | The team's members, with the Consensus facilitator (graph mode reason; no role in the graph stands for a member) | no | always |
 | The steps already taken | Which steps the team has taken to resolve the issue (never the content of coaching) | Consensus decisions & escalation; assembled with AI assistance (graph mode reason) | depends on the matter | always |
-| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried on the matter and consensus is still not reached | Consensus facilitation & escalation support, Business Support Team (Technical context map, row "Consensus facilitation when the team's own hiring consensus fails"; for other matters the row is decided, Team Management 3, and not yet widened) | no | always (Team Management 3) |
+| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried on the matter and consensus is still not reached | Consensus facilitation & escalation support, Business Support Team (Technical context map, Business Support Team, row "Consensus facilitation when the team cannot reach consensus, on any matter"; Team Management 3) | no | always (Team Management 3) |
 | An overspend the team cannot cover | That spending exceeds the operating budget and the team cannot cover it by its own adjustment | Team budget & profit-share allocation (`tech:capability/budget-tracking`) | no | when the matter is an overspend (Team Management 3) |
-| The Management Team's outcome | What the Management Team returns on the escalated issue | Governance, Management Team. No context-map row carries it back (open question 1) | depends on the matter | when an outcome is given |
+| The Management Team's outcome | What the Management Team returns on the escalated issue | Governance, Management Team (Technical context map, Management Team, row "Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself") | depends on the matter | when an outcome is given |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The escalated issue | That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken | Governance, Management Team. A context-map row carries it for hiring decisions only; for other matters the row is decided (Team Management 3) and not yet widened (open question 1) | depends on the matter; what it may hold is Open (open question 6) |
+| The escalated issue | That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken | Governance, Management Team. The context-map row "Any matter escalated when consensus is still not reached after facilitation" carries it for every matter (Team Management 3); a cross-domain contract is written for hiring decisions only (open question 1) | depends on the matter; what it may hold is Open (open question 6) |
 | That the issue is escalated and still undecided | A fact about the issue | Consensus decisions & escalation (Consensus facilitator); the subdomain that raised the matter | no |
 | The outcome as returned to the team | Direction to the team, for every matter: the outcome returns the matter to the team, which must then agree itself (Team Management 3) | Consensus decisions & escalation, for the team's own consensus and for recording (`tech:capability/team-decision-record-keeping`) | depends on the matter |
 
@@ -82,11 +83,12 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | The team's members have not judged that consensus has failed (a draft exists, or one role alone proposes to escalate) | `tech.not-ready.failed-consensus-not-judged-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the question to the team's members |
 | A matter is to be escalated and Business Support's consensus facilitation has not been tried | `tech.not-ready.consensus-facilitation-not-tried` | The matter is not escalated and stays undecided | Ask Business Support for consensus facilitation first |
 | Whether a failed consensus has become a persistent deadlock is asked | `mgmt.undecided.persistent-deadlock-criteria` | The issue stays undecided | Stop and raise the open question (open question 3) |
-| An issue that is not a hiring decision is to be put to Governance after facilitation, and no context-map row or cross-domain contract yet says how it is put | `tech.undecided.escalation-procedure-not-defined` | Open; the issue stays undecided | Stop and raise the open question (open questions 1 and 3) |
 | A matter is to be escalated on which the team has not failed to reach consensus (for example a persistent mentor shortfall) | `tech.not-ready.consensus-not-sought` | Nothing is escalated (guarantee 8) | Take the matter to the team's consensus decision; a persistent mentor shortfall is reported in Advancement and transfer reporting (Talent Development 6) |
 | The outcome of an escalated matter is to be recorded or used as the team's decision | `tech.declined.escalation-outcome-not-the-teams-decision` | Nothing stands as the team's decision; for a hiring decision, no vacancy is opened and nobody is handed over | Take the matter, with the direction, back to the team's consensus decision |
 | An outcome is to be recorded and no issue has been escalated | `tech.not-found.no-escalated-issue` | Nothing is recorded | Check which issue is meant |
 | The team reaches consensus on the issue, or the matter falls away, after it has been escalated | `tech.withdrawn.escalated-issue-resolved-in-team` | Open; the handling is not recorded | Tell Governance; raise the open question (open question 9) |
+
+An issue that is not a hiring decision raises no code of its own: it takes the same route as a hiring decision, on the context-map row for any matter (Team Management 3; `tech.undecided.escalation-procedure-not-defined` is no longer used here, open register 2, confirmation 16).
 
 Business Support not telling the Management Team the process history is not an error of this capability: that exchange is between the two of them.
 
@@ -114,13 +116,13 @@ No edge to `tech:capability/advancement-and-transfer-reporting`: the persistent 
 - Specification: [`../specifications/escalation-to-management.feature`](../specifications/escalation-to-management.feature)
 - Rules: [Consensus, not voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md); [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md)
 - Decisions: Technical domain map, Decisions from review, "Where does a hiring decision go when the team cannot reach consensus on it?" (5 December 2026). Management domain map, Decisions from review, "When a team other than a Product Team cannot reach consensus on a hiring decision ..., where does it go?" and "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?" (5 December 2026). Business Support domain map, Decisions from review, "What is shared on escalation?".
-- Cross-domain contracts it relies on: [`consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md`](consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md) (draft), for hiring decisions. None for any other matter, and none for the outcome coming back: no context-map row carries either (open question 1).
+- Cross-domain contracts it relies on: [`consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md`](consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md) (draft), for hiring decisions. None yet for any other matter or for the outcome coming back, although the context-map row for any matter carries both (open question 1).
 
 ## Open questions
 
-1. No context-map row carries the escalation of a matter that is not a hiring decision, and none carries the Management Team's outcome back to the team for any matter. The route is decided for every matter (Team Management 3); the rows wait for pass 2.
+1. *Narrowed (open register 2, confirmation 16):* the route is decided for every matter (Team Management 3) and the context-map row "Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself" carries it both ways. What is left is work, not a decision: the cross-domain contract covers hiring decisions only and is not yet written for other matters or for the outcome coming back.
 2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability.
-3. The escalation procedure and the criteria for persistent deadlock are still to define.
+3. The criteria for persistent deadlock are still to define (`mgmt.undecided.persistent-deadlock-criteria`). *The escalation procedure is closed* (Team Management 3 and the row for any matter; open register 2, confirmation 16).
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
 5. *Closed (Team Management 3; Management Strategy & Governance 6; open register 2, pt2-039):* the Management Team's outcome returns the matter to the team for every matter, which must then agree itself; it binds only on a reserved matter, which is referred rather than escalated.
 6. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.

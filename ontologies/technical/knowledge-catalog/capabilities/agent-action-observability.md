@@ -80,7 +80,6 @@ Not settled; each is an open question:
 - Whether tooling may be built and offered on AI agent requirements that are proposed but not approved (open question 3).
 - How a Product Team's need for the tooling reaches this subdomain (open question 4).
 - What personal data the trail may hold, and which security and privacy policy applies (open question 5).
-- The line with Monitoring tooling provision (open question 6).
 
 ## Rules it depends on
 
@@ -121,7 +120,7 @@ None is held here. The capability builds and offers tooling and runs nothing, so
 3. **Proposed, not approved, requirements.** The journey's trigger is the approval of AI agent requirements; none is written. Whether tooling may be built and offered against proposed requirements is not recorded.
 4. **A Product Team's need.** The journey is also triggered when "a Product Team puts an agent into production"; no context-map row brings that to Reliability & observability practices (the row is one-way, out to the team; cross-domain contract, open question 3).
 5. **Personal data in the trail.** Which facts the tooling may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG; no law is stated (US federal and the states involved, not listed; Canada).
-6. **Monitoring tooling provision.** Monitoring tooling provision (same subdomain, no entry) provides "monitoring and observability tooling that teams install and operate themselves"; whether agent observability is part of it or separate is not recorded.
+6. **Monitoring tooling provision.** *Closed* (Delivery Practices & Tooling 7; AI & Agent Engineering 6; confirm-apply of 10 December 2026): agent observability is separate from Monitoring tooling provision, which fits the released trail component into the monitoring tooling; this capability adds practices, dashboards and alerts on top.
 7. **What the approval checks.** "A complete trail" (graph mode reason) is not defined, and whether the Reliability practice engineer's view is needed before approval is not recorded.
 8. **How the retention rules reach the tooling.** No context-map row carries the retention schedule or legal holds to Reliability & observability practices; whether the tooling must support holds (keeping logs under a hold) is not recorded.
 9. **Role question, parked:** who holds the Observability tooling engineer role is a role question for the Management domain map's open questions.

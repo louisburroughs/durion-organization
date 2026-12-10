@@ -77,7 +77,7 @@ operations:
         from: "open"
         personal_data: true
         required: conditional
-        note: "When access is asked for by request. Open: which role makes the request (contract open question 1)."
+        note: "For a new employee's first access the request is the one signal joiner-and-leaver-setup sends (Business Support steward survey, Conflict 1). Open: which role asks for further access (contract open question 1)."
       - fact: "The new employee's role"
         from: "open"
         personal_data: true
@@ -97,7 +97,6 @@ operations:
     errors:
       - "bss.not-ready.new-employee-not-confirmed"
       - "bss.not-ready.identity-not-created"
-      - "bss.undecided.access-requester-not-defined"
       - "bss.declined.emergency-access-not-held-here"
     permission: "bss:permission/access-provisioning/request-access"
     callers:

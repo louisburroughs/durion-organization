@@ -64,7 +64,6 @@ operations:
     guarantees: [3, 10, 11]
     errors:
       - "tech.not-found.component-not-in-reusable-set"
-      - "tech.undecided.component-release-scope"
       - "tech.undecided.component-versioning-scheme"
     permission: "tech:permission/component-maintenance-and-release/propose-component-release"
     callers:
@@ -78,7 +77,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted release, before it is available to any team."
     open: true
-    open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). The one billing approval is the release approval given at approve-component-release (tech-048, 9 December 2026), and the design system is released here too; items the decisions do not name and what a version means are open (contract open questions 3 and 5)."
+    open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). The one billing approval is the release approval given at approve-component-release (tech-048, 9 December 2026), and the design system is released here too. What is released here is what is in the maintained reusable set; an item not in it is refused with tech.not-found.component-not-in-reusable-set (tech.undecided.component-release-scope retired, open register 2 confirmations point 16). What a version means is open (contract open question 3)."
 
   - id: "tech:operation/component-maintenance-and-release/approve-component-release"
     purpose: "Approve a drafted release, so that it may be made available to Product Teams."

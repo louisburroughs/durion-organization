@@ -21,6 +21,10 @@ sources:
   - guidelines/product-ontology/README.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (tech2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 15)
 ---
 
 # Product-ontology guideline drafting: capability contract
@@ -51,7 +55,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 2. For a guideline change to be drafted: a case for change exists (entry, "Starts when"; `tech:journey/product-ontology-guideline-revision`, trigger).
 3. For a rule to be put forward: its wording comes from the operating model or a recorded decision, and the source is cited (scenario "A rule with no source is not put forward"; `CLAUDE.md`, Product ontology guidelines).
 4. For a guideline change to reach Standards: it is handed to Technical standards, which submits it (decided 7 December 2026, Architecture & Standards 4; scenario "An approved guideline change goes to Technical standards for submission").
-5. For a guideline change to be put forward: whether Product Teams' ontology stewards must be heard first is decided. Open (entry, open question 2).
+5. Settled, no longer a precondition here: Product Teams' ontology stewards are heard before a guideline change goes to Standards, through the Technical Team's proposal, which records their comments; Standards holds no separate consultation (Product Team steward-survey decisions, Product Ontology 18; Management steward-survey decisions, Shared Operations 2). The hearing sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, code `tech.not-ready.binding-teams-not-heard`; tech2-034), after this capability hands the approved change over; the hand-over does not wait on it (entry, open question 2).
 6. For a guideline's retirement to be drafted here: it is decided that retirement is drafted in this capability. Open (entry, open question 4).
 
 ## Guarantees
@@ -77,7 +81,6 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A drafted rule is to be tagged Established before Standards has approved it | `mgmt.not-ready.guideline-not-approved-in-standards` (existing, Management) | It stays Proposed (guarantee 3) | Takes the guideline to Standards |
 | A drafted guideline change is to be treated as binding, published or applied to a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` (existing) | Nothing binds and nothing is published (guarantee 3) | Waits for Standards' decision |
 | Drafting is asked to change a team's ontology, approve or publish a guideline, decide an exception, or submit a guideline change to Standards itself | `tech.declined.outside-guideline-drafting` | Nothing in any team's ontology or in the guidelines in force changes, and nothing reaches Standards except through Technical standards (guarantees 3, 4 and 5) | The team conforms in its own ontology or asks Standards for an exception; Technical standards submits; Standards approves and publishes |
-| A guideline change is to be put forward and it is not decided whether Product Teams' ontology stewards are heard first | `tech.undecided.standards-consultation-before-submission` (existing) | Nothing is put forward on an assumed rule (precondition 5) | Stops and raises the open question (entry, open question 2) |
 | A guideline change Standards left Proposed with reasons is to be redrafted and put forward again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing) | Nothing is put forward again on an assumed rule | Stops and raises the open question (entry, open question 3) |
 | A guideline's retirement is to be drafted | `tech.undecided.guideline-retirement-drafting-not-defined` | No retirement is drafted here (precondition 6) | Stops and raises the open question (entry, open question 4) |
 
@@ -108,7 +111,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 ## Open questions
 
 1. Route to Standards: settled 7 December 2026 (Architecture & Standards 4), through Technical standards (precondition 4, guarantee 5). Settled 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` submits, receiving the approved draft from this capability, and the Technical-map-only row Ontology engineering methods to Technical standards (customer-supplier) carries it (entry, open question 1).
-2. Hearing Product Teams' ontology stewards first (entry, open question 2): precondition 5. Needs agreement from `pt-product-ontology`.
+2. Hearing Product Teams' ontology stewards first (entry, open question 2): settled (Product Ontology 18; Shared Operations 2): they are heard before the change goes to Standards, through the Technical Team's proposal assembled in `tech:capability/standards-proposal-drafting`, which raises `tech.not-ready.binding-teams-not-heard` if they have not been (tech2-034). This capability raises no code for it, and `tech.undecided.standards-consultation-before-submission` is no longer cited here (open-register-2 `CONFIRMATIONS.md` point 15). Precondition 5 records the settlement.
 3. Redrafting a change left Proposed (entry, open question 3).
 4. Retiring a guideline (entry, open question 4): precondition 6.
 5. What reaches the Product Teams with an approved change (entry, open question 5): the second output.

@@ -22,6 +22,10 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/customer-breach-notice-delivery
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 15 and 16)
 ---
 
 # Incident intake and reporting: capability contract
@@ -38,7 +42,8 @@ Promises SRE that customer reports pointing to a product incident reach it as re
 | Which customers are affected | The customers an incident or a data loss affects | SRE, Customer data loss handling (`pt:journey/incident-customer-communication`, stage 2). Open: no context-map row (open question 3) | yes; held in SRE | to notify affected customers |
 | The Support specialist's approval of a notice | That a customer incident notice may go out as drafted | Support specialist | no | always, before a notice goes out |
 | The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
-| The notification decision and any notice for customers | Whether Durion notifies of a breach, and what the customers whose data it is are to be told | Privacy & data protection (Business Support), Privacy officer. Open: no context-map row (open question 5) | yes where addressed to an affected person; held in Privacy & data protection | Open |
+
+Not an input: the breach notification decision and any notice for customers. They reach the Product Team's customers through Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`) in Customer success & accounts, which delivers the approved notice only through the Customer success partner and Customer support (open register, pt-056); they are not given through this capability.
 
 ## Outputs
 
@@ -55,14 +60,14 @@ Promises SRE that customer reports pointing to a product incident reach it as re
 2. To pass a reported incident to SRE: the Support specialist has confirmed it (same scenario; graph mode and mode reason, candidate).
 3. To send a customer incident notice: the Support specialist has approved it, and it is known which customers are affected (scenarios "Affected customers are told only what a person has approved" and "Customers whose data is lost or corrupted without a security breach are kept informed"). How the affected customers and the incident's status reach Customer support is Open (open question 3).
 4. To deliver an emergency message: the Management Team has declared an emergency and Brand & corporate communications has approved the message (scenario "In a declared emergency the team delivers the Management-approved message to its own customers"; Management cross-domain contract).
-5. To tell a customer of a breach: the Privacy officer has recorded a decision to notify in Breach notification (`bss:catalog/contract/breach-notification`, guarantee 2). By what route, and through which Product Team subdomain, is Open (open question 5).
+5. None for a breach notice: no breach notice is given through this capability. Customers are told of a breach by Customer breach notice delivery in Customer success & accounts, on the Privacy officer's recorded decision (open register, pt-056; `bss:catalog/contract/breach-notification`, guarantee 2).
 
 ## Guarantees
 
 1. A reported incident the Support specialist has confirmed is passed to SRE, where the incident is classified and handled ("Customer reports that point to a product incident are passed to SRE once a person confirms them"; context-map row "reported incidents"; graph edge to SRE, "destination of reported incidents and their handling").
 2. Nothing is passed to SRE as a reported incident before the Support specialist has confirmed it (same scenario).
 3. Customer support does not classify a reported incident as a security incident, rate its severity, or handle or resolve the incident; that sits in SRE, with Security operations & incident response where security is involved ("Whether a reported incident is a security incident is not decided in Customer support"; `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`, point 1; `pt:journey/product-incident`, stage 3).
-4. Whether Durion notifies anyone of a breach is never decided here; without a recorded decision of the Privacy officer no breach notice is given to a customer through this capability (same scenario; `bss:catalog/contract/breach-notification`, guarantee 2).
+4. Whether Durion notifies anyone of a breach is never decided here, and no breach notice is given to a customer through this capability: the decision sits in Privacy & data protection and the approved notice reaches customers through Customer breach notice delivery in Customer success & accounts (same scenario; `bss:catalog/contract/breach-notification`, guarantee 2; open register, pt-056).
 5. No customer incident notice reaches a customer before the Support specialist has approved it; an approved notice reaches the affected customers ("Affected customers are told only what a person has approved").
 6. Where customer data is lost or corrupted without a security breach, the affected customers are told what happened, what was done and what it means for them ("Customers whose data is lost or corrupted without a security breach are kept informed"; domain map, Decisions from review).
 7. In a declared emergency, the message delivered to the team's customers as the emergency message is the one Brand & corporate communications approved, and the delivery is the team's ("In a declared emergency the team delivers the Management-approved message to its own customers"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, points 3 and 4).

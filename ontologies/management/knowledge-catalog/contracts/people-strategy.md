@@ -60,7 +60,6 @@ Promises the Management Team a drafted people strategy for the company as a whol
 | The people strategy is asked for and none has been drafted or agreed | `mgmt.not-found.people-strategy-not-set` | Nothing is returned as a people strategy | Has the strategy drafted |
 | The Management Team does not reach consensus on the drafted strategy | `mgmt.declined.consensus-not-reached` (raised by consensus decision-making, passed on) | The strategy does not stand as agreed (guarantee 2) | Follows the route for the Management Team's own deadlocks; Open: whether the people strategy is weighty enough for the CEO or the CTO to decide (entry, Exceptions) |
 | What the strategy must hold is asked for | `mgmt.undecided.people-strategy-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
-| Whether or as what the strategy is published to the teams is asked | `mgmt.undecided.people-strategy-reach-over-teams` | No team's hiring decision is decided by the strategy, and nothing in it binds a team (guarantee 5) | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -96,4 +95,4 @@ No catalog policy or invariant covers the people strategy. Recorded statements t
 2. Settled by steward survey Human Resources 15: precondition 2 and guarantees 2 and 6 rest on that decision.
 3. What the strategy holds (entry, open question 1): the Outputs table names it by kind only.
 4. Whether the portfolio's team capacity needs and the teams' staffing intentions are inputs to the strategy or only to the workforce plan; the journey takes them in before both (stages 1 and 2). Funding envelopes are an input to neither (steward survey Human Resources 15).
-5. Whether the agreed strategy leaves Human Resources at all (to the teams, to Business Support), and as what (entry, open questions 3 and 8).
+5. Whether the agreed strategy leaves Human Resources at all (to the teams, to Business Support), and by which row (entry, open questions 3 and 8). How far it reaches a team is settled (steward survey Human Resources 15: it informs the teams and binds none; guarantee 5), so `mgmt.undecided.people-strategy-reach-over-teams` is no longer used here (second open register, Confirmation 16, 10 December 2026).

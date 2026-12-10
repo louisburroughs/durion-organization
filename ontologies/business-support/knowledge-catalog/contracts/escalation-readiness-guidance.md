@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/escalation-readiness-guidance
 graph_nodes: [bss:capability/escalation-readiness-guidance]
-sources: [bss:catalog/capability/escalation-readiness-guidance, bss:catalog/specification/escalation-readiness-guidance, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)]
+sources: [bss:catalog/capability/escalation-readiness-guidance, bss:catalog/specification/escalation-readiness-guidance, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)]
 ---
 
 # Escalation readiness guidance: capability contract
@@ -59,7 +59,6 @@ Whether to take a step, and whether to escalate, are **not** outputs of this cap
 | No team has asked for a check of remaining steps | `bss.not-ready.escalation-readiness-check-not-requested` | No guidance is given; the team's own course goes on | The team asks, or goes on without guidance |
 | The guidance is asked to decide whether the team escalates, or to escalate for it | `bss.declined.escalation-decision-stays-with-team` | Nothing is decided and nothing is escalated | The team decides, and escalates itself if it chooses to |
 | Somebody asks what was said in conflict coaching or a facilitated discussion | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, the Management Team asks for the steps already taken (`bss:capability/escalation-process-history`) |
-| What the escalation procedure requires beyond the decided route must be known, and no source names it | `bss.undecided.escalation-path-not-published` | Only the named steps are given; nothing is presented as required beyond consensus facilitation before escalation | Raises the open question (open question 1) |
 | It must be known whether a failed consensus has become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` (exists) | The matter stays undecided | Raises the open question (open question 1) |
 | A fact about an engagement of only some of the team's members is to be told to the team before an escalation | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | The fact is not told; the team's own account is used (steward survey, Coaching & Advice 2) | The people coached may tell their team themselves |
 | The request comes from a team to which no context-map row yet carries this guidance, or from the Business Support Team itself | `bss.undecided.escalation-readiness-guidance-for-team-without-link` | Open: the service is a catalog service reached through Service request intake (steward survey, Coaching & Advice 4), but the context-map rows are not yet recorded | Raises the open question (open question 2) |
@@ -70,7 +69,7 @@ Whether to take a step, and whether to escalate, are **not** outputs of this cap
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantees 5 and 8; error `bss.not-permitted.coaching-content-behind-confidentiality-wall`.
 - Steward survey, Coaching & Advice 1 (extending the decisions of 5 December 2026 to every matter): guarantees 2, 4 and 7. No policy or invariant in a catalog states it yet.
 - Context-map design principle 2, "Enable, don't gate": guarantees 3 and 4; error `bss.declined.escalation-decision-stays-with-team` (the name is *Proposed* shape). Not a catalog entry of its own.
-- No rule states the escalation path: guarantees 1 and 7 keep the guidance to what is recorded.
+- No catalog rule states the escalation path; the recorded decisions do (steward survey, Coaching & Advice 1; Conflict 4): guarantees 1 and 7 keep the guidance to what is recorded.
 
 ## Related capabilities
 
@@ -93,7 +92,7 @@ No edge to the teams' own `consensus-decision-making` capabilities (stage 3) is 
 
 ## Open questions
 
-1. The escalation procedure and the criteria for persistent deadlock are "To define" (operating model); the route for every matter is decided (entry, open question 1).
+1. The criteria for persistent deadlock are "To define" (operating model; `pt.undecided.persistent-deadlock-criteria`). The route for every matter is decided, and nothing beyond it is required: consensus facilitation is the only required step, other earlier steps are information only, and any member may escalate once facilitation has failed (steward survey, Coaching & Advice 1; Conflict 4). `bss.undecided.escalation-path-not-published` is therefore no longer raised (open register 2, CONFIRMATIONS point 16) (entry, open question 1).
 2. The context-map rows that carry the service through Service request intake to a Product Team, the Technical Team, the Management Team and Business Support's own Team Management are decided (steward survey, Coaching & Advice 4) but not yet in the maps (entry, open question 3).
 3. Closed (steward survey, Coaching & Advice 2): the team's own account is the source; no engagement fact is shown to the team before an escalation.
 4. Whether guidance may reach a team before a person has seen it, and what is kept of a check (entry, open question 4).

@@ -75,7 +75,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: conditional
-        note: "When a team asks for extra funding; a separate request, decided by Product portfolio management with Capital planning (Product Team Finance 9). Carried on the existing two-way row Team budget & P&L to Product portfolio management, 'Funding requests; the decision back', under a two-way cross-domain contract with the events pt:event/operating-budget-planning/extra-funding-requested and pt:event/budget-tracking-and-variance/extra-funding-requested (open register 2, pt2-027). That this capability is the Management side is a Proposal of mgmt-strategy-governance, not yet confirmed by mgmt-finance-investor-relations; no event is consumed here until the contract is written."
+        note: "When a team's request is to be weighed against the case; the request itself is decided by decide-funding-request (open register 2, pt2-027; Confirmation 9, 10 December 2026)."
     outputs:
       - fact: "The drafted investment case"
         to: "mgmt:role/portfolio-steward"
@@ -204,7 +204,70 @@ operations:
     open: true
     open_note: "Whether a case may be sent while an earlier approved case is under revision is open (contract open question 5). The mode's rule puts an approval on the sending as well as on the case; whether the two are one approval is for the Technical Team's method and the steward."
 
+  - id: "mgmt:operation/investment-case-management/decide-funding-request"
+    purpose: "Decide a Product Team's request for extra funding with Capital planning, and send the decision back to the team."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team's Team budget & P&L has sent a funding request (a new product's first
+      budget, or a running team's shortfall) and Capital planning has given its part of the answer.
+    when_not_to_use: >-
+      Do not use it to change the team's agreed budget: a decision to fund changes no budget until the
+      team agrees a revision by its own consensus (Product Team Finance 9). Never called by an AI agent alone.
+    inputs:
+      - fact: "A team's funding request: the need and its cost beyond the agreed budget (and, for a running team, the shortfall)"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: "Events pt:event/operating-budget-planning/extra-funding-requested and pt:event/budget-tracking-and-variance/extra-funding-requested, under pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests (open register 2, pt2-027; Confirmation 9)."
+      - fact: "Capital planning's part in the answer: whether, and how much, the funding envelopes allow"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+        note: "Confirmation 9 (10 December 2026): Product portfolio management answers with Capital planning. The form of Capital planning's part is mgmt-finance-investor-relations' to name."
+    outputs:
+      - fact: "The decision back: whether, and how much, extra funding is granted"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7, 9]
+    errors:
+      - "mgmt.not-ready.funding-request-capital-planning-part-missing"
+    permission: "mgmt:permission/investment-case-management/decide-funding-request"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "The decision back on the team's funding request, given with Capital planning, before it is sent."
+    open: true
+    open_note: "Confirmation 9 (10 December 2026) names this capability as the Management side and the event and receiver below; the operation id, the event id and the new error code are draft names (Confirmation 17). Who holds the accountable role for the decision is a role question (Management open question 13)."
+
 events:
+  - id: "pt:event/operating-budget-planning/extra-funding-requested"
+    direction: consumes
+    fact: "A funding request for a new product's first budget"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+  - id: "pt:event/budget-tracking-and-variance/extra-funding-requested"
+    direction: consumes
+    fact: "A funding request for a running team's shortfall"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+  - id: "mgmt:event/investment-case-management/funding-request-decided"
+    direction: emits
+    fact: "The decision back on a team's funding request"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
+    counterpart: "pt:subdomain/team-budget-pl"
+    operation: "mgmt:operation/investment-case-management/decide-funding-request"
   - id: "mgmt:event/investment-case-management/investment-case-sent"
     direction: emits
     fact: "The investment case for a product and its Product Team"
