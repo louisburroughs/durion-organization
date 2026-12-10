@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-056)
 ---
 
 # Role and pay frameworks: capability contract
@@ -36,8 +37,8 @@ Promises every team that each role it may hire into is published with a known ba
 | A team's request for a role that is not published | The role a team needs (steward survey Human Resources 12) | The requesting team's Membership & hiring | no | when a team requests a role |
 | The role competencies | The competencies of each role, published with it | Role competency definition (Talent acquisition) | no | always (steward survey Human Resources 12) |
 | The Technical Team's skills framework | The skills framework, read to check it fits the competencies | Technical Team (no context-map row names it) | no | when the frameworks are set or revised (steward survey Human Resources 12) |
-| The Technical Team's advancement and transfer report | The report that tells of the criteria the Technical Team has agreed, with no member names, also sent to this capability (open register tech-063, condition of `mgmt-human-resources`) | Advancement & transfer pathways (Technical Team), through `tech:capability/advancement-and-transfer-reporting` | no | each report |
-| A request for a role the published framework lacks, from the Technical Team | The Technical Team's criteria do not match the published role and pay framework: the criteria are not published and no advancement is decided on them; a request for a missing role goes to Talent acquisition and the Management Team decides, not only through the Technical report (open register tech-059, condition of `mgmt-human-resources`); the framework stays as published until the Management Team changes it | Technical Team (Advancement & transfer pathways) | no | when criteria do not match |
+| The Technical Team's advancement and transfer report | The report that tells of the criteria the Technical Team has agreed, with no member names, also sent to this capability (open register tech-063, condition of `mgmt-human-resources`) | Advancement & transfer pathways (Technical Team), through `tech:capability/advancement-and-transfer-reporting`; cross-domain contract `tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria` (second open register, tech2-056) | no | each report |
+| A request for a role the published framework lacks, from the Technical Team | The Technical Team's criteria do not match the published role and pay framework: the criteria are not published and no advancement is decided on them; a request for a missing role goes to Talent acquisition and the Management Team decides, not only through the Technical report (open register tech-059, condition of `mgmt-human-resources`); the framework stays as published until the Management Team changes it | Technical Team (Advancement & transfer pathways); cross-domain contract `tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria` (second open register, tech2-056) | no | when criteria do not match |
 | The pay benchmark | The market the rate is based on: South Carolina for the US; the corporate headquarters' market in each other country or region | Talent acquisition. Open: the pay data sources (entry, open question 2) | no | always |
 | The role a team wants to hire for | Which published role the vacancy is for | Membership & hiring (Product Team) | no | when the frameworks are read for a vacancy |
 

@@ -1,4 +1,5 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-056): consumes the Technical Team's agreed advancement criteria.
 id: "mgmt:tools/operations/role-and-pay-frameworks"
 status: draft
 steward: TBD
@@ -124,6 +125,11 @@ operations:
         personal_data: false
         required: always
         note: "Open: the pay data sources (contract Inputs)."
+      - fact: "The Technical Team's agreed advancement criteria, with no member names"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: conditional
+        note: "When the Technical Team reports criteria it has agreed, under tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria (second open register, tech2-056)."
     outputs:
       - fact: "The proposed roles and base pay rates, awaiting approval"
         to: "mgmt:role/people-and-pay-framework-steward"
@@ -198,6 +204,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "pt:subdomain/membership-hiring"
     operation: "mgmt:operation/role-and-pay-frameworks/approve-framework-revision"
+  - id: "tech:event/advancement-and-transfer-reporting/advancement-criteria-reported"
+    direction: consumes
+    fact: "Agreed advancement criteria"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria"
+    counterpart: "tech:subdomain/advancement-transfer-pathways"
+    operation: "mgmt:operation/role-and-pay-frameworks/propose-framework-revision"
 
 open_questions:
   - "No agreed message tells People Enablement that a framework has changed (mgmt.undecided.framework-change-notice, raised by the cross-domain contract); the first event above carries the frameworks as published, not a change notice."
