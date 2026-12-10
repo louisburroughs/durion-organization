@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-129)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-045, A4)
 ---
 
 # Ontology bundle setup: capability contract
@@ -115,7 +116,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 1. *Decided* (Product Ontology 1): guarantee 7.
 2. *Decided* (open register 3, pt3-045 oq 2 and conflict A4): each steward is recorded as a role id, never a named member (guarantee 9). Guide 8, step 2 (*Proposed*) still names a person; its revision ("Name a steward for each domain as a role; who holds it stays in the team's own records") needs Standards' approval.
 3. *Decided* (second confirmation cycle, 10 December 2026, Q-129): licence advice for the bundle is sought only on the team's request, never as a step of setup (Legal 6, as cited in Q-129), on the existing two-way row with Intellectual property support, widened with "licence advice for the bundle, on the team's request"; the licence stays proprietary by default (guarantee 4). `pt.undecided.bundle-licence-advice` is retired with no replacement. What is recorded as an IP asset, and when, is decided (Product Ontology 15; guarantee 8).
-4. No row carries the consensus decision or the stewardship allocation from the team's Management domain into Product Ontology.
-5. Which Technical Team row carries the bundle layout, identifier and front-matter conventions.
-6. Whether a prefix must be unique across products, and where prefixes are listed.
-7. Where an explicit publication decision for part of the catalog is made.
+4. *Decided* (pt3-045 oq 4): the consensus decision travels on row 130; the stewardship allocation travels on a new row "Responsibilities & TMLUs to Catalog stewardship & change control: stewardship of each domain allocated as a responsibility, by role", not yet drawn.
+5. *Decided* (pt3-045 oq 5): the conventions travel on the existing row 366 and are an input the team adopts; the `precedes` edge stays order only.
+6. *Decided* (pt3-045 oq 6): the prefix is checked against the shared model registry before setup records it; the team checks it itself and records the new prefix there, and the registry approves nothing (guarantee 10). No context-map row yet names the recording hand-over.
+7. *Decided* (pt3-045 oq 7): publishing part of the curated catalog is the team's consensus decision on row 130; licensing to others stays reserved outside the team (guarantee 11).

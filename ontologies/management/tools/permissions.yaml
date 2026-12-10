@@ -184,7 +184,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record that an agreed move between teams was withdrawn before it took effect, as the team passed it on; it touches personal data and changes nobody's pay.
+  description: Lets the holder withdraw a received move between teams that was withdrawn before it took effect, so that nothing is passed on for it; it touches personal data and changes nobody's pay.
   described: true
 - id: mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
   capability: mgmt:capability/aggregate-people-risk-reporting
@@ -3754,7 +3754,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Lets the holder, or an AI agent acting for them, record the result of testing a change to the HR/payroll system's configuration before it takes effect, for a person to approve; it holds no employee data.
+  description: Lets the holder, or an AI agent acting for them, record that the configuration change carrying a loaded pay rate was tested, and its result, before the rate takes effect, for a person to approve; it holds no employee data.
   described: true
 - id: mgmt:permission/hr-payroll-system-configuration/approve-rate-load
   capability: mgmt:capability/hr-payroll-system-configuration
@@ -8574,8 +8574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person in Employment & separation tell a member's team, after the member has been told, that a termination case under the TMLU procedures has started and the original TMLU is to go to Governance; never the grounds, never an AI agent.
+  described: true
 - id: mgmt:permission/termination-execution/propose-termination-documents
   capability: mgmt:capability/termination-execution
   kind: command

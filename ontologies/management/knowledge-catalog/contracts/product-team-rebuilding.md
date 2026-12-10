@@ -33,7 +33,7 @@ Promises a Product Team that has lost most of its people that members are chosen
 | That a Product Team has lost most of its people | A fact about a team. Open: what "most" means and who reports it | Open (Product portfolio management in the candidate journeys) | no | always |
 | What remains of the team | Which responsibilities and product knowledge are still covered, and by how many members | Product succession & continuity (Product Team); held there | yes (it concerns the remaining members) | always |
 | The technical skills the product needs | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
-| Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team, for a team that has lost most of its people; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle). The row from Transfer candidate availability to Product portfolio management is to be drawn | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a member is sought by transfer |
+| Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team, for a team that has lost most of its people; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle; the Technical Team's policy point 3, tech3-049). The Chief technology officer asks for and reads the view, with the Portfolio steward contributing (The Board, R-54, 10 December 2026). The row Advancement & transfer pathways to Product portfolio management is drawn; its cross-domain contract and event are `tech-talent-development`'s to write (tech3-014) | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a member is sought by transfer |
 
 ## Outputs
 
@@ -85,6 +85,7 @@ Strategy & Governance 12 settled the test for the return of hiring (the team can
 | --- | --- | --- | --- |
 | Product Team rebuilding | parallel_with | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The team cooperates while it is rebuilt (journey stage 1; `mgmt:journey/product-team-rebuild`, stage 2; `pt:journey/team-rebuild`, stage 1) |
 | Product Team rebuilding | precedes | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | The team's own selection and hiring is resumed once rebuilt (graph edge to Membership & hiring; journey stage 5) |
+| Transfer candidate availability (`tech:capability/transfer-candidate-availability`) | parallel_with | Product Team rebuilding | A rebuild may draw on the view of members available for transfer, alongside new hires; not `requires`, since a team can also be rebuilt from new hires only (open register 3, tech3-030); listed for the graph |
 
 Outside this journey, and not reported as edges: the graph relates the capability to new-hire intake ("intake of the people selected"), to the Technical Team's transfer candidates and to the Product Team's product knowledge.
 
@@ -94,7 +95,7 @@ Outside this journey, and not reported as edges: the graph relates the capabilit
 - Specification: [`../specifications/product-team-rebuilding.feature`](../specifications/product-team-rebuilding.feature)
 - Rules: [`../policies/first-members-and-rebuilding-in-portfolio.md`](../policies/first-members-and-rebuilding-in-portfolio.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
 - Decisions: Management domain map, Decisions from review, "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people?"
-- Cross-domain contracts it relies on: none. No context-map row carries a person chosen, the members available for transfer, or a notice to Business Support.
+- Cross-domain contracts it relies on: none yet. The row for the members available for transfer is drawn (Advancement & transfer pathways to Product portfolio management, C-29, Q-126); its contract is `tech-talent-development`'s to write with this domain (tech3-014). No context-map row carries a person chosen or a notice to Business Support.
 
 ## Open questions
 
