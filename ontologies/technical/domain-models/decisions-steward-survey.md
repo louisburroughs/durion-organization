@@ -283,3 +283,21 @@ The items left unsettled after the first open register were gathered into a seco
 | tech2-066 | Does a branch condition need a decision row of its own each time? | Option A: yes. Each declared branch's `decision` names the "Decisions from review" row (domain map or decisions file, and date, or a FINAL-SET or CONFIRMATIONS id) that adopted it; one row may cover several branches if it names each by journey and key; an empty `decision` stays a validator warning, as for deviations. (`mgmt-strategy-governance`, `tech-knowledge-engineering`) |
 | Board answer 8 (tech2-017) | Conflict 20 and FINAL-SET bss-118 say different things about a TMLU renegotiation. | A (10 December 2026): both rules stand. FINAL-SET bss-118 (a renegotiation after a held review needs the consensus of the member and the team) applies to Business Support's own members; Conflict 20 (recorded after the agreement of those affected; whole-team consensus only for a dispute) applies to the other teams. The item's consent on B holds the Technical Team to Conflict 20. |
 | Board answer 9 (tech2-012) | Whether Technical Team Management 8 is superseded by Management Team Management 10. | A (10 December 2026): Technical Team Management 8 is marked superseded by Management Team Management 10: every team uses the one conflict-of-interest shape until Governance's rule exists. |
+
+## The second open register: points confirmed (10 December 2026)
+
+The Board answered the second open register's points to confirm on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md`); the rows below are those that touch this team's files.
+
+| # | Point | Answer |
+| --- | --- | --- |
+| 6 | The route to The Board for a team that still cannot agree (`pt2-039`, `tech2-019`) | A: through Governance, which puts the matter to the board; the row is drawn in every team's context map |
+| 7 | Starting subdomain for a Product Team's decision to take part in a research pilot (`tech2-048`) | A: the existing row from Knowledge acquisition & practitioner research carries it; no new row |
+| 11 | Graph holding the `parallel_with` edge between `tech:capability/ontology-rule-correction-method` and `pt:capability/catalog-error-correction` (`pt2-006`, `tech2-049`) | A: the Technical graph |
+| 12 | Removal of the stage 4 gap of `tech:journey/migration-method-development` (`tech2-010`) | A: confirmed; Experimentation & Innovation 9 settles it |
+| 15 | Codes kept because still cited although their questions are decided | B: retire them all now and replace their citations; where no decision names the replacement code, the apply lists it instead of choosing |
+| 16 | Settled codes never enumerated (`mgmt2-019`, `tech2-008`) | A: a steward matches each `undecided` code to the recorded decision that answers it; the owning agents confirm; then they are retired |
+| 17 | Operations, events, codes and names the agents chose where the row named none | A: kept as draft names |
+| 19 | Technical Team Management 8's Decisions row (Board answer 9) | A: the row's text stays and gains "Superseded by Management Team Management 10 (10 December 2026)"; the two side questions (every member has a stake in a profit-share split; whether disagreeing with a review's result is a dispute) are parked as open |
+| 23 | Events with no other side | A: one cleanup pass in which each owning agent names the missing emitter or consumer |
+| 24 | Shared files outside every steward's scope (`tech2-064`, `tech2-066`; `bss2-003`, `tech2-013`, `pt2-010`, `bss-113`, `tech-037`, `pt-129`, `mgmt-054`) | A: the Technical Team's wording is applied to the "Branches" bullet of `ontologies/_schemas/README.md`, and the Decisions rows that say "knock-on effects not yet carried through" gain "carried through on 10 December 2026" |
+| 25 | Management open question 14: may `props.branches` be used beyond `mgmt:journey/suspected-financial-fraud`? | A: any journey may use it where a recorded decision names the branch; the method stays a Technical Team proposal until the Standards subdomain approves it. Open question 14 is closed |
