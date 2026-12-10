@@ -42,7 +42,7 @@ Promises Enterprise risk that what it receives as control status rests on a test
 | The drafted test result | Whether the control works, not yet approved | Compliance officer | no |
 | Control status | The approved state of a tested control | Enterprise risk (context map, "Obligations; control status") | no |
 | A shortfall | That an approved result shows a control does not work | Compliance (`mgmt:capability/control-remediation-follow-up`) | no |
-| The control findings | Findings on controls for the board's reporting | Governance. Open: no context-map row (entry, open question 4) | no |
+| The control findings | Findings on controls for the board's reporting, carried as control status (steward survey Risk & Compliance 9) | Governance, over the Management context-map row Compliance to Governance ("control status, for the board"; Risk & Compliance 8 and 9) | no |
 
 ## Preconditions
 

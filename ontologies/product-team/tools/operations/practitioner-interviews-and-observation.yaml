@@ -218,7 +218,30 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/ai-assisted-interview-method/interview-method-set"
+    direction: consumes
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+  - id: "tech:event/practitioner-observation-method/observation-method-approved"
+    direction: consumes
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "tech:subdomain/practitioner-research-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+  - id: "tech:event/agent-conducted-practitioner-interviews/agent-interview-method-published"
+    direction: consumes
+    fact: "The agent-conducted interview method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "pt:operation/practitioner-interviews-and-observation/record-session"
+
 open_questions:
-  - "No event: findings pass to Catalog stewardship & change control inside the Product Ontology domain, and the Technical Team's method rows have no cross-domain contract."
+  - "Findings pass to Catalog stewardship & change control inside the Product Ontology domain, so no event is emitted. Three method releases from the Technical Team are consumed (added 10 December 2026 under point 23 of The Board's confirmations); taking a method version stays the team's choice, and only a piloted version is used (Product Ontology 6, contract guarantee 9)."
   - "Recruitment is recorded by record-practitioner-recruitment (Product Ontology 5; also for a hosted pilot, open register 2, tech2-049); consent is recorded in Research privacy safeguards, whose form is not defined (contract open questions 1 and 2)."
   - "The personal-data flags on research records, recruitment and practitioners' accounts have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."

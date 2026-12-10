@@ -107,8 +107,8 @@ The edge "Investor reporting requires Shareholder vote administration" is in the
 
 ## Open questions
 
-1. Preconditions 2 and 3 have no source that makes them true: the share register is not located and the rules of a vote are not recorded (entry, open questions 2 and 3). Until they are, every operation that sends a notice or certifies an outcome is open.
-2. No context-map row carries the matter needing a vote to Existing investor relations, or the certified outcome to Governance or to the matter's lead (entry, open question 4).
+1. Precondition 3 has no source that makes it true: the rules of a vote are not recorded (entry, open question 2). Until they are, every operation that sends a notice or certifies an outcome is open. Precondition 2 is settled in where the register sits (Strategy & Governance 8). Which transactions need a stockholder vote under Delaware law and the charter is evidence not in the RAG; it is for the matter's lead to identify, not for this capability.
+2. No context-map row carries the matter needing a vote to Existing investor relations, the shareholder register from Governance to Existing investor relations, or the certified outcome to Governance or to the matter's lead (entry, open question 4).
 3. Who certifies: the Investor relations officer (the capability's accountable role) or the Corporate secretary (entry, open question 5).
 4. Whether a recorded or reported outcome shows how a named investor voted. The personal-data cells follow from the answer.
 5. `mgmt.not-ready.disclosure-gate-not-passed` is defined in `errors.md` for a covenant report; it is reused here with the same meaning for voting materials, and its wording there needs widening.

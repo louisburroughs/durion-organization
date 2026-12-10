@@ -14,6 +14,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Company benchmarking: capability contract
@@ -94,7 +96,7 @@ No edge to the capabilities of stage 2 (risk signals) or stage 4 (funding envelo
 ## Open questions
 
 1. What is compared, with whom and from which sources (entry, open questions 1 and 2). Until then nothing can be compiled.
-2. Who approves (entry, open question 5).
+2. *Settled* (Strategy & Governance 1; open register mgmt-088; Confirmation 16 of the second open register): the Management Team approves by consensus, and the chief executive officer role records it (entry, open question 5).
 3. Two inputs have no context-map row or an undecided placement (entry, open questions 3 and 4).
 4. Whether an investment case requires a current comparison (entry, open question 6); it would turn the `parallel_with` edge into a `requires`.
 5. Guarantee 5 has no scenario.

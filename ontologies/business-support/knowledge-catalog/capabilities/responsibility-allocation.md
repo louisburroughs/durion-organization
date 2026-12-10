@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4; Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Responsibility allocation

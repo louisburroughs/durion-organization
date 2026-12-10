@@ -83,6 +83,12 @@ Feature: TMLU record keeping
     Then nothing of the content is given
     And only a fact about the record may be given
 
+  Scenario: No AI agent reads TMLU content for gap and dependency analysis
+    Given a member has a current TMLU in the Technical Team's own TMLU records
+    When an AI agent asks for the content of the TMLU for the team's gap and dependency analysis
+    Then nothing of the content is given
+    And only a fact about the record may be given
+
   Scenario: The TMLU of a member who transfers out is closed before the outcome is reported
     Given a member is transferring out of the Technical Team
     And the membership change is recorded

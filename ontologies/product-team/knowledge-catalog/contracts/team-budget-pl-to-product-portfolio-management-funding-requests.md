@@ -81,5 +81,5 @@ The request is an **agreed message**, and the decision back is the answer on the
 
 ## Open questions
 
-1. The decision back has no event id and no Product Team operation that receives it; its Management side is not designed (needs `mgmt-strategy-governance`).
-2. Which Management capability is the contract's side stays a **Proposal** (`mgmt:capability/investment-case-management`) until `mgmt-finance-investor-relations` confirms the Capital planning link.
+1. Settled (confirmation 9, 10 December 2026): the decision back is `mgmt:event/investment-case-management/funding-request-decided`, received by `pt:operation/budget-tracking-and-variance/record-funding-decision`.
+2. Settled (confirmation 9): the Management side is `mgmt:capability/investment-case-management`, answering with Capital planning. The form of Capital planning's part is `mgmt-finance-investor-relations`'s to name; it does not change this contract.
