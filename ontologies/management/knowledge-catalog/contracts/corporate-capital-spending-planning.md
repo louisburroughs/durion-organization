@@ -23,11 +23,12 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39; E-1)
 ---
 
 # Corporate capital spending planning: capability contract
 
-Promises whoever needs a capital item for the corporation that the item is planned in the Management Team's own budget and decided at its level, inside the team when routine and by the board when larger; and promises everyone else that portfolio capital and corporate retained funds are never planned here. It promises nothing about which items are routine: the line is not set. The grouping of inputs and outputs is *Proposed*.
+Promises whoever needs a capital item for the corporation that the item is planned in the Management Team's own budget and decided at its level, inside the team when routine and by the board when larger; and promises everyone else that portfolio capital and corporate retained funds are never planned here. The line between routine and larger items is the one The Board chose (third open register, P-39, mgmt3-079): an item in the board-approved annual budget is routine; anything outside it, any single commitment above 5% of the annual operating budget, and any commitment longer than 12 months goes to the board. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -36,7 +37,7 @@ Promises whoever needs a capital item for the corporation that the item is plann
 | The capital need | What the corporation needs as a capital item for itself, and its expected cost | A Management Team function or the workplace technology plan (trigger of `mgmt:journey/corporate-purchase`), through the Management Team budget steward | no | always |
 | The Management Team's own budget | The budget the plan is made within | Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`) | no | always. Open: whether capital spending is part of the operating budget or a plan beside it |
 | The check against funding and cash | Whether funding and cash allow the item | Capital planning (`mgmt:journey/mgmt-corporate-capital-spending`, stage 2). No context-map row | no | Open |
-| The line between routine and larger items | What makes an item one the team decides or one for the board | Open: not set | no | Open |
+| The line between routine and larger items | What makes an item one the team decides or one for the board: whether it is in the board-approved annual budget, whether it is a single commitment above 5% of the annual operating budget, and whether it commits the corporation for longer than 12 months | The Board's choice (third open register, P-39); the annual budget and its total from Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`) | no | always |
 | The team's consensus on the item | That the team has, or has not, agreed a routine item, or agreed to put a larger item forward | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | when the item is decided |
 | The board's approval, brought back | What the board decided on a larger item, as the board gave it | Board of directors & advisors (external party, through an anti-corruption layer; context map, "Larger items of the corporation's own capital spending, for approval"); in the journey map, through Board reporting in Governance | no | for a larger item |
 | A case prepared with the help of AI | Options and their cost, binding nobody | Management Team budget steward | no | optional |
@@ -65,7 +66,7 @@ Promises whoever needs a capital item for the corporation that the item is plann
 4. What the plan provides for is passed on to be bought for the corporation in Procurement only for an item decided or approved at its level; the capability places no order and pays nothing ("A routine item is decided inside the team"; "A larger item goes to the board for approval"; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`).
 5. Portfolio capital, corporate retained funds and another team's funding are never planned here; such a request is taken to Capital planning ("Portfolio capital and corporate retained funds are not planned here"; portfolio capital policy, points 1 and 4).
 6. A case prepared with the help of AI decides nothing; the members judge the priorities and whether an item is taken to the board ("An AI agent prepares the case and does not decide"; graph mode and mode reason, candidates).
-7. No item is treated as routine on an assumed line: while the line between routine and larger items is not set, the question is raised and not answered here (entry, open question 1; no scenario).
+7. An item is routine only if it is in the board-approved annual budget, is not a single commitment above 5% of the annual operating budget, and does not commit the corporation for longer than 12 months; any other item is a larger item and goes to the board (third open register, P-39, mgmt3-079; "An item outside the approved budget, above 5% or longer than 12 months goes to the board").
 8. The decision on a routine item is recorded here, and that recorded capital decision is what Corporate purchasing waits for before it buys; for a larger item, the board's approval recorded through Board reporting is ("A recorded capital decision reaches Procurement"; steward survey decision, Shared Operations 9).
 9. A member with a personal stake in an item declares it and stands aside, in Decision conflict handling (`mgmt:capability/decision-conflict-handling`); anyone may raise a stake, and the stake is judged only if disputed, outside the team; the item is still decided by the team's consensus (steward survey decision, Team Management 10; second open register, Confirmation 16). What standing aside covers is raised there, not here.
 
@@ -78,9 +79,8 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The Management Team has no budget of its own to plan within | `mgmt.not-ready.operating-budget-missing` (exists) | Nothing is planned | Sets the budget first, in the team's own budget journey |
 | A plan or a decision is asked for and no capital need has been stated | `mgmt.not-ready.capital-need-not-stated` | Nothing is planned or decided | States the need and its expected cost |
 | The request concerns portfolio capital, corporate retained funds or another team's funding | `mgmt.not-permitted.not-corporate-own-capital-spending` | Guarantee 5 | Takes it to Capital planning |
-| It must be known whether an item is routine or larger | `mgmt.undecided.routine-or-larger-capital-item` | Guarantee 7 | Stops and raises the open question (open question 1) |
 | It must be known whether an item is capital or operating spending | `mgmt.undecided.capital-or-operating-spending` | Open | Stops and raises the open question (open question 2) |
-| The team does not reach consensus on a routine item, or on putting a larger item forward | `mgmt.declined.consensus-not-reached` (exists) | Nothing is decided or put to the board | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO |
+| The team does not reach consensus on a routine item, or on putting a larger item forward | `mgmt.declined.consensus-not-reached` (exists) | Nothing is decided or put to the board | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO, whose answer is direction, then The Board if there is still no consensus (third open register, E-1) |
 | A larger item was put to the board and the board has not yet decided | `mgmt.not-ready.board-decision-not-given` (exists) | Guarantee 3; nothing is passed to Procurement | Waits for the board's decision |
 | The board did not approve a larger item | `mgmt.declined.board-approval-not-given` (exists) | The item is not approved; nothing is passed to Procurement | Open: what the team may then do is not recorded |
 | What the plan provides for is to be passed to Procurement and the item is not decided or approved at its level | `mgmt.not-ready.capital-item-not-decided` | Nothing is passed on (guarantee 4) | Takes the item to the team's decision or to the board |
@@ -115,7 +115,7 @@ No edge to Team spending decisions (`mgmt:capability/team-spending-decisions`), 
 
 ## Open questions
 
-1. Where the line between routine and larger items runs. Until decided, guarantees 2 and 3 cannot be applied to a given item (guarantee 7).
+1. *Settled (third open register, P-39, mgmt3-079):* the line is in guarantee 7. Still open: whether "the annual operating budget" the 5% is taken of includes the corporation's own capital spending (open question 4), and whether the board-approved annual budget is the one `mgmt:capability/operating-budget-planning` sets.
 2. What makes an item capital rather than operating spending, and so which of this capability and Team spending decisions takes an item at stage 1.
 3. *Settled (steward survey decision, Shared Operations 9):* the recorded capital decision (here for a routine item; the board's through Board reporting for a larger one) is what Corporate purchasing waits for (guarantee 8). Whether it and the Corporate buyer's approval are one or two is for `mgmt-shared-operations`.
 4. What follows when an item does not fit the team's budget or the cash forecast, and whether the corporation's own capital spending is part of the operating budget.

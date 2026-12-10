@@ -184,8 +184,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that an agreed move between teams was withdrawn before it took effect, as the team passed it on; it touches personal data and changes nobody's pay.
+  described: true
 - id: mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
   capability: mgmt:capability/aggregate-people-risk-reporting
   kind: command
@@ -3754,8 +3754,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, record the result of testing a change to the HR/payroll system's configuration before it takes effect, for a person to approve; it holds no employee data.
+  described: true
 - id: mgmt:permission/hr-payroll-system-configuration/approve-rate-load
   capability: mgmt:capability/hr-payroll-system-configuration
   kind: command
@@ -4874,8 +4874,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, give the joiner signal to Workplace technology & support once a new hire's employment agreement is signed, for a person to approve; it grants no access and provisions no device itself.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-withdrawal
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -4884,8 +4884,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a selected person withdrew before employment started and tell the handing-over team that fact only, never the reason; any record already started is closed "withdrawn, not used".
+  described: true
 - id: mgmt:permission/new-member-onboarding/read-onboarding-context
   capability: mgmt:capability/new-member-onboarding
   kind: query
@@ -5134,8 +5134,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, tell a leaver's team the fact of the departure, never the reason, for a person to approve before it is sent.
+  described: true
 - id: mgmt:permission/offboarding/record-device-not-returned-decision
   capability: mgmt:capability/offboarding
   kind: command

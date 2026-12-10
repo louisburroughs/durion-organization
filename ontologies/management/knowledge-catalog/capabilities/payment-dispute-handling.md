@@ -43,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: Financial controller (`mgmt:role/financial-controller`; recording of reversed revenue and dispute costs).
-- In the journeys: the Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`) receives a handed-back chargeback; the Product Team's Customer success partner (`pt:role/customer-success-partner`) is named at the evidence stage of `mgmt:journey/card-chargeback`. Chargeback evidence is supplied from Sales & customer contracts (Go-to-Market 16); which role in the team supplies it stays a parked role question (Management domain map, open question 7).
+- In the journeys: the Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`) receives a handed-back chargeback; the Product Team's Customer success partner (`pt:role/customer-success-partner`) is named at the evidence stage of `mgmt:journey/card-chargeback`. Chargeback evidence is supplied from Sales & customer contracts (Go-to-Market 16) by the team's Account executive (`pt:role/account-executive`; The Board, R-38, third open register item pt3-078, 10 December 2026).
 
 ## How it is done
 
@@ -74,7 +74,6 @@ Settled by a map, a decision or a catalog entry:
 Not settled; each is an open question:
 
 - What the "set limits" are, and what makes a chargeback large enough for a role holder's approval.
-- By whom the evidence is asked of and supplied by the Product Team (parked role question; the route is settled, Open questions 2).
 - The Product Team does not supply evidence, or not in time.
 - The billing provider does not answer, or a response is late against the provider's or card scheme's deadline (no source in the RAG).
 - What is passed to the books for a reversed payment and its costs, and whether a chargeback reduces the team's revenue (`mgmt.undecided.revenue-by-team-content-not-defined`).
@@ -114,7 +113,7 @@ No outside evidence is in the RAG for this capability. Nothing here states a car
 ## Open questions
 
 1. *Settled* (Go-to-Market 17): [Lawsuit and claim intake](lawsuit-and-claim-intake.md) in Disputes & claims records a handed-back chargeback as a claim on the hand-back alone; the Disputes and claims coordinator may only send the file back for correction. The journeys still name Escalated chargeback takeover, which is Risk & Compliance's to align.
-2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the evidence comes from Sales & customer contracts' evidence-supply step (`hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`), drawn from the contract register, and the request and the evidence travel on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). Still open: which role supplies it (parked role question).
+2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the evidence comes from Sales & customer contracts' evidence-supply step (`hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`), drawn from the contract register, and the request and the evidence travel on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). *Answered* (The Board, R-38, 10 December 2026): the Account executive supplies it.
 3. The "set limits" within which routine chargebacks are handled without a person, and what makes one "large".
 4. Whether the hand-over to Disputes & claims needs a role holder's approval (the graph's mode reason says so) when the decision makes the hand-back itself the test.
 5. What is passed to the books for a won or accepted chargeback (reversed revenue, dispute costs), and whether a chargeback is taken out of the team's revenue.

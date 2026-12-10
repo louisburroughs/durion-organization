@@ -121,7 +121,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was asked of the team was only what the response needs."
     open: true
-    open_note: "The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16), on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management and Product Team context maps; second open register, pt2-034); the evidence comes back from pt:capability/customer-contract-register's hand-over-chargeback-evidence. Which role answers is a parked role question (contract open question 2)."
+    open_note: "The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16), on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management and Product Team context maps; second open register, pt2-034); the evidence comes back from pt:capability/customer-contract-register's hand-over-chargeback-evidence. The Product Team's Account executive (pt:role/account-executive) supplies the evidence (The Board, R-38, third open register, 10 December 2026)."
 
   - id: "mgmt:operation/payment-dispute-handling/issue-chargeback-response"
     purpose: "Send the response to a routine chargeback, with its evidence, through the billing provider."
