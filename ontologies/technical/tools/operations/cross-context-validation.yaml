@@ -72,8 +72,8 @@ operations:
       - "tech.not-ready.nothing-to-validate"
       - "tech.not-ready.validation-sandbox-not-ready"
       - "tech.declined.validation-in-production"
-      - "tech.undecided.validation-contexts-not-defined"
       - "tech.undecided.agent-tooling-to-validation-route"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/cross-context-validation/propose-validation-result"
     callers:
@@ -88,7 +88,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result is a true account of the trials, before it stands."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: the route the tooling takes here, the row for a run in a Product Team's own sandbox, which record shows use beyond the origin team (the number of teams is parked as policy content), and what Business Support's policy allows into a run. Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
+    open_note: "Contract open questions 1, 2 and 5: the route the tooling takes here, which record shows use beyond the origin team, and whether public data and Durion's own non-personal artifacts may enter a Technical Team sandbox (P-78 allows only synthetic data and the team's own test accounts; point to confirm). The row for a run in a Product Team's own sandbox is agreed (tech3-034). Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/cross-context-validation/approve-validation-result"
     purpose: "Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation."
@@ -116,10 +116,10 @@ operations:
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
     preconditions: [4, 5, 6]
-    guarantees: [1, 2, 4, 5, 6, 7]
+    guarantees: [1, 2, 4, 5, 6, 7, 11]
     errors:
       - "tech.not-ready.validation-result-not-prepared"
-      - "tech.undecided.validation-contexts-not-defined"
+      - "tech.not-ready.validation-contexts-too-few"
       - "tech.not-ready.agent-tooling-not-used-beyond-origin"
       - "tech.not-ready.steward-meaning-check-missing"
     permission: "tech:permission/cross-context-validation/approve-validation-result"

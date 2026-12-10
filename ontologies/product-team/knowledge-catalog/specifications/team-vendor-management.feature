@@ -5,8 +5,10 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 # Roles are candidates from the graphs. "Team vendor record" is a proposed name for what the capability keeps.
 # The approval by the Team purchasing coordinator rests on the graph's candidate mode (AI-led and human-approved).
-# Not specified because undecided: who decides a renewal, a renegotiation or an exit; what a performance review
-#          tests; where the signed copy is kept; the retention period for vendor records.
+# Who decides a renewal, a renegotiation or an exit: The Board's role answer R-37 (third open register, 10 December 2026;
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md, pt3-030).
+# Not specified because undecided: what a performance review tests; where the signed copy is kept; the retention
+#          period for vendor records.
 Feature: Team vendor management
   Managing the team's own vendors and outside service providers, including their
   performance and renewals.

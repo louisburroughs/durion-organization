@@ -163,5 +163,5 @@ operations:
 open_questions:
   - "No event is written and no operation asks Business Support for facilitation: the row is decided (Team Management 9) but not yet on the context maps, and no cross-domain contract links Responsibilities & TMLUs (Technical Team) with TMLU facilitation (contract open question 3)."
   - "No operation reads the TMLU procedures: they are not yet in a catalog; Governance will tell the team directly (Team Management 10; contract open question 4)."
-  - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only. Settled by R-53 (10 December 2026): the approval stays with the member and those affected; the recording role is the capability's accountable role in the role map; no new role."
   - "Every operation is closed to AI agents because the mode is human-only; whether an agent may prepare wording options for the team's side is not recorded (Business Support's facilitation capability is AI-assisted)."

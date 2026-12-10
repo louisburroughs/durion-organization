@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/above-limit-price-decision
   - mgmt:catalog/capability/delegated-limit-setting
   - mgmt:catalog/contract/team-purchase-payment
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-029, mgmt3-062, pt3-031, A11, P-05, P-07, P-31, R-31)
 ---
 
 # Above-limit purchase decision
@@ -54,11 +55,16 @@ Settled by The Board's answer C-15 and the agreed wording of Q-024 (second confi
 - Payables never weighs the purchase itself; it pays an above-limit purchase only when the recorded decision comes with it (`mgmt.not-ready.above-limit-purchase-not-decided`, Payables' code).
 - If the purchase also needs a contract above the signature limit, signing stays with Above-limit contract signature.
 
+Settled in the third open register (10 December 2026):
+
+- **Evidence for the limit's review** (mgmt3-062): purchase exceptions are evidence for reviewing the outside-buying limit, read as a count and a reason at the limit's review in Delegated limit setting; they never change a limit on their own.
+- **Payables** (mgmt3-029): `mgmt:capability/team-purchase-payment` `requires` this capability, only above the outside-buying limit; the decision comes with the purchase from Purchasing & outside services.
+- **The row** (pt3-031, conflict A11): the Product Team row reads "Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back", two-way, matching the Management mirror.
+- **The limit's draft value** (The Board, P-31; the percentage is `mgmt-strategy-governance`'s proposal, with no stated source): one purchase up to 10% of the team's approved yearly budget; The Board sets an upper dollar cap at the first operating budget. Business Support buying outside help or an outside training programme has no separate limit and uses this one (P-05); a Product Team's own AI model provider account also falls under it (P-07).
+
 Not settled; each is an open question:
 
-- The value of the outside-buying limit (policy content).
-- The accountable role (role question).
-- Whether the exceptions recorded here are read as evidence when the limit is reviewed, as the price exceptions are (mgmt2-058); no decision says so.
+- The upper dollar cap, and publication of the limit in the service catalog.
 
 ## Rules it depends on
 
@@ -79,7 +85,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The accountable role (Management domain map, open question 13).
-2. The value of the outside-buying limit.
-3. Whether a typed edge from the team's purchasing capability is drawn (`pt-finance`'s Proposal), and whether one from `team-purchase-payment` is (`mgmt-finance-investor-relations` lists it, draws none).
-4. Whether the recorded exceptions count as evidence for reviewing the limit.
+1. *Settled* (The Board, R-31): the CEO decides; the Corporate secretary records and returns.
+2. *Draft value set* (P-31); the upper dollar cap is still to be set.
+3. *Settled*: `pt:capability/product-purchasing` `precedes` this capability (D-06, in the Product Team graph); `team-purchase-payment` `requires` it above the limit (mgmt3-029, listed for the graph).
+4. *Settled* (mgmt3-062): yes, as a count and a reason at the limit's review. The optional edge `above-limit-purchase-decision` `precedes` `delegated-limit-setting` (condition "at the limit's review") was accepted "with or without"; it is listed for the graph as optional.

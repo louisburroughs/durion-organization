@@ -61,7 +61,7 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- How served papers pass from Governance to Disputes & claims (no context-map row).
+- When a vendor issue, or a finding that a supplier owes the corporation, becomes a claim (policy point; `mgmt.undecided.vendor-issue-to-claim-handover`, narrowed by the third open register, mgmt3-044).
 - A claim by an employee or former employee, which the journey says "leads to" Employment & separation.
 - What must be done by when after service: no law is in the RAG.
 - When a hold Disputes & claims requested is released.
@@ -88,7 +88,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. No context-map row carries a lawsuit or claim served on the corporation from Governance to Disputes & claims; the graph and `mgmt:catalog/contract/corporate-records-keeping` (Outputs) both name the hand-over. Needs agreement from `mgmt-strategy-governance`.
+1. *Decided 10 December 2026 (third open register, mgmt3-043):* the row Governance to Disputes & claims carries served legal papers received through the registered agent, passed on the day received; `mgmt.undecided.served-papers-handover-not-agreed` retires.
 2. How a claim by an employee or former employee is shared with Employment & separation, and what personal data crosses. *Decided in part 7 December 2026 (steward survey Risk & Compliance 15):* a context-map row runs from Employment & separation straight to Disputes & claims (as do rows from Customer success & accounts and Accounting & financial reporting); what passes back is not stated. Needs agreement from `mgmt-human-resources`.
 3. No context-map row carries the claim's exposure to Accounting & financial reporting for a provision (stage 4); Enterprise risk is in the same domain.
 4. When the legal hold is released (`mgmt:journey/legal-hold`, stage 4, gap). *Decided in part (steward survey, Business Support, Data Management & Security 13):* only Disputes & claims, which requested the hold, may ask to lift it, through its own capabilities.

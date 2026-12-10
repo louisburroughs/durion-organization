@@ -63,11 +63,12 @@ Settled by a recorded decision or a catalog rule:
 
 - **No other record stands in for it.** The Technical Team's register of recommendations and adoptions, and its licence clearance record, hold nothing about what a product ships (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3; `tech:catalog/contract/licence-clearance-record-keeping`, guarantee 4); Business Support's clearance record changes no Product Team record (`bss:catalog/contract/licence-clearance-recording`, guarantee 4).
 - **No licence advice is given here.** Licence advice is given in Intellectual property support, Business Support's Legal domain (`bss:catalog/contract/open-source-licence-advice`).
+- **Licence advice is optional, never a gate.** A component may ship without licence advice on record; the inventory then marks it "no licence advice on record". The licence stays a legal obligation either way (third open register, pt3-047, 10 December 2026, with `bss-legal`'s consent).
+- **Adoptions in the Technical Team's register** are recorded by the Product engineer (third open register, R-28, mgmt3-105).
 
 Not settled; each is an open question:
 
 - How a request for licence advice reaches Business Support: no context-map row (`bss:catalog/contract/open-source-licence-advice`, open question 1).
-- Whether the team must have licence advice before it ships a component (the journey's trigger says "use or ship"; no rule says advice is required).
 - Which tooling the Technical Team supplies and on which row.
 
 ## Rules it depends on

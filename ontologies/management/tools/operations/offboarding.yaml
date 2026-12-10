@@ -306,11 +306,15 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned; no event id is named on that side yet."
+        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned, once the device counts as not returned (10 business days after the last working day, with a return kit sent and two reminders unanswered; P-45). The event id and cross-domain contract are mgmt-shared-operations' to write (mgmt3-018)."
     outputs:
       - fact: "The decision on what follows with the person"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
+      - fact: "The device id and its asset status (written off, recovered or still pending)"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        note: "One event carrying only the device id and its status: no reason, no deduction, no fact about the person (third open register, mgmt3-042 option B; the C-20 row becomes two-way). Proposed event id mgmt:event/offboarding/device-not-returned-decided; no events entry until the cross-domain contract for the two-way row exists."
     preconditions: []
     guarantees: [14]
     errors: []

@@ -52,11 +52,6 @@ operations:
         personal_data: false
         required: open
         note: "Whether they are checked apart from the view is not recorded."
-      - fact: "The effect of service credits and refunds on the amount"
-        from: "bss:subdomain/pricing-budgeting-expense-advisory"
-        personal_data: false
-        required: open
-        note: "No rule says how they enter the amount (contract open question 8)."
       - fact: "The closed period the calculation covers"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -75,7 +70,7 @@ operations:
         to: "bss:role/profit-participation-calculator"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5, 6, 8]
+    guarantees: [1, 3, 4, 5, 6, 8, 10]
     errors:
       - "mgmt.not-ready.profit-participation-rules-not-in-force"
       - "mgmt.undecided.profit-definitions-not-set"

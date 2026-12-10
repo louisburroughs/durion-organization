@@ -12,7 +12,8 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-01, P-20)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Written for bss:journey/new-product-economics, stage 5, which leaves that journey by the decision of
 # 7 December 2026 (Financial Advisory 10). Roles named here are candidates from the knowledge graph.

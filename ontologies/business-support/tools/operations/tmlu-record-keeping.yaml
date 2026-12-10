@@ -45,12 +45,12 @@ operations:
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
-        note: "A TMLU is agreed by consensus before it is recorded (steward survey, Team Management 5)."
+        note: "A TMLU is agreed by consensus before it is recorded (steward survey, Team Management 5). Where the team could not agree it and escalated it, the Management Team's decision binds the team (The Board, E-0 to E-2, 10 December 2026); whether that decision can stand in for the member's agreement is a point to confirm (TMLU negotiation contract, open question 10)."
       - fact: "The procedures a TMLU record follows"
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "The TMLU procedures are not in a catalog (contract open question 4). They reach Responsibilities & TMLUs on the contract Governance adds for its 'TMLU procedures, out to the team' row, read at tmlu-negotiation/record-negotiation-opened (open register 2 confirm-apply, Q-051 B)."
+        note: "The TMLU procedures' content is not in a catalog (contract open question 4). They reach Responsibilities & TMLUs on mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures, consumed at tmlu-negotiation/record-negotiation-opened (open register 2 confirm-apply, Q-051 B; third open register, bss3-012)."
     outputs:
       - fact: "The content of the member's TMLU, as the member's current TMLU"
         to: "bss:subdomain/responsibilities-tmlus"

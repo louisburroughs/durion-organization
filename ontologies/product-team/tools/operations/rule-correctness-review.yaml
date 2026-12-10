@@ -42,7 +42,7 @@ operations:
         from: "pt:role/catalog-steward"
         personal_data: true
         required: always
-        note: "A support question or incident report may hold a customer's details; flagged until decided (contract open question 5). No row carries it in from Customer support or Product engineering (open question 4)."
+        note: "A support question or incident report may hold a customer's details; de-identified before review, or used under a privacy impact check with restricted access (decided 10 December 2026, P-67; contract guarantee 11). Still flagged, since it may hold personal data at source. No row carries it in from Customer support or Product engineering (open question 4)."
     outputs:
       - fact: "The rule under review"
         to: "pt:role/catalog-steward"

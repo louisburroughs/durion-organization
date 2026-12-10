@@ -29,9 +29,9 @@ Promises a Product Team that what its earlier improvements achieved reaches the 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The released improvement | Which roadmap improvement has reached customers, and when | DevOps (graph: "notice of when the release was deployed"). Open: no context-map row carries it (open question 3) | no | always |
-| The intended result | The measurable result the roadmap item stated when it was handed on | Product roadmap & improvement (Roadmap item handoff, which states it for every item; Product Evolution 18). Its exact form is not recorded (open question 1) | no | always |
+| The intended result | The measurable result the roadmap item stated when it was handed on: one named measure and its source, its baseline at hand-off, the target, and when it is checked; no personal data (Product Evolution 18; third open register P-55, pt3-060) | Product roadmap & improvement (Roadmap item handoff, which states it for every item) | no | always |
 | Usage insights after release | Analysis of how the product is used and of its results since the release | Business analytics; Business analyst (row "usage insights"; [cross-domain contract](business-analytics-to-product-roadmap-improvement-usage-insights.md)) | Open (that contract, open question 3) | Open (open question 2) |
-| Customer feedback on the change | What customers said about the released change | Customer feedback & discovery; Customer insight steward (row "feedback & needs"; open question 4) | Open | Open (open question 2) |
+| Customer feedback on the change | What customers said about the released change, only as stated needs; the body of feedback is not read here and no person is named (open register 2, Q-140; third open register pt3-024: the Business analyst no longer reads `list-feedback`) | Customer feedback & discovery; Customer insight steward (row "feedback & needs"; open question 4) | no | Open (open question 2) |
 | The acceptance or the decline | That the Roadmap steward accepts or declines the drafted conclusion | Roadmap steward | no | always, before a conclusion takes effect |
 
 ## Outputs
@@ -44,7 +44,7 @@ Promises a Product Team that what its earlier improvements achieved reaches the 
 ## Preconditions
 
 1. The improvement has been released to customers (scenario "An improvement not yet released is not reviewed"; trigger of `pt:journey/improvement-outcome-review`). How the release is known here is Open (open question 3).
-2. The measurable intended result the roadmap item stated when it was handed on is available (scenario "An accepted conclusion is recorded and fed back into the roadmap", second Given; Product Evolution 18). Its exact form is Open (open question 1).
+2. The measurable intended result the roadmap item stated when it was handed on is available (scenario "An accepted conclusion is recorded and fed back into the roadmap", second Given; Product Evolution 18), in the five parts of P-55 (third open register, pt3-060).
 3. To accept or decline: a drafted outcome conclusion exists (scenarios "A drafted conclusion is not the judgement until it is accepted" and "A declined conclusion does not stand").
 4. The review is of a product improvement; a kaizen walk is not reviewed here (scenario "A kaizen walk is not reviewed here"; Product Evolution 18).
 

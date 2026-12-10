@@ -344,10 +344,19 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). The row is drawn by context-map-cartographer; no cross-domain contract realizes it yet, so no event is emitted."
+    open_note: "Added by the second confirmation cycle (The Board, C-19, 10 December 2026; vendor-issue-to-claim-handover no longer raised here). Realized by mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018). When a vendor issue becomes a claim stays open (mgmt3-044; held by lawsuit-and-claim-intake)."
+
+events:
+  - id: "mgmt:event/corporate-vendor-management/contract-facts-handed-over"
+    direction: emits
+    fact: "Contract facts for a vendor claim"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/disputes-claims"
+    operation: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries the contract facts to Disputes & claims (the row is decided, C-19), experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
+  - "The contract facts for a vendor claim go to Disputes & claims under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record, for mgmt-risk-compliance to add. No event carries experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
   - "Exchanges with a vendor cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so the conversation with a vendor is recorded, not operated."
   - "Escalation and exit (The Board, C-18, 10 December 2026): record-vendor-escalation, propose-vendor-exit and record-vendor-exit. A single-subdomain vendor's exit is decided by the subdomain with the need with the Corporate buyer; a vendor used more widely, by Management Team consensus; no new gate on Product Teams. The data return keeps vendor-exit-data-return."
   - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026)."
