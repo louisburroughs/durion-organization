@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/specification/common-vacancy-definition
   - mgmt:catalog/contract/common-vacancy-definition
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Vacancy definition

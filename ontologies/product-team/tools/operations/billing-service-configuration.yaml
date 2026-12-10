@@ -107,7 +107,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the agreed plans and prices are handed over for configuration."
     open: true
-    open_note: "Settled: Revenue collection & billing operations configures without re-checking the price (steward survey, Go-to-Market 5). Still open: no context-map row or cross-domain contract carries the hand-over (contract open question 1), so no event is defined."
+    open_note: "Settled: Revenue collection & billing operations configures without re-checking the price (steward survey, Go-to-Market 5); the row Pricing & subscriptions to Revenue collection & billing operations carries the hand-over and, widened to two-way, the acceptance back (open register 2 pt2-030). Still open: no cross-domain contract carries the hand-over (contract open question 1), so no event is defined."
 
   - id: "pt:operation/billing-service-configuration/decline-billing-setup"
     purpose: "Decline a proposed hand-over that does not state what the team agreed."
@@ -145,6 +145,38 @@ operations:
     open: false
     open_note: ""
 
+  - id: "pt:operation/billing-service-configuration/record-handover-acceptance"
+    mode: deterministic
+    purpose: "Record Revenue collection & billing operations' acceptance of a hand-over (configured), or its return with reasons, against the hand-over it answers, for Sales readiness confirmation to read."
+    kind: command
+    when_to_use: >-
+      Use it when Revenue collection & billing operations sends back, on the row widened to two-way, that it has configured a hand-over or returns it with reasons (open register 2 pt2-030).
+    when_not_to_use: >-
+      It re-checks no price and judges nothing: the acceptance is that the prices and plans are configured (Go-to-Market 5).
+      A hand-over returned with reasons is never recorded as accepted. It confirms no sales readiness.
+    inputs:
+      - fact: "The acceptance of the hand-over"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "Configured, or returned with reasons; on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030). No event or cross-domain contract is written for it yet."
+    outputs:
+      - fact: "The acceptance of the hand-over, held"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "pt.not-found.billing-setup-not-found"
+    permission: "pt:permission/billing-service-configuration/record-handover-acceptance"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Decided (open register 2 pt2-030, part 1): the acceptance comes back on the row widened to two-way and is read by Sales readiness confirmation. Still open: the cross-domain contract and an event for the row; the row itself is redrawn by the cartographer."
+
   - id: "pt:operation/billing-service-configuration/read-billing-setup"
     purpose: "Read the agreed plans and prices as handed over, or a proposed hand-over marked as a proposal."
     kind: query
@@ -179,6 +211,6 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is defined: no context-map row or cross-domain contract carries the hand-over to Revenue collection & billing operations."
+  - "No event is defined: the context-map row exists and is widened to two-way (open register 2 pt2-030), but no cross-domain contract carries the hand-over or the acceptance."
   - "The secondary mode (deterministic) would fit a hand-over copied unchanged from agreed plans and prices; no rule says when a hand-over needs no approval, so every hand-over is approved."
   - "No operation follows up a configuration found wrong after customers were billed: what follows is open."

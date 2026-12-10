@@ -12,6 +12,10 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/capability/consensus-decision-making
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 ---
 
 # Consensus decision-making

@@ -71,8 +71,6 @@ Settled by a domain map, a context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- The knowledge formats of the registry and of the data catalog (Open questions 2).
-- Whether the Data steward also approves, or only receives, a listed difference (Open questions 3).
 - What is aligned for an asset with no registered model (Open questions 4).
 
 ## Rules it depends on
