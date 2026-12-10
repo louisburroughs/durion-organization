@@ -131,7 +131,8 @@ operations:
       once Innovation generalization has reported the outcome of an innovation a Product Team shared
       (open register, tech-079 and pt-075). It is the one sender of the reply and the credit.
     when_not_to_use: >-
-      Do not use it before an outcome has been reported, or for the findings of an experiment. It asks the
+      Do not use it before an outcome has been reported, or for the findings of an experiment
+      (hand-over-experiment-findings). It asks the
       origin team for no approval, changes nothing in its product and offers nothing to other teams.
     inputs:
       - fact: "The received innovation"

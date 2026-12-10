@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
 ---
 
 # Vendor data recovery: capability contract
@@ -71,7 +72,7 @@ None in the catalog.
 
 ## Related capabilities
 
-Not in a graph: the capability has no `uses` edge from a journey stage yet (capability entry, open question 1). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation), `pt:capability/team-vendor-exit-planning`.
+Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:capability/contract-ending-and-transfer-support` and in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is not yet in the graph). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation), `pt:capability/team-vendor-exit-planning`.
 
 ## Links
 
@@ -81,6 +82,6 @@ Not in a graph: the capability has no `uses` edge from a journey stage yet (capa
 
 ## Open questions
 
-1. **Stage 4 of `pt:journey/team-vendor-exit`** does not use this capability in the graph.
+1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, in place of `pt:capability/customer-environment-and-data-migration`; the graph edge is for the steward.
 2. **Accountable role and approver role** (open register, pt-047): parked.
 3. **Personal data** in the recovered data: flags not reviewed by Data Management & Security.

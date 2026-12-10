@@ -20,6 +20,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Board answer 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
 ---
 
 # Conduct and conflict-of-interest application: capability contract
@@ -106,7 +110,7 @@ Not reported as an edge: in `tech:journey/team-consensus-decision` the declarati
 
 ## Open questions
 
-1. The content of the code of conduct and of the conflict-of-interest rule: what counts as an interest, whether every interest must be declared, when standing aside is required and who says so. Until it is recorded, guarantee 3 holds only "where the rule requires it" and the third error row stops the decision.
+1. The content of the code of conduct and of the conflict-of-interest rule: what counts as an interest, and whether a member who has stood aside may still inform the discussion. Until it is recorded, every team uses the one shape (guarantee 8; Board answer 9): the member declares the interest and stands aside, and a disputed stake goes to Governance's intake.
 2. No cross-domain contract carries the code and the rule from Governance to the team's Consensus decisions & escalation, although both context maps have the row. It is the Management Team's to write.
 3. No context-map row carries a conduct complaint from Consensus decisions & escalation to Employment & separation; who decides that a concern has become a complaint, and what is passed on, are not recorded.
 4. Where declarations and standings-aside are held, who may see them and for how long. *Proposed:* in the team's own records in Consensus decisions & escalation. In hiring they may bear on a candidate, whose applicant record sits in Business Support.

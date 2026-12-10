@@ -165,8 +165,8 @@ operations:
       approver_role: "tech:role/semantic-registry-curator"
       moment: before_effect
       what_is_approved: "That the registry entry is aligned as proposed."
-    open: true
-    open_note: "Whether the Data steward must also agree when the change touches the data catalog is open (contract open question 3)."
+    open: false
+    open_note: "Settled (bss-078; open-register-2 tech2-052): the Data steward approves only catalog-side changes that settle a disagreement between two records, or change an asset's owner, classification or meaning; an alignment of the registry entry is the curator's alone and touches no catalog entry."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/decline-registry-alignment"
     purpose: "Decline a proposed alignment, so that the registry entry is unchanged and the difference stays listed."

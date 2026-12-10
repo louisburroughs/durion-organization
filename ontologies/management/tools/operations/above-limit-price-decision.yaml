@@ -108,7 +108,7 @@ operations:
         required: always
     outputs:
       - fact: "The answer to the request"
-        to: "open"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [1]
     guarantees: [3]
@@ -131,5 +131,5 @@ operations:
 events: []
 
 open_questions:
-  - "No cross-domain contract carries the team's request to Governance; the Product Team's row exists in the context map but no contract is written."
+  - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (Pricing & subscriptions to the Management Team; Product Teams to Governance; open register 2, pt2-028) but no contract is written."
   - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."

@@ -68,13 +68,14 @@ operations:
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
     kind: command
     when_to_use: >-
-      Use it when the team's members have themselves judged that consensus has failed; for one of the
-      team's own hiring decisions, only once consensus facilitation has been tried and consensus is still
-      not reached.
+      Use it when direct discussion and consensus facilitation have been tried on the matter, whatever it
+      is, and consensus is still not reached; any member may escalate once facilitation has failed
+      (Management Strategy & Governance 7; open register 2, pt2-039).
     when_not_to_use: >-
       Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
-      team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation,
-      or for an issue that cannot wait for consensus (use the emergency referral).
+      team: the issue stays undecided. Do not use it before direct discussion and consensus facilitation,
+      for a reserved matter (it is referred, not escalated), or for an issue that cannot wait for
+      consensus (use the emergency referral).
     inputs:
       - fact: "A matter the team must decide collectively and has not decided"
         from: "bss:subdomain/consensus-decisions-escalation"
@@ -85,7 +86,7 @@ operations:
         from: "bss:role/bss-consensus-steward"
         personal_data: false
         required: always
-        note: "The judgement is the members'; the graph has no role for a team member as such. How it is reached is open (contract open question 9)."
+        note: "The judgement is the members'; any member may escalate once facilitation has failed (Strategy & Governance 7). The graph has no role for a team member as such."
       - fact: "Which steps the team has taken to resolve the issue (never the content of coaching)"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true

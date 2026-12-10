@@ -62,6 +62,7 @@ Promises the members of a Product Team that what the team decision record shows 
 7. For a bonus decision the record holds only the bonus structure and the split, never a member's allocation; per-member allocations are kept in Profit participation allocation's own record, which sends them to Payroll & benefits (scenario "The record holds the bonus structure and the split, never a member's allocation"; steward survey, Finance 4).
 8. The team's consensus on a launch (go or no-go) and on a product brand is held here, and Marketing can read it; a product brand stands as the team's once that consensus is recorded (scenario "A launch or product brand decision is readable by Marketing"; steward survey, Go-to-Market 10 and 12).
 9. The record is the business-decision record an architecture decision record links to: each entry's stable id is in a form a check can resolve (steward survey, Go-to-Market 20). No scenario.
+10. The team's acceptance or refusal of a Technical Team pilot invitation is held here, reached by the team's consensus in `pt:capability/consensus-decision-making`, with no gate and no obligation; `tech:capability/research-method-piloting` reads the accept or decline from this record (open register, tech-055; open register 2, tech2-048). No scenario.
 
 It promises nothing about whether the recorded decision fits the corporate rules for bonuses, which this capability does not check (capability entry, Rules it depends on).
 
