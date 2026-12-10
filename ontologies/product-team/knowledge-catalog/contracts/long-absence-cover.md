@@ -35,7 +35,7 @@ Promises a Product Team that, when a member is away for a long period, each of t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| That a member is on long absence | That a member is, or is expected to be, on long absence; the fact only, never the reason | Payroll & benefits, Management Team, at the start of the absence (Management steward survey, Human Resources 16). No context-map row carries it yet (open question 1) | yes; the leave record stays in Payroll & benefits | always |
+| That a member is on long absence | That a member is, or is expected to be, on long absence; the fact only, never the reason | Payroll & benefits, Management Team, at the start of the absence (Management steward survey, Human Resources 16); the Product Team context map carries it ("Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team") | yes; the leave record stays in Payroll & benefits | always |
 | The absent member's responsibilities | Which responsibilities the absent member holds | Responsibilities & TMLUs (the team's own allocation; [`responsibility-allocation`](responsibility-allocation.md), output "Who does what") | yes; the team's own record | always |
 | The members present and what each already holds | Who is in the team and what each already holds | Responsibilities & TMLUs | yes; the team's own record | always |
 | The covering colleague's agreement | Agreement given or not given | The member concerned (no role in the graph stands for a member) | yes; the team's own record | always, before a cover arrangement is recorded |
