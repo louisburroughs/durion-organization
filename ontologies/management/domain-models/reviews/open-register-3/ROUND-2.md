@@ -480,8 +480,8 @@ The 13 T items with status **differing** (options in the T table): bss3-022, mgm
 | Kind | Items in round 1 | Answered | Notes |
 | --- | --- | --- | --- |
 | T | 122 | 121 | tech3-041 has no answer |
-| P | 76 | 76 | 23 items have two or more proposing agents; 29 items carry an agent-written "needs evidence" flag |
-| R | 56 | 56 | 1 item carries a "needs evidence" flag; 7 items have two or more proposing agents (see the R table) |
+| P | 76 | 76 | 17 items have two or more proposing agents; 29 items carry an agent-written "needs evidence" flag |
+| R | 56 | 56 | 1 item carries a "needs evidence" flag; 6 items have two or more proposing agents |
 | E | 23 | 0 | awaiting `round-1/research-evidence.md` |
 | **All four kinds** | **277** | **253** | S (35) and W (45) were not part of round 1 |
 
