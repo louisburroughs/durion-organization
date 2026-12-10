@@ -24,3 +24,7 @@ owner: Management Team
 | R-06 | bss3-074 | Who is accountable for service level performance reporting | Service demand analyst; catalog owner and request coordinator contribute (recommended) |
 | R-07 | bss3-075 | Legal role at stage 6 of the lawsuit-defence journey | Regulatory advisor; Contract counsel contributes only where the claim concerns a contract (recommended) |
 | R-08 | bss3-076 | Who holds the out-of-hours security on-call rotation | Security incident responder, in turn; Access administrator contributes (recommended) |
+| R-09 | bss3-077 | Who marks a provisional service level agreed; who reads each team's usage report | Service catalog owner marks; each team's budget steward reads its own team's report (recommended) |
+| R-10 | bss3-078 | Who may read a product's P&L view outside Financial Advisory | The owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product (recommended) |
+| R-11 | bss3-079 | Who signs off a vendor security check | Security risk architect; Privacy officer contributes where personal data is involved (recommended) |
+| R-12 | bss3-080 | How the Business Support TMLU record keeper and consensus steward are held | Each chosen by the team's consensus, rotating at the quarterly TMLU review (recommended) |
