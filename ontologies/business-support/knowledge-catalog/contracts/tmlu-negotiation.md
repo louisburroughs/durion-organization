@@ -29,7 +29,6 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
-  - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 20)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
@@ -81,7 +80,7 @@ Promises a Business Support Team member and the rest of the team that the member
 9. Facilitation of the team's own negotiation, when asked, is by a Coaching & Advice member not party to the negotiation ("The team's own negotiation may be facilitated by a member not party to it"; steward survey, Team Management 16).
 10. A renegotiated TMLU, after a held review, is passed on for recording in Responsibilities & TMLUs only once the member and the team have agreed it by consensus ("A renegotiation needs the consensus of the member and the team"; open register, bss-118).
 11. A renegotiation the member and the team cannot agree leaves the current TMLU standing and follows the Team Management 6 route: mediation by a Coaching & Advice member who steps outside the debate, then Governance for a new perspective, then back to the team, which must agree it itself before it is recorded ("A renegotiation that cannot be agreed follows the Team Management 6 route"; open register, bss-118).
-12. A new hire's first TMLU that the member and the team cannot agree is not recorded and follows the same route: mediation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team, which must agree it itself before it is recorded (steward survey, Team Management 6 and Conflict 20; open register, bss-118; context map, Business Support internal row "Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate" and the Management Team row "A first TMLU still not agreed after mediation, to Governance; the outcome returns to the team", neither limited to a transfer). No scenario yet.
+12. A new hire's first TMLU that the member and the team cannot agree is not recorded and follows the same route: mediation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team, which must agree it itself before it is recorded (steward survey, Team Management 6; open register, bss-118; context map, Business Support internal row "Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate" and the Management Team row "A first TMLU still not agreed after mediation, to Governance; the outcome returns to the team", neither limited to a transfer). No scenario yet.
 
 ## Error behaviour
 
@@ -111,7 +110,7 @@ No policy or invariant in the Business Support catalog states the record-keeping
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`: precondition 1 for a member who arrives by transfer.
 - The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. Would show as how a negotiation is run and accepted; Open until they are.
 
-Guarantee 4 rests on the graph's mode and mode reason, which are candidates. Guarantees 6 to 9 and preconditions 3 and 4 rest on the steward survey, Team Management 5, 6, 7 and 16; guarantee 12 on Team Management 6, Conflict 20 and bss-118; no catalog entry states them. `bss.undecided.own-tmlu-negotiation-not-concluded` is no longer used here and is retired (open register 2, confirmation point 16); `bss.undecided.first-responsibilities-of-transferred-member` is settled by Team Management 5 (precondition 3) and retired with it.
+Guarantee 4 rests on the graph's mode and mode reason, which are candidates. Guarantees 6 to 9 and preconditions 3 and 4 rest on the steward survey, Team Management 5, 6, 7 and 16; guarantee 12 on Team Management 6 and bss-118 and the two context-map rows it names (Conflict 20 applies to the other teams, Board answer 8); no catalog entry states them. `bss.undecided.own-tmlu-negotiation-not-concluded` is no longer used here and is retired (open register 2, confirmation point 16); `bss.undecided.first-responsibilities-of-transferred-member` is settled by Team Management 5 (precondition 3) and retired with it.
 
 ## Related capabilities
 

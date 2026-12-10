@@ -296,7 +296,23 @@ operations:
     open: false
     open_note: "Added 9 December 2026 (open register pt-102; Knowledge Engineering 9)."
 
+events:
+  - id: "tech:event/ontology-coverage-measurement/coverage-tooling-offered"
+    direction: consumes
+    fact: "That a validated version of the coverage tooling is offered"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"
+    counterpart: "tech:subdomain/ontology-quality-validation-tooling"
+    operation: "pt:operation/bundle-indexing-and-competency-testing/check-bundle"
+  - id: "tech:event/ontology-freshness-measurement/freshness-tooling-offered"
+    direction: consumes
+    fact: "That a validated version of the freshness tooling is offered"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"
+    counterpart: "tech:subdomain/ontology-quality-validation-tooling"
+    operation: "pt:operation/bundle-indexing-and-competency-testing/check-bundle"
+
 open_questions:
   - "Decided 7 December 2026 (Product Ontology 10 and 11): a failed check or an unanswered competency question is a finding gathered into the pre-release report, blocking only under an approved standard or an adopted check; a first build must pass its competency tests."
-  - "No event is declared: findings and results stay inside the Product Ontology domain, and no cross-domain contract exists on which this capability emits."
+  - "No event is emitted: findings and results stay inside the Product Ontology domain, and no cross-domain contract exists on which this capability emits. The coverage and freshness tooling releases are consumed by check-bundle (added 10 December 2026 under point 23 of The Board's confirmations); the team takes a version by its own choice."
   - "Decided 7 December 2026 (Knowledge Engineering 9): results and method experience go to the Technical Team's practice assessment only when the team chooses to share them (contract guarantee 9). The operation hand-over-quality-results shares them (added 9 December 2026, open register pt-102); permissions are to be reassembled."

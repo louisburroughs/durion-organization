@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Corporate restructuring and transactions: capability contract

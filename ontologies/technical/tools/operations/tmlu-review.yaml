@@ -38,7 +38,7 @@ operations:
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "Held in the team's own TMLU records. What an AI agent may read is not decided (contract open question 8)."
+        note: "Held in the team's own TMLU records and read only by the member, the affected colleagues and whoever holds the record (Talent Development other 12); an AI agent assisting gets no content of the TMLU (contract open question 8, closed)."
       - fact: "Which responsibilities the member has agreed to take"
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true

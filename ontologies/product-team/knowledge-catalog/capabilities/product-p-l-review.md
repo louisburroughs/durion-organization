@@ -64,7 +64,7 @@ From the journeys that use the capability (candidates):
 
 - The team has a reading of its product P&L for the closed period: what the period's results are and what drove them, as the team understands them, held in Team budget & P&L. The Team finance steward can review the reading after it is made (candidate mode).
 - In `pt:journey/product-p-l-review`, the reading goes to the team's agreement of follow-up actions (stage 4), which is a consensus decision of the team, not part of this capability.
-- In this journey, the product results are assembled next (stage 2, Product results reporting, in Product roadmap & improvement). No context-map row carries the reading there; the Product results reporting contract records the same gap (`pt:catalog/contract/product-results-reporting`, open question 3). See open question 3.
+- In this journey, the product results are assembled next (stage 2, Product results reporting, in Product roadmap & improvement). The reading reaches it as the agreed message "The team's P&L" from Team budget & P&L, its one landing point (Product Evolution 19). See open question 3.
 
 ## Exceptions
 

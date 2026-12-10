@@ -65,18 +65,18 @@ An **agreed message**: rated security risk is passed to Enterprise risk. It is n
 | --- | --- | --- |
 | Enterprise risk relies on a rating that is not approved | `bss.not-ready.security-risk-assessment-not-approved` | Waits for the approval |
 | A risk is to be passed and no rating scale is defined | `bss.undecided.security-risk-rating-scale` | Raises the open question |
-| It is asked who accepts a security risk left untreated | `bss.undecided.security-risk-treatment-and-acceptance` | Raises the open question |
+| A risk left untreated is to be accepted and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-risk-treatment-and-acceptance`, settled by Data Management & Security 11) | Raises the open question; nothing is accepted against an assumed appetite |
 
 ## Links
 
 - Capability contracts on each side: [`security-risk-assessment.md`](security-risk-assessment.md). Enterprise risk side: the Management catalog's contracts for the enterprise risk register and risk assessment and treatment, where written.
 - Specifications: [`../specifications/security-risk-assessment.feature`](../specifications/security-risk-assessment.feature)
 - Rules: none in a catalog.
-- Decisions: none recorded on this link. Business Support domain map, Decisions from review, "Insurance: part of the Management Team's enterprise risk".
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 11 (who accepts a security risk). Business Support domain map, Decisions from review, "Insurance: part of the Management Team's enterprise risk".
 
 ## Open questions
 
 1. The rating scale is not defined, and no row carries the Management Team's enterprise risk method to Security policy & risk (gap in `bss:journey/security-risk-assessment-cycle`, stage 3). Needs agreement from `mgmt-risk-compliance`.
-2. Who accepts a security risk left untreated is not decided (gap in the same journey, stage 5).
+2. Decided (Data Management & Security 11; confirmed 10 December 2026 under The Board's point 16): the owning team accepts a security risk left untreated only within the risk appetite, in writing and time-limited, recorded in Security policy & risk; nobody accepts above appetite. `bss.undecided.security-risk-treatment-and-acceptance` is retired; until the appetite is set, `mgmt.undecided.risk-appetite-not-set` is raised. Needs agreement from `mgmt-risk-compliance` for the use of its code.
 3. Whether every rated security risk crosses, or only those above some level (capability entry, open question 7).
 4. The two context maps name different ends of the link (a team on one side, a subdomain on the other); whether each should name both subdomains is for the maps' owners.

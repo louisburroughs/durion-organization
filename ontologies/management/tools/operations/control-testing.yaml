@@ -217,6 +217,6 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is defined: control status passes inside the Risk & Compliance domain, and the findings to Governance have no context-map row (contract open question 3)."
+  - "No event is defined: control status passes inside the Risk & Compliance domain, and the findings reach Governance over the row Compliance to Governance, for which no cross-domain contract is written yet (contract open question 3)."
   - "No operation asks the operating domain for evidence: no link carries it and who operates a control is not decided (contract open question 2)."
   - "The personal-data flag on evidence needs review by Data Management & Security (Business Support)."

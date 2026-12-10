@@ -43,7 +43,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 | The tooling for the change | The pipeline tooling with which each team makes the change and shows it is done | CI/CD practices & pipeline tooling, Technical Team (context map, "The tooling for a mandatory change ...") | no | after declaration (journey stage 3) |
 | A team's progress | How far a Product Team has come toward making and showing the change by the fixed date | Project management, each Product Team (context map, "progress back"; cross-domain contract) | no | after the change is published |
 | Evidence the change is made | Either the check result of the Technical Team's tooling, which a team may use or not, or the team's own declaration with its own proof (Delivery Practices & Tooling 6, Technical) | The Product Team; the check result from CI/CD practices & pipeline tooling where the team used it | no | when a team shows the change done |
-| The Technical Team cannot be ready in time | That the method or tooling the change counts on cannot be met by the date (Team Management 14, Technical) | The Technical Team, at once. Open: no context-map row carries it yet | no | when it happens |
+| The Technical Team cannot be ready in time | That the method or tooling the change counts on cannot be met by the date (Team Management 14, Technical) | The Technical Team, at once, on the context-map row "Notice that a method or tooling for a mandatory change cannot be ready by the fixed date". No operation records it yet (confirm-apply, point 21 proposal) | no | when it happens |
 
 ## Outputs
 
@@ -52,7 +52,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 | The declared mandatory change and its fixed date | That a change is mandatory for every Product Team, what it is and by when | Project management, each Product Team (cross-domain contract) | no |
 | The progress of every team to the fixed date | Each team's progress, and whether it has shown the change done | Shared services agreement owner | no |
 | The late teams | Which teams have not shown the change done by the fixed date | Open: no context-map row carries them to Standards or Enterprise risk (entry, open question 2) | no |
-| The start of the Technical Team's method | That a declared change needs the method for it | Technology portability & migration methods (Technical Team; Shared Operations 4, needs agreement from `tech-experimentation-innovation`). Open: no context-map row from Shared services management to the Technical Team (entry, open question 5) | no |
+| The start of the Technical Team's method | That a declared change needs the method for it | Technology portability & migration methods (Technical Team; Shared Operations 4), on the context-map row "A declared mandatory change out, which starts the method" | no |
 
 ## Preconditions
 
@@ -124,7 +124,7 @@ Edges to other capabilities of `mgmt:journey/supplier-exit` only.
 1. Decided (Shared Operations 4): the Management Team by consensus, on a recorded decision. Which role records the declaration is a role question (entry, open question 1).
 2. What follows when a team will miss the fixed date of a change forced by a vendor's exit (for a standard, Shared Operations 3 settles it), and by which link the late teams reach Standards or Enterprise risk (entry, open question 2).
 3. Whether the change binds every Product Team or every team (entry, open question 3).
-4. How the method and the tooling reach the Product Teams, and the change reaches the Technical Team (entry, open questions 4 and 5).
+4. How the method and the tooling reach the Product Teams (entry, open question 4). The change reaches the Technical Team on the context-map row "A declared mandatory change out, which starts the method" (entry, open question 5, answered by the row).
 5. What a team's progress consists of (entry, open question 8). What shows the change done is decided (Delivery Practices & Tooling 6, guarantee 9).
 7. What "gives way" can mean when the Technical Team cannot be ready in time (the date, the scope, or the method), and which role decides it, are not recorded (guarantee 10); the context-map row the decision implies (Technical Team to Shared services management) is not yet in either map.
 6. Decided (Shared Operations 4 and 5): in a vendor's exit, the exit is decided by Management Team consensus before the change is declared.

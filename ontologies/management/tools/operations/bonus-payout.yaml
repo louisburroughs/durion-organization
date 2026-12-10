@@ -152,8 +152,17 @@ operations:
     open: true
     open_note: "Who receives the fact that the bonuses have been paid is open (contract open question 5): the context-map row runs one way, into the Management Team. The Product Team's role is listed as a caller because the journey's stage 4 names it; to confirm."
 
+events:
+  - id: "pt:event/bonus-structure-design/bonus-allocations-agreed"
+    direction: consumes
+    fact: "The bonus allocations, a correction, or nothing allocated: the bonus each member is to be paid, with the team and the period they are for"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations"
+    counterpart: "pt:subdomain/profit-participation-allocation"
+    operation: "mgmt:operation/bonus-payout/record-bonus-allocations"
+
 open_questions:
-  - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) has no cross-domain contract, and the Product Team owns what is exposed; no event is defined here, and the allocations are named as an input fact."
+  - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) is carried by the Product Team's cross-domain contract pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations; record-bonus-allocations consumes its event under the Product Team's own id (second open register, Confirmation 23, 10 December 2026). The other teams' allocations have no row or contract yet."
   - "What is checked before paying, and what follows a failed check, are settled (steward survey Human Resources 13; Product Team Finance 3); no error code yet covers an unrecorded decision, a Management Team allocation without board-approved rules, or a failing item."
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
   - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13), but no context-map row carries them yet, so only the Product Team's source is named."

@@ -82,12 +82,9 @@ Codes with the prefix `pt` are new with this contract unless marked (exists); th
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not sought consensus on the issue | `pt.not-ready.consensus-not-sought` | Nothing is escalated | Take the matter to the team's consensus decision (Consensus decision-making) |
-| The team's members have not decided to escalate (a draft exists, or one role alone proposes it) | `pt.not-ready.escalation-not-decided-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the question to the team's members |
-| A hiring decision is to be escalated and Business Support's consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` | The hiring decision is not escalated and stays undecided | Ask Business Support for consensus facilitation first (Facilitation, coaching and advice requests) |
+| No member has decided to escalate (only a draft exists, prepared by an AI agent or a role) | `pt.not-ready.escalation-not-decided-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the draft to the team's members; any member may decide to escalate once facilitation has failed (Strategy & Governance 7) |
+| A matter is to be escalated and Business Support's consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` | The matter is not escalated and stays undecided | Ask Business Support for consensus facilitation first (Facilitation and mediation requests; Strategy & Governance 7, and for a hiring decision the decision of 5 December 2026) |
 | An unfulfilled commitment is to be escalated and no TMLU review or direct renegotiation has been held | `pt.not-ready.tmlu-review-not-held` (exists) | Nothing is escalated (guarantee 8) | Hold a TMLU review or renegotiate the commitment directly first (steward survey, Management 10) |
-| Whether a failed consensus has become a persistent deadlock is asked | `pt.undecided.persistent-deadlock-criteria` (exists) | The issue stays undecided | Stop and raise the open question (open question 1) |
-| An issue that is not a hiring decision is to be escalated, and no rule says which steps must come first or how it is put to Governance | `pt.undecided.escalation-procedure-not-defined` | Open; the issue stays undecided | Stop and raise the open question (open questions 1 and 3) |
-| It matters how the members decide to escalate, or one member escalates alone | `pt.undecided.who-decides-to-escalate` | Open: no rule says | Stop and raise the open question (open question 4) |
 | It matters what the escalation may hold about named members or candidates | `pt.undecided.escalation-content` | Open: only what the issue is and which steps were taken is passed on | Stop and raise the open question (open question 5) |
 | The record of steps or the escalation would hold what was said in coaching | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | No coaching content is held or passed on (guarantee 6) | Name the steps only |
 | A matter is to be escalated on which the team has not failed to reach consensus (a reserved matter referred from compliant-path design) | `pt.undecided.escalation-without-failed-consensus` | Open | Stop and raise the open question (open question 8) |
@@ -95,14 +92,16 @@ Codes with the prefix `pt` are new with this contract unless marked (exists); th
 | An outcome is to be recorded, or an escalation read, and no such issue has been drafted or escalated | `pt.not-found.no-escalated-issue` | Nothing is recorded | Check which issue is meant |
 | The team reaches consensus on the issue, or the matter falls away, after it has been escalated | `pt.withdrawn.escalated-issue-resolved-in-team` | Open; the handling is not recorded | Tell Governance; raise the open question (open question 7) |
 
+The earlier rows for `pt.undecided.persistent-deadlock-criteria`, `pt.undecided.escalation-procedure-not-defined` and `pt.undecided.who-decides-to-escalate` were removed on 10 December 2026: Strategy & Governance 7 settles which steps come first and who may escalate, the row to Governance carries the escalation, and confirmation 6 the route to The Board (second-register confirmations 15 and 16).
+
 Business Support telling the Management Team the steps already taken is not this capability: that exchange is between the two of them (Business Support domain map, "What is shared on escalation?").
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 2.
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 6.
-- Precondition 3 and guarantees 3 and 4 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); guarantee 4 for other matters rests on Management Strategy & Governance 6 (open register 2, pt2-039). No policy or invariant in a catalog states them yet.
-- Precondition 2 and guarantee 5 rest on the graph's mode and mode reason, which are candidates.
+- Precondition 3 and guarantees 3 and 4 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); guarantee 4 for other matters rests on Management Strategy & Governance 6 (open register 2, pt2-039); precondition 2, and precondition 3 and guarantee 3 for other matters, rest on Strategy & Governance 7. No policy or invariant in a catalog states them yet.
+- Guarantee 5 rests on the graph's mode and mode reason, which are candidates.
 
 ## Related capabilities
 

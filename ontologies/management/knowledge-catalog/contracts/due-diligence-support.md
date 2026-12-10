@@ -68,7 +68,6 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The information asked for is not held, or has not been supplied | `mgmt.not-found.due-diligence-information-not-held` (*new*) | Nothing is made up to fill the answer | Ask the subdomain that holds it; Open: what the investor is told |
 | What the disclosure policy allows this recipient to see, or whether an undertaking of confidence is needed first, is not recorded | `mgmt.undecided.disclosure-clearance-for-due-diligence` (*new*) | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 2 and 3) |
 | The request comes from the other party to a company-level merger, acquisition or exit | `mgmt.undecided.due-diligence-for-transaction-counterparty` (*new*) | Open: whether this capability covers it | Stops and raises the open question (entry, open question 1) |
-| Diligence on a target, performed by Durion as acquirer, is asked for | `mgmt.undecided.acquirer-due-diligence` | No capability covers it (transaction contract) | Stops and raises the open question |
 | The request asks for personal data | `mgmt.undecided.personal-data-in-due-diligence` (*new*) | No personal data is released | Stops and raises the open question (entry, open question 4) |
 | The prospective investor withdraws the request | `mgmt.withdrawn.due-diligence-request-withdrawn` (*new*) | Nothing further is released. Open: what happens to what was released | Open |
 

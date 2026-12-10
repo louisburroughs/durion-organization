@@ -230,12 +230,12 @@ operations:
         from: "mgmt:capability/offboarding"
         personal_data: true
         required: always
-        note: "No context-map row carries it (contract open question 6)."
+        note: "On the context-map row from Employment & separation, 'Leaver signal (device and account recovery)' (Human Resources 2); which facts it carries is open (contract open question 6)."
       - fact: "That the legal hold check has cleared"
         from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: always
-        note: "Checked again when the closure takes effect (conflict 25). No context-map row carries it."
+        note: "Checked again when the closure takes effect (conflict 25). On the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'."
     outputs:
       - fact: "That a leaver's accounts are closed"
         to: "mgmt:role/workplace-technology-administrator"

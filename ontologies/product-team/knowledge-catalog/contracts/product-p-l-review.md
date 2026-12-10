@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Product P&L review: capability contract
@@ -104,13 +107,13 @@ Edges within `pt:journey/product-results-and-portfolio-exchange` only.
 
 ## Open questions
 
-Questions 2 and 3 are for the steward; the rest are parked.
+Question 2 is for the steward; question 3 is settled; the rest are parked.
 
 1. *Settled* (Business Support survey decisions, Financial Advisory 3): "team P&L explained" lands in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row and Business Support's cross-domain contract still name Profit participation allocation until they are moved.
 2. **For the steward. Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps", and `pt:journey/product-p-l-review` stage 1 uses the Management Team's bookkeeping; no row carries the books to a Product Team. The answer would change that journey's stage 1 and this contract's inputs. Needs agreement from `mgmt-finance-investor-relations`.
-3. **For the steward. How the reading reaches Product results reporting** at stage 2 of this journey. No row runs between Team budget & P&L and Product roadmap & improvement in either direction (the same gap as `pt:catalog/contract/product-results-reporting`, open question 3). The answer would change the hand-over between stages 1 and 2. Needs agreement from `pt-product-evolution`.
+3. Settled (Product Evolution 19, as amended in review; confirmed for this contract in open register 2, confirmation 16): the team's P&L reaches Product roadmap & improvement as an agreed message from Team budget & P&L, its one landing point; the Product Team context map has the row "Team budget & P&L | Product roadmap & improvement | The team's P&L". No event or cross-domain contract carries it yet (inside one team, between two domains).
 4. **What a reading must contain, and for which period.** No report definitions, reporting standards or budget period are recorded.
 5. **What follows a reading found wrong at review**, when the team may already have used it.
 6. **Whether the P&L ever shows one person's pay.** Payroll costs are recorded in each team's books (Management context map). If the P&L shows them per person, the reading holds personal data. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-7. **Cost allocation and profit definitions** (Product Team domain map, open question 4).
+7. **Cost allocation and profit definitions** (Product Team domain map, open question 4). Settled for the reading (Financial Advisory 2): until a method is agreed the view is built on an interim method it states and is labelled provisional, and the reading carries both (guarantee 6). The content of the agreed method stays open.
 8. **No context-map row carries the Pricing steward's interpretation** of subscription revenue lines from Pricing & subscriptions into Team budget & P&L (the row between them carries "revenue expectations").
