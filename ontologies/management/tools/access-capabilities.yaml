@@ -3188,6 +3188,7 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/offboarding/issue-departure-notice-to-team
+  - mgmt:permission/offboarding/record-device-not-returned-decision
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
@@ -4977,6 +4978,15 @@ access_capabilities:
   - mgmt:permission/termination-decision/record-termination-decision
   - mgmt:permission/termination-decision/read-termination-decision
   basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/termination-decision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/termination-decision/notify-team-of-case-start
+  basis: callers
   roles:
   - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/time-record-rule-check

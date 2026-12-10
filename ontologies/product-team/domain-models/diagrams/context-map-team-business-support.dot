@@ -171,7 +171,7 @@ digraph G {
   m36 [label="people-practice training ⇄\nfeedback on the materials, a\nnew or rebuilding team's\nrequest for hiring readiness", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m36 [color="#6a4fa0", penwidth=2.2, dir=back];
   m36 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m37 [label="screened candidates", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m37 [label="screened candidates; the\nteam's request for screening\nand notice that its hiring has\nended", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m37 [color="#6a4fa0", penwidth=2.2, dir=back];
   m37 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=forward];
   m38 [label="Notice of the hand-over, which\ntriggers the applicant-record\ntransfer", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];

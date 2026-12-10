@@ -298,7 +298,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Sales & customer contracts | contract drafts for deals | Two-way |
 | Product roadmap & improvement | compliant-path design | Two-way |
 | Membership & hiring | people-practice training ⇄ feedback on the materials, a new or rebuilding team's request for hiring readiness | Two-way |
-| Membership & hiring | screened candidates | Two-way |
+| Membership & hiring | screened candidates; the team's request for screening and notice that its hiring has ended | Two-way |
 | Responsibilities & TMLUs | coaching | Two-way |
 | Consensus decisions & escalation | conflict coaching | Two-way |
 | Responsibilities & TMLUs | TMLU negotiation & reviews; fact-only notice that the first TMLU is recorded | Two-way |

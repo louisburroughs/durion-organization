@@ -5136,6 +5136,16 @@ permissions:
   ai_agent: unattended
   description: TODO
   described: false
+- id: mgmt:permission/offboarding/record-device-not-returned-decision
+  capability: mgmt:capability/offboarding
+  kind: command
+  operations:
+  - mgmt:operation/offboarding/record-device-not-returned-decision
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -8556,6 +8566,16 @@ permissions:
   ai_agent: none
   description: Lets the holder see whether a termination decision is recorded for an employee and what it is, without what the case rests on.
   described: true
+- id: mgmt:permission/termination-decision/notify-team-of-case-start
+  capability: mgmt:capability/termination-decision
+  kind: event
+  operations:
+  - mgmt:operation/termination-decision/notify-team-of-case-start
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/termination-execution/propose-termination-documents
   capability: mgmt:capability/termination-execution
   kind: command

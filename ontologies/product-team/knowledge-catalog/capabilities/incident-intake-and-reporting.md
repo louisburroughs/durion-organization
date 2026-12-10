@@ -80,6 +80,7 @@ Not settled; each is an open question:
 - `pt:journey/incident-customer-communication` (*Keeping customers informed during a product incident*), stages 1 to 5.
 - `pt:journey/product-incident` (*Handling a product incident*), stages 1 and 5.
 - `pt:journey/support-request-resolution`, stage 3; `pt:journey/defect-resolution`, stage 1; `pt:journey/production-release`, stage 3; `pt:journey/customer-data-loss`, stage 5; `pt:journey/ai-agent-misbehaviour`, stage 3; `pt:journey/wrong-answer-correction`, stage 5; `pt:journey/catalog-error-correction`, stage 1.
+- `pt:journey/emergency-referral`, stage 4 (The Board, D-01, 10 December 2026).
 - `mgmt:journey/emergency-communications`, stage 5, "Delivery to customers and other audiences".
 - `tech:journey/adopter-fault-notification`, stage 1, "Report of the fault".
 

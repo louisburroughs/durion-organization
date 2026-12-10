@@ -145,7 +145,7 @@ digraph G {
   m26 [label="people-practice training; the\nteam's feedback on the\nmaterials, and a new or\nrebuilding team's request for\nhiring readiness, back", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_people_practice_training_materials -> m26 [color="#158f83", penwidth=2.2, dir=back];
   m26 -> o_people_practice_training_materials [color="#158f83", penwidth=2.2, dir=forward];
-  m27 [label="screened candidates", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
+  m27 [label="screened candidates; the\nteam's request for screening\nand notice that its hiring has\nended", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_candidate_screening_support -> m27 [color="#158f83", penwidth=2.2, dir=back];
   m27 -> o_candidate_screening_support [color="#158f83", penwidth=2.2, dir=forward];
   m28 [label="Notice of the hand-over from\nMembership & hiring, which\ntriggers the applicant-record\ntransfer", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];

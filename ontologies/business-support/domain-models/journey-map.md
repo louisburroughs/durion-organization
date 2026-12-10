@@ -2191,7 +2191,7 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus
-- **Outcome:** The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position
+- **Outcome:** The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait
 

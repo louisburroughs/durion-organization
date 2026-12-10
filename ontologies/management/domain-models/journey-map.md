@@ -2655,7 +2655,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 - **Kind:** cycle
 - **Trigger:** A scheduled review, or a change in membership or responsibilities
 - **Outcome:** Single-person dependencies are known, reduced or covered, and the team's aggregate people-risk signal is reported
-- **Leads to:** Hiring a Management Team member (this domain); Enterprise risk register (mgmt-risk-compliance)
+- **Leads to:** Hiring a Management Team member (this domain); Team risk reporting (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -2663,7 +2663,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 | 2 | Reduction through shared knowledge and deputies | Key-person dependency management, Responsibility deputy cover | Management Team responsibilities steward |
 | 3 | Custody of emergency access to single-held accounts | Break-glass access custody | Workplace technology administrator |
 | 4 | Referral of dependencies only a new member can relieve | Membership needs assessment | Management Team membership steward |
-| 5 | Reporting of the aggregate people-risk signal<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Aggregate people-risk reporting, Enterprise risk register, Team risk reporting | Management Team responsibilities steward, Enterprise risk officer |
+| 5 | Input to the team's risk report<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Aggregate people-risk reporting, Team risk reporting | Management Team responsibilities steward |
 
 ### Applying the code of conduct within the Management Team
 

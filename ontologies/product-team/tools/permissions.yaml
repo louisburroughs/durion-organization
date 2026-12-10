@@ -7196,6 +7196,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder dispose of the team's vendor and purchase records once the retention period has passed and no legal hold covers them.
   described: true
+- id: pt:permission/team-vendor-management/record-vendor-review
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/record-vendor-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query

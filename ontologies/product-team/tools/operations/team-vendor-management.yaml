@@ -262,9 +262,54 @@ operations:
     open: true
     open_note: "Contract open question 5: no retention period is recorded for vendor and purchase records."
 
-events: []
+  - id: "pt:operation/team-vendor-management/record-vendor-review"
+    purpose: "Record the team's assessment of a team vendor's performance, against that team vendor."
+    kind: command
+    when_to_use: >-
+      Use it when the team has assessed how a team vendor is performing (stage 1 of
+      pt:journey/team-vendor-review-and-renewal), so that the assessment stands in the team vendor record.
+    when_not_to_use: >-
+      It decides nothing about a renewal, a renegotiation or an exit, and it is never a precondition of
+      anything. Business Support's guidance on how to track and review a vendor's performance is advice only
+      and never approves or refuses anything (contract guarantee 4).
+    inputs:
+      - fact: "Guidance on how to track and review a vendor's performance"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: conditional
+        note: "Advice only; consumed as bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance (The Board, D-05, 10 December 2026)."
+    outputs:
+      - fact: "The team's assessment of the vendor's performance, recorded against the team vendor"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.team-vendor-not-found"
+    permission: "pt:permission/team-vendor-management/record-vendor-review"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "That the assessment is recorded against the named team vendor."
+    open: true
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from pt-finance's Q-053 Proposal; draft name. What a performance review tests and how often is open (contract open question 4), and so is who decides a renewal, a renegotiation or an exit (open question 1)."
+
+events:
+  - id: "bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance"
+    direction: consumes
+    fact: "Guidance on how to track and review a vendor's performance"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-management/record-vendor-review"
 
 open_questions:
-  - "No event is written: this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
-  - "Performance review and renewal have no operations: who decides a renewal, a renegotiation or an exit is for the steward (contract open question 1)."
+  - "The only event is the consumed vendor performance review guidance (D-05, 10 December 2026): this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
+  - "Performance review is recorded by record-vendor-review (D-05); renewal has no operation: who decides a renewal, a renegotiation or an exit is for the steward (contract open question 1)."
   - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person; Data Management & Security has not reviewed them."

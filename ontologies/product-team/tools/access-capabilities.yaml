@@ -4617,6 +4617,7 @@ access_capabilities:
   described: false
   permissions:
   - pt:permission/team-vendor-management/record-vendor-incident-summary
+  - pt:permission/team-vendor-management/record-vendor-review
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator

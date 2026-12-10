@@ -19738,7 +19738,7 @@ edges:
     props:
       stage: 4
   - from: pt:journey/emergency-referral
-    to: pt:capability/support-request-handling
+    to: pt:capability/incident-intake-and-reporting
     type: uses
     props:
       stage: 4
@@ -31262,3 +31262,9 @@ edges:
   - from: pt:capability/customer-breach-notice-delivery
     to: bss:policy/retention-schedule-and-legal-holds-reach-everything
     type: governed_by
+  - from: pt:capability/product-purchasing
+    to: mgmt:capability/above-limit-purchase-decision
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/pt-finance.md"
+      condition: "only above the outside-buying limit"

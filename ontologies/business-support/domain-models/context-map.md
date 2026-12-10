@@ -233,7 +233,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Contract support | contract drafts for deals, and advice on customer renewals | Two-way |
 | Regulatory & compliance advisory | compliant-path design | Two-way |
 | People-practice training & materials | people-practice training; the team's feedback on the materials, and a new or rebuilding team's request for hiring readiness, back | Two-way |
-| Candidate screening support | screened candidates | Two-way |
+| Candidate screening support | screened candidates; the team's request for screening and notice that its hiring has ended | Two-way |
 | Team & individual coaching | coaching | Two-way |
 | Conflict coaching & advice | conflict coaching | Two-way |
 | TMLU facilitation | TMLU negotiation & reviews; the fact "first TMLU recorded" from the team's Responsibilities & TMLUs | Two-way |

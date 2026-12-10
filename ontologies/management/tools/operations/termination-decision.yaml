@@ -162,6 +162,49 @@ operations:
       on_behalf_of: required
     open: false
 
+  - id: "mgmt:operation/termination-decision/notify-team-of-case-start"
+    purpose: "Tell the member's own team, after the member has been told, that a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance."
+    kind: event
+    when_to_use: >-
+      Use it when a termination case concerning a member has started and the member has been told that it has
+      started (contract precondition 4 and guarantee 8; The Board, C-01 and D-05, 10 December 2026).
+    when_not_to_use: >-
+      It names no grounds and is a message of its own, never the departure notice. Never use it before the member
+      has been told. Never called by an AI agent.
+    inputs:
+      - fact: "The termination case"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Notice that a case under the TMLU procedures has started and that the original TMLU is to be handed to Governance"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        note: "To the member's own team's Responsibilities & TMLUs (this one for a Management Team member); no grounds."
+      - fact: "Notice that a case under the TMLU procedures has started and that the original TMLU is to be handed to Governance"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        note: "For a member of that team; no grounds."
+      - fact: "Notice that a case under the TMLU procedures has started and that the original TMLU is to be handed to Governance"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        note: "For a member of that team; no grounds."
+      - fact: "Notice that a case under the TMLU procedures has started and that the original TMLU is to be handed to Governance"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        note: "For a member of that team; no grounds."
+    preconditions: [4]
+    guarantees: [8]
+    errors: []
+    permission: "mgmt:permission/termination-decision/notify-team-of-case-start"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. What the team is told of the decision itself stays open (contract open question 6). No cross-domain contract carries the notice, so no event is emitted; the context-map row is in the apply-2 notes."
+
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
     direction: consumes
@@ -175,5 +218,5 @@ open_questions:
   - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
   - "The original TMLU crosses from Governance under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus; the consumed event is Governance's own id (second open register, Confirmation 23, 10 December 2026). Governance receives the original from the member's own team only when a termination case starts, and the person covering the governance role stores it (Confirmation 2)."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
-  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). No source names the operation that sends it, so none is written here; the notice output is listed for the steward. What the team is told of the decision itself stays open."
+  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). The operation that sends it, notify-team-of-case-start, was added by The Board's answer D-05 (10 December 2026). What the team is told of the decision itself stays open."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

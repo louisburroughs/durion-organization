@@ -22,6 +22,7 @@ digraph G {
   x_reliability_observability_practices__automation_agent_tooling [label="Reliability &\nobservability\npractices\n(Delivery Practices &\nTooling)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_generalization_validation__automation_agent_tooling [label="Generalization &\nvalidation\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_packaging_dissemination__automation_agent_tooling [label="Packaging &\ndissemination\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_technology_research_experiments__automation_agent_tooling [label="Technology research &\nexperiments\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_tools_development_sandboxes__automation_agent_tooling [label="Tools-development\nsandboxes\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_domain_agent_methods -> s_automation_agent_tooling [label="agent tooling", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   m1 [label="knowledge-engineering method,\nambiguity criteria; method\nrevised", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
@@ -63,9 +64,12 @@ digraph G {
   m13 [label="recommendation for\ndemonstration and adoption\nhelp", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_automation_agent_tooling -> m13 [color="#2b4c78", penwidth=1.8, dir=none];
   m13 -> x_packaging_dissemination__automation_agent_tooling [color="#2b4c78", penwidth=1.8, dir=forward];
-  m14 [label="a ready sandbox; notice of a\nbreach that requires retesting", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_tools_development_sandboxes__automation_agent_tooling -> m14 [color="#2b4c78", penwidth=1.8, dir=none];
+  m14 [label="experiment findings: findings\nfrom an experiment on agent\ntooling", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_technology_research_experiments__automation_agent_tooling -> m14 [color="#2b4c78", penwidth=1.8, dir=none];
   m14 -> s_automation_agent_tooling [color="#2b4c78", penwidth=1.8, dir=forward];
+  m15 [label="a ready sandbox; notice of a\nbreach that requires retesting", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_tools_development_sandboxes__automation_agent_tooling -> m15 [color="#2b4c78", penwidth=1.8, dir=none];
+  m15 -> s_automation_agent_tooling [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Technical Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

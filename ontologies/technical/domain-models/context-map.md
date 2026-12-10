@@ -23,7 +23,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Experimentation & Innovation**
 
-<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 7 links with 5 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 9 links with 6 subdomains of other domains" width="100%"></a>
 
 **Knowledge Engineering**
 
@@ -31,11 +31,11 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **AI & Agent Engineering**
 
-<a href="diagrams/subdomain-links-ai-agent-engineering.svg"><img src="diagrams/subdomain-links-ai-agent-engineering.svg" alt="Technical Team subdomain links of AI & Agent Engineering: 1 link among its 3 subdomains and 14 links with 11 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-ai-agent-engineering.svg"><img src="diagrams/subdomain-links-ai-agent-engineering.svg" alt="Technical Team subdomain links of AI & Agent Engineering: 1 link among its 3 subdomains and 15 links with 12 subdomains of other domains" width="100%"></a>
 
 **Architecture & Standards**
 
-<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 13 links with 9 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 14 links with 10 subdomains of other domains" width="100%"></a>
 
 **Delivery Practices & Tooling**
 
@@ -56,6 +56,8 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Generalization & validation | Packaging & dissemination | validated innovations | Validated innovations are packaged for others |
 | Packaging & dissemination | Reusable frameworks & components | reusable components | Packaged assets become maintained components |
 | Technology research & experiments | Technology portability & migration methods | transfer experiments | Experiments test moving applications between technologies |
+| Technology research & experiments | Component sourcing (build or buy) | findings from an experiment on a candidate to buy or build | The Board, D-11, 10 December 2026 |
+| Technology research & experiments | Automation & agent tooling | experiment findings: findings from an experiment on agent tooling | The Board, D-11, 10 December 2026 |
 | Technology portability & migration methods | Reference architectures & patterns | portability patterns | Portability lessons shape reference architectures |
 | Ontology engineering methods | Shared semantic model registry | modeling method | Shared models are built and registered with the same method |
 | Practitioner research methods | Ontology engineering methods | practitioner evidence | Research methods feed the modeling lifecycle |

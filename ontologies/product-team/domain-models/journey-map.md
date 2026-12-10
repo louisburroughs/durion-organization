@@ -1778,7 +1778,7 @@ Raises a situation that crosses teams or cannot wait for consensus to the Manage
 | 1 | Recognition that the situation exceeds the team's authority<br>*Gap:* The criteria for an emergency are not defined. | Emergency referral and response, Incident response | Team governance liaison, Incident coordinator |
 | 2 | Referral to the Management Team | Emergency referral and response, Emergency declaration and coordination (Management Team) | Team governance liaison, Continuity and emergency coordinator (Management Team) |
 | 3 | Carrying out of binding decisions in the team | Emergency referral and response, Trade-off reporting | Team governance liaison, Work coordinator |
-| 4 | Delivery of approved messages to the team's customers | Emergency communications coordination (Management Team), Support request handling | Brand and communications steward (Management Team), Support specialist |
+| 4 | Delivery of approved messages to the team's customers | Emergency communications coordination (Management Team), Incident intake and reporting | Brand and communications steward (Management Team), Support specialist |
 | 5 | Recording of the decisions taken | Team decision record | Consensus facilitator |
 
 ### Planning and tracking the team's work

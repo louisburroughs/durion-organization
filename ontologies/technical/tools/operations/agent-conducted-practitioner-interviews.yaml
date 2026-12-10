@@ -144,7 +144,7 @@ operations:
       - "tech.not-found.agent-interview-method-not-found"
       - "tech.not-found.research-safeguards-not-found"
       - "tech.not-ready.agent-interview-method-not-completed"
-      - "tech.not-ready.agent-interview-method-not-piloted"
+      - "tech.not-ready.method-version-not-trialled"
       - "tech.declined.outside-agent-conducted-practitioner-interviews"
     permission: "tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method"
     callers:

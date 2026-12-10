@@ -1929,7 +1929,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus on an issue after the steps available to it
-- **Outcome:** The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution
+- **Outcome:** The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving a TMLU commitment shortfall (this domain)
 
 | # | Stage | Capabilities | Roles |

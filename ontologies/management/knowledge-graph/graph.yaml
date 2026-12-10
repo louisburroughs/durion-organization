@@ -6427,7 +6427,7 @@ nodes:
       kind: cycle
       trigger: "A scheduled review, or a change in membership or responsibilities"
       outcome: "Single-person dependencies are known, reduced or covered, and the team's aggregate people-risk signal is reported"
-      hands_to: ["Hiring a Management Team member (this domain)", "Enterprise risk register (mgmt-risk-compliance)"]
+      hands_to: ["Hiring a Management Team member (this domain)", "Team risk reporting (this domain)"]
       stages:
         - name: "Identification of single-person dependencies"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-membership-steward"]
@@ -6437,8 +6437,8 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Referral of dependencies only a new member can relieve"
           roles: ["mgmt:role/management-membership-steward"]
-        - name: "Reporting of the aggregate people-risk signal"
-          roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/enterprise-risk-officer"]
+        - name: "Input to the team's risk report"
+          roles: ["mgmt:role/management-responsibilities-steward"]
           gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5)."
   - id: mgmt:journey/mgmt-code-of-conduct-in-team
     type: Journey
@@ -28154,11 +28154,6 @@ edges:
     props:
       stage: 5
   - from: mgmt:journey/mgmt-key-person-dependency
-    to: mgmt:capability/enterprise-risk-register
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/mgmt-key-person-dependency
     to: mgmt:domain/team-management
     type: relates_to
     props:
@@ -37439,6 +37434,18 @@ edges:
     type: uses
     props:
       stage: 5
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/mgmt-team-management.md"
+      note: "The residual key-person dependency is an input to the team's one risk report."
+  - from: mgmt:capability/team-risk-reporting
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/mgmt-team-management.md"
+      note: "The report is agreed by the Management Team by consensus before anything is sent."
   - from: mgmt:capability/above-limit-purchase-decision
     to: mgmt:subdomain/governance
     type: part_of
