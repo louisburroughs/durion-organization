@@ -184,6 +184,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  # Open register 2, Q-052 (consent round 2; confirmed by The Board 10 December 2026). The receiving operation is
+  # pt-management's choice; mgmt-strategy-governance named this capability or conflict-of-interest-handling.
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-product-teams"
+    direction: consumes
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/consensus-decision-making/request-team-decision"
+
 open_questions:
   - "Settled; no longer open: no agreed membership need is passed to Team budget & P&L, because the need is not agreed by a consensus decision of its own and the budget check comes before the consensus to open the vacancy (decision of 5 December 2026). Still open: no cross-domain contract carries the result of the budget check from Team budget & P&L (Finance domain) into this decision, so no consuming event is written for it."
   - "The outputs go to the subdomain that raised the matter, which can be any of the team's domains; no cross-domain contract carries a team decision out of the Management domain."

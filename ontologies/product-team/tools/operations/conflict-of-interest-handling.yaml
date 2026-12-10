@@ -186,10 +186,18 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  # Open register 2, Q-052 (consent round 2; confirmed by The Board 10 December 2026): named by mgmt-strategy-governance.
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-product-teams"
+    direction: consumes
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/conflict-of-interest-handling/record-rule-applied"
 
 open_questions:
-  - "No event is written: the row 'Code of conduct and conflict-of-interest rule' comes into the team from Governance and has no cross-domain contract yet; it is the Management Team's to write. The rule is named here as an input fact."
+  - "Settled (Q-052, 10 December 2026): the rule in force arrives as mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-product-teams on Governance's cross-domain contract for the row 'Code of conduct and conflict-of-interest rule', consumed by record-rule-applied (its input 'The conflict-of-interest rule the team applies'). The code of conduct is consumed by Consensus decision-making's request-team-decision."
   - "The graph has no role id for a team member as such, so a member's own declaration cannot be expressed in callers.roles; the Consensus facilitator records it."
   - "Where declared interests are kept and for how long is not recorded (contract open question 4); no dispose operation is designed."
   - "The facts here are personal data about members; no review of the personal-data and AI-agent flags by Data Management & Security has been done."
