@@ -55,6 +55,11 @@ operations:
         personal_data: true
         required: always
         note: "Decided 7 December 2026 (Product Ontology 13). No context-map row carries it here yet; flagged as personal data as the evidence is."
+      - fact: "The correction method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: optional
+        note: "Used only if the team chooses (Product Ontology 12; guarantee 8). On the row decided in the third open register (tech3-036), not yet drawn."
     outputs:
       - fact: "The drafted correction"
         to: "pt:role/catalog-steward"
@@ -95,9 +100,9 @@ operations:
         required: always
       - fact: "The approval or decline"
         from: "pt:role/catalog-steward"
-        personal_data: true
+        personal_data: false
         required: always
-        note: "Whether the approver recorded is a role or a person is not decided; flagged until it is."
+        note: "The approver is recorded as the team with its decision record id, or as a role id, never a person (Catalog version history, guarantee 10; third open register, R-44)."
     outputs:
       - fact: "The corrected entry"
         to: "pt:subdomain/catalog-stewardship-change-control"

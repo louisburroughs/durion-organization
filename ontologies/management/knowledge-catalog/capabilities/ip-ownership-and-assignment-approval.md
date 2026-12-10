@@ -58,6 +58,7 @@ Settled by the maps or by recorded decisions:
 - Product portfolio management owns the IP, and approves registrations as well as assignments, deciding what to register on Legal's advice; a decline is recorded in the one IP record, which Intellectual property support keeps for it (Strategy & Governance 13; conflict 11). There is no second register.
 - Approval ends at "approved"; a signatory on Governance's list then signs. Signing is not part of this capability (Strategy & Governance 13).
 - A filing waits for an executed assignment; a sale's assignments wait for the decision to sell and the draft IP clauses; a venture's hand-over waits for the assignment of IP from outside Durion (Strategy & Governance 13).
+- A new idea need not be recorded as Durion IP before it is shared inside Durion: recording runs alongside sharing, but must come before any outside disclosure (open source, partner, customer, publication). Draft policy content (The Board, P-65, 10 December 2026), marked as needing evidence from `pt-product-evolution`.
 
 Not settled; each is an open question:
 
