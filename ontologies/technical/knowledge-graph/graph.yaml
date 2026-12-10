@@ -25797,3 +25797,9 @@ edges:
   - from: tech:capability/ontology-check-integration
     to: tech:policy/one-register-of-recommendations-and-adoptions
     type: governed_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:capability/catalog-error-correction
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007); tech:catalog/contract/ontology-rule-correction-method; open-register-2 pt2-006"
+      note: "Both at stage 5 of pt:journey/catalog-error-correction; optional coaching during the correction"

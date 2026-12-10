@@ -69,7 +69,7 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 
 ## Error behaviour
 
-Codes with the prefix `tech` are to be defined in the Technical Team's [`errors.md`](errors.md). After open register 2 (tech2-012; Board answer 9) no undecided code is raised for a declared or raised interest: the one shape of guarantee 8 applies. `tech.not-ready.too-few-members-to-decide` is a *Proposal* (tech2-034).
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). After open register 2 (tech2-012; Board answer 9) no undecided code is raised for a declared or raised interest: the one shape of guarantee 8 applies. `tech.not-ready.too-few-members-to-decide` is a *Proposal* (tech2-034).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Codes with the prefix `tech` are to be defined in the Technical Team's [`errors.
 | A declaration or a standing-aside is made by an AI agent, or by anyone other than the member concerned | `tech.not-permitted.declaration-not-by-the-member` | Nothing is declared and nobody has stood aside (guarantee 4) | The member acts personally |
 | An interest of a member is raised by someone else and the member has not declared it | No code: no refusal arises; anyone may raise the interest, the member declares it and stands aside (guarantee 8) | The handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake (Management Team Management 9, amended) | The member declares the interest and stands aside (Management Team Management 10; open register 2, tech2-012) |
 | A conduct concern in the matter is to be passed on as a complaint | `tech.undecided.conduct-complaint-hand-over-not-defined` | Open: no context-map row carries it; this capability does not investigate it (guarantee 6) | Stop and raise the open question (open question 3). Complaint intake sits in Employment & separation, Management Team |
-| So many members have stood aside from a selection that it cannot be completed | `tech.not-ready.too-few-members-to-decide` (open register 2, tech2-034; *Proposal*, to be defined) | The selection is not made; the matter goes to Business Support's consensus facilitation, then Governance, and returns to the team (guarantee 7) | Take the failed-hiring route |
+| So many members have stood aside from a selection that it cannot be completed | `tech.not-ready.too-few-members-to-decide` (open register 2, tech2-034; *Proposal*, defined in `errors.md`) | The selection is not made; the matter goes to Business Support's consensus facilitation, then Governance, and returns to the team (guarantee 7) | Take the failed-hiring route |
 | So many members have stood aside from a matter other than a selection that the decision cannot be completed, or an interest comes to light after the decision | Open: no code is defined | Open | Stop and raise the open question (entry, open question 5) |
 
 ## Rules enforced
