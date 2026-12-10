@@ -26,3 +26,16 @@ Feature: Corporate bonus rule setting
     Given a team's share of profit is set by profit participation rule setting
     When the corporate bonus rules are changed
     Then the team's profit share rules are unchanged
+
+  Scenario: The Management Team decides the corporate bonus rules by consensus
+    Given corporate bonus rules have been drafted in Governance
+    And they are not the profit rules the Management Team is paid under
+    When the Management Team agrees them by consensus
+    Then they are in force without the board's approval
+
+  Scenario: A team reads the corporate bonus rules, not the pay frameworks, for its bonus structure
+    Given a Product Team is designing its bonus structure
+    When it reads the rules at the start of its bonus journey
+    Then it reads the corporate bonus rules in force
+    And it designs its bonus structure within them
+    And it does not read bonus rules from the role and pay frameworks, which set roles and base pay only

@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-020)
 ---
 
 # Component intake: capability contract

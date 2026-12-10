@@ -14,6 +14,8 @@ sources:
   - bss:catalog/contract/tmlu-record-keeping
   - bss:catalog/contract/team-work-planning
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Work-to-commitment matching
@@ -32,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`): "Current members' commitments from the team's TMLU records".
-- **In `bss:journey/new-member-onboarding`, stage 5:** Business Support work coordinator.
+- **In `bss:journey/new-member-onboarding`, stage 6:** Business Support work coordinator.
 
 The member who confirms the work assigned is a Business Support Team member; no role in the graph stands for "a member", so none is named.
 

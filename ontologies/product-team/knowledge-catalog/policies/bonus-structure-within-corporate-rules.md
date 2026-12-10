@@ -47,7 +47,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 
 ## Open questions
 
-1. What the corporate bonus rules contain. Governance sets them (Finance 3); no Governance capability or catalog entry holds them yet, and the candidate journey's stage 1 still reads them from Role and pay frameworks.
+1. What the corporate bonus rules contain (policy content; kept open, register row pt2-064). Governance sets them (Finance 3) in the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (pt-050). Decided 10 December 2026 (pt2-025, Board answer 6): stage 1 of `pt:journey/bonus-structure-and-payout` reads them there, "Reading of the corporate bonus rules", and no longer from Role and pay frameworks, which sets roles and base pay only; the team designs its bonus structure within the corporate rules.
 2. Whether a person who is not a member (an adviser from Business Support, for example) may contribute without taking part in the decision. Only members take part (Finance 1).
 3. Whether this entry is an `application-policy` or, once the corporate rules are set as parameters, a `configurable-policy`.
 

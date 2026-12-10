@@ -47,7 +47,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, for what g
 | The declaration | That the referred incident is declared an emergency, coordinated from Enterprise risk | no | When it is declared and recorded (capability contract, guarantee 2) |
 | The decision not to declare | That the incident stays with the team below the level of a declared emergency | no | When a person decides not to declare (guarantee 3) |
 | Binding decisions that bind the team | What was decided and that it binds the team | Open | When recorded (guarantee 6) |
-| The closure | That the emergency is closed and the matter returned to the team | no | Open (capability contract, open question 3) |
+| The closure | Enterprise risk closes the emergency (`mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure`; Management contract guarantee 9) and tells the team over the row Product Teams – Enterprise risk (emergency declaration and coordination out): the binding decisions stop binding and the matter is the team's again. Until the closure arrives the emergency stays declared for the team; no code stands in for it (second open register, pt2-011) | no | When Enterprise risk closes the emergency (steward survey Risk & Compliance 1) |
 
 ## Required
 
@@ -92,5 +92,5 @@ Kind of interface: a service, with the Management Team acting as a reserved auth
 
 1. Which Product Team subdomain refers: the context maps name Consensus decisions & escalation; the Management graph names SRE. Needs agreement from `pt-product-development` and `pt-management`.
 2. The criteria for a referral and for a declaration (capability contract, open question 2).
-3. What the team does between referral and declaration, and how it learns the emergency is closed.
+3. What the team does between referral and declaration. *Decided (steward survey Risk & Compliance 1; second open register, pt2-011):* the team learns the emergency is closed from Enterprise risk's closure over this row (Exposed, "The closure").
 4. What a binding decision may require of the team, and how it sits with the team's consensus (capability contract, open question 4).

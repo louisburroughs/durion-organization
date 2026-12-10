@@ -17,6 +17,7 @@ sources:
   - pt:catalog/contract/automated-testing
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3 and 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
 ---
 
 # Pipeline ontology checks
@@ -89,7 +90,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The route to Product Teams. Decided 7 December 2026 (Knowledge Engineering 3): both routes, the tools on "ontology validation tooling" to Catalog stewardship & change control and the packaged pipeline steps on "pipeline tooling, CI checks" to DevOps (Exceptions).
+1. The route to Product Teams. Decided 7 December 2026 (Knowledge Engineering 3): both routes, the tools on "ontology validation tooling" to Catalog stewardship & change control and the packaged pipeline steps on "pipeline tooling, CI checks" to DevOps (Exceptions). This capability keeps only the CI/CD route; the direct route to Catalog stewardship & change control is carried by `tech:operation/ontology-coverage-measurement/publish-coverage-tooling`, `tech:operation/ontology-freshness-measurement/publish-freshness-tooling` and `tech:operation/ontology-consistency-checking/publish-consistency-checks` (decided 10 December 2026, open-register-2 `FINAL-SET.md` tech2-022).
 2. How a failed check bears on a team's release decision. Decided 7 December 2026 (Knowledge Engineering 2): a finding the team weighs; the team sets whether it blocks its own pipeline; a non-conformance only where an approved standard requires the check (Exceptions).
 3. The line between this capability (packaging the measurements as checks) and Ontology check integration (packaging checks as pipeline steps, AI-led and human-approved, in CI/CD practices & pipeline tooling) is not drawn beyond the graph descriptions. Needs agreement from `tech-delivery-practices-tooling`.
 4. Whether the Product Team's Automated testing includes the pipeline ontology checks (`pt:catalog/contract/automated-testing`, open question 5). Product Development 8 places an adopted check among Delivery pipeline operation's checks in DevOps (Exceptions); whether Automated testing also includes it is still open. Needs agreement from `pt-product-development`.
