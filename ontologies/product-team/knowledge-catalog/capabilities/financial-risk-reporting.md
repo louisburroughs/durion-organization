@@ -103,7 +103,7 @@ No legal point is stated here. Whether any financial risk a team reports must be
 
 ## Open questions
 
-1. Settled (L3): financial risk goes to Enterprise risk only inside the team's one risk report, assembled by `pt:capability/team-risk-reporting` (Project management). Which Product Team role sends the report stays parked as a role question in the Management domain map. The context-map change is the cartographer's (see the notes file).
+1. Settled (L3): financial risk goes to Enterprise risk only inside the team's one risk report, assembled by `pt:capability/team-risk-reporting` (Project management). Settled (third open register, R-34, The Board, 10 December 2026): the Work coordinator sends the team's report; the reporting cycle is quarterly (P-32). The context-map change is the cartographer's (see the notes file).
 2. **Where the portfolio review collects the report from**: from the team directly (stage 1, with no row to Product portfolio management for it) or from the enterprise risk register (stage 2). Needs agreement from `mgmt-strategy-governance` and `mgmt-risk-compliance`.
 3. Settled (pt-028, 9 December 2026; carried through as pt2-004): the input stands on the Team finance steward's approval alone; the team's consensus approves the whole report in Team risk reporting, and the capability's `relates_to` edge to Consensus decisions & escalation is removed. (Open question 2 above, on the portfolio review, is not affected.)
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.

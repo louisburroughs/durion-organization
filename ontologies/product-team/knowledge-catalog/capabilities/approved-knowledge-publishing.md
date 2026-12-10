@@ -68,9 +68,10 @@ Settled by the sources:
 
 Decided 7 December 2026 (steward survey, Product Evolution 16): a change of meaning's version is recorded at approval, before publishing, in every journey, and the change is in force from release; publishing does not put it in force.
 
+Decided 10 December 2026 (third open register, pt3-043.3): in a product transfer this capability does nothing of its own. The published language stays published as it is; the bundle passes by Product handover, and the complete version history with its holds passes from Catalog stewardship & change control to Product succession & continuity.
+
 Not settled; each is an open question:
 
-- What a receiving team or successors get by this capability in a product transfer (1).
 - Who makes an explicit decision to publish catalog content outside the team, and how (2).
 - What happens to published language already in use when an entry is corrected or retired (4).
 
@@ -103,11 +104,11 @@ The journey map also shows it in journeys of Go-to-Market, Customer Experience a
 
 ## Open questions
 
-1. **What the capability does in a product transfer.** `pt:journey/product-transfer` uses it at stage 2. The graph's description names three audiences (support, marketing and customer education), all in the team that holds the catalog; a receiving team or successors are not among them. Whether stage 2 means that the published language is made available to the receivers, that it is brought up to date before the ontology passes, or that this capability does not belong in the stage, is not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`, guarantee 2).
-2. **Publication outside the team.** Guidelines rule 15 speaks of "explicit publication decisions". Who makes one, and for what content, is not recorded; the operating model lists "ontology stewardship, approval and publication boundaries" among the decisions to ratify (guidelines README, Status).
+1. **What the capability does in a product transfer.** `pt:journey/product-transfer` uses it at stage 2. The graph's description names three audiences (support, marketing and customer education), all in the team that holds the catalog; a receiving team or successors are not among them. Whether stage 2 means that the published language is made available to the receivers, that it is brought up to date before the ontology passes, or that this capability does not belong in the stage, was not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`, guarantee 2). *Decided* (third open register, pt3-043.3, 10 December 2026): the capability does nothing of its own in a transfer; the published language stays published as it is, and the existing routes carry the bundle and its history. `pt.undecided.published-language-in-product-transfer` retires with no replacement, and the gap on stage 2 of `pt:journey/product-transfer` can be removed.
+2. **Publication outside the team.** Guidelines rule 15 speaks of "explicit publication decisions". Who makes one, and for what content, is not recorded; the operating model lists "ontology stewardship, approval and publication boundaries" among the decisions to ratify (guidelines README, Status). The third open register (pt3-045, 10 December 2026) settled that a decision to publish part of the curated catalog is the team's consensus decision under its decision rights, and that licensing to others stays reserved outside the team; what content and how is still not recorded.
 3. **Whether the version is recorded before publishing.** *Decided* (Product Evolution 16): yes, at approval, before publishing, in every journey. `pt:journey/product-transfer` still uses both capabilities in one stage with no order.
 4. **Correction and retirement.** What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired is the receiving subdomains' and Catalog error correction's to say; this entry states only that the published language follows the approved catalog.
-5. **Who approves meaning.** Whether the Catalog steward approves alone or the team decides by consensus is a gap on stage 4 of `pt:journey/meaning-approval`. Publishing takes "approved" as given and does not answer it.
+5. **Who approves meaning.** *Decided* (Product Ontology 1; third open register R-44, 10 December 2026): the Catalog steward brings meaning to approval and records it; the approval is the team's, by consensus or under its decision rights. Publishing takes "approved" as given.
 6. **The Support specialist has no graph edge to the capability,** although the context map carries "grounded answers" to Customer support and the journey map names the role. Reported in the run's notes.
 7. **The other journeys.** Not examined, including whether the product's own AI agent reads the published language when it answers customers.
 8. **The roles are candidates.** Who holds "Catalog steward" is a role question, parked in the Management domain map's open questions.

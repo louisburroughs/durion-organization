@@ -6,8 +6,10 @@
 # Kept visible: the mode is AI-assisted. An AI agent may draft the escalation record
 # from the steps already taken in a session a person is driving; no command runs with
 # no person present, and nothing is taken to the Management Team on a draft alone.
-# No operation resolves an issue, declares an emergency, or makes the outcome of an
-# escalation the team's decision.
+# No operation resolves an issue, declares an emergency, or records the Management Team's
+# decision as the team's own consensus. No operation sends a matter from the team to The
+# Board: The Board weighs in only when the Management Team cannot reach consensus, recorded
+# on the Management side (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md).
 
 id: "bss:tools/operations/escalation-to-management-team"
 status: draft
@@ -65,12 +67,13 @@ operations:
     open_note: "What an escalation record holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 7); so is whether it and the process history are one report (open question 11)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-escalation"
-    purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
+    purpose: "Send an issue the team cannot resolve by consensus, after mediation, to the Management Team (Governance) for a decision."
     kind: command
     when_to_use: >-
-      Use it when direct discussion and consensus facilitation have been tried on the matter, whatever it
-      is, and consensus is still not reached; any member may escalate once facilitation has failed
-      (Management Strategy & Governance 7; open register 2, pt2-039).
+      Use it when direct discussion and consensus facilitation (mediation) have been tried on the matter,
+      whatever it is, and consensus is still not reached; any member may call for escalation once
+      facilitation has failed, on the team's own statement (Management Strategy & Governance 7; The Board,
+      P-17), and the consensus steward sends it (The Board, E-3, 10 December 2026).
     when_not_to_use: >-
       Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
       team: the issue stays undecided. Do not use it before direct discussion and consensus facilitation,

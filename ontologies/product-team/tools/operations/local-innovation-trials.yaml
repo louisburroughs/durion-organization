@@ -42,12 +42,12 @@ operations:
         from: "pt:role/innovation-liaison"
         personal_data: false
         required: always
-        note: "Whether the team decides instead, and what small scale bounds, is open (contract open question 4)."
+        note: "The Innovation liaison chooses (Product Evolution 1; pt3-042). The choice states the scale within P-66's bound: no contract, price, data rule or approved standard changed; can be switched off at once; a set end date."
       - fact: "A sandbox for the trial"
         from: "pt:role/site-reliability-engineer"
         personal_data: false
-        required: always
-        note: "The Product Team's own sandbox; a trial never runs on the live product (Experimentation & Innovation 14). No context-map row carries it."
+        required: conditional
+        note: "The Product Team's own sandbox (Experimentation & Innovation 14), unless the trial runs in production behind a switch for consenting customers (P-66; collision with Experimentation & Innovation 14 to confirm). No context-map row carries it."
       - fact: "Business Support's privacy rules"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -62,20 +62,22 @@ operations:
       - fact: "A trial under way"
         to: "pt:subdomain/local-innovation"
         personal_data: false
-    preconditions: [1, 2, 4, 5]
-    guarantees: [3, 4, 5]
+    preconditions: [1, 2, 4, 5, 6]
+    guarantees: [3, 4, 5, 7]
     errors:
       - "pt.not-found.innovation-not-found"
       - "pt.not-ready.local-innovation-trial-not-chosen"
-      - "pt.undecided.local-innovation-trial-decision-undefined"
+      - "pt.not-ready.innovation-trial-not-funded"
+      - "pt.not-permitted.local-innovation-trial-outside-sandbox"
+      - "pt.not-permitted.local-innovation-trial-beyond-small-scale"
     permission: "pt:permission/local-innovation-trials/record-local-innovation-trial"
     callers:
       roles:
         - "pt:role/innovation-liaison"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 4: who chooses what is tried. Who pays is settled (Product Evolution 6) and where a trial runs (Experimentation & Innovation 14); the error codes for an unfunded trial (`pt.not-ready.innovation-trial-not-funded`) and for one outside the sandbox are defined in errors.md."
+    open: false
+    open_note: "Who chooses (Product Evolution 1; pt3-042), who pays (Product Evolution 6), where a trial runs (Experimentation & Innovation 14, widened by P-66) and what bounds small scale (P-66) are settled. `pt.not-permitted.local-innovation-trial-beyond-small-scale` is a proposed new code (third open register)."
 
   - id: "pt:operation/local-innovation-trials/record-trial-result"
     purpose: "Record the Innovation liaison's judgement of whether a trial showed the innovation has value, with the innovation."

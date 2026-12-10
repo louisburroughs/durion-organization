@@ -94,7 +94,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 - Business Support's security and privacy policies and Management-approved standards are constraints the team accepts as they are (context-map design principle 3). The Product Team "also meets the approved backup and recovery requirements" (Decisions from review); backup is a separate capability.
 - Purchases stay within the team budget (context-map row "spend within budget"): hosting and services are bought through Purchasing & outside services, not here.
 
-No rule is recorded for which changes to production need the role's approval when infrastructure "runs itself" (open question 3).
+Which changes to production need the role's approval when infrastructure "runs itself" is settled (third open register, pt3-047, 10 December 2026; open question 3): an automatic adjustment inside approved limits needs no approval.
 
 ## Used by
 
@@ -126,9 +126,9 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **Access during a transfer.** When the handing-over members' access to production is removed, whether both teams hold access for a time, and which team's Delivery engineer approves the receiving members' access requests, are not recorded. For the steward.
+1. **Access during a transfer.** Both teams hold access for an overlap (Product Evolution 14 and 15). The overlap ends when the receiving team has carried one full on-call rotation alone without calling the handing-over team, and at the latest 30 days after the hand-over is confirmed; then the handing-over members' access is removed (third open register, P-54, pt3-059, 10 December 2026; contract guarantee 9). Still open: which team's Delivery engineer approves the receiving members' access requests. For the steward.
 2. **Stage 3 names a Business Support role and no Business Support capability.** "Transfer of operation and access" lists the Access administrator, yet neither Access provisioning nor Access revocation is among the stage's capabilities (they are in `pt:journey/production-access`, stages 2 and 5). For the steward.
-3. **Which changes to production need the role's approval.** The graph says infrastructure "runs itself" and that "changes to production and to access need a role's approval". Whether automatic adjustment (for example of capacity) is a change is not recorded (`pt:catalog/capability/capacity-and-cost-planning`, open question 6).
+3. **Which changes to production need the role's approval.** The graph says infrastructure "runs itself" and that "changes to production and to access need a role's approval". Settled (third open register, pt3-047, 10 December 2026): an automatic adjustment inside approved limits (for example of capacity) needs no approval; a change outside them does (contract guarantee 10). `pt.undecided.production-change-approval-scope` is retired. Whether automatic adjustment belongs here or in Capacity and cost planning stays that capability's open question 6.
 4. **Whether provider accounts and arrangements pass with the product**, and whether that is this capability, Team vendor management (stage 4) or Product handover. Needs agreement from `pt-finance` and `pt-product-evolution`.
 5. **The access policy is not written** (`bss:catalog/policy/access-follows-access-policy`, open question 1), so which access to production a role carries, and what counts as privileged, is not recorded. Needs agreement from `bss-data-management-security`.
 6. **Where granting access sits.** The Management context map says "staff access to any company system sits in Workplace technology & support"; the Business Support domain map puts granting access across Durion in Identity & access management. This entry follows the graph edge and the "access requests" row (Identity & access management). See Cross-team conflicts in the run's notes.

@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 15)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046)
 ---
 
 # Product-ontology guideline drafting: capability contract
@@ -58,6 +59,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 4. For a guideline change to reach Standards: it is handed to Technical standards, which submits it (decided 7 December 2026, Architecture & Standards 4; scenario "An approved guideline change goes to Technical standards for submission").
 5. Settled, no longer a precondition here: Product Teams' ontology stewards are heard before a guideline change goes to Standards, through the Technical Team's proposal, which records their comments; Standards holds no separate consultation (Product Team steward-survey decisions, Product Ontology 18; Management steward-survey decisions, Shared Operations 2). The hearing sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, code `tech.not-ready.binding-teams-not-heard`; tech2-034), after this capability hands the approved change over; the hand-over does not wait on it (entry, open question 2).
 6. Settled, no longer a precondition here: a guideline's retirement is drafted in this capability as a guideline change whose content is withdrawal, and preconditions 1 to 4 apply to it as to any change (second confirmation cycle, 10 December 2026, Q-126; entry, open question 4).
+7. For a change Standards returned (left Proposed with reasons) to be put forward again: it is redrafted as a new version, goes through the same route as a first change (preconditions 1 to 4), and says how it answers each of Standards' recorded reasons; the returned version stays on record as returned. There is no limit on resubmissions (third open register, tech3-046, 10 December 2026; scenario "A returned guideline change goes forward again only with an answer to each reason").
 
 ## Guarantees
 
@@ -82,7 +84,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A drafted rule is to be tagged Established before Standards has approved it | `mgmt.not-ready.guideline-not-approved-in-standards` (existing, Management) | It stays Proposed (guarantee 3) | Takes the guideline to Standards |
 | A drafted guideline change is to be treated as binding, published or applied to a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` (existing) | Nothing binds and nothing is published (guarantee 3) | Waits for Standards' decision |
 | Drafting is asked to change a team's ontology, approve or publish a guideline, decide an exception, or submit a guideline change to Standards itself | `tech.declined.outside-guideline-drafting` | Nothing in any team's ontology or in the guidelines in force changes, and nothing reaches Standards except through Technical standards (guarantees 3, 4 and 5) | The team conforms in its own ontology or asks Standards for an exception; Technical standards submits; Standards approves and publishes |
-| A guideline change Standards left Proposed with reasons is to be redrafted and put forward again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing) | Nothing is put forward again on an assumed rule | Stops and raises the open question (entry, open question 3) |
+| A guideline change Standards left Proposed with reasons is put forward again without saying how it answers each recorded reason | `tech.declined.resubmission-without-response-to-reasons` (new, third open register, tech3-046; replaces `tech.undecided.standard-proposal-resubmission-after-decline`) | It is not put forward; the returned version stays on record as returned and the guidelines in force are unchanged (precondition 7) | Redrafts the change as a new version answering each reason, and puts it forward through the same route |
 ## Rules enforced
 
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies` (points 1 to 3): guarantee 4 and `tech.declined.outside-guideline-drafting`.
@@ -111,7 +113,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 
 1. Route to Standards: settled 7 December 2026 (Architecture & Standards 4), through Technical standards (precondition 4, guarantee 5). Settled 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` submits, receiving the approved draft from this capability, and the Technical-map-only row Ontology engineering methods to Technical standards (customer-supplier) carries it (entry, open question 1).
 2. Hearing Product Teams' ontology stewards first (entry, open question 2): settled (Product Ontology 18; Shared Operations 2): they are heard before the change goes to Standards, through the Technical Team's proposal assembled in `tech:capability/standards-proposal-drafting`, which raises `tech.not-ready.binding-teams-not-heard` if they have not been (tech2-034). This capability raises no code for it, and `tech.undecided.standards-consultation-before-submission` is no longer cited here (open-register-2 `CONFIRMATIONS.md` point 15). Precondition 5 records the settlement.
-3. Redrafting a change left Proposed (entry, open question 3).
+3. Redrafting a change left Proposed (entry, open question 3): settled 10 December 2026 (third open register, tech3-046, agreed by `tech-architecture-standards` and `mgmt-shared-operations`): redrafted as a new version through the same route, answering each recorded reason, no limit (precondition 7). `tech.undecided.standard-proposal-resubmission-after-decline` is no longer cited here; `tech.declined.resubmission-without-response-to-reasons` replaces it.
 4. Retiring a guideline (entry, open question 4): settled 10 December 2026 (open-register-2 `confirm-apply/ROUND-2-OUTCOME.md` Q-126, confirmed by The Board): drafted here and routed as any change (precondition 6). `tech.undecided.guideline-retirement-drafting-not-defined` is no longer cited and retires with no replacement.
 5. What reaches the Product Teams with an approved change (entry, open question 5): the second output.
 6. Order against incorporating security and privacy policies (entry, open question 6).

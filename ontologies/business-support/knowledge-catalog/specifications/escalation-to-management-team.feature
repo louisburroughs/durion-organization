@@ -16,7 +16,11 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4: any member may escalate
 #          once facilitation has failed, so no persistent-deadlock criteria are needed; open register 2,
-#          CONFIRMATIONS points 6 and 16)
+#          CONFIRMATIONS points 6 and 16),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (The Board, E-0 to E-3,
+#          10 December 2026: mediation, then the Management Team decides; its decision binds except on a hiring
+#          decision; the team's consensus steward sends and records; the team never goes to The Board itself.
+#          Replaces Strategy & Governance 6, pt2-039 and C-32 as far as they concern this.)
 # Not specified because undecided: by which link an emergency referral leaves this subdomain and what makes an
 # issue one that cannot wait.
 # See Open questions in capabilities/escalation-to-management-team.md.
@@ -28,7 +32,7 @@ Feature: Escalation to Management Team
     Given the Business Support Team has sought consensus on an issue and has not reached it
     And the team's members judge that consensus has failed
     When the Business Support consensus steward takes the issue to the Management Team
-    Then the issue is with Governance for resolution
+    Then the issue is with the Management Team for a decision
     And the issue stays undecided in the team
     And no vote or tie-breaker settles it
 
@@ -39,10 +43,11 @@ Feature: Escalation to Management Team
     Then it is not escalated
     And it goes to consensus facilitation first
 
-  Scenario: The outcome of an escalated hiring decision returns the matter to the team
+  # The Board, E-2 (10 December 2026).
+  Scenario: The Management Team's decision on a hiring decision is direction
     Given a hiring decision of the Business Support Team has been escalated to the Management Team
-    When the Management Team gives its outcome
-    Then the outcome is direction to the team
+    When the Management Team gives its decision
+    Then the decision is direction to the team
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
@@ -54,27 +59,26 @@ Feature: Escalation to Management Team
     Then it is not escalated
     And it stays undecided in the team
 
-  # Management Strategy & Governance 7.
+  # Management Strategy & Governance 7; The Board, P-17 and E-3 (10 December 2026).
   Scenario: Any member may escalate once facilitation has failed
     Given consensus facilitation has been tried on a matter and consensus is still not reached
-    When one member of the Business Support Team takes the matter to the Management Team
-    Then the matter is with Governance for resolution
+    When one member of the Business Support Team calls for the matter to be escalated
+    Then the Business Support consensus steward sends the matter to the Management Team for a decision
     And it stays undecided in the team
 
-  # Management Strategy & Governance 6; open register 2, pt2-039.
-  Scenario: The outcome on any other matter returns it to the team
-    Given a matter of the Business Support Team that is not a hiring decision and not a reserved matter has been escalated
-    When the Management Team gives its outcome
-    Then the outcome is direction that returns the matter to the team
-    And the matter is decided only when the team itself has reached consensus on it
+  # The Board, E-2 and E-3 (10 December 2026); replaces Strategy & Governance 6 and pt2-039 on this point.
+  Scenario: The Management Team's decision binds the team on any other matter
+    Given a matter of the Business Support Team that is not a hiring decision has been escalated
+    When the Management Team gives its decision
+    Then the decision binds the team
+    And the Business Support consensus steward records it as the Management Team's decision, not as what the team decided
 
-  # Open register 2, pt2-039; Technical decisions-steward-survey.md, Team Management 3.
-  Scenario: A matter the team still cannot agree after an escalation goes to The Board
-    Given an escalated matter has been returned to the Business Support Team with direction
-    And the team still cannot reach consensus on it
-    When the matter is taken further
-    Then it goes to The Board with each member's position
-    And no vote or tie-breaker in the team settles it
+  # The Board, E-0 and E-3 (10 December 2026).
+  Scenario: The team does not send a matter to The Board
+    Given the Management Team has given its decision on a matter the Business Support Team escalated
+    When a member of the team wants to take the matter further
+    Then nothing is sent from the team to The Board
+    And The Board weighs in only when the Management Team cannot reach consensus, recorded on the Management side
 
   Scenario: A drafted escalation record is not an escalation and holds no coaching content
     Given an AI agent has drafted the escalation record from the steps already taken

@@ -34,7 +34,9 @@ Security policy & risk (Business Support Team, Data Management & Security) owns 
 | --- | --- | --- | --- |
 | The published vendor security requirements | The security requirements vendors must meet | no | Once the Security risk architect (candidate role) has approved them; published, so no request is needed |
 
-Whether an approved assessment result for a vendor also crosses by this row is Open: the row names the requirements only (open question 1).
+| The signed-off check result, read-only | Which published requirements a vendor's evidence meets and what is missing, so that Vendor management advice can explain it (`read-vendor-check-result`) | no | Once the Security risk architect has signed it off (R-11). Event `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, 10 December 2026, bss3-024: the same event, added read-only here; no second contract) |
+
+The result is read, never produced, approved or declined in Vendor management advice (C-27).
 
 ## Required
 

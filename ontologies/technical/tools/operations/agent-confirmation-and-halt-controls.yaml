@@ -69,7 +69,7 @@ operations:
       - "tech.undecided.autonomy-levels-not-defined"
       - "tech.undecided.automatic-halt-rules-not-written"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
       - "tech.declined.outside-agent-confirmation-and-halt-controls"
     permission: "tech:permission/agent-confirmation-and-halt-controls/propose-agent-controls"
     callers:

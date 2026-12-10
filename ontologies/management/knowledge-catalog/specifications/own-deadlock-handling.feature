@@ -14,9 +14,11 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085, mgmt-037)
 # rules: pt:catalog/invariant/consensus-not-voting (extended to the Management Team by its domain map). The route itself
 #        rests on the recorded decisions; no policy in a catalog states it.
-# Not covered, because undecided: when a failed consensus counts as a deadlock; which matters are weighty enough
-# (which matter falls under which subject is settled: open register mgmt-085); a deadlock on the team's own matter
-# that the decider is party to; what happens when the team still cannot reach consensus after direction.
+# Settled: no criteria for a persistent deadlock are needed (Q-045); every matter coaching did not resolve may be
+# referred, with no weight test (third open register P-28, 10 December 2026); which matter falls under which subject
+# (open register mgmt-085); still no consensus after direction goes to The Board (D-02, C-02, C-32; kept by E-1).
+# Not covered, because undecided: a deadlock on the team's own matter that the decider is party to; a hiring decision
+# still without consensus after The Board's direction.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
   Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching
@@ -132,3 +134,26 @@ Feature: Own-deadlock handling
     When the matter is referred
     Then that executive steps aside
     And the other answers it
+
+  # Decided 10 December 2026 (The Board, third open register P-28, mgmt3-072): no weight test.
+  Scenario: Every matter coaching has not resolved may be referred
+    Given a deadlocked matter of the Management Team's own has been coached by Business Support
+    And the coaching has not resolved it
+    When a member refers the matter
+    Then it is referred whatever its weight
+    And its weight only decides who answers it
+
+  # Decided 10 December 2026 (D-02, C-02, C-32; kept for the Management Team's own matters by E-1 and E-3).
+  Scenario: Still no consensus after direction goes to The Board
+    Given the CEO or the CTO has given direction on a deadlocked matter of the Management Team's own
+    And the team still cannot reach consensus on it
+    When the matter is referred onward
+    Then it goes to The Board
+    And the referral and The Board's answer are recorded on the Management side
+    And The Board's answer binds the team unless the matter is a hiring decision
+
+  Scenario: On a hiring decision The Board's answer is direction to the team
+    Given the Management Team's deadlocked hiring decision has gone to The Board after direction
+    When The Board answers
+    Then what it answers is direction to the team
+    And no vacancy is opened and no candidate is selected until the team itself reaches consensus

@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-52, tech3-075; P-78, tech3-061)
 ---
 
 # Agent framework evaluation: capability contract
@@ -36,7 +37,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | The practical experiments behind an evaluation | What experiments on the candidate showed | Technology research & experiments (graph edge). Open: no context-map row; whether always needed (entry, open questions 5 and 7) | no | Open |
 | The view of fit with the domain agent methods | How the candidate fits the methods domain agents follow | Agent methods engineer (`tech:role/agent-methods-engineer`; graph, contributing role) | no | Open: whether for every candidate (entry, open question 1) |
 | The Agent tooling engineer's judgement | Whether the candidate fits teams, and why | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always |
-| Whether the licence allows evaluation use without signing | That the framework's own licence allows evaluation use without anyone signing for Durion, or that licence clearance has been given | Vendor and licence assessment (Component sourcing), with Business Support's Open-source licence advice (journey stage 2). Open: who judges that the licence allows it (entry, open question 2) | no | to trial |
+| Whether the licence allows evaluation use without signing | That the framework's own licence allows evaluation use without anyone signing for Durion, or that licence clearance has been given | Vendor and licence assessment (Component sourcing), with Business Support's Open-source licence advice (journey stage 2). Judged by the trial owner, here the Agent tooling engineer; where the terms are unclear they go to Contract counsel (`bss:role/contract-counsel`) and the trial waits (R-52, The Board's choice, third open register, 10 December 2026; draft) | no | to trial |
 | The stage 2 checks | That the vendor, licence and security checks are done | Vendor and licence assessment; Business Support's Open-source licence advice and Vendor security requirements (journey stage 2) | no | to decide a recommendation |
 
 ## Outputs
@@ -66,10 +67,12 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 6. No trial starts before the stage 2 checks unless the framework's own licence allows evaluation use without anyone signing for Durion, and no customer data is used in such a trial (precondition 4; decisions-steward-survey, AI & Agent Engineering 9).
 7. No recommendation is decided before the stage 2 checks are done (precondition 5; decisions-steward-survey, AI & Agent Engineering 9).
 8. Demonstration and adoption help are not done here; they are Adoption support's ("Demonstration and adoption help are left to Adoption support"; decisions-steward-survey, AI & Agent Engineering 9).
+9. Whether a framework's licence allows evaluation use without anyone signing for Durion is judged by the Agent tooling engineer as the trial owner; where the terms are unclear, they go to Contract counsel and no trial starts until the answer is back (R-52, third open register; draft). No scenario states it yet.
+10. Trial data is synthetic or made-up data and the Technical Team's own test accounts only; no customer or personal data goes into the sandbox, before or after the checks (P-78, third open register; draft). No scenario states it yet.
 
 ## Error behaviour
 
-All codes but `tech.undecided.sandbox-data-rules-not-stated` are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.declined.data-not-allowed-in-tools-development-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

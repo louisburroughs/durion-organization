@@ -207,7 +207,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Enterprise risk closes (steward survey Risk & Compliance 1); which role is a role question."
+        note: "Enterprise risk closes (steward survey Risk & Compliance 1); the Continuity and emergency coordinator (third open register, R-15)."
     outputs:
       - fact: "The closure of the emergency"
         to: "mgmt:subdomain/enterprise-risk"

@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Marketing method library
@@ -122,5 +123,5 @@ Not settled; each is an open question:
 8. How a draft method is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
 9. Where this library ends and Marketing template provision and Market and competitor research methods begin: the lifecycle names all three at drafting and only this library at publication.
 10. Whether the Technical Team, or Business Support's own domains, use the library: no context-map row carries marketing methods to the Technical Team.
-11. What the scheduled review point is (how often, set by whom) is not recorded.
+11. Settled in part (third open register, P-03, bss3-051): the review point is once a year from publication, and earlier if usage reports show no use for six months. Who sets the review date is not recorded.
 12. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for marketing methods.

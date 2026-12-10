@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051, Q-111)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-46, mgmt3-087; mgmt3-036; bss3-046)
 ---
 
 # Service agreement management: capability contract
@@ -42,7 +43,8 @@ Promises Business Support's Service catalog & service levels that when Business 
 | A lasting shortfall | That a service performance review found a shortfall that lasts (Shared Operations 11) | Service performance review (`mgmt:capability/service-performance-review`, same subdomain) | no | when a review found one |
 | The providing team's drafted service levels | For a new service, the levels the providing team drafted (Shared Operations 10); a Business Support level published before the agreement is in force is marked provisional (Q-111) | Service catalog & service levels (Business Support), or Packaging & dissemination (Technical Team; mgmt-076, tech-081) | no | for a first agreement |
 | The result of the service standards check | That a new service's check against the service standards is finished (Service Management 5) | Service standards alignment (same subdomain) | no | for a first agreement |
-| The renewal term | The fixed term on which an agreement renews (The Board, C-21) | Open: the term length is policy content, not set (Q-076) | no | for a first agreement and each renewal |
+| The renewal term | The fixed term on which an agreement renews (The Board, C-21): 12 months, renewing for another 12 months after the service performance review, in step with the annual budget | Policy content The Board set (third open register, P-46, mgmt3-087, 10 December 2026) | no | for a first agreement and each renewal |
+| The service performance review for the term | That the review of the service over the term has been made, before the agreement renews (P-46) | Service performance review (`mgmt:capability/service-performance-review`, same subdomain) | no | for a renewal |
 | The changed service standard | A service standard Standards has changed, which an existing agreement must meet at once (The Board, C-22) | Standards (Management context map, Standards to Shared services management, "Service standards") | no | when a service standard changes |
 
 No fact about a person is an input or an output.

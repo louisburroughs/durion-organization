@@ -13,9 +13,10 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 # Decided 7 December 2026 (Product Evolution 16): a change of meaning's version is recorded at approval, before
 #          publishing, in every journey, and it is in force from release.
-# Not specified because undecided: what the capability does in a product transfer (pt:journey/product-transfer, stage 2);
-#          who decides to publish catalog content outside the team; what becomes of material already written from an
-#          entry that is later corrected or retired; who approves meaning.
+# Decided 10 December 2026 (third open register): the capability does nothing of its own in a product transfer
+#          (pt3-043.3); the Catalog steward brings meaning to approval and the team approves (R-44).
+# Not specified because undecided: what content may be published outside the team and how; what becomes of material
+#          already written from an entry that is later corrected or retired.
 Feature: Approved knowledge publishing
   Making the approved catalog available as the product's published language for support, marketing and customer
   education.

@@ -88,6 +88,7 @@ Promises every team that the bonuses it has allocated from its profit participat
 - "Payroll is recorded in each team's books" (Management context map; no catalog rule): guarantee 4.
 - "Pay must be lawful" (Management context map; no catalog rule): the withholding part of guarantee 1, through the payroll tax withholding contract.
 - `mgmt:catalog/policy/employment-and-payroll-records-kept`: external constraint (US federal and Canada federal only) on pay records; no guarantee states it yet.
+- A bonus and the regular rate of pay for overtime (`mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay`; external constraint, US federal only, with Durion's choice of P-59): guarantee 10.
 
 ## Related capabilities
 

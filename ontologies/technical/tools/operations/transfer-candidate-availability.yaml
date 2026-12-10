@@ -130,7 +130,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "Only when Product portfolio management forms a new Product Team's first members or rebuilds a team that has lost most of its people (C-29, 10 December 2026), on the row from Transfer candidate availability to Product portfolio management (to be drawn). Never for a running team, which selects its own members in Membership & hiring (guarantee 7)."
+        note: "Only when Product portfolio management forms a new Product Team's first members or rebuilds a team that has lost most of its people (C-29, 10 December 2026), on the row from Advancement & transfer pathways to Product portfolio management (drawn). Asked by the Chief technology officer, with the Portfolio steward contributing (R-54). Never for a running team, which selects its own members in Membership & hiring (guarantee 7)."
     outputs:
       - fact: "Members available for selection"
         to: "pt:subdomain/membership-hiring"
@@ -149,6 +149,7 @@ operations:
     errors:
       - "tech.not-found.no-ready-member-available"
       - "tech.declined.transfer-decided-by-receiving-team"
+      - "tech.undecided.availability-for-cover-or-redeployment-not-defined"
     permission: "tech:permission/transfer-candidate-availability/list-available-members"
     callers:
       roles:
@@ -156,10 +157,12 @@ operations:
         - "tech:role/capability-assessor"
         - "pt:role/membership-coordinator"
         - "bss:role/bss-membership-coordinator"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Product portfolio management is shown the same view as a selecting team when it forms or rebuilds a team (C-29; contract guarantee 7); which of its roles calls the operation is a role question, so no caller role is named for it (contract open question 1). The Business Support caller rests on the Technical context map's row alone (contract open question 3)."
+    open_note: "Product portfolio management is shown the same view as a selecting team when it forms or rebuilds a team (C-29; contract guarantee 7); the Chief technology officer asks and reads, with the Portfolio steward contributing (R-54, third open register). A request for cover or redeployment raises tech.undecided.availability-for-cover-or-redeployment-not-defined (tech3-038; contract open question 8). The Business Support caller rests on the Technical context map's row alone (contract open question 3)."
 
   - id: "tech:operation/transfer-candidate-availability/withdraw-listing"
     purpose: "End a member's listing, so that the member is no longer shown as available for selection."
@@ -211,9 +214,16 @@ events:
     cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection"
     counterpart: "pt:subdomain/membership-hiring"
     operation: "tech:operation/transfer-candidate-availability/approve-listing"
+  - id: "tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding"
+    direction: emits
+    fact: "Members available, for forming or rebuilding a team"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "tech:operation/transfer-candidate-availability/list-available-members"
 
 open_questions:
-  - "Forming the first members of a new Product Team (mgmt:journey/new-venture-to-running-team, stage 5) or rebuilding a team: decided (C-29, 10 December 2026); list-available-members gives Product portfolio management the same view as a selecting team and no longer raises tech.undecided.availability-outside-receiving-teams. No event is written for it until the row from Transfer candidate availability to Product portfolio management is drawn and a cross-domain contract exists; which Product portfolio management role calls is a role question (contract open question 1)."
+  - "Forming the first members of a new Product Team (mgmt:journey/new-venture-to-running-team, stage 5) or rebuilding a team: decided (C-29, 10 December 2026); list-available-members gives Product portfolio management the same view as a selecting team and no longer raises tech.undecided.availability-outside-receiving-teams. Third open register (10 December 2026): the event members-available-for-forming-or-rebuilding and its cross-domain contract are written as drafts (tech3-014); the Chief technology officer asks and reads, with the Portfolio steward contributing (R-54). The Management side's consuming operation is for mgmt-strategy-governance to add; until then the tool check warns that no operation consumes the event."
   - "No event is written for the Business Support Team: its context map does not mirror the row, so no cross-domain contract exists for that side (contract open question 3)."
   - "No operation records the member's own confirmation: no role in the graph stands for a member, and whether a member may decline to be put forward is open (contract open question 4). It is named as an input fact of approve-listing."
   - "tech.not-ready.listing-not-approved is in the contract and no operation raises it: listing is the effect of approve-listing itself."

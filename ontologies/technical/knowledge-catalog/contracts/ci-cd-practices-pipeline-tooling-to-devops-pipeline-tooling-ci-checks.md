@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: tech:subdomain/ci-cd-practices-pipeline-tooling
   to: pt:subdomain/devops
-  carries: "pipeline tooling, CI checks"
+  carries: "pipeline tooling, CI checks and release practice; lessons from release incidents back"
   maps:
     - ontologies/technical/domain-models/context-map.md
     - ontologies/product-team/domain-models/context-map.md
@@ -16,9 +16,30 @@ graph_nodes:
   - tech:subdomain/ci-cd-practices-pipeline-tooling
   - pt:subdomain/devops
   - tech:capability/dependency-watch-tooling
+  - tech:capability/pipeline-tooling-provision
+  - tech:capability/documentation-and-permissions-checks
+  - tech:capability/component-inventory-tooling
+  - tech:capability/mcp-catalog-refresh
+  - tech:capability/ontology-check-integration
+  - tech:capability/mandatory-change-tooling
+  - tech:capability/release-and-roll-back-practice
+  - tech:capability/contract-compatibility-checking
+  - tech:capability/openapi-specification-generation
+  - tech:capability/permissions-file-tooling
 sources:
-  - "ontologies/technical/domain-models/context-map.md (Other Durion teams, Product Teams: CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team; Domain coupling: Delivery Practices & Tooling to Product Teams, open host service)"
-  - "ontologies/product-team/domain-models/context-map.md (Other Durion teams, Technical Team: DevOps | pipeline tooling, CI checks | Into the Product Team)"
+  - "ontologies/technical/domain-models/context-map.md (Other Durion teams, Product Teams: CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back | Two-way; Domain coupling: Delivery Practices & Tooling to Product Teams, open host service)"
+  - "ontologies/product-team/domain-models/context-map.md (Other Durion teams, Technical Team: DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back | Two-way)"
+  - tech:catalog/contract/documentation-and-permissions-checks
+  - tech:catalog/contract/component-inventory-tooling
+  - tech:catalog/contract/mcp-catalog-refresh
+  - tech:catalog/contract/ontology-check-integration
+  - tech:catalog/contract/mandatory-change-tooling
+  - tech:catalog/contract/release-and-roll-back-practice
+  - tech:catalog/contract/contract-compatibility-checking
+  - tech:catalog/contract/openapi-specification-generation
+  - tech:catalog/contract/permissions-file-tooling
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-011)
   - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\")"
   - tech:catalog/capability/dependency-watch-tooling
   - tech:catalog/specification/dependency-watch-tooling
@@ -37,14 +58,14 @@ sources:
 
 # Pipeline tooling and CI checks: cross-domain contract
 
-CI/CD practices & pipeline tooling makes pipeline tooling and CI checks available to each Product Team's DevOps, which runs them in the pipeline the team operates. Written from Dependency watch tooling (`bss:journey/vulnerability-remediation`, stage 1); the row also carries the subdomain's other tooling and checks, which other capabilities may add to this contract.
+CI/CD practices & pipeline tooling makes pipeline tooling, CI checks and release practice available to each Product Team's DevOps, which runs them in the pipeline the team operates; lessons from release incidents come back. First written from Dependency watch tooling (`bss:journey/vulnerability-remediation`, stage 1); the third open register (tech3-011, 10 December 2026) carried the widened row label into it and added the subdomain's other tooling, the API documentation & contract tooling released through this row, and the release practice.
 
 ## Context-map link realized
 
-- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
-- Product Team context map, Other Durion teams, Technical Team: "DevOps | pipeline tooling, CI checks | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Other Durion teams, Technical Team: "DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps word what crosses the same way, and both show it one-way, into the Product Team. The Technical map names no Product Team subdomain; the Product Team map names DevOps, which this contract uses.
+The two maps word what crosses the same way and both show it two-way (open register, tech-075; open register 2, Q-126, which widened the label). The Technical map names no Product Team subdomain; the Product Team map names DevOps, which this contract uses.
 
 ## Owner
 

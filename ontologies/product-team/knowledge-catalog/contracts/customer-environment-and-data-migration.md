@@ -64,8 +64,9 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 5. It sets up no billing for the customer, buys nothing from a provider and signs or ends no contract with a vendor (capability entry, Where it sits and Exceptions; `pt:journey/customer-environment-setup`, stage 5 is Billing integration operation; no scenario).
 6. When the customer does not accept the setup, the setup returns here with a defect list; the defects are corrected and the result, approved again by the Delivery engineer, is handed back for acceptance. A second refusal goes to Customer success & accounts for a remedy and is not handled here (scenario "A setup the customer does not accept returns with a defect list"; Customer Experience 1).
 7. It recovers, returns or moves no data held with a leaving vendor: that is Vendor data recovery, in DevOps (`pt:capability/vendor-data-recovery`; Product Development 11; open register 2, pt2-051; no scenario).
+8. A migration that fails part-way, or whose result the Delivery engineer declines, is rolled back and nothing goes live; the next step with the customer stays in Customer onboarding & education (third open register, pt3-047 `failed-migration-or-unaccepted-setup`, narrowed, 10 December 2026, with `pt-customer-experience` and `bss-data-management-security` consenting in round 3; *draft*, no scenario yet).
 
-It promises nothing about how long a migration takes, what happens to a failed or partial migration, or how migrated data is classified (open questions 2 and 5).
+It promises nothing about how long a migration takes, how long an unaccepted environment is kept, or how migrated data is classified (open questions 2 and 5).
 
 ## Error behaviour
 
@@ -75,14 +76,14 @@ It promises nothing about how long a migration takes, what happens to a failed o
 | --- | --- | --- | --- |
 | An environment is to be set up or data migrated and no setup has been stated from Customer onboarding (precondition 1) | `pt.not-ready.customer-setup-not-stated` | No environment is set up and no data is migrated | Has the Onboarding specialist state the setup |
 | The result is to be handed back and the Delivery engineer has not approved it (precondition 2) | `pt.not-ready.migration-result-not-approved` | Nothing is handed back (guarantee 2) | Takes the result to the Delivery engineer |
-| The Delivery engineer declines the migration result | `pt.declined.migration-result-not-accepted` | The result does not stand; nothing is handed back. Open: what happens to the environment and the data already in it (open question 5) | Has the migration done again |
+| The Delivery engineer declines the migration result | `pt.declined.migration-result-not-accepted` | The result does not stand; nothing is handed back; the migration is rolled back and nothing goes live (guarantee 8) | Has the migration done again, or leaves the next step with the customer to Customer onboarding & education |
 | A customer's environment or migration result is looked for and none exists | `pt.not-found.customer-environment-not-found` | Nothing is changed | Checks whether a setup was stated |
 | The capability is asked to lead the setup, record the customer's acceptance, build an integration or set up billing | `pt.not-permitted.customer-setup-step-done-where-it-sits` | None of it is done here (guarantees 3 and 5) | Takes it to where it sits: Customer onboarding & education, Product engineering, or Billing integration operation in DevOps |
 | The capability is asked to grant access to the environment | `pt.not-permitted.production-access-granted-in-identity-access-management` | No access is changed here (guarantee 4) | Passes an access request to Identity & access management (Business Support Team) |
 | The cloud or technology provider the environment runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No environment or migration is recorded as complete | Tries again; a failing product is handled as a product incident |
 | It must be said how migrated customer data is classified or what privacy requires of it | `pt.undecided.migrated-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
 | It must be said whether the customer's users' access falls under Identity & access management | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (open question 3) |
-| A migration fails part-way | `pt.undecided.failed-migration-or-unaccepted-setup` | Open: nothing is removed on an assumed rule. The unaccepted-setup half of the code is settled (guarantee 6; Customer Experience 1) | Stops and raises the open question (open question 5) |
+| A migration has failed or been declined and been rolled back (guarantee 8), and it must be said how long the unaccepted environment is kept | `pt.undecided.failed-migration-or-unaccepted-setup` (narrowed to the retention half, third open register pt3-047) | The migration is rolled back and nothing goes live; the environment is not removed on an assumed period | Stops and raises the open question (open question 5; retention content, P) |
 | The capability is called at a vendor exit, to recover, return or move data held with a leaving vendor | `pt.not-permitted.vendor-exit-data-recovered-in-vendor-data-recovery` (new, proposed) | Nothing is moved, returned or deleted under this contract (guarantee 7) | Takes it to Vendor data recovery in DevOps |
 
 ## Rules enforced
@@ -113,7 +114,8 @@ Question 1 is settled; the rest are parked.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
 3. **Customer user accounts:** Identity & access management or the Product Team alone.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.
-5. **A failed or partial migration.** A customer that does not accept is settled (guarantee 6; Customer Experience 1).
+5. **A failed or partial migration.** A customer that does not accept is settled (guarantee 6; Customer Experience 1). A failed or declined migration is settled (third open register, pt3-047, 10 December 2026): it is rolled back, nothing goes live, and the next step with the customer stays in Customer onboarding & education (guarantee 8). Still open: how long an unaccepted environment is kept. That is retention content (P); no figure has been decided, and the narrowed code stays until it is.
+3a. **Customer user accounts at setup.** For closure it is settled that the customer's own user accounts are DevOps work and that Identity & access management covers Durion's people only (third open register, pt3-047 `customer-access-closure-scope`). Whether that settles open question 3 for setup too (`pt.undecided.customer-access-on-environment-setup`) is not stated; it is listed for the steward.
 6. **What the setup request must hold, and which side owns what the context-map row carries.**
 7. **The line with Production infrastructure operation**, which also provides a customer's environment.
 8. **Guarantee 5 has no scenario.**

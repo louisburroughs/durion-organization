@@ -130,7 +130,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "Also from the customer directly (a self-service upgrade) and, for a negotiated expansion, from Sales & customer contracts. Open: no context-map row carries it from Customer success & accounts."
+        note: "Also from the customer directly (a self-service upgrade) and, for a negotiated expansion, from Sales & customer contracts. From Customer success & accounts it travels on the widened row 'A change or ending of a subscription asked for by the customer, or at off-boarding; moving an existing customer at renewal' (third open register pt3-048)."
     outputs:
       - fact: "The active subscription, or the subscription as changed or ended"
         to: "pt:subdomain/pricing-subscriptions"
@@ -144,10 +144,9 @@ operations:
       - "pt.not-found.subscription-not-found"
       - "pt.not-ready.plan-not-configured-in-billing"
       - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
-      - "pt.undecided.subscription-change-outside-plan-rules"
+      - "pt.declined.subscription-change-outside-plan-rules"
       - "pt.not-ready.expansion-setup-not-agreed"
       - "pt.not-ready.change-before-renewal"
-      - "pt.undecided.subscription-change-handover-not-agreed"
       - "pt.provider-unavailable.billing-service-not-reachable"
     permission: "pt:permission/subscription-order-handling/record-subscription-change"
     callers:
@@ -156,8 +155,8 @@ operations:
         - "pt:role/customer-success-partner"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Settled: existing customers move at renewal (steward survey, Go-to-Market 14); self-service upgrades come straight here and negotiated expansions only once setup is agreed (Go-to-Market 15). Still open: changes arriving from Customer success & accounts have no context-map row (contract open question 3)."
+    open: false
+    open_note: "Settled: existing customers move at renewal (steward survey, Go-to-Market 14); self-service upgrades come straight here and negotiated expansions only once setup is agreed (Go-to-Market 15). Settled (third open register pt3-048, 10 December 2026): changes from Customer success & accounts travel on the widened row 112; a change the plan's rules do not cover is declined (pt.declined.subscription-change-outside-plan-rules) and referred to Customer terms negotiation as a contract change."
 
   - id: "pt:operation/subscription-order-handling/record-subscription-end"
     purpose: "End a customer's subscription when the customer is off-boarded or the product is retired."
@@ -172,7 +171,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "For a retirement, from the Retirement coordinator. Open: no context-map row carries either."
+        note: "An off-boarding arrives on the widened Customer success & accounts row (third open register pt3-048). For a retirement, from the Retirement coordinator; open: no context-map row carries a wind-down or a hand-over to another team (pt.undecided.subscription-change-handover-not-agreed, narrowed to that half)."
     outputs:
       - fact: "The active subscription, or the subscription as changed or ended"
         to: "pt:subdomain/pricing-subscriptions"
@@ -196,7 +195,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How an off-boarding or a retirement reaches Pricing & subscriptions is open (contract open question 3)."
+    open_note: "Settled: an off-boarding reaches Pricing & subscriptions on the widened row 112 (third open register pt3-048). Still open: how a product's wind-down or a hand-over to another team reaches it (contract open question 3)."
 
   - id: "pt:operation/subscription-order-handling/read-subscription"
     purpose: "Read a customer's subscription: its plan, its price and whether it is taken, active, changed or ended."

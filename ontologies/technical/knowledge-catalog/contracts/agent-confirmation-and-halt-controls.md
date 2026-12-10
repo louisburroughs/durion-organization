@@ -34,7 +34,7 @@ Promises a Product Team that the controls it is offered let it set its agent's a
 | The autonomy requirements | What autonomy levels and checks the controls must make possible | Agent requirements drafting (same subdomain; `tech:journey/agent-control-tooling-release`, stage 1). Open: none is approved (entry, open question 4) | no | always |
 | The mapping onto the tool catalog | How the controls attach to the tools a generated catalog exposes; a tool's confirmation needs are declared in `permissions.yaml` (Business Support decisions-steward-survey, Data Management & Security 3) | MCP generator maintainer (`tech:role/mcp-generator-maintainer`; graph, contributing role) | no | to link to the tool catalog |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
-| Test data | Data used to test the controls | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled) | Open | Open |
+| Test data | Data used to test the controls | Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register, 10 December 2026, draft) | no | to test |
 | The verification or the decline | The Agent tooling engineer's decision on the built controls | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the controls |
 
 ## Outputs
@@ -66,7 +66,7 @@ Promises a Product Team that the controls it is offered let it set its agent's a
 
 ## Error behaviour
 
-`tech.not-ready.tooling-sandbox-not-ready` and `tech.undecided.sandbox-data-rules-not-stated` exist. `tech.undecided.agent-tooling-for-corporate-systems` is no longer raised here: corporate agents get the same controls (Data Management & Security 3). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.tooling-sandbox-not-ready` exists; `tech.declined.data-not-allowed-in-tools-development-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). `tech.undecided.agent-tooling-for-corporate-systems` is no longer raised here: corporate agents get the same controls (Data Management & Security 3). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Promises a Product Team that the controls it is offered let it set its agent's a
 | Controls are to be built and no AI agent requirement states the autonomy levels and checks they must make possible | `tech.undecided.autonomy-levels-not-defined` | No autonomy level is fixed on an assumption (guarantee 4) | Stops and raises the open question with Agent requirements drafting (entry, open question 4) |
 | Controls are to halt an agent with no person's approval and the rules for an automatic halt are not written | `tech.undecided.automatic-halt-rules-not-written` | No automatic halt is built in (guarantee 4) | Stops and raises the open question (entry, open question 3) |
 | Controls are to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
-| Data is to be used to test the controls and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No data is used on an assumption | Stops and raises the open question |
+| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used to test the controls (P-78) | `tech.declined.data-not-allowed-in-tools-development-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data or the Technical Team's own test accounts |
 | Controls are asked for, or are to be relied on, and the Agent tooling engineer has not verified them | `tech.not-ready.agent-controls-not-verified` | They are available to no team (guarantee 1) | Puts the built controls to the Agent tooling engineer |
 | The Agent tooling engineer declines the built controls | `tech.declined.agent-controls-not-accepted` | The build does not stand; controls verified earlier are unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or verified controls are asked about, verified or declined and none exist | `tech.not-found.agent-controls-not-found` | Nothing is changed or returned; built controls are not returned as verified | Checks what is meant, or has controls built |

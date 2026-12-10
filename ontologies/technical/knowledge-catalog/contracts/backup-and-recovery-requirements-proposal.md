@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-030)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046)
 ---
 
 # Backup and recovery requirements proposal: capability contract
@@ -52,6 +53,7 @@ The drafting inputs (backup and recovery patterns from Reference architectures &
 3. For a revision: the requirements concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
 4. For a draft drawn on the corporate continuity plan: Open (entry, open question 2). The draft comes from Reliability & observability practices, where it is drafted (the drafting operation of this capability is removed: open register 2, tech2-030), and is reviewed by Records management & retention and Security policy & risk before submission (tech-042).
 5. For a submitted proposal to be read: it has been submitted (guarantee 1).
+6. For a resubmission of requirements Standards returned: the new version answers each of Standards' recorded reasons (third open register, tech3-046).
 
 ## Guarantees
 
@@ -62,6 +64,7 @@ The drafting inputs (backup and recovery patterns from Reference architectures &
 5. This capability runs, checks or rehearses no product's backups or recovery; each Product Team meets the approved requirements in its own product ("Proposed requirements bind no team and run no product's backups"; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
 6. Nothing in the corporate continuity plan is set or changed here ("The proposal does not set the corporate continuity plan"; same policy, points 1 and 2).
 7. Backup and recovery requirements reach Standards only as submitted by Technical standards, and are decided in Standards' one approval capability ("Backup and recovery requirements reach Standards only through Technical standards"; steward survey, Architecture & Standards 4).
+8. Requirements Standards returned may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions; a new version that does not answer each reason is not submitted, and the returned proposal stays as returned (third open register, tech3-046). No scenario states it.
 
 Not promised, because nothing recorded supports it: what a testable form requires (entry, open question 1); what the requirements hold (open question 4). The hearing of the teams the requirements would bind is not promised here: it sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034; open question 5).
 
@@ -81,7 +84,7 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 | It is needed what a testable form requires | `tech.undecided.backup-requirements-testability-not-defined` | Nothing is submitted on an assumed form | Stops and raises the open question (entry, open question 1) |
 | It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
 | A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
-| Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question |
+| Returned requirements are put forward again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (new; third open register, tech3-046; replaces the retired `tech.undecided.standard-proposal-resubmission-after-decline`) | Nothing is submitted; the returned proposal stays as returned (precondition 6; guarantee 8) | Redrafts to answer each reason, then puts the new version forward again |
 
 ## Rules enforced
 

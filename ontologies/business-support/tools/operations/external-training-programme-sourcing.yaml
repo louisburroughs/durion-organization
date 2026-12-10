@@ -135,7 +135,7 @@ operations:
         from: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: always
-        note: "Bought by the people-practice trainer at stage 4 from the Business Support Team's agreed budget (Operating budget management), within the Management Team's limits (People Enablement 9)."
+        note: "Bought by the people-practice trainer at stage 4 from the Business Support Team's agreed budget (Operating budget management), within the Management Team's limits (People Enablement 9). No separate Business Support limit: the Management Team's outside-buying limit applies, above it the above-limit route (third open register, P-05 and P-31; the upper dollar cap is not yet set)."
       - fact: "Published role and pay frameworks"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false

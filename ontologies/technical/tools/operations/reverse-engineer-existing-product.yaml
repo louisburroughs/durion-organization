@@ -42,10 +42,9 @@ operations:
       - fact: "A drafted method revision"
         to: "tech:role/ontology-methodologist"
         personal_data: false
-    preconditions: [3]
-    guarantees: [1]
+    preconditions: []
+    guarantees: [1, 8]
     errors:
-      - "tech.undecided.artifact-personal-data-handling-not-defined"
       - "tech.declined.outside-reverse-engineer-existing-product"
     permission: "tech:permission/reverse-engineer-existing-product/propose-method-revision"
     callers:
@@ -61,8 +60,8 @@ operations:
       approver_role: "tech:role/ontology-methodologist"
       moment: before_effect
       what_is_approved: "That the drafted revision becomes the method and tooling teams run."
-    open: true
-    open_note: "Contract open question 2: personal data in the artifacts."
+    open: false
+    open_note: "Contract open question 2 set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-method-revision"
     purpose: "Approve or decline a drafted revision of the method and tooling."
@@ -145,8 +144,9 @@ operations:
       artifact it came from; none enters the team's working drafts until the Domain modeler accepts it.
     when_not_to_use: >-
       It approves no meaning, puts nothing in the catalog as accepted, marks no artifact's currency
-      and changes nothing in the product's ontology or code. Do not run it on artifacts that may hold
-      personal data while their handling is open. The Technical Team runs it on a team's code,
+      and changes nothing in the product's ontology or code. It reads artifacts only inside the
+      Product Team's own environment and copies no value into a draft; suspected personal data is
+      listed to the team as "found, not copied" (P-69 A). The Technical Team runs it on a team's code,
       stories, decision records and business-rule documents only at the team's request, producing
       labelled proposals the team reviews (Product Ontology 17; Q-126, second confirmation cycle).
     inputs:
@@ -154,7 +154,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "They may hold personal data; handling is open (contract open question 2)."
+        note: "They may hold personal data; read only inside the Product Team's environment, no value copied (contract precondition 3, guarantee 8; P-69 A)."
       - fact: "The stage being drafted"
         from: "pt:role/domain-modeler"
         personal_data: false
@@ -171,12 +171,11 @@ operations:
         to: "pt:role/product-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5, 6, 7]
+    guarantees: [2, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.reverse-engineering-method-not-approved"
       - "tech.not-found.product-artifacts-not-found"
       - "tech.provider-unavailable.product-artifacts-not-readable"
-      - "tech.undecided.artifact-personal-data-handling-not-defined"
       - "tech.declined.outside-reverse-engineer-existing-product"
     permission: "tech:permission/reverse-engineer-existing-product/propose-ontology-drafts"
     callers:
@@ -192,8 +191,8 @@ operations:
       approver_role: "pt:role/domain-modeler"
       moment: before_effect
       what_is_approved: "Which drafts enter the team's own working drafts; not their meaning."
-    open: true
-    open_note: "Contract open question 2: personal data in the artifacts. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
+    open: false
+    open_note: "Contract open question 2 set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
     purpose: "Accept or decline ontology drafts into the team's own working drafts."

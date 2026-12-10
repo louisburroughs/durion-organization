@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/above-limit-contract-signature
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
 ---
 
 # Dispute settlement and resolution
@@ -28,7 +29,7 @@ Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdo
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
+- Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`). *Decided 10 December 2026 (third open register, R-18, mgmt3-095):* the role is relabelled "Disputes and claims lead" (id kept) and decides within delegated limits; the graph label is changed by the steward.
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "insurance recovery and update of the risk register".
 - The journey names the Chief executive officer (`mgmt:role/chief-executive-officer`) at stage 7, beside Above-limit contract signature; what the CEO decides there is not recorded (open question 1).
 
@@ -52,10 +53,11 @@ Settled by the sources:
 - The legal judgement in a settlement comes from outside counsel; a Management role works with it ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 6).
 - The dispute is ended in Disputes & claims; Business Support's Legal domain supports and does not settle (policy, points 1 and 2).
 - A judgment, or a withdrawal by the other party, ends the dispute without a Durion decision; it is recorded.
+- Who decides to pursue, settle or withdraw, or to agree an agency penalty (third open register, P-24, mgmt3-068; policy content The Board set, draft; structure now, figures later): the Disputes and claims lead decides inside a delegated limit. The matter goes to the board if it is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between. No figure is set for the delegated limit or the material figure.
 
 Not settled; each is an open question:
 
-- Who in the Management Team decides to settle, and at what level the board is involved (journey gap, stage 6).
+- The figures: the Disputes and claims lead's delegated limit and the board's material figure (P-24 sets the structure only).
 - Whether a settlement is a contract that is tested against a delegated signature limit and signed in Governance, and which limit applies to a matter of the corporation's own (policy, open questions; the limits have no values).
 - Who pays a settlement or a judgment: no capability names it (journey gap, stage 8).
 - Whether the insurer must agree to a settlement (gap in `mgmt:journey/insurance-claim`, stage 3).
