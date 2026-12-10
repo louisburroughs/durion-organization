@@ -246,7 +246,7 @@ operations:
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "Sent when the case starts, after the member has been told; its own message, separate from the departure notice, and never stating the grounds (Q-036; The Board's answer C-01). The row into Responsibilities & TMLUs is drawn by the cartographer; no cross-domain contract yet, so no consumed event is written."
+        note: "Sent when the case starts, after the member has been told; its own message, separate from the departure notice, and never stating the grounds (Q-036; The Board's answer C-01). Consumed as mgmt:event/termination-decision/case-start-notified under mgmt:catalog/contract/employment-separation-to-pt-responsibilities-tmlus-case-start-notice (third open register, pt3-013 and mgmt3-015, 10 December 2026)."
       - fact: "That the original has not arrived at Governance and is still needed"
         from: "mgmt:subdomain/governance"
         personal_data: true
@@ -274,12 +274,19 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled 10 December 2026: the team keeps a marked copy (Q-033), and Employment & separation's notice starts the hand-over (Q-036; C-01). No cross-domain contract exists for the original's row (Product Team context map line 285) or the notice's row, so no event is written (contract open question 1). Settled (third open register, 10 December 2026): the copy is kept as long as the record it belongs to, under the same schedule and hold check, and disposed of with it (P-44); the Corporate secretary covers the governance role when its holder is the member concerned, and if one person holds both roles the team names another member by consensus (R-41). Still no event for the original (pt3-013; mgmt3-015 writes the case-notice contract)."
+    open_note: "Settled 10 December 2026: the team keeps a marked copy (Q-033), and Employment & separation's notice starts the hand-over (Q-036; C-01). No cross-domain contract exists for the original's row (Product Team context map line 285) or the notice's row, so no event is written (contract open question 1). Settled (third open register, 10 December 2026): the copy is kept as long as the record it belongs to, under the same schedule and hold check, and disposed of with it (P-44); the Corporate secretary covers the governance role when its holder is the member concerned, and if one person holds both roles the team names another member by consensus (R-41). The case-start notice is now consumed as mgmt:event/termination-decision/case-start-notified (pt3-013; mgmt3-015); the original's own row still has no event."
 
-events: []
+events:
+  - id: "mgmt:event/termination-decision/case-start-notified"
+    direction: consumes
+    fact: "Notice that a case under the TMLU procedures concerning a member has started and that the original TMLU is to be handed to Governance; no grounds"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-pt-responsibilities-tmlus-case-start-notice"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "pt:operation/tmlu-record-keeping/hand-over-tmlu-original"
 
 open_questions:
-  - "No event is written: no cross-domain contract links Responsibilities & TMLUs with Records management & retention, with Governance or with Employment & separation (contract open question 1)."
+  - "No event is written for the original or for Records management & retention: no cross-domain contract links Responsibilities & TMLUs with them or with Governance (contract open question 1). The case-start notice from Employment & separation is the one consumed event (third open register, pt3-013, 10 December 2026)."
   - "Settled (second-register confirmation 2): hand-over-tmlu-original passes the original to Governance only when a termination case starts; pt.undecided.original-tmlu-custody is no longer raised."
   - "No operation closes or moves the record of a member who leaves, is removed or transfers (contract open question 6)."
   - "No operation produces records for a case (pt:journey/tmlu-record-retention, stage 3): how that is done without exposing other members' records is not recorded."
