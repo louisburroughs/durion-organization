@@ -113,6 +113,8 @@ operations:
     errors:
       - "tech.not-ready.validation-result-not-prepared"
       - "tech.undecided.validation-contexts-not-defined"
+      - "tech.not-ready.agent-tooling-not-used-beyond-origin"
+      - "tech.not-ready.steward-meaning-check-missing"
     permission: "tech:permission/cross-context-validation/approve-validation-result"
     callers:
       roles:
@@ -125,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result stands and, where it shows the item working beyond its origin, that the item passes on as a validated innovation."
     open: true
-    open_note: "Agent tooling not shown to work is returned to Automation & agent tooling and tooling that holds up goes on to Reuse readiness assessment (AI & Agent Engineering 11); no context-map row carries the return, and the code for a result on agent tooling not in use beyond its origin team is to be defined (survey knock-on notes). Still open: how many teams count, and what happens to other items that do not hold up (contract open questions 2 and 4). For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); the code for a result that does not state it is to be defined (survey knock-on notes)."
+    open_note: "Agent tooling not shown to work is returned to Automation & agent tooling and tooling that holds up goes on to Reuse readiness assessment (AI & Agent Engineering 11); no context-map row carries the return; a result on agent tooling not in use beyond its origin team raises tech.not-ready.agent-tooling-not-used-beyond-origin (open register 2, tech2-034, Proposal). Still open: how many teams count, and what happens to other items that do not hold up (contract open questions 2 and 4). For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); a result that does not state it raises tech.not-ready.steward-meaning-check-missing (open register 2, tech2-035)."
 
   - id: "tech:operation/cross-context-validation/decline-validation-result"
     purpose: "Decline a prepared validation result, so that it stands for nothing."

@@ -42,7 +42,7 @@ Promises Component sourcing (build or buy) and Packaging & dissemination, which 
 | The intake check, awaiting a decision | The check | Component maintainer | no |
 | The component in the maintained reusable set | That the component is in the set and maintained in Reusable frameworks & components | Reusable frameworks & components (Component maintenance and release; Recommendation and adoption register) | no |
 | That the candidate is not taken in | That the candidate was declined, or the request was not one this capability takes | Whoever handed it over. Open: what happens next (entry, open question 3) | no |
-| A review of a component already in the set | That a withdrawn outcome covers a component already in the set, which is to be reviewed, not removed | Reusable frameworks & components (Component maintainer). Open: which capability holds the review (entry, open question 2) | no |
+| A review of a component already in the set | That a withdrawn outcome covers a component already in the set, which is to be reviewed, not removed | Component sourcing (build or buy): Build-or-buy evaluation holds the review (tech-044); sent by the operation `withdraw-pending-intake` (open register 2, tech2-020) | no |
 
 ## Preconditions
 
@@ -110,7 +110,7 @@ Outside this journey: Component maintenance and release (`tech:capability/compon
 ## Open questions
 
 1. What the intake criteria are (entry, open question 1).
-2. Decided: a licence record and a standing outcome before intake (Architecture & Standards 8). Which capability holds the review after a withdrawal is not named (entry, open question 2).
+2. Decided: a licence record and a standing outcome before intake (Architecture & Standards 8). Build-or-buy evaluation holds the review after a withdrawal (tech-044); the tool design's `withdraw-pending-intake` stops pending intake and sends the review there (open register 2, tech2-020).
 3. What happens to a declined candidate (entry, open question 3).
 4. Decided: intake leaves Business Support's licence-clearance journey (Architecture & Standards 8; entry, open question 4).
 5. Whether a component taken in is thereby recommended (entry, open question 5).

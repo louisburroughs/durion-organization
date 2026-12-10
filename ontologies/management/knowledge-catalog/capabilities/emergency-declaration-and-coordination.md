@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
 ---
 
 # Emergency declaration and coordination
@@ -60,7 +61,7 @@ Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-
 ## Ends when
 
 - In *Making an insurance claim*: notice of the loss or incident has reached the Enterprise risk officer, so that Insurance programme management can decide whether the insurer is notified (stage 1 to stage 2).
-- In general: the emergency is closed in Enterprise risk and returned to the teams, the binding decisions taken during it are recorded and stop binding, and they are reviewed afterwards (decided 7 December 2026, steward survey Risk & Compliance 1); lessons reach the continuity plan and the risk register (outcome of *Declaring and coordinating an emergency*, a candidate journey). Where the review afterwards sits is not decided (gap, stage 7).
+- In general: the emergency is closed in Enterprise risk and returned to the teams, the binding decisions taken during it are recorded and stop binding, and they are reviewed afterwards (decided 7 December 2026, steward survey Risk & Compliance 1); lessons reach the continuity plan and the risk register (outcome of *Declaring and coordinating an emergency*, a candidate journey). *Decided 10 December 2026 (second open register, mgmt2-042):* the review afterwards sits in Enterprise risk, in this capability, at stage 7 of the journey; its result goes to Governance over row 42 for the board and reaches the board through `mgmt:capability/board-reporting`.
 
 ## Exceptions
 
@@ -84,7 +85,7 @@ Not settled; each is an open question:
 
 - The criteria for declaring (parked as policy content in the steward survey).
 - What the binding decisions may cover, beyond their duration and the Technical Team's production limit.
-- Where the review of the binding decisions afterwards sits.
+- Who reviews the binding decisions afterwards (a role question; where the review sits is decided, second open register mgmt2-042).
 
 ## Rules it depends on
 
@@ -97,7 +98,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/insurance-claim`, stage 1, "Notice of the loss or claim to Enterprise risk".
-- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/cross-team-emergency` (stages 2, 3 and 6), `mgmt:journey/emergency-communications` (1), `mgmt:journey/customer-data-loss-risk-report` (5), `mgmt:journey/product-cover-arrangement` (2), `pt:journey/emergency-referral` (2), `pt:journey/product-incident` (6), `tech:journey/emergency-referral-and-response` (2) and `bss:journey/security-incident-response` (4).
+- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/cross-team-emergency` (stages 2, 3 and 6; stage 7 for the review afterwards, second open register mgmt2-042, graph edge listed in its apply notes), `mgmt:journey/emergency-communications` (1), `mgmt:journey/customer-data-loss-risk-report` (5), `mgmt:journey/product-cover-arrangement` (2), `pt:journey/emergency-referral` (2), `pt:journey/product-incident` (6), `tech:journey/emergency-referral-and-response` (2) and `bss:journey/security-incident-response` (4).
 
 ## Specification
 
@@ -111,11 +112,11 @@ Not settled; each is an open question:
 
 1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does if they cannot agree in time. Still open: which role in Enterprise risk declares (domain map, open question 7).
 2. The criteria for "crosses teams or cannot wait for consensus" (parked as policy content in the steward survey).
-3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. Still open: where the review sits (gap, stage 7), and what a closure must record.
+3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. *Decided 10 December 2026 (second open register, mgmt2-042):* the review sits in Enterprise risk, in this capability (operation `record-binding-decision-review`, after `record-emergency-closure`, at stage 7), and its result goes to Governance over row 42 for the board. Still open: who reviews (a role question), and what a closure must record.
 4. What the binding decisions may cover beyond their duration and the Technical Team's production limit, and how they sit with a team's autonomy over its own product.
 5. What a notice of a loss from a declared emergency must hold for Insurance programme management. Every possibly insured loss, from any incident or team, is taken in by Insurance programme management (steward survey Risk & Compliance 3).
 6. *Settled in principle (steward survey Risk & Compliance 2):* the owning team refers through its Consensus decisions & escalation subdomain; for a Management domain that is the Management Team's own Consensus decisions & escalation, but no context-map row carries it yet.
 7. What the AI-assisted secondary mode may do (summaries, a log of decisions) and with which limits.
 8. Whether the record of an emergency may hold facts about people (those affected, those involved), and under which privacy rule. Needs a requirement from `bss-data-management-security`.
 9. Whether a law, an insurance policy or a customer contract requires notice within a time when an emergency is declared (US federal, Delaware, the states involved, which are not listed; Canada). No source is in the RAG; no law is stated.
-10. No capability names a corporate review of a declared emergency (gap, *Declaring and coordinating an emergency*, stage 7).
+10. *Decided 10 December 2026 (second open register, mgmt2-042):* the corporate review of a declared emergency's binding decisions is this capability's, at stage 7 of *Declaring and coordinating an emergency*; the stage 7 gap goes (listed in the apply notes). The teams' post-incident reviews stay the teams'.

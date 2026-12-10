@@ -3,8 +3,10 @@
 # steward: TBD
 # capability: mgmt:capability/corporate-bonus-rule-setting
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
-# Not covered, because undecided: the content of the rules (pt-051); who decides them.
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-056, pt2-025)
+# Not covered, because undecided: the content of the rules (pt-051); how often they are reviewed (mgmt2-057).
 # See Open questions in capabilities/corporate-bonus-rule-setting.md.
 Feature: Corporate bonus rule setting
 

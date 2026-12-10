@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
 ---
 
 # Bonus structure design: capability contract
@@ -106,11 +107,13 @@ What happens when Payroll & benefits cannot pay an allocation it has received is
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/role-and-pay-frameworks` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Not `requires`: the corporate bonus rules are set in Governance, not in the frameworks (Finance 3); the Governance capability that holds them is `mgmt:capability/corporate-bonus-rule-setting` (pt-050), which stage 1 uses in place of Role and pay frameworks once the graph is changed |
+| `mgmt:capability/corporate-bonus-rule-setting` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Order only, not `requires`: the rules' content is not recorded (pt-050). The corporate bonus rules are set in Governance (Finance 3); the team designs its bonus structure within them (pt2-025, Board answer 6) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2 |
 | `pt:capability/bonus-structure-design` | requires | `pt:capability/consensus-decision-making` | Precondition 3: a structure is the team's only on a consensus decision. Allocations under it need none (Finance 1) |
 | `pt:capability/bonus-structure-design` | precedes | `pt:capability/team-decision-record` | Stage 2 before stage 3; the record holds the structure, not the allocations (Finance 4) |
 | `pt:capability/bonus-structure-design` | triggers | `mgmt:capability/bonus-payout` | Guarantee 7: sending the allocations at stage 4 starts the payout (context-map link "bonus allocations"; trigger of `mgmt:journey/profit-share-bonus-payout`; Finance 4). The graph has `precedes`; `triggers` is listed for the graph |
+
+Removed (pt2-025, 10 December 2026, Board answer 6): the use of `mgmt:capability/role-and-pay-frameworks` at stage 1 and its `precedes` edge to this capability. Role and pay frameworks sets roles and base pay only and holds no bonus rules.
 
 No typed edge is reported to `pt:capability/responsibility-allocation` (same stage). The context map sends the bonus structure to Responsibilities & TMLUs and the journey names the TMLU steward, but no source shows that either capability waits for, starts or runs alongside the other (question 5). `pt:capability/profit-share-allocation` makes precondition 4 true but is not used by this journey, so no edge is reported here.
 

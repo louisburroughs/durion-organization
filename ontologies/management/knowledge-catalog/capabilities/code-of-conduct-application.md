@@ -119,3 +119,4 @@ A conduct concern about a member names that member and usually the person who ra
 7. *Settled (steward survey decision, Team Management 11):* this capability tells the team nothing of the complaint; Employment & separation tells the team only that the member's responsibilities need cover for a time.
 8. **Law.** Any protection for a person who raises a concern, or rule on keeping a record of it (United States federal and state, states not listed; Canada federal and provincial), is not in the RAG.
 9. **Role question, parked:** who holds the consensus facilitator role and whether it rotates (Management domain map, open question 7).
+10. **Mixed complaint.** The hand-over text (open register mgmt2-013) sends a mixed complaint to the board; no source defines a mixed complaint, or says whether it reaches the board directly or through Governance's intake (the policy on complaints received in Governance has Governance take a C-level complaint to the board).

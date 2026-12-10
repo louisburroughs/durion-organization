@@ -161,6 +161,54 @@ operations:
     open: true
     open_note: "Where a declined candidate goes next is open (contract open question 3); the output has no destination."
 
+  - id: "tech:operation/component-intake/withdraw-pending-intake"
+    purpose: "Stop the pending intake of a candidate component whose build-or-buy outcome has been withdrawn, and send a component already in the set for review without removing it."
+    kind: command
+    when_to_use: >-
+      Use it when Build-or-buy evaluation withdraws the outcome a sourced or built component follows
+      (steward survey, Architecture & Standards 8). A pending intake check stops; a component already
+      in the maintained reusable set is sent for review in Build-or-buy evaluation (tech-044).
+    when_not_to_use: >-
+      Never called by an AI agent. It removes no component from the set, withdraws no release and
+      changes no product: nothing is removed automatically. It withdraws no build-or-buy outcome itself.
+    inputs:
+      - fact: "A withdrawn build-or-buy outcome"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The intake check"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When intake of the component is pending."
+    outputs:
+      - fact: "That the candidate is not taken in"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        note: "When intake was pending: it stops (guarantee 6)."
+      - fact: "A review of a component already in the set"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        note: "When the component is already in the set: the review is held in Build-or-buy evaluation (tech-044); nothing is removed."
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "tech.not-found.intake-check-not-found"
+      - "tech.not-found.component-not-in-reusable-set"
+    permission: "tech:permission/component-intake/withdraw-pending-intake"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "That pending intake stops, or that a component already in the set goes for review; nothing is removed."
+    open: false
+    open_note: ""
+
   - id: "tech:operation/component-intake/check-component-intake"
     purpose: "Check whether a component is in the maintained reusable set."
     kind: query
@@ -201,5 +249,5 @@ events: []
 open_questions:
   - "No event is written: both rows that carry candidates in are inside the Technical Team, and no cross-domain contract exists for the row from Packaging & dissemination."
   - "No operation serves Business Support: intake leaves stage 1 of bss:journey/open-source-licence-clearance (steward survey, Architecture & Standards 8)."
-  - "No operation stops pending intake or opens a review when a build-or-buy outcome is withdrawn: which capability holds the review is not named (contract open question 2); a new operation would need permissions.yaml regenerated."
+  - "withdraw-pending-intake stops pending intake and sends a component already in the set for review in Build-or-buy evaluation (Architecture & Standards 8; tech-044; open register 2, tech2-020). Its permission needs permissions.yaml and access-capabilities.yaml reassembled (generate_tools.py)."
   - "The intake check cannot be judged against criteria until they are recorded (contract open question 1)."
