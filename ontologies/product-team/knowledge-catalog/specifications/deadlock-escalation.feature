@@ -10,12 +10,13 @@
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review, "What is shared on
 #          escalation?"); pt:catalog/contract/consensus-decision-making (guarantee 8);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10: a TMLU review or direct
-#          renegotiation comes before an unfulfilled commitment is escalated; coaching is never a condition)
+#          renegotiation comes before an unfulfilled commitment is escalated; coaching is never a condition);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 # Not specified because undecided: when a failed consensus counts as a persistent deadlock; which steps must come
 #          first for a matter that is neither a hiring decision nor an unfulfilled commitment; how the members decide to escalate; what an escalation
-#          holds; what the Management Team's outcome is for the team when the matter is not a hiring decision; what
-#          happens when the team resolves the issue itself after escalating, or still cannot reach consensus after a
-#          hiring decision is returned. See Open questions in capabilities/deadlock-escalation.md.
+#          holds; what happens when the team resolves the issue itself after escalating. See Open questions in
+#          capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
   Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching
   to the Management Team.
@@ -41,6 +42,13 @@ Feature: Deadlock escalation
     Then the outcome is routed back to the team as direction
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
+
+  # Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039.
+  Scenario: The outcome on a matter other than a hiring decision returns the matter to the team
+    Given a matter of the team that is not a hiring decision and not a reserved matter has been escalated
+    When the Management Team gives its outcome
+    Then the outcome is routed back to the team as direction
+    And the matter is a decision of the team only when the team itself has reached consensus on it
 
   Scenario: A drafted escalation is not an escalation
     Given an AI agent has assembled the record of steps already taken and drafted the escalation

@@ -20,6 +20,9 @@ sources:
   - bss:catalog/contract/escalation-readiness-guidance
   - tech:catalog/contract/escalation-to-management
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 ---
 
 # Deadlock escalation

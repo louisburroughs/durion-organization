@@ -43,10 +43,19 @@ Feature: TMLU commitment negotiation support
 
   Scenario: A negotiation without agreement of those affected records nothing and goes to consensus facilitation
     Given a facilitated TMLU negotiation is under way
+    And it is not a Business Support Team member's renegotiation after a held TMLU review
     When the member and the colleagues the TMLU affects do not reach agreement
     Then nothing is recorded, since a TMLU is recorded only after agreement of those affected
     And whole-team consensus applies only to a dispute
     And the matter goes to consensus facilitation, then to escalation to Governance
+    And neither the facilitator nor AI decides the commitments
+
+  Scenario: A Business Support Team member's renegotiation after a held review needs the consensus of the member and the team
+    Given a TMLU review of a Business Support Team member has been held
+    And a renegotiation of the member's commitments is facilitated
+    When the member and the team do not reach consensus
+    Then nothing is recorded in Responsibilities & TMLUs
+    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance, then back to the team
     And neither the facilitator nor AI decides the commitments
 
   Scenario: The Business Support Team's own negotiation is facilitated

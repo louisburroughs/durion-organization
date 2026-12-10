@@ -23,6 +23,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
 ---
 
 # Release planning and rollback: capability contract
@@ -52,6 +55,7 @@ Promises the Product Team, and those who rely on its product running, that no re
 | Notice of what a release changes | What the release changes, for customer support | Customer support; Support specialist (graph edge). Open: no context-map row from DevOps (open question 4) | no |
 | The roll-back | That production has been returned to the version the way back leads to | DevOps; SRE (row "DevOps \| SRE \| operational signals"); in an incident, Incident response | no |
 | Notice of a roll-back | That a release has been rolled back, and whether the meaning it carried is withdrawn | Catalog stewardship & change control (Product Ontology 14): help content reverts with the release, and the catalog reverts only if the meaning is withdrawn | no |
+| The periodic delivery-risk input | The deployment risk weighed across the period's releases, as a periodic input to the team's risk report (open register, pt-029). What the report holds is Enterprise risk's policy content and is not fixed here | Project management, for `pt:capability/team-risk-reporting`, on the new row "DevOps -> Project management: periodic delivery risk (from release planning and rollback), an input to the team's risk report" (open register 2, pt2-017; to be drawn by the cartographer) and the edge `precedes` `pt:capability/team-risk-reporting` (pt2-036) | no |
 
 ## Preconditions
 
@@ -71,6 +75,7 @@ Promises the Product Team, and those who rely on its product running, that no re
 7. It deploys no release; deployment is Release deployment's (`pt:catalog/contract/release-deployment`, guarantee 5; capability entry, Exceptions; no scenario).
 8. The pre-release report is an input the team weighs when it plans the release; a finding in it blocks the release only if an approved standard makes that check blocking (scenario "The pre-release report is weighed in the release plan and blocks nothing by itself"; Product Ontology 10 and 11).
 9. Catalog stewardship & change control is told of a roll-back and whether the meaning it carried is withdrawn; the catalog reverts only if the meaning is withdrawn (scenario "A roll-back is reported to Catalog stewardship, which reverts the catalog only if the meaning is withdrawn"; Product Ontology 14).
+10. The periodic delivery risk joins the team's risk report as an input sent to Project management once the Delivery engineer has approved it; an event keeps its own route; nothing here sends a periodic report to Enterprise risk itself (scenario "Periodic delivery risk is an input to the team's risk report"; open register, pt-029; open register 2, pt2-017 and pt2-036).
 
 It promises nothing about how a higher-risk release is agreed, notice to customers themselves, when a roll-back is chosen over a fix, or the data written by a release that is rolled back (open questions 2, 3 and 6).
 

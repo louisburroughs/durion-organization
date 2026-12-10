@@ -46,8 +46,8 @@ This contract is written and kept by the Technical Team (decided 9 December 2026
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The registry entry for a model | A registered model with its governing team and scope of meaning | no | Once the model is registered |
-| The comparison and any listed difference | Where the registry entry and the data catalog entry agree and every difference | no | After each comparison (`registry-and-data-catalog-alignment`) |
+| The registry entry for a model | A registered model with its governing team and scope of meaning, exposed as identifier, label, meaning, owning side, data asset reference and status (open-register-2 tech2-052; no storage format is set) | no | Once the model is registered |
+| The comparison and any listed difference | Where the registry entry and the data catalog entry agree and every difference, on the fields both share (identifier, label, meaning, owner, status). Event `tech:event/registry-and-data-catalog-alignment/alignment-difference-listed`, emitted by `tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries` | no | After each comparison (`registry-and-data-catalog-alignment`) |
 | The governing team's notice | That a registered model's data asset reference is retired or differs, sent to the model's governing team in its Domain modeling & context mapping, over the existing two-way "shared model registry" row, as an output of `tech:capability/registry-and-data-catalog-alignment` | no | When a difference or a retirement is found |
 
 ## Required

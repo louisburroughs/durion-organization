@@ -33,7 +33,8 @@ operations:
     when_not_to_use: >-
       Do not release a check that has not been tested in a sandbox or that reads a drafted method.
       It runs no team's pipeline, requires no team to adopt the check and reaches a Product Team
-      only by the route the open question settles.
+      only through CI/CD practices & pipeline tooling, on the row "pipeline tooling, CI checks" to
+      DevOps (open register 2, tech2-032).
     inputs:
       - fact: "The approved contract method"
         from: "tech:subdomain/specification-contract-methods"

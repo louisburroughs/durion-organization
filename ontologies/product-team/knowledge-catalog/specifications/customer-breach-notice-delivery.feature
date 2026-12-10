@@ -50,7 +50,7 @@ Feature: Customer breach notice delivery
     Given the delivery of an approved notice to a customer's notice contact has failed
     When the failure is recorded
     Then the notice is sent again to the account's other recorded contact
-    And a delivery that still fails is reported to Privacy & data protection
+    And the failed delivery is reported to Privacy & data protection
 
   Scenario: Notice delivered is returned for the breach record
     Given an approved breach notice has been delivered to an affected customer

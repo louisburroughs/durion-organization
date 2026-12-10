@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-054)
 ---
 
 # Product Team innovation intake: capability contract

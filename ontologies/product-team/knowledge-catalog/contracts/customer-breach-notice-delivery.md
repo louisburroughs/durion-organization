@@ -42,7 +42,7 @@ Promises customers affected by a breach that they are told what Privacy & data p
 | Customers' replies | What customers say in answer | Customer support, Support request handling | yes |
 | The record of delivery | Per customer: the notice id and version, the contact, the channel, the time sent, and delivered or failed | Held in Customer success & accounts | yes |
 | Notice delivered | For each customer, that the notice was delivered, for the breach record | Privacy & data protection (Business Support) | yes (names the customer) |
-| A failed delivery | That a delivery failed after the retry on the account's other recorded contact | Privacy & data protection (Business Support) | yes (names the customer) |
+| A failed delivery | That a delivery to a customer failed, and the retry on the account's other recorded contact | Privacy & data protection (Business Support) | yes (names the customer) |
 
 ## Preconditions
 

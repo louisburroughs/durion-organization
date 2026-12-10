@@ -98,7 +98,7 @@ Business Support telling the Management Team the steps already taken is not this
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 2.
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 6.
-- Precondition 3 and guarantees 3 and 4 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); no policy or invariant in a catalog states them yet.
+- Precondition 3 and guarantees 3 and 4 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); guarantee 4 for other matters rests on Management Strategy & Governance 6 (open register 2, pt2-039). No policy or invariant in a catalog states them yet.
 - Precondition 2 and guarantee 5 rest on the graph's mode and mode reason, which are candidates.
 
 ## Related capabilities

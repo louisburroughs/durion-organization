@@ -27,6 +27,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-086)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052)
 ---
 
 # Renewal and exit advice: capability contract
@@ -103,6 +105,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 - `bss:catalog/policy/procurement-advice-is-advisory`: precondition 1, guarantees 3, 4 and 5, and the declined error on the decision.
 - `bss:catalog/policy/legal-advice-from-third-party-expert-service`: guarantee 6 and its declined error.
 - Graph, candidate mode (AI-led and human-approved): precondition 3 and guarantee 2. Not a catalog rule.
+- Secondary mode deterministic (second open register bss2-052): guarantee 7, the warning sent with no approval before it and reviewed after it is sent.
 
 ## Related capabilities
 
@@ -131,7 +134,7 @@ Questions 1, 5 and 6 are for the steward (the answer would change a stage or a s
 
 1. Customer contracts: the journey's stage 2 records that no Business Support capability advises on customer renewals (entry, open question 1). Would add a capability to stage 2 or widen this one, and add scenarios.
 2. What the advice is prepared from, and how performance, spend and contract terms reach Vendor management advice (entry, open question 2).
-3. No context-map row runs from Vendor management advice to a Product Team; the advice travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
+3. No context-map row carries this advice from Vendor management advice to a Product Team: the subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The advice travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
 4. No context-map row joins Vendor management advice and Contract support (entry, open question 4).
 5. Whether a security re-check must come before the advice or the renewal (entry, open question 5). Would add a stage or a precondition.
 6. Whether this advice waits for contract obligation advice or runs beside it (entry, open question 7). Would order stage 2.

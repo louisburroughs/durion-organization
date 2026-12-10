@@ -62,6 +62,8 @@ Feature: Renewal and exit advice
     And the advice has not been approved by the Vendor relationship advisor
     When the notice date is near and has not yet passed
     Then the team is warned that the renewal and exit advice is not ready
+    And the warning is sent without waiting for a person's approval
+    And the Vendor relationship advisor reviews the warning after it is sent
     And no unapproved advice is released to the team
     And whether to renew, renegotiate or end, and whether to give notice, stay the team's decision
 

@@ -28,7 +28,8 @@ Promises Product launch coordination, and the team that decides a launch, that s
 | --- | --- | --- | --- | --- |
 | The request for readiness | That a launch is taken in and sales is asked to confirm its readiness | Marketing (`pt:capability/product-launch-coordination`, same domain) | no | always |
 | The plans and prices for the release | That the team has agreed the plans and prices | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/price-setting`; same domain, shared kernel) | no | always |
-| The acceptance of the hand-over | That Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans | Revenue collection & billing operations, Management Team, through Pricing & subscriptions (`pt:capability/billing-service-configuration`; Go-to-Market 5). Open: how the acceptance is carried back to the team | no | for a launch that sells |
+| The acceptance of the hand-over | That Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans: configured, or returned with reasons. It is that the prices and plans are configured, not a re-check of the price (Go-to-Market 5) | Pricing & subscriptions (`pt:capability/billing-service-configuration`, same domain), which receives it from Revenue collection & billing operations (Management Team) on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030) | no | for a launch that sells |
+| Whether the launch sells | **Proposal** (open register 2 pt2-030, part 3): a launch sells when its release puts a new or changed plan or price on sale, marked when `pt:capability/product-launch-coordination` takes the launch in; any other launch has no billing condition | Marketing (`pt:capability/product-launch-coordination`, same domain) | no | always |
 | Sales' confirmation | That the Account executive judges sales ready | Account executive (candidate role) | no | always |
 
 ## Outputs
@@ -45,7 +46,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 ## Guarantees
 
 1. Sales readiness is confirmed explicitly by the Account executive, and by nobody else; no AI agent and no other area confirms it ("Nobody else confirms sales readiness"; Go-to-Market 10).
-2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109).
+2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109). The acceptance is read from Billing service configuration, which receives it from Revenue collection & billing operations; a hand-over returned with reasons is not an acceptance (open register 2 pt2-030).
 3. A sales readiness that is not confirmed leaves the launch readiness unconfirmed and puts the choice to wait or go without sales to the team's consensus ("Sales is not ready and the team decides"; Go-to-Market 10).
 
 ## Error behaviour

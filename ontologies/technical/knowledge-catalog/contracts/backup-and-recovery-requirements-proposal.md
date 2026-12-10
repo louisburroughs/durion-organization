@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-030)
 ---
 
 # Backup and recovery requirements proposal: capability contract
@@ -49,7 +50,7 @@ The drafting inputs (backup and recovery patterns from Reference architectures &
 1. For drafted requirements to be approved, declined or read: they exist, awaiting the Standards proposer (scenarios "Requirements the Standards proposer has not approved are not submitted", "Declined requirements are not submitted").
 2. For a submission: the Standards proposer has approved the draft (scenario "Approved backup and recovery requirements are submitted to Standards"; graph mode reason).
 3. For a revision: the requirements concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
-4. For a draft drawn on the corporate continuity plan: Open (entry, open question 2). The draft comes from Reliability & observability practices and is reviewed by Records management & retention and Security policy & risk before submission (tech-042).
+4. For a draft drawn on the corporate continuity plan: Open (entry, open question 2). The draft comes from Reliability & observability practices, where it is drafted (the drafting operation of this capability is removed: open register 2, tech2-030), and is reviewed by Records management & retention and Security policy & risk before submission (tech-042).
 5. For a submitted proposal to be read: it has been submitted (guarantee 1).
 
 ## Guarantees
@@ -77,7 +78,6 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 | Proposed requirements are treated as binding or published before Standards approves them | `tech.declined.standard-proposal-binds-no-team` | Nothing binds (guarantee 4) | Waits for Standards' decision |
 | The proposal is asked to run, check or rehearse a product's backups or recovery | `tech.declined.product-backup-and-recovery-stays-with-team` | Nothing is done in any product (guarantee 5) | Takes it to the Product Team that owns the product |
 | The proposal is asked to set or change the corporate continuity plan | `tech.declined.continuity-plan-not-set-here` | The plan is unchanged (guarantee 6) | Takes it to Enterprise risk (Corporate continuity planning) |
-| The draft is to draw on the corporate continuity plan or reliability practice and no route is agreed | `tech.undecided.backup-requirements-input-route` | Nothing is drawn on an assumed route | Stops and raises the open question (entry, open questions 2 and 3) |
 | It is needed what a testable form requires | `tech.undecided.backup-requirements-testability-not-defined` | Nothing is submitted on an assumed form | Stops and raises the open question (entry, open question 1) |
 | It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
 | Requirements are to be submitted and it is needed whether the teams must be consulted first | `tech.undecided.standards-consultation-before-submission` | Nothing is submitted on an assumed rule | Stops and raises the open question (entry, open question 5) |
@@ -111,7 +111,7 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 
 1. What a testable form requires (entry, open question 1).
 2. No row from Enterprise risk for the corporate continuity plan (entry, open question 2): precondition 4.
-3. Decided (tech-042, 9 December 2026): Reliability & observability practices drafts, this capability only submits, and the row from Reliability & observability practices to Technical standards is Technical-internal (entry, open question 3).
+3. Decided (tech-042, 9 December 2026): Reliability & observability practices drafts, this capability only submits, and the row from Reliability & observability practices to Technical standards is Technical-internal (entry, open question 3). Carried as a merge (open register 2, tech2-030): this capability's drafting operation is removed, `propose-backup-recovery-requirements` in Backup and recovery practice drafts with its inputs, and `tech.undecided.backup-requirements-input-route` (the continuity-plan route, still open) is raised there, not here.
 4. What the requirements hold (entry, open question 4).
 5. Consultation before submission (entry, open question 5).
 6. Which Management node is Standards' one approval capability (decided in principle, Architecture & Standards 4; entry, open question 6).

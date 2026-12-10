@@ -61,12 +61,15 @@ operations:
     open_note: "Not ratified (contract precondition 1)."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record"
-    purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."
+    purpose: "Tell the facts of a member's TMLU record (that it exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts: capacity and availability), never its content."
     kind: query
     when_to_use: >-
       Use it when another capability needs a fact about a member's TMLU: that one is recorded, revised or closed.
+      An AI agent may use it, with a person accountable, only to prepare a disposal list a person approves
+      or a commitment match (open register mgmt2-064).
     when_not_to_use: >-
-      It gives no commitment and nothing of what the TMLU says.
+      It gives no commitment and nothing of what the TMLU says. An AI agent never reads the content,
+      and reads none of these facts for any other purpose.
     inputs:
       - fact: "That the person is a member of the Management Team"
         from: "mgmt:subdomain/membership-hiring"
@@ -77,8 +80,14 @@ operations:
       - fact: "That a member has, or has no longer, a current TMLU in the team, and when it was last agreed"
         to: "mgmt:role/management-work-coordinator"
         personal_data: true
+      - fact: "The record's status, whether it is closed, its retention status and any legal hold"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+      - fact: "The member's commitment facts: capacity and availability"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
     preconditions: [2]
-    guarantees: [3]
+    guarantees: [3, 8]
     errors:
       - "mgmt.not-found.member-tmlu-record-not-found"
       - "mgmt.not-permitted.member-tmlu-content-stays-in-team-records"
@@ -90,7 +99,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Not ratified (contract precondition 1)."
+    open_note: "Not ratified (contract precondition 1). The access grant for an AI agent lists exactly the facts in the outputs (open register mgmt2-064); it is recorded in Identity & access management."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
