@@ -81,6 +81,7 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | Cover is to be bound, changed or renewed | `mgmt.undecided.insurance-cover-binding-authority` | No cover is bound here | Stops and raises the open question (entry, open question 2) |
 | Facts about a person are to reach the insurer | `mgmt.undecided.personal-data-to-insurer` | Open | Stops and raises the open question (entry, open question 6) |
 | The claim is a workers' compensation claim | `mgmt.undecided.workers-compensation-claim` (existing) | Open | Stops and raises the open question |
+| An insurer's condition for hires is to be passed to Talent acquisition without its source | `mgmt.not-ready.condition-source-missing` (existing) | Nothing is passed on (guarantee 7) | Records the cover the condition comes from and hands it over again |
 
 ## Rules enforced
 
@@ -106,12 +107,12 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 - Specification: [`../specifications/insurance-programme-management.feature`](../specifications/insurance-programme-management.feature)
 - Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, "Responsibilities confirmed in review" (Insurance: Enterprise risk); Decisions from review, "How do insurers' requirements reach the published conditions of employment?"
-- Cross-domain contracts it relies on: none in this journey. [`enterprise-risk-to-talent-acquisition-conditions-required`](enterprise-risk-to-talent-acquisition-conditions-required.md) exists for the conditions insurers require; this journey does not use it. Insurers are an external party, not a domain.
+- Cross-domain contracts it relies on: none in this journey. [`enterprise-risk-to-talent-acquisition-conditions-required`](enterprise-risk-to-talent-acquisition-conditions-required.md) carries the conditions insurers require (guarantee 7; this capability is its source for insurers' conditions, Q-031); this journey does not use it. Insurers are an external party, not a domain.
 
 ## Open questions
 
 1. *Decided in principle (steward survey Risk & Compliance 14):* counsel and settlement on an insured claim follow the policy's consent terms, checked here (guarantee 8). The terms themselves depend on policy wording, which is not recorded (entry, open question 1).
-8. The notice of a loss from another team (steward survey Risk & Compliance 3) crosses no context-map row yet, and no operation in the tool design takes it in or passes insurers' conditions to Talent acquisition (steward-survey knock-on notes).
+8. The notice of a loss from another team (steward survey Risk & Compliance 3) now crosses the teams' rows "Notice of a loss that may be insured" (Management context map, Product Teams, Business Support Team and Technical Team tables). Insurers' conditions reach Talent acquisition through the command `hand-over-condition-required` (confirmed by The Board, second confirmation cycle, C-06 item 4, Q-031, 10 December 2026), on `enterprise-risk-to-talent-acquisition-conditions-required`.
 2. Who may bind cover (entry, open question 2). No operation binds, changes or renews cover; the coverage in force is recorded as arranged.
 3. When and how an insurer must be notified (entry, open question 3).
 4. A claim that is not covered or is declined (entry, open question 4).

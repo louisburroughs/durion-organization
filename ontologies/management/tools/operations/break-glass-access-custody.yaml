@@ -6,6 +6,7 @@ id: "mgmt:tools/operations/break-glass-access-custody"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17).
 
 capability: "mgmt:capability/break-glass-access-custody"
 contract: "mgmt:catalog/contract/break-glass-access-custody"
@@ -62,6 +63,90 @@ operations:
     open: true
     open_note: "What makes an account critical, who registers a Technical Team account and what is lodged are open (contract open question 3); the registration crosses a team boundary with no context-map row (open question 5)."
 
+  - id: "mgmt:operation/break-glass-access-custody/request-emergency-access-use"
+    purpose: "Record a request, from the team that depends on a registered critical account, to use emergency access to it."
+    kind: command
+    when_to_use: >-
+      Use it when the team that depends on a registered critical account whose holder is unavailable asks
+      for emergency access to be used; for a corporate system, the owning function asks (two-person rule,
+      The Board, C-17, 10 December 2026).
+    when_not_to_use: >-
+      Never called by an AI agent. It authorises nothing and recovers nothing: the use waits for
+      approve-emergency-access-use by a holder of a different role. The Workplace technology administrator
+      who will carry out the use never asks on their own behalf.
+    inputs:
+      - fact: "The request to use emergency access"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the team that depends on the account, through its holder of the membership or responsibilities role; for a corporate system, the owning function (Shared Operations 12). Which roles may ask is a role question (Q-070, Management open question 13)."
+      - fact: "That the holder is unavailable"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: whether a member who has resigned and is still at work counts."
+    outputs:
+      - fact: "The request to use emergency access"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        note: "Held for the authorisation; never acted on before it."
+    preconditions: [1, 2, 4]
+    guarantees: [6, 9]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+      - "mgmt.undecided.emergency-access-for-a-departing-holder"
+      - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
+    permission: "mgmt:permission/break-glass-access-custody/request-emergency-access-use"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+        - "bss:role/bss-membership-coordinator"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. The callers are candidate roles only: which roles may ask is Q-070, parked in Management open question 13. The request crosses a team boundary with no context-map row."
+
+  - id: "mgmt:operation/break-glass-access-custody/approve-emergency-access-use"
+    purpose: "Authorise a requested use of emergency access, by a holder of a role different from the requester's, before anything is recovered."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding a role different from the requester's authorises the requested use: for a
+      team's account, by the team's consensus or a role it names; for a corporate system, the owning
+      function's role holder (two-person rule, The Board, C-17).
+    when_not_to_use: >-
+      Never called by an AI agent. Never by the requester, and never by the Workplace technology administrator
+      for their own request. It recovers nothing itself; the use is recorded by record-emergency-access-use.
+    inputs:
+      - fact: "The request to use emergency access"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The authorisation of the use"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [6, 9]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+      - "mgmt.not-permitted.emergency-access-self-authorisation"
+      - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
+    permission: "mgmt:permission/break-glass-access-custody/approve-emergency-access-use"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+        - "pt:role/tmlu-steward"
+        - "bss:role/bss-membership-coordinator"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Any listed role may authorise only a request it did not make. Which roles authorise (and the owning function's role for each corporate system) is Q-070, parked in Management open question 13. bss-data-management-security said it will give its agreement (Identity & access management, privileged access) when asked; it is not yet recorded."
+
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-use"
     purpose: "Record that a person used emergency access to recover a critical account, and that the account was handed to an authorised holder."
     kind: command
@@ -79,11 +164,11 @@ operations:
         personal_data: true
         required: always
         note: "Open: whether a member who has resigned and is still at work counts."
-      - fact: "The request to use emergency access, and its authorisation"
-        from: "open"
+      - fact: "The authorisation of the use"
+        from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
-        required: open
-        note: "Open: who may ask and who authorises is not set."
+        required: always
+        note: "Recorded by approve-emergency-access-use, by a holder of a role different from the requester's (two-person rule, The Board, C-17)."
       - fact: "The authorised holder"
         from: "open"
         personal_data: true
@@ -96,11 +181,11 @@ operations:
       - fact: "The record of the use"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
-    preconditions: [1, 2, 3, 4]
-    guarantees: [2, 3, 5, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 3, 5, 6, 9]
     errors:
       - "mgmt.not-found.critical-account-not-registered"
-      - "mgmt.undecided.emergency-access-request-and-authorisation"
+      - "mgmt.not-ready.emergency-access-not-authorised"
       - "mgmt.undecided.emergency-access-for-a-departing-holder"
       - "mgmt.not-ready.authorised-holder-not-named"
       - "mgmt.not-permitted.emergency-access-only-by-accountable-person"
@@ -111,7 +196,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who may ask for emergency access and who authorises its use is not set (contract open question 1); whether it is used for a departing holder who is still available, and who the authorised holder is, are open (open questions 2 and 4)."
+    open_note: "The use needs a recorded authorisation by a holder of a role different from the requester's (two-person rule, The Board, C-17, 10 December 2026; emergency-access-request-and-authorisation retired). Which roles ask and authorise is a role question (Q-070). Whether it is used for a departing holder who is still available, and who the authorised holder is, are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-reset"
     purpose: "Record that the emergency access to a critical account was reset after a use."
@@ -179,7 +264,7 @@ operations:
 events: []
 
 open_questions:
-  - "No operation asks for or authorises a use of emergency access: who may ask and who authorises is not set (contract open question 1). When it is set, the request is an input fact from the asking role, not a command with an approval here, unless the decision says otherwise."
+  - "Two-person rule (The Board, C-17, 10 December 2026): request-emergency-access-use and approve-emergency-access-use come before record-emergency-access-use; the approver holds a role different from the requester's, and the administrator who carries out the use never authorises their own request. Which roles ask and authorise is Q-070 (Management open question 13); the callers listed are candidates."
   - "No event is defined: the registration from a team, the hand-over with Identity & access management and the access policy cross a team boundary with no context-map row and no cross-domain contract."
   - "The graph's secondary mode (deterministic) covers storage and logging only; no separate operation is designed for it."
   - "The mode is human-only, so no AI agent may call any operation, the query included."

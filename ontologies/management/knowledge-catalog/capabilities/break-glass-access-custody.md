@@ -59,7 +59,6 @@ None of these is settled by a recorded decision; each is an open question.
 - The departing member is still available. The capability is described as used "when the holder is unavailable"; a member who has resigned can hand an account over directly until the departure. Whether emergency access is used at all in a resignation, or only kept ready, is not recorded.
 - The critical account was never registered for emergency access.
 - Nobody is named as the authorised holder to receive the recovered account.
-- Somebody asks to use emergency access: who may ask and who authorises its use is not set (Management journey map, stage 3 gap).
 
 Settled by a recorded decision:
 

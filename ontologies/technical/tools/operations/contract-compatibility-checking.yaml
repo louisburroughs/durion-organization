@@ -116,7 +116,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: what follows an incompatible change (pipeline stop, release decision)."
+    open_note: "Which earlier version is compared is open (contract open question 5). What follows an incompatible change is settled on the Technical side (contract guarantee 6; open register 2, Q-126)."
 
   - id: "tech:operation/contract-compatibility-checking/list-compatibility-check-releases"
     purpose: "List the released contract compatibility checks and what each compares and reports, or that none is released yet."

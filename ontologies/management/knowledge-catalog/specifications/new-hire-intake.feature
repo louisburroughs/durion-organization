@@ -8,10 +8,12 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06; Q-104)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
-# published rate; a selected person who withdraws; identity checks other than eligibility.
+# published rate; what happens to an agreement or eligibility record already started for a person
+# who withdraws; identity checks other than eligibility.
 # Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
 # selection; its scenarios are in offer-of-employment.feature (proposed capability).
 # See Open questions in capabilities/new-hire-intake.md.
@@ -81,6 +83,21 @@ Feature: New-hire intake
     And no employment agreement is prepared
     And nothing is handed to the team
     And the team's hiring journey returns to selection, then sourcing
+
+  # Q-104; Board answer C-06 (second confirmation cycle, 10 December 2026)
+  Scenario Outline: The handing-over team is told only that the selected person withdrew
+    Given the <team> has handed over the person it has selected
+    And the person withdraws before employment starts, or declines the offer
+    When intake records the withdrawal
+    Then the team's Membership & hiring is told that the person withdrew
+    And the message carries no reason and no other fact about the person
+    And intake puts no other candidate in the person's place
+    And whether to reopen selection or close the vacancy stays with the team
+
+    Examples:
+      | team                  |
+      | Product Team          |
+      | Business Support Team |
 
   Scenario: Intake waits until the conditions of employment are published
     Given a team hands over the person it has selected

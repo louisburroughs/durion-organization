@@ -15,7 +15,8 @@
 #        mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: a critical account that a departing Technical Team member holds alone
 # (journey tech:journey/member-resignation, stage 4).
-# Not covered, because undecided: who may ask for emergency access and who authorises its use; whether
+# Decided by The Board, C-17 (10 December 2026): the two-person rule for a use of emergency access.
+# Not covered, because undecided: which roles may ask for emergency access and authorise its use; whether
 # emergency access is used while the departing member is still available; what makes an account critical;
 # who the authorised holder is and who names them; who is told of a use.
 # See Open questions in capabilities/break-glass-access-custody.md.
@@ -52,3 +53,16 @@ Feature: Break-glass access custody
     When the leaver's access is revoked
     Then the account is taken into custody in Workplace technology & support
     And no account is closed, licence released or device wiped before it is in custody and the legal hold check has cleared
+
+  Scenario: A use of emergency access needs two people
+    Given a registered critical account whose holder is unavailable
+    And the team that depends on the account has asked for emergency access to be used
+    When a holder of a role different from the requester's authorises the use
+    Then the Workplace technology administrator may use the emergency access
+    And without that authorisation nothing is recovered
+
+  Scenario: Nobody authorises their own request
+    Given a use of emergency access has been requested
+    When the requester, or the Workplace technology administrator who would carry out their own request, tries to authorise it
+    Then the use is not authorised
+    And a holder of a different role has to authorise it

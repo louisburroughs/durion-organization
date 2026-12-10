@@ -72,7 +72,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 Not settled; each is an open question:
 
 - How a change of an ontology engineering method reaches Domain agent methods (Open questions 1).
-- How a version of the research method is tested, and on whose domains (Open questions 4).
+- On whose domains a version of the research method is tried (Open questions 4); the sandbox trial before approval is decided (Open questions 2).
 - Whether research the method guides with practitioners falls under the practitioner research safeguards (Open questions 5).
 
 ## Trial and test
@@ -107,7 +107,7 @@ None is needed to define the method. A team applying it may gather evidence that
 ## Open questions
 
 1. **Hand-off from ontology methods.** Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; this domain agrees). Still open: what a revision obliges the agent methods to change.
-2. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards" (gap, `tech:journey/domain-agent-method-release`, stage 5); nothing records how the research method is tested for citing and keeping evidence apart either.
+2. **Testing the method.** Decided: the trial in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) is the check, and no separate test is invented for research (open-register tech-041); a version put for approval before its trial has run is not approved (`tech.not-ready.method-version-not-trialled`, second confirmation cycle, Q-120). Nothing beyond the trial is recorded.
 3. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
 4. **Trial domains.** The mode reason says AI tests the method "on real domains". Whether that means the Technical Team's own sandboxes (`tech:journey/domain-agent-method-release`, stage 4) or a Product Team's domain, and on what consent, is not recorded.
 5. **Practitioner evidence.** Interviews and observation by agents sit in *Agent-conducted practitioner interviews* (row "interview & observation agents"); whether the research method also covers evidence from practitioners, and so the practitioner research safeguards, is not recorded.

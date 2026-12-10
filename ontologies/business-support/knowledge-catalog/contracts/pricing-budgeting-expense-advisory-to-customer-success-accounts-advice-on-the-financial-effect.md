@@ -23,6 +23,8 @@ sources:
   - bss:catalog/specification/credit-and-refund-advice
   - bss:catalog/policy/financial-advice-is-advisory
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Pricing, budgeting & expense advisory to Customer success & accounts, advice on the financial effect: cross-domain contract
@@ -64,7 +66,7 @@ Kind of interface: a **service the team requests**. It is never a routine approv
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Customer success & accounts (Product Team) | Ask for advice, or not; decide the service credit or refund within the team pricing limit, with or against the advice | Treat the advice as a decision, an approval or a refusal; go beyond the team pricing limit on the strength of the advice |
+| Customer success & accounts (Product Team) | Ask for advice, or not; decide the service credit or refund within the team pricing limit, with or against the advice; send one above the limit to Governance as a request (Go-to-Market 7; Q-093) | Treat the advice as a decision, an approval or a refusal; go beyond the team pricing limit on the strength of the advice |
 | Pricing, budgeting & expense advisory (Business Support) | Say what the credit or refund does financially | Decide, approve or refuse a credit or refund; issue one or record one in the books; advise on what the contract obliges (that sits in Contract support); charge the team for the advice; make its advice a condition of the team's decision |
 
 ## Shared meaning
@@ -84,10 +86,10 @@ Codes are raised by the capability contract; the new ones are in this run's note
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The credit or refund is not stated | `bss.not-ready.credit-or-refund-not-stated` | States it, then asks again |
-| There are no actual product results | `bss.undecided.no-product-results-baseline` | Open; the team's decision stays its own meanwhile |
+| There are no actual product results | None: not an error. Partial advice on the effect of the credit or refund itself on the team's revenue and budget goes out, naming the missing inputs (capability contract, guarantee 8). It replaces `bss.undecided.no-product-results-baseline` on this link (second confirmation cycle, Q-090) | Reads the partial advice; its decision stays its own |
 | The team asks for the credit or refund to be decided | `bss.declined.financial-effect-advice-decides-nothing` | Decides itself |
 | The team asks here what the contract obliges | `bss.declined.contract-obligation-advised-in-contract-support` | Asks Contract support |
-| The credit or refund would fall outside the team pricing limit | `bss.undecided.credit-or-refund-outside-pricing-limit` | Open |
+| The credit or refund would fall above the team pricing limit | None: not an error. The advice states the effect and that it is above the limit (capability contract, guarantee 9). It replaces `bss.undecided.credit-or-refund-outside-pricing-limit` on this link (second confirmation cycle, Q-093) | If it still wants the credit or refund, sends it to Governance as a request (Go-to-Market 7; `mgmt:capability/above-limit-price-decision`) |
 
 ## Links
 

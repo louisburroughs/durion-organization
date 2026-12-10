@@ -10,8 +10,10 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035),
 #          tech:catalog/specification/tmlu-record-keeping (the model),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
-# Not specified because undecided: whether Management Team members' TMLUs are ratified; how long a TMLU record is kept;
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001, Q-033),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036; C-01)
+# Not specified because undecided: how long a TMLU record, or the copy of a handed-over original, is kept;
 # who covers the governance role (a role question).
 # See Open questions in capabilities/member-tmlu-record-keeping.md.
 Feature: Member TMLU record keeping

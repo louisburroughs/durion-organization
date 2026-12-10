@@ -146,9 +146,9 @@ operations:
     when_not_to_use: >-
       It approves no meaning, puts nothing in the catalog as accepted, marks no artifact's currency
       and changes nothing in the product's ontology or code. Do not run it on artifacts that may hold
-      personal data while their handling is open. The Technical Team runs it on a team's code and
-      stories only at the team's request, producing labelled proposals the team reviews (Product
-      Ontology 17); not on decision records or business-rule documents on a team's behalf, which is open.
+      personal data while their handling is open. The Technical Team runs it on a team's code,
+      stories, decision records and business-rule documents only at the team's request, producing
+      labelled proposals the team reviews (Product Ontology 17; Q-126, second confirmation cycle).
     inputs:
       - fact: "The existing product artifacts"
         from: "pt:subdomain/product-engineering"
@@ -171,13 +171,12 @@ operations:
         to: "pt:role/product-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5, 6]
+    guarantees: [2, 3, 4, 5, 6, 7]
     errors:
       - "tech.not-ready.reverse-engineering-method-not-approved"
       - "tech.not-found.product-artifacts-not-found"
       - "tech.provider-unavailable.product-artifacts-not-readable"
       - "tech.undecided.artifact-personal-data-handling-not-defined"
-      - "tech.undecided.reverse-engineering-run-by-technical-team-not-agreed"
       - "tech.declined.outside-reverse-engineer-existing-product"
     permission: "tech:permission/reverse-engineer-existing-product/propose-ontology-drafts"
     callers:

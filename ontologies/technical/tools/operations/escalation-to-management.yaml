@@ -201,7 +201,47 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries a matter from Consensus decisions & escalation to The Board, so the operation stays open until one is drawn. The caller role is a candidate; which role records the referral is a role question, parked (Management domain map open question 13; tech2-083)."
+    open_note: "The output goes to Governance, which puts the matter to the board (mgmt:operation/board-reporting/propose-board-pack; open register 2, confirmation 6; second confirmation cycle, Q-087), on the Technical context-map row 'A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance'. Open only on the role: the caller role is a candidate, and which role records the referral is a role question, parked (Management domain map open question 13; tech2-083)."
+
+  # Proposal (Q-086 option D, consent round 2; confirmed by The Board's answer C-06, second confirmation cycle, 10 December 2026).
+  - id: "tech:operation/escalation-to-management/record-board-answer"
+    purpose: "Record the board's answer on a matter the team sent to the board through Governance, as the board's answer and apart from the team's own consensus."
+    kind: command
+    when_to_use: >-
+      Use it when Governance brings back the board's answer on a matter the team sent to it with
+      record-board-referral. The answer is recorded as the board's answer and binds the team (The Board's
+      answer C-02).
+    when_not_to_use: >-
+      Never to record the board's answer as the team's own consensus, and never for the outcome of an
+      escalation, which is direction recorded by record-escalation-outcome. It takes no answer from anyone
+      but Governance and records nothing on a matter the team did not send to the board.
+    inputs:
+      - fact: "The board's answer on the matter"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Brought in by board-reporting and sent on by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome (the board's answer as a second kind of outcome), on the row that carried the matter out, made two-way (Q-086). Personal data depends on the matter."
+      - fact: "The matter the team sent to the board, with the referral recorded"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Recorded by record-board-referral."
+    outputs:
+      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: []
+    guarantees: [11]
+    errors:
+      - "tech.not-found.no-escalated-issue"
+    permission: "tech:permission/escalation-to-management/record-board-answer"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row that carries the matter out is to be made two-way ('...; the board's answer back through Governance') by the cartographer; no cross-domain contract or event is written for the answer yet. The caller role is a candidate; which role records the answer is a role question (Management domain map open question 13)."
 
   - id: "tech:operation/escalation-to-management/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

@@ -196,7 +196,7 @@ events:
     operation: "tech:operation/rule-proposal-for-stewards/approve-rule-proposal-method"
 
 open_questions:
-  - "No operation tests a version for keeping proposals labelled and leaving decisions to stewards (contract open question 1)."
+  - "No operation tests a version for keeping proposals labelled and leaving decisions to stewards: none is defined; the sandbox trial and the approval are the check (contract open question 1, decided)."
   - "No operation re-checks proposals drafted under an earlier version when the method is revised (contract open question 6)."
   - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
   - "No review of the personal-data flags by Data Management & Security has been done."

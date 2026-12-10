@@ -57,12 +57,12 @@ The selected person is employed by Durion and handed to the team as an employee 
 
 None of these is settled by a recorded decision; each is an open question.
 
-- The selected person withdraws or declines before employment starts, including declining the [offer of employment](offer-of-employment.md).
 - The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
 
 Settled by a recorded decision:
 
 - A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
+- The selected person withdraws or declines before employment starts, including declining the [offer of employment](offer-of-employment.md): intake records the withdrawal and tells the handing-over team's Membership & hiring only that the person withdrew, with no reason and no other personal data; the team decides in its own Membership & hiring whether to reopen selection or close the vacancy (Q-104, Board answer C-06, second confirmation cycle, 10 December 2026). What happens to an agreement or eligibility record already started is open.
 - Eligibility is not verified (open register mgmt-095): intake declines the hire on that published condition and on no other ground; the conditional offer lapses by its own condition; no agreement is prepared and nothing is handed to the team; the hiring journey returns to selection, then sourcing. Another identity check the law may require that cannot be completed stays open.
 
 Settled by steward survey Human Resources 6 and 8 (7 December 2026):
@@ -72,7 +72,7 @@ Settled by steward survey Human Resources 6 and 8 (7 December 2026):
 - Benefits enrolment may finish after the first day; devices are usual, not a condition.
 - No approver stands between a team's selection and intake, in any team.
 - A person placed in the Technical Team needs no further selection by that team, and a hire the Technical Team selects itself skips placement. Graduates go to Talent acquisition.
-- A founder is not hired: founders found the company (Board answer 1, open register mgmt2-011, correcting the earlier wording that the board handles hires for the CEO and CTO founder roles). When a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints the successor CEO or CTO (Governance), not the team; the appointee then joins through this usual new-hire intake (second open register, Confirmation 1, 10 December 2026; to be checked against the founding documents once they are in the RAG). No context-map row yet carries the appointment from Governance to Talent acquisition. Any other C-suite role, once the board has set it, is filled through the Management Team's own hiring journey and reaches intake like any member.
+- A founder is not hired: founders found the company (Board answer 1, open register mgmt2-011, correcting the earlier wording that the board handles hires for the CEO and CTO founder roles). When a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints the successor CEO or CTO (Governance), not the team; the appointee then joins through this usual new-hire intake (second open register, Confirmation 1, 10 December 2026; to be checked against the founding documents once they are in the RAG). The appointment reaches Talent acquisition on the row Governance to Talent acquisition, from board reporting (Q-018, second confirmation cycle, 10 December 2026). Any other C-suite role, once the board has set it, is filled through the Management Team's own hiring journey and reaches intake like any member.
 - A move between teams is not received here: Advancement outcome intake in Talent retention receives every agreed move (steward survey Human Resources 10).
 
 ## Rules it depends on

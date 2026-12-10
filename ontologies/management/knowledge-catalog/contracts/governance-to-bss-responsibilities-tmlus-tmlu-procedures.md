@@ -1,0 +1,95 @@
+---
+id: mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/governance
+  to: bss:subdomain/responsibilities-tmlus
+  carries: "TMLU procedures"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+    - ontologies/business-support/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/governance
+  - bss:subdomain/responsibilities-tmlus
+  - mgmt:capability/tmlu-procedure-stewardship
+sources:
+  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, "TMLU procedures", out to the team)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051, option B; W-21)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 and round-3 consent confirmed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, Strategy & Governance 4, Strategy & Governance other 18)
+  - mgmt:catalog/capability/tmlu-procedure-stewardship
+  - mgmt:catalog/contract/tmlu-procedure-stewardship
+  - mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures
+  - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
+---
+
+# TMLU procedures to Business Support's Responsibilities & TMLUs: cross-domain contract
+
+Governance makes the TMLU procedures in force known to the Business Support Team's own Responsibilities & TMLUs, so that a Business Support member's TMLU is negotiated, agreed and recorded under them. It carries procedures only: no TMLU, no TMLU record and nothing about a member crosses this link. It realizes, for the team's own TMLUs, the row that already carries the procedures out to Business Support; the same event goes to TMLU facilitation under [`governance-to-tmlu-facilitation-tmlu-procedures`](governance-to-tmlu-facilitation-tmlu-procedures.md). One event, published once and sent to both ("published once, sent to both", Strategy & Governance other 18; Q-051 option B).
+
+## Context-map link realized
+
+| Team | Subdomain | What flows | Direction |
+| --- | --- | --- | --- |
+| Business Support Team | Governance | TMLU procedures | Out to the team |
+
+Management `context-map.md` row 339. On the Business Support side the row names TMLU facilitation; whether its map shows Responsibilities & TMLUs as a second receiver is for the cartographer (open question 1).
+
+## Owner
+
+Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the TMLU procedures. Responsibilities & TMLUs (Team Management, Business Support Team) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+Source capability: `mgmt:capability/tmlu-procedure-stewardship` (operation `approve-procedure-change`, event `mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force`). Receiving operation, named by `bss-team-management`: `bss:operation/tmlu-negotiation/record-negotiation-opened`.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow; content not recorded | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7) |
+| That the procedures have changed | A fact about the procedures | no | When a change is agreed and published (Strategy & Governance 3) |
+
+A drafted change is never exposed as the procedures (stewardship contract, guarantee 2).
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is required from Responsibilities & TMLUs on this link | | no | |
+
+## Permitted interactions
+
+Kind of interface: a published constraint. Business Support's Responsibilities & TMLUs takes the procedures as published; Governance does not see, approve or keep any member's TMLU through this link, and no routine approval gate is added.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Governance | Publish the TMLU procedures in force and their changes | Ask for a TMLU, a TMLU record or anything said in a negotiation; pass a draft as the procedures |
+| Responsibilities & TMLUs (Business Support Team) | Read the procedures and negotiate, agree and record TMLUs under them | Change the procedures |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| TMLU procedures | Management; Business Support | Named by the Management domain map; content not recorded |
+| TMLU (Team Member Letter of Understanding) | Product Team | The member agreement; never "PMLU" |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | Governance issues the interim procedures; negotiation is not held back (Strategy & Governance 4) |
+| The procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Stop and raise the open question |
+
+## Links
+
+- Capability contracts on each side: Governance: [`tmlu-procedure-stewardship`](tmlu-procedure-stewardship.md). Business Support: its TMLU negotiation contract (`bss-team-management`).
+- Rules: [`../policies/tmlu-procedures-and-originals-sit-in-governance.md`](../policies/tmlu-procedures-and-originals-sit-in-governance.md)
+
+## Open questions
+
+1. Whether the Business Support map's mirror of row 339 names Responsibilities & TMLUs beside TMLU facilitation (cartographer, with `bss-team-management`).
+2. `bss.undecided.own-tmlu-procedures-not-available` can be reviewed for retirement once this contract is accepted (Q-051; `bss-team-management`).
+3. The content of the TMLU procedures is not recorded.

@@ -78,7 +78,8 @@ operations:
       Standards, which decides them in its one approval capability.
     when_not_to_use: >-
       Never called by an AI agent. Approving here submits a proposal; it approves or publishes no AI standard
-      and binds no team. Not usable while what the requirements hold or consultation first is undecided.
+      and binds no team. Not usable while what the requirements hold is undecided. The teams the requirements
+      would bind are heard once, in Standards proposal drafting, before anything is submitted (tech2-034).
     inputs:
       - fact: "Handed-over AI agent requirements"
         from: "tech:subdomain/technical-standards"
@@ -100,7 +101,6 @@ operations:
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-proposal-binds-no-team"
       - "tech.undecided.standard-proposal-content-not-defined"
-      - "tech.undecided.standards-consultation-before-submission"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal"
     callers:
@@ -114,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted requirements are the Technical Team's proposal and go to Standards."
     open: true
-    open_note: "Contract open questions 3, 4 and 6: content, consultation first, resubmission after a return."
+    open_note: "Contract open questions 3 and 6: content, resubmission after a return. Open question 4 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
 
   - id: "tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft"
     purpose: "Decline handed-over AI agent requirements, so that nothing is submitted to Standards."

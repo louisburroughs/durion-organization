@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111; Q-051 (5))
 ---
 
 # Service level definition
@@ -64,13 +65,13 @@ Settled by a recorded source:
 - **A gate.** A published service level says what a team can expect; it is never a condition a team must meet to use a service or an approval of what the team does (context map, design principle 2 and section 4).
 - **Doing the team's work.** A service level of the methods and training offer describes what Business Support supplies, never the team's own marketing or analysis ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 - **A method library review declined or still pending.** The last published level of the method offer stays (Marketing & Analytics Enablement 13).
-- **No service agreement in force yet for the method offer.** A level may be published, marked provisional until the agreement is in force (Marketing & Analytics Enablement 14).
-- **A Technical Team service.** Its service levels are drafted by the Technical Team, which is a party to the service agreement, and are listed in the same catalog; simple measures are reviewed (management decisions-steward-survey.md, Shared Operations 10, which needs agreement from `tech-experimentation-innovation`).
+- **No service agreement in force yet.** For the method offer, for any other Business Support service and for a level the Technical Team drafts for one of its own services, a level may be published, marked provisional until the agreement is in force (Marketing & Analytics Enablement 14; Q-111, second confirmation cycle, 10 December 2026). A provisional level describes the service offered and never makes a Technical Team method or tooling binding on a team.
+- **The agreement comes into force or changes.** The changed agreement reaches the capability as `mgmt:event/service-agreement-management/service-agreement-changed` (Q-051 (5)); a level is proposed against the agreement now in force and recorded without the provisional mark, with no new operation and no new approval step (Q-111). From then on a level out of step with the agreement is declined (above).
+- **A Technical Team service.** Its service levels are drafted by the Technical Team, which is a party to the service agreement, and are listed in the same catalog; simple measures are reviewed (management decisions-steward-survey.md, Shared Operations 10).
 
 Not settled; each is an open question:
 
 - What a service level promises (a time to respond, a time to finish, something else) and its values: "No service level has a value yet" (glossary, "Service level").
-- A service other than the method offer for which no service agreement is in force: whether a level may be published at all.
 - A method or training retired or revised in stage 2: what happens to the service level of the offer.
 - How teams are told that a service level changed.
 - How Product Teams, as customers, are heard on service levels beyond satisfaction feedback (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).

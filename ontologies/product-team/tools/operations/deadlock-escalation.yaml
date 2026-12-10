@@ -75,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What an escalation holds is open (contract open question 5); so is a referral without a failed consensus (open question 8)."
+    open_note: "What an escalation holds is open (contract open question 5). Settled (Q-046): a reserved matter is referred, not escalated, and raises pt.not-permitted.matter-reserved-outside-team."
 
   - id: "pt:operation/deadlock-escalation/hand-over-escalation"
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
@@ -124,7 +124,7 @@ operations:
       - "pt.not-ready.consensus-facilitation-not-tried"
       - "pt.not-ready.tmlu-review-not-held"
       - "pt.undecided.escalation-content"
-      - "pt.undecided.escalation-without-failed-consensus"
+      - "pt.not-permitted.matter-reserved-outside-team"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
     permission: "pt:permission/deadlock-escalation/hand-over-escalation"
     callers:

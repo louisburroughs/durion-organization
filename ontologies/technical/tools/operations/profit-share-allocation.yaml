@@ -74,7 +74,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "On Business Support's context-map row 'profit participation'; the Technical Team's map has no matching row (contract open question 6)."
+        note: "Carried by bss:event/profit-participation-calculation/profit-participation-issued, the same event issued for every team's share, one per team per period (second confirmation cycle, Q-054). The mirror row 'Team budget & profit-share allocation | the team's calculated share of company profits for a period, from Profit participation calculation | Into the Technical Team' is to be drawn in the Technical map; the consumes entry is added here once bss-financial-advisory has written the cross-domain contract it proposes (bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation; contract open question 6)."
       - fact: "The period the share is for"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -204,7 +204,7 @@ operations:
     open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), but no context-map row or cross-domain contract carries the Technical Team's allocation to Payroll & benefits yet."
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the calculated share into the team or the agreed allocation to Payroll & benefits (contract open questions 5 and 6)."
+  - "No event is written: no cross-domain contract carries the calculated share into the team or the agreed allocation to Payroll & benefits (contract open questions 5 and 6). For the calculated share the consumer is agreed (record-allocation-proposal consumes bss:event/profit-participation-calculation/profit-participation-issued; second confirmation cycle, Q-054); the entry waits for Business Support's cross-domain contract, without which the tool check fails."
   - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
   - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it."
   - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

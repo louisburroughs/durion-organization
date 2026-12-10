@@ -74,8 +74,12 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the people-practice trainer role has judged the
-      provider's quality and fit from the comparison. The judgment is the decision to
-      adopt or not to adopt; no consensus per programme is needed (People Enablement 9).
+      provider's quality and fit from the comparison. The judgment names the provider
+      whose programme fits, or records that none does. It becomes adoption only when the
+      provider's security and privacy checks have passed and the trainer buys at stage 4
+      (Data Management & Security 12; People Enablement 9; second confirmation cycle,
+      Q-101). A judgment that none fits is the decision not to adopt. No consensus per
+      programme is needed (People Enablement 9).
     when_not_to_use: >-
       An AI agent never calls it: the judgment is a person's. It signs no contract and
       places no order: the trainer buys at stage 4 from the Business Support Team's
@@ -163,7 +167,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the provider's check and the contract are conditions, what the provider permits Durion to change, and how an adapted programme is released to teams are open (contract open questions 6, 7 and 8)."
+    open_note: "The provider's checks come before adoption and the contract (Q-101; precondition 4). Still open: whether a provider that receives no personal or restricted data needs a check (bss.undecided.vendor-check-required, narrowed), what the provider permits Durion to change, and how an adapted programme is released to teams (contract open questions 6, 7 and 8)."
 
   - id: "bss:operation/external-training-programme-sourcing/list-outside-programmes"
     purpose: "List the outside programmes that have been brought in."
@@ -199,6 +203,6 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract carries anything this capability hands over."
   - "Two capabilities (People Enablement 7): the gap is identified in the new materials feedback and upkeep capability, so record-training-gap was removed here."
-  - "The people-practice trainer decides adoption and buys (People Enablement 9); record-fit-judgment records the decision, and the purchase is made in the stage 4 capabilities, so no purchase operation is designed here."
+  - "The people-practice trainer decides adoption and buys (People Enablement 9); record-fit-judgment records the choice of the provider to check (or that none fits), and adoption is made with the purchase in the stage 4 capabilities after the provider's checks have passed (Q-101), so no purchase operation is designed here."
   - "Nothing passes the judgment of fit to the checking and contracting capabilities: no context-map row (contract open question 5)."
   - "The exchange with a training provider is an external-party link through an anti-corruption layer; what flows out to a provider is not listed, so no hand-over operation is designed."

@@ -109,7 +109,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the owning domain or team. Open: how it arrives."
+        note: "From the owning domain or team. Open: how it arrives. After Governance's direction on a treatment the team and Enterprise risk did not agree, it is the team's own consensus, reached after the matter was returned to it (second confirmation cycle, Q-030 option A)."
     outputs:
       - fact: "The agreed treatment"
         to: "mgmt:subdomain/enterprise-risk"
@@ -117,12 +117,17 @@ operations:
       - fact: "An obligation a treatment creates"
         to: "mgmt:subdomain/compliance"
         personal_data: false
+      - fact: "A condition insurers or the risk position require, with its source"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        note: "Only when the agreed treatment is a condition of employment; the source is the risk position (second confirmation cycle, Q-031). It names no person."
     preconditions: [1, 3]
-    guarantees: [2, 3, 5, 6, 9, 10]
+    guarantees: [2, 3, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-ready.risk-treatment-not-agreed"
       - "mgmt.declined.risk-treatment-disagreement-to-governance"
       - "mgmt.not-permitted.risk-above-appetite-accepted"
+      - "mgmt.not-ready.condition-source-missing"
     permission: "mgmt:permission/risk-assessment-and-treatment/record-agreed-treatment"
     callers:
       roles:
@@ -130,7 +135,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A disagreement goes to Governance for direction and a treatment meeting a legal obligation binds (Strategy & Governance other 18; contract guarantee 9); nobody accepts a residual risk above the appetite (domain map, Decisions from review, 7 December 2026; guarantee 10). Open: how the owner's agreement arrives, and which row carries a disagreement to Governance (contract open questions 3 and 5)."
+    open_note: "A disagreement goes to Governance on the row Enterprise risk to Governance (widened; The Board, second confirmation cycle, C-11 item 4); Governance's direction returns the matter to the team on the row between the Product Teams and Governance, and the team agrees its treatment by consensus; no treatment is imposed (Q-030 option A). Two limits stay binding: a treatment that meets a legal obligation (Strategy & Governance other 18; contract guarantee 9), and no acceptance of a risk above the appetite (guarantee 10); a risk above appetite the team still does not treat stays open and goes at once to Governance and the board (risk appetite reporting, guarantee 7). Open: how the owner's agreement arrives (contract open question 5)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/record-treatment-progress"
     purpose: "Record the progress of an agreed treatment until it is done, so the register shows the risk's current state."
@@ -205,7 +210,16 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which owners may read which risks is not recorded; the owner-side callers rest on mgmt:journey/risk-treatment stage 3 (candidate). Risk input to delegated limits and the conditions the risk position requires (contract guarantees 7 and 8) have no operation yet (contract open question 1; steward-survey knock-on notes)."
+    open_note: "Which owners may read which risks is not recorded; the owner-side callers rest on mgmt:journey/risk-treatment stage 3 (candidate). Risk input to delegated limits has no operation yet (contract open question 1; steward-survey knock-on notes); the conditions the risk position requires are handed over by record-agreed-treatment (Q-031)."
+
+events:
+  - id: "mgmt:event/conditions-of-employment-publication/condition-required-by-insurer-or-risk-position"
+    direction: emits
+    fact: "A condition insurers or the risk position require, with its source"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment"
 
 open_questions:
   - "No event is defined: no cross-domain contract carries a proposed treatment to an owner, progress back, or risk input to Governance (contract open questions 1 and 5)."

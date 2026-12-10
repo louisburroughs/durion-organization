@@ -13,6 +13,7 @@ sources:
   - pt:catalog/capability/customer-discovery-research
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
 ---
 
 # Feedback collection and consolidation
@@ -50,7 +51,7 @@ Feedback straight from customers: the graph description names "customers" as a s
 
 ## Ends when
 
-The item is part of the one body of feedback, merged with what was already there where it is the same, with where it came from kept (*Proposed* shape), and is available to Customer need synthesis and, over the row "feedback & needs", to Product roadmap & improvement.
+The item is part of the one body of feedback, merged with what was already there where it is the same, with where it came from kept (*Proposed* shape), and is available to Customer need synthesis. It does not cross to Product roadmap & improvement on its own: consolidated feedback reaches the roadmap only through the needs Customer need synthesis states, over the row "feedback & needs" (open register 2, Q-140, confirmed by The Board on 10 December 2026).
 
 ## Exceptions
 

@@ -13,6 +13,9 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/contract/api-documentation
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # OpenAPI specification generation
@@ -52,10 +55,10 @@ Settled by recorded decisions or *Established* guidelines:
 - The tooling is developed and tested only in the Technical Team's tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - The machine-readable description is generated from the same implementation metadata as the human-readable one (guide 5, "Generate the human and machine interfaces", *Established*). The tooling generates; it adds no obligation the team's annotations and contracts do not hold.
 - Only standards approved by the Management Team's Standards subdomain bind a team; the API documentation standards the tooling follows are advice until approved (Technical domain map, Decisions from review, "Who approves technical standards?").
+- The tooling reaches a Product Team only on the row "pipeline tooling, CI checks", to DevOps (open register 2, Q-126, extending tech2-032; Open questions, 1, closed).
 
 Not settled; each is an open question:
 
-- Which context-map row carries the tooling to a Product Team (Open questions, 1).
 - What the tooling does when an operation's documentation is incomplete (Open questions, 3).
 - Generation for technologies other than the current annotation mechanism (guide 5, "Language independence", *Proposed*) (Open questions, 4).
 
@@ -85,7 +88,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **The route to Product Teams.** The graph relates this capability to Product engineering and the journeys have Product Teams run it, but no row in the Technical or Product Team context map carries API documentation & contract tooling to a Product Team subdomain. The nearest rows are "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps) and "MCP generators" (MCP tool generation to Contracts & MCP tool catalog). The Product Team's API documentation contract records the same gap from its side (`pt:catalog/contract/api-documentation`, open question 3). Needs agreement from `pt-product-ontology` and `pt-product-development`.
+1. **The route to Product Teams.** *Closed* (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026): a release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`), and DevOps takes it into the team's pipeline; the generated document stays with the team; no row is drawn from API documentation & contract tooling to a Product Team. The Product Team's API documentation contract records the gap from its side (`pt:catalog/contract/api-documentation`, open question 3); closing it there is the Product Team's. Who runs the generation in the team is a role question, left open.
 2. **Configuration in a team's pipeline.** `tech:journey/openapi-generation-onboarding`, stage 2, names only the API contract steward for "Configuration of generation tooling", and stage 3 has the team run it. Whether the configuration is done by the Technical Team with the team, or handed to the team as guidance, is not recorded; the Technical Team runs nothing in a team's pipeline either way.
 3. **Incomplete documentation.** Whether generation stops, or produces a document and leaves the rejection to Documentation and permissions checks (`tech:capability/documentation-and-permissions-checks`, CI/CD practices & pipeline tooling), is not recorded; guide 5's CI control "reject missing or stale documentation" is *Proposed*. Needs agreement from the CI/CD side of this domain.
 4. **Other technologies.** Guide 5 proposes that other languages may produce an equivalent `OpenAPI.yaml` by native annotations, schema generation or specification-first workflows, with "the Technical Team" validating generators; the domain map places validation of generators for other languages in MCP tool generation, not here. Which subdomain validates OpenAPI generation for another technology is not recorded.

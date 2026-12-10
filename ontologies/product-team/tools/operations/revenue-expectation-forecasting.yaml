@@ -53,7 +53,7 @@ operations:
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "Only when the team asked for it; it is advice and never an approval."
+        note: "Only when the team asked for it; it is advice and never an approval. Arrives on the two-way row to Pricing & subscriptions (second open register, Q-089 b); the event is consumed by Price setting (Q-053), not here."
     outputs:
       - fact: "The drafted revenue expectations with their assumptions, awaiting approval"
         to: "pt:role/pricing-steward"

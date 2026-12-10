@@ -8,9 +8,12 @@
 #
 # Kept visible: the graph mode is deterministic, with ai-led-human-approved as the secondary mode
 # (the graph holds mode_secondary; no tool-design key does). Only the disposal operation, the one
-# step where AI prepares the list, carries an approval block. Whether Management Team members have
-# TMLUs is NOT ratified, so every operation is open until it is. No operation carries the content
-# of a TMLU out of the team's own TMLU records.
+# step where AI prepares the list, carries an approval block. Management Team members have TMLUs
+# (Coaching & Advice 13); mgmt.undecided.management-tmlu-not-ratified is no longer raised here
+# (second confirmation cycle, Q-001, 10 December 2026). No operation carries the content of a TMLU
+# out of the team's own TMLU records.
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001, Q-033)
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036); BOARD-ANSWERS.md (C-01)
 
 id: "mgmt:tools/operations/member-tmlu-record-keeping"
 status: draft
@@ -48,7 +51,6 @@ operations:
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 8]
     errors:
-      - "mgmt.undecided.management-tmlu-not-ratified"
       - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
       - "mgmt.not-ready.member-tmlu-not-agreed-by-team"
     permission: "mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu"
@@ -57,8 +59,7 @@ operations:
         - "mgmt:role/management-responsibilities-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Not ratified (contract precondition 1)."
+    open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record"
     purpose: "Tell the facts of a member's TMLU record (that it exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts: capacity and availability), never its content."
@@ -98,8 +99,7 @@ operations:
         - "mgmt:role/management-work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Not ratified (contract precondition 1). The access grant for an AI agent lists exactly the facts in the outputs (open register mgmt2-064); it is recorded in Identity & access management."
+    open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
@@ -128,8 +128,7 @@ operations:
         - "mgmt:role/management-responsibilities-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Not ratified (contract precondition 1)."
+    open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
@@ -208,29 +207,31 @@ operations:
     purpose: "Hand the original of a Management TMLU record over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
     kind: command
     when_to_use: >-
-      Use it at stage 2 of mgmt:journey/termination-tmlu-custody, when Employment & separation has opened a
-      termination case concerning the member and asks for the TMLU (open register mgmt2-065).
+      Use it at stage 2 of mgmt:journey/termination-tmlu-custody, when Employment & separation has told the
+      team that a termination case concerning the member has started and that the original is to be handed to
+      Governance (open register mgmt2-065; second confirmation cycle, Q-036 and C-01). Governance sends no
+      routine request; it follows up only if the original does not arrive.
     when_not_to_use: >-
       Never before a termination case has opened. Never hand the original to the person it concerns: where the
       member holds the governance role, the person newly covering that role collects and stores it (Board answer 10).
-      It passes no content to Employment & separation; Governance supplies the original to the decision.
+      It passes no content to Employment & separation; Governance supplies the original to the decision. The copy
+      the team keeps is never sent elsewhere and never offered in place of the original (Q-033).
     inputs:
-      - fact: "That a termination case concerning the member has opened"
+      - fact: "That a termination case concerning the member has started, and that the original TMLU is to be handed to Governance"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "The request at stage 1 of mgmt:journey/termination-tmlu-custody."
+        note: "Employment & separation's own notice, sent when the case starts and after the member has been told; separate from any departure notice; names no grounds (Q-036; The Board, C-01). Stage 1 of mgmt:journey/termination-tmlu-custody."
     outputs:
       - fact: "The original Management TMLU record"
         to: "mgmt:subdomain/governance"
         personal_data: true
-      - fact: "That the original was handed over (the team keeps a copy)"
+      - fact: "That the original was handed over, and when (the team keeps a copy in its own TMLU records, marked as a copy)"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2, 4]
     guarantees: [3, 6]
     errors:
-      - "mgmt.undecided.management-tmlu-not-ratified"
       - "mgmt.not-found.member-tmlu-record-not-found"
       - "mgmt.declined.original-tmlu-for-termination-cases-only"
     permission: "mgmt:permission/member-tmlu-record-keeping/hand-over-member-tmlu-original"
@@ -240,7 +241,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Not ratified (contract precondition 1). Who covers the governance role when its holder is the member concerned is a role question and stays open. The context-map row 'Responsibilities & TMLUs -> Governance' carries it; no event is written."
+    open_note: "Who covers the governance role when its holder is the member concerned is a role question and stays open; how long the copy is kept is policy content for Records management & retention (Q-033). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
 
 events: []
 
@@ -248,3 +249,5 @@ open_questions:
   - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or Membership & hiring; the row to Governance for the original (open register mgmt2-065) is between two subdomains of the Management Team and has no cross-domain contract."
   - "The mode is deterministic with a secondary ai-led-human-approved (graph); every command is closed to AI agents but disposal, which an AI-prepared list may start and a person approves. An AI agent may read only the facts listed on check-member-tmlu-record (open register mgmt2-064)."
   - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "The access grant for an AI agent on check-member-tmlu-record lists exactly the facts in its outputs (open register mgmt2-064); it is recorded in Identity & access management."
+  - "mgmt.undecided.management-tmlu-not-ratified is no longer raised by any operation here (second confirmation cycle, Q-001)."

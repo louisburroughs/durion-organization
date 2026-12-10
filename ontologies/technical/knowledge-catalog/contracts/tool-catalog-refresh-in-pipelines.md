@@ -22,6 +22,7 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-006)
 ---
 
 # Tool-catalog refresh in pipelines: capability contract
@@ -107,7 +108,7 @@ Outside this journey, and so not reported as edges: the packaged version comes f
 
 1. The line with *MCP catalog refresh* (entry, open question 1). Needs agreement from `tech-delivery-practices-tooling`.
 2. Which row carries the step on to a Product Team (entry, open question 2).
-3. Decided for missing entries: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4; guarantee 5). Still open: what the step does with stale documentation or permission entries (entry, open question 3; `pt.undecided.ci-rejection-of-stale-documentation` on the Product Team side).
+3. Decided for missing entries: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4; guarantee 5). Decided for stale documentation (second confirmation cycle, 10 December 2026, Q-006): the refresh step does not reject stale entries itself; stale documentation is a finding in the pre-release report, and it blocks only where an approved standard or a check the team adopted makes it blocking (`pt.declined.blocking-check-failed`, raised by that check, not by the refresh step); no new code. `pt.undecided.ci-rejection-of-stale-documentation` and `tech.undecided.documentation-check-rejection-effect-not-defined` are retired. Still open: whether the row for `tech.undecided.catalog-refresh-stale-input-handling-not-defined` is narrowed to stale permission entries or retired; no source says (entry, open question 3).
 4. Whether the refresh describes the delivered or the deployed API version (entry, open question 4).
 5. Whether a step needs a test result before it is made available; how a step running a faulty generator version is withdrawn (entry, open question 5); precondition 4 is open.
 6. No context-map row from Tools-development sandboxes to MCP tool generation, and none carrying a team's request for a step to this subdomain; the second and third inputs are partly open.

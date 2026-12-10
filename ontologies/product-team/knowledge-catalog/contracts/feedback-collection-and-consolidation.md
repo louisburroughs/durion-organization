@@ -18,11 +18,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
 ---
 
 # Feedback collection and consolidation: capability contract
 
-Promises Customer need synthesis, the Roadmap steward and the roles that pass feedback on that questions, complaints and signals from support, accounts and departing customers become one body of feedback, each problem held once with where it came from, and that the body of feedback is evidence that states no need and decides nothing on the roadmap. Written for `pt:journey/customer-off-boarding`, stage 6; the capability's other journeys were read for inputs. It states no law. The grouping of inputs and outputs, the name "body of feedback" (from the graph description: "one body of feedback") and the keeping of each item's source are *Proposed*.
+Promises Customer need synthesis and the roles that pass feedback on that questions, complaints and signals from support, accounts and departing customers become one body of feedback, each problem held once with where it came from, and that the body of feedback is evidence that states no need and decides nothing on the roadmap. Written for `pt:journey/customer-off-boarding`, stage 6; the capability's other journeys were read for inputs. It states no law. The grouping of inputs and outputs, the name "body of feedback" (from the graph description: "one body of feedback") and the keeping of each item's source are *Proposed*.
 
 ## Inputs
 
@@ -39,7 +40,8 @@ Promises Customer need synthesis, the Roadmap steward and the roles that pass fe
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The body of feedback | Each customer problem raised, held once, with the sources it came from | Customer feedback & discovery (held there; Customer need synthesis, same subdomain); Customer insight steward | Open (open question 3) |
-| The body of feedback, for the roadmap | The same fact, as evidence | Product roadmap & improvement; Roadmap steward (context map, section 1, "feedback & needs"; [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)) | Open, as above |
+
+Not an output: the body of feedback for the roadmap. Consolidated feedback reaches Product roadmap & improvement only through stated needs, from Customer need synthesis, on the row "feedback & needs" ([`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)); the body of feedback stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026).
 
 ## Preconditions
 
@@ -89,8 +91,8 @@ Not reported: an edge to Customer off-boarding at stage 7 (confirmation of compl
 - Capability entry: [`../capabilities/feedback-collection-and-consolidation.md`](../capabilities/feedback-collection-and-consolidation.md)
 - Specification: [`../specifications/feedback-collection-and-consolidation.feature`](../specifications/feedback-collection-and-consolidation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
-- Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) (written with this contract). The rows that bring feedback in ("questions & complaints", "renewal & expansion signals") run inside the Customer Experience domain, which shares one model, so no cross-domain contract is needed for them.
+- Decisions: open register 2, Q-140 (consolidated feedback crosses only through stated needs), confirmed by The Board on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md`; `BOARD-ANSWERS.md`).
+- Cross-domain contracts: [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) (written with this contract) carries stated needs only; nothing of this capability crosses on it. The rows that bring feedback in ("questions & complaints", "renewal & expansion signals") run inside the Customer Experience domain, which shares one model, so no cross-domain contract is needed for them.
 
 ## Open questions
 
@@ -100,3 +102,4 @@ Not reported: an edge to Customer off-boarding at stage 7 (confirmation of compl
 4. How long feedback is kept, and what follows when a customer asks that what it said not be used.
 5. What follows when feedback reveals a support matter, an incident or a complaint not yet with Customer support; no row runs back to Customer support.
 6. Whether the reasons for leaving travel on the row "renewal & expansion signals" or a link of their own (inside one domain).
+7. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses to Product roadmap & improvement only through stated needs; the event `feedback-consolidated` and the output "The body of feedback, for the roadmap" were dropped. Fallback both sides can live with, not applied: Improvement outcome review may later read it as evidence on a delivered improvement, naming no person unless a privacy check has been done. Whether the Business analyst (Business analytics, Go-to-Market) may still read the body of feedback for an improvement review is not named by Q-140 and stays open.

@@ -69,7 +69,7 @@ Settled by a recorded decision, a domain or context map, or a catalog rule:
 Not settled; each is an open question:
 
 - How agent method knowledge reaches the draft (Open questions 2).
-- What the requirements hold, and whether the teams they would bind are consulted first (Open questions 3 and 4).
+- What the requirements hold (Open questions 3). Whether the teams they would bind are heard first is settled: it sits in Standards proposal drafting (Open questions 4).
 - Which Management node is Standards' one approval capability (Open questions 5).
 
 ## Rules it depends on
@@ -101,7 +101,7 @@ None. Requirements describe how agents behave and are checked; they name no pers
 1. **Two capabilities, overlapping work.** Decided (steward survey, Architecture & Standards 4, amended; AI & Agent Engineering 5): Agent requirements drafting drafts and this capability takes the finished draft through Technical standards to Standards. `tech:journey/ai-agent-requirements-proposal`, stage 1, still shows both capabilities drafting together (graph change listed in the survey knock-on notes); the graph description of this capability still says "Drafts".
 2. **No row from AI & Agent Engineering.** The draft's route from Automation & agent tooling into Technical standards is decided, but no context-map row carries it yet (listed in the survey knock-on notes). Whether Domain agent methods feeds anything to this capability directly, or only to the drafting, is not recorded.
 3. **What the requirements hold.** No content is recorded (glossary, "AI agent requirements": "None is written").
-4. **Consultation before submission** of the Product Teams the requirements would bind is not decided (`tech.undecided.standards-consultation-before-submission`).
+4. **Consultation before submission.** Settled (Q-004, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the hearing of the teams the requirements would bind sits in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034). `tech.undecided.standards-consultation-before-submission` is removed here with no replacement.
 5. **Which Management capability decides.** Decided in principle: Standards decides every kind in its one approval capability (steward survey, Architecture & Standards 4). The graph still has AI agent standards approval at stage 2 and Technical standards approval at stage 4 of `mgmt:journey/technical-standard-approval`; which node remains, and whether the other folds into it, is for `mgmt-shared-operations`.
 6. **After a return.** Whether returned requirements may be redrafted and submitted again is not recorded.
 7. **Role question, parked:** who holds the Standards proposer role is for the Management domain map's open questions.

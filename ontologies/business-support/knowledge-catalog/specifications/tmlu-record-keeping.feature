@@ -19,9 +19,11 @@
 #          TMLU steward or record keeper; Records management & retention sets the hold and the holder carries it out.
 # Decided 10 December 2026 (The Board, open register 2, CONFIRMATIONS point 2): the team keeps its originals and
 #          hands one to Governance only when a termination case concerning the member starts.
-# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does;
-# whether a copy stays with the team after an original is handed over; producing records for a case. See
-# capabilities/tmlu-record-keeping.md.
+# Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-01 A with ROUND-3-OUTCOME.md
+#          Q-036; ROUND-2-OUTCOME.md Q-033, confirmed): Employment & separation tells the team a case has started,
+#          after the member, naming no grounds; the team keeps a marked copy of an original it hands over.
+# Not covered, because undecided: the retention period (of records and of a copy); who in the team may see a record;
+# what closing a record does; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records
@@ -79,12 +81,21 @@ Feature: TMLU record keeping
     When disposal of a TMLU record is asked for
     Then the record is kept
 
-  # The Board, open register 2, CONFIRMATIONS point 2 (10 December 2026).
+  # The Board, open register 2, CONFIRMATIONS point 2, and confirm-apply C-01 A with Q-036 (10 December 2026).
   Scenario: The original goes to Governance when a termination case starts
     Given the team keeps the original of a member's TMLU
     And a termination case concerning the member has started
+    And Employment & separation has told the team so, after telling the member, without stating the grounds
     When the original is asked for
     Then the team hands the original to Governance
+
+  # Open register 2 confirm-apply, Q-033 (consented in round 2; confirmed by The Board, 10 December 2026).
+  Scenario: The team keeps a marked copy of an original handed to Governance
+    Given the team has handed the original of a member's TMLU to Governance for a termination case
+    When the team's own TMLU records are updated
+    Then they hold a copy of the original, marked as a copy
+    And the record shows the fact and the date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
 
   # The Board, open register 2, CONFIRMATIONS point 2 (10 December 2026).
   Scenario: The original stays in the team while no termination case has started

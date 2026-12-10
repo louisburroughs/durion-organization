@@ -50,7 +50,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "The TMLU procedures are not in a catalog and no context-map row brings them to the team (contract open question 4)."
+        note: "The TMLU procedures are not in a catalog (contract open question 4). They reach Responsibilities & TMLUs on the contract Governance adds for its 'TMLU procedures, out to the team' row, read at tmlu-negotiation/record-negotiation-opened (open register 2 confirm-apply, Q-051 B)."
     outputs:
       - fact: "The content of the member's TMLU, as the member's current TMLU"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -356,8 +356,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
-  - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts); bss.undecided.own-original-tmlu-custody is no longer raised. Its permission, access capability and lexicon entry need generate_tools.py. Governance's receiving side is mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original for the Management Team's own records only; no Management operation receives a Business Support original yet (mgmt-strategy-governance)."
+  - "No event is written: no context-map row links the team's own Responsibilities & TMLUs with Records management & retention, and no cross-domain contract carries the case notice from Employment & separation or the original to Governance (contract open question 1)."
+  - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts) and kept as a draft Proposal by The Board (C-05 A, 10 December 2026); bss.undecided.own-original-tmlu-custody is no longer raised. Governance's receiving side is mgmt:operation/tmlu-procedure-stewardship/record-original-custody (open register 2 confirm-apply, Q-038: bss:capability/tmlu-record-keeping precedes mgmt:capability/tmlu-procedure-stewardship, for the steward to draw)."
   - "Two operations were added by the open register (bss-092): read-commitment-facts (capacity and availability to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). Which facts beyond capacity and availability count is still not listed (contract open question 8). Their permissions, access capabilities and lexicon entries need generate_tools.py."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."

@@ -38,7 +38,8 @@ operations:
       them as the Technical Team's proposal.
     when_not_to_use: >-
       Never called by an AI agent. It approves or publishes no requirement and binds no team. Not usable while
-      a testable form, the content or consultation first is undecided where the draft needs it.
+      a testable form or the content is undecided where the draft needs it. The teams the requirements would
+      bind are heard once, in Standards proposal drafting, before anything is submitted (tech2-034).
     inputs:
       - fact: "Drafted backup and recovery requirements"
         from: "tech:subdomain/reliability-observability-practices"
@@ -62,7 +63,6 @@ operations:
       - "tech.declined.standard-proposal-binds-no-team"
       - "tech.undecided.backup-requirements-testability-not-defined"
       - "tech.undecided.standard-proposal-content-not-defined"
-      - "tech.undecided.standards-consultation-before-submission"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal"
     callers:
@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted requirements are the Technical Team's proposal and go to Standards."
     open: true
-    open_note: "Contract open questions 1, 4 and 5: testable form, content, consultation first."
+    open_note: "Contract open questions 1 and 4: testable form, content. Open question 5 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft"
     purpose: "Decline drafted backup and recovery requirements, so that nothing is submitted to Standards."

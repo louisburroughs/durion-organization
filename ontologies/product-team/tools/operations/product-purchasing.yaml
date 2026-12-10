@@ -47,8 +47,13 @@ operations:
         personal_data: false
         required: always
         note: "Tested by the one check of the limit against the value published in the service catalog (Finance 11). No value is defined, and which capability holds the check is not recorded (contract open questions 2 and 4)."
+      - fact: "Budget and limit guidance: how the team's planned buying fits within its budget and the published outside-buying limits"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it; advice, never the check of the limit (Finance 11; bss:catalog/policy/procurement-advice-is-advisory). Consumed as bss:event/budget-and-limit-guidance/budget-and-limit-guidance (open register 2, Q-052 and Q-053, second confirmation cycle, 10 December 2026)."
     outputs:
-      - fact: "Whether the purchase is within the limit and fits the team budget; above the limit, that the Management Team must decide it"
+      - fact: "Whether the purchase is within the limit and fits the team budget; above the limit, that the Management Team must decide it (Governance, mgmt:capability/above-limit-purchase-decision; C-15)"
         to: "pt:role/team-purchasing-coordinator"
         personal_data: false
     preconditions: [1, 2, 3]
@@ -89,7 +94,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: conditional
-        note: "When the team asked for it. Advice, never an approval."
+        note: "When the team asked for it. Advice, never an approval. Consumed as three events (Q-052 and Q-053, 10 December 2026): the sourcing routes open to the team (bss:event/sourcing-options-advice/sourcing-options), the comparison of the vendor quotes the team provided, read before the order is drafted (bss:event/quote-comparison/quote-comparison), and draft purchase requirements, which the team adopts or changes when it states the need (bss:event/purchase-requirements-definition/purchase-requirements-drafts). No operation sends a request to vendors."
       - fact: "That a contract with the provider has been signed"
         from: "open"
         personal_data: false
@@ -214,7 +219,7 @@ operations:
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: always
-        note: "Row 'Contracts with vendors every product depends on ... a team orders under a shared vendor's contract through Procurement' (pt-085)."
+        note: "Row 'Contracts with vendors every product depends on ... a team orders under a shared vendor's contract through Procurement' (pt-085). Consumed as mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held (Q-053, 10 December 2026)."
     outputs:
       - fact: "The order under the shared contract, for Procurement to place with the shared vendor"
         to: "mgmt:subdomain/procurement"
@@ -328,9 +333,45 @@ events:
     cross_domain_contract: "bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog"
     counterpart: "bss:subdomain/service-catalog-service-levels"
     operation: "pt:operation/product-purchasing/check-purchase-fit"
+  - id: "bss:event/budget-and-limit-guidance/budget-and-limit-guidance"
+    direction: consumes
+    fact: "Guidance on how the team's planned buying fits within its budget and the published outside-buying limits and, when it does not fit the budget, a pointer to alternatives (advice only)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "pt:operation/product-purchasing/check-purchase-fit"
+  - id: "bss:event/sourcing-options-advice/sourcing-options"
+    direction: consumes
+    fact: "The sourcing routes open to the team for its need, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "pt:operation/product-purchasing/propose-order"
+  - id: "bss:event/quote-comparison/quote-comparison"
+    direction: consumes
+    fact: "A like-for-like comparison of the vendor quotes the team provided, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "pt:operation/product-purchasing/propose-order"
+  - id: "bss:event/purchase-requirements-definition/purchase-requirements-drafts"
+    direction: consumes
+    fact: "Draft purchase requirements and a draft request the team can send to vendors, as advice"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "pt:operation/product-purchasing/propose-order"
+  - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held"
+    direction: consumes
+    fact: "The contract with a vendor every product depends on, and what it covers"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "pt:operation/product-purchasing/request-order-under-shared-contract"
 
 open_questions:
   - "No event is written: the order goes to an external party through an anti-corruption layer. The order under a shared contract goes to Procurement (pt2-026), but no cross-domain contract carries it yet and Procurement has no operation that receives it."
   - "The secondary mode (AI-autonomous for small routine buys) is not designed: no source says what a small routine buy is (contract open question 3)."
   - "No operation cancels or changes an order already placed: no source describes it."
   - "The personal-data flags are set true wherever a supplier or its contact may be a person; Data Management & Security has not reviewed them."
+  - "Consumed events added in the second confirmation cycle (10 December 2026; Q-052 and Q-053, rows 1, 6, 8, 10 and 17 of pt-finance's round-1 file): every advice event lands on a conditional input and is never a precondition. Above the limit, Governance decides in mgmt:capability/above-limit-purchase-decision (C-15); bss.undecided.purchase-above-outside-buying-limit stays listed until a Product Team code replaces it (contract, error table)."

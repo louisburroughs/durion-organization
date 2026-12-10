@@ -142,6 +142,50 @@ operations:
     open: true
     open_note: "The contract covers claims in one journey; placing and renewing cover has no scenario, and who may bind cover is open (contract open questions 2 and 7)."
 
+  - id: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
+    purpose: "Pass to Talent acquisition a condition of employment an insurer requires, with its source, for it to be kept and published with the other conditions of employment."
+    kind: command
+    when_to_use: >-
+      Use it when an insurer calls for, or changes, a condition on the people the corporation
+      employs, and the Enterprise risk officer has recorded the condition with the cover it
+      comes from.
+    when_not_to_use: >-
+      It publishes no condition, tests, approves or declines no hire, and says nothing about any
+      one person. It does not carry conditions the law requires (Compliance supplies those) or
+      conditions the risk position requires (Risk assessment and treatment hands those over when
+      an agreed treatment is a condition of employment).
+    inputs:
+      - fact: "A condition an insurer requires of the people the corporation employs"
+        from: "external party: insurers"
+        personal_data: false
+        required: always
+      - fact: "The source of the condition (the kind of cover it comes from)"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "A condition without its source is not passed on (mgmt.not-ready.condition-source-missing)."
+      - fact: "The coverage in force"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A condition insurers or the risk position require, with its source"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "mgmt.not-ready.condition-source-missing"
+      - "mgmt.not-found.insurance-cover-not-recorded"
+    permission: "mgmt:permission/insurance-programme-management/hand-over-condition-required"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Confirmed as a command by The Board (second confirmation cycle, C-06 item 4, Q-031, 10 December 2026). How a changed or withdrawn condition is handed over is open, and no insurer's condition is recorded yet (cross-domain contract enterprise-risk-to-talent-acquisition-conditions-required, open questions 3 and 7)."
+
   - id: "mgmt:operation/insurance-programme-management/read-insurance-claim"
     purpose: "Read the coverage in force and where an insurance claim stands: notified or not, and what the insurer answered."
     kind: query
@@ -179,7 +223,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "mgmt:event/conditions-of-employment-publication/condition-required-by-insurer-or-risk-position"
+    direction: emits
+    fact: "A condition insurers or the risk position require, with its source"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
+
 open_questions:
+  - "The event id keeps the consumer's prefix (conditions-of-employment-publication), as agreed (Q-031: no rename); it has two emitters, this operation for insurers' conditions and mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment for the risk position's."
   - "No operation binds, changes or renews cover, or answers an insurer's risk survey: the contract was written for one journey and who may bind cover is open (contract open questions 2 and 7)."
   - "Insurers are an external party on the Management context map; a broker is not on it. No contract covers either link, so no event is defined."
   - "The notice of a claim from Disputes & claims is an input fact inside Risk & Compliance, not a command with an approval."

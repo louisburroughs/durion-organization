@@ -88,6 +88,7 @@ Not settled; each is an open question:
 
 - *Settled (Management Strategy & Governance 7; Team Management 3; open register 2, confirmation 16):* no separate criteria for a persistent deadlock are asked; any member may escalate once consensus facilitation has failed.
 - *Settled (open register tech-066, 9 December 2026, Board choice B):* if the team still cannot reach consensus after an escalation returns a matter, there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position. Facilitation may be offered again. It applies to every matter, as the hiring route does.
+- *Settled (second confirmation cycle, 10 December 2026: Q-087, Q-086 and The Board's answers C-02 and C-06):* the team's step is only sending the matter to Governance, which puts it to the board; the board's answer comes back through Governance, is recorded as the board's answer apart from the team's own consensus (`record-board-answer`), and binds the team.
 
 ## Rules it depends on
 

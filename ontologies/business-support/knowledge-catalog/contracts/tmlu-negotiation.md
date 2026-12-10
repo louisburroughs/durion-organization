@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051)
 ---
 
 # TMLU negotiation: capability contract
@@ -48,7 +49,7 @@ Promises a Business Support Team member and the rest of the team that the member
 | The commitments the member proposes | What the member proposes to contribute | The member concerned, in person (no role in the graph stands for a member) | yes; held in the team's own TMLU records | always |
 | The rest of the team's side of the negotiation | What the team's members expect of the commitments | The team's members, in person | yes | always |
 | Facilitation of the negotiation | That a TMLU facilitator, a Coaching & Advice member not party to the negotiation, supports it (steward survey, Team Management 16) | TMLU facilitation, Coaching & Advice (graph, "facilitation of negotiation when asked"). No context-map row (open question 3) | no | when the team asks |
-| The TMLU procedures | The procedures a TMLU follows; content not recorded | Governance, Management Team (graph, "the TMLU procedures"). Not in a catalog; no context-map row brings them to Responsibilities & TMLUs (open question 4) | no | Open |
+| The TMLU procedures | The TMLU procedures in force and their changes; content not recorded | Governance, Management Team (graph, "the TMLU procedures"): the one event `mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force`, published once and sent to both TMLU facilitation and Responsibilities & TMLUs, on a cross-domain contract Governance adds for Responsibilities & TMLUs; read when a negotiation is opened (open register 2 confirm-apply, Q-051 option B, confirmed by The Board on 10 December 2026). The contract is not yet written and the content is not in a catalog (open question 4) | no | Open until the content is recorded |
 | The transferred member's earlier TMLU with the Technical Team | Open: whether anything of it comes with the member (open question 1) | Open | yes | Open |
 
 ## Outputs
@@ -97,7 +98,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | A renegotiated TMLU is to be passed on for recording and the member and the team have not agreed it by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is passed on for recording; the current TMLU stands (guarantees 10 and 11) | Take it to the team's consensus; if still not agreed, to mediation by a Coaching & Advice member, then to Governance, then back to the team |
 | A missed commitment is to be renegotiated and no TMLU review of it has been held | `bss.not-ready.own-tmlu-review-not-held` (exists) | No renegotiation is opened (guarantee 8) | Hold the review (TMLU review), then start again |
 | Something of the member's earlier TMLU with the Technical Team is to be brought into, or to limit, the negotiation | `bss.undecided.transferred-member-earlier-tmlu` | Open; nothing of it is asked for | Stop and raise the open question (open question 1) |
-| It must be known what the TMLU procedures require of the negotiation | `bss.undecided.own-tmlu-procedures-not-available` | Open: the procedures are not in a catalog and no row brings them to the team | Stop and raise the open question with Governance (open question 4) |
+| It must be known what the TMLU procedures require of the negotiation | `bss.undecided.own-tmlu-procedures-not-available` | Open: the procedures are not in a catalog, and Governance's contract that brings them to Responsibilities & TMLUs is not yet written (Q-051 B) | Stop and raise the open question with Governance (open question 4). The code is to be reviewed for retirement once that contract exists |
 
 Facilitation that is not asked for is not an error: the negotiation is the member's and the team's.
 

@@ -48,6 +48,7 @@ Talent acquisition (Human Resources, Management Team) owns the meaning of the hi
 | The published roles and their base pay rates | Published role; published pay rate | no | On the company intranet (domain map). Not named on this row: see Open questions |
 | The hire approval, or the decline and the condition it rests on | Hire approval | yes; held in Talent acquisition | After the checks that come before the agreement |
 | The employee, handed back to the team | That the person is employed by Durion and is a member of the team | yes; held in Human Resources | When intake is complete. Named in the intake specification, not on this row |
+| That the selected person withdrew | The fact of the withdrawal only: no reason, no other personal data (`mgmt:event/new-hire-intake/selected-person-withdrew`, from `mgmt:operation/new-hire-intake/record-withdrawal`) | yes; held in Talent acquisition | When the selected person withdraws or declines the offer before employment starts (Q-104; Board answer C-06, second confirmation cycle, 10 December 2026) |
 
 ## Required
 
@@ -87,7 +88,7 @@ A published constraint with help to meet it (the procedures, conditions, roles a
 | The role the team wants is not published | `mgmt.not-found.role-not-published` | Stops; whether a team may request a role is Open |
 | The procedures or the conditions are not yet defined | `mgmt.undecided.hiring-procedures-not-defined`, `mgmt.undecided.conditions-not-defined` | Stops and raises the open question |
 | The selection does not fit the procedures, the team budget or the published rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Stops and raises the open question |
-| The selected person withdraws before employment starts | `mgmt.withdrawn.selected-person-withdrew` | Open |
+| The selected person withdraws before employment starts | `mgmt.withdrawn.selected-person-withdrew` | Told only that the person withdrew, Membership & hiring decides in the team whether to reopen selection or close the vacancy; the message is not part of that decision (Q-104) |
 
 ## Links
 

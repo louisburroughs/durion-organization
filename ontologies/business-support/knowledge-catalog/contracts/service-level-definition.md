@@ -80,6 +80,8 @@ Promises every team one set of published service levels for the marketing and an
 | The approved review retired a method that stays readable, marked, for a notice period, and the offer's service level for that method during the notice period is to be stated | `bss.undecided.service-level-after-method-retirement` | The published level stays as it was | Stops and raises the open question (entry, open question 4; open question 10) |
 | Teams are to be told that a service level changed | `bss.undecided.catalog-change-announcement` | The level is published; nothing is promised about a notice | Stops and raises the open question (entry, open question 5) |
 
+Settled and no longer raised: a level for a service with no service agreement in force is published marked provisional, for any service (guarantee 8; Q-111, second confirmation cycle, 10 December 2026), so `bss.undecided.service-level-without-service-agreement` is no longer raised by this contract.
+
 ## Rules enforced
 
 - `bss:catalog/policy/usage-is-not-a-basis-for-charging`: guarantee 4 and its decline.
@@ -103,17 +105,17 @@ Edges inside `bss:journey/method-library-review` only.
 - Specification: [`../specifications/service-level-definition.feature`](../specifications/service-level-definition.feature)
 - Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md), [`../policies/marketing-and-analytics-methods-and-training-only.md`](../policies/marketing-and-analytics-methods-and-training-only.md)
 - Decisions: Business Support domain map, Scope decisions, "Funding"; Management domain map, Shared services management.
-- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft; its service-level part is still open). None exists for the Management row "service agreements": the agreements sit in Shared services management, so it belongs on the Management side.
+- Cross-domain contracts it relies on: [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft; its service-level part is still open). For the Management row "service agreements": [`mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements`](../../../management/knowledge-catalog/contracts/shared-services-management-to-service-catalog-service-levels-service-agreements.md) (Management side; its event `service-agreement-changed` is consumed by `propose-service-level`, Q-051 (5)).
 
 ## Open questions
 
 1. What a service level promises and its values (entry, open question 1).
-2. Whether a level may be published for a service other than the method offer with no service agreement in force (entry, open question 2), and who marks a provisional level no longer provisional, on what notice from Shared services management.
-3. Whether a change made in this journey must first go through the Management Team's service agreement lifecycle (entry, open question 3).
+2. *(Closed, Q-111, second confirmation cycle, 10 December 2026.)* Any service's level may be published provisional before its service agreement is in force (guarantee 8); the notice is `service-agreement-changed`, received by `propose-service-level`, and `record-service-level` records the level without the mark (guarantee 10). Still open: which role marks a level agreed is a role question (Management open question 13); a first agreement has no operation or event yet in Shared services management (`mgmt:tools/operations/service-agreement-management.yaml`, open question 1), so until one exists only a changed agreement reaches this capability as an event.
+3. Whether a change made in this journey must first go through the Management Team's service agreement lifecycle (entry, open question 3). The Board decided on 10 December 2026 that a service agreement between teams renews on a fixed term (C-21; term length is policy content) and that an existing agreement changes at once when a service standard changes, on `tech-experimentation-innovation`'s condition (C-22); either reaches this capability as a changed agreement (guarantee 10).
 4. *(Closed.)* The reviewed offer reaches Service catalog & service levels from Marketing & Analytics Enablement on the context-map rows "Marketing methods & training | Service catalog & service levels | review marks (keep, revise, retire)" and the same from Business analytics methods & training (Marketing & Analytics Enablement 4).
 5. Whether the capacity planned in stage 3 binds the service level or only informs it (entry, open question 7).
 6. The Management row carries "service agreements" and the Technical row "service catalog"; neither names service levels. Whether those teams read the published levels through those rows is not recorded.
 7. How teams are told of a change (entry, open question 5); no operation announces one.
-8. Which Technical Team subdomain drafts its service levels, and whether the Service catalog owner sets them as for Business Support's (entry, open question 11; Shared Operations 10 needs agreement from `tech-experimentation-innovation`).
+8. Which Technical Team subdomain drafts its service levels, and whether the Service catalog owner sets them as for Business Support's (entry, open question 11; Shared Operations 10). `tech-experimentation-innovation` agreed in round 2 that a level the Technical Team drafts may be published provisional (Q-111).
 9. The code for a method library review not approved (guarantee 7) is not yet in `errors.md`.
 10. What the service level of a retired method is during the notice period in which the retired method stays readable, marked (Marketing & Analytics Enablement 4), is not stated; `bss.undecided.service-level-after-method-retirement` stays open for it. A level changed on an approved review that revises or retires a method follows Marketing & Analytics Enablement 13 like any other change.

@@ -40,7 +40,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Enterprise risk subdomain, Risk & Compliance domain, Management Team. It owns the meaning of what an insurer or the risk position requires. Talent acquisition (Human Resources domain) is its customer, and owns the published conditions of employment themselves (capability entry, "Where it sits"). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability in Enterprise risk: **none clearly is.** The nearest candidate is `mgmt:capability/insurance-programme-management` ("... including claims and insurers' risk surveys"), for the insurers' half only; its description and graph edges do not mention conditions of employment or Talent acquisition. No candidate capability names the half that comes from the risk position. See open question 1.
+Source capabilities in Enterprise risk (decided: second confirmation cycle, Q-031 and C-06 item 4, 10 December 2026): insurers' conditions come from `mgmt:capability/insurance-programme-management`, through the command `mgmt:operation/insurance-programme-management/hand-over-condition-required`; conditions the risk position requires come from `mgmt:capability/risk-assessment-and-treatment`, through `mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment` when the agreed treatment is a condition of employment. Both emit the one event `mgmt:event/conditions-of-employment-publication/condition-required-by-insurer-or-risk-position` (its id is kept), which `mgmt:operation/conditions-of-employment-publication/propose-condition` consumes. No capability is added.
 
 ## Exposed
 
@@ -92,7 +92,7 @@ Whether Talent acquisition may reword, question or decline to publish a conditio
 
 ## Links
 
-- Capability contracts on each side: Talent acquisition: `mgmt:catalog/contract/conditions-of-employment-publication` (written by Human Resources). Enterprise risk: none (open question 1).
+- Capability contracts on each side: Talent acquisition: `mgmt:catalog/contract/conditions-of-employment-publication` (written by Human Resources). Enterprise risk: [`insurance-programme-management`](insurance-programme-management.md) (guarantee 7) and [`risk-assessment-and-treatment`](risk-assessment-and-treatment.md) (open question 1).
 - Specifications: [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature)
 - Capability entry: [`../capabilities/conditions-of-employment-publication.md`](../capabilities/conditions-of-employment-publication.md)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md)
@@ -100,7 +100,7 @@ Whether Talent acquisition may reword, question or decline to publish a conditio
 
 ## Open questions
 
-1. **Which Enterprise risk capability is the source.** No candidate capability clearly produces these conditions. Options: widen `mgmt:capability/insurance-programme-management` to cover insurers' requirements for people; add the risk-position half to `mgmt:capability/risk-assessment-and-treatment` (a treatment that creates a condition); or a new candidate capability. For the steward: it names a capability's owner side of this link.
+1. *Decided (second confirmation cycle, Q-031 and C-06 item 4, 10 December 2026):* two emitters, no capability added: insurers' conditions from `mgmt:capability/insurance-programme-management` (`hand-over-condition-required`, caller the Enterprise risk officer, error `mgmt.not-ready.condition-source-missing`); risk-position conditions from `mgmt:capability/risk-assessment-and-treatment` (`record-agreed-treatment`, when the agreed treatment is a condition of employment). The graph edges of both capabilities to Talent acquisition are for the steward.
 2. "Risk position" and "source" of a condition are in no glossary. Parked (Management domain map).
 3. How a changed or withdrawn requirement is handed over, and what it means for a hire between selection and approval, is not settled (capability entry, Exceptions).
 4. Whether Enterprise risk needs anything back, for example confirmation to an insurer that a condition is published and applied, in aggregate only. Nothing records it. Parked.

@@ -32,7 +32,9 @@ operations:
       standards and the OpenAPI specification, and tested in a tools-development sandbox.
     when_not_to_use: >-
       Do not release tooling that has not been tested in a sandbox. It runs no team's pipeline,
-      requires no team to adopt the tooling and reaches no Product Team directly while the route is open.
+      requires no team to adopt the tooling and reaches a Product Team only through CI/CD practices &
+      pipeline tooling, on the row "pipeline tooling, CI checks" to DevOps (open register 2, Q-126,
+      extending tech2-032).
     inputs:
       - fact: "The API documentation standards"
         from: "tech:subdomain/technical-standards"
@@ -57,11 +59,14 @@ operations:
       - fact: "A release of the OpenAPI generation tooling"
         to: "tech:subdomain/mcp-tool-generation"
         personal_data: false
+      - fact: "A release of the OpenAPI generation tooling"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        # The only route to Product Teams: on the row "pipeline tooling, CI checks" to DevOps (contract guarantee 6).
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "tech.not-ready.api-tooling-sandbox-not-available"
-      - "tech.undecided.api-contract-tooling-route-to-teams"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/openapi-specification-generation/publish-openapi-generation-tooling"
     callers:
@@ -70,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: the route to Product Teams, the OpenAPI version and the MCP generators' requirements."
+    open_note: "Contract open question 4: the OpenAPI version and the MCP generators' requirements. The route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, Q-126, extending tech2-032)."
 
   - id: "tech:operation/openapi-specification-generation/issue-openapi-document"
     purpose: "Generate a product's OpenAPI document from its API source in the team's own pipeline."
@@ -88,10 +93,10 @@ operations:
         personal_data: false
         required: always
       - fact: "A release of the OpenAPI generation tooling"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
         required: always
-        note: "Which row carries the tooling to the team is open (contract open question 1)."
+        note: "Received on the row 'pipeline tooling, CI checks' and taken into the team's pipeline by DevOps (open register 2, Q-126, extending tech2-032). Who runs the generation is a role question, left open."
     outputs:
       - fact: "The OpenAPI document"
         to: "pt:role/contract-and-tool-curator"

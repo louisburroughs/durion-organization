@@ -69,7 +69,7 @@ Settled by the Technical steward survey, 7 December 2026:
 
 Not settled by any recorded decision; each is an open question:
 
-- The framework and the Management Team's role competencies say different things. *Decided (Management steward survey, Human Resources 12):* competencies are published with each role in Talent acquisition, and the skills framework is read against them and must fit them, so a revision that does not fit is not approved and the competencies stand (`mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here; the gap in `tech:journey/technical-skills-framework-upkeep`, stage 5, is settled).
+- The framework and the Management Team's role competencies say different things. *Decided (Management steward survey, Human Resources 12):* competencies are published with each role in Talent acquisition, and the skills framework is read against them and must fit them, so a revision that does not fit is not approved and the competencies stand (`mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here and is retired, with no replacement, by Q-043 of the second confirmation cycle, 10 December 2026; the gap in `tech:journey/technical-skills-framework-upkeep`, stage 5, is settled).
 - No framework has been approved yet when a person is to be assessed. (When role competencies for a technical role are to be defined, neither framework waits for the other: Talent Development 2.)
 - The framework is revised while a person's assessment, development plan or advancement review rests on the earlier version.
 - The team does not reach consensus on a revision (upkeep journey, stage 4).

@@ -253,23 +253,28 @@ operations:
       Use it when a live session has been held, or approved training or a notice has been
       made available to the teams it is for.
     when_not_to_use: >-
-      It records nothing about an individual: what may be recorded about participants is
-      not decided. It does not judge whether the training changed recurring questions;
+      It records nothing about an individual: only a count of participants per team and
+      session is recorded, with no named participants (Q-106). A named record of who
+      completed training a law requires is an employer's record, not kept here. It does not judge whether the training changed recurring questions;
       that is reviewed in Service satisfaction measurement.
     inputs:
       - fact: "Approved legal awareness training"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
         required: always
+      - fact: "The number of participants per team for the session"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "For a live session; a count only, no names (contract guarantee 7)."
     outputs:
       - fact: "Training delivered"
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [3]
-    guarantees: [1]
+    guarantees: [1, 7]
     errors:
       - "bss.not-ready.legal-awareness-training-not-approved"
-      - "bss.undecided.training-participant-record"
       - "bss.undecided.legal-awareness-training-handover-message"
     permission: "bss:permission/legal-awareness-training/record-training-delivered"
     callers:
@@ -285,7 +290,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the approved training or notice reached the teams, before it is recorded as delivered."
     open: true
-    open_note: "Whether 'Training delivered' names individuals and which subdomain holds it is open (contract open question 6)."
+    open_note: "Decided (Q-106, second confirmation cycle, 10 December 2026): 'Training delivered' holds a count of participants per team and session, held in Regulatory & compliance advisory, naming no one; bss.undecided.training-participant-record retired. Still open: the handover message to the teams (contract open question 2)."
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"

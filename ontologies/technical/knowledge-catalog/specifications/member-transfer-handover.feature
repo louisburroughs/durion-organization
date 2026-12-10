@@ -8,11 +8,12 @@
 #          Adjusting membership after a member is selected by another team),
 #          ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 1),
 #          graph description and mode reason of tech:capability/member-transfer-handover (candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4 and 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4 and 5),
+#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: whether the member may object to what is handed over or decline the move; a member exchange, a team
-# rebuilt by Product portfolio management or a move to the Management Team; what the receiving team
+# Not covered, because undecided: whether the member may object to what is handed over, and what follows a refusal of the move;
+# which Management subdomain receives a hand-over for a move to the Management Team; what the receiving team
 # needs to know and may keep; a selection withdrawn before the hand-over; the order against the
 # adjustment of the Technical Team's membership.
 # See Open questions in capabilities/member-transfer-handover.md.
@@ -51,3 +52,15 @@ Feature: Member transfer handover
     Then the member's Technical Team TMLU record is not handed over and stays closed in the Technical Team
     And the receiving team negotiates its own TMLU with the member
     And the Management Team is told of the transfer only in Advancement and transfer reporting
+
+  Scenario: A hand-over is made for every agreed move the member consents to
+    Given a move of a member has been agreed that is not a selection by a running Product Team or the Business Support Team, such as a member exchange or a team rebuilt by Product portfolio management
+    And the member consents to the move
+    When the Mentor makes the hand-over with the member taking part
+    Then the team the member joins is handed what it needs to know about the member's skills and remaining development needs
+    And nothing is handed to any other team
+
+  Scenario: Nothing is handed over for a move the member has not consented to
+    Given a move of a member has been agreed
+    When the member has not consented to the move
+    Then nothing about the member's skills or development needs is handed over

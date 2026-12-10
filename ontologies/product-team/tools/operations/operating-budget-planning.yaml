@@ -100,7 +100,7 @@ operations:
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "Only when the team asked for it. Whether asking is required is Open in Business Support's contract."
+        note: "Only when the team asked for it. Whether asking is required is Open in Business Support's contract. Funding, phasing or lower-cost alternatives arrive as bss:event/funding-and-phasing-options/alternatives-set-out (Q-052 and Q-053, second confirmation cycle, 10 December 2026); advice, never a precondition."
     outputs:
       - fact: "The team's decision on an alternative: which funding, phasing, pricing or cost alternative the team takes, if any"
         to: "pt:subdomain/team-budget-pl"
@@ -155,11 +155,11 @@ operations:
         personal_data: false
         required: always
         note: ""
-      - fact: "Budget advice: advice on the draft, or alternatives when the hire does not fit"
+      - fact: "Budget or expense advice: advice on the draft or on an expense, or alternatives when the hire does not fit"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "Only when the team asked for it."
+        note: "Only when the team asked for it; advice, never a precondition. Widened from \"Budget advice\" (Q-053, 10 December 2026): expense advice arrives as bss:event/expense-advice/expense-advice."
     outputs:
       - fact: "A revised budget, proposed for the team's consensus decision"
         to: "pt:subdomain/team-budget-pl"

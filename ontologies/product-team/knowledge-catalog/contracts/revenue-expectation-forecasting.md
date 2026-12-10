@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089, confirmed by The Board on 10 December 2026)
 ---
 
 # Revenue expectation forecasting: capability contract
@@ -117,7 +118,7 @@ Parked:
 3. **What revenue expectations must contain**: agreed sales targets reach the budget only through them (Marketing & Analytics Enablement other 18), but whether they are an input every time is not recorded; whether they allow for negotiated discounts, service credits and refunds, cancellations, non-payment or sales tax; whether they are broken down by customer. If a breakdown can identify a customer who is a person, the tables above change.
 4. **What happens to approved revenue expectations when new ones are approved**, and how long they are kept (Records management & retention sets the rules; no period is recorded).
 5. **Where subscription numbers are read from**: the billing service, Business analytics or the Management Team's billing operations. The context map shows "subscriptions, invoices" with the billing service provider and "billing data" out to the Management Team; none names subscription numbers coming back. Needs agreement from `mgmt-finance-investor-relations`.
-6. **Use for Business Support's pricing advice** (`bss:journey/pricing-advice`, stage 4): whether a calculation on a pricing option is this capability, whether it needs approval, and which row carries it. The advice row ends at Team budget & P&L. Needs agreement from `bss-financial-advisory` and `pt-finance`.
+6. **Use for Business Support's pricing advice** (`bss:journey/pricing-advice`, stage 4): whether a calculation on a pricing option is this capability, and whether it needs approval. Settled (second open register, Q-089 b, confirmed by The Board on 10 December 2026): the row that carries pricing advice is its own two-way row to Pricing & subscriptions, with the request out from Price setting and this capability. The consumer of `bss:event/pricing-advice/pricing-options-given` is Price setting (Q-053); none is named here. Needs agreement from `bss-financial-advisory` for the rest.
 7. Settled (steward survey, Finance 6): the draft operating budget does not require revenue expectations directly; it requires only the forecast, which requires them.
 8. **Revenue expectations for a product with no subscribers yet** (domain map, open question 4).
 9. **How expected revenue relates to revenue as the books record it** (US accounting standards; Canada may differ): no source in the RAG; nothing is stated.
