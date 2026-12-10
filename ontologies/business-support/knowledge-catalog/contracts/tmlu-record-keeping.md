@@ -32,14 +32,14 @@ sources:
 
 # TMLU record keeping: capability contract
 
-Promises the Business Support Team and each of its members that a negotiated TMLU is held in the team's own TMLU records and nowhere else, that only a fact about a record leaves them, and that the records are kept, held and disposed of as the retention schedule and any legal hold require. It sits in **Responsibilities & TMLUs** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 4. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the Business Support Team and each of its members that a negotiated TMLU is held in the team's own TMLU records and nowhere else, that only a fact about a record leaves them, and that the records are kept, held and disposed of as the retention schedule and any legal hold require. It sits in **Responsibilities & TMLUs** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 5 (stage 4 before the needs stage was inserted; open register 2, bss2-001). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the rest of the team have negotiated as the member's commitments | Responsibilities & TMLUs (`bss:capability/tmlu-negotiation`, its first output) | yes; held in the team's own TMLU records | when a first or revised TMLU is recorded |
-| That the team has agreed the TMLU | That the member and the colleagues the TMLU affects agreed the TMLU; whole-team consensus only for a dispute (steward survey, Team Management 5; conflict 20) | Consensus decisions & escalation, same domain | yes | when a first or revised TMLU is recorded |
+| That the team has agreed the TMLU | That the team agreed a first TMLU by consensus (steward survey, Team Management 5), or the member and the team agreed a renegotiated one by consensus (open register, bss-118). Conflict 20 applies to the other teams, not here (The Board, answer 8; open register 2, tech2-017) | Consensus decisions & escalation, same domain | yes | when a first or revised TMLU is recorded |
 | Evidence of delivered work | Which matched work a member delivered, for the member's TMLU review | Project management (`bss:capability/work-to-commitment-matching`, `bss:capability/progress-tracking`; steward survey, Team Management 8) | yes | when a TMLU review asks |
 | That the member has left the team | That the person is no longer, or will no longer be, a member of the Business Support Team; never the reason | Membership & hiring (Business Support membership coordinator), same domain; for a departure the team did not start, Open | yes | when a record is to be closed |
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Data Management & Security (graph relation). No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
@@ -58,7 +58,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 
 ## Preconditions
 
-1. For recording a TMLU: the person is a member of the Business Support Team, and the member and the rest of the team have negotiated the commitments, those affected (the member and the colleagues the TMLU affects) have agreed the TMLU and it is passed on to be recorded ("A new member's negotiated first TMLU is recorded in the team's own TMLU records", Given; "A TMLU those affected have not agreed is not recorded"; conflict 20; made true by `bss:capability/tmlu-negotiation`, guarantee 1 of its contract; steward survey, Team Management 5).
+1. For recording a TMLU: the person is a member of the Business Support Team, and the member and the rest of the team have negotiated the commitments, the team has agreed a first TMLU by consensus, or the member and the team a renegotiated one, and it is passed on to be recorded ("A new member's negotiated first TMLU is recorded in the team's own TMLU records", Given; "A TMLU the team has not agreed by consensus is not recorded"; made true by `bss:capability/tmlu-negotiation`, guarantees 1, 6 and 10 of its contract; steward survey, Team Management 5; open register, bss-118; The Board, answer 8: Conflict 20 applies to the other teams).
 2. For closing a record: the member has left, or is leaving, the team (`bss:journey/member-resignation`, stage 4; `bss:journey/member-departure-other-separation`, stage 3). No scenario: what closing does is Open (open question 6).
 3. For disposal: the period the retention schedule sets for the record has passed, and no legal hold covers it ("A TMLU record is not disposed of before the retention schedule allows it"; "A legal hold suspends the disposal of TMLU records"; the rules are set in Records management & retention).
 

@@ -102,3 +102,9 @@ Feature: Enterprise risk register
     When Standards reports the risk of the exception to Enterprise risk
     Then the risk is recorded in the enterprise risk taxonomy
     And the report is kept as Standards gave it
+
+  Scenario: The risk entry of an exception is closed or reassessed when the exception lapses
+    Given the risk of an exception to an approved standard is in the register
+    When the exception reaches its end date and is reviewed at lapse
+    Then the risk entry is closed if the exception ends
+    And the risk entry is reassessed if the exception is renewed or turned into a change to the standard
