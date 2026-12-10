@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085, Q-126)
 ---
 
 # Agent action observability: capability contract
@@ -111,12 +113,12 @@ Not reported: `requires` on AI agent standards approval (precondition 1), which 
 - Specification: [`../specifications/agent-action-observability.feature`](../specifications/agent-action-observability.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions: Technical domain map, scope decisions "DevOps, CI/CD & reliability", "Security, identity & compliance" and "Production operations"; Decisions from review, "Who approves technical standards?", "Who owns AI governance for product AI agents?" and "How far do legal holds and the retention schedule reach?"
-- Cross-domain contracts it relies on: [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) (existing draft; its tooling half is open, its open question 1). On the Product Team side: [`production-ai-agent-oversight`](../../../product-team/knowledge-catalog/contracts/production-ai-agent-oversight.md). No row links this subdomain with Security operations & incident response or Records management & retention, so no cross-domain contract is written for either.
+- Cross-domain contracts it relies on: [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) (existing draft; its tooling half is open, its open question 1). On the Product Team side: [`production-ai-agent-oversight`](../../../product-team/knowledge-catalog/contracts/production-ai-agent-oversight.md). With Security operations & incident response, this subdomain has the inward row for the security-event format (open register tech-076) and the finding row decided by open register 2, Q-085 (findings about recommended observability or monitoring tooling, not run-time activity); neither carries agent activity, and no cross-domain contract is written for them here. No row links this subdomain with Records management & retention, so no cross-domain contract is written for it.
 
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 7): the trail component is Agent action trail tooling's; this capability adds practices, dashboards and alerts.
-2. This capability in stage 5, and whether Security monitoring takes the export (entry, open question 2). Business Support's to decide (AI & Agent Engineering 6); needs agreement from `bss-data-management-security`.
+2. This capability in stage 5, and whether Security monitoring takes the export (entry, open question 2). Business Support's to decide (AI & Agent Engineering 6); needs agreement from `bss-data-management-security`. *Closed* for the route (open register 2, Q-126, 10 December 2026): agent activity reaches Security monitoring through each holder's own observability, not over a Technical row (guarantee 8); `tech.undecided.agent-activity-route-to-security-monitoring` is no longer raised here.
 3. Tooling built on proposed, not approved, AI agent requirements (entry, open question 3).
 4. A Product Team's need, with no row (entry, open question 4).
 5. Personal data in the trail and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law say about keeping AI agents' action logs has no source in the RAG.

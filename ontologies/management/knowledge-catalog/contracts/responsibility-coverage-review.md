@@ -64,7 +64,8 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | The member concerned does not confirm a proposed finding | `mgmt.declined.coverage-finding-not-accepted` | The finding does not stand | Correct the allocation record or the draft and propose again. Open: what follows when the member still does not confirm |
 | Findings are asked for and no review has been made | `mgmt.not-found.coverage-review-not-made` | Nothing is returned as a finding | Have the coverage reviewed |
 | A finding of overcommitment is asked for and no measure of overcommitment is defined | `mgmt.undecided.overcommitment-measure` | Open | Stop and raise the open question (entry, open question 2) |
-| Members' commitments are to be read from their TMLUs | `mgmt.undecided.management-tmlu-not-ratified` (existing; its meaning is worded for onboarding and would need widening) | No TMLU is read | Stop and raise the open question (Management domain map, open question 2) |
+
+The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
 
 ## Rules enforced
 

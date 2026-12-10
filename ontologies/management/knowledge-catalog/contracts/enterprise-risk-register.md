@@ -31,6 +31,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (10, 16, 23)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-026, Q-083)
 ---
 
 # Enterprise risk register: capability contract
@@ -127,6 +129,6 @@ An edge from team failure determination (stage 5) to this capability, for the ri
 2. *Settled (steward survey Strategy & Governance 11; confirmations of 10 December 2026, point 16):* Enterprise risk's register summary reaches the portfolio review on a new row to Product portfolio management, so `mgmt.undecided.risk-signals-to-portfolio-not-agreed` is no longer raised here. Still open: whether investment case management and team failure determination now `require` this capability (no decision names the edge), and what the summary holds and how often.
 3. What a report must contain and how often it is made (entry, open question 3).
 4. The review afterwards (entry, open question 4).
-5. The links that are graph or journey links only (entry, open question 5). Decided for the teams' own reports (steward survey Risk & Compliance 5): a row from each team's Team Management, and from the Technical Team's technical risk reporting, to Enterprise risk; the rows are to be added to the context maps.
+5. *Settled (steward survey Risk & Compliance 5; second confirmation cycle, Q-026, Q-047 and Q-083, 10 December 2026):* each team's report comes on a row from its Project management (the Management Team's own from `mgmt:capability/team-risk-reporting`), the Technical Team's technical risk on its own row, and the fraud investigation's loss and risk entry on the rows from Accounting & financial reporting and from Compliance; `mgmt.undecided.risk-report-link-not-agreed` is no longer raised here.
 6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7). Nothing identifying a person reaches the register by default (guarantee 10).
 7. A team's report missing at the end of a cycle: the decision gives "no risk" as an explicit report, but does not say what follows a report that does not come. No error code is defined for a missing report, for a second report of the same cycle, or for a group too small to hide a person (steward-survey knock-on notes).

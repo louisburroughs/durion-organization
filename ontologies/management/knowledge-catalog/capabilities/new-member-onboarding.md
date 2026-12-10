@@ -80,7 +80,7 @@ No rule about onboarding itself is stated in a domain map, a recorded decision o
 
 1. **When onboarding ends.** Who judges that the member "can carry their responsibilities", and what follows when the member cannot.
 2. **From when the new member takes part in the team's consensus decisions.** No source says; the specification has no scenario on it.
-3. **TMLU.** Whether Management Team members have TMLUs is not ratified (Management domain map, open question 2), so onboarding has no TMLU step here.
+3. *Settled (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026):* Management Team members have TMLUs, agreed in [Member TMLU agreement](member-tmlu-agreement.md); onboarding has no TMLU step of its own. Whether a new member's first TMLU is agreed during onboarding (as `mgmt:journey/mgmt-new-member-onboarding` stage 2 suggests) is not recorded here.
 4. **Order of onboarding and allocation.** The graph gives Responsibilities & TMLUs as the source of the responsibilities the member takes on during onboarding; `mgmt:journey/mgmt-member-hiring` puts allocation after onboarding (stage 8). Which comes first is not stated.
 5. **No context-map row** carries the employee from Talent acquisition to the Management Team's Membership & hiring, the joiner's set-up from Workplace technology & support, or onboarding materials from Business Support's People-practice training & materials to the Management Team's Membership & hiring (the Business Support row ends in Talent acquisition).
 6. **When a person counts as a team member** (signature, start date, first day) is not recorded (new-hire intake entry, open question 7).

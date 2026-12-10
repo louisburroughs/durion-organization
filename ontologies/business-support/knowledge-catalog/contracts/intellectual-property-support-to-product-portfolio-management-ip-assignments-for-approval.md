@@ -58,7 +58,7 @@ This is a **hand-over for a reserved decision of the Management Team** (Manageme
 | Term | Glossary | Note |
 | --- | --- | --- |
 | IP assignment | Management | |
-| Prepared IP assignment | Management | Carried out by this link |
+| Prepared IP assignment | Management | Carried by this link |
 | Executed IP assignment | Management | Not carried by this link |
 | Third-party expert service (legal) | Business Support | Drafts the assignment and prepares the application |
 

@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-078)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-052, Q-104, Q-112, Q-113)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-104)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-06)
 ---
 
 # Member selection and hiring: capability contract
@@ -37,7 +40,8 @@ Promises the team that the choice of its new member is its own, made by consensu
 | Candidates | Applications and what interviews show | Candidates, an external party, through an anti-corruption layer (context map, "applications, interviews") | yes; held in Membership & hiring, the team's own records | always |
 | Screened candidates | The result of preliminary screening | Candidate screening support, Business Support Team (context map, "screened candidates") | yes; held in Candidate screening support, and by the team once handed back | when the team asked for screening |
 | Hiring and interviewing training and materials | How to hire and interview | People Enablement, Business Support Team (context map, "people-practice training") | no | when the team asked for it |
-| A decline at intake or a withdrawal | That the selected hire was declined at intake on a published condition of employment, or that the selected person withdrew | Talent acquisition, Management Team (context map, "hiring procedures & conditions ⇄ hires") | yes; held in Membership & hiring | when it happens (steward survey, Management 2) |
+| The outcome at intake | That the selected hire was approved at intake, declined at intake on a published condition of employment, or that the selected person withdrew (the fact only, no reason) | Talent acquisition, Management Team, on the row "The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring" (Q-104; drawn by the cartographer); events `hire-approved`, `hire-declined-on-condition`, `selected-person-withdrew` (C-06) | yes; held in Membership & hiring | when it happens (steward survey, Management 2) |
+| The employee handed back | That the selected person has been taken on: the employee handed back to the team on the first day, after eligibility is verified (Human Resources 6) | Talent acquisition, Management Team (context map, "The hire handed over on the first day, from Talent acquisition") | yes | when it happens; it ends the hiring (Q-113) |
 
 The earlier input "The agreed need for a new member" was removed by the decision of 5 December 2026 (Management domain map, Decisions from review): the need is not agreed by a consensus decision of its own. No budget result and no budget confirmation is an input: the budget check is the team's own check at stage 2, before the vacancy is opened (same day's decision).
 

@@ -29,6 +29,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-086)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02)
 ---
 
 # Escalation to Management Team: capability contract
@@ -45,6 +47,7 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 | That direct discussion and consensus facilitation have been tried | That the members discussed the matter directly and consensus facilitation was tried on it (coaching only where it applies), and consensus is still not reached | Consensus facilitation & escalation support (Business Support context map, row "the team's own failed hiring consensus, for consensus facilitation"; for Business Support's own disagreement, a Coaching & Advice member not party to it, steward survey, Coaching & Advice 6) | no | always, for an escalation (Management Strategy & Governance 7) |
 | An issue that crosses teams or cannot wait for consensus | That the team has such an issue, and what it is | Consensus decisions & escalation. No context-map row carries it from this subdomain (open question 2) | depends on the matter | for an emergency referral |
 | The Management Team's outcome | What the Management Team returns on the escalated issue | Governance, Management Team. No context-map row carries it back (open question 1) | depends on the matter | when an outcome is given |
+| The board's answer | The board's answer on a matter the team still could not agree after the outcome returned it | Governance, Management Team, which brings it in from the board and sends it on, on the row that carried the matter out made two-way: "...; the board's answer back through Governance" (open register 2 confirm-apply, Q-086 option B). Received and recorded in Consensus decisions & escalation by `bss:operation/consensus-decision-making/record-consensus-outcome` as the board's answer | depends on the matter | when the board has answered |
 
 ## Outputs
 
@@ -73,7 +76,7 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 6. The escalation record names the steps already taken and nothing that was said in coaching (same scenario; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; Business Support domain map, Decisions from review, "What is shared on escalation?").
 7. An issue that crosses teams or cannot wait for consensus is referred to the Management Team, which declares and coordinates the emergency and makes the binding decisions; the team declares no emergency that crosses teams itself ("An emergency that crosses teams is referred, not led, by the team"; Business Support domain map, Decisions from review, "Does Business Support lead emergencies that cross teams?").
 8. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, Governance, "resolving escalated deadlocks"). No scenario.
-9. A matter the team still cannot agree after the outcome has returned it goes to The Board with each member's position, through Governance, which puts the matter to the board (open register 2, confirmation point 6), and stays undecided in the team meanwhile ("A matter the team still cannot agree after an escalation goes to The Board"; open register 2, pt2-039; Management Strategy & Governance 6; Technical `decisions-steward-survey.md`, Team Management 3; open register, FINAL-SET tech-066).
+9. A matter the team still cannot agree after the outcome has returned it goes to The Board with each member's position, through Governance, which puts the matter to the board (open register 2, confirmation point 6), and stays undecided in the team meanwhile ("A matter the team still cannot agree after an escalation goes to The Board"; open register 2, pt2-039; Management Strategy & Governance 6; Technical `decisions-steward-survey.md`, Team Management 3; open register, FINAL-SET tech-066). The board's answer comes back through Governance and binds the team; it is recorded as the board's answer, kept apart from the team's own consensus (The Board, C-02 A, 10 December 2026; Q-086 option B; `bss:catalog/contract/consensus-decision-making`, guarantee 9).
 
 ## Error behaviour
 

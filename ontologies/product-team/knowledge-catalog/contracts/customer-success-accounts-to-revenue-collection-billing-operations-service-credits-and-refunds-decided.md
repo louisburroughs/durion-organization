@@ -21,6 +21,7 @@ sources:
   - pt:catalog/contract/service-credit-and-refund-decisions
   - pt:catalog/policy/team-decides-service-credits-and-refunds
   - mgmt:catalog/contract/refund-and-credit-issuance
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Customer success & accounts to Revenue collection & billing operations, service credits and refunds decided: cross-domain contract

@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-061, Q-062)
 ---
 
 # Team vendor exit planning
@@ -36,7 +38,7 @@ This is a candidate capability (`props.status: candidate`, `props.basis: proposa
 
 Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map: "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
 
-The graph relates the capability to five subdomains outside its own:
+The graph relates the capability to five subdomains outside its own. Two of these edges are to be removed (open register 2, Q-061 option A and Q-062, second confirmation cycle, 10 December 2026): the edge to **Procurement**, since the boundary stays in precondition 2, guarantees 3 and 7 and the `governed_by` edge to `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, and the edge to **Enterprise risk**, since a team vendor's risk reaches it only inside the team's one risk report (L3). Both bullets are kept below for the record until the graph changes. The graph also gains `pt:capability/vendor-data-recovery` `requires` this capability (The Board's answer C-26, item 4).
 
 - **Vendor management** (Business Support Team): vendor-management advice, over the context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
 - **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4). For a team's own vendor nothing goes to Procurement: decided 10 December 2026 (pt2-005), stage 5 of `pt:journey/team-vendor-exit` no longer uses `mgmt:capability/supplier-risk-and-exit-planning`; it becomes "Input to the team's risk report" and uses `pt:capability/team-risk-reporting` only, and the journey hands to "Management: Enterprise risk, through pt:capability/team-risk-reporting".

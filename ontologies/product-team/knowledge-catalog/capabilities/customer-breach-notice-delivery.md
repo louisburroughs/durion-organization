@@ -80,6 +80,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `bss:journey/personal-data-breach-notification` (*Notifying a personal data breach*), stage 3, "Notification of customers whose data it is" (open register, pt-056).
+- `pt:journey/security-incident-product-side`, stage 6, "Customer and regulator notice", beside Breach notification, with the Customer success partner added to the stage's roles (The Board's answer C-30, item 1, 10 December 2026; open register 2, Q-137). The graph change is the Product Team steward's.
 
 ## Specification
 

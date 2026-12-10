@@ -43,7 +43,7 @@ Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:s
 
 The graph relates the capability to three other subdomains:
 
-- **Pricing, budgeting & expense advisory** (Business Support Team): pricing, expense, budget and funding advice.
+- **Pricing, budgeting & expense advisory** (Business Support Team): expense, budget and funding advice (row narrowed under open register 2, Q-089, 10 December 2026; pricing advice goes to Pricing & subscriptions on its own row).
 - **Pricing & subscriptions** (Product Team, Go-to-Market): source of revenue expectations from prices and plans.
 - **Consensus decisions & escalation** (Product Team, Management): the team's agreement of the budget by consensus.
 

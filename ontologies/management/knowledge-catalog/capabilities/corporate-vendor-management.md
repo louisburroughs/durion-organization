@@ -49,7 +49,8 @@ Open. *Managing a corporate vendor from selection to exit* ends with "the vendor
 Settled by a recorded decision:
 
 - The vendor is a Product Team's own. It is not managed here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
-- A matter with a vendor has become a claim. Disputes & claims takes it over; Procurement supplies the record (Management domain map, Decisions from review: pursuing claims against suppliers sits with the Management Team's Disputes & claims; graph edge).
+- A matter with a vendor has become a claim. Disputes & claims takes it over; the Corporate buyer hands it the contract facts (the contract, its terms and the record of the issue) on the row Procurement to Disputes & claims, "Contract facts for a vendor claim", and Procurement decides nothing about the claim (Management domain map, Decisions from review; The Board, C-19, 10 December 2026).
+- An issue is escalated with a vendor of the corporation, or an exit is considered. For a vendor only one Management subdomain uses, that subdomain decides with the Corporate buyer; for any vendor the corporation or more than one subdomain or team uses, the Management Team decides by consensus; no new gate is put on a Product Team (The Board, C-18, 10 December 2026).
 - The vendor is a benefits, well-being or outplacement provider. Organizational well-being chooses it; Procurement sources and contracts it and holds the contract, and it is engaged in advance (decisions-steward-survey.md, Human Resources 4 and 18). The relationship as a contract holder is managed here; the programme it delivers stays with Human Resources.
 
 Following from the capability's boundaries in the journeys (not a decision of its own):
@@ -59,7 +60,7 @@ Following from the capability's boundaries in the journeys (not a decision of it
 Not settled; each is an open question:
 
 - The vendor is one every product depends on: its contract and relationship are in shared vendor contract ownership, and how the two capabilities divide the work is not recorded.
-- The vendor fails to perform: the point at which that becomes a claim is a recorded gap.
+- The vendor fails to perform: the point at which that becomes a claim is not recorded (the hand-over once it is one is settled, C-19).
 - A matter with the vendor concerns one person (for example a benefits claim the provider has not settled).
 - The vendor is exited: the return or destruction of Durion's data has no Procurement-side capability (recorded gap).
 
@@ -83,7 +84,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/corporate-vendor-management.md`](../contracts/corporate-vendor-management.md) (draft). No cross-domain contract: no context-map row carries anything between Procurement and Disputes & claims, Contract support (for the corporation's own vendors), Organizational well-being or Payroll & benefits.
+[`../contracts/corporate-vendor-management.md`](../contracts/corporate-vendor-management.md) (draft). No cross-domain contract: the row Procurement to Disputes & claims (C-19) has none yet, and no context-map row carries anything between Procurement and Contract support (for the corporation's own vendors), Organizational well-being or Payroll & benefits.
 
 ## Open questions
 
@@ -92,7 +93,7 @@ Not settled; each is an open question:
 3. When a vendor relationship starts (choice, contract or first order) and when it ends.
 4. What performance is measured against, how often it is reviewed, and what a review can lead to: nothing is recorded.
 5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (decisions-steward-survey.md, Shared Operations 8); which of the two capabilities takes them is not recorded.
-6. The point at which a vendor issue becomes a claim, and how the record reaches Disputes & claims: a recorded gap, and no context-map row.
+6. The point at which a vendor issue becomes a claim. How the record reaches Disputes & claims is decided (The Board, C-19, 10 December 2026: the Corporate buyer hands over the contract facts on the row Procurement to Disputes & claims).
 7. *Enrolling in benefits and handling a claim*, stage 4, uses this capability for a claim the provider has not settled. That matter is about one person; how it is handled without personal data entering Procurement is not recorded.
 8. Whether the vendor record held here names people (a vendor's contact) and so carries personal data.
 9. The Business Support row into Procurement carries contract drafting "for vendors every product depends on" only; whether Contract support's work on the corporation's own vendor contracts crosses on it is that contract's open question 2.

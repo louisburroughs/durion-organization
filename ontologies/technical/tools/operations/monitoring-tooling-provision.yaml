@@ -182,8 +182,12 @@ operations:
       - fact: "A warning of a fault in delivery tooling"
         to: "pt:subdomain/sre"
         personal_data: false
+      - fact: "A security-relevant finding about recommended observability or monitoring tooling"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        # Once, for vulnerability tracking; only when the fault is security-relevant (contract guarantee 10; open register 2, Q-085).
     preconditions: []
-    guarantees: [8]
+    guarantees: [8, 10]
     errors:
       - "tech.not-found.monitoring-tooling-version-not-found"
     permission: "tech:permission/monitoring-tooling-provision/issue-fault-warning"

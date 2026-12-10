@@ -25,8 +25,8 @@ Promises the teams and new-hire intake one published set of conditions of employ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A condition insurers require | The requirement and its source | Insurance programme management (Enterprise risk), the single insurer-facing capability (context map: "Conditions insurers and the risk position require"; Risk & Compliance 3) | no | when an insurer calls for or changes a condition |
-| A condition the risk position requires | The requirement and its source | Risk assessment and treatment (Enterprise risk), supplied through Insurance programme management (Risk & Compliance 3) | no | when the risk position calls for or changes a condition |
+| A condition insurers require | The requirement and its source | Insurance programme management (Enterprise risk), the single insurer-facing capability, through its command `hand-over-condition-required` (context map: "Conditions insurers and the risk position require"; Risk & Compliance 3; Q-031, Board answer C-06, second confirmation cycle, 10 December 2026) | no | when an insurer calls for or changes a condition |
+| A condition the risk position requires | The requirement and its source | Risk assessment and treatment (Enterprise risk), from `record-agreed-treatment` when the agreed treatment is a condition of employment (Q-031, second confirmation cycle, 10 December 2026) | no | when the risk position calls for or changes a condition |
 | A condition the law requires | The requirement, its source and its jurisdiction | Compliance (context map: "Employment rules") | no | when a law calls for or changes a condition |
 
 ## Outputs

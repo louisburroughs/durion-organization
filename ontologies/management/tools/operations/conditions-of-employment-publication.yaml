@@ -67,7 +67,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: conditional
-        note: "When such a source calls for or changes a condition."
+        note: "When such a source calls for or changes a condition. Consumed as condition-required-by-insurer-or-risk-position, which has two emitters in Enterprise risk (Q-031; Board answer C-06, second confirmation cycle, 10 December 2026): insurance-programme-management/hand-over-condition-required for an insurer's condition, and risk-assessment-and-treatment/record-agreed-treatment when an agreed treatment is a condition of employment. The event id is unchanged."
       - fact: "A condition the law requires"
         from: "mgmt:subdomain/compliance"
         personal_data: false

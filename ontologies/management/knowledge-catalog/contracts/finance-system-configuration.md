@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-028)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
 ---
 
 # Finance system configuration: capability contract
@@ -52,6 +55,7 @@ No input or output is a fact about a person. The finance system's other data may
 3. Where a change needs platform work, Workplace technology & support has done it (Management context map, Workplace technology & support to Accounting & financial reporting). Open: what a change does while it waits (entry, Exceptions).
 4. The capital allocation has been approved, and an approved envelope needs accounts or a form the finance system does not yet hold (Finance & Investor Relations 3; specification, "No change is made for an allocation that is not approved"; "No change is made when the envelope fits the accounts and forms already held").
 5. For a change to take effect: it has been tested (Finance & Investor Relations 3; specification, "An untested change does not take effect").
+6. For preserving records: Compliance has said which records to preserve under a legal hold it has requested (Confirmation 5; mgmt2-034; Q-028; specification, "Only which records to preserve is taken in from Compliance").
 
 ## Guarantees
 
@@ -63,6 +67,8 @@ No input or output is a fact about a person. The finance system's other data may
 6. No change is made for an allocation that is not approved, or where the accounts and forms already held fit the approved envelopes (Finance & Investor Relations 3).
 7. Every change in effect can be reversed to the configuration held before it ("A change in effect can be reversed").
 8. The role holder who prepares or makes a configuration change does not post entries ("Whoever configures does not post entries").
+9. The records Compliance names are kept from change and disposal while the hold lasts; a disposal still checks the legal hold when it takes effect (Data Management & Security 14; Q-028; "Records Compliance names are preserved").
+10. Only which records to preserve is taken in: the hold notice stays with Compliance, and nothing about who is implicated is received or recorded here (Confirmation 5; Q-028; "Only which records to preserve is taken in from Compliance").
 
 ## Error behaviour
 
@@ -78,6 +84,7 @@ No input or output is a fact about a person. The finance system's other data may
 | A change is put forward for an allocation that is not approved | `mgmt.not-ready.capital-allocation-not-decided` | No change is made (guarantee 6) | Waits for the approved allocation |
 | A change is to take effect and has not been tested | `mgmt.not-ready.finance-system-change-not-tested` | The change does not take effect | Tests it, then proposes it again |
 | The role holder who configures is to post an entry | `mgmt.not-permitted.configurer-posting-entries` | The entry is not posted by that role holder (guarantee 8) | Another role holder posts it |
+| The hold notice, or more than which records to preserve, is sent to or asked for here | `mgmt.not-permitted.fraud-hold-notice-outside-compliance` (existing; raised here too, Q-028) | Nothing beyond which records to preserve is taken in; Compliance keeps the hold notice (guarantee 10) | Compliance sends only which records to preserve |
 
 ## Rules enforced
 
@@ -110,3 +117,4 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 4. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).
 5. The change needed and the result pass inside Accounting & financial reporting, one subdomain; no cross-domain contract is needed for them.
 6. Whether the same contract holds for the capability's other uses (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use): not written here. The funding envelope accounting contract (open question 6) expects this contract to take over the question of a product and team's accounts in the books; it does not yet.
+7. Preservation under a legal hold (Q-028, C-06): who carries out the preservation is a role question (mgmt2-091, parked in open question 13), and someone in Accounting & financial reporting may be implicated on that route. The instruction travels on the row Compliance to Accounting & financial reporting with no cross-domain contract or event yet; that contract is Compliance's to write, as the exposing side. How long the records stay preserved follows the hold, which Compliance ends.

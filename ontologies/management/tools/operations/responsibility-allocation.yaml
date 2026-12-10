@@ -117,7 +117,6 @@ operations:
       - "mgmt.declined.vote-or-tie-breaker"
       - "mgmt.not-permitted.leave-need-or-plan-outside-allocation"
       - "mgmt.undecided.allocation-touching-named-authority"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/responsibility-allocation/record-allocation"
     callers:
       roles:
@@ -167,5 +166,5 @@ open_questions:
   - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, except the notice from Employment & separation that a member's responsibilities need cover for a time (steward survey decision, Team Management 11), which no context-map row or cross-domain contract carries yet."
   - "The member's acceptance has no caller role: the graph has no role for a member as such."
   - "The team's consensus on an allocation is its decision record; there is no second record in Team decision recording (steward survey decision, Team Management 1)."
-  - "The existing codes mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified are reused with a wider meaning than errors.md gives them."
+  - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026)."
   - "The allocation is personal data about members; no review of the personal-data flags by Data Management & Security has been done."

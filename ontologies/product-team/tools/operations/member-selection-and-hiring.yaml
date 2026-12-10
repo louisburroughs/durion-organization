@@ -350,13 +350,69 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "pt:operation/member-selection-and-hiring/hand-over-selected-hire"
+  - id: "pt:event/member-selection-and-hiring/screening-requested"
+    direction: emits
+    fact: "Screening request"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
+    counterpart: "bss:subdomain/candidate-screening-support"
+    operation: "pt:operation/member-selection-and-hiring/request-screening"
+  - id: "pt:event/member-selection-and-hiring/training-requested"
+    direction: emits
+    fact: "Request for training"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training"
+    counterpart: "bss:subdomain/people-practice-training-materials"
+    operation: "pt:operation/member-selection-and-hiring/request-training"
+  - id: "pt:event/member-selection-and-hiring/hiring-ended"
+    direction: emits
+    fact: "End of the hiring, for the vacancy only"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
+    counterpart: "bss:subdomain/candidate-screening-support"
+    operation: "pt:operation/member-selection-and-hiring/record-hiring-ended"
+  - id: "bss:event/preliminary-candidate-screening/screened-candidates"
+    direction: consumes
+    fact: "Screened candidates"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates"
+    counterpart: "bss:subdomain/candidate-screening-support"
+    operation: "pt:operation/member-selection-and-hiring/list-candidates"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: consumes
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/member-selection-and-hiring/record-hire-outcome"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: consumes
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/member-selection-and-hiring/record-hire-outcome"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: consumes
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/member-selection-and-hiring/record-hire-outcome"
+  - id: "mgmt:event/new-hire-intake/employee-handed-back"
+    direction: consumes
+    fact: "The employee, handed back to the team"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "pt:operation/member-selection-and-hiring/record-hiring-ended"
 
 open_questions:
-  - "Facts this capability consumes across a boundary are emitted by other teams, whose event ids are theirs to define: the open vacancy, the hire approval or decline, and the employee handed back (mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires); screened candidates (bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates); training and materials (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training). No consuming event is written here until those ids exist."
-  - "Asking for screening or training is not an operation here: the requests belong to the Business Support capabilities' own designs."
+  - "Settled (second confirmation cycle, 10 December 2026): the hire approval, the decline, the withdrawal (Q-104; C-06) and the employee handed back (Q-113) are consumed here, and screened candidates on list-candidates (Q-052). Training and materials need no required consumer (bss-people-enablement, Q-052). The withdrawal event is emitted by mgmt:operation/new-hire-intake/record-withdrawal, which mgmt-human-resources writes in the same apply."
+  - "Settled (Q-112): asking for screening or training is an operation here (request-screening, request-training) emitting pt:event/member-selection-and-hiring/screening-requested and training-requested, which Business Support already consumes."
   - "No error code exists for precondition 3 not holding (the team has not interviewed the candidates)."
   - "Settled; no longer open: a hand-over attempted with no selection by consensus, including on the outcome of an escalation alone, raises pt.not-ready.member-not-selected (contract error table; decision of 5 December 2026)."
-  - "Contract open question 7: whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team; no operation is written for either, and the end of the hiring is not told to Business Support by any operation here."
+  - "Contract open question 7: whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team; no operation is written for either. The end of the hiring is now told to Candidate screening support by record-hiring-ended (Q-113); Business Support's non-hire record disposal still consumes the earlier id pt:event/non-hire-record-disposal/end-of-hiring, which bss-people-enablement renames (pt-management notes)."
   - "Settled; no longer open: no agreed need and no budget result arrives here. The need is not agreed by a consensus decision of its own, and the budget check is the team's own check before the vacancy is opened; no budget confirmation is a condition of the selection or of the hand-over (decisions of 5 December 2026)."
   - "The Team finance steward was removed as a caller of check-selection-readiness: the role called it only to see the agreed need and the open vacancy for the budget check, which now comes before the vacancy is opened. To be confirmed; tools/permissions.yaml and tools/access-capabilities.yaml are assembled from this file and still show the earlier caller until regenerated."
   - "The open vacancy now arrives from the team's own Vacancy definition (pt:capability/vacancy-definition, Membership & hiring), which has no catalog entry or tool design yet."

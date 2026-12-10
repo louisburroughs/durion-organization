@@ -35,7 +35,7 @@ The graph relates the capability to four other subdomains:
 - **Pricing & subscriptions** (Product Team, Go-to-Market): source of prices, plans and subscription expectations. The context map carries this as the row "Pricing & subscriptions | Team budget & P&L | revenue expectations".
 - **Business analytics** (Product Team, Go-to-Market): source of usage and customer analysis. No context-map row carries it (open question 6).
 - **DevOps** (Product Team, Product Development): source of production and infrastructure cost forecasts. No context-map row carries it (open question 6).
-- **Pricing, budgeting & expense advisory** (Business Support Team): advice on the forecast, over the context-map row "Team budget & P&L | pricing, expense, budget and funding advice | Two-way".
+- **Pricing, budgeting & expense advisory** (Business Support Team): advice on the forecast, over the context-map row "Team budget & P&L | expense, budget and funding advice | Two-way" (narrowed under open register 2, Q-089, 10 December 2026).
 
 ## Roles
 

@@ -29,6 +29,9 @@
 #          every other matter (binding only on a reserved matter), and a team that still cannot reach consensus after
 #          the matter has returned sends it to The Board with each member's position. Specified in
 #          escalation-to-management-team.feature.
+# Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-02 A; ROUND-2-OUTCOME.md
+#          Q-086 option B): the board's answer comes back through Governance, binds the team and is recorded as the
+#          board's answer, never as the team's decision.
 Feature: Consensus decision-making
   Making the Business Support Team's own collective decisions by consensus of its members.
 
@@ -98,3 +101,11 @@ Feature: Consensus decision-making
     When the team reaches consensus on one candidate
     Then that candidate is the team's selection
     And no candidate is selected while consensus is not reached
+
+  # The Board, C-02 A (10 December 2026); open register 2 confirm-apply, Q-086 option B.
+  Scenario: The board's answer binds the team and is recorded as the board's answer
+    Given the team still could not agree a matter after an escalation's outcome returned it
+    And the matter was put to the board through Governance
+    When the board's answer comes back through Governance
+    Then the matter is settled for the team by the board's answer
+    And it is recorded as the board's answer, not as what the team decided

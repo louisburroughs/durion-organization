@@ -79,7 +79,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | What is reported, or what is to be passed to the vendor, holds a fact about an employee | `mgmt.not-permitted.personal-data-in-vendor-management` | The fact is not recorded and not passed on (guarantee 4) | Takes the matter to the Human Resources subdomain that holds it |
 | The vendor is an outside expert provider other than a benefits, well-being or outplacement provider (those are settled by guarantee 6), or the day-to-day contact for one of those is in question, and it is not settled which subdomain holds it | `mgmt.undecided.outside-provider-relationship-owner` | Open | Stops and raises the open question (entry, open question 1) |
 | It is needed what the vendor's performance is measured against, or what a review leads to | `mgmt.undecided.vendor-performance-measures` | Open | Stops and raises the open question (entry, open question 4) |
-| The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
+| An exit is to be recorded and it has not been decided where it sits (guarantee 7) | `mgmt.not-ready.vendor-exit-not-decided` (existing; widening to this capability proposed, apply-2 notes) | Nothing is exited | Takes the exit to the subdomain that has the need with the Corporate buyer, or to the Management Team's consensus |
 | The vendor is one every product depends on and it is needed which capability handles the matter | `mgmt.undecided.shared-vendor-work-division` | Open | Stops and raises the open question (entry, open question 5) |
 | A matter with the vendor concerns one person | `mgmt.undecided.vendor-matter-about-a-person` | No personal data enters Procurement meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 7) |
 | The vendor is exited and it is needed how Durion's data comes back or is destroyed | `mgmt.undecided.vendor-exit-data-return` | Open | Stops and raises the open question (gap, *Managing a corporate vendor from selection to exit*, stage 5) |
@@ -89,7 +89,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement` (points 1 and 2): precondition 1, guarantees 1, 3 and 5.
 - "Personal data stays inside this domain" (Management context map, Human Resources; no catalog entry): guarantee 4.
-- Management domain map, Decisions from review, on disputes and claims against suppliers (no catalog entry): the output for a claim; the hand-over itself is open.
+- Management domain map, Decisions from review, on disputes and claims against suppliers (no catalog entry), and The Board's C-19: the output for a claim and guarantee 8.
+- The Board's C-18 (10 December 2026): precondition 4 and guarantee 7.
 - External parties connect through an anti-corruption layer (Management context map; no catalog rule): every exchange with a vendor.
 
 ## Related capabilities
@@ -114,7 +115,7 @@ Corporate purchasing (`mgmt:capability/corporate-purchasing`) and renewal and li
 ## Open questions
 
 1. Which subdomain holds the relationship with a benefits provider (entry, open question 1). Needs agreement from `mgmt-human-resources`.
-2. Three hand-overs have no context-map row: the record for a claim to Disputes & claims; experience of a vendor's service from a domain outside Shared Operations; and Contract support's work on the corporation's own vendor contracts.
+2. Two hand-overs have no context-map row: experience of a vendor's service from a domain outside Shared Operations; and Contract support's work on the corporation's own vendor contracts. The contract facts for a claim go on the row Procurement to Disputes & claims (C-19), which has no cross-domain contract yet.
 3. Guarantee 2 rests on a candidate mode, not on a recorded decision, and nothing says what performance is measured against.
 4. Precondition 2 leaves open whether a contract or an order must be in place; guarantee 1 leaves open when the relationship ends.
-5. The contract covers taking a vendor into management and reviewing it. Escalation with a vendor, exit and contract closure, which other journeys place here, have no rule to write from.
+5. Decided (The Board, C-18 and C-19, 10 December 2026): escalation and exit (guarantee 7) and the hand-over of contract facts for a claim (guarantee 8). Still open: how Durion's data comes back or is destroyed on an exit (`mgmt.undecided.vendor-exit-data-return`), and contract closure itself.

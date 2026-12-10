@@ -22,6 +22,51 @@ realization: buy
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
+  - id: "tech:operation/standards-proposal-drafting/record-standard-request"
+    purpose: "Record a team's request for a standard, a revision or a retirement, with the team's reasons, as the one intake in Technical standards."
+    kind: command
+    when_to_use: >-
+      Use it when a team asks the Technical Team for a standard, or for an approved standard to be revised
+      or retired. A recorded request is the start of a draft, not an approval, and binds nobody.
+    when_not_to_use: >-
+      Do not use it to take a packaged innovation as a request: it comes only as a proven pattern from the
+      pattern catalog (Experimentation & Innovation 7). It drafts, submits and approves nothing.
+    inputs:
+      - fact: "A team's request for a standard, a revision or a retirement"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the requesting team, with its reasons. An input fact, not a request to approve. Which context-map row a request from another team travels on is not answered (Q-123; for the cartographer with the requesting teams)."
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a request to revise or retire a standard."
+    outputs:
+      - fact: "A team's request for a standard, a revision or a retirement"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+        note: "Recorded, for propose-standard-draft."
+    preconditions: [3, 4]
+    guarantees: [4, 5, 9, 11]
+    errors:
+      - "tech.declined.innovation-not-a-proven-pattern"
+      - "mgmt.not-found.standard-not-published"
+    permission: "tech:permission/standards-proposal-drafting/record-standard-request"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "That the request is recorded as the start of a draft. It approves no standard, revision or retirement."
+    open: true
+    open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. Which context-map row carries a request from another team is not answered (contract open question 2)."
+
   - id: "tech:operation/standards-proposal-drafting/propose-standard-draft"
     purpose: "Draft, with AI, a technical standard, a revision to an approved one or the retirement of one, and put it to the Standards proposer."
     kind: command
@@ -47,7 +92,7 @@ operations:
         from: "tech:subdomain/technical-standards"
         personal_data: false
         required: conditional
-        note: "An input fact, not a request to approve. Through the one intake in Technical standards (Experimentation & Innovation 7); which capability holds the intake is not named (contract open question 2)."
+        note: "An input fact, not a request to approve. Recorded by record-standard-request, the one intake in Technical standards (Experimentation & Innovation 7; Q-123)."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -81,7 +126,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted standard, revision or retirement, before anything is submitted to Standards."
     open: true
-    open_note: "Contract open questions 2 and 6: which capability holds the one intake for teams' requests, and drafting from a regulatory requirement."
+    open_note: "Contract open question 6: drafting from a regulatory requirement. The one intake for teams' requests is held here, in record-standard-request (Q-123)."
 
   - id: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
     purpose: "Approve a draft as the Technical Team's proposal and submit it to Standards."
@@ -248,7 +293,7 @@ events:
 
 open_questions:
   - "No operation drafts from a packaged innovation: it comes only as a proven pattern from the pattern catalog (Experimentation & Innovation 7; contract guarantee 9)."
-  - "No operation takes in a team's request: requests enter through one intake in Technical standards, but which capability holds it is not named (contract open question 2)."
+  - "A team's request enters through record-standard-request, the one intake in Technical standards (Experimentation & Innovation 7; Q-123, confirmed 10 December 2026). Which context-map row a request from another team travels on is not answered (contract open question 2)."
   - "No operation gathers the teams' comments before submission; approve-standard-proposal takes them as an input, and no context-map row carries them yet (contract open question 3)."
   - "The Management side (mgmt:capability/technical-standards-approval) emits Standards' decision as two events, proposal-approved and proposal-returned, on the same cross-domain contract; read-standard-proposal consumes both (open register 2, confirmation 23)."
   - "Other journeys use this capability; those uses are outside this design."
