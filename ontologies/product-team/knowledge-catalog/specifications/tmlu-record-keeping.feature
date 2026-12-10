@@ -12,10 +12,21 @@
 # Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 8 and 9):
 # a TMLU is recorded only after the team's consensus with the member as a decider; TMLU facilitation is told only
 # the fact that a facilitated first TMLU was recorded.
+# Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md, point 2):
+# each team keeps its own originals; Governance receives an original only when a termination case starts, from the
+# member's team, and the person covering the governance role stores it.
 # Not covered, because undecided: the retention period; who in the team may see a record; what becomes of a record when a member leaves;
-# custody of the original in a termination case; producing records for a case.
+# whether the team keeps a copy of an original it hands over; producing records for a case.
 # See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
+
+  # Second-register confirmation 2 (10 December 2026).
+  Scenario: The original goes to Governance only when a termination case starts
+    Given the team keeps the original of a member's TMLU in its own TMLU records
+    When a termination case concerning the member starts and Governance asks for the original
+    Then the team hands the original to Governance
+    And the team records only the fact that it was handed over
+    And no original is handed over while no termination case concerning the member has started
 
   Scenario: A member's negotiated TMLU is recorded in the team's own TMLU records
     Given a member of the Product Team and the team have negotiated the member's commitments
