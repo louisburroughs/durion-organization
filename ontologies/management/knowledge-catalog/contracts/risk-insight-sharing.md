@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-047, Q-078, Q-083)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-047)
 ---
 
 # Risk insight sharing: capability contract
@@ -92,7 +94,7 @@ Only edges to capabilities of `mgmt:journey/enterprise-risk-reporting-cycle`.
 
 ## Open questions
 
-1. The links that carry insight to each domain or team (entry, open question 1). *Decided 7 December 2026 (steward survey Risk & Compliance 6):* to every reporter over agreed rows; the rows for the teams' own approved reports (steward survey Risk & Compliance 5), Procurement, Accounting & financial reporting and other reporters are still to be added.
+1. The links that carry insight to each domain or team (entry, open question 1). *Decided 7 December 2026 (steward survey Risk & Compliance 6):* to every reporter over agreed rows. *Carried through 10 December 2026 (second confirmation cycle, Q-047, Q-078, Q-083):* every team's report row carries it, the Management Team's own included, and `mgmt.undecided.risk-insight-link-not-agreed` is no longer raised here. Still open: the rows from Procurement (Enterprise risk and Procurement, both ways), Standards (Standards to Enterprise risk) and Accounting & financial reporting (the fraud row of Q-026) do not name "risk insight back"; whether they are widened under Risk & Compliance 6 is for the cartographer and the steward.
 2. The limits of sharing (entry, open question 2); until then precondition 2 cannot hold.
 3. Sharing one team's reported risk with another, and naming a customer or supplier (entry, open question 3).
 4. The receiving role, and recipients that did not report (entry, open questions 4 and 5).

@@ -15,9 +15,10 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
-# Not covered, because undecided: which capability holds the one intake for teams' requests; what a proposal
+# Not covered, because undecided: the context-map row a request from another team travels on; what a proposal
 # holds, including a successor; what follows a decline in Standards. See Open questions in
 # capabilities/standards-proposal-drafting.md.
+# Sources also: open register 2 confirmation apply, Q-123 (the one intake is held here; confirmed 10 December 2026).
 Feature: Standards proposal drafting
 
   Scenario: An approved draft is submitted to Standards as a proposed standard
@@ -70,3 +71,10 @@ Feature: Standards proposal drafting
     When it is offered as a candidate for a standard directly
     Then no draft is prepared from it
     And it can reach a proposal only through the pattern catalog once proven in use
+
+  Scenario: A team's request for a standard is recorded at the one intake
+    Given a team asks the Technical Team for a standard, or for an approved standard to be revised or retired
+    When the request is recorded in Standards proposal drafting with the team's reasons
+    Then it is the start of a draft
+    And it approves nothing and binds no team
+    And a packaged innovation offered as a request is not recorded as one

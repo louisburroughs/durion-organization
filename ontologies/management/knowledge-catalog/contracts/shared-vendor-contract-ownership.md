@@ -31,6 +31,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -55,7 +56,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | --- | --- | --- | --- |
 | That the contract is held | That a signed contract with the vendor is held in Procurement and the relationship owned there | Corporate buyer; the subdomains that work with the vendor | no |
 | The contract with a vendor every product depends on | Context-map wording. Open: what of the contract the teams receive (entry, open question 5) | Product Teams, Purchasing & outside services (context map, "Contracts with vendors every product depends on", out to the team) | no |
-| The contract facts for a claim | The facts of the contract a claim against the vendor rests on | Disputes & claims (graph edge). Open: no context-map row carries it | Open, as for the signed contract |
+| Contract facts for a vendor claim | The contract, its terms and the record of the issue a claim against the vendor rests on, when a vendor issue becomes a claim (The Board, C-19) | Disputes & claims, on the context-map row Procurement to Disputes & claims, "Contract facts for a vendor claim". No cross-domain contract yet | Open, as for the signed contract; never a fact about an employee |
 | That the contract is not held here | That the contract put to Procurement is a team's own, or is not signed | Whoever put it to Procurement | no |
 | That the contract has ended | That the contract with a shared vendor has ended, after the exit decision and, for a replacement, once every product has switched or has an agreed fallback (guarantees 8 and 12) | Corporate buyer. Open: whether the Product Teams are told on the row "Contracts with vendors every product depends on" | no |
 | The list of shared vendors | Which vendors are shared, for teams to consider first; not binding on them (Finance 13) | Product Teams (published). Open: where it is published and by which row | no |
@@ -83,6 +84,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 12. When a shared vendor is replaced, the new contract is signed before any switch-over, and the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15; "The old contract ends only when every product has switched").
 13. A vendor that passes the checks but will not sign on acceptable terms is not a failed check: Procurement records "returned: terms not agreed", nothing is contracted meanwhile, the return goes to the Technical Team on the same existing row as a failed check, and the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (mgmt-055; "A vendor that will not sign on acceptable terms is returned to the Technical Team").
 14. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; a team's purchase from another vendor, or of what the shared contract does not cover, stays its own within its limits; ordering under the shared contract adds no approval gate on the team's purchase; a team's own purchase of a recommended component is recorded as an adoption in the Technical Team's register (pt-085; "A team orders under the shared contract").
+15. When an issue with a shared vendor becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a shared vendor's claim go to Disputes & claims").
 
 ## Error behaviour
 
@@ -97,7 +99,6 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | It is needed which register holds the signed copy, or whether it is also a corporate record | `mgmt.undecided.shared-vendor-contract-register` | The contract stays held in Procurement (guarantee 1) | Stops and raises the open question (entry, open question 3) |
 | It is needed who signs a contract Procurement holds, or whether the delegated limits apply | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
 | It is needed what of the contract the Product Teams receive | `mgmt.undecided.shared-vendor-contract-content-for-teams` | Open | Stops and raises the open question (entry, open question 5) |
-| The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
 | The vendor is to be exited and the Management Team has not decided the exit | `mgmt.not-ready.vendor-exit-not-decided` | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
 | The old contract of a replaced shared vendor is to end while a product has neither switched to the new vendor nor an agreed fallback | `mgmt.not-ready.products-not-switched-to-replacement` (new; mgmt2-051) | The old contract stays held (guarantee 12) | Waits until every product has switched or has an agreed fallback |
 | The vendor is to be exited and it is needed how Durion's data comes back | `mgmt.undecided.vendor-exit-data-return` (existing) | The contract stays held | Stops and raises the open question |
@@ -132,9 +133,9 @@ Both edges start at the other capability; they are reported in this run's notes 
 ## Open questions
 
 1. No context-map row carries the signed copy from signature (Contract support, or Governance above the limits) to Procurement. The only Business Support row into Procurement carries drafting.
-2. No context-map row carries the contract facts to Disputes & claims, or anything between Procurement and Revenue collection & billing operations; the graph has both as edges of this capability.
+2. The contract facts reach Disputes & claims on the row Procurement to Disputes & claims (The Board, C-19, 10 December 2026; guarantee 15), with no cross-domain contract yet. No context-map row carries anything between Procurement and Revenue collection & billing operations. The point at which a vendor issue becomes a claim is not recorded.
 3. Guarantee 6 says only that the contract is made known: what the Product Teams receive is open, and so is whether the receiving subdomain is Purchasing & outside services (Product Team context map) or DevOps (graph edge).
 4. Which register holds the signed copy, and how this capability relates to Corporate records keeping in the same stage (entry, open question 3).
 5. How the work on one shared vendor is divided between this capability, corporate vendor management and supplier risk and exit planning (entry, open question 8).
-6. The contract covers the filing and the standing ownership only. Escalation with the vendor has no rule to write from. For termination, only the order on a replacement is decided (guarantee 12); the end of the contract is recorded by the operation `record-shared-vendor-contract-end`, and `mgmt.not-ready.products-not-switched-to-replacement` names an end asked for while a product has neither switched nor an agreed fallback (open register 2, mgmt2-051).
+6. The contract covers the filing, the standing ownership and the hand-over of contract facts for a claim (guarantee 15). Escalation with a shared vendor has no rule to write from (The Board's C-18 covers the corporation's other vendors; a shared vendor's exit stays with Shared Operations 5). For termination, only the order on a replacement is decided (guarantee 12); the end of the contract is recorded by the operation `record-shared-vendor-contract-end`, and `mgmt.not-ready.products-not-switched-to-replacement` names an end asked for while a product has neither switched nor an agreed fallback (open register 2, mgmt2-051).
 7. Where the list of shared vendors is published, and which context-map rows carry it and the per-team AI model provider accounts (guarantees 10 and 11), are not recorded.

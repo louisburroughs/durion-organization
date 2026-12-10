@@ -40,15 +40,15 @@ operations:
       limit has no value it stops with the undecided error instead of assuming one.
     inputs:
       - fact: "Request for pricing advice: that those who will decide a price ask for pricing advice"
-        from: "open"
+        from: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
         required: always
-        note: "An input fact, not a command with an approval: asking is the askers' choice and is not a gate. In this journey the asker is the Venture proposer; which subdomain the request comes from is open (contract open question 3)."
+        note: "An input fact, not a command with an approval: asking is the askers' choice and is not a gate. In this journey the asker is the Venture proposer, in New product & ontology proposals (second confirmation cycle, Q-089 a). For an existing product the request comes from Pricing & subscriptions, from Price setting or Revenue expectation forecasting (Q-089 b). Both rows are still to be drawn."
       - fact: "The pricing question: what is to be priced and what is being considered for it"
-        from: "open"
+        from: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
         required: always
-        note: "Whether the business model outline is what is handed over is open (contract open question 5)."
+        note: "With the request, on the same row (Q-089); from Pricing & subscriptions for an existing product. Whether the business model outline is what is handed over is open (contract open question 5)."
       - fact: "The published team pricing limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -112,11 +112,14 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Pricing options, each within the published team pricing limit, as advice"
-        to: "pt:subdomain/team-budget-pl"
+      - fact: "Pricing options, each within the published team pricing limit, as advice, for a proposed product (a conditional input to the business model outline, never a precondition; Q-089 a)"
+        to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
-      - fact: "The effect of each option"
-        to: "pt:subdomain/team-budget-pl"
+      - fact: "Pricing options, each within the published team pricing limit, as advice, for an existing product (Q-089 b; read by Price setting on its conditional input, Q-053)"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+      - fact: "The effect of each option, back to whichever of the two asked"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 8)"
         to: "open"

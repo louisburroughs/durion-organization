@@ -56,7 +56,7 @@ Candidate, from the graph: mode **AI-led and human-approved** (secondary: AI-ass
 ## Starts when
 
 - In `tech:journey/innovation-packaging-and-release`, stage 7, "Offering as a candidate pattern or standard": a packaged innovation reaches this capability only through the pattern catalog, once proven in use, as a proven pattern (Technical steward-survey decisions, Experimentation & Innovation 7; Open questions 1).
-- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). Teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7); which capability holds it is not named (Open questions 2).
+- A request or candidate pattern for a technical standard has been taken in (`tech:journey/technical-standard-proposal`, stage 1 before stage 2), or an approved standard has been reviewed against current practice (`tech:journey/technical-standard-revision`, stage 1 before stage 2). Teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7), held by this capability (Q-123; Open questions 2).
 - A team asks for a standard to be retired, or the Technical Team finds it obsolete (`mgmt:journey/standard-retirement`, trigger and stage 3); any team may ask (domain maps, Decisions from review).
 
 ## Ends when
@@ -78,7 +78,7 @@ Settled by a recorded decision, a domain or context map, a contract or a catalog
 
 Not settled; each is an open question:
 
-- Which capability holds the one intake for teams' requests, and on which row a request travels (Open questions 2).
+- On which context-map row a request from another team travels (Open questions 2).
 - What a proposal holds, including whether a retirement names a successor (Open questions 4).
 - What happens after Standards declines a proposal (Open questions 5).
 

@@ -20,6 +20,8 @@ sources:
   - pt:catalog/contract/reliability-monitoring
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
 ---
 
@@ -70,6 +72,7 @@ Settled by a recorded decision or a catalog rule:
 - **Agent observability sits next door.** Agent action observability (same subdomain) adds practices, dashboards and alerts for an agent's actions on top of the trail component and can export to Security monitoring; it is not part of this capability (decision, Delivery Practices & Tooling 7).
 - **Released by this domain.** The tooling is released by the domain that builds it, here: the owning capability approves the build and the release; it does not pass through Component maintenance and release, which handles shared components products embed (decision, Architecture & Standards 10).
 - **Faults are warned about from here.** A fault in tooling supplied here that is not a packaged innovation is handled by this subdomain, which warns its adopters using the one register, not through Adopter fault notification; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decision, Experimentation & Innovation 4).
+- **A security-relevant finding goes once, to Security operations & incident response.** A security-relevant finding about the observability or monitoring tooling offered here goes once to Business Support's vulnerability tracking, on the finding row Reliability & observability practices to Security operations & incident response; it is a finding about tooling, not run-time security events, which the Technical Team does not forward (decision, Experimentation & Innovation 5; open register 2, Q-085, confirmed by The Board on 10 December 2026; open register tech-076).
 - **Retention is carried out by the holder.** Where the tooling carries an agent's action trail (stage 3 of *Providing agent action trail tooling*), legal holds and the retention schedule reach AI agent logs; Records management & retention sets the rules and whoever holds the record carries them out (Technical domain map, Decisions from review; [Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The Product Team holding the logs carries them out; this capability sets no retention period and disposes of nothing.
 
 Not settled; each is an open question:

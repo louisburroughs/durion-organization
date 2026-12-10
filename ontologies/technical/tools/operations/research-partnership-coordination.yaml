@@ -65,7 +65,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; checked at record-partner-exchange). What a partnership record holds is open, and which Management subdomain agrees is not named (contract open question 2)."
+    open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; checked at record-partner-exchange). What a partnership record holds is open. Strategy agrees, by Management Team consensus (Q-084)."
 
   - id: "tech:operation/research-partnership-coordination/record-partner-exchange"
     purpose: "Record what a person has shared with a research partner, or received from one, in the course of the joint work."
@@ -87,15 +87,15 @@ operations:
         personal_data: false
         required: always
       - fact: "The research agreement"
-        from: "open"
+        from: "bss:subdomain/contract-support"
         personal_data: false
         required: always
-        note: "Must exist before anything is shared (Talent Development 11; contract precondition 3). Open: what it must settle, and the context-map row from Contract support."
+        note: "Must exist before anything is shared (Talent Development 11; contract precondition 3). A partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team, on the two-way row agreed in Q-084 (to be drawn). Open: what it must settle (contract open question 3)."
       - fact: "The Management Team's agreement to the partnership"
-        from: "open"
+        from: "mgmt:subdomain/strategy"
         personal_data: false
         required: always
-        note: "Needed before anything is shared (Talent Development 11). The decision names no Management subdomain and no context-map row carries it (contract open question 2)."
+        note: "Needed before anything is shared (Talent Development 11). Strategy agrees by Management Team consensus, recorded in mgmt:capability/strategic-partnership-planning, on the two-way row agreed in Q-084 (to be drawn; contract open question 2)."
     outputs:
       - fact: "What is shared with the partner"
         to: "tech:subdomain/technology-research-experiments"

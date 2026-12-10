@@ -31,7 +31,7 @@ Promises a prospective investor that a due diligence request is answered, and pr
 | Cash, funding and credit facility information | The information asked for (graph, candidate role edge) | Capital planning (same domain); Treasurer | no | when asked for |
 | Corporate records | Open: no context-map row carries them to New investor relations (entry, open question 5) | Governance | Open | Open |
 | That the information is cleared for release | That it is approved under the disclosure policy and has passed the disclosure gate | Governance and Compliance (context map, section 3). Open: no row carries the disclosure policy to New investor relations | no | always, before a release is approved |
-| The request to support a company-level transaction | Open: whether a counterparty's diligence is covered, and by which link the lead asks (entry, open questions 1 and 5) | Strategy | no | Open |
+| The request for financial diligence on a counterparty | For diligence Durion performs on the counterparty to a company-level transaction or product sale, which Strategy leads: the counterparty, the transaction or product sale, the financial questions, and when (Strategy & Governance 9; second confirmation cycle, Q-088) | Strategy, on the row Strategy to New investor relations (Management row 167, two-way) | no by kind; open where the counterparty is a person | when Strategy asks for this capability's support |
 | The approval of the release | That the accountable role holder has approved the release | Investor relations officer | no | always, before anything is released |
 
 ## Outputs

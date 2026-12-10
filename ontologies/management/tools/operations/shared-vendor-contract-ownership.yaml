@@ -171,7 +171,6 @@ operations:
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-not-defined"
-      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.vendor-exit-data-return"
     permission: "mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract"
     callers:

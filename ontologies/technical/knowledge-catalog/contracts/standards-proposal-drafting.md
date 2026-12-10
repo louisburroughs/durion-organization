@@ -128,7 +128,7 @@ No edge to Innovation packaging, Licence clearance record keeping, Vendor and li
 ## Open questions
 
 1. Settled: a packaged innovation reaches a proposal only through the pattern catalog, once proven in use (Experimentation & Innovation 7; guarantee 9).
-2. Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7). Which capability holds the intake, and the row a request from another team travels on, are not named.
+2. Settled in part: teams' requests enter through one intake in Technical standards (Experimentation & Innovation 7), held by this capability (`record-standard-request`; guarantee 11; Q-123, confirmed 10 December 2026; no capability is added). The row a request from another team travels on is not named (for `context-map-cartographer` with the requesting teams).
 3. Settled: the teams a proposal would bind comment on the draft without approving it, their comments are recorded in the proposal, and Standards holds no separate consultation; for a product ontology guideline, Product Teams' stewards are heard (Shared Operations 2; Product Ontology 18; guarantee 8). No context-map row carries the comments yet.
 4. What a proposal holds, including a successor (entry, open question 4).
 5. What follows a decline in Standards (entry, open question 5).

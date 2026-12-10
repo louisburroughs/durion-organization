@@ -25,6 +25,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-086)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02)
 ---
 
 # Escalation to Management Team
