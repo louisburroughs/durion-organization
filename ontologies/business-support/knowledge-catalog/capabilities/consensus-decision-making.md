@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Consensus decision-making
@@ -97,7 +99,7 @@ Each member's position on a matter is the member's own and is held by the team. 
 
 1. **What counts as consensus?** No source defines it: every member's stated agreement, or no member's reasoned objection. The specification avoids depending on the answer.
 2. **Who must take part** for a decision to stand, and how a member's absence (including a long absence) is treated. The Business Support Team spans eight service domains; no source says whether every member takes part in every decision.
-3. **The criteria for persistent deadlock** are "To define" in the operating model. No scenario states when a failed consensus becomes a deadlock. The steps before escalation are settled for every matter (Management Strategy & Governance 7; open register 2, pt2-039).
+3. Settled; no longer open: no criteria for a "persistent deadlock" (listed as "To define" in the operating model, evidence only) are needed before escalation. The steps before escalation are settled for every matter (Management Strategy & Governance 7; open register 2, pt2-039), and any member may escalate once consensus facilitation has failed (steward survey, Conflict 4 and Coaching & Advice 1). The code `bss.undecided.own-persistent-deadlock-criteria` is retired (open register 2, confirmation point 16).
 4. Settled; no longer open: facilitation of the team's own decisions. A matter the team cannot reach by consensus, hiring or other, goes through direct discussion and Business Support's consensus facilitation, then escalation to the Management Team (decision of 5 December 2026; Strategy & Governance 7; pt2-039); the team's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6). Only the hiring route has context-map rows.
 5. **Does a member with a personal stake take part in the decision?** Depends on the Management Team's conflict-of-interest rule, which is not yet in a catalog.
 6. **Is every hiring-related decision collective?** The journey makes both opening the vacancy (stage 3) and the selection (stage 6) consensus decisions. No source says whether the team may delegate either to one member under "agreed delegated authority".

@@ -26,6 +26,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
 ---
 
 # Escalation to Management Team: capability contract
@@ -51,7 +54,7 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 | That the issue is escalated and still undecided | A fact about the issue | Consensus decisions & escalation (Business Support consensus steward) | no |
 | The emergency referral | That the team has an issue that crosses teams or cannot wait for consensus | Enterprise risk, Management Team. The route from this subdomain is Open (open question 2) | depends on the matter |
 | The outcome as returned to the team | Direction to the team that returns the matter to it, on any matter; binding only on a reserved matter (Management Strategy & Governance 6) | Consensus decisions & escalation, for the team's own consensus and for recording (`bss:capability/team-decision-log`) | depends on the matter |
-| A matter the team still cannot agree after the outcome | The returned matter, with each member's position | The Board (`mgmt:role/board-member`) | depends on the matter |
+| A matter the team still cannot agree after the outcome | The returned matter, with each member's position | The Board (`mgmt:role/board-member`), through Governance, Management Team, which puts the matter to the board (open register 2, confirmation point 6) | depends on the matter |
 
 ## Preconditions
 
@@ -70,18 +73,17 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 6. The escalation record names the steps already taken and nothing that was said in coaching (same scenario; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; Business Support domain map, Decisions from review, "What is shared on escalation?").
 7. An issue that crosses teams or cannot wait for consensus is referred to the Management Team, which declares and coordinates the emergency and makes the binding decisions; the team declares no emergency that crosses teams itself ("An emergency that crosses teams is referred, not led, by the team"; Business Support domain map, Decisions from review, "Does Business Support lead emergencies that cross teams?").
 8. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, Governance, "resolving escalated deadlocks"). No scenario.
-9. A matter the team still cannot agree after the outcome has returned it goes to The Board with each member's position, and stays undecided in the team meanwhile ("A matter the team still cannot agree after an escalation goes to The Board"; open register 2, pt2-039; Management Strategy & Governance 6; Technical `decisions-steward-survey.md`, Team Management 3; open register, FINAL-SET tech-066).
+9. A matter the team still cannot agree after the outcome has returned it goes to The Board with each member's position, through Governance, which puts the matter to the board (open register 2, confirmation point 6), and stays undecided in the team meanwhile ("A matter the team still cannot agree after an escalation goes to The Board"; open register 2, pt2-039; Management Strategy & Governance 6; Technical `decisions-steward-survey.md`, Team Management 3; open register, FINAL-SET tech-066).
 
 ## Error behaviour
 
-Codes with the prefix `bss` are defined in the Business Support Team's [`errors.md`](errors.md). `bss.undecided.own-persistent-deadlock-criteria` exists there; every other `bss` code below is new with this contract. `bss.undecided.own-escalation-procedure-not-defined`, `bss.undecided.own-service-complaint-escalation-route` and `bss.undecided.own-escalation-outcome-for-other-matters` are no longer used here: Management Strategy & Governance 6 and 7 settle what they stood for (open register 2, pt2-039).
+Codes with the prefix `bss` are defined in the Business Support Team's [`errors.md`](errors.md). Every `bss` code below is new with this contract unless marked (exists). `bss.undecided.own-escalation-procedure-not-defined`, `bss.undecided.own-service-complaint-escalation-route` and `bss.undecided.own-escalation-outcome-for-other-matters` are no longer used here: Management Strategy & Governance 6 and 7 settle what they stood for (open register 2, pt2-039). `bss.undecided.own-persistent-deadlock-criteria` is no longer used either: any member may escalate once consensus facilitation has failed, so no persistent-deadlock criteria are needed (steward survey, Conflict 4 and Coaching & Advice 1; open register 2, confirmation point 16); an escalation before facilitation was tried gets `bss.not-ready.own-consensus-facilitation-not-tried`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not sought consensus on the issue | `bss.not-ready.own-consensus-not-sought` | Nothing is escalated | Take the matter to the team's consensus decision (Consensus decision-making) |
 | The team's members have not judged that consensus has failed (a draft exists, and no member has escalated after facilitation failed) | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the question to the team's members; any member may escalate once facilitation has failed |
 | A matter (a hiring decision or any other) is to be escalated and direct discussion and consensus facilitation have not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | The matter is not escalated and stays undecided | Discuss it directly, then ask for consensus facilitation first (Management Strategy & Governance 7) |
-| Whether a failed consensus has become a persistent deadlock is asked | `bss.undecided.own-persistent-deadlock-criteria` | The issue stays undecided | Stop and raise the open question (open question 4) |
 | The outcome of an escalation, on any matter, is to be recorded or used as the team's decision | `bss.declined.own-escalation-outcome-not-the-teams-decision` | Nothing stands as the team's decision; for a hiring decision, no vacancy is opened and nobody is handed over. On a reserved matter the outcome binds (guarantee 4) | Take the matter, with the direction, back to the team's consensus decision; if the team still cannot agree, send it to The Board with each member's position (guarantee 9) |
 | An outcome is to be recorded, or an escalation read, and no issue has been escalated | `bss.not-found.own-escalated-issue-not-found` | Nothing is recorded | Check which issue is meant |
 | The team reaches consensus on the issue, or the matter falls away, after it has been escalated | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open; the handling is not recorded | Tell Governance; raise the open question (open question 10) |
@@ -124,7 +126,7 @@ No edge to `bss:capability/escalation-readiness-guidance` beyond sharing stage 3
 1. No context-map row carries the escalation of a matter that is not a hiring decision from this subdomain, and none carries the Management Team's outcome back to the team for any matter. The Outputs and Inputs rows for them rest on the domain map and the graph relation only.
 2. No context-map row carries an emergency referral from this subdomain (the Business Support map's row starts in Security operations & incident response), and nothing says what makes an issue one that "cannot wait for consensus".
 3. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it (steward survey, Coaching & Advice 6, 7 December 2026).
-4. The criteria for persistent deadlock are still to define. The steps that must come first are settled (open question 5).
+4. Settled; no longer open: no criteria for a "persistent deadlock" are needed. The steps that must come first are settled (open question 5), and any member may escalate once consensus facilitation has failed (precondition 2; steward survey, Conflict 4 and Coaching & Advice 1; open register 2, confirmation point 16).
 5. Settled; no longer open: direct discussion and consensus facilitation come before escalation on every matter (coaching only where it applies), and the Management Team's outcome on a matter that is not a hiring decision is direction that returns the matter to the team, binding only on a reserved matter (Management `decisions-steward-survey.md`, Strategy & Governance 6 and 7; open register 2, pt2-039).
 6. Settled; no longer open: an unresolved service complaint between teams uses the same route (Strategy & Governance 7; open register 2, pt2-039). The stage 4 gap of `bss:journey/service-complaint-resolution` is listed for the graph.
 7. What an escalation record holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.

@@ -10,8 +10,9 @@
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7);
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
-# Not specified because undecided: what counts as consensus; who must take part; criteria for persistent deadlock;
-#          a member's personal stake.
+# Not specified because undecided: what counts as consensus; who must take part; a member's personal stake.
+# Settled (steward survey, Conflict 4 and Coaching & Advice 1; open register 2, CONFIRMATIONS point 16): no criteria
+#          for a "persistent deadlock" are needed; any member may escalate once consensus facilitation has failed.
 #          See Open questions in capabilities/consensus-decision-making.md.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the budget check.
@@ -19,8 +20,8 @@
 #          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
 # Decided 5 December 2026: a hiring decision (to open the vacancy, or to select a candidate) that the team cannot reach
 #          by consensus goes the same route as a Product Team's: Business Support's consensus facilitation first, then
-#          escalation to the Management Team (Governance). Not specified because undecided: the criteria for
-#          persistent deadlock. The team's own disagreement is facilitated by a Coaching & Advice member not party
+#          escalation to the Management Team (Governance); any member may escalate once facilitation has failed
+#          (Conflict 4). The team's own disagreement is facilitated by a Coaching & Advice member not party
 #          to it (steward survey, Coaching & Advice 6).
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
 #          returns the matter to the team.

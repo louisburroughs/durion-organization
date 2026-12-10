@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Model integration: capability contract
@@ -66,7 +67,7 @@ Promises whoever relies on a model integration (release and registration in stag
 4. An approved integration is available for release and registration, and obliges no Product Team to adopt it ("An approved integration goes on to release and registration and binds no team"; Technical domain map, "Demonstrate, don't police").
 5. The integration does not decide which data classes may be sent to the provider; they come from Business Support's policies, and none is assumed where the policies do not state it ("The integration does not decide which data may be sent to the provider"; journey stage 2, gap).
 6. The integration holds no contract with the provider and no other team's account; the shared contract is Procurement's and each team has its own account under it, a Product Team buying and holding its own account within its limits ("The integration is built on the Technical Team's own account under Procurement's shared contract"; decisions-steward-survey, AI & Agent Engineering 7; Business Support decisions-steward-survey, Procurement Advisory 4 and Coaching & Advice 19).
-7. This capability approves the build and the release; a failed validation or packaging withdraws the approval, and the integration is not available as released ("A failed validation or packaging withdraws the approval"; decisions-steward-survey, AI & Agent Engineering 8).
+7. This capability approves the build and the release; a failed validation or packaging withdraws the approval, and the integration is not available as released ("A failed validation or packaging withdraws the approval"; decisions-steward-survey, AI & Agent Engineering 8). An integration goes through Component maintenance and release only once the team has agreed it is a shared component products embed; until then it is released as tooling on this capability's approval alone and is not taken into the maintained set (same decision, as amended in review).
 8. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; decisions-steward-survey, AI & Agent Engineering 1).
 
 ## Error behaviour
@@ -88,7 +89,6 @@ All codes are new with this contract and are proposed in the notes. No scenario 
 | The capability is asked to hold or sign a contract with an AI model provider, or to hold another team's account | `tech.declined.outside-model-integration` | Nothing is signed or held here (guarantee 6) | The Management Team's Procurement holds the shared contract; each team holds its own account under it, a Product Team buying its own within its limits |
 | The provider's models or APIs cannot be reached while the integration is built | `tech.provider-unavailable.model-provider-api-not-reachable` | Nothing is drafted on a guess about the provider's API. Open: what follows (entry, open question 4) | Tries again |
 | A validation or packaging of an approved integration fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the integration is not available as released (guarantee 7) | Corrects the integration and puts it for approval again |
-| It is needed whether an integration is a shared component products embed, to be released through Component maintenance and release, and the team has not agreed it | `tech.undecided.model-integration-release-approval-split` | It is released on this capability's approval alone, as tooling, and not taken into the maintained set on an assumption (guarantee 7) | Raises it for the Technical Team's agreement (entry, open question 5) |
 | A Product Team's need for a model is to be taken in, and no context-map row carries it | `tech.undecided.model-need-from-product-team-no-link` | Nothing is promised on this contract to the team | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
@@ -129,7 +129,7 @@ No edge to Model provider watch (stage 6) is reported: the journey reaches it th
 2. Decided: Procurement holds a shared contract and each team its own account under it, a Product Team buying and holding its own within its limits (decisions-steward-survey, AI & Agent Engineering 7; Procurement Advisory 4; Coaching & Advice 19). Open: how the Technical Team's account is requested, and the context-map row (entry, open question 2).
 3. What a provider and model are selected against, and in which Technical Team capability; the Technical Team keeps selecting (decisions-steward-survey, AI & Agent Engineering 7; entry, open question 3).
 4. What follows when the provider cannot be reached (entry, open question 4).
-5. Decided: approved here for build and release; through Component maintenance and release only if the team agrees it is a shared component products embed (decisions-steward-survey, AI & Agent Engineering 8). Open: which integrations the team agrees are such (entry, open question 5).
+5. Decided: approved here for build and release; through Component maintenance and release only if the team agrees it is a shared component products embed, and released as tooling until then (decisions-steward-survey, AI & Agent Engineering 8; guarantee 7). `tech.undecided.model-integration-release-approval-split` is no longer raised (open-register-2 CONFIRMATIONS point 16). Which integrations the team agrees are such is the team's own decision case by case, not an open rule (entry, open question 5).
 6. The integration's hand-over to Reusable frameworks & components has no context-map row (entry, open question 6).
 7. How a Product Team's need arrives, and how the integration reaches Product Teams (entry, open question 7).
 8. No guarantee covers the provider change and end-of-support input from the watch: it belongs to `tech:journey/model-change-notice`, outside this contract's journey.

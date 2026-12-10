@@ -48,11 +48,6 @@ operations:
         from: "external party: universities & research community"
         personal_data: true
         required: always
-      - fact: "Alignment with strategic partnerships"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: whether a research partnership needs the Management Team's agreement (contract open question 2)."
     outputs:
       - fact: "The recorded research partnership"
         to: "tech:subdomain/technology-research-experiments"
@@ -63,7 +58,6 @@ operations:
       - "tech.not-ready.no-research-question-or-partner-approach"
       - "tech.declined.not-a-research-partner"
       - "tech.declined.outside-research-partnership-coordination"
-      - "tech.undecided.research-partnership-strategic-alignment"
     permission: "tech:permission/research-partnership-coordination/record-research-partnership"
     callers:
       roles:
@@ -71,7 +65,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided (contract open question 2); what a partnership record holds is open."
+    open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; checked at record-partner-exchange). What a partnership record holds is open, and which Management subdomain agrees is not named (contract open question 2)."
 
   - id: "tech:operation/research-partnership-coordination/record-partner-exchange"
     purpose: "Record what a person has shared with a research partner, or received from one, in the course of the joint work."
@@ -95,8 +89,13 @@ operations:
       - fact: "The research agreement"
         from: "open"
         personal_data: false
-        required: open
-        note: "Open: whether an agreement must exist first and what it must settle (contract precondition 3)."
+        required: always
+        note: "Must exist before anything is shared (Talent Development 11; contract precondition 3). Open: what it must settle, and the context-map row from Contract support."
+      - fact: "The Management Team's agreement to the partnership"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Needed before anything is shared (Talent Development 11). The decision names no Management subdomain and no context-map row carries it (contract open question 2)."
     outputs:
       - fact: "What is shared with the partner"
         to: "tech:subdomain/technology-research-experiments"
@@ -105,6 +104,7 @@ operations:
     guarantees: [2, 3, 4, 6]
     errors:
       - "tech.not-found.research-partnership-not-found"
+      - "tech.not-ready.research-partnership-not-agreed"
       - "tech.undecided.research-agreement-terms-not-defined"
       - "tech.declined.not-a-research-partner"
       - "tech.declined.outside-research-partnership-coordination"
@@ -116,7 +116,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What may be shared with a partner, and whether a research agreement is needed first, is not defined (contract open question 3). Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
+    open_note: "Management agreement and a research agreement are needed before anything is shared (Talent Development 11); what may be shared and what the agreement must settle are not defined (contract open question 3). Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
 
   - id: "tech:operation/research-partnership-coordination/record-shared-results"
     purpose: "Record the shared results of the joint research when it is completed."
@@ -197,7 +197,7 @@ events: []
 open_questions:
   - "No event is defined: no cross-domain contract exists for the external-party row 'research partnerships', and everything it carries is open (contract open question 4)."
   - "The mode is human-only, so no AI agent may call an operation; the graph's secondary mode (AI-assisted preparation of material and follow-ups) has no operation here, and where that preparation happens is not recorded."
-  - "No operation asks Contract support for a research agreement or the Management Team for strategic alignment: no context-map row carries either (contract open questions 2 and 3)."
+  - "No operation asks Contract support for a research agreement or the Management Team for its agreement, though both are needed before anything is shared (Talent Development 11): no context-map row carries either (contract open questions 2 and 3)."
   - "No operation tells a university anything about graduates: a university graduates are hired from is a separate kind of party, handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done."

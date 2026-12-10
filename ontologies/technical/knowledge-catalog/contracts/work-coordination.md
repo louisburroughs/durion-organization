@@ -22,6 +22,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Work coordination: capability contract
@@ -35,7 +38,7 @@ Promises the Technical Team's members that the dependencies and hand-offs betwee
 | The team's work plan | The team's own work across its domains, chosen and ordered, with the dependencies between pieces of planned work | Project management (`tech:capability/team-work-planning`) | Open: whether the plan names members (team work planning, open question 5) | always |
 | The progress of the team's work | How the planned work stands, with work not known shown as such (`tech:catalog/contract/progress-tracking`, guarantees 1 and 2) | Project management (`tech:capability/progress-tracking`) | no where it names no member (as there) | always (*Proposed:* what the watching reads) |
 | A clash between domains | That two or more pieces of planned work in different domains cannot both be done as planned | Project management (found in watching) or a member | no | when one is found |
-| The members' agreed priorities | What the members have agreed comes first in a clash | The members; how they agree is Open (open question 1) | no | to record a clash as settled |
+| The members' agreed priorities | What the members have agreed comes first in a clash | The members whose work is affected, by their agreement; whole-team consensus in Consensus decisions & escalation only for a dispute (Team Management 1; open register tech-065) | no | to record a clash as settled |
 | A recorded team decision | A decision the team reached by consensus, as held in the team's decision record (`tech:catalog/contract/team-decision-record-keeping`, guarantee 1) | Consensus decisions & escalation | Open | in `tech:journey/team-consensus-decision`, stage 5 |
 | A binding emergency decision | What Enterprise risk decided and that it binds the Technical Team, as recorded in the team (`tech:catalog/contract/emergency-referral-and-response`, output "The record of a binding decision carried out") | Consensus decisions & escalation | Open | in `tech:journey/emergency-referral-and-response`, stage 3 |
 
@@ -45,14 +48,15 @@ Promises the Technical Team's members that the dependencies and hand-offs betwee
 | --- | --- | --- | --- |
 | A coordination prompt | That a dependency is due or at risk, or a hand-off is ready or late; changes nothing | Work coordinator (`tech:role/work-coordinator`); the members whose work it concerns | Open: whether a prompt names a member (open question 4) |
 | The dependencies and hand-offs, and whether each was met | The coordination record of the team's planned work | Project management; the Work coordinator; the team's members | Open (as the plan) |
-| A clash put to the members | The clash, with any options an AI agent drafted | The members; Consensus facilitator (`tech:role/consensus-facilitator`) where the clash goes to consensus (Open, open question 1) | no |
-| The agreed priorities, as recorded | What the members agreed for the clash; a change to the plan follows in Team work planning | Project management (`tech:capability/team-work-planning`) | no |
+| A clash put to the members | The clash, with any options an AI agent drafted | The members whose work is affected; Consensus facilitator (`tech:role/consensus-facilitator`) only where the clash becomes a dispute (Team Management 1) | no |
+| The agreed priorities, as recorded | What the members agreed for the clash; fed into Team work planning directly, with no further consensus (Team Management 1) | Project management (`tech:capability/team-work-planning`) | no |
+| A dependency that cannot be met in time | That a dependency the plan counts on cannot be met in time, for replanning | Project management (`tech:capability/team-work-planning`), which replans and reports a remaining gap to Team risk reporting (Team Management 14) | no |
 
 ## Preconditions
 
 1. The Technical Team has a work plan (made true by `tech:capability/team-work-planning`; specification, Background).
 2. A dependency or hand-off to be watched, prompted or recorded as met is between pieces of planned work in the team's work plan (specification, Background; *Proposed:* coordination works only on what the plan holds).
-3. To record a clash as settled: the members have agreed the priorities; an AI draft or a single person's view is not that agreement ("A clash between the team's domains is resolved only by the members"; graph mode reason). How the members agree is Open (open question 1).
+3. To record a clash as settled: the members whose work is affected have agreed the priorities; an AI draft or a single person's view is not that agreement ("A clash between the team's domains is resolved only by the members"; graph mode reason). Their agreement is enough; whole-team consensus is needed only for a dispute (Team Management 1; open register tech-065).
 4. To carry out a team decision: the decision was reached by consensus and is held in the team's decision record (`tech:journey/team-consensus-decision`, stage 4 before stage 5; `tech:catalog/contract/team-decision-record-keeping`, guarantee 1; "A recorded team decision is carried into the coordination of the team's work").
 5. To carry out a binding emergency decision: the Management Team has declared an emergency and made known a binding decision that binds the Technical Team (`tech:catalog/contract/emergency-referral-and-response`, precondition 4; "A binding emergency decision is carried out across the team's domains").
 

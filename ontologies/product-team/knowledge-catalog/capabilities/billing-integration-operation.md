@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
 ---
 
 # Billing integration operation
@@ -78,11 +79,11 @@ Settled by a recorded decision or a domain map:
 - **Deciding to stop or resume service for non-payment is not part of it.** Revenue collection & billing operations sets the stop or the resumption and tells the customer; the product's billing integration applies it automatically and reports back, and no Product Team role decides it (Finance & Investor Relations 5; Decisions from review).
 - **Activating a subscription and putting it in place in the billing service are not part of it.** Subscription order handling does both, once a payment method is usable (Go-to-Market 3).
 - **Service credits and refunds are not issued here.** Customer success & accounts decides them; Revenue collection & billing operations issues them through central billing (Decisions from review).
+- **Prices and plans are not configured here.** The team agrees and publishes them in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (Go-to-Market 5). This capability changes only how the product is connected to the billing service.
 
 Not settled; each is an open question:
 
 - A change to the integration is not approved (rests on the candidate mode only).
-- The configuration a change needs sits partly with central billing (gap on stage 3 of `pt:journey/billing-integration-change`).
 
 ## Rules it depends on
 
@@ -128,7 +129,7 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 1. **What the three capabilities of stage 7 each do.** Settled (Go-to-Market 3): Subscription order handling activates the subscription and puts it in place; this capability only keeps the integration running. The graph's `requires` edge from this capability to Subscription order handling no longer matches and is listed for the graph.
 2. **What happens when a subscription cannot be put in place** is now Subscription order handling's: a failed activation leaves the order taken and not active (Go-to-Market 3).
-3. **The split between the team's and central billing's configuration of the billing service** (gap on stage 3 of `pt:journey/billing-integration-change`, stage 6 of `pt:journey/price-and-plan-change` and stage 2 of `mgmt:journey/product-billing-setup`). Needs agreement from `pt-go-to-market` and `mgmt-finance-investor-relations`.
+3. **The split between the team's and central billing's configuration of the billing service.** Settled by Go-to-Market 5 (open register 2, confirmation 16): prices and plans are configured by Revenue collection & billing operations from the team's hand-over; this capability keeps the product's connection. Whether stage 6 of `pt:journey/price-and-plan-change` ("Configuration in the billing service") should still use this capability is listed for the steward.
 4. **Billing and payment data.** Which facts about a customer and its means of payment pass through the integration, whether any is held in the product, and which security and privacy policy applies, are not recorded. No legal or standards point is stated here: no source is in the RAG for US federal or state law (states not listed), for Canada, or for the payment-card industry's own standards. Needs agreement from `bss-data-management-security`.
 5. **Hand-overs with no context-map row ending in DevOps:** plans, prices and subscriptions from Pricing & subscriptions; billing data to Revenue collection & billing operations (the row starts in Pricing & subscriptions); the standard billing integration from the Technical Team (the row ends in Product engineering). No link is invented here.
 6. **Which changes to the integration need the role's approval.** The graph's reason has a role approve "each one". Whether taking in a new release of the standard billing integration unchanged counts as a change is not recorded.

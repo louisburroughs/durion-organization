@@ -104,7 +104,7 @@ Not reported: Change impact tracing (`pt:capability/change-impact-tracing`), als
 - Specification: [`../specifications/scope-change-modeling.feature`](../specifications/scope-change-modeling.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): none.
-- Cross-domain contracts it relies on: none now. The `proposed ontology` contract no longer reaches this capability (Product Evolution 2; open register pt-078). None exists yet for "scope changes" (it would be owned by Product roadmap & improvement).
+- Cross-domain contracts it relies on: [`product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes`](product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes.md) (owned by Product roadmap & improvement), which carries the confirmed scope change. The `proposed ontology` contract no longer reaches this capability (Product Evolution 2; open register pt-078).
 
 ## Open questions
 
@@ -113,4 +113,4 @@ Not reported: Change impact tracing (`pt:capability/change-impact-tracing`), als
 3. What agreement a reworked model needs; if less than the whole team's consensus, precondition 3 and guarantee 1 change.
 4. What becomes of a reworked model when a reserved change is declined (gap on stage 4).
 5. The team's agreement crosses from the team's Management domain to Product Ontology with no context-map row.
-6. No cross-domain contract carries the "scope changes" row; the confirmed scope change's content is not defined.
+6. The "scope changes" row is carried by `pt:catalog/contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes`, and its event is consumed by `propose-reworked-model` (confirmations of 10 December 2026, point 23). Still open: the confirmed scope change's content (that contract's open question 1).

@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team work planning: capability contract
@@ -55,7 +56,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 | The planned work, for matching | The work to set against members' commitments | Project management (`tech:capability/commitment-matching`) | no |
 | The workload view from the planned work | What the planned work asks of the team | Membership & hiring (Membership coordinator; graph, the Work coordinator's contribution to Staffing needs planning, "Workload view from the team's planned work") | Open (open question 5) |
 | A gap that replanning does not close | Work the plan counts on that cannot be met in time even after replanning | Project management (`tech:capability/team-risk-reporting`; Team Management 14) | no |
-| Notice that method or tooling for a mandatory change cannot be ready in time | That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date | Shared services management, Management Team, at once; it decides what gives way (Team Management 14). The context-map row is decided and not yet added | no |
+| Notice that method or tooling for a mandatory change cannot be ready in time | That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date | Shared services management, Management Team, at once; it decides what gives way (Team Management 14); Technical context map, Management Team, row "Notice that a method or tooling for a mandatory change cannot be ready by the fixed date" | no |
 | Unmatched work still uncovered after replanning | Work no commitment covers that replanning did not cover | The team; then Membership & hiring (`tech:capability/staffing-needs-planning`) (Team Management 5) | no |
 
 ## Preconditions
@@ -93,7 +94,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | The cycle's plan is to stand and the team has not agreed it by consensus | `tech.not-ready.work-plan-not-agreed-by-team` (open register 2, tech2-034) | The plan is unchanged | Put the plan to the team's consensus (Consensus decision-making) |
 | A replanning within the cycle is to stand and a member whose commitment changes has not agreed | `tech.not-ready.allocation-not-agreed` (open register 2, tech2-034; open register tech-065; the former code `tech.undecided.work-plan-agreement-not-defined` is no longer used here) | The plan is unchanged | Reach the agreement of the members whose commitments change (Responsibility allocation); a dispute goes to the team's consensus |
 | Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | `tech.not-ready.responsibilities-not-reallocated` (open register 2, tech2-034) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
-| The method or tooling work for a mandatory change cannot be planned to be ready in time for its fixed date | `tech.undecided.fixed-date-cannot-be-met` | The work is not shown as ready in time; Shared services management is told at once and decides what gives way (guarantee 8) | Tell Shared services management; replan as it decides |
+
+Method or tooling work for a mandatory change that cannot be planned to be ready by its fixed date raises no code: the plan is recorded without showing it ready in time, and the output "Notice that method or tooling for a mandatory change cannot be ready in time" goes to Shared services management at once, which decides what gives way (guarantee 8; Team Management 14). `tech.undecided.fixed-date-cannot-be-met` is no longer used here (open register 2, confirmation 16).
 
 ## Rules enforced
 

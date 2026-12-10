@@ -43,7 +43,6 @@ operations:
     guarantees: [1, 2]
     errors:
       - "pt.not-ready.no-prospect-to-refer"
-      - "pt.undecided.screening-referral-handover-not-agreed"
       - "pt.undecided.prospect-data-safeguards"
     permission: "pt:permission/customer-screening-referral/request-screening"
     callers:
@@ -52,7 +51,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the referral from Sales & customer contracts to Compliance (contract open question 1)."
+    open_note: "Settled: the referral crosses on the row 'Sales & customer contracts: Trade-screening referrals; the result back' (contract open question 1). Still open: which details are passed (prospect data safeguards)."
 
   - id: "pt:operation/customer-screening-referral/record-screening-result"
     purpose: "Record the result Compliance returned against the prospect in Sales & customer contracts, tell the Account executive, and close the opportunity on a blocked result."
@@ -80,15 +79,14 @@ operations:
       - "pt.not-found.screening-referral-not-found"
       - "pt.not-permitted.screening-sits-in-compliance"
       - "pt.declined.prospect-blocked-by-screening"
-      - "pt.undecided.screening-referral-handover-not-agreed"
     permission: "pt:permission/customer-screening-referral/record-screening-result"
     callers:
       roles:
         - "pt:role/account-executive"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Settled: a blocked result binds and closes the opportunity (steward survey, Go-to-Market 2). Still open: the context-map row still lands in Product engineering (contract open question 1)."
+    open: false
+    open_note: "Settled: a blocked result binds and closes the opportunity (steward survey, Go-to-Market 2); the result arrives on the row 'Sales & customer contracts: Trade-screening referrals; the result back' (contract open question 1)."
 
   - id: "pt:operation/customer-screening-referral/check-screening-status"
     purpose: "Tell whether a prospect has been referred, what result has come back, and so whether signature, activation or billing may go ahead."
@@ -161,7 +159,7 @@ operations:
     open_note: "The wording of the message is not fixed (open register pt-023): Compliance approves it once and Business Support's Legal advises; legal evidence on disclosure to a blocked party is needed."
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries the referral or the result between Sales & customer contracts and Compliance."
+  - "No event is defined: the context-map row between Sales & customer contracts and Compliance exists, but no cross-domain contract is written for it yet."
   - "The wording of the message to a blocked prospect is open (pt-023); Compliance approves it, Legal advises, and evidence is needed."
   - "A self-service sign-up has no person in the sale; whether the check runs unattended in the sign-up or billing flow is not recorded, so the callers are unchanged."
   - "The personal-data flags have not been reviewed by Data Management & Security."

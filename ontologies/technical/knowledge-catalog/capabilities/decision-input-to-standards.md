@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Decision input to standards
@@ -98,6 +100,6 @@ None is needed. Input names recorded decisions and why they are flagged. A decis
 3. **What the input holds.** Proposed shape only: the decisions it rests on and why they were flagged, and, for each decision, whether it is linked to a business decision or marked as unlinked (the mark is decided; steward survey, Architecture & Standards 3). Nothing else recorded sets it.
 4. **What follows a review that finds input wrong.** The mode says review afterwards is enough; whether wrong input is withdrawn, and how the Standards proposer is told, is not recorded (`tech.undecided.decision-input-found-wrong-at-review`).
 5. **Exception patterns as input.** `tech:journey/standards-exception-advice`, stage 4, uses this capability, but "No capability records exceptions granted so their pattern can inform a revision" (gap), and no context-map row brings Standards' exception decisions back to the Technical Team. Parked with that journey.
-6. **Requests from teams.** A team's request for a standard is the stage 1 gap of `tech:journey/technical-standard-proposal` and has its own code (`tech.undecided.standards-request-intake-not-defined`); this capability takes in recorded decisions, not requests.
+6. **Requests from teams.** Decided (steward survey, Experimentation & Innovation 7): teams' requests for a standard enter through one intake in Technical standards. This capability takes in recorded decisions, not requests. `tech.undecided.standards-request-intake-not-defined` is retired (open register 2, confirmations point 16, 10 December 2026); which capability in Technical standards holds the intake is not named by the decision (see the confirmation notes).
 7. **ADR practice overlap.** Settled: ADR practice sits in Architecture decision practice (ADRs), DDR practice in Specification & contract methods, with an agreed link (Technical steward-survey decisions, Knowledge Engineering 10). It does not change what this capability passes on.
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

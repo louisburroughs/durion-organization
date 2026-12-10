@@ -6,7 +6,8 @@
 # Scope: pt:journey/guideline-change-adoption, stage 1, and the capability contract only.
 # Kept visible: a drafted guideline change goes forward only once the Ontology methodologist
 # approves it; no operation tags a rule Established, publishes a guideline or changes a team's
-# ontology; nothing is handed to Standards while the route is not agreed.
+# ontology; nothing reaches Standards except through Technical standards (standards-proposal-drafting),
+# which hears Product Teams' ontology stewards before it submits.
 
 id: "tech:tools/operations/product-ontology-guideline-drafting"
 status: draft
@@ -245,4 +246,4 @@ operations:
 
 open_questions:
   - "The route is decided: through Technical standards, which submits to Standards (Architecture & Standards 4). The submitting capability is tech:capability/standards-proposal-drafting and the row Ontology engineering methods to Technical standards (customer-supplier, Technical map only) is decided (FINAL-SET.md tech-043; contract open question 1)."
-  - "Whether Product Teams' ontology stewards are heard before a guideline change is put forward is not set (contract open question 2)."
+  - "Settled: Product Teams' ontology stewards are heard before a guideline change goes to Standards, in tech:capability/standards-proposal-drafting (Product Ontology 18; Shared Operations 2; contract open question 2; open-register-2 CONFIRMATIONS.md point 15)."

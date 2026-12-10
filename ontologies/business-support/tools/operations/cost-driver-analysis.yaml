@@ -35,8 +35,8 @@ operations:
     when_not_to_use: >-
       Do not use it to give anything to a team or to an advisor: that follows the approve
       operation. It never records or corrects anything in the books, and never says what a
-      team should spend, budget or charge. Where no view exists for a closed period, or the
-      product has no actual figures, it stops instead of assuming one.
+      team should spend, budget or charge. Where no view exists for a closed period, which is
+      also the case for a product with no actual figures, it stops instead of assuming one.
     inputs:
       - fact: "Team books and actuals: the team's books and actuals as the Management Team keeps them"
         from: "mgmt:subdomain/accounting-financial-reporting"
@@ -62,7 +62,6 @@ operations:
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
       - "bss.not-found.no-p-l-view-built"
-      - "bss.undecided.no-product-results-baseline"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/cost-driver-analysis/propose-cost-driver-analysis"
     callers:

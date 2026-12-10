@@ -24,6 +24,8 @@ sources:
   - mgmt:catalog/contract/workplace-health-and-safety
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Health and safety obligations: cross-domain contract
@@ -36,7 +38,7 @@ Compliance makes the workplace health and safety obligations that bind the corpo
 | --- | --- | --- | --- |
 | Compliance | Organizational well-being | Health and safety obligations; reporting back | Well-being runs health and safety day to day; Compliance tracks the obligations |
 
-Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. Section 2 of the same map sets two patterns that bear on it: "Risk & Compliance → all domains", an open host service with a published language ("Obligations and required controls are published once in a stable form that every domain consumes as is"); and "All domains → Risk & Compliance", with an anti-corruption layer in Risk & Compliance, where "HR sends aggregates only". The row's "reporting back" and "HR sends aggregates only" are not reconciled (open question 1).
+Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. Section 2 of the same map sets two patterns that bear on it: "Risk & Compliance → all domains", an open host service with a published language ("Obligations and required controls are published once in a stable form that every domain consumes as is"); and "All domains → Risk & Compliance", with an anti-corruption layer in Risk & Compliance, where "HR sends aggregates only". The row's "reporting back" carries incident facts that identify nobody (steward survey Risk & Compliance 7; open question 1).
 
 ## Owner
 
@@ -54,7 +56,7 @@ Source capability: `mgmt:capability/health-and-safety-obligation-tracking` (grap
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The incident facts (reporting back) | The facts of a health and safety incident as recorded in Organizational well-being, for the tracking of obligations and reporting (`mgmt:catalog/contract/workplace-health-and-safety`, guarantee 3) | Open: whether they may identify a person (open question 1) | For a report or a filing that needs them. Open: whether every incident is reported back, or only those an obligation requires (open question 2) |
+| The incident facts (reporting back) | The facts of a health and safety incident as recorded in Organizational well-being, for the tracking of obligations and reporting (`mgmt:catalog/contract/workplace-health-and-safety`, guarantee 3) | no: incident facts reach Compliance de-identified; named evidence the law requires is kept and inspected inside Human Resources (steward survey Risk & Compliance 7; Human Resources 16) | For a report or a filing that needs them. Open: whether every incident is reported back, or only those an obligation requires (open question 2) |
 
 ## Permitted interactions
 
@@ -63,7 +65,7 @@ Kind of interface: a published constraint (the obligations, consumed as is) with
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Compliance | Publish the health and safety obligations; ask for the incident facts a report or a filing needs | Follow up a report, decide support for a person or run health and safety day to day (Decisions from review) |
-| Compliance | | Ask for a fact that identifies a person while that is undecided (open question 1) |
+| Compliance | | Ask for, or receive, a fact that identifies a person (steward survey Risk & Compliance 7) |
 | Organizational well-being | Apply the obligations as published; report back the incident facts it recorded | Keep a version of the obligations of its own, or translate them (policy, point 2) |
 | Organizational well-being | | Report to a regulator or government agency: reporting is tracked in Compliance (`mgmt:catalog/contract/workplace-health-and-safety`, guarantee 3) |
 
@@ -73,7 +75,7 @@ Kind of interface: a published constraint (the obligations, consumed as is) with
 | --- | --- | --- |
 | Obligation | Management | A legal or regulatory requirement that binds the corporation |
 | Obligations register | Management | Where the health and safety obligations are published |
-| Incident facts | Management | What is reported back; whether they may identify a person is not decided |
+| Incident facts | Management | What is reported back; they identify nobody (steward survey Risk & Compliance 7) |
 | Health and safety report | Management | The employee's report that the incident facts are drawn from; it stays in Organizational well-being |
 | Health and safety obligations | none | The context-map row's words; in no glossary (reported for the Management glossary) |
 
@@ -83,7 +85,7 @@ Kind of interface: a published constraint (the obligations, consumed as is) with
 | --- | --- | --- |
 | No health and safety obligation is published for the place where a person works | `mgmt.not-found.obligation-not-in-register` | Organizational well-being asks Compliance to have the subject identified, and applies no other place's obligations (its own code: `mgmt.not-ready.health-and-safety-obligations-not-published-for-work-location`) |
 | Compliance needs incident facts for a report or a filing and none have been reported back | `mgmt.not-ready.filing-content-not-supplied` | Organizational well-being reports back what it has recorded; nothing is made up |
-| A fact that identifies a person is offered or asked for on this link | `mgmt.undecided.incident-facts-identifying-a-person` | Stops and raises the open question |
+| A fact that identifies a person is offered or asked for on this link | `mgmt.not-permitted.fact-identifies-a-person` | Nothing identifying a person is passed; Organizational well-being reports the incident facts de-identified and keeps any named evidence the law requires (steward survey Risk & Compliance 7; confirmations of 10 December 2026, point 16) |
 | The follow-up of a report, or support for a person, is asked of Compliance | `mgmt.declined.health-and-safety-follow-up-kept-in-organizational-well-being` | Organizational well-being keeps it |
 | An obligation depends on a US state or a Canadian province and the places are not listed | `mgmt.undecided.jurisdictions-not-listed` | Stops and raises the open question |
 
@@ -96,7 +98,7 @@ Kind of interface: a published constraint (the obligations, consumed as is) with
 
 ## Open questions
 
-1. Whether the incident facts may identify a person: the row says "reporting back" and the graph makes Compliance their destination, while section 2 of the same map says "HR sends aggregates only". For the steward (also `mgmt:catalog/capability/workplace-health-and-safety`, open question 1).
+1. *Settled (steward survey Risk & Compliance 7; Human Resources 16):* the incident facts reported back identify nobody; named evidence the law requires is kept and inspected inside Human Resources. `mgmt.undecided.incident-facts-identifying-a-person` is no longer used here (confirmations of 10 December 2026, point 16).
 2. Whether every incident is reported back, or only what an obligation requires; nothing recorded.
 3. No health and safety obligation is published for any place: the US states (and, later, Canadian provinces) where people work are not listed.
 4. Whether `mgmt:capability/workplace-health-and-safety` is the receiving end is taken from its contract; it is for `mgmt-human-resources` to confirm. Needs agreement from `mgmt-human-resources`.

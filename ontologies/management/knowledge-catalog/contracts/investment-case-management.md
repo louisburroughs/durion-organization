@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
 ---
 
 # Investment case management: capability contract
@@ -31,7 +32,8 @@ Promises Capital planning that what it receives from the product portfolio is on
 | --- | --- | --- | --- | --- |
 | Strategic themes and goals | The corporate themes and goals the portfolio follows | Strategy | no | always |
 | Product results | A product's results, back from its Product Team | Product roadmap & improvement (Product Team), per the Product Team context map | no | always. Open: which results, and how often |
-| A team's funding request | A request for extra funding, separate from the team's budget; the team's draft budget stays with the team (Finance 9, Product Team decisions) | Product Team (a new product's team or a running team): Team budget & P&L, on the two-way row "Funding requests; the decision back" (open register 2, pt2-027; the two-way cross-domain contract is the Product Team's to write; *Proposal*, not yet confirmed by `mgmt-finance-investor-relations`: this capability is its Management side, with the decision back given with Capital planning) | no | when a team asks for more funding |
+| A team's funding request | A request for extra funding, separate from the team's budget; the team's draft budget stays with the team (Finance 9, Product Team decisions) | Product Team (a new product's team or a running team): Team budget & P&L, on the two-way row "Funding requests; the decision back", under `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests` (events `pt:event/operating-budget-planning/extra-funding-requested` and `pt:event/budget-tracking-and-variance/extra-funding-requested`). This capability is the contract's Management side and answers with Capital planning (open register 2, pt2-027; Confirmation 9, 10 December 2026) | no | when a team asks for more funding |
+| Capital planning's part in the answer | Whether, and how much, the funding envelopes allow for the request (Confirmation 9) | Capital planning | no | before the decision back on a funding request |
 | The team's health and financial risk | Arrives inside the team's results report, not separately (Strategy & Governance 11) | The Product Team's results report; Enterprise risk's register summary arrives on a new row; benchmarks and pricing advice are optional inputs | no | for the portfolio review |
 | Funding envelopes | The money available, within which the portfolio is shaped | Capital planning | no | when an envelope has been set. Open: how it changes a case (entry, open question 2) |
 | The approval of the case | That the holder of the approving role approves or declines the drafted case | Portfolio steward (candidate role) | no | always, before a case is sent |
@@ -41,6 +43,7 @@ Promises Capital planning that what it receives from the product portfolio is on
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The investment case for a product and its Product Team | Product, outcome, capacity, cost and timing (context map, section 2) | Capital planning | no |
+| The decision back on a funding request | Whether, and how much, extra funding is granted; event `mgmt:event/investment-case-management/funding-request-decided` (draft name, Confirmation 17) | The requesting Product Team's Team budget & P&L, on the same two-way row (Confirmation 9) | no |
 
 The context map also carries "portfolio progress" to Existing investor relations and "portfolio decisions, funding, capacity" to Product Teams. The graph does not give either to this capability; neither is an output here (open question 3).
 
@@ -49,6 +52,7 @@ The context map also carries "portfolio progress" to Existing investor relations
 1. The corporate themes and goals are set (`mgmt:capability/strategic-theme-setting`, guarantee 1; context map, Strategy to Product portfolio management).
 2. The product's results have come back from its Product Team (context map, Product Teams and Product portfolio management; graph, mode reason).
 3. Before a case is sent: the holder of the approving role has approved it (specification, "An approved investment case is sent to Capital planning"; rests on the candidate mode).
+4. Before the decision back on a funding request: the team's request has arrived and Capital planning has given its part of the answer (Confirmation 9, 10 December 2026).
 
 ## Guarantees
 
@@ -58,8 +62,9 @@ The context map also carries "portfolio progress" to Existing investor relations
 4. The case states product, outcome, capacity, cost and timing ("An approved investment case is sent to Capital planning"; context map, section 2).
 5. A case is refreshed when product results, the themes and goals or the funding envelopes change, and a refreshed case is approved again before it is sent ("A case is kept current").
 6. Capacity is stated as roles, skills and timing; the case names no person and holds no personal data ("A case asks for capacity and never names people").
-7. A team's request for extra funding is received here as a separate funding request; Product portfolio management decides it with Capital planning (Product Team Finance 9).
+7. A team's request for extra funding is received here as a separate funding request; Product portfolio management decides it with Capital planning (Product Team Finance 9; Confirmation 9).
 8. A team's health and financial risk reach the portfolio review inside its results report (Strategy & Governance 11).
+9. Every funding request gets a decision back to the requesting team's Team budget & P&L on the same row; the decision changes no team budget, which changes only when the team agrees a revision by its own consensus (Product Team Finance 9; Confirmation 9).
 
 ## Error behaviour
 
@@ -73,6 +78,7 @@ The context map also carries "portfolio progress" to Existing investor relations
 | The case does not fit its funding envelope | `mgmt.undecided.investment-case-outside-funding-envelope` | Open | Stops and raises the open question (entry, open question 2) |
 | The case does not follow the corporate themes and goals | `mgmt.undecided.investment-case-not-aligned-with-themes` | Open | Stops and raises the open question |
 | The Product Team disagrees with the case about its product | `mgmt.undecided.investment-case-contested-by-team` | Open | Stops and raises the open question (entry, open question 3) |
+| A decision back on a funding request is to be sent and Capital planning has not given its part | `mgmt.not-ready.funding-request-capital-planning-part-missing` | No decision is sent (precondition 4) | Ask Capital planning for its part, then decide |
 
 ## Rules enforced
 
@@ -95,7 +101,7 @@ Not reported as edges: the funding envelopes coming back from capital allocation
 - Specification: [`../specifications/investment-case-management.feature`](../specifications/investment-case-management.feature)
 - Rules: none in the catalog
 - Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?"
-- Cross-domain contracts it relies on: [`product-portfolio-management-to-capital-planning-investment-cases`](product-portfolio-management-to-capital-planning-investment-cases.md)
+- Cross-domain contracts it relies on: [`product-portfolio-management-to-capital-planning-investment-cases`](product-portfolio-management-to-capital-planning-investment-cases.md); [`team-budget-pl-to-product-portfolio-management-funding-requests`](../../../product-team/knowledge-catalog/contracts/team-budget-pl-to-product-portfolio-management-funding-requests.md) (Product Team catalog; the Management side here, Confirmation 9)
 
 ## Open questions
 

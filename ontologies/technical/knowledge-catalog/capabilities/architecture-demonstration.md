@@ -14,6 +14,8 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/adoption-support
   - tech:catalog/contract/adoption-support
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Architecture demonstration
@@ -28,7 +30,7 @@ Subdomain **Reference architectures & patterns**, in the Technical Team's **Arch
 
 A demonstration runs in a **tools-development sandbox**, the only kind of environment the Technical Team runs ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1); setting up the sandbox sits in Sandbox provisioning (Tools-development sandboxes), which `tech:journey/reference-architecture-lifecycle`, stage 2, uses beside this capability.
 
-In `tech:journey/innovation-adoption-by-a-team`, stage 1 ("Demonstration of the innovation") uses this capability together with **Adoption support** (Packaging & dissemination), whose contract already promises that "a team that asks sees the item working in a tools-development sandbox" ([contract](../contracts/adoption-support.md), guarantee 1). *Proposed:* this capability builds the demonstration and has it confirmed; Adoption support shows it to the asking team and records that it did. That division is not recorded (Open questions 1 and 2).
+In `tech:journey/innovation-adoption-by-a-team`, stage 1 ("Demonstration of the innovation") uses this capability together with **Adoption support** (Packaging & dissemination), whose contract already promises that "a team that asks sees the item working in a tools-development sandbox" ([contract](../contracts/adoption-support.md), guarantee 1). *Proposed:* this capability builds the demonstration and has it confirmed; Adoption support shows it to the asking team and records that it did. That division is not recorded (Open questions 2); only architectures are demonstrated here (Open questions 1, decided).
 
 What reaches the Product Teams from this subdomain is recorded as "Reference architectures & patterns | reference architectures | Out to the team" (Technical context map) and "Product engineering | reference architectures | Into the Product Team" (Product Team context map). Whether that row also carries a demonstration is not recorded (Open questions 3).
 
@@ -62,9 +64,10 @@ Settled by a domain map, a context map or a catalog rule:
 - **Not confirmed, not shown.** A demonstration the Reference architect has not confirmed is shown to no team (graph mode and mode reason).
 - **Not the register.** A demonstration records no recommendation and no adoption; the one register sits in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1).
 
+- **Architectures only.** A packaged tool or method is demonstrated by Adoption support, not here (steward survey, Experimentation & Innovation 6; Open questions 1).
+
 Not settled; each is an open question:
 
-- Whether a packaged innovation that is not an architecture is demonstrated here (Open questions 1).
 - How the work divides with Adoption support (Open questions 2).
 - Which data a demonstration may use in a sandbox (Open questions 5).
 
@@ -95,7 +98,7 @@ None. A demonstration concerns software; what is recorded names the item and, wh
 
 ## Open questions
 
-1. **Architectures or any packaged innovation.** The graph description says "demonstrations of an architecture"; this journey uses the capability to demonstrate a packaged innovation, which may be a tool or method rather than an architecture. Whether such an item is demonstrated here, or only by Adoption support, is not recorded (for the steward: it decides this capability's place in stage 1 and the outcome of the first scenario).
+1. **Architectures or any packaged innovation.** Decided (steward survey, Experimentation & Innovation 6): only architectures are demonstrated here; Adoption support demonstrates tools and methods, with Packaging & dissemination confirming each demonstration honestly shows the value. A tool or method asked to be demonstrated here is refused with the proposed code `tech.declined.tool-or-method-demonstrated-in-adoption-support`, which replaces the retired `tech.undecided.demonstration-scope-beyond-architectures` (open register 2, confirmations point 16, 10 December 2026).
 2. **Division with Adoption support.** Both capabilities sit in stage 1 and Adoption support's contract already promises the team sees the item working. The *Proposed* division (build and confirm here; show and record there) needs agreement from `tech-experimentation-innovation`.
 3. **Rows.** No context-map row carries a demonstration out to the Product Teams, from this subdomain to Packaging & dissemination, or a sandbox from Tools-development sandboxes to this subdomain; nor does one carry the packaged innovation in from Packaging & dissemination.
 4. **What is checked.** What the Reference architect checks "honestly demonstrates the value" against is not recorded.

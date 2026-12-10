@@ -111,7 +111,7 @@ operations:
       Use it to draft updates and the closing notice for affected customers of a product incident or a customer data loss without a security breach.
     when_not_to_use: >-
       What it drafts reaches no customer until approved.
-      Never use it for a breach notice before the Privacy officer has decided to notify, or while the route to customers is undecided.
+      Never use it for a breach notice: the approved breach notice is delivered by Customer breach notice delivery in Customer success & accounts (open register, pt-056).
       In a declared emergency use the emergency message operation instead.
     inputs:
       - fact: "Status of the incident"
@@ -124,11 +124,6 @@ operations:
         personal_data: true
         required: open
         note: "No context-map row carries it from SRE (contract open question 3)."
-      - fact: "The notification decision and any notice for customers"
-        from: "bss:subdomain/privacy-data-protection"
-        personal_data: true
-        required: open
-        note: "Only for a breach; no context-map row (contract open question 5)."
     outputs:
       - fact: "A customer incident notice"
         to: "pt:role/support-specialist"
@@ -138,8 +133,6 @@ operations:
     errors:
       - "pt.undecided.incident-updates-from-sre-not-agreed"
       - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
-      - "bss.not-ready.notification-decision-not-recorded"
-      - "pt.undecided.breach-notice-route-to-customers"
     permission: "pt:permission/incident-intake-and-reporting/propose-customer-incident-notice"
     callers:
       roles:
@@ -154,7 +147,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted notice is what the affected customers are to be told."
     open: true
-    open_note: "How status and affected customers reach Customer support, and how customers are told of a breach, are open (contract open questions 3 and 5)."
+    open_note: "How status and affected customers reach Customer support is open (contract open question 3). How customers are told of a breach is settled (contract open question 5; open register pt-056): not through this operation."
 
   - id: "pt:operation/incident-intake-and-reporting/approve-customer-incident-notice"
     purpose: "Approve a drafted customer incident notice, which then goes to the affected customers."
@@ -185,7 +178,7 @@ operations:
     errors:
       - "pt.not-ready.customer-incident-notice-not-approved"
       - "pt.not-found.reported-incident-not-found"
-      - "pt.undecided.breach-notice-route-to-customers"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
     permission: "pt:permission/incident-intake-and-reporting/approve-customer-incident-notice"
     callers:
       roles:
@@ -222,7 +215,6 @@ operations:
     errors:
       - "mgmt.not-ready.emergency-not-declared"
       - "mgmt.not-ready.communication-not-approved"
-      - "mgmt.undecided.emergency-message-adaptation"
     permission: "pt:permission/incident-intake-and-reporting/issue-emergency-message"
     callers:
       roles:
@@ -235,7 +227,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the message about to be delivered is the approved one, unchanged, and goes to the team's own customers."
     open: true
-    open_note: "Support request handling carries the same delivery; which capability holds it, and whether the team may adapt the message, are open (contract open question 4; Management cross-domain contract, open question 3)."
+    open_note: "Support request handling carries the same delivery; which capability holds it is open (contract open question 4). The approved message governs and is not adapted by the team (Management steward survey, Strategy & Governance 10); a changed text gives mgmt.not-ready.communication-not-approved."
 
   - id: "pt:operation/incident-intake-and-reporting/list-reported-incidents"
     purpose: "List reported incidents passed to SRE and the notices sent to affected customers, by incident, customer or period."

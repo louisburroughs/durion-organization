@@ -115,7 +115,6 @@ operations:
       - fact: "A security-relevant finding about the tooling"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: false
-        note: "Once, to Vulnerability tracking, which tells the owning team (Experimentation & Innovation 5; contract guarantee 10). The context-map row is implied, not yet drawn."
     preconditions: [4, 5]
     guarantees: [1, 3, 4, 5, 6, 8, 9, 10]
     errors:

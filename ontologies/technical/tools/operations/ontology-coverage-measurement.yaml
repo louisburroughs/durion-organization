@@ -66,7 +66,6 @@ operations:
     errors:
       - "tech.not-found.ontology-to-measure-not-found"
       - "tech.not-ready.coverage-definition-not-available"
-      - "tech.undecided.coverage-meaning-not-agreed"
       - "tech.undecided.coverage-comparison-limits-not-set"
       - "tech.not-ready.measurement-sandbox-not-available"
       - "tech.undecided.sandbox-data-rules-not-stated"
@@ -85,7 +84,7 @@ operations:
       moment: after_effect
       what_is_approved: "That an AI estimate of coverage is sound against the coverage definition; never a change to the ontology or a decision about a team's release."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: the coverage definition, preservation after a trial transfer, the limits of the comparison and the migration journey's routes."
+    open_note: "Contract open questions 1, 2, 3 and 5: the coverage definition's content, preservation after a trial transfer, the limits of the comparison and the migration journey's routes. The meaning of coverage is settled (domain coverage and guide 6 completeness; Experimentation & Innovation 9), so tech.undecided.coverage-meaning-not-agreed is removed (open-register-2 CONFIRMATIONS.md point 16)."
 
   - id: "tech:operation/ontology-coverage-measurement/read-coverage-measurement"
     purpose: "Read a recorded coverage measurement, with the definition it was made against and whether AI estimated it."

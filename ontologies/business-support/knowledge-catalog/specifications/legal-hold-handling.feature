@@ -101,3 +101,11 @@ Feature: Legal hold handling
     When the Product Team prepares the switch-off
     Then the Product Team is told of the hold
     And the held data is preserved before the product is switched off
+
+  # The Board, 10 December 2026, point 5 (open register-2 mgmt2-034).
+  Scenario: In an outside fraud investigation Compliance holds the hold notice
+    Given Compliance has requested a legal hold for the outside investigation of suspected financial fraud
+    And the Records manager has approved what the hold covers
+    When the hold is placed
+    Then the notice to suspend disposal goes to Compliance, which holds it
+    And Accounting & financial reporting is told only which records to preserve

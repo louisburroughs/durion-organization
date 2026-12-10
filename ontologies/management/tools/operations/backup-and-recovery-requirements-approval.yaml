@@ -99,8 +99,17 @@ operations:
     open: true
     open_note: "No row carries the requirements to Enterprise risk, and the Product Team rows end in Product engineering (contract open questions 6 and 7)."
 
+events:
+  - id: "tech:event/backup-and-recovery-requirements-proposal/backup-and-recovery-requirements-proposed"
+    direction: consumes
+    fact: "The proposed backup and recovery requirements"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "mgmt:operation/backup-and-recovery-requirements-approval/propose-assessment"
+
 open_questions:
-  - "No event is defined: the assessment passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
-  - "The proposal arrives on a row the Technical Team owns; it is an input fact here, not a consumed event."
+  - "No event is emitted: the assessment passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
+  - "The proposal arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
   - "No context-map row carries the requirements to Enterprise risk, so no event announces them."
   - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval. permissions.yaml and access-capabilities.yaml need regenerating."

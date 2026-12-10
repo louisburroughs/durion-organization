@@ -235,7 +235,6 @@ operations:
     guarantees: [2, 3, 6]
     errors:
       - "bss.declined.marketing-method-review-not-accepted"
-      - "bss.undecided.method-review-service-catalog-handover"
     permission: "bss:permission/marketing-method-library/approve-review-outcome"
     callers:
       roles:
@@ -248,12 +247,12 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 2), so no event is written."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4) on the context-map row 'Marketing methods & training to Service catalog & service levels, review marks' (contract open question 2, settled; bss.undecided.method-review-service-catalog-handover retired). No event is written: no cross-domain contract for the row exists yet and no Service Management tool design consumes the marks."
 
 open_questions:
   - "Retirement is marked at review (Marketing & Analytics Enablement 4); no operation ends a retired method's readability, because the notice period is not recorded (contract open question 1)."
   - "No operation tells teams that a method carries a superseded constraint (Marketing & Analytics Enablement 3): the route of the notice is not recorded (contract open question 6)."
   - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
-  - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 2)."
+  - "The usage evidence from Service usage & demand reporting and the review marks to Service catalog & service levels now have context-map rows (contract open question 2, settled), but no cross-domain contract, so no event is written for either."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (entry; gap in bss:journey/method-application-help, stage 2)."

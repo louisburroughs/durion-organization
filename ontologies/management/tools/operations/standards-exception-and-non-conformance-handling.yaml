@@ -278,8 +278,15 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
     counterpart: "pt:subdomain/product-engineering"
     operation: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
+  - id: "tech:event/standards-exception-advice/exception-advice-given"
+    direction: consumes
+    fact: "The Technical Team's advice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "mgmt:operation/standards-exception-and-non-conformance-handling/propose-assessment"
 
 open_questions:
   - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
-  - "The Technical Team's advice arrives on a row the Technical Team owns; it is an input fact here, with no event."
+  - "The Technical Team's advice arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
   - "No context-map row to Enterprise risk, so no event carries the accepted risk."

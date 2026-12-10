@@ -7,10 +7,11 @@
 #          "service usage" and "usage reports"),
 #          ontologies/product-team/domain-models/context-map.md (row "usage reports"),
 #          ontologies/business-support/domain-models/journey-map.md (Reporting service usage to teams;
-#          Reviewing team capacity against demand, stages 1 and 3)
+#          Reviewing team capacity against demand, stages 1 and 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Not covered, because undecided: who besides the team a report is about may read it; usage reports
-# for the Technical, Management and Business Support Teams; the reporting period; a team with no
+# Not covered, because undecided: the route by which the Technical, Management and Business Support
+# Teams receive their reports (no context-map row yet); the reporting period; a team with no
 # usage in the period; how the use of a confidential service is shown; the plain-language summary.
 # See Open questions in capabilities/team-usage-reporting.md.
 Feature: Team usage reporting
@@ -38,6 +39,23 @@ Feature: Team usage reporting
     When the team's usage report is issued
     Then the usage report carries no content of any coaching
     And it carries no content of any TMLU
+
+  Scenario: Every team receives a usage report
+    Given the requests of a Product Team, the Technical Team, the Management Team or the Business Support Team have been recorded as service usage
+    When usage reports are issued for a reporting period
+    Then each of those teams has a usage report of its own
+
+  Scenario: Every team may read every team's usage report
+    Given a team's usage report has been issued
+    When a role of another team asks for that usage report
+    Then the usage report is available to read
+    And nobody is asked to approve anything
+
+  Scenario: A usage report counts per team and per service and names no one
+    Given a team's requests have been recorded as service usage
+    When the team's usage report is issued
+    Then the usage report counts the team's usage per service
+    And it names no individual
 
   Scenario: Usage reports are to hand when Business Support compares demand with its capacity
     Given usage reports have been issued

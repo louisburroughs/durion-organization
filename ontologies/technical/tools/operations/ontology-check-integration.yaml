@@ -283,6 +283,13 @@ events:
     cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation"
     counterpart: "tech:subdomain/automation-agent-tooling"
     operation: "tech:operation/ontology-check-integration/propose-pipeline-steps"
+  - id: "tech:event/pipeline-ontology-checks/ontology-checks-released"
+    direction: consumes
+    fact: "That a release of the pipeline ontology checks is available, with what each check tests"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks"
+    counterpart: "tech:subdomain/ontology-quality-validation-tooling"
+    operation: "tech:operation/ontology-check-integration/propose-pipeline-steps"
 
 open_questions:
   - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."

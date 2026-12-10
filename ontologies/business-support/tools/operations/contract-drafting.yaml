@@ -237,6 +237,13 @@ operations:
     open_note: "Which roles of the other requesting teams may read a draft is not designed here; a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
 
 events:
+  - id: "pt:event/opportunity-management/contract-request-and-deal-facts"
+    direction: consumes
+    fact: "The contract request and the deal facts"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"
+    counterpart: "pt:subdomain/sales-customer-contracts"
+    operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
   - id: "bss:event/contract-drafting/contract-draft-for-deal"
     direction: emits
     fact: "The approved draft contract"

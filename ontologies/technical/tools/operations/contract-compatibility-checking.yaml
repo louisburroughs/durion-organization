@@ -152,8 +152,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/capability-and-cross-domain-contract-method/contract-method-approved-for-tooling"
+    direction: consumes
+    fact: "The contract method and templates"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts"
+    counterpart: "tech:subdomain/specification-contract-methods"
+    operation: "tech:operation/contract-compatibility-checking/publish-compatibility-check"
+
 open_questions:
-  - "No event is designed: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
+  - "The approved contract method is consumed from Specification & contract methods (confirm-apply of 10 December 2026, point 23); no event is emitted: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
   - "The check is a query because it changes nothing; if a rule were adopted that a finding stops a team's pipeline, that stop is the team's pipeline's, not an operation here."
   - "No operation records a team's report of a missed or false finding: no context-map row carries findings back (contract open question 5)."
   - "No operation withdraws a faulty release or warns teams running it; no capability for it is recorded."

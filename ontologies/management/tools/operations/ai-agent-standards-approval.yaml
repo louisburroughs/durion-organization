@@ -95,7 +95,16 @@ operations:
     open: true
     open_note: "Whether this check sits here or in reading the published standards is open (contract open question 7)."
 
+events:
+  - id: "tech:event/ai-agent-standards-proposal/ai-agent-requirements-proposed"
+    direction: consumes
+    fact: "The proposed AI agent requirements"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "mgmt:operation/ai-agent-standards-approval/propose-review"
+
 open_questions:
-  - "No event is defined: the review passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
-  - "The proposal arrives on a row the Technical Team owns; it is an input fact here, not a consumed event."
+  - "No event is emitted: the review passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
+  - "The proposal arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
   - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval. permissions.yaml and access-capabilities.yaml need regenerating."

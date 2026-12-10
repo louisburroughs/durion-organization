@@ -31,13 +31,13 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The prospective customer's details | Who the prospect is. Open: which details (entry, open question 5) | Sales & customer contracts (a qualified opportunity or a sign-up) | yes where the prospect is a person or a contact person is named; held in Sales & customer contracts | always |
-| The result of the screening | Clear, pending (a match awaiting a decision) or blocked, as Compliance gives it, never the findings behind it | Compliance (Management Team), received in Sales & customer contracts (decision). Open: the context-map row still lands in Product engineering | yes, as above | to end the referral |
+| The result of the screening | Clear, pending (a match awaiting a decision) or blocked, as Compliance gives it, never the findings behind it | Compliance (Management Team), received in Sales & customer contracts (decision; Product Team context map, Management Team row "Sales & customer contracts: Trade-screening referrals; the result back", two-way) | yes, as above | to end the referral |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The referral | The prospect's details, passed for screening | Compliance (Management Team). Open: the context-map row still lands in Product engineering | yes, as above |
+| The referral | The prospect's details, passed for screening | Compliance (Management Team), on the context-map row "Sales & customer contracts: Trade-screening referrals; the result back" (two-way) | yes, as above |
 | The recorded result | The screening result against the prospect: clear, pending or blocked | Sales & customer contracts; Account executive; read by Contract signature routing and Subscription order handling | yes, as above |
 | That the opportunity is closed on a blocked result | A fact about the opportunity | Sales & customer contracts (Opportunity management) | no |
 
@@ -68,7 +68,6 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 | The Product Team is asked to screen a prospect, or to give or change a result | `pt.not-permitted.screening-sits-in-compliance` | Nothing is screened or decided here (guarantee 2) | Takes it to Compliance (Management Team) |
 | A contract is to be signed, a subscription activated or a self-service sign-up billed, and the result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed, activated or billed (guarantees 4 and 6) | Waits for Compliance's result; negotiation may go on |
 | Compliance has returned a blocked result and the sale is to go on | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed; nothing is signed or activated (guarantee 5); the prospect gets only the fixed message (guarantee 7) | Closes the opportunity; refers any question from the prospect to Compliance |
-| The referral or the result is to cross between Sales & customer contracts and Compliance and no context-map row carries it | `pt.undecided.screening-referral-handover-not-agreed` | No detail that names a person leaves the team on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 | It must be known which details of a prospect may be passed or kept | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question |
 
 ## Rules enforced
@@ -96,11 +95,11 @@ No edge is reported to Trade compliance advice (`bss:capability/trade-compliance
 - Specification: [`../specifications/customer-screening-referral.feature`](../specifications/customer-screening-referral.feature)
 - Rules: none written in the Product Team catalog
 - Decisions: Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"
-- Cross-domain contracts it relies on: none. No context-map row lands the screening in Sales & customer contracts (open question 1).
+- Cross-domain contracts it relies on: none written yet. The context-map row "Sales & customer contracts: Trade-screening referrals; the result back" (Product Team map, Management Team table; Management map, "Product Teams / Compliance") carries the referral and the result (open question 1).
 
 ## Open questions
 
-1. By decision Sales & customer contracts receives the result, but the Product Team map still lands "Trade-compliance programme and screening" in Product engineering (entry, open question 3).
+1. Settled (steward survey, Go-to-Market 2; context-map row "Sales & customer contracts: Trade-screening referrals; the result back"): the referral and the result cross between Sales & customer contracts and Compliance on that row; `pt.undecided.screening-referral-handover-not-agreed` is no longer used here and is to be retired (open register 2, confirmation 16). The row "Product engineering: Trade-compliance programme and screening; the product's classification back" stays for the product's classification. No cross-domain contract is written for the referral row yet, so no event is defined.
 2. Settled (steward survey, Go-to-Market 2): a result is a condition of signing and activating, not of agreeing terms.
 3. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result closes the opportunity and the prospect is told one fixed message (guarantee 7). Still open, for Compliance and Business Support's Legal: the wording of the message and what may lawfully be disclosed to a blocked party (E, US federal and state first, then Canada; no source in the RAG).
 4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups wait for a clear result before billing. Existing customers whose result changes are open.

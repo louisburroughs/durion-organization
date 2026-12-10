@@ -69,7 +69,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | A method is expected and the Portability method steward has not decided it | `tech.not-ready.migration-method-not-decided` | Waits, or asks when it will be supplied |
 | A method is asked for and none has been supplied | `tech.not-found.migration-method-not-found` | Asks which change is meant, or waits |
 | The Technical Team is asked through this link to run, track or do the work of the change | `tech.declined.running-or-tracking-a-mandatory-change` | Tracks the change itself; each team does the work |
-| It is needed whether teams must follow the method | `tech.undecided.migration-method-binding-on-teams` | Either side stops and raises the open question |
+| The method is asked to be made binding on a team | `tech.declined.migration-method-offered-not-required` | Only the change by the fixed date binds; the method is offered, and a team may make the change its own way. A method that must bind goes to the standards path (Experimentation & Innovation 8; Architecture & Standards 14) |
 | It is needed whether the change reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` | Either side stops and raises the open question |
 
 ## Links
@@ -84,5 +84,5 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 1. No row carries the declared change and its date from Shared services management to the Technical Team; the Management contract records the same gap (its open question 4).
 2. How the method reaches the teams that must make the change: passed on by Shared services management, or published by the Technical Team (`tech:journey/mandatory-change-method-supply`, stage 5).
 3. "Every team" (both context maps) or "every Product Team" (Management decision and glossary).
-4. Whether teams must follow the method, or only make the change by the date (capability entry, open question 1).
+4. Settled (Experimentation & Innovation 8; Architecture & Standards 14): only the change by the fixed date binds a team; the method is offered and is supplied only after a trial. `tech.undecided.migration-method-binding-on-teams` is no longer raised here (open register 2, confirmation point 16).
 5. Needs agreement from `mgmt-shared-operations`: the Management side is stated only as its context map and its contract of Mandatory cross-team change coordination state it.

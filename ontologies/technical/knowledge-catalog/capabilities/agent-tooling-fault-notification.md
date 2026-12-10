@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-004)
 ---
@@ -72,11 +73,12 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **A fault confirmed from an incident goes on to fault correction.** Incident learning hands a confirmed fault to `tech:journey/agent-tooling-fault-correction`, which warns the adopters (decisions-steward-survey, AI & Agent Engineering 2).
 - **It does not judge or oversee a team's agent, and does not replace the team's own risk report.** "Each Product Team owns and oversees its own agent"; "Each Product Team reports its own agents' risk to Enterprise risk" (Technical domain map, Decisions from review).
 - **Security handling is not done here.** Tracking a vulnerability and responding to a security incident moved to Business Support (Technical domain map, scope decision "Security, identity & compliance").
+- **A security-relevant finding is referred once.** A confirmed fault with a security effect goes once, from this capability, to Business Support's Vulnerability tracking, which tells the owning team; the warning to adopters about everything else is not held back (decisions-steward-survey, Experimentation & Innovation 5).
 
 Not settled; each is an open question:
 
 - How adopters the register does not show are reached (Open questions 6).
-- Whether and how a fault with a security effect goes to Business Support (Open questions 8).
+- The context-map row that carries a security-relevant finding to Business Support (Open questions 8).
 - Which data from an incident may be used in a sandbox to reproduce the fault (Open questions 9).
 
 ## Rules it depends on
@@ -112,6 +114,6 @@ None is needed. A warning names the tooling, the fault and the corrected version
 5. **No corrected version yet.** Decided: the warning goes at once with the risk and a workaround, and the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2). Still open: when the recommendation is withdrawn instead (`tech:journey/agent-tooling-fault-correction`, outcome; Component advisory and withdrawal).
 6. **What the register shows.** Decided: every released version of an agent framework, automation tool or model integration is in the one register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1). Still open: models used outside an integration are not recorded anywhere (`tech:journey/model-integration-provision`, stage 6, gap), so their users are not shown.
 7. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Component maintainer, who keeps the register, also approves is not recorded.
-8. **Security effect.** `tech:journey/agent-tooling-fault-correction` refers a security effect to Business Support's Vulnerability tracking and Security incident response (stage 2); no context-map row carries a fault from Automation & agent tooling to Business Support (the only row carries "access requests"). Needs agreement from `bss-data-management-security`.
+8. **Security effect.** Decided: a security-relevant finding goes once, from the Technical side, to Business Support's Vulnerability tracking, which tells the owning team (decisions-steward-survey, Experimentation & Innovation 5); `tech.undecided.agent-tooling-fault-security-referral` is no longer raised (open-register-2 CONFIRMATIONS point 16). Still open: no context-map row yet carries the finding from Automation & agent tooling to Security operations & incident response (the only row to Business Support carries "access requests"); the row is implied by the decision and listed for the cartographer. When a fault counts as security-relevant is not recorded.
 9. **Incident data in a sandbox.** Decided: a tools-development sandbox holds no customer or personal data unless Business Support's policy allows, and holding forbidden data is a breach (decisions-steward-survey, AI & Agent Engineering 12). Still open: what Business Support's policy allows.
 10. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

@@ -157,7 +157,6 @@ operations:
     guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "tech.not-found.model-integration-draft-not-found"
-      - "tech.undecided.model-integration-release-approval-split"
     permission: "tech:permission/model-integration/approve-model-integration"
     callers:
       roles:
@@ -170,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted integration is built and released, and entered in the one register."
     open: true
-    open_note: "Contract open questions 5 and 6: which integrations the team agrees are shared components products embed, and the hand-over to Reusable frameworks & components has no context-map row. Settled: this capability approves build and release (AI & Agent Engineering 8); released versions go in the one register (AI & Agent Engineering 1)."
+    open_note: "Contract open question 6: the hand-over to Reusable frameworks & components has no context-map row. Settled: this capability approves build and release, and an integration goes through Component maintenance and release only once the team agrees it is a shared component products embed, being released as tooling until then (AI & Agent Engineering 8; contract guarantee 7); released versions go in the one register (AI & Agent Engineering 1)."
 
   - id: "tech:operation/model-integration/withdraw-model-integration-approval"
     purpose: "Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released."

@@ -39,7 +39,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The published limits | The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog | Purchasing & outside services, Product Team (context-map row "service catalog, service levels"; cross-domain contract below). In this journey: Contract support (graph: "application of the delegated signature limits"). Open: no context-map row carries them there (open question 1) | no |
+| The published limits | The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog | Purchasing & outside services, Product Team (context-map row "service catalog, service levels"; cross-domain contract below). In this journey: Contract support (graph: "application of the delegated signature limits"; context-map row "Service catalog & service levels → Contract support, the published delegated signature limit", confirmed as the carrying row by open register bss-016) | no |
 
 ## Preconditions
 
@@ -71,7 +71,7 @@ Promises whoever checks a contract against the delegated signature limit that th
 | A separate limit for service credits and refunds is to be published | `bss.declined.no-separate-limit-for-credits-and-refunds` | None is published; credits and refunds fall under the team pricing limit (guarantee 6) | Reads the team pricing limit |
 | Explanatory wording is to be published with a limit | `bss.undecided.limit-explanatory-wording-check` | The limit itself is published as set (guarantee 1); nothing is promised about the wording | Stops and raises the open question (open question 3) |
 | Those who rely on a limit are to be told that it changed | `bss.undecided.catalog-change-announcement` | The limit is published; nothing is promised about a notice | Reads the published limits; raises the open question |
-| The published limits are to reach Contract support, or a Product Team subdomain other than Purchasing & outside services, as an agreed message | `bss.undecided.published-limits-handover-message` | Open: no context-map row and no cross-domain contract carries it. The limits stay readable in the service catalog (guarantee 3) | Stops and raises the open question (open question 1) |
+| The published limits are to reach a Product Team subdomain other than Purchasing & outside services as an agreed message | `bss.undecided.published-limits-handover-message` | Open: no context-map row and no cross-domain contract carries it. The limits stay readable in the service catalog (guarantee 3). Contract support is no longer open: its row exists (open register bss-016) | Stops and raises the open question (open question 1) |
 | A published limit differs from what the Management Team told a team directly | `bss.undecided.limit-route-to-teams` | Nothing is assumed about which binds | Stops and raises the open question (open question 4) |
 
 ## Rules enforced
@@ -104,7 +104,7 @@ No edge to Contract signature routing (`pt:capability/contract-signature-routing
 
 ## Open questions
 
-1. No context-map row carries the published limits to Contract support (Legal), whose Signature routing reads the delegated signature limit for the one check (Service Management 7; the row is listed for the context map), or to the Product Team's Pricing & subscriptions or Customer success & accounts; the graph names those only as relations. No cross-domain contract was written for them. The Product Team's Sales & customer contracts calls Signature routing for the limit check (same decision) and needs no row for the delegated signature limit.
+1. The row to Contract support (Legal), whose Signature routing reads the delegated signature limit for the one check (Service Management 7), exists in the Business Support context map and needs no new row (open register bss-016). No context-map row carries the published limits to the Product Team's Pricing & subscriptions or Customer success & accounts; the graph names those only as relations. No cross-domain contract was written for them. The Product Team's Sales & customer contracts calls Signature routing for the limit check (same decision) and needs no row for the delegated signature limit.
 2. The row "limits: outside buying, signature, pricing" from Governance has no cross-domain contract; Governance owns what is exposed. Needs agreement from `mgmt-strategy-governance`.
 3. The check of explanatory wording: who checks, and whether a limit is published before it (entry, open question 5). No input is required and no guarantee is written for it.
 4. The Management context map also sends limits to Product Teams directly, and names a "spending" limit (entry, open questions 3 and 4).

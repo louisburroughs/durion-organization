@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-010)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Ontology coverage measurement: capability contract
@@ -65,7 +66,7 @@ Promises the Technical Team, and the Product Teams that take up the tooling, tha
 7. A coverage measurement states both domain coverage and guide 6 completeness (scenario "Coverage states domain coverage and guide 6 completeness"; Experimentation & Innovation 9).
 8. After a product's technology transfer, the ontology is measured against the product's catalog and graph before the transfer: the same concepts, rules and contracts, with their specifications still passing; the Product Team runs the check, and this capability supplies the tooling it runs (scenario "A product's transfer is measured against its catalog and graph before the transfer"; Experimentation & Innovation 9). How this applies to a trial transfer with no product catalog is not promised (open question 2).
 
-Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); which meaning of coverage is measured (entry, open question 1); what follows an estimate found wrong (entry, open question 6).
+Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); what follows an estimate found wrong (entry, open question 6).
 
 ## Error behaviour
 
@@ -75,7 +76,6 @@ Codes marked (existing) are in the Technical `errors.md`; the others are new and
 | --- | --- | --- | --- |
 | A measurement is asked for and no ontology to measure is given or found | `tech.not-found.ontology-to-measure-not-found` | Nothing is measured | States which ontology is meant |
 | No coverage definition exists for what is to be measured | `tech.not-ready.coverage-definition-not-available` | Nothing is measured | Asks the Ontology methodologist for a definition (Ontology engineering methods) |
-| It is needed whether coverage means the domain covered or the artefacts complete (guide 6) | `tech.undecided.coverage-meaning-not-agreed` | No measurement is recorded under the meaning in doubt | Stops and raises the open question (entry, open question 1) |
 | An AI comparison is to run and its sources and limits are not set | `tech.undecided.coverage-comparison-limits-not-set` | No AI estimate is recorded; a plain count of entries may still be | Stops and raises the open question (entry, open question 3) |
 | The Technical Team is to measure and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` | Nothing is measured anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox |
 | A product's ontology or data is to enter a Technical Team sandbox for measurement | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox | Stops and raises the open question |
@@ -113,7 +113,7 @@ Edges to other capabilities of `tech:journey/migration-method-development` only.
 
 ## Open questions
 
-1. What the coverage definition holds (entry, open question 1): that coverage states both domain coverage and guide 6 completeness is decided (guarantee 7); precondition 2 still cannot be traced to a capability with a contract.
+1. What the coverage definition holds (entry, open question 1): that coverage states both domain coverage and guide 6 completeness is decided (guarantee 7; Experimentation & Innovation 9), so `tech.undecided.coverage-meaning-not-agreed` is no longer raised (open-register-2 `CONFIRMATIONS.md` point 16); precondition 2 still cannot be traced to a capability with a contract.
 2. What "without losing its ontology" is measured against: decided for a product's transfer (Experimentation & Innovation 9; guarantee 8); decided 9 December 2026 for a trial transfer or a pattern on a sample application (`FINAL-SET.md` tech-053): it has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (entry, open question 2).
 3. The sources and limits of the AI comparison (entry, open question 3): the third input is open.
 4. Settled 7 December 2026: results are shared back only by the team's choice (Knowledge Engineering 9; guarantee 6).

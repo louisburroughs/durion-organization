@@ -214,6 +214,13 @@ events:
     cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
     counterpart: "pt:subdomain/devops"
     operation: "tech:operation/documentation-and-permissions-checks/publish-checks"
+  - id: "tech:event/standards-check-definition/standards-check-definition-confirmed"
+    direction: consumes
+    fact: "A confirmed standards check definition"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks"
+    counterpart: "tech:subdomain/technical-standards"
+    operation: "tech:operation/documentation-and-permissions-checks/propose-check-rules"
 
 open_questions:
   - "No staleness rule can be built or run until what stale means is set (contract open question 1)."

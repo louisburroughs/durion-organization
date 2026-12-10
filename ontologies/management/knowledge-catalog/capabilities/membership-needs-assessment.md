@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/common-need-identification
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 6, 14, 15)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
 ---
 
 # Membership needs assessment

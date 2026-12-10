@@ -94,7 +94,6 @@ operations:
     errors:
       - "tech.not-found.no-work-plan-yet"
       - "tech.not-ready.mandatory-change-not-declared"
-      - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/team-work-planning/check-fixed-dates"
     callers:
       roles:
@@ -102,7 +101,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: ""
+    open_note: "Work that cannot be ready by the fixed date is an answer of this query, not an error: tech.undecided.fixed-date-cannot-be-met is no longer raised (Team Management 14; open register 2, confirmation 16)."
 
   - id: "tech:operation/team-work-planning/propose-work-plan-draft"
     purpose: "Draft a work plan, or a change to it, from the priorities and from what has changed, for the Work coordinator."
@@ -211,6 +210,9 @@ operations:
       - fact: "Work the plan counts on that cannot be met in time even after replanning"
         to: "tech:subdomain/project-management"
         personal_data: false
+      - fact: "That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
     preconditions: [1, 2, 3, 4]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
@@ -218,7 +220,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.not-ready.work-plan-draft-not-taken-up"
-      - "tech.undecided.fixed-date-cannot-be-met"
       - "tech.not-ready.work-plan-not-agreed-by-team"
       - "tech.not-ready.allocation-not-agreed"
       - "tech.not-ready.responsibilities-not-reallocated"
@@ -229,7 +230,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here."
+    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here. Method or tooling that cannot be ready by a mandatory change's fixed date is a notice to Shared services management (context-map row 'Notice that a method or tooling for a mandatory change cannot be ready by the fixed date'), not an error; tech.undecided.fixed-date-cannot-be-met is no longer raised (Team Management 14; open register 2, confirmation 16)."
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract carries the priorities, the declared mandatory change and its date, or the method and tooling work into Project management (contract open question 4); the hand-offs to Commitment matching and Staffing needs planning stay inside the Team Management domain."

@@ -50,10 +50,10 @@ operations:
         to: "tech:role/reference-architect"
         personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "tech.not-found.packaged-innovation-not-found"
-      - "tech.undecided.demonstration-scope-beyond-architectures"
+      - "tech.declined.tool-or-method-demonstrated-in-adoption-support"
     permission: "tech:permission/architecture-demonstration/record-demonstration-aim"
     callers:
       roles:
@@ -66,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "What the demonstration must show."
     open: true
-    open_note: "Contract open questions 1 and 3: items that are not architectures; no row carries the item in."
+    open_note: "Contract open question 3: no row carries the item in. Items that are not architectures are decided (Experimentation & Innovation 6): refused here with the proposed code tech.declined.tool-or-method-demonstrated-in-adoption-support (open register 2, confirmations point 16)."
 
   - id: "tech:operation/architecture-demonstration/propose-demonstration"
     purpose: "Build a working demonstration to the set aim in a tools-development sandbox, for the Reference architect to confirm or decline."

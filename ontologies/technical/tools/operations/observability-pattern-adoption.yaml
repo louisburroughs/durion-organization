@@ -197,6 +197,13 @@ events:
     cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
     counterpart: "pt:subdomain/sre"
     operation: "tech:operation/observability-pattern-adoption/approve-observability-practice"
+  - id: "tech:event/observability-pattern-design/observability-pattern-made-available"
+    direction: consumes
+    fact: "An observability pattern"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns"
+    counterpart: "tech:subdomain/reference-architectures-patterns"
+    operation: "tech:operation/observability-pattern-adoption/propose-observability-practice"
 
 open_questions:
   - "No operation offers tooling: whether it is provided here or in Monitoring tooling provision is open (contract open question 2)."

@@ -63,7 +63,7 @@ operations:
       - "mgmt.not-permitted.outcome-would-end-employment"
       - "mgmt.not-permitted.management-member-outcome-decided-elsewhere"
       - "mgmt.not-ready.executive-or-board-outcome-not-decided"
-      - "mgmt.undecided.corrective-outcome-decider"
+      - "mgmt.not-permitted.outcome-decided-by-investigator"
       - "mgmt.undecided.corrective-outcomes-not-defined"
       - "mgmt.undecided.outcome-decider-named-in-complaint"
       - "mgmt.undecided.outcome-notice-to-people-concerned"

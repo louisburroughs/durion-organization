@@ -24,7 +24,7 @@ sources:
 
 # Time recording: capability contract
 
-Promises payroll that the time employees worked in a closed pay period is recorded and supplied, promises an employee that their time record meets only the rules published for where they work, and promises a wage-complaint investigation that the time records are available to it. It calculates no pay. It does not say whose time is recorded or who records it: no decision covers either.
+Promises payroll that the time employees worked in a closed pay period is recorded and supplied, promises an employee that their time record meets only the rules published for where they work, and promises a wage-complaint investigation that the time records are available to it. It calculates no pay. Time is recorded for every employee (guarantee 6); it does not say who records it: no decision covers that.
 
 ## Inputs
 
@@ -69,7 +69,6 @@ Promises payroll that the time employees worked in a closed pay period is record
 | No time is recorded for the employee or the period asked about | `mgmt.not-found.time-record-not-found` | Nothing is returned or supplied for that employee | Checks the employee and the period, or has the time recorded |
 | Time worked is asked to be supplied for a pay period that has not closed | `mgmt.not-ready.pay-period-not-closed` | Nothing is supplied to payroll | Waits for the pay period to close |
 | Which pay period applies, or when it closes, is asked | `mgmt.undecided.pay-period-not-defined` | No pay period is assumed | Stops and raises the open question (entry, open question 4) |
-| Whether time must be recorded for a given employee or role is asked | `mgmt.undecided.time-recording-coverage` | Nobody is left out or brought in on this contract | Stops and raises the open question (entry, open question 1) |
 | Who records time worked, or whether anyone must confirm it, is asked | `mgmt.undecided.time-record-source-and-confirmation` | The time is recorded as supplied | Stops and raises the open question (entry, open question 2) |
 | A time record already supplied to payroll is found to be wrong | `mgmt.undecided.time-record-correction` | The record supplied is not changed on this contract | Stops and raises the open question (entry, open question 5) |
 | Time records are asked for from outside Human Resources | `mgmt.not-permitted.time-record-requested-outside-human-resources` | Nothing is returned (guarantee 5) | Asks Payroll & benefits; a government inquiry goes through Compliance |
@@ -100,7 +99,7 @@ Promises payroll that the time employees worked in a closed pay period is record
 
 ## Open questions
 
-1. Whose time is recorded is settled (guarantee 6: every employee). Who records it is open (entry, open question 2).
+1. Whose time is recorded is settled (guarantee 6: every employee; steward survey Human Resources 7, as amended), so `mgmt.undecided.time-recording-coverage` is no longer used here (second open register, Confirmation 16, 10 December 2026). Who records it is open (entry, open question 2).
 2. The input "That a pay period has closed" has no named source: the pay period is not recorded.
 3. Whether the row "Payroll tax and employment rules" carries wage and hour rules (entry, open question 7). Precondition 2 names the obligations register, as the wage-complaint journey does.
 4. Payroll processing's contract covers only the set-up of a new employee, so the `precedes` edge is reported from this side only.

@@ -45,7 +45,6 @@ operations:
     preconditions: [4]
     guarantees: [4, 5, 7, 11, 12]
     errors:
-      - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.legal-hold-holder-confirmation"
     permission: "bss:permission/legal-hold-handling/check-legal-hold"
     callers:
@@ -55,7 +54,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided (Data Management & Security 14): each disposal checks for holds again when it takes effect, so every holder calls it; only this journey's roles are listed. No context-map row carries the check or its answer (contract open question 2). The leaver journey's stage order is still to be brought in line (6)."
+    open_note: "Decided (Data Management & Security 14): each disposal checks for holds again when it takes effect, so every holder calls it; only this journey's roles are listed. The check travels on the hold-notice rows, one list of holders per team (Data Management & Security 14; open register bss-059, mgmt2-027); no cross-domain contract is written for them (contract open question 2). The leaver journey's stage order is still to be brought in line (6)."
 
   - id: "bss:operation/legal-hold-handling/propose-hold-scope"
     purpose: "Draft what a requested legal hold covers: which kinds of record, held where."
@@ -87,7 +86,6 @@ operations:
     errors:
       - "bss.not-permitted.legal-hold-requester-not-recognised"
       - "bss.not-found.record-holder-not-identified"
-      - "bss.undecided.legal-hold-on-departure"
     permission: "bss:permission/legal-hold-handling/propose-hold-scope"
     callers:
       roles:
@@ -100,7 +98,7 @@ operations:
       moment: before_effect
       what_is_approved: "What the hold covers, before the hold is placed and any holder is told to suspend disposal."
     open: true
-    open_note: "What a request and a scope contain, and what they record about a person, are open (contract open question 5). Whether a departure can lead to a new hold is open (1)."
+    open_note: "What a request and a scope contain, and what they record about a person, are open (contract open question 5). A departure alone is not a request: only Legal, Disputes & claims and Compliance may request a hold (Business Support domain map, \"Who may request a legal hold\"), so a departure with no such request is refused as bss.not-permitted.legal-hold-requester-not-recognised."
 
   - id: "bss:operation/legal-hold-handling/approve-hold-scope"
     purpose: "Approve what a legal hold covers, so that the hold is placed and each holder is told to suspend disposal."
@@ -124,14 +122,17 @@ operations:
       - fact: "The notice to suspend disposal"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
+      - fact: "The notice to suspend disposal, in an outside fraud investigation"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+        note: "The Board, 10 December 2026, point 5 (mgmt2-034): Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve. No context-map row yet carries the notice to Compliance."
       - fact: "The record of the hold"
         to: "bss:subdomain/records-management-retention"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 8, 10, 11, 13]
+    guarantees: [1, 3, 4, 8, 10, 11, 13, 14]
     errors:
       - "bss.declined.legal-hold-scope-not-accepted"
-      - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.legal-hold-holder-confirmation"
     permission: "bss:permission/legal-hold-handling/approve-hold-scope"
     callers:
@@ -145,7 +146,7 @@ operations:
       moment: before_effect
       what_is_approved: "What the hold covers, before the hold is placed and any holder is told to suspend disposal."
     open: true
-    open_note: "No context-map row carries the notice to Workplace technology & support; the receiving subdomain is the one this journey names (contract open question 2). How a holder confirms is open (3). Whether more than this role's approval is needed is open (9)."
+    open_note: "The notice goes to every holder on the hold-notice rows, one list of holders per team (Data Management & Security 14; open register bss-059, mgmt2-027); the outputs name the holder this journey names and Compliance for an outside fraud investigation (The Board, point 5). No cross-domain contract is written for the rows (contract open question 2). How a holder confirms is open (3). Whether more than this role's approval is needed is open (9)."
 
   - id: "bss:operation/legal-hold-handling/propose-hold-release"
     purpose: "Draft the lifting of a legal hold whose matter has ended."
@@ -211,7 +212,6 @@ operations:
     errors:
       - "bss.not-found.no-legal-hold-recorded"
       - "bss.declined.legal-hold-release-not-accepted"
-      - "bss.undecided.legal-hold-notice-handover-message"
     permission: "bss:permission/legal-hold-handling/approve-hold-release"
     callers:
       roles:
@@ -224,12 +224,12 @@ operations:
       moment: before_effect
       what_is_approved: "The release of the hold, before any holder is told that disposal is no longer suspended."
     open: true
-    open_note: "No context-map row carries the notice to the holder (contract open question 2). That no other hold covers the same records is a check the sources do not state; it is named here as a caution, not a rule."
+    open_note: "The notice of lifting goes to the holders on the hold-notice rows (one list per team); no cross-domain contract is written for them (contract open question 2). That no other hold covers the same records is a check the sources do not state; it is named here as a caution, not a rule."
 
 events: []
 
 open_questions:
-  - "No event is defined: no context-map row and no cross-domain contract carries the notice to suspend disposal, the check or the notice of lifting to Workplace technology & support or any other holder (contract open question 2)."
+  - "No event is defined: the hold-notice rows to each team's holders are drawn (Data Management & Security 14; open register bss-059, mgmt2-027), but no cross-domain contract says what the notice, the check or the notice of lifting carries (contract open question 2). The notice to Compliance in an outside fraud investigation (The Board, point 5) has no context-map row yet."
   - "No operation receives a holder's confirmation that disposal is suspended: how a holder confirms is not described (contract open question 3)."
   - "No operation records the receipt of a hold request as its own step: the request is an input fact to propose-hold-scope. Whether receipt is acknowledged to the requester is not recorded."
   - "No decline or withdraw operation is designed, and none for changing a hold's scope while a matter runs: none is settled."

@@ -19,7 +19,8 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Ontology practice assessment: capability contract
@@ -50,7 +51,7 @@ Promises the Technical Team's method work an approved assessment of how well the
 1. For an assessment to stand: the Ontology methodologist has approved it (scenario "An approved assessment names the method gaps to work on"; graph mode reason).
 2. For an assessment to be drafted: an occasion for it exists (entry, "Starts when"; `tech:journey/ontology-practice-assessment`, trigger).
 3. For a Product Team's own measurements or experience to be used: the team has chosen to share them, on the row "ontology validation tooling" (Knowledge Engineering 9).
-4. For a measurement to be read as a finding: the coverage meaning and the quality criteria it was made against are agreed. Open (entry, open question 2).
+4. For a measurement to be read as a finding: the quality criteria it was made against are agreed. Open (entry, open question 2). The coverage meaning is settled: coverage states domain coverage and guide 6 completeness (Experimentation & Innovation 9).
 5. For an input from, or a finding to, another Technical Team domain to cross: a context-map row carries it. Open (entry, open question 4).
 
 ## Guarantees
@@ -58,7 +59,7 @@ Promises the Technical Team's method work an approved assessment of how well the
 1. Only an approved assessment is used as input to revising the methods; a drafted or declined assessment starts no method revision (scenarios "An approved assessment names the method gaps to work on" and "A drafted assessment that is not approved starts no method change").
 2. The assessment changes, approves, writes or requires nothing in any Product Team's ontology, and the team stays accountable for it (scenario "The assessment changes and requires nothing in a team's ontology"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3).
 3. A finding binds no team; one that should bind every team goes to the revision of the product-ontology guidelines and binds only once Standards has approved it (scenario "A finding that should bind every team goes to the guidelines"; Technical domain map, purpose and Decisions from review).
-4. Each approved assessment names the evidence each gap rests on, and no finding is read against an assumed coverage meaning or quality criterion (entry, "Ends when", *Proposed*; existing codes `tech.undecided.coverage-meaning-not-agreed` and `tech.undecided.consistency-criteria-not-defined`).
+4. Each approved assessment names the evidence each gap rests on, and no finding is read against an assumed quality criterion; a coverage measurement is read as stating domain coverage and guide 6 completeness (entry, "Ends when", *Proposed*; Experimentation & Innovation 9; existing code `tech.undecided.consistency-criteria-not-defined`).
 5. A Product Team's results and method experience are used only when the team has chosen to share them; nothing is taken from, or asked of, a team that has not ("A team's results are used only when the team shares them"; Knowledge Engineering 9).
 
 Not promised, because nothing recorded supports it: how often an assessment runs or how long one takes; that every product is covered; that a team is told of findings about the methods it uses.
@@ -74,7 +75,6 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | The Ontology methodologist declines a drafted assessment | `tech.declined.practice-assessment-not-accepted` | The draft does not stand; no method revision starts from it (guarantee 1) | Redrafts from the evidence, or drops it |
 | The assessment is asked to change, approve or require something in a team's ontology, or to rate a team rather than the methods | `tech.declined.outside-ontology-practice-assessment` | Nothing in any team's ontology is changed, approved or required (guarantees 2 and 3) | The team decides in its own catalog stewardship; a rule for every team goes through the guidelines |
 | A Product Team's coverage, freshness or consistency results, or its method experience, are to be used and the team has not chosen to share them | `tech.declined.outside-ontology-practice-assessment` | Nothing is taken from the team (precondition 3; guarantee 5) | Assesses without them; the team shares them on "ontology validation tooling" if it chooses |
-| A coverage measurement is to be read as a finding | `tech.undecided.coverage-meaning-not-agreed` (existing) | No finding under the meaning in doubt (guarantee 4) | Stops and raises the open question (entry, open question 2) |
 | A consistency result is to be read against a criterion none is written for | `tech.undecided.consistency-criteria-not-defined` (existing) | No finding on an assumed criterion (guarantee 4) | Stops and raises the open question (entry, open question 2) |
 | A method lesson is to bring content of a team's ontology into the assessment | `tech.undecided.coaching-lessons-content-not-agreed` (existing) | The lesson is used about the method only | Raises the open question (entry, open question 3) |
 | Stated tooling needs are to come in, or changes to plan are to go to Project management or Technology research & experiments | `tech.undecided.practice-assessment-route-not-agreed` | Nothing crosses on an unrecorded route (precondition 5) | Stops and raises the open question (entry, open question 4) |
@@ -108,7 +108,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 ## Open questions
 
 1. Settled 7 December 2026 (Knowledge Engineering 9): a Product Team's results and experience come only by its choice, on "ontology validation tooling" (precondition 3; guarantee 5).
-2. Coverage meaning and quality criteria (entry, open question 2): precondition 4 and guarantee 4.
+2. Quality criteria (entry, open question 2): precondition 4 and guarantee 4. The coverage meaning is settled (Experimentation & Innovation 9: domain coverage and guide 6 completeness), so `tech.undecided.coverage-meaning-not-agreed` is no longer raised (open-register-2 `CONFIRMATIONS.md` point 16).
 3. What a method lesson may hold (entry, open question 3).
 4. Stated tooling needs in, and changes to plan out, across Technical Team domains (entry, open question 4): precondition 5.
 5. When an assessment runs (entry, open question 5).

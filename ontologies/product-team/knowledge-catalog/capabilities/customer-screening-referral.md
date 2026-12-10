@@ -86,7 +86,7 @@ Not settled; each is an open question:
 
 1. Settled (steward survey, Go-to-Market 2): a screening result is a condition of signing and of activating a subscription, not of agreeing terms. The graph's description and mode reason are reworded to this (open register pt-066).
 2. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result binds, the opportunity is closed and the prospect is told one fixed message. Still open: the wording and what may be disclosed (evidence needed).
-3. The link that carries the referral: by decision Sales & customer contracts receives the result, so the trade-compliance row moves to Sales & customer contracts; the Product Team context map still lands it in Product engineering.
+3. Settled: the referral and the result cross on the context-map row "Sales & customer contracts: Trade-screening referrals; the result back" (two-way, Product Team and Management Team maps; Go-to-Market 2). The Product engineering row stays for the product's classification. No cross-domain contract is written for the referral row yet.
 4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups are screened and are not billed until the result is clear. Whether the screening runs inside the sign-up or billing flow, and whether existing customers are screened again, are not recorded.
 5. Which details of a prospect are passed, and what US federal law (and the law of the states involved, which are not listed), then Canadian law, requires. Not in the Product Team's sources; no rule is stated.
 6. A prospect's details can name a person. No privacy requirement for sales is published to this subdomain.
