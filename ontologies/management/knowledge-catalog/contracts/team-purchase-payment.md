@@ -45,7 +45,7 @@ Promises a Product Team that a purchase it has made within its limits and passed
 | The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting (same domain) | no | always |
 | The released payment run | That Treasury controls administration has released the run (Finance & Investor Relations 4) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
 | That the purchase has cleared its checks | That the security, privacy and sanctions checks the purchase waited on are cleared (Finance & Investor Relations other 18). Open: how the fact reaches Payables with a team's purchase | Open (the team's purchasing, or Procurement for a shared vendor) | no | always, before a supplier is paid |
-| The confirmation of receipt | That the team that made the purchase has confirmed that what was bought was received (Shared Operations 9) | Purchasing & outside services (Product Team). Open: which row carries it (open question 8) | no | always, before a supplier is paid |
+| The confirmation of receipt | That the team that made the purchase has confirmed that what was bought was received (Shared Operations 9) | Purchasing & outside services (Product Team), with the purchase for payment under `pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment` | no | always, before a supplier is paid |
 | The final invoices at a product's end | The last invoices of the vendors a Product Team ends when its product ends (Finance & Investor Relations 8) | Product succession & continuity (Product Team: product retirement execution) | as the purchase | when a product ends |
 
 ## Outputs

@@ -114,7 +114,7 @@ operations:
         to: "mgmt:role/corporate-secretary"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 6, 7, 9, 10]
+    guarantees: [2, 6, 7, 9, 10, 11]
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
       - "mgmt.not-permitted.matter-not-reserved-to-board"

@@ -142,7 +142,16 @@ operations:
     open: true
     open_note: "Nothing carries the outcome back to the team; the output is Proposed shape (contract open question 6)."
 
+events:
+  - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    direction: consumes
+    fact: "The decided credit or refund"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund"
+
 open_questions:
-  - "No event is defined: the row 'Service credits and refunds the team has decided' has no cross-domain contract, and the Product Team is its emitting side."
+  - "The decided credit or refund arrives as the Product Team's event under its cross-domain contract (open register 2, Confirmation 23); the outcome back to the team still has no event."
   - "No operation receives the team's decision as a command: it is an input fact. How it arrives is the Product Team's contract to state."
   - "The personal-data flags are set where a customer may be an individual; Data Management & Security has not reviewed them."
