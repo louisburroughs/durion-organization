@@ -36,3 +36,7 @@ owner: Management Team
 | R-18 | mgmt3-095 | How the disputes and claims deciding role is set up | Relabel the Disputes and claims coordinator as "Disputes and claims lead" (id kept), deciding within delegated limits (recommended) |
 | R-19 | mgmt3-096 | Role for outside financing counsel | New candidate role "Outside financing counsel", held by an outside firm engaged through Corporate purchasing (recommended) |
 | R-20 | mgmt3-097 | Who is accountable for the escalated deadlock resolution process | The CEO; the outcome stays the Management Team's (recommended) |
+| R-21 | mgmt3-098 | Who decides corrective outcomes short of termination | Employment and separation officer, never on a case they investigated or are named in; for Management Team members the CEO and CTO or the board (recommended) |
+| R-22 | mgmt3-099 | Who records a Standards consensus decision | Standards steward, with the CTO's agreement; the consensus facilitator contributes the team record (recommended) |
+| R-23 | mgmt3-100 | Who agrees the Management Team's share of corporate profits | The board; budget steward prepares, Financial controller supplies figures (recommended) |
+| R-24 | mgmt3-101 | Who takes a member's resignation | Each team's membership role; the Employment and separation officer receives it on the employment side (recommended) |
