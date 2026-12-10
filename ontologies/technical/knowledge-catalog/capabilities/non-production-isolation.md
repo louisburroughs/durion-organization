@@ -54,7 +54,7 @@ Settled by the domain map:
 
 Settled by the steward survey (AI & Agent Engineering 12; policy point 3):
 
-- A sandbox holds no customer or personal data unless Business Support's policy allows it; a sandbox found holding data it may not hold is recorded as a breach like one found reaching production.
+- A sandbox holds no customer or personal data, only synthetic or made-up data and the Technical Team's own test accounts (The Board, P-78, tech3-061, 10 December 2026); a sandbox found holding data it may not hold is recorded as a breach like one found reaching production.
 - Tools tested in a breached sandbox are tested again: the roles that tested in it are told, and the retest is done where the tools are built.
 - Records still to be kept move before a sandbox is retired; that is Sandbox upkeep's.
 

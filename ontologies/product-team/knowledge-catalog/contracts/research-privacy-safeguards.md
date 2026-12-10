@@ -43,7 +43,7 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | A legal hold on research records | That a hold covers the records | Records management & retention. Open: no row carries it (open question 5) | no | when one is placed |
 | The research records | What practitioners said and were observed doing, and who took part | Held in Knowledge acquisition & practitioner research, in the team's restricted research store (Data Management & Security 18; held there, open register bss-061 and open register 2 bss2-014). Usability and research session material is not held here: it sits in the product research repository, held by Product design & UX (guarantee 12) | yes | when records are kept or disposed of |
 | The data classification | How sensitive each kind of personal data is | Data governance & stewardship (Business Support Team; `bss:capability/data-classification`). No context-map row named for it here | no | when personal data is kept |
-| The practitioner's consent | That the practitioner agreed to take part and to be recorded | External party: domain practitioners; recorded here, as part of the safeguards (Product Ontology 5). Open: in what form it is obtained (open question 1) | yes | always, before a practitioner is recorded |
+| The practitioner's consent | That the practitioner agreed to take part and to be recorded | External party: domain practitioners; recorded here, as part of the safeguards (Product Ontology 5). Written or electronic, with a separate yes for recording and for an AI agent taking part (guarantee 14; P-60) | yes | always, before any session |
 | A practitioner's withdrawal | That a practitioner no longer takes part | External party: domain practitioners, or the Practitioner researcher who received it; recorded here (open register 2, tech2-049) | yes | when a practitioner withdraws |
 
 ## Outputs
@@ -51,7 +51,7 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The safeguards applied to the research | Which published requirements the research applies, and how the team meets them (what is collected, how it is kept), recorded before the research method is chosen (Product Ontology 5) | Practitioner researcher; Practitioner interviews and observation | no |
-| The consent record | That a practitioner's consent to take part and to be recorded has been recorded | Practitioner interviews and observation (same subdomain) | yes |
+| The consent record | That a practitioner's written or electronic consent to take part has been recorded, and whether they gave a separate yes to recording and to an AI agent taking part | Practitioner interviews and observation (same subdomain) | yes |
 | The withdrawal record | That a practitioner has withdrawn, and from when; nothing more is recorded from them | Practitioner interviews and observation (same subdomain) | yes |
 | A question about a requirement | What the team wants to know, or what help it asks for | Privacy & data protection (the "Required" of the cross-domain contract) | no |
 | Research records kept or disposed of | That a record has been kept for its period, or disposed of when its period has passed | Held in Knowledge acquisition & practitioner research. Open: whether Records management & retention is told (open question 5) | yes |

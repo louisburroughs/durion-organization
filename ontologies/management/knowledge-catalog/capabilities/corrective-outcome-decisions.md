@@ -34,7 +34,7 @@ From the graph's `relates_to` edges: the correction of pay where a wage complain
 
 Candidates from the graph; none is agreed.
 
-- Accountable in the graph: Employee relations investigator (`mgmt:role/employee-relations-investigator`). Since steward survey Human Resources 5, someone other than the investigator decides the outcome, so the investigator cannot be the deciding role; which role decides is not named (Open questions, 1).
+- Accountable in the graph: Employee relations investigator (`mgmt:role/employee-relations-investigator`). Since steward survey Human Resources 5, someone other than the investigator decides the outcome, so the investigator cannot be the deciding role. The Employment and separation officer (`mgmt:role/employment-and-separation-officer`) decides, never on a case it investigated or is named in; for Management Team members the CEO and CTO or the board (third open register, R-21, mgmt3-098, The Board, 10 December 2026). The graph's accountable role is to change to it (steward).
 - Contributing: Payroll and benefits administrator ("Correction of pay where a wage complaint is upheld"); Well-being and safety coordinator ("Continued protection and support after the outcome").
 - For a complaint about a Management Team member, the Chief executive officer, the Chief technology officer and the Board member are the roles at the decision on the outcome (`mgmt:journey/management-member-complaint`, stage 5).
 
@@ -93,7 +93,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Partly closed (steward survey Human Resources 5): someone other than the investigator decides. Which role that is is a role question, parked (Management domain map, open question 7); until it is named the graph's accountable role (the investigator) states the old position.
+1. **Closed** (steward survey Human Resources 5; third open register, R-21): the Employment and separation officer decides, never on a case it investigated or is named in; for Management Team members the CEO and CTO or the board. Still open: who decides when the Employment and separation officer is named in the complaint.
 2. Which outcomes exist short of termination, and on what grounds each may be decided. Nothing is recorded, so no specification scenario names an outcome other than a correction of pay.
 3. What a correction of pay holds, how it is calculated and by when it must be paid. US federal and state wage law and Canadian law on unpaid wages are not in the RAG.
 4. Whether a complaint that is not upheld has an outcome that is recorded here.

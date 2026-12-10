@@ -62,3 +62,25 @@ Feature: Team risk reporting
     When the report is read as a decision on a risk, the budget, the plan or a TMLU
     Then nothing is decided by the report
     And assessment against the risk appetite stays in Enterprise risk
+
+  # Third open register P-32 (mgmt3-076), The Board, 10 December 2026.
+  Scenario: The report is sent each quarter
+    Given a quarter has ended
+    When the Management Team's agreed report is sent within 15 working days of the quarter's end
+    Then it holds top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments
+    And the cycle stops no work of the team
+
+  # Third open register P-32 (mgmt3-076), The Board, 10 December 2026.
+  Scenario: A report that does not come is marked not reported
+    Given the Management Team's report for a quarter is due
+    And no report has been sent by the due date
+    When the due date passes
+    Then the team is reminded
+    And if no report has come 10 working days later the register marks the team "not reported"
+
+  # Third open register P-15 (mgmt3-084, bss3-062), The Board, 10 December 2026.
+  Scenario: No group under 5 is reported
+    Given a figure in the draft report concerns a group of fewer than 5
+    When the report is assembled
+    Then the figure is merged with another or withheld
+    And the reason is sent to Enterprise risk

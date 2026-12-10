@@ -86,7 +86,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "When the finding is about data. Open: what Business Support's policy allows (contract open question 1)."
+        note: "When the finding is about data: anything other than synthetic or made-up data and the Technical Team's own test accounts is a breach (P-78); public data and Durion's own non-personal artifacts are a point to confirm (contract open question 1)."
     outputs:
       - fact: "A recorded isolation breach"
         to: "tech:role/sandbox-steward"
@@ -150,6 +150,6 @@ events: []
 open_questions:
   - "No event is defined: the isolated sandbox reaches Automation & agent tooling, and a breach would reach Business Support, with no context-map row and so no cross-domain contract."
   - "No operation records or changes the isolation rules: the graph says a role owns them, and no source says whether keeping them is part of this capability (contract open question 2)."
-  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12), but what Business Support's policy allows is not stated (contract open question 1)."
+  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78) except public data and Durion's own non-personal artifacts (contract open question 1)."
   - "The capability is rule-driven; whether isolation is applied on provisioning with nobody calling it is not expressible here (contract open question 6)."
   - "No review of the personal-data flags by Data Management & Security has been done."

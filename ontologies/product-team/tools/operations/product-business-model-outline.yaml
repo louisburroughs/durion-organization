@@ -61,7 +61,7 @@ operations:
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
         required: conditional
-        note: "Only when the team has asked for it; never a precondition of the outline or of the venture proposal (open register 2, Q-089 (a); bss:catalog/policy/financial-advice-is-advisory). The two-way row is still to be drawn."
+        note: "Only when the team has asked for it; never a precondition of the outline or of the venture proposal (open register 2, Q-089 (a); bss:catalog/policy/financial-advice-is-advisory). Consumed from bss:event/pricing-advice/proposed-product-pricing-options-given (third open register bss3-032)."
     outputs:
       - fact: "The drafted business model outline, awaiting approval"
         to: "pt:role/venture-proposer"
@@ -70,10 +70,9 @@ operations:
         to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6]
     errors:
       - "pt.not-ready.business-model-assumptions-not-stated"
-      - "pt.undecided.funding-of-unprofitable-product"
       - "pt.undecided.incubation-criteria-undefined"
     permission: "pt:permission/product-business-model-outline/propose-business-model-outline"
     callers:
@@ -88,7 +87,7 @@ operations:
       moment: before_effect
       what_is_approved: "The outline and the assumptions it rests on, before it is part of a venture proposal."
     open: true
-    open_note: "Contract open questions 1, 2 and 4: what an outline must contain, how an unprofitable product is funded, and the inputs no context-map row carries."
+    open_note: "Contract open questions 1 and 4: what an outline must contain (the figures of the incubation criteria, P-56), and the inputs no context-map row carries. Funding of a product not yet profitable is settled (P-01: its own envelope, set by the Management Team at the investment decision)."
 
   - id: "pt:operation/product-business-model-outline/approve-business-model-outline"
     purpose: "Approve the drafted outline and its assumptions so that it is part of the venture proposal."

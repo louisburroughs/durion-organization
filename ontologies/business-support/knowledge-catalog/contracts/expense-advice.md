@@ -23,6 +23,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 ---
 
 # Expense advice: capability contract
@@ -112,7 +113,7 @@ No edge is reported to the Technical, Business Support or Management Team's own 
 - Specification: [`../specifications/expense-advice.feature`](../specifications/expense-advice.feature)
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`../policies/alternatives-when-a-plan-does-not-fit.md`](../policies/alternatives-when-a-plan-does-not-fit.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Business Support domain map, scope decision "Funding" (no charges to teams) and Decisions from review ("Who handles finance transactions?"; the Management Team sets the limits and Business Support publishes them)
-- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md`](pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md), over the row "pricing, expense, budget and funding advice" (it exists; its "Expense advice" rows are still Open and can now be filled from this contract); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (written in this run). Product results come over a link inside the Financial Advisory domain, so no cross-domain contract.
+- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md`](pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md), over the row "pricing, expense, budget and funding advice" (it exists; its "Expense advice" rows are still Open and can now be filled from this contract); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (reworded by the third open register, bss3-034: only the budget line and amount the team shares with its request). Product results come over a link inside the Financial Advisory domain, so no cross-domain contract.
 
 ## Open questions
 

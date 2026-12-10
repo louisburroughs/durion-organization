@@ -56,3 +56,19 @@ Feature: Conflict-of-interest rule setting
     When it is asked whether a person has a conflict of interest in the matter
     Then the deciding team applies the check under the rule
     And this capability makes no finding about the person
+
+  # open-register-3/FINAL-SET.md (P-27)
+  Scenario: A member's own TMLU is a stake, and the member stays a party
+    Given a conflict-of-interest rule is in force
+    When the rule is read for a team deciding on a member's own TMLU
+    Then it says that the member declares the stake and may give facts and views
+    And it says that the member does not count when the team consents on its side
+    And it says that the member still agrees or declines as a party to the TMLU
+
+  # open-register-3/FINAL-SET.md (P-40)
+  Scenario: Standing aside means facts when asked, then leaving
+    Given a conflict-of-interest rule is in force
+    When the rule is read for a member who stands aside from a decision
+    Then it says that the member may give facts when asked
+    And it says that the member then leaves the discussion and takes no part in consensus
+    And it says that the record notes in one line that and why the member stood aside
