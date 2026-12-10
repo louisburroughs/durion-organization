@@ -12,7 +12,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics
 #          Enablement 13 and 14), ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111 and
-#          Q-051 (5), confirmed by The Board on 10 December 2026)
+#          Q-051 (5), confirmed by The Board on 10 December 2026),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-046; R-09, The Board,
+#          10 December 2026)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # Limited to the journey bss:journey/method-library-review, stage 4, except the scenario on Technical Team
@@ -20,7 +22,7 @@
 # Not covered, because undecided: what a service level promises and its values; what a retired method does to
 # the offer's service level during its notice period; how teams are told of a change; whether the capacity
 # planned in stage 3 binds the level; who sets a Technical Team service's level after the Technical Team drafts
-# it; which role records a level without the provisional mark (a role question).
+# it. (Which role records a level without the provisional mark is settled: the Service catalog owner, R-09.)
 # See Open questions in capabilities/service-level-definition.md.
 Feature: Service level definition
 
@@ -86,6 +88,14 @@ Feature: Service level definition
     Then a service level is proposed against the service agreement now in force
     And once the Service catalog owner sets it, it is recorded without the provisional mark
     And no new approval step is added
+
+  Scenario: A first service agreement coming into force reaches the service level without anyone acting by hand
+    Given a service level is published marked provisional
+    And no service agreement has been in force for that service before
+    When Shared services management records the first service agreement for that service
+    Then the notice that the agreement is in force reaches the service level proposal
+    And a service level is proposed against that agreement
+    And the Service catalog owner marks the level agreed once it is in step with the agreement
 
   Scenario: A provisional service level makes nothing binding on a team
     Given a service level is published marked provisional

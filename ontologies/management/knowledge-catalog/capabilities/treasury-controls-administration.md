@@ -32,6 +32,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Financial controller (alignment of payment-release controls with the fraud controls); Payables specialist (operation of supplier payment release under the controls).
+- Release of an approved payment run: Financial controller, provided the holder has no payables or scheduling duty (The Board, R-13, 10 December 2026; open question 2).
 - In `mgmt:journey/capital-raise`, stage 7 names the Treasurer and the Financial controller.
 
 ## How it is done
@@ -95,7 +96,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. What the treasury procedures and the payment-release controls are (for example how many people must authorize a release, and up to what amount). Nothing is recorded; the delegated limits are not yet defined.
-2. **Release: settled.** This capability releases an approved run under the bank mandate, by a role separate from scheduling (payment run planning) and paying (Payables) (Finance & Investor Relations 4). The role holders are a role question (Management domain map, open questions).
+2. **Release: settled.** This capability releases an approved run under the bank mandate, by a role separate from scheduling (payment run planning) and paying (Payables) (Finance & Investor Relations 4). **The releasing role** (The Board, R-13, third open register, 10 December 2026): the Financial controller (`mgmt:role/financial-controller`) releases an approved payment run, provided the holder has no payables or scheduling duty. This is The Board's own choice, not the recommended new role, and is listed for confirmation against Finance & Investor Relations 4 and 9 (`open-register-3/FINAL-SET.md` section 9, point 3). The role itself is a candidate and not agreed.
 3. Who tells the bank of a change of authority, and whether Governance is told when the bank has put it into effect (cross-domain contract, open questions 2 and 3).
 4. **Payroll release: settled** (Human Resources 14). Capital planning approves the payroll funding and releases it here under the bank mandate, in a role separate from scheduling and paying; Payroll & benefits runs the payroll and Payables pays. No context-map row yet links Capital planning and Payroll & benefits.
 5. Compliance tests the controls (graph edge); no context-map row carries the controls or the test results between Capital planning and Compliance.

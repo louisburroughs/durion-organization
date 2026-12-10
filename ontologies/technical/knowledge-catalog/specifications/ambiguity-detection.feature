@@ -63,6 +63,17 @@ Feature: Ambiguity detection
     Then it is not approved
     And it is not available to Product Teams
 
+  Scenario: A domain agent flags the six kinds of ambiguity
+    Given a Product Team applies the approved ambiguity-detection method
+    When a domain agent finds a term with two meanings, an undefined term, a rule without an actor, a condition or a limit, a contradiction, a "where" written as a "who", or a rule with no named jurisdiction
+    Then it flags the point as an ambiguity and raises it as an open question
+
+  Scenario: The missed-ambiguity test is run on seeded passages
+    Given a version of the ambiguity-detection method has passed its trial
+    When it is run on passages seeded with known cases of the six kinds of ambiguity
+    Then it passes only if it finds every seeded case of three of the kinds and at least 80% of the other seeded cases
+    And a version that does not pass is not approved
+
   Scenario: The missed-ambiguity test applies to this method only
     Given a version of the agent-led domain research, the rule proposal or the agent-conducted interview method is to be approved
     When the Agent methods engineer is asked to approve it

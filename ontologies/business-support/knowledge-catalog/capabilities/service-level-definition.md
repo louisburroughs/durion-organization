@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111; Q-051 (5))
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-020, bss3-046; R-09)
 ---
 
 # Service level definition
@@ -38,6 +39,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
 - **Contributing:** Service demand analyst (`bss:role/service-demand-analyst`): "Service level performance and demand evidence for the review of service levels".
 - **In this journey, stage 4:** the journey map names the Service catalog owner only.
+- **Marking a provisional level agreed:** the Service catalog owner (R-09, bss3-077, The Board, 10 December 2026). This records that a level is in force under its agreement; it is not an approval (Q-111).
 
 ## How it is done
 
@@ -66,7 +68,7 @@ Settled by a recorded source:
 - **Doing the team's work.** A service level of the methods and training offer describes what Business Support supplies, never the team's own marketing or analysis ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 - **A method library review declined or still pending.** The last published level of the method offer stays (Marketing & Analytics Enablement 13).
 - **No service agreement in force yet.** For the method offer, for any other Business Support service and for a level the Technical Team drafts for one of its own services, a level may be published, marked provisional until the agreement is in force (Marketing & Analytics Enablement 14; Q-111, second confirmation cycle, 10 December 2026). A provisional level describes the service offered and never makes a Technical Team method or tooling binding on a team.
-- **The agreement comes into force or changes.** The changed agreement reaches the capability as `mgmt:event/service-agreement-management/service-agreement-changed` (Q-051 (5)); a level is proposed against the agreement now in force and recorded without the provisional mark, with no new operation and no new approval step (Q-111). From then on a level out of step with the agreement is declined (above).
+- **The agreement comes into force or changes.** A first agreement reaches the capability as `mgmt:event/service-agreement-management/service-agreement-made` (bss3-046, third open register, 10 December 2026) and a changed one as `mgmt:event/service-agreement-management/service-agreement-changed` (Q-051 (5)); a level is proposed against the agreement now in force and recorded without the provisional mark, with no new operation and no new approval step (Q-111). From then on a level out of step with the agreement is declined (above).
 - **A Technical Team service.** Its service levels are drafted by the Technical Team, which is a party to the service agreement, and are listed in the same catalog; simple measures are reviewed (management decisions-steward-survey.md, Shared Operations 10).
 
 Not settled; each is an open question:
@@ -104,7 +106,7 @@ A service level describes what a service promises, not a person. No source has i
 ## Open questions
 
 1. **What a service level promises, and its values.** No source says what a service level measures or holds, and none has a value. No scenario states a value or a measure; the same gap stands in Service level performance reporting (`bss.undecided.service-level-performance-measure`).
-2. *(Closed, Marketing & Analytics Enablement 14 and Q-111, 10 December 2026.)* **A service with no service agreement in force.** Any service's level is published marked provisional until the agreement is in force; the notice is `service-agreement-changed` from Shared services management, after which the level is proposed and recorded without the mark. Still open: which role marks a level agreed (a role question, Management open question 13), and a first agreement has no event yet in Shared services management.
+2. *(Closed, Marketing & Analytics Enablement 14 and Q-111, 10 December 2026.)* **A service with no service agreement in force.** Any service's level is published marked provisional until the agreement is in force; the notice is `service-agreement-made` (first agreement) or `service-agreement-changed` from Shared services management, after which the level is proposed and recorded without the mark. *(Closed, third open register, 10 December 2026.)* The Service catalog owner marks a level agreed (R-09); a first agreement arrives as `service-agreement-made` (bss3-046).
 3. **How the level and the agreement are kept in step.** The Management Team's journey has a service level *proposed* in stage 2 and *agreed* in stage 4, in Service agreement management, then published in stage 5. Whether a change in this journey must go through that lifecycle first is not recorded. The Board decided on 10 December 2026 that a service agreement between teams renews on a fixed term (C-21) and changes at once when a service standard changes (C-22). Which event carries a renewal or a realignment to this capability depends on the operations Shared services management writes for them; today only `service-agreement-changed` reaches it.
 4. **What a retired or revised method does to the offer's service level** (stage 2 marks methods "keep, revise or retire"). Not recorded.
 5. **Telling teams of a change.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 8; the journey's stages are unchanged, bss2-054).

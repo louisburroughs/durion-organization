@@ -37,7 +37,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 | The team's request | That a team asks to see the item or for help adopting it | Product engineering, a Product Team (context-map row "packaged reusable assets"). An input fact, not a request to approve | no | always |
 | The team's decision to adopt | That the team has decided, by its own consensus, to adopt the item | The Product Team (`tech:journey/innovation-adoption-by-a-team`, stage 2) | no | for help during implementation |
 | Demonstrations drawn from the original experiments | What the experiments showed, for a demonstration | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph | no | when the item came from an experiment |
-| The honesty confirmation | That the demonstration honestly shows the value of the item | Packaging & dissemination (steward survey decision, Experimentation & Innovation 6). Open: which role confirms (entry, open question 8) | no | always, before a demonstration is shown |
+| The honesty confirmation | That the demonstration honestly shows the value of the item | Packaging & dissemination (steward survey decision, Experimentation & Innovation 6): the Innovation generalizer (`tech:role/innovation-generalizer`) confirms, checked against the validation evidence; the Innovation disseminator, who gives the demonstration, contributes (The Board, R-51, tech3-074, 10 December 2026) | no | always, before a demonstration is shown |
 
 ## Outputs
 

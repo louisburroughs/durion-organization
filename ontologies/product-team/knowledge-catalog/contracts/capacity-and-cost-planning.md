@@ -39,7 +39,7 @@ Promises a Product Team that a capacity plan and the forecast of what the capaci
 | --- | --- | --- | --- |
 | The capacity plan | The infrastructure capacity planned to meet the expected production load, with the load forecast it rests on | DevOps; the Delivery engineer | no |
 | The production and infrastructure cost forecast | The forecast cost of the planned capacity, that is, of running the product in production | Team budget & P&L (graph edge): Revenue and cost forecasting, which carries it into the forecast; it reaches the draft budget only through that forecast (Finance 6). Open: no context-map row carries it (open question 5) | no |
-| The tracked cost of capacity | What the capacity has cost. Open: where the figures come from is not recorded (open question 3) | Open | no |
+| The tracked cost of capacity | What the capacity has cost, read from the cloud and technology providers' own figures; reconciling it with the team's budget is Team budget & P&L's work, not this capability's (third open register, pt3-047, 10 December 2026) | DevOps; Team budget & P&L reconciles it with the budget | no |
 
 ## Preconditions
 
@@ -52,7 +52,9 @@ Promises a Product Team that a capacity plan and the forecast of what the capaci
 2. A draft is never given as the plan, and its cost is never given as the production and infrastructure cost forecast, before the Delivery engineer has approved it; a declined draft does not stand, and an earlier approved plan is unchanged by it (scenarios "A drafted capacity plan is not the plan until the Delivery engineer has approved it" and "A draft the Delivery engineer declines does not stand").
 3. An approved plan agrees no budget, commits no spend, buys nothing and changes nothing in production: nothing in the plan commits spend until the agreed budget holds it, the team's operating budget and any change to it are agreed only by the team's consensus (Finance 7), capacity is bought through Product purchasing within the budget, and production capacity is adjusted in Production infrastructure operation (scenario "An approved capacity plan neither agrees the budget nor buys or changes capacity"; `pt:catalog/invariant/consensus-not-voting`; context-map row "spend within budget"; `pt:journey/capacity-and-cost-cycle`, stages 4 and 5).
 
-It promises nothing about the periods a plan covers, what else it contains, or how close the forecast comes to the actual load or cost (open questions 2 and 3).
+4. The tracked cost of capacity is read from the providers' own figures in DevOps; this capability does not reconcile it with the budget, which is done in Team budget & P&L (third open register, pt3-047 `capacity-cost-tracking-source-undefined`, retired with this Proposal, 10 December 2026). *Draft; no specification scenario yet.*
+
+It promises nothing about the periods a plan covers, what else it contains, or how close the forecast comes to the actual load or cost (open question 2).
 
 ## Error behaviour
 
@@ -65,7 +67,6 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 | The Delivery engineer declines the drafted plan | `pt.declined.capacity-plan-not-accepted` | The draft does not stand; an earlier approved plan is unchanged (guarantee 2) | Change the draft and propose it again |
 | A capacity plan or a cost forecast is looked for and none exists for the product | `pt.not-found.capacity-plan-not-found` | Nothing is returned as a plan or a cost forecast | Have one prepared |
 | The caller asks for a plan or a cost forecast for a stated period or budget period | `pt.undecided.capacity-plan-periods-undefined` | Open: no rule says which periods a plan covers | Stop and raise the open question (open question 2) |
-| The tracked cost of capacity is asked for | `pt.undecided.capacity-cost-tracking-source-undefined` | Open: no source says where the tracked cost comes from; nothing is given as the tracked cost | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
@@ -105,7 +106,7 @@ Settled:
 Parked:
 
 2. **The periods a capacity plan covers and what it must contain**, including how much spare capacity it holds, and their relation to the budget period (not recorded either).
-3. **Where the tracked cost of capacity comes from** (the provider's own figures, or the spend the Management Team reports back against the team's budget), and where it is compared with the budget.
+3. **Where the tracked cost of capacity comes from.** Settled (third open register, pt3-047, 10 December 2026, with `pt-finance`'s consent in round 3): DevOps reads the providers' own figures; reconciling them with the budget is Team budget & P&L's work (guarantee 4). `pt.undecided.capacity-cost-tracking-source-undefined` is retired.
 4. **What happens to an approved plan when a new one is approved**, and how long plans are kept (Records management & retention sets the rules; no period is recorded).
 5. **Hand-overs with no context-map row**: usage trends from Business analytics to DevOps; the production and infrastructure cost forecast from DevOps to Team budget & P&L. Needs agreement from `pt-go-to-market` and `pt-finance`.
 6. **Whether automatic adjustment of capacity (autoscaling) is part of this capability** or of Production infrastructure operation.

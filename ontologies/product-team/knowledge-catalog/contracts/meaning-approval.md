@@ -39,7 +39,7 @@ Promises the team, and everything that relies on the approved catalog (version h
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved entry | The entry, now part of the approved catalog, with who approved it | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`; Catalog change control; Approved knowledge publishing); Contracts & MCP tool catalog (row "rules to enforce") | Open: no if a role or the team is recorded as approver; yes if a person is (held in Catalog stewardship & change control; `pt:catalog/contract/catalog-version-history`, open question 4) |
+| The approved entry | The entry, now part of the approved catalog, with who approved it | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`; Catalog change control; Approved knowledge publishing); Contracts & MCP tool catalog (row "rules to enforce") | no: the approver is recorded as "the team" with the decision record id, or as a role id, never a person (R-39, 10 December 2026; `pt:catalog/contract/catalog-version-history`, guarantee 10) |
 | That an entry is declined | The decision not to approve, with the reason | The proposer (Domain modeler or Practitioner researcher) | no |
 
 ## Preconditions

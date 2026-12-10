@@ -36,7 +36,8 @@ A Product Team's own on-call duty for its product is the team's (Product Team gl
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Security incident responder (`bss:role/security-incident-responder`).
+- Accountable: Security incident responder (`bss:role/security-incident-responder`). **The Board, 10 December 2026 (R-08, bss3-076):** the out-of-hours on-call rotation is held by the Security incident responder role, in turn.
+- Contributing: Access administrator (`bss:role/access-administrator`) (R-08). The graph does not yet relate this role to the capability (a graph change for the Business Support steward).
 - On the other side: the Product Team's Site reliability engineer (`pt:role/site-reliability-engineer`) and Incident coordinator (`pt:role/incident-coordinator`) (`pt:journey/security-incident-product-side`, stage 1; `pt:journey/on-call-arrangement`, stage 3); the Management Team's Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) for corporate accounts (graph relation; no row).
 
 ## How it is done
@@ -59,14 +60,14 @@ Settled by a recorded source:
 - **Product incidents bring in the team.** The Product Team's SRE is the point reached for incidents in its product, and handling is joint ([cross-domain contract](../contracts/security-operations-incident-response-to-sre-incident-handling.md)).
 - **No break-glass access is held here.** Emergency (break-glass) access is held in the Management Team's Workplace technology & support ([Business Support policy](../policies/emergency-access-not-held-in-identity-access-management.md); [Management policy](../../../management/knowledge-catalog/policies/cross-team-emergencies-declared-in-enterprise-risk.md), point 5); this capability reaches it, and holds and uses none.
 - **No emergency is declared here.** Out of hours as in hours, an incident that crosses teams or cannot wait for consensus is referred through Security incident escalation ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)).
-- **An on-call rotation of roles answers** (decided 7 December 2026, Data Management & Security 5). Which roles hold the rotation stays a parked role question.
+- **An on-call rotation of roles answers** (decided 7 December 2026, Data Management & Security 5). **Which role holds it** (The Board, 10 December 2026, R-08): the Security incident responder, in turn; the Access administrator contributes.
 - **When nobody answers**, the alert or report escalates to the Management Team's emergency route (Data Management & Security 5).
 - **Customer reports out of hours come straight here**, not through the team's SRE; in working hours they come through the SRE (Data Management & Security 5).
 - **What arrives starts triage**; incident response starts once triage confirms (Data Management & Security 5).
 
 Not settled; each is an open question:
 
-- What "working hours" are, which roles hold the on-call rotation, how they are reached, and how fast.
+- What "working hours" are, how the role on call is reached, and how fast. (Which role holds the rotation is answered by R-08.)
 - The route to Workplace technology & support.
 
 ## Rules it depends on
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Reachability.** Decided (Data Management & Security 5): an on-call rotation of roles answers. Still open: working hours, which roles hold the rotation (a parked role question), how they are reached and how quickly they answer. Durion's people work remotely across the US (time zones not recorded). A member's out-of-hours duty in Business Support would be a Responsibilities & TMLUs matter of the team's own; not decided.
+1. **Reachability.** Decided (Data Management & Security 5): an on-call rotation of roles answers. Which role holds the rotation is answered (The Board, 10 December 2026, R-08): the Security incident responder, in turn, with the Access administrator contributing. Still open: working hours, how the role on call is reached and how quickly they answer. Durion's people work remotely across the US (time zones not recorded). A member's out-of-hours duty in Business Support would be a Responsibilities & TMLUs matter of the team's own; not decided.
 2. **When nobody answers.** Decided (Data Management & Security 5): the alert or report escalates to the Management Team's emergency route (the existing context-map row "Emergency referrals to the Management Team"). How long to wait before escalating is not recorded.
 3. **Corporate accounts and break-glass access.** The graph relates this capability to Workplace technology & support; no context-map row carries the hand-over, nor how break-glass access is invoked during an incident (gap in `bss:journey/security-incident-response`, stage 3). Needs agreement from `mgmt-shared-operations`.
 4. **What the Product Team's on-call members are given to reach it** (`pt:catalog/capability/on-call-and-operating-procedures`, open question 6). Needs agreement from `pt-product-development`.

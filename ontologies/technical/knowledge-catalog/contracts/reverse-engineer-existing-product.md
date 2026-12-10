@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052)
 ---
 
 # Reverse engineer existing product: capability contract
@@ -32,7 +33,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 | --- | --- | --- | --- | --- |
 | A drafted method revision | A proposed change to the method or tooling, with what it changes | An AI agent, drafting for the Ontology methodologist (`tech:role/ontology-methodologist`) | no | for a revision |
 | The Ontology methodologist's approval or decline | Whether the revision stands | Ontology methodologist | no | for a revision |
-| The existing product artifacts | The product's code, decision records (ADRs and others), stories and business-rule documents, as the team names them for a stage | Product engineering, Product Team (graph: "Source of the existing code, decision records, stories and business-rule documents"); stay with the team | no. Open: they may hold personal data (entry, open question 2) | always for drafting |
+| The existing product artifacts | The product's code, decision records (ADRs and others), stories and business-rule documents, as the team names them for a stage | Product engineering, Product Team (graph: "Source of the existing code, decision records, stories and business-rule documents"); stay with the team | They may hold personal data; they are read only inside the Product Team's own environment and no value is copied (precondition 3, guarantee 8) | always for drafting |
 | The stage being drafted | Which part of the ontology the drafts are for: domain map, context map, capabilities and specifications, or rules, decision records and state models | Domain modeler (`pt:role/domain-modeler`), Product Team | no | always for drafting |
 | The team's review | For each draft: accepted into the team's working drafts, or declined | Domain modeler, Product Team | no | for each draft |
 
@@ -48,7 +49,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 
 1. For a team to run the tooling: an approved version of the method and tooling exists (scenario "A drafted method revision is not used until it is approved"; graph mode reason).
 2. For drafting: the team names the artifacts and the stage, and the artifacts can be read (scenario "Drafts from an existing product are proposals for the team to review", Given).
-3. For drafting from artifacts that may hold personal data: how it is kept out of the drafts is set. Open (entry, open question 2).
+3. For drafting: the tooling reads the artifacts only inside the Product Team's own environment (P-69 A, third open register, 10 December 2026, policy content, draft; scenario "The tooling reads no artifact outside the Product Team's environment").
 
 ## Guarantees
 
@@ -59,6 +60,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 5. The tooling changes nothing in the product's ontology or code, and the Technical Team runs nothing in production (scenario "A declined draft ...", last Then; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 6. Only at the Product Team's request does the Technical Team produce drafts from a running product's code and stories; they are labelled proposals the team reviews, screen and endpoint stories are treated as evidence, and every conflict between a story and the code is listed as a gap for the steward (scenario "At the team's request, the Technical Team drafts from code and stories"; decided 7 December 2026, Product Ontology 17).
 7. The same holds for a running product's decision records and business-rule documents: only at the team's request, as labelled proposals the team reviews; the documents are treated as evidence, and every conflict between a document and the code is listed as a gap for the steward (scenario "At the team's request, the Technical Team drafts from decision records and business-rule documents"; second confirmation cycle, 10 December 2026, Q-126).
+8. Drafts hold structure and wording, never values: no value from an artifact is copied into a draft, and anything that looks like personal data is listed to the team as "found, not copied" (scenario "Drafts carry structure and wording, never values from the artifacts"; P-69 A, third open register, 10 December 2026, policy content, draft; evidence still needed, entry open question 2).
 
 Not promised, because nothing recorded supports it: that drafts are complete or correct; that a recovered rule matches the running product (checking that uses Ontology quality & validation tooling); any marking of currency, which the team makes in Existing knowledge inventory.
 

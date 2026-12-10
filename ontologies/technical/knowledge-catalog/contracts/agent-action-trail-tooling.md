@@ -38,7 +38,7 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 | The call for a trail | That AI agent requirements or a Product Team's need call for a trail of an agent's actions; in this journey, a team deploying an agent that needs to act on Durion systems or data | Open: no context-map row carries a Product Team's need into Automation & agent tooling (entry, open question 1) | no | always |
 | The retention and legal-hold rules for agent logs | What the trail must allow for: that the schedule and legal holds reach AI agent logs, and any period set | Records management & retention (Business Support Team; graph relation). Open: no context-map row, no period published (entry, open question 2) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building, testing and demonstrating | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build, test and demonstrate |
-| Test data | Data used to test the tooling | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded | Open | Open |
+| Test data | Data used to test the tooling | Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | no | to test |
 | The approval or the decline | The Agent tooling engineer's decision on the built tooling's completeness | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the tooling |
 
 ## Outputs

@@ -61,7 +61,6 @@ operations:
       - "bss.not-ready.blocked-path-not-stated"
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.undecided.personal-data-to-legal-expert-service"
-      - "bss.undecided.reserved-matter-referral"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/compliant-path-design/hand-over-path-question"
     callers:
@@ -129,9 +128,14 @@ operations:
       - fact: "The record of alternatives given"
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
+      - fact: "That the matter is reserved, and to whom it goes"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); Legal makes no referral and keeps no gate (third open register, bss3-039). The receiving Compliance capability is not named."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
+      - "bss.undecided.reserved-matter-referral"
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.declined.path-choice-stays-with-team"
       - "bss.declined.compliant-path-carried-out-by-team"
@@ -191,6 +195,5 @@ events:
 open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The context-map row names Product roadmap & improvement; in method help the asker is Marketing or Business analytics (or a Management Team subdomain), reached on the team-level row of open register bss-064, which has no cross-domain contract yet, so no event is defined for it."
-  - "The emitted event compliant-alternatives-given has no consumer (second open register, confirmation 23): the consumer is a tool design in the Product Team's Product roadmap & improvement, under the existing cross-domain contract; it is the Product Team's to add."
-  - "No operation refers a reserved matter to the Management Team's Compliance; no capability covers that referral."
+  - "A reserved matter is referred by the team that asked, not escalated and not referred by Legal (Q-046; third open register, bss3-039): propose-compliant-alternatives says that the matter is reserved and to whom it goes. The Compliance capability that receives the referral is not named (mgmt-risk-compliance's); bss.undecided.reserved-matter-referral is narrowed to that point."
   - "Facts are marked not personal data for this journey; to be reviewed by Data Management & Security for journeys where a plan concerns a named customer or person."

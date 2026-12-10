@@ -206,12 +206,17 @@ operations:
         from: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
         required: always
+      - fact: "The closure of the declared emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "Open register 3, pt3-037: once the closure is received, nothing more is delivered as the emergency message (guarantee 8)."
     outputs:
       - fact: "The approved outside message, delivered"
         to: "external party: customers"
         personal_data: false
     preconditions: [4]
-    guarantees: [7]
+    guarantees: [7, 8]
     errors:
       - "mgmt.not-ready.emergency-not-declared"
       - "mgmt.not-ready.communication-not-approved"
@@ -276,9 +281,19 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
     counterpart: "mgmt:subdomain/brand-corporate-communications"
     operation: "pt:operation/incident-intake-and-reporting/issue-emergency-message"
+  # Open register 3, pt3-037 (ROUND-2-OUTCOME 2.1; ROUND-3-OUTCOME): Enterprise risk emits the closure from
+  # record-emergency-closure on the existing declared-emergencies contract; issue-emergency-message consumes it.
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-closed-for-product-team"
+    direction: consumes
+    fact: "The closure of the declared emergency"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/incident-intake-and-reporting/issue-emergency-message"
 
 open_questions:
   - "No operation receives status or affected customers from SRE: no context-map row carries them (contract open question 3)."
   - "Settled (The Board's answer C-24, 10 December 2026; open register 2, Q-141): this capability delivers the approved emergency message, consuming the one emitter mgmt:event/emergency-communications-coordination/emergency-message-approved; the duplicate operation in Support request handling was removed (contract open question 4)."
   - "No operation routes a customer's report of a suspected security incident straight to Security operations & incident response; the only recorded route is through SRE (contract open question 1)."
   - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "The closure event (pt3-037) travels on the declared-emergencies contract whose Product Team receiver is Consensus decisions & escalation; no context-map row runs from Enterprise risk to Customer support (contract open question 9). Until mgmt-risk-compliance adds the emits entry the tool check reports it consumed, not emitted."

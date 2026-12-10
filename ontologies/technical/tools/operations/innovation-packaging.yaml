@@ -199,11 +199,13 @@ operations:
     open_note: ""
 
   - id: "tech:operation/innovation-packaging/withdraw-package"
-    purpose: "Withdraw a packaged innovation outside the maintained reusable set, once the Innovation disseminator approves."
+    purpose: "Withdraw a packaged innovation outside the maintained reusable set, on the Innovation disseminator's proposal, once the Innovation generalizer approves."
     kind: command
     when_to_use: >-
-      Use it when a packaged innovation that is not in the maintained reusable set is to be withdrawn.
-      It takes effect only once a person holding the Innovation disseminator role has approved (open register, tech-046).
+      Use it when the Innovation disseminator proposes to withdraw a packaged innovation that is not in
+      the maintained reusable set. It takes effect only once a person holding the Innovation generalizer
+      role has approved, as a second check that the fault is real (open register, tech-046; The Board,
+      R-47, tech3-070, 10 December 2026).
     when_not_to_use: >-
       Never for a packaged innovation in the maintained reusable set (Component advisory and withdrawal).
       Never called by an AI agent without the approval; it changes no adopting team's product.
@@ -212,8 +214,8 @@ operations:
         from: "tech:subdomain/packaging-dissemination"
         personal_data: false
         required: always
-      - fact: "The approval"
-        from: "tech:role/innovation-disseminator"
+      - fact: "The approval of a withdrawal"
+        from: "tech:role/innovation-generalizer"
         personal_data: false
         required: always
     outputs:
@@ -234,7 +236,7 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/innovation-disseminator"
+      approver_role: "tech:role/innovation-generalizer"
       moment: before_effect
       what_is_approved: "That the packaged innovation is withdrawn."
     open: false

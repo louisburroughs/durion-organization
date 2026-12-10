@@ -6,7 +6,8 @@
 # Roles are candidates from the Product Team graph. No amounts, periods, margins or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason,
 # and on Finance 7: plans that shape spending stand on the accountable role's approval.
-# Not specified because undecided: what a capacity plan must contain and the periods it covers; where the tracked cost of capacity comes from;
+# Not specified because undecided: what a capacity plan must contain and the periods it covers;
+#          (where the tracked cost comes from is settled, third open register pt3-047: the providers' own figures, reconciled in Team budget & P&L; no scenario written yet);
 #          what happens to an earlier plan when a new one is approved; whether usage trends are a condition of a plan.
 Feature: Capacity and cost planning
   Forecasting production load, planning the infrastructure capacity to meet it

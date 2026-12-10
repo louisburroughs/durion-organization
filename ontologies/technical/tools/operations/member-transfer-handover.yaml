@@ -35,7 +35,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to (C-29), and the team the member joins. For a team formed or rebuilt by Product portfolio management the fact comes from mgmt:subdomain/product-portfolio-management; for the Business Support Team, a member exchange and a move to the Management Team the source is open; no context-map row carries it (contract open questions 2 and 5)."
+        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to (C-29), and the team the member joins. For a team formed or rebuilt by Product portfolio management the fact comes from mgmt:subdomain/product-portfolio-management; for a member exchange it comes from pt:capability/member-exchange (tech3-037); for the Business Support Team and a move to the Management Team (where such a move is agreed) the source is open; no context-map row carries it (contract open questions 2 and 5)."
       - fact: "Summary of assessed skills and remaining development needs"
         from: "tech:role/capability-assessor"
         personal_data: true
@@ -77,7 +77,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to, and the team the member joins (C-29). For the Business Support Team, a member exchange and a move to the Management Team the source is open (contract open questions 2 and 5)."
+        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to, and the team the member joins (C-29). For a member exchange the fact comes from pt:capability/member-exchange (tech3-037). For the Business Support Team and a move to the Management Team (where such a move is agreed) the source is open (contract open questions 2 and 5)."
       - fact: "Summary of assessed skills and remaining development needs"
         from: "tech:role/capability-assessor"
         personal_data: true
@@ -105,6 +105,9 @@ operations:
       - fact: "The hand-over to the receiving team"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
+      - fact: "The hand-over to the receiving team"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
       - fact: "That the hand-over has been made"
         to: "tech:subdomain/membership-hiring"
         personal_data: true
@@ -127,7 +130,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the hand-over to any receiving team (contract open question 2); the member's say on the content (3) and a withdrawn selection (6) are open. Decided (C-29): the hand-over runs for every agreed move the member consents to, to the team the member joins; for a move to the Management Team no receiving subdomain is named, so no output is written for it (contract open question 5). The notice to the Management Team is decided: none from here (Talent Development 5)."
+    open_note: "No context-map row carries the hand-over to any receiving team (contract open question 2); what follows when the member does not agree with the content or has declined the move (3; code narrowed, tech3-044) and a withdrawn selection (6) are open. Decided (C-29): the hand-over runs for every agreed move the member consents to, to the team the member joins; for a move to the Management Team, only where such a move is agreed, the receiver is mgmt:subdomain/membership-hiring (tech3-037); whether such a move may happen is for The Board (A9), and the output is removed if The Board says no. The notice to the Management Team is decided: none from here (Talent Development 5)."
 
   - id: "tech:operation/member-transfer-handover/read-hand-over"
     purpose: "Read what was handed over about a selected member, or that the hand-over has been made."
@@ -180,5 +183,5 @@ open_questions:
   - "No operation records the member's own part or agreement: no role in the graph stands for a member, and whether a member may object or decline is open (contract open question 3). It is named as an input fact of the hand-over."
   - "No operation gives Identity & access management a signal for the change of access (bss:journey/person-access-lifecycle, stage 3, gap)."
   - "The Talent pathway steward's coordination with the selecting team is an input fact only; whether the steward rather than the Mentor makes the hand-over is open (contract open question 8)."
-  - "Moves that are not a selection by a running Product Team or the Business Support Team (a member exchange, a team rebuilt by Product portfolio management, a move to the Management Team) are decided (C-29, 10 December 2026): tech.undecided.hand-over-outside-receiving-teams is no longer raised. For a move to the Management Team no receiving subdomain is named, so the operations have no output to it (contract open question 5)."
+  - "Moves that are not a selection by a running Product Team or the Business Support Team (a member exchange, a team rebuilt by Product portfolio management, a move to the Management Team) are decided (C-29, 10 December 2026): tech.undecided.hand-over-outside-receiving-teams is no longer raised. Third open register (10 December 2026): in an exchange the fact comes from pt:capability/member-exchange and the receiver is the joining team's Membership & hiring; for a move to the Management Team, where such a move is agreed, the receiver is mgmt:subdomain/membership-hiring (tech3-037). The receiving Management role is not named (R), and whether such a move may happen is for The Board (A9)."
   - "No review of the personal-data flags by Data Management & Security has been done."

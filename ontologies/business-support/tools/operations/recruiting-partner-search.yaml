@@ -86,15 +86,23 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "Check results for a partner who will handle personal data"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "For a partner who will handle personal data. The vendor check result arrives as `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, bss3-024); the privacy impact check result comes from Privacy & data protection, with no event yet. Only passed, not passed or not yet done is used, never the assessment's detail (bss3-025)."
     outputs:
       - fact: "Fitting recruiting partners, with the sourcing advice"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Check results for each fitting partner who will handle personal data, as passed, not passed or not yet done, with no assessment detail, in the same hand-back"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 7]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
       - "bss.undecided.delegated-limit-values"
@@ -167,9 +175,12 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: conditional
-        note: "Known before the team chooses a partner who will handle personal data (guarantee 7; Data Management & Security 12). The vendor security check is held in Security policy & risk (`bss:capability/vendor-security-requirements`; open register bss-041; second confirmation cycle, C-27), which signs off its result; no contract or event carries the results to this operation yet."
+        note: "Known before the team chooses a partner who will handle personal data (guarantee 7; Data Management & Security 12). The vendor security check is held in Security policy & risk (`bss:capability/vendor-security-requirements`; open register bss-041; second confirmation cycle, C-27), which signs off its result; it is consumed by approve-partner-recommendation and shown here as passed, not passed or not yet done, with no assessment detail (third open register, bss3-024 and bss3-025)."
     outputs:
       - fact: "Fitting recruiting partners, with the sourcing advice"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Check results for each fitting partner who will handle personal data, as passed, not passed or not yet done, with no assessment detail, in the same hand-back"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
@@ -189,11 +200,21 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    direction: consumes
+    fact: "Check results for a partner who will handle personal data"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/vendor-security-requirements"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
+
 open_questions:
-  - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the recommendation out (contract open question 1)."
+  - "The row \"Recruiting partner sourcing to Membership & hiring\" is to be drawn on both maps (third open register, bss3-025); until it is drawn and a cross-domain contract is written, no event is defined for the request in or the recommendation and check results out (contract open question 1)."
+  - "The vendor check result is read from `vendor-assessment-result-approved`, which the third open register (bss3-024) adds read-only to the vendor security requirements contract; that contract is cited here because no People Enablement to Security policy & risk contract exists. The event warns 'consumed, not emitted' until `approve-vendor-assessment-result` emits it."
   - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
   - "hand-over-partner-requirements has no error code: the contract names no failure for it."
-  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12); no context-map row, contract or event carries the check results to Recruiting partner sourcing or the team, and no error code covers a choice asked for before them."
+  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12) and their results go to the team in the same hand-back as the fitting partners (bss3-025). Still open: no event carries the privacy impact check result, and no error code covers a choice asked for before the results are known."
   - "The outside-buying limit has no value, so a partner's fee cannot be tested against it (bss.undecided.delegated-limit-values)."
   - "Whether a partner must hold a licence or registration to place candidates is open; US states and Canadian provinces not listed (contract open question 4)."

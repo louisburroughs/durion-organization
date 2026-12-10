@@ -58,7 +58,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: not_applicable
     open: true
-    open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). Still open: working hours, which roles hold the rotation and how fast (contract open question 1)."
+    open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). The rotation is held by the Security incident responder, in turn, with the Access administrator contributing (The Board, 10 December 2026, R-08). Still open: working hours and how fast (contract open question 1)."
 
   - id: "bss:operation/out-of-hours-security-response/notify-out-of-hours-responder"
     purpose: "Bring in the reachable Security incident responder for an alert or report outside working hours."
@@ -148,6 +148,6 @@ events:
     operation: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
 
 open_questions:
-  - "Working hours, which roles hold the on-call rotation, how and how fast are not recorded (contract open question 1); no operation assigns the rotation. An unanswered alert escalates to the Management Team's emergency route (Data Management & Security 5)."
+  - "Working hours, how and how fast are not recorded (contract open question 1); the rotation is held by the Security incident responder, in turn, with the Access administrator contributing (R-08, 10 December 2026); no operation assigns the rotation. An unanswered alert escalates to the Management Team's emergency route (Data Management & Security 5)."
   - "No row links Security operations & incident response with Workplace technology & support, so no event to it is defined (contract open question 3)."
   - "Reports from people and vendors have no agreed route into this capability; customer reports out of hours are decided to come straight here, but no row carries them yet; only the Product Team's SRE row is carried."

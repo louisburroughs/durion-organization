@@ -72,10 +72,10 @@ Settled by the sources:
 - Sharing is asked to assign intellectual property: it does not. Assigning IP is reserved outside the Product Team (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, point 4).
 - The innovation is still in the team's own terms: it is handed over as it is. Generalizing happens at the Technical Team's boundary (Technical context map, design rule 3, "Generalize at the boundary").
 - No trial of the innovation has been run: it is shared all the same; a trial is optional (Experimentation & Innovation 14).
+- The innovation has not been recorded as Durion IP: it is shared inside Durion all the same, and the recording runs alongside. Recording must come before any disclosure outside Durion (open source, a partner, a customer or a publication), which this capability never makes (third open register P-65, pt3-069, 10 December 2026; draft; needs evidence).
 
 Not settled; each is an open question:
 
-- The innovation has not been recorded as Durion IP.
 - The write-up would hold customer information or name a person.
 - The Technical Team does not take the innovation in (it reports the outcome back, Product Evolution 5, but whether it may decline at intake is not recorded).
 - The innovation also points beyond the product's scope and is being referred as a new product idea.
@@ -106,7 +106,7 @@ Not settled; each is an open question:
 
 1. Where in the Technical Team the innovation arrives. Both context maps and the Technical Team's intake capability name Technology research & experiments; the Product Team graph's edge from this capability names Generalization & validation ("destination of innovations to generalize"). The contract follows the context maps; the difference is reported, not resolved.
 2. *Settled (Experimentation & Innovation 14):* a local trial is optional and the write-up carries its result when there is one. Earlier text: whether a local trial must come before sharing (`pt:capability/local-innovation-trials`: "before sharing or proposing it"; the Technical journey's trigger says "discovered and trialled locally"). No rule makes it a condition.
-3. Whether, and when, an innovation must be recorded as Durion IP before it is shared (`pt:journey/local-innovation-sharing`, stage 4, gap: "When a local innovation needs to be recorded as Durion IP is not decided").
+3. *Settled (third open register P-65, pt3-069, 10 December 2026):* recording as Durion IP is not a prior step for sharing inside Durion; it must come before any outside disclosure. The stage 4 gap of `pt:journey/local-innovation-sharing` ("When a local innovation needs to be recorded as Durion IP is not decided") can be removed (graph change for the steward). The evidence (US federal patent and trade-secret law; Canadian law) is not in the RAG.
 4. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it describes the innovation and names no person and no customer; not reviewed by Data Management & Security.
 5. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices to pass an innovation on; the team's consensus is not needed for sharing.
 6. Whether the Technical Team may decline to take an innovation in. *Partly settled (Product Evolution 5):* the team learns the outcome and gets the credit through the Technical Team's generalization and validation journey; *Settled (open register, pt-075, tech-079):* the capability that reports it is `tech:capability/product-team-innovation-intake`, at stage 5 of that journey; *Settled (open register 2, tech2-044):* the same intake sends the experiment's findings and the meaning query, and the origin team's answer is advice that does not bind it. Which operation here gives that answer, and who answers for the team, are open (contract open question 9).

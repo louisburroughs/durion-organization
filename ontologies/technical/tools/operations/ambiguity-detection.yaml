@@ -41,7 +41,7 @@ operations:
         from: "tech:role/ontology-methodologist"
         personal_data: false
         required: always
-        note: "Written first by Ambiguity criteria writing, a candidate capability of the Ontology methodologist (AI & Agent Engineering 10; open-register tech-040); none are written yet (contract open question 1, policy content tech-093)."
+        note: "Written first by Ambiguity criteria writing, a candidate capability of the Ontology methodologist (AI & Agent Engineering 10; open-register tech-040); none are written yet; the six kinds they cover are set by P-84 (third open register, tech3-067; contract open question 1)."
       - fact: "The need for a new or revised method"
         from: "open"
         personal_data: false
@@ -102,7 +102,7 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [2]
-    guarantees: [5, 6, 7]
+    guarantees: [5, 6, 7, 8]
     errors:
       - "tech.not-found.ambiguity-detection-method-not-found"
       - "tech.not-ready.method-version-not-trialled-and-tested"
@@ -119,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version may be made available to Product Teams."
     open: true
-    open_note: "Contract open questions 2, 4 and 6: how the missed-ambiguity test is run is not defined, whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row. Settled: approval waits on a trial and a missed-ambiguity test (AI & Agent Engineering 10)."
+    open_note: "Contract open questions 2, 4 and 6: which three kinds of ambiguity must be found in every seeded case of the missed-ambiguity test is not named (P-84 sets seeded passages, the six kinds and the 80% mark), whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row. Settled: approval waits on a trial and a missed-ambiguity test (AI & Agent Engineering 10)."
 
   - id: "tech:operation/ambiguity-detection/decline-ambiguity-detection-method"
     purpose: "Decline a drafted version that lets an agent resolve an ambiguity, pick a winner or fill a gap, so that it does not stand."
@@ -207,7 +207,7 @@ events:
     operation: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
 
 open_questions:
-  - "No operation runs the trial or the missed-ambiguity test: the approval reads their results (AI & Agent Engineering 10); how the test is run is open (contract open question 2)."
+  - "No operation runs the trial or the missed-ambiguity test: the approval reads their results (AI & Agent Engineering 10); the test runs on seeded passages with the pass mark of P-84 (third open register); which three kinds must always be found is open (contract open question 2)."
   - "No operation re-checks open questions raised under an earlier version when the method is revised (contract open question 5)."
   - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
   - "No review of the personal-data flags by Data Management & Security has been done."

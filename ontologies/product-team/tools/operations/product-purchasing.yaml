@@ -62,7 +62,7 @@ operations:
       - "pt.not-ready.purchase-need-not-stated"
       - "pt.not-ready.budget-headroom-not-confirmed"
       - "mgmt.undecided.outside-buying-limit-not-defined"
-      - "bss.undecided.purchase-above-outside-buying-limit"
+      - "pt.not-ready.above-limit-item-not-decided"
       - "pt.declined.purchase-not-within-budget"
     permission: "pt:permission/product-purchasing/check-purchase-fit"
     callers:

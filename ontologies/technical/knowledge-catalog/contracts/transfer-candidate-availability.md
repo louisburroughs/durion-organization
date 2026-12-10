@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, Availability)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-014, tech3-030, tech3-038, P-80, R-54)
+  - tech:catalog/contract/advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding
 ---
 
 # Transfer candidate availability: capability contract
@@ -36,7 +38,7 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | Readiness evidence for the selecting team | What the readiness review rests on, as far as it is to be shown. Open: what a profile holds (entry, open question 3) | Capability assessor ("Readiness evidence for the selecting team", graph) | yes; held in Advancement & transfer pathways | always |
 | The member's confirmation | That the member concerned has confirmed the profile (graph mode reason). Open: whether the member may decline to be put forward (entry, open question 4) | The member concerned; no role in the graph stands for a member | yes; held in Advancement & transfer pathways | always |
 | A receiving team's need | That a Product Team or the Business Support Team asks which members are available for a need it has. An input fact, not a request to approve | Membership & hiring (Product Team), Membership coordinator (`pt:role/membership-coordinator`); for Business Support: open, its context map has no row (open question 3) | no | when a team asks |
-| That first members are being formed, or a team is being rebuilt | That Product portfolio management is forming a new Product Team's first members (`mgmt:journey/new-venture-to-running-team`, stage 5) or rebuilding a team that has lost most of its people (C-29, 10 December 2026). An input fact, not a request to approve | Product portfolio management (Management Team), on the row from Transfer candidate availability to Product portfolio management (C-29; to be drawn). Which role asks is a role question (open question 1) | no | when Product portfolio management forms or rebuilds a team |
+| That first members are being formed, or a team is being rebuilt | That Product portfolio management is forming a new Product Team's first members (`mgmt:journey/new-venture-to-running-team`, stage 5) or rebuilding a team that has lost most of its people (C-29, 10 December 2026). An input fact, not a request to approve | Product portfolio management (Management Team), on the row from Advancement & transfer pathways to Product portfolio management (C-29; drawn). The Chief technology officer (`mgmt:role/chief-technology-officer`) is accountable for asking and reading, with the Portfolio steward (`mgmt:role/portfolio-steward`) contributing (R-54, The Board, 10 December 2026) | no | when Product portfolio management forms or rebuilds a team |
 | That a listing has ended | That the readiness finding has lapsed (Talent Development 3), or that the member was selected, withdrew or left. Open for all but the lapse (entry, open question 5) | Readiness review, same subdomain, for the lapse; otherwise open | yes | open |
 
 ## Outputs
@@ -45,7 +47,7 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | --- | --- | --- | --- |
 | Members available for selection | Which ready members are available, each with the profile the member and the Talent pathway steward confirmed | Membership & hiring (Product Team), by the context-map row "members available for selection"; the Business Support Team, by the Technical context map's row (open question 3) | yes; held in Advancement & transfer pathways, and by a receiving team once shown |
 | That none is ready | That no member available for selection matches the need asked about | The team that asked | no |
-| Members available, for forming or rebuilding a team | The same counts-and-consent view a selecting team is given: only ready members whose profile the member confirmed, or that none is ready (C-29) | Product portfolio management (Management Team), on the row from Transfer candidate availability to Product portfolio management (C-29; to be drawn) | yes; held in Advancement & transfer pathways, and by Product portfolio management once shown |
+| Members available, for forming or rebuilding a team | The same counts-and-consent view a selecting team is given: only ready members whose profile the member confirmed, or that none is ready (C-29) | Product portfolio management (Management Team): the Chief technology officer, with the Portfolio steward (R-54), on the row from Advancement & transfer pathways to Product portfolio management (C-29), by the cross-domain contract `advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding` (draft, tech3-014) | yes; held in Advancement & transfer pathways, and by Product portfolio management once shown |
 | Ready members still available | Which members remain available and unselected | Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`), same subdomain | yes |
 
 ## Preconditions

@@ -44,6 +44,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | The question put to the outside service | The plan, what blocks it, and what is asked | External party: third-party legal expert service | no in this journey |
 | The compliant alternatives | One or more ways the team could do what it wants that the outside service judges compliant, each naming the constraints it meets and their jurisdictions, and any open point | The team subdomain that asked, also when the question was referred from method help (Marketing & Analytics Enablement 15), named in the message on the one team-level row to Product Teams and the Management Team (open register bss-064) | no |
 | The record of alternatives given | The alternatives, the service's advice behind them, and to whom they went | Held in Regulatory & compliance advisory (*Proposed* shape) | no |
+| That the matter is reserved, and to whom it goes | Where a constraint can be settled only by the Management Team's Compliance: that the matter is reserved, and that it goes to Compliance | The team subdomain that asked (third open register, bss3-039) | no |
 
 ## Preconditions
 
@@ -60,6 +61,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 6. The alternatives given can be read afterwards by the team that asked and the Regulatory advisor (Outputs; *Proposed* shape, no scenario covers it).
 7. A legal question the method steward refers from method help is taken up here, and the alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15; scenario "A question referred from method help is answered to the team that asked").
 8. Where no compliant alternative is found, the team is told so, with Legal's advice on record, and decides its path itself; nothing is approved or refused here, and the legal obligations still bind (Marketing & Analytics Enablement 15; scenario "With no compliant path found, the team decides with Legal's advice on record").
+9. Where a constraint can be settled only by the Management Team's Compliance, the team is told that the matter is reserved and that it goes to Compliance. The team refers it itself: a reserved matter is referred, not escalated (Q-046). Legal makes no referral and keeps no gate (third open register, bss3-039; no scenario yet).
 
 ## Error behaviour
 

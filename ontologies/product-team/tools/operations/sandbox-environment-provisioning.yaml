@@ -88,12 +88,20 @@ operations:
         personal_data: false
         required: conditional
         note: "Only when data other than synthetic or masked data is to be used (Product Development 15; needs agreement from bss-data-management-security)."
+      - fact: "An item for a validation run the team has chosen to host"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: conditional
+        note: "Only when the team chooses to host a Technical Team validation run; no gate on either side (guarantee 7; third open register pt3-034 option B and tech3-034). The two-way row is for the cartographer to draw."
     outputs:
       - fact: "The provided sandbox"
         to: "pt:subdomain/product-engineering"
         personal_data: false
+      - fact: "The outcome of a hosted validation run"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 7]
     errors:
       - "pt.not-ready.sandbox-template-not-defined"
       - "pt.declined.sandbox-request-outside-limits"
@@ -110,7 +118,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: use from outside the team."
+    open_note: "Contract open question 4: use from outside the team, other than a Technical Team validation run the team chooses to host (settled, guarantee 7; third open register pt3-034)."
 
   - id: "pt:operation/sandbox-environment-provisioning/dispose-sandbox"
     purpose: "Remove a sandbox that is no longer needed."

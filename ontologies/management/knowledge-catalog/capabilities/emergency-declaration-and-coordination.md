@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-23, mgmt3-067; R-15, mgmt3-092; pt3-037)
 ---
 
 # Emergency declaration and coordination
@@ -47,7 +48,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "risk picture and insurer notification during the emergency".
 - Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2).
-- Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. Which candidate role in Enterprise risk declares and closes is a role question (domain map, open question 7). *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, the CEO and the CTO each decide the part in their own domain and decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision; if they cannot agree in the time the emergency allows, the shared part goes to the board, which is the tie-breaker for the founder-level pair (the C-suite may have tie-breakers; teams may not). Governance tells the board at once through `mgmt:capability/board-reporting`. If one executive is unavailable the other acts, as recorded.
+- Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. *Decided 10 December 2026 (third open register, R-15, mgmt3-092):* the Continuity and emergency coordinator declares and closes an emergency; the Enterprise risk officer contributes; binding decisions stay with the CEO and the CTO. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, the CEO and the CTO each decide the part in their own domain and decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision; if they cannot agree in the time the emergency allows, the shared part goes to the board, which is the tie-breaker for the founder-level pair (the C-suite may have tie-breakers; teams may not). Governance tells the board at once through `mgmt:capability/board-reporting`. If one executive is unavailable the other acts, as recorded.
 
 ## How it is done
 
@@ -76,6 +77,8 @@ Settled by a recorded decision:
 - A referral does not wait for the referring team's consensus: any member holding the incident role may refer. Security operations & incident response may also refer a security case. Nobody waits for the Privacy officer's notification assessment. The first referral opens the case and a later referral of the same situation joins it. The Technical Team refers only incidents in its own tooling (steward survey Risk & Compliance 2).
 - An out-of-hours security alert or report that no role on Business Support's on-call rotation answers comes to the Management Team's emergency route as a referral, over the row "Emergency referrals to the Management Team"; how long Business Support waits before it escalates is decided there (steward survey, Business Support, Data Management & Security 5).
 - A possibly insured loss is taken in by Insurance programme management from any incident or team, not only from a declared emergency (steward survey Risk & Compliance 3).
+- A binding decision lapses when the emergency closes. Only two things outlast it: (1) an irreversible outside commitment made under it (a contract signed, a payment made, a notice sent), and (2) the emergency's records. Any other measure taken during the emergency is adopted afterwards, if at all, by the normal route (third open register, P-23, mgmt3-067; policy content The Board set, draft).
+- When an emergency a Product Team referred is closed, the team is told so by an event on the declared-emergencies contract, so that its Incident coordinator knows the binding decisions no longer prevail (third open register, pt3-037).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -84,7 +87,7 @@ Following from the capability's candidate mode (not a decision):
 Not settled; each is an open question:
 
 - The criteria for declaring (parked as policy content in the steward survey).
-- What the binding decisions may cover, beyond their duration and the Technical Team's production limit.
+- What a binding decision may cover during the emergency within what a team decides for itself (beyond the Technical Team's production limit). What outlasts closure is decided (P-23, above).
 - Who reviews the binding decisions afterwards (a role question; where the review sits is decided, second open register mgmt2-042).
 
 ## Rules it depends on
@@ -110,10 +113,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does if they cannot agree in time. Still open: which role in Enterprise risk declares (domain map, open question 7).
+1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does if they cannot agree in time. *Decided 10 December 2026 (third open register, R-15):* the Continuity and emergency coordinator declares and closes; the Enterprise risk officer contributes.
 2. The criteria for "crosses teams or cannot wait for consensus" (parked as policy content in the steward survey).
 3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. *Decided 10 December 2026 (second open register, mgmt2-042):* the review sits in Enterprise risk, in this capability (operation `record-binding-decision-review`, after `record-emergency-closure`, at stage 7), and its result goes to Governance over row 42 for the board. Still open: who reviews (a role question), and what a closure must record.
-4. What the binding decisions may cover beyond their duration and the Technical Team's production limit, and how they sit with a team's autonomy over its own product.
+4. *Decided in part 10 December 2026 (third open register, P-23, mgmt3-067):* a binding decision lapses at closure; only irreversible outside commitments made under it and the emergency's records outlast it, and other measures are adopted afterwards by the normal route. Still open: what a binding decision may cover during the emergency within what a team decides for itself (the code `mgmt.undecided.emergency-binding-decision-scope` is narrowed to this).
 5. What a notice of a loss from a declared emergency must hold for Insurance programme management. Every possibly insured loss, from any incident or team, is taken in by Insurance programme management (steward survey Risk & Compliance 3).
 6. *Settled in principle (steward survey Risk & Compliance 2):* the owning team refers through its Consensus decisions & escalation subdomain; for a Management domain that is the Management Team's own Consensus decisions & escalation, but no context-map row carries it yet.
 7. What the AI-assisted secondary mode may do (summaries, a log of decisions) and with which limits.

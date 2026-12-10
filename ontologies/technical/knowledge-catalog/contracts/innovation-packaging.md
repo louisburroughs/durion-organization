@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-123)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-47, tech3-070)
 ---
 
 # Innovation packaging: capability contract
@@ -40,6 +41,7 @@ Promises Adoption documentation, Reusable frameworks & components and, through t
 | The validated innovation | The item, in this journey the agent tooling, with its approved validation result showing it works beyond its origin | Generalization & validation (row "validated innovations"; Cross-context validation, guarantee 1); Innovation generalizer | no | always |
 | A shared model for reuse | A registered shared semantic model to package | Shared semantic model registry (row "shared models for reuse") | no | when the item is a registered shared model; not in this journey |
 | The approval | Approved or declined, as fit to release | Innovation disseminator (`tech:role/innovation-disseminator`) | no | before anything is released |
+| The approval of a withdrawal | Approved or declined: the withdrawal of a packaged innovation outside the maintained reusable set, which the Innovation disseminator has proposed | Innovation generalizer (`tech:role/innovation-generalizer`), a second check that the fault is real (The Board, R-47, 10 December 2026) | no | before a withdrawal takes effect |
 
 ## Outputs
 
@@ -65,7 +67,7 @@ Promises Adoption documentation, Reusable frameworks & components and, through t
 6. Packaging drafts no standard proposal and sends nothing straight to Technical standards; a packaged innovation goes towards a standard proposal only through the pattern catalog in Reference architectures & patterns, once proven in use ("A packaged innovation goes towards a standard only through the pattern catalog"; steward survey decision, Experimentation & Innovation 7).
 7. Agent tooling built from a domain agent method or from another team's process follows the full innovation path: besides packaging, it goes through reuse readiness, the licence check, component intake and adoption documentation, and teams are helped to adopt it in Component adoption support, not in Adoption support ("Agent tooling follows the full innovation path"; steward survey decision, AI & Agent Engineering 11).
 8. Pipeline tooling is not packaged here: CI/CD practices & pipeline tooling releases it directly to the Product Teams (steward survey decision, Delivery Practices & Tooling 4). No scenario states it.
-9. A packaged innovation outside the maintained reusable set is corrected or withdrawn here only once the Innovation disseminator has approved the correction or withdrawal, before it takes effect ("A packaged innovation outside the maintained reusable set is corrected only on approval"; "...withdrawn only on approval"; open register, tech-046).
+9. A packaged innovation outside the maintained reusable set is corrected here only once the Innovation disseminator has approved the correction, before it takes effect ("A packaged innovation outside the maintained reusable set is corrected only on approval"; open register, tech-046). It is withdrawn here only on the Innovation disseminator's proposal and once the Innovation generalizer has approved the withdrawal, before it takes effect; the role that proposes does not approve ("...withdrawn only on approval"; open register, tech-046; The Board, R-47, tech3-070, 10 December 2026).
 10. A packaged innovation inside the maintained reusable set is not corrected or withdrawn here; that is `tech:capability/component-advisory-and-withdrawal` ("A packaged innovation in the maintained set is not corrected here"; same decision).
 11. A packaged innovation entering the maintained set has a record in `tech:capability/licence-clearance-record-keeping`, like any other component; the obligation does not depend on advice (open register, tech-045, Option A). Kept by that capability, not here.
 
@@ -85,7 +87,7 @@ Not promised, because nothing recorded supports it: what a package holds (entry,
 | Packaging is asked to record the item, or its adoption, in the register | `tech.declined.packaging-is-not-registering` | Nothing is recorded here (guarantee 4) | Has the recommendation entered by Recommendation and adoption register |
 | Packaging is asked to draft a standard proposal, or to send a packaged innovation straight to Technical standards | `tech.declined.packaging-drafts-no-standard-proposal` | Nothing is drafted or sent (guarantee 6) | Offers the item to Pattern catalog curation once it is proven in use; a team's request for a standard goes to the one intake in Technical standards, held in `tech:capability/standards-proposal-drafting` (Q-123), which does not take a packaged innovation as a request |
 | A correction or withdrawal is asked for a packaged innovation that is in the maintained reusable set | `tech.declined.packaged-innovation-in-maintained-set` (new) | Nothing is corrected or withdrawn here (guarantee 10) | Goes through Component advisory and withdrawal |
-| The Innovation disseminator declines a correction or withdrawal of a packaged innovation | `tech.declined.package-change-not-accepted` (new) | The packaged innovation stays as it is (guarantee 9) | Changes the proposal and puts it again |
+| The Innovation disseminator declines a correction, or the Innovation generalizer declines a proposed withdrawal, of a packaged innovation | `tech.declined.package-change-not-accepted` (new) | The packaged innovation stays as it is (guarantee 9) | Changes the proposal and puts it again |
 | It is needed what a package holds, to assemble or approve one | `tech.undecided.package-contents-not-defined` | No package is judged against an invented criterion | Stops and raises the open question (entry, open question 1) |
 | It is needed whether a readiness judgement must come before packaging | `tech.undecided.reuse-readiness-before-packaging` | Nothing is refused or packaged on that ground on an assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed whether the packaged tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nothing is handed over as a recommendation on an assumption | Stops and raises the open question (entry, open question 4) |

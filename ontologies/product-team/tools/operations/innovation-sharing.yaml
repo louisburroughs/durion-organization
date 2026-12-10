@@ -62,7 +62,6 @@ operations:
     guarantees: [2, 3, 5, 6]
     errors:
       - "pt.not-found.innovation-not-found"
-      - "pt.undecided.innovation-sharing-prior-steps"
       - "pt.undecided.innovation-write-up-content-undefined"
     permission: "pt:permission/innovation-sharing/propose-innovation-write-up"
     callers:
@@ -76,7 +75,7 @@ operations:
       moment: before_effect
       what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
     open: true
-    open_note: "Contract open questions 2 and 3: whether the recording of IP comes first and what a write-up must contain. What the harvest covers and when it comes are settled (Product Evolution 10); a trial is optional (Experimentation & Innovation 14)."
+    open_note: "Contract open question 3: what a write-up must contain. IP recording runs alongside sharing inside Durion and comes before any outside disclosure (P-65, contract guarantee 13). What the harvest covers and when it comes are settled (Product Evolution 10); a trial is optional (Experimentation & Innovation 14)."
 
   - id: "pt:operation/innovation-sharing/approve-innovation-write-up"
     purpose: "Decide to hand the drafted write-up over, so that the innovation is with the Technical Team; or decline it."
@@ -87,6 +86,7 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent.
       It hands the innovation over only: it assigns no intellectual property and asks the Technical Team to approve nothing.
+      It does not wait for the innovation to be recorded as Durion IP (that runs alongside), and it discloses nothing outside Durion (P-65).
     inputs:
       - fact: "The drafted write-up"
         from: "pt:subdomain/local-innovation"
@@ -112,7 +112,7 @@ operations:
         to: "pt:subdomain/product-succession-continuity"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 13]
     errors:
       - "pt.not-found.innovation-write-up-not-found"
       - "pt.declined.innovation-sharing-not-accepted"

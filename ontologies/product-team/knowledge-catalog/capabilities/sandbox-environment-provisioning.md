@@ -56,11 +56,12 @@ Settled by the domain map or a recorded decision:
 - **The team's own.** The team's sandboxes are not the Technical Team's tools-development sandboxes (policy, point 1; Technical domain map, Decisions from review, "Lab environments").
 - **Within the template and limits.** A sandbox is created only from the template, within the limits (graph mode reason). What the limits are is open.
 - **Synthetic or masked data only.** A sandbox receives synthetic or masked data only, and never usability session material; anything else needs an exception in Security policy & risk (decided 7 December 2026, Product Development 15; needs agreement from `bss-data-management-security`).
+- **A Technical Team validation run, at the team's choice.** A validation run from Generalization & validation may use one of the team's sandboxes when the team chooses to host it: the item in, the outcome back, with no gate on either side. The sandbox stays the team's and the rules above still apply (third open register, pt3-034 option B and tech3-034, 10 December 2026; contract guarantee 7).
 
 Not settled; each is an open question:
 
 - Retiring sandboxes nobody asks to remove, and their cost (journey-map gap, stage 4).
-- Whether anyone outside the team (for example a Technical Team validation) may use a team's sandbox.
+- Whether anyone else outside the team, beyond a hosted Technical Team validation run, may use a team's sandbox.
 
 ## Rules it depends on
 
@@ -91,6 +92,6 @@ The specification and contract are written for `pt:journey/feature-delivery`, dr
 1. **Data in a sandbox.** Settled on 7 December 2026 (Product Development 15): synthetic or masked data only, otherwise an exception in Security policy & risk. What counts as masked, and the row carrying an exception to SRE, are not recorded.
 2. **Retirement and cost.** No capability covers retiring sandboxes nobody asks to remove, or their cost (journey-map gap, stage 4); whether it sits here or with Team budget & P&L is open.
 3. **The template and limits.** What they hold, and how a change to them is agreed. The Delivery engineer's templates are "shared with production".
-4. **Use from outside the team.** Whether a Technical Team validation may use a willing team's sandbox (open in the Technical Team's policy).
+4. **Use from outside the team.** Settled for a Technical Team validation run: it may use a willing team's sandbox at the team's own choice (third open register, pt3-034 option B, 10 December 2026). Still open for anyone else; `pt.undecided.sandbox-use-outside-the-team` is narrowed to that.
 5. **Providers.** Sandboxes may run with a cloud or technology provider; the external-party row for those providers lands in DevOps, not SRE.
 6. **Keeping a sandbox apart from production.** No capability in the Product Team covers it; the Technical Team's Non-production isolation covers only its own sandboxes.

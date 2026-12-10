@@ -7,13 +7,14 @@
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 5, 7, 8, 12, 13),
 #          guidelines rules 2, 5, 6 and 10 (Established) and 11 (Proposed); guide 8, steps 3 and 16,
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
 # decisions: Product Ontology 17; Q-126, second confirmation cycle, 10 December 2026 (Product Ontology 17's terms
-#            cover decision records and business-rule documents too)
+#            cover decision records and business-rule documents too); P-69 A, third open register, 10 December 2026
+#            (policy content, draft; evidence still needed)
 # "Ontology draft" and "method revision" are proposed names.
-# Not covered, because undecided: how personal data in
-# the artifacts is kept out of drafts; where a recovered rule's decision is drafted. See Open questions in
+# Not covered, because undecided: where a recovered rule's decision is drafted. See Open questions in
 # capabilities/reverse-engineer-existing-product.md.
 Feature: Reverse engineer existing product
 
@@ -66,3 +67,15 @@ Feature: Reverse engineer existing product
     Then each draft is labelled as a proposal for the team to review
     And the documents are recorded as evidence
     And every conflict between a document and the code is listed as a gap for the steward
+
+  Scenario: Drafts carry structure and wording, never values from the artifacts
+    Given a Product Team runs the approved tooling on its product's artifacts inside the team's own environment
+    And one artifact holds what looks like personal data
+    When the tooling produces the drafts
+    Then the drafts hold structure and wording only, and no value from the artifact is copied into them
+    And the suspected personal data is listed to the team as "found, not copied"
+
+  Scenario: The tooling reads no artifact outside the Product Team's environment
+    Given a Product Team's artifacts are to be read
+    When the tooling is asked to read them outside the team's own environment, or to copy a value from them into a draft
+    Then nothing is read or copied

@@ -36,7 +36,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the requesting team, with its reasons. An input fact, not a request to approve. Which context-map row a request from another team travels on is not answered (Q-123; for the cartographer with the requesting teams)."
+        note: "From the requesting team, with its reasons. An input fact, not a request to approve. From another team it travels on the existing standards rows with the Product Team (Product engineering), Business Support (security policies row) and the Management Team (Standards), widened to two-way (third open register, tech3-032); a request channel, never an approval gate."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -64,15 +64,17 @@ operations:
       approver_role: "tech:role/standards-proposer"
       moment: before_effect
       what_is_approved: "That the request is recorded as the start of a draft. It approves no standard, revision or retirement."
-    open: true
-    open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. Which context-map row carries a request from another team is not answered (contract open question 2)."
+    open: false
+    open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. The rows are settled (tech3-032), it is the stage 1 intake of technical-standard-proposal and standard-retirement (tech3-026), and its mode stays AI-led, human-approved (tech3-048); third open register, 10 December 2026."
 
   - id: "tech:operation/standards-proposal-drafting/propose-standard-draft"
     purpose: "Draft, with AI, a technical standard, a revision to an approved one or the retirement of one, and put it to the Standards proposer."
     kind: command
     when_to_use: >-
       Use it when a proven pattern or recorded decisions are a candidate for a standard, or when an
-      approved standard is to be revised or retired. The draft is a proposal to the Standards proposer only.
+      approved standard is to be revised or retired, or when a proposal Standards returned is redrafted as a
+      new version answering each of its recorded reasons (tech3-046). The draft is a proposal to the
+      Standards proposer only.
     when_not_to_use: >-
       Do not use it to draft from a packaged innovation directly: it comes only as a proven pattern from
       the pattern catalog (Experimentation & Innovation 7). Not for a revision or retirement of a

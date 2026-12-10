@@ -9,11 +9,13 @@
 #          ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 1),
 #          graph description and mode reason of tech:capability/member-transfer-handover (candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4 and 5),
-#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126)
+#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126),
+#          open-register-3/FINAL-SET.md (tech3-029, tech3-037, tech3-044, A9)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: whether the member may object to what is handed over, and what follows a refusal of the move;
-# which Management subdomain receives a hand-over for a move to the Management Team; what the receiving team
+# Not covered, because undecided: what follows when the member does not agree with what is to be handed over or has declined the move;
+# whether a Technical Team member may move into the Management Team at all (for The Board, A9; where such a move is agreed,
+# the receiver is the Management Team's Membership & hiring, tech3-037); what the receiving team
 # needs to know and may keep; a selection withdrawn before the hand-over; the order against the
 # adjustment of the Technical Team's membership.
 # See Open questions in capabilities/member-transfer-handover.md.

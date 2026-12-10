@@ -64,10 +64,10 @@ Settled by the sources:
 
 - Nothing is approved or returned here; the decision is taken in Technical standards approval by Management Team consensus with the CTO's agreement (Shared Operations 1).
 - The assessment is not complete without the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
+- A returned proposal is put forward again: it may be, as a new version through the same route, answering each of Standards' recorded reasons, with no limit; one that does not answer each reason is declined (third open register, tech3-046, 10 December 2026).
 
 Not settled; each is an open question:
 
-- A returned proposal is put forward again.
 - Whether a product may go live before any requirements are approved (`pt:catalog/contract/backup-and-restore-operation`, open question 1).
 
 ## Rules it depends on

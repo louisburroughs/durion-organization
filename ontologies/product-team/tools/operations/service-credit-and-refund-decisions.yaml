@@ -31,7 +31,7 @@ operations:
       Business Support's advice on the contract or on the financial effect may be included when the team has asked for it.
     when_not_to_use: >-
       What it prepares is a recommendation: it decides nothing, passes nothing to central billing and changes nothing for the customer.
-      Do not use it to state that a credit or refund is within the team pricing limit while the limit has no value.
+      Do not use it to state that a credit or refund is within the team pricing limit while the limit has no published value or measure.
       Do not wait for Business Support's advice as if it were an approval.
     inputs:
       - fact: "The request or the case"
@@ -58,13 +58,18 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: open
-        note: "Its value and what it measures are not defined (contract open question 1)."
+        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count); The Board sets an upper dollar cap at the first operating budget. Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
+      - fact: "The customer's discretionary credits and refunds in the last 12 months"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Read from this capability's own decided cases, for the 12-month total (open register 3, P-64)."
     outputs:
       - fact: "The credit or refund case"
         to: "pt:role/customer-success-partner"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 3, 5, 6, 7]
+    guarantees: [2, 3, 5, 6, 7, 12]
     errors:
       - "pt.not-ready.no-credit-or-refund-case"
       - "pt.not-found.customer-contract-not-in-register"
@@ -87,7 +92,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the case states the request, what the contract obliges and the recommended decision correctly."
     open: true
-    open_note: "The team pricing limit has no value, and no row brings the contract's terms or the limit to Customer success & accounts (contract open questions 1 and 3)."
+    open_note: "The team pricing limit's value and measure are draft (P-31, P-64) and not yet published in the service catalog; no row brings the contract's terms or the limit to Customer success & accounts (contract open questions 1 and 3)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
     purpose: "Approve the decision on a case; a decided credit or refund is then passed to Revenue collection & billing operations to be issued through central billing."

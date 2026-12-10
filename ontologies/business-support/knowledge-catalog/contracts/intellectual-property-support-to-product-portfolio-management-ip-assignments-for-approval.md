@@ -75,7 +75,7 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 | An application is to be filed and the Management Team has not approved it | `bss.not-ready.ip-registration-not-approved-by-management` | Intellectual property support waits for the decision |
 | The need for an assignment is to come in and no agreed message carries it | `bss.undecided.ip-assignment-need-message` | Stops and raises the open question |
 
-`bss.undecided.ip-assignment-decision-return-message` is retired with no replacement (second confirmation cycle, Q-107): the decision comes back on this link. A Management code for a declined registration is not defined (open question 4).
+`bss.undecided.ip-assignment-decision-return-message` is retired with no replacement (second confirmation cycle, Q-107): the decision comes back on this link. A declined registration is `mgmt.declined.ip-registration-not-approved` in the Management vocabulary; it is not yet in this table (open question 4).
 
 ## Events
 
@@ -100,5 +100,5 @@ One IP record and no second approval: Intellectual property support acts on the 
 1. How the need for an assignment reaches Intellectual property support from the Management Team (for a sale or spin-off, from Product portfolio management): no row.
 2. *Closed (Q-107):* the decision comes back on this link. The decision events are named (`ip-assignment-decided`, `ip-registration-decided`; third open register, bss3-037). Still open: the fact that an approved assignment was executed (recorded in the one IP record, conflict 11) is Governance's to name, if it is to cross.
 3. *Closed (Q-107):* registrations cross on the same link; this contract is widened to them, keeping its id.
-4. Governance's registration approval and decline operations exist (`approve-ip-registration`, `decline-ip-registration`); a decline code for a registration is still to be defined by `mgmt-strategy-governance`.
+4. Governance's registration approval and decline operations exist (`approve-ip-registration`, `decline-ip-registration`); the Management vocabulary defines `mgmt.declined.ip-registration-not-approved`; adding it to the error table above needs `mgmt-strategy-governance`'s agreement on its wording here.
 5. Privacy requirements for an assignment whose other party is a person, or an application that names an inventor, are not written (Privacy & data protection). "Prepared IP registration application" needs a glossary entry.

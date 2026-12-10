@@ -10,7 +10,8 @@
 #          tech:catalog/contract/cross-context-validation (guarantees 1, 2 and 4),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7;
 #          AI & Agent Engineering 11; Delivery Practices & Tooling 4),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046, tech-045)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046, tech-045),
+#          ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-47: who approves a withdrawal)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what a package holds; where packaging falls relative to reuse readiness and the
@@ -57,8 +58,9 @@ Feature: Innovation packaging
 
   Scenario: A packaged innovation outside the maintained reusable set is withdrawn only on approval
     Given a packaged innovation is not in the maintained reusable set
-    When its withdrawal is proposed
-    Then it is withdrawn only once the Innovation disseminator has approved the withdrawal
+    When the Innovation disseminator proposes its withdrawal
+    Then it is withdrawn only once the Innovation generalizer has approved the withdrawal
+    And the Innovation disseminator does not approve its own proposal
 
   Scenario: A packaged innovation in the maintained set is not corrected here
     Given a packaged innovation is in the maintained reusable set
