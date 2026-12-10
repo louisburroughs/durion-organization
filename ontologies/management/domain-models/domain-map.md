@@ -258,98 +258,128 @@ How the Management Team runs itself. The same TMLU framework applies to every te
    - L4: *closed* (open register mgmt-055 and mgmt-060, source `open-register/FINAL-SET.md`): a vendor every product depends on that passes the checks but will not sign on acceptable terms is recorded by Procurement as "returned: terms not agreed" (`record-vendor-return` in `mgmt:capability/supplier-risk-and-exit-planning`), and the return goes to the Technical Team on the existing row, as a failed check does.
    - L5: *closed in part* (open register mgmt-056, mgmt-057, mgmt-058 and bss-119, source `open-register/FINAL-SET.md`): `mgmt:capability/outside-counsel-instruction` is not widened; financing counsel is instructed through the candidate capability `mgmt:capability/financing-counsel-instruction` in Capital planning; Governance never instructs financing counsel; and stage 5 of `mgmt:journey/capital-raise` reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." Still open: which role instructs financing counsel (open register mgmt-111, parked among the role questions in open question 7).
 12. Vocabulary rule for the four error vocabularies (decided, open register mgmt-099, source `open-register/FINAL-SET.md`): an error code is retired when no contract or tool design uses it; mentions in `competency-questions.md` and review notes are historical and do not block retiring it. A retired code keeps its row, marked retired, with the deciding record cited and the code that replaces it; the competency question that cites it is flagged for retest.
-13. Items the open register of 9 December 2026 leaves open (84; source `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` and `open-register/README.md`, "P, R and E items"). None is answered here; each waits for the policy content, the agreed role or the evidence it names.
-   - **P: policy content (41), not put to teams**
-     - mgmt-100: Figure for an optional cap on an unattended first fee.
-     - mgmt-101: Values of the delegated limits: team pricing, outside buying, delegated signature.
-     - mgmt-102: Delegated limits and the line for material matters in claims and penalties.
-     - mgmt-103: Cycle, timing and content of a team's risk report, and what follows a report that does not come.
-     - mgmt-104: Set time before a paid-but-not-resumed customer becomes an incident, and the set period after which a stopped subscription ends.
-     - mgmt-105: Periods and amounts at a product's wind-down (for example how long late or unattributed money waits).
-     - mgmt-106: Threshold between routine spending and the larger items that need the board.
-     - mgmt-107: Scope of standing aside in decision conflict handling.
-     - mgmt-108: Whether pay adjustment bands apply in high-wage areas of the US.
-     - mgmt-109: How the Management Team's share of corporate profits is set.
-     - mgmt-110: Which retention and privacy rules cover check results and verification records.
-     - bss-002: Period meant by 'promptly' in the leaver signal / revocation text is not recorded
-     - bss-020: Which results apply on the route of a team's own vendor contract (Signature routing open question 9)
-     - bss-052: Values missing for Procurement Advisory 3 and 4
-     - bss-104: Limits within which Business Support buys outside help and an outside training programme
-     - bss-105: The 'short fixed set' (Procurement Advisory 1)
-     - bss-106: Length of the notice period for a retired method (Marketing 4)
-     - bss-107: Retention length of the research and assessment repository (conflict 24)
-     - tech-082: Limit or waiting period before a further ask to place a person the Technical Team has declined
-     - tech-083: How long decline records are kept
-     - tech-084: E&I 12: the size of the reserved share
-     - tech-085: E&I 1: the upkeep limits for a sandbox are not yet agreed by the team
-     - tech-086: AAE 11: the number of teams that counts as use beyond the origin
-     - tech-087: AAE 9: what Business Support's policy allows into a sandbox
-     - tech-088: AAE 3: no approved permission-mapping standard exists, so the test in MCP tool catalog generation cannot run
-     - tech-089: TD 3: the set period after which a readiness finding lapses
-     - tech-090: TD 6: the team's measure of enough mentors or of persistence
-     - tech-091: TD 8: the limit for paid training
-     - tech-092: KE 12: the measure of what a technology transfer must preserve
-     - tech-093: AAE 10: the ambiguity-detection criteria themselves, and how the missed-ambiguity test is run
-     - pt-011: Retention period for usability and research session material (Records management & retention schedule) and the content of the research privacy safeguards, including what counts as masked data
-     - pt-012: Content of the safeguards widened to cover customer discovery research, and how non-customers are approached
-     - pt-051: Content of the corporate bonus rules
-     - pt-100: Content of corporate personnel and budget procedures (Management 1 to 4)
-     - pt-103: Form of practitioner consent (`pt.undecided.practitioner-consent-recording`) and any rule for incentives to practitioners
-     - pt-112: Length of the on-call and access overlap in a hand-over (PE 15); form of a measurable intended result (PE 18)
-     - pt-117: Domain map open question 2: criteria for persistent deadlock
-     - pt-118: Domain map open question 3: hiring and transfer procedures, including how a team selects a member from the Technical Team
-     - pt-119: Domain map open question 4: profit definitions (distributable profit, cost allocation, losses and reserves, funding for products not yet profitable)
-     - pt-120: Domain map open question 5: incubation and failure criteria for new products and failing teams
-     - pt-121: Domain map open question 6: the team constitution (the proposed document formalizing each team's authority)
-   - **R: role questions (36), parked until roles are agreed** (four answered on 9 December 2026: bss-028, pt-044, pt-047, pt-049; `open-register/CONFIRMATIONS.md`, point 3)
-     - mgmt-111: Which role instructs financing counsel for Capital planning and Existing investor relations.
-     - mgmt-112: "Disputes and claims lead" role (relabel or add).
-     - mgmt-113: Outside-counsel role id.
-     - mgmt-114: Separate release role for payments.
-     - mgmt-115: CEO as owner of `escalated-deadlock-resolution`.
-     - mgmt-116: Deciding role for corrective outcomes.
-     - mgmt-117: Who records a Standards consensus decision.
-     - mgmt-118: Who agrees the Management Team's share of corporate profits.
-     - mgmt-119: Who in a team takes a member's resignation.
-     - mgmt-120: How a complaint passes from intake to investigation: who.
-     - mgmt-122: Who in a team asks Standards for an exception, reports its AI agents' risk and takes model-provider notices.
-     - mgmt-123: Who carries out a legal hold on records a team holds.
-     - mgmt-124: Who feeds adoptions into the Technical Team's register.
-     - bss-014: Which role holds the 'Contract support role on Governance's list' who signs within the limit (candidate `bss:role/delegated-contract-signatory`)
-     - bss-028: Accountable owner role of `mgmt:capability/calculated-allocation-confirmation`. **Answered:** the Financial controller.
-     - bss-036: Accountable owner role of the Management TMLU record-keeping capability
-     - bss-042: Which role holds Self-management coach, Regulatory advisor and Work coordinator in a service shortfall
-     - bss-043: Accountable role for service level performance reporting
-     - bss-044: Role named at stage 6 of lawsuit defence
-     - bss-045: Which roles hold the on-call rotation for out-of-hours security response
-     - bss-112: Who signs financing documents
-     - tech-094: A&S 3: who writes the 'no business decision' reason
-     - tech-095: A&S 12: who decides between revising and withdrawing a pattern
-     - tech-096: E&I 6: the role that confirms a demonstration honestly shows the value
-     - tech-097: AAE 9, AAE 12: who judges that a licence allows evaluation use
-     - tech-098: TM 1 to TM 14: approver roles in the tool designs remain the candidate recording roles; which role records a match (Management open question 7)
-     - pt-036: Which Product Team role records the team's consensus and sends the team risk report (`pt:role/work-coordinator` is used only as a candidate approver)
-     - pt-044: Accountable role (owner) of `pt:capability/go-live-readiness-check`. **Answered:** the Site reliability engineer.
-     - pt-047: Accountable role (owner) of `pt:capability/vendor-data-recovery`. **Answered:** the Delivery engineer.
-     - pt-049: Accountable role of `pt:capability/marketing-material-compliance-check`. **Answered:** the Product marketer.
-     - pt-058: Which role supplies contract evidence for a chargeback
-     - pt-060: Which role confirms that the receivers are ready in a product hand-over
-     - pt-086: Who decides renewals and exits inside Purchasing & outside services (role or consensus)
-     - pt-087: Approver of the vendor exit plan (inferred from Finance 7, 'to confirm')
-     - pt-104: Whether the approver recorded in Catalog version history is a role, the team or a person
-     - pt-105: Who besides the Site reliability engineer approves an agent's return to full service (the approve operation stays open)
-     - Roles of stages inserted without roles (kept with no roles; `ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md` point 14; none answered here):
-       - mgmt-032: roles of the hold check after stage 4 and of the Technical certification stage.
-       - tech-071: roles of the two stages inserted in `tech:journey/off-boarding-automation-release`.
-       - tech-072 (b): roles of the stage "Advice on the technical effect of a standards exception" in `mgmt:journey/certification-and-external-audit`.
-   - **E: needs evidence (7)**
-     - mgmt-125: Delaware law on required votes and valid IP assignments.
-     - mgmt-126: Which US states' payroll tax registration and new-hire reporting rules apply.
-     - mgmt-127: Who owns the Positivity IP: Durion outright, a licence or a consortium.
-     - bss-108: US states and Canadian provinces whose law allows identifiable customer data in analytics data preparation (Marketing 11)
-     - bss-109: Other US states and provinces where people and customers are located, for Data Management & Security rules
-     - bss-111: Which US state's securities rules apply to a financing offering
-     - pt-013: Which accessibility and participant-protection laws apply to usability sessions and where an exception is possible (depends on the customers' US states and any Canadian provinces, not listed)
+13. Items the second open register of 10 December 2026 leaves open (111; source `ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md` and `open-register-2/README.md`, rows of kind P, R and E in the four team registers, without duplicates, and mgmt2-059). It replaces the list of the first register's 84 items (`open-register/FINAL-SET.md`), which the second register carried over or closed. None is answered here; each waits for the policy content, the agreed role or the evidence it names. Ids in brackets are the first register's ids.
+   - **P: policy content (55)**
+     - mgmt2-030 [mgmt-065]: What qualifies an outside investigator in `controller-fraud-outside-investigation`.
+     - mgmt2-036 [mgmt-066]: The form in which the risk appetite is stated.
+     - mgmt2-041 [mgmt-087]: What a binding emergency decision may cover beyond its duration.
+     - mgmt2-045 [mgmt-041, mgmt-102]: Delegated limits and the line for a material matter in claims and penalties.
+     - mgmt2-050 [mgmt-081]: What the standard software bundle holds.
+     - mgmt2-057 [pt-050]: How often the corporate bonus rules are reviewed.
+     - mgmt2-059 [pt-099]: Whether a member's own TMLU is a personal stake (part (c) of pt-099 stays a Proposal); the content of Governance's conflict-of-interest rule, not a team question (`open-register-2/FINAL-SET.md`).
+     - mgmt2-061 [mgmt-085]: Which matters are "weighty enough" in the Management Team's own-deadlock route.
+     - mgmt2-062 [bss-035]: Retention period of a Management TMLU record.
+     - mgmt2-072 [mgmt-100]: Figure for an optional cap on an unattended first fee.
+     - mgmt2-073 [mgmt-101]: Values of the delegated limits: team pricing, outside buying, delegated signature.
+     - mgmt2-074 [mgmt-103]: Cycle, timing and content of a team's risk report, and what follows a report that does not come.
+     - mgmt2-075 [mgmt-104]: Set time before a paid-but-not-resumed customer becomes an incident, and the period after which a stopped subscription ends.
+     - mgmt2-076 [mgmt-105]: Periods and amounts at a product's wind-down.
+     - mgmt2-077 [mgmt-106]: Threshold between routine spending and larger items that need the board.
+     - mgmt2-078 [mgmt-107]: Scope of standing aside in decision conflict handling.
+     - mgmt2-079 [mgmt-108]: Whether pay adjustment bands apply in high-wage areas of the US.
+     - mgmt2-080 [mgmt-109]: How the Management Team's share of corporate profits is set.
+     - mgmt2-081 [mgmt-110]: Retention periods and privacy rules for check results and verification records.
+     - bss2-022 [bss-053, pt-119]: Envelope and funding for products not yet profitable (funding-and-phasing options).
+     - bss2-036 [bss-106]: Length of the notice period for a retired method (Marketing 4).
+     - bss2-039 [bss-089]: The scheduled review point for a method, template or training offer.
+     - bss2-041 [bss-031]: How often feedback is reviewed and how long it is kept.
+     - bss2-046 [bss-104]: Limits within which Business Support buys outside help and an outside training programme.
+     - bss2-048 [bss-052]: Values missing for Procurement Advisory 3 and 4.
+     - bss2-049 [bss-105]: The short fixed set of quote elements (Procurement Advisory 1).
+     - bss2-059 [bss-092]: Which commitment facts beyond capacity and availability count.
+     - bss2-066 [bss-002]: Period meant by "promptly" in the leaver signal and revocation text.
+     - bss2-067 [bss-020]: Which results apply on the route of a team's own vendor contract (Signature routing open question 9).
+     - bss2-068 [bss-107]: Retention length of the research and assessment repository (conflict 24).
+     - tech2-046 [tech-047, tech-085]: What restriction a 'restricted store' carries for a retired sandbox's records, and the sandbox record retention periods (`sandbox-upkeep` open questions 2 to 6).
+     - tech2-057 [bss-038]: Who may read member feedback, whether it is held with the findings, and for how long (Learning effectiveness review).
+     - tech2-067 [tech-082]: Limit or waiting period before a further ask to place a person the Technical Team has declined.
+     - tech2-068 [tech-083]: How long decline records are kept (Records management & retention).
+     - tech2-069 [tech-084]: E&I 12: the size of the reserved share.
+     - tech2-070 [tech-085]: E&I 1: upkeep limits for a sandbox.
+     - tech2-071 [tech-086]: AAE 11: the number of teams that counts as use beyond the origin.
+     - tech2-072 [tech-087]: AAE 9: what Business Support's policy allows into a sandbox.
+     - tech2-073 [tech-088]: AAE 3: no approved permission-mapping standard, so the test in MCP tool catalog generation cannot run.
+     - tech2-074 [tech-089]: TD 3: the set period after which a readiness finding lapses.
+     - tech2-075 [tech-090]: TD 6: the team's measure of enough mentors or of persistence.
+     - tech2-076 [tech-091]: TD 8: the limit for paid training.
+     - tech2-077 [tech-092]: KE 12: the measure of what a technology transfer must preserve.
+     - tech2-078 [tech-093]: AAE 10: the ambiguity-detection criteria and how the missed-ambiguity test is run.
+     - pt2-021 [pt-109]: What "ready" means in full for a launch (support and sales readiness).
+     - pt2-044 [pt-011]: Retention periods for usability and research session material, the safeguards and what counts as masked data.
+     - pt2-048 [bss-039]: Evidence of disposal, method and periods for disposing of product records.
+     - pt2-056 [pt-112, pt-120, pt-012]: Length of the on-call and access overlap in a hand-over; form of a measurable intended result; incubation and failure criteria; safeguard text for customer discovery research.
+     - pt2-064 [pt-051]: Content of the corporate bonus rules.
+     - pt2-065 [pt-100]: Content of corporate personnel and budget procedures (Management 1 to 4).
+     - pt2-066 [pt-103]: Form of practitioner consent and any rule for incentives to practitioners.
+     - pt2-067 [pt-117]: Domain map open question 2: criteria for persistent deadlock.
+     - pt2-068 [pt-118]: Domain map open question 3: hiring and transfer procedures, including selecting a member from the Technical Team.
+     - pt2-069 [pt-119]: Domain map open question 4: profit definitions (distributable profit, cost allocation, losses and reserves, funding for products not yet profitable).
+     - pt2-070 [pt-121]: Domain map open question 6: the team constitution.
+   - **R: role questions, parked until roles are agreed (40)**
+     - mgmt2-023 [mgmt-040, mgmt-114]: Separate release role for payments (`issue-payment-run-release` names `financial-controller` only as a candidate caller).
+     - mgmt2-024 [mgmt-056, mgmt-111]: Which role instructs financing counsel (Treasurer stands in as the graph's owner of `financing-counsel-instruction`).
+     - mgmt2-040 [mgmt-087]: Role in Enterprise risk that declares and closes an emergency.
+     - mgmt2-049 [mgmt-081]: Approver role of changes to payroll, finance or billing access.
+     - mgmt2-063 [bss-035]: Who reads a Management TMLU record.
+     - mgmt2-082 [mgmt-112]: "Disputes and claims lead" role (relabel or add).
+     - mgmt2-083 [mgmt-113]: Outside-counsel role id.
+     - mgmt2-084 [mgmt-115]: CEO as owner of `escalated-deadlock-resolution`.
+     - mgmt2-085 [mgmt-116]: Deciding role for corrective outcomes.
+     - mgmt2-086 [mgmt-117]: Who records a Standards consensus decision.
+     - mgmt2-087 [mgmt-118]: Who agrees the Management Team's share of corporate profits.
+     - mgmt2-088 [mgmt-119]: Who in a team takes a member's resignation.
+     - mgmt2-089 [mgmt-120]: How a complaint passes from intake to investigation: who.
+     - mgmt2-090 [mgmt-122]: Who in a team asks Standards for an exception, reports its AI agents' risk and takes model-provider notices.
+     - mgmt2-091 [mgmt-123]: Who carries out a legal hold on records a team holds.
+     - mgmt2-092 [mgmt-124]: Who feeds adoptions into the Technical Team's register.
+     - mgmt2-093 [mgmt-032]: Roles of the hold check after stage 4 and of the Technical certification stage of the leaver journey.
+     - bss2-019 [bss-081]: Approver role of `issue-profit-participation`.
+     - bss2-025 [bss-014]: Which role holds the Contract support role on Governance's list who signs within the limit and what follows if the person on the list does not sign: the role (candidate `bss:role/delegated-contract-signatory`).
+     - bss2-032 [bss-112]: Who signs financing documents.
+     - bss2-038 [bss-089]: Who marks a method, template or training offer to retire.
+     - bss2-071 [bss-042]: Which role holds Self-management coach, Regulatory advisor and Work coordinator in a service shortfall.
+     - bss2-072 [bss-043]: Accountable role for service level performance reporting.
+     - bss2-073 [bss-044]: Role named at stage 6 of lawsuit defence.
+     - bss2-074 [bss-045]: Which roles hold the on-call rotation for out-of-hours security response.
+     - tech2-003 [tech-034]: Role at stage 3 of `delivery-tooling-fault-response`: `innovation-disseminator` or `observability-tooling-engineer`.
+     - tech2-026 [tech-071, tech-072]: Roles of stages inserted without roles: `off-boarding-automation-release` stages 5, 6 and 8; the new stage in `mgmt:journey/certification-and-external-audit`; stage 3 of `architecture-decision-recording`.
+     - tech2-045 [tech-079, pt-075, tech-046]: Whether the Technology researcher is named at stage 5 of `innovation-generalization-and-validation`; whether a different role approves a withdrawal of a packaged innovation (tech-046).
+     - tech2-058 [bss-038]: No role exists for a Technical Team member giving feedback; roles at stage 2 of `talent-practice-review` (`capability-assessor` undecided).
+     - tech2-079 [tech-094]: A&S 3: who writes the 'no business decision' reason; roles in stage 3 of `architecture-decision-recording` (tech-072 (a)).
+     - tech2-080 [tech-095]: A&S 12: who decides between revising and withdrawing a pattern (tech-049).
+     - tech2-081 [tech-096]: E&I 6: the role that confirms a demonstration honestly shows the value.
+     - tech2-082 [tech-097]: AAE 9, AAE 12: who judges that a licence allows evaluation use.
+     - tech2-083 [tech-098]: TM 1 to TM 14: approver roles in the tool designs; which role records a match.
+     - pt2-040 [pt-016, pt-036]: Which Product Team roles record the team's consensus, send the team risk report, hold the need's approval; a role id for "a team member as such".
+     - pt2-041 [pt-044, pt-047, pt-105]: Accountable and approving roles for `go-live-readiness-check` and `vendor-data-recovery`; who besides the Site reliability engineer approves an agent's return to full service.
+     - pt2-053 [pt-059, pt-060]: Which role confirms the receivers are ready in a product hand-over (Continuity steward or Portfolio steward), and whether receivers must agree.
+     - pt2-071 [pt-086, pt-087]: Who decides renewals and exits inside Purchasing & outside services, and who approves the vendor exit plan.
+     - pt2-072 [pt-058]: Which role supplies contract evidence for a chargeback.
+     - pt2-073 [pt-104]: Whether the approver recorded in Catalog version history is a role, the team or a person.
+   - **E: needs evidence (16)**
+     - mgmt2-029 [mgmt-095]: Legal effect on an offer already accepted when eligibility is not verified (US state or Canadian province).
+     - mgmt2-035 [mgmt-065]: Reporting to an authority from the outside investigation.
+     - mgmt2-047 [pt-023]: What may be disclosed to a blocked party.
+     - mgmt2-094 [mgmt-125]: Delaware law on required votes and valid IP assignments.
+     - mgmt2-095 [mgmt-126]: Which US states' payroll tax registration and new-hire reporting rules apply.
+     - mgmt2-096 [mgmt-127]: Who owns the Positivity IP.
+     - bss2-015 [mgmt-090]: Whether a US federal or state rule requires separate keeping, or a retention length, for employment eligibility and background-check records (Canada not checked).
+     - bss2-016 [pt-014]: What de-identification legally requires.
+     - bss2-031 [bss-111]: Which US state's securities rules apply to a financing offering.
+     - bss2-037 [bss-108]: US states and Canadian provinces whose law allows identifiable customer data in analytics data preparation (Marketing 11).
+     - bss2-075 [bss-109, bss-110]: Other US states and provinces where people and customers are located, for Data Management & Security and Legal rules.
+     - tech2-053 [tech-062]: Which privacy and employment law applies to sharing about a named graduate, by state involved.
+     - pt2-020 [pt-056]: Which law governs telling customers of a breach, and who tells individuals under a business customer's contract.
+     - pt2-038 [pt-099]: The legal side of members' interests (conflict of interest) without a source.
+     - pt2-045 [pt-013, pt-108]: The accessibility standard that binds in law for training and help content, and the accessibility and participant-protection laws for usability sessions and which states and provinces.
+     - pt2-049 [bss-039]: The outside law on disposal of product records.
+   - **Closed since 9 December (5)**: answered or recorded as settled in the second register (kind S)
+     - bss-028: accountable owner role of `mgmt:capability/calculated-allocation-confirmation`: the Financial controller (`mgmt:role/financial-controller`, a candidate role); `mgmt2-001`, `open-register/CONFIRMATIONS.md` point 3.
+     - bss-036: accountable owner role of the Management TMLU record-keeping capability: `mgmt:role/management-responsibilities-steward`, a candidate role; `bss2-070`, `open-register/CONFIRMATIONS.md` point 26.
+     - pt-044: accountable role of `pt:capability/go-live-readiness-check`: the Site reliability engineer (candidate role); `pt2-042`, `open-register/CONFIRMATIONS.md` point 3 (who else approves stays open as pt2-041).
+     - pt-047: accountable role of `pt:capability/vendor-data-recovery`: the Delivery engineer (candidate role); `pt2-042`, `open-register/CONFIRMATIONS.md` point 3 (who else approves stays open as pt2-041).
+     - pt-049: accountable role of `pt:capability/marketing-material-compliance-check`: the Product marketer (candidate role); `pt2-042`, `open-register/CONFIRMATIONS.md` point 3.
+14. Whether journey branches (`props.branches`, branched `uses` edges and stage `variants`) may be used beyond `mgmt:journey/suspected-financial-fraud`, and whether `validate_graphs.py` counts a branch shown through stage `variants` alone. An open design question, left open by Board answer 1 on mgmt2-011 (10 December 2026, `open-register-2/BOARD-ANSWERS.md`): the answer settled that there is no founder-role branch in `mgmt:journey/mgmt-member-hiring`, and did not decide this. The method stays a Technical Team proposal (`ontologies/_schemas/README.md`, Branches; see also mgmt2-098).
 
 ## Connections and coupling
 
