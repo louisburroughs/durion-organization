@@ -73,7 +73,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; confirmed by conflict 15, which names Shared Operations 15: a person confirms any irreversible or outward effect beyond it). Settled (point 3): no separate cap; the approved offering bounds the first fee, a start outside it goes to a person, and any optional cap is one value in billing service configuration above which a person confirms. What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; confirmed by conflict 15, which names Shared Operations 15: a person confirms any irreversible or outward effect beyond it). Settled (point 3; The Board, P-30, third open register, draft): the approved offering bounds the first fee, a start outside it goes to a person, and the cap is the highest first-period price in the approved offering (no dollar figure), held in billing service configuration, above which a person decides. What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
 
   - id: "mgmt:operation/billing-operations/record-payment-collection"
     purpose: "Collect an invoiced fee from the card on file or the prepayment and record whether it was collected or failed."
@@ -116,7 +116,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; conflict 15 names Shared Operations 15 for any irreversible or outward effect beyond it). Settled (point 3): no separate cap; any optional cap is one value in billing service configuration above which a person confirms. Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; conflict 15 names Shared Operations 15 for any irreversible or outward effect beyond it). Settled (P-30, third open register, draft): the cap is the highest first-period price in the approved offering, held in billing service configuration, above which a person decides. Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
 
   - id: "mgmt:operation/billing-operations/check-billing-readiness"
     purpose: "Check whether a subscription can be billed: its billing data has arrived, its plan and price are set up and it has a way of paying."

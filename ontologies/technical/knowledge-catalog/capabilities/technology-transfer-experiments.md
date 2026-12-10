@@ -70,8 +70,8 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- What is transferred in a trial, and whether a product's application or data may be used (Open questions 3).
-- How the declared change and the replacement vendor reach this subdomain (Open questions 4).
+- What is transferred in a trial, and whether a copy of a product's own application may be used (Open questions 3). Customer and personal data may not (P-78).
+- How the replacement vendor reaches this subdomain (Open questions 4). The declared change comes on the two-way row with Shared services management (tech3-043).
 
 ## Rules it depends on
 
@@ -96,7 +96,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None intended. A trial transfer concerns a method and a technology, not a person. Whether a trial may use a product's application or customer data is not decided: the rules for data in a sandbox "belong to Business Support's security and privacy policies and are not yet stated" (Technical journey map, *Providing a tools-development sandbox*, stage 4, gap; existing code `tech.undecided.sandbox-data-rules-not-stated`).
+None intended. A trial transfer concerns a method and a technology, not a person. No customer or personal data enters the sandbox: only synthetic or made-up data and the Technical Team's own test accounts (The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Whether a copy of a product's own application may be used is a point to confirm (`tech.undecided.sandbox-data-rules-not-stated`, narrowed).
 
 ## Open questions
 

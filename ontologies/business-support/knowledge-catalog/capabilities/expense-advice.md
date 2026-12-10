@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 ---
 
 # Expense advice

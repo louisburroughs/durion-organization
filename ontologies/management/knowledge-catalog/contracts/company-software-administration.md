@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-081)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (A3, R-16, P-25)
 ---
 
 # Company software administration: capability contract
@@ -54,7 +55,7 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 
 1. Once the joiner setup has started, the new employee has the standard software bundle ("A new employee gets the company software").
 2. The company software is set up within Business Support's security and access policies (same scenario).
-3. The standard bundle is set up with no per-joiner approval; only payroll, finance or billing access needs an approval, and it is granted in Identity & access management, not here (Shared Operations 13; "The standard bundle is set up with no per-joiner approval").
+3. The standard bundle is set up with no per-joiner approval; only payroll, finance or billing access needs an approval, and it is not given here: the owning function's role approves and Business Support's Access administrator checks it against policy; the Workplace technology administrator carries the change out and never approves it (Shared Operations 13; third open register, A3 and The Board's R-16, 10 December 2026; "The standard bundle is set up with no per-joiner approval"). R-16 differs from mgmt-081, which put the approval in Identity & access management; listed to confirm.
 4. A need for company software or a licence that the corporation does not hold is passed to Procurement, a corporate purchase is started and the set-up waits for it; nothing is bought in Workplace technology & support ("Company software that is not held is bought through Procurement"; Shared Operations 13).
 5. It grants no access: access is granted, reviewed and revoked in Identity & access management ("Setting up software grants no access").
 6. It changes no configuration and no data of the HR/payroll system, the finance system or the billing service ("Platform administration leaves a system's configuration and data alone").
@@ -99,8 +100,8 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 
 ## Open questions
 
-1. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval. Closed (9 December 2026, mgmt-081): the mode pair is deterministic with secondary ai-led-human-approved; approval stays only on changes to payroll, finance or billing access, approved in Identity & access management; the tool design has no approval block on the propose and record operations.
-2. What the standard bundle holds, and whether software outside it is set up for a new employee (entry, open question 3).
+1. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval. Closed (9 December 2026, mgmt-081): the mode pair is deterministic with secondary ai-led-human-approved; approval stays only on changes to payroll, finance or billing access; the tool design has no approval block on the propose and record operations. Who approves those changes: the owning function's role, with the Access administrator's check against policy (The Board, R-16, third open register); mgmt-081 said Identity & access management approves. Point to confirm with The Board (FINAL-SET section 9, point 1).
+2. Decided (The Board, P-25, third open register, 10 December 2026): the standard bundle is a short list by kind with no product names: an operating system with updates and disk encryption, an endpoint protection agent, a password manager with a second factor, email, calendar and documents, chat and video, a browser, and the self-service HR/payroll and expense tools. Still open: whether software outside it is set up for a new employee (entry, open question 3).
 3. Decided (Shared Operations 13): set-up waits for a missing licence. What follows when none is available by the first day is open (entry, open question 4).
 4. Whether a new employee is set up on the HR/payroll, finance or billing platforms in this journey; the cross-domain contracts for those three context-map rows are still to be written (entry, open question 5).
 5. Whose work the set-up is, this capability's or the joiner setup's own (entry, open question 2). Shared Operations 13 says "joiner and leaver setup installs a standard software bundle"; whether that leaves the install itself here is not recorded.
