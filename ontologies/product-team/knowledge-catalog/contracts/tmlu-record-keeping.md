@@ -104,7 +104,7 @@ The earlier row for `pt.undecided.original-tmlu-custody` was removed on 10 Decem
 
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantees 1, 2 and 6, the Personal data columns and the content error row.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantees 3 to 5 and precondition 2.
-- `mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`: the second sentence of guarantee 2, and guarantee 9 with precondition 4 (as carried by second-register confirmation 2); the procedures' content is not recorded, so nothing else shows yet.
+- `mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`: the second sentence of guarantee 2, and guarantee 9 with precondition 4 (as carried by second-register confirmation 2, and by Q-036 for the notice); the procedures' content is not recorded, so nothing else shows yet. Guarantee 10 rests on Q-033 (consent round 2, confirmed by The Board on 10 December 2026); no policy states it yet.
 
 ## Related capabilities
 
@@ -115,8 +115,9 @@ Edges to capabilities of `bss:journey/tmlu-establishment-for-new-member` and `pt
 | `pt:capability/tmlu-negotiation` | precedes | `pt:capability/tmlu-record-keeping` | Precondition 1: the negotiated commitments are passed on to be recorded (stage 3 before stage 4 in the Business Support journey; stage 2 before stage 4 in `pt:journey/tmlu-agreement`). Not `requires`: precondition 1 holds for recording only; holds and disposal need no negotiation |
 | `pt:capability/tmlu-record-keeping` | requires | `pt:capability/consensus-decision-making` | Precondition 3: a TMLU is recorded only after the team's consensus (steward survey, Management 8). Replaces the graph's `precedes` edge from Consensus decision-making; not in the graph yet |
 | `pt:capability/tmlu-record-keeping` | triggers | `bss:capability/tmlu-commitment-negotiation-support` | Guarantee 8: the fact-only event that a facilitated first TMLU was recorded (steward survey, Management 9). Not in the graph yet |
+| `pt:capability/tmlu-record-keeping` | precedes | `mgmt:capability/tmlu-procedure-stewardship` | Guarantee 9; condition "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"; from `pt:operation/tmlu-record-keeping/hand-over-tmlu-original` to `mgmt:operation/tmlu-procedure-stewardship/record-original-custody` (Q-038, with the same props text in the Business Support and Technical graphs). For the steward to put in the graph |
 
-No edge to `mgmt:capability/tmlu-procedure-stewardship` (same stage of `pt:journey/tmlu-agreement`): the procedures' content is not recorded and no context-map row brings them to this subdomain. At stage 2 of `mgmt:journey/termination-tmlu-custody` this capability hands the original over (guarantee 9) beside that capability; no decision names a typed edge between them, so none is proposed. No edge to the Business Support facilitation capabilities: they hold and pass no record.
+No other edge to `mgmt:capability/tmlu-procedure-stewardship` (same stage of `pt:journey/tmlu-agreement`): the procedures' content is not recorded. The edge above is for the hand-over of the original at stage 2 of `mgmt:journey/termination-tmlu-custody` only; the Governance capability is `tmlu-procedure-stewardship`, not `termination-decision` (Q-038). No edge to the Business Support facilitation capabilities: they hold and pass no record.
 
 ## Links
 
@@ -129,13 +130,13 @@ No edge to `mgmt:capability/tmlu-procedure-stewardship` (same stage of `pt:journ
 
 ## Open questions
 
-1. No context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs, a confirmation back, the TMLU procedures in, or an original out to Governance.
+1. No context-map row carries the retention schedule or a legal hold to Responsibilities & TMLUs, a confirmation back, or the TMLU procedures in. The original out to Governance has a row (Product Team context map line 285), and the notice that a termination case has started gets its own row from Employment & separation (Q-036; drawn by the cartographer); neither has a cross-domain contract, so no event is written.
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 2 cannot be checked until the schedule sets a period.
 3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. What the TMLU procedures require of a record.
 5. Settled; no longer open: the team agrees a TMLU by consensus, with the member as a decider, before it is recorded (precondition 3; steward survey, Management 8). Still open: `bss:journey/tmlu-establishment-for-new-member` has no consensus stage before recording (listed for the graph).
 6. What becomes of the record of a member who leaves, is removed or transfers.
-7. Settled (second-register confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it (guarantee 9). Still open: whether the Product Team keeps a copy (decided for the Technical Team, Team Management 10, and the Management Team, mgmt2-065, not stated for Product Teams); which subdomain tells the team that a termination case has started, given that in a termination the team is told when the member is told, never before (steward survey, Management 15); and who covers the governance role when its holder is the member concerned (a role question, Management domain map open question 13).
+7. Settled (second-register confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it (guarantee 9). Settled in the second confirmation cycle (10 December 2026): the team keeps a copy, marked as a copy (guarantee 10; Q-033); Employment & separation tells the team that a case has started, after the member has been told, in its own message, and Governance sends no routine request, following up only if the original does not arrive (Q-036; The Board's answer C-01). Still open: who covers the governance role when its holder is the member concerned (a role question, Management domain map open question 13), and how long the copy is kept (policy content, Q-033).
 8. Settled; no longer open: applying a legal hold needs no approval from the TMLU steward (guarantee 5; Business Support steward survey, Coaching & Advice 12).
 9. Guarantees 5 and 6 have no scenario.
 10. Employment-record law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

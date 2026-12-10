@@ -84,8 +84,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the Pipeline tooling engineer role has checked the drafted practice
-      and accepts it. Its tooling goes to the Product Teams' DevOps on the row "pipeline tooling, CI
-      checks".
+      and accepts it. The practice and its tooling go to the Product Teams' DevOps on the row
+      "pipeline tooling, CI checks", widened to "... and release practice" (open register 2, Q-126).
     when_not_to_use: >-
       Never called by an AI agent. It plans, deploys and rolls back nothing in any product, runs
       nothing in production and requires no team to use the practice.
@@ -100,7 +100,7 @@ operations:
         required: always
     outputs:
       - fact: "An offered release and roll-back practice"
-        to: "open"
+        to: "pt:subdomain/devops"
         personal_data: false
       - fact: "The release and roll-back tooling"
         to: "pt:subdomain/devops"
@@ -112,7 +112,6 @@ operations:
       - "tech.not-ready.release-practice-not-accepted"
       - "tech.declined.release-practice-is-not-a-requirement"
       - "tech.undecided.release-practice-checks-before-acceptance"
-      - "tech.undecided.release-practice-route-to-devops"
       - "tech.not-ready.pipeline-tooling-release-not-versioned"
       - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/release-and-roll-back-practice/publish-release-practice"

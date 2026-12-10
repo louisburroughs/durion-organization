@@ -132,7 +132,7 @@ operations:
         personal_data: false
       - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team"
         to: "bss:subdomain/consensus-decisions-escalation"
-        personal_data: false
+        personal_data: true
       - fact: "That the team has agreed to open a vacancy for the staffing need"
         to: "bss:subdomain/membership-hiring"
         personal_data: false

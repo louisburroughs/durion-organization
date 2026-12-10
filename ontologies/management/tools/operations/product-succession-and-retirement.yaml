@@ -110,13 +110,17 @@ operations:
         from: "pt:subdomain/product-succession-continuity"
         personal_data: false
         required: conditional
-        note: "At the close of the product in the portfolio."
+        note: "At the close of the product in the portfolio, on the row Product succession & continuity <-> Product portfolio management (Q-139; to be drawn)."
     outputs:
       - fact: "The succession decision"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
+      - fact: "Product portfolio management's confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as complete)"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        note: "At the close of a retired product, after the team reports completion; taken by pt:operation/product-retirement-execution/record-retirement-complete (Legal 12; Q-139). Which role confirms is a role question."
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 10]
     errors:
       - "mgmt.not-ready.succession-decision-not-made"
       - "mgmt.not-permitted.succession-decision-outside-management-team"

@@ -162,10 +162,96 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/record-device-recovery"
+    purpose: "Record that a leaver's device has been received back, and update the workplace asset register, wiping nothing until the legal hold check clears."
+    kind: command
+    when_to_use: >-
+      Use it when a leaver's device is received back after the leaver signal from Employment & separation.
+    when_not_to_use: >-
+      Do not wipe, reissue or dispose of the device before the legal hold check for the leaver has cleared
+      (Shared Operations 14). Do not use it for a device that has not come back: that is record-device-not-returned.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "On the row Employment & separation to Workplace technology & support, 'Leaver signal (device and account recovery)' (Human Resources 2)."
+      - fact: "The confirmation that the device is returned"
+        from: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+        required: always
+        note: "A return stands on the role holder's confirmation (Shared Operations other 18)."
+      - fact: "The legal hold check cleared for a leaver"
+        from: "bss:subdomain/legal-contract-services"
+        personal_data: false
+        required: conditional
+        note: "Before any wipe; on the row Business Support Team to Workplace technology & support."
+    outputs:
+      - fact: "That the device is recovered"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        note: "For the workplace asset register."
+    preconditions: [4]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.not-ready.legal-hold-check-not-cleared"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. Recovery is now in this capability's contract (guarantees 6 and 7)."
+
+  - id: "mgmt:operation/device-provisioning-and-lifecycle/record-device-not-returned"
+    purpose: "Record that a leaver's device is not returned, and tell Employment & separation, which decides what follows with the person."
+    kind: command
+    when_to_use: >-
+      Use it when a leaver's device counts as not returned. A remote lock may follow at once; a remote wipe only
+      after the legal hold check has cleared (The Board, C-20).
+    when_not_to_use: >-
+      Never called by an AI agent. It decides no step with the person: Employment & separation decides. Never
+      wipes a device remotely before the legal hold check clears.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The legal hold check cleared for a leaver"
+        from: "bss:subdomain/legal-contract-services"
+        personal_data: false
+        required: conditional
+        note: "Before a remote wipe; a remote lock does not wait for it."
+    outputs:
+      - fact: "That a leaver's device is not returned"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        note: "For Employment & separation's decision on any step with the person (offboarding contract, guarantee 14). No context-map row yet carries it in this direction."
+      - fact: "That a leaver's device is not returned"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        note: "For the workplace asset register, and the remote lock."
+    preconditions: [4]
+    guarantees: [7, 8]
+    errors:
+      - "mgmt.not-ready.legal-hold-check-not-cleared"
+      - "mgmt.undecided.device-not-returned-threshold"
+    permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. How many reminders or days before a device counts as not returned is policy content (Q-074), so a new undecided code is proposed for it. No cross-domain contract realizes the hand-over to Employment & separation, so no event is emitted; the context-map row is listed in the apply-2 notes."
+
 events: []
 
 open_questions:
-  - "Only the issue of a device to a new employee is designed. Maintaining, replacing and recovering devices have no contract yet, so no operation is defined for them."
+  - "The issue of a device to a new employee and the recovery of a leaver's device are designed (recovery added by the second confirmation cycle, C-20). Maintaining and replacing devices have no contract yet, so no operation is defined for them."
+  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). The count of reminders or days is policy content (Q-074)."
   - "No cross-domain contract exists for the work location (Employment & separation) or for the security and access policies (Business Support), because no context-map row carries either; no event is defined."
   - "The request to Procurement stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the issue runs from the joiner checklist with nobody calling it is not expressible here."

@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11, Strategy & Governance other 20, Finance & Investor Relations 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-139)
 ---
 
 # Product succession and retirement: capability contract
@@ -31,7 +33,7 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | The ground for a decision | A succession case; or the outcome of the portfolio review; or a failure determination | Product succession & continuity (Product Team); Product portfolio management | no | always (one of them) |
 | Analysis and a transition plan | Analysis of the product and its options. Open: what it must hold | Product portfolio management | no | Open |
 | The Management Team's decision | Succession, transfer or retirement, as decided by the Management Team's consensus (Strategy & Governance 11) | The Management Team | no | always, before anything is recorded as decided |
-| That the Product Team has completed the succession, transfer or retirement | A fact about the product | Product succession & continuity (Product Team). Open: no context-map row | no | at the close of the product in the portfolio |
+| That the Product Team has completed the succession, transfer or retirement | A fact about the product | Product succession & continuity (Product Team), on the row "Product succession & continuity ⇄ Product portfolio management" (Q-139; W-20, to be drawn) | no | at the close of the product in the portfolio |
 
 ## Outputs
 
@@ -58,8 +60,8 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 6. The signal to Employment & separation says which product and which decision and names no person ("The signal of the change names no person").
 7. The decision is reached by the Management Team's consensus; a succession case agreed by the team may propose retirement, and the team's agreement is still not the decision (Strategy & Governance 11).
 8. The retirement decision is passed with its end date to Revenue collection & billing operations and to Accounting & financial reporting (Finance & Investor Relations 7).
-10. A retirement is complete only when Product portfolio management has confirmed it, after the team reports completion; data kept under a legal hold or the retention schedule counts as done, and the team's `record-retirement-complete` takes the confirmation ("Product portfolio management confirms a retirement complete"; Legal 12; Q-139, confirmed by The Board in the second confirmation cycle). Which role confirms is a role question (open question 13 of the Management domain map).
 9. Per-customer steps of a retirement, succession or off-boarding sit in customer off-boarding, not here; data rules prevail over the contract only where law requires; an unanswered customer's data follows the rules after a set period (Strategy & Governance other 20).
+10. A retirement is complete only when Product portfolio management has confirmed it, after the team reports completion; data kept under a legal hold or the retention schedule counts as done, and the team's `record-retirement-complete` takes the confirmation ("Product portfolio management confirms a retirement complete"; Legal 12; Q-139, confirmed by The Board in the second confirmation cycle). Which role confirms is a role question (open question 13 of the Management domain map).
 
 ## Error behaviour
 
