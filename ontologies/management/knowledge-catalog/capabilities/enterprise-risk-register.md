@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
 ---
 
 # Enterprise risk register

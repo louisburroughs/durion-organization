@@ -79,7 +79,9 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | Custody of an original has to pass to Governance from a Product Team or from Business Support, and no rule says when or how | `mgmt.undecided.original-tmlu-custody-transfer` | The record stays in the team | Stops and raises the open question (entry, open question 4). No longer raised for a Management Team member (open register 2, mgmt2-065) or a Technical Team member (Technical Team Management 10) |
 | Anyone other than Employment & separation, for the termination case, asks for an original or its content | `mgmt.not-permitted.original-tmlu-outside-termination-case` | Nothing of the original is given (guarantee 5) | Asks the member's own team for a fact about its record, never the content |
 | The case does not lead to termination, or is closed, and no rule says what happens to the original | `mgmt.undecided.original-tmlu-after-case` | The original stays held | Stops and raises the open question (entry, open question 7) |
-| The request concerns a Management Team member's TMLU | `mgmt.undecided.management-tmlu-not-ratified` | As that code states | Stops and raises the open question (Management domain map, open question 2) |
+| The original is to be collected or kept by the person it concerns (the member whose employment is ending holds the governance role) | `mgmt.not-permitted.original-tmlu-kept-by-person-concerned` (*new*, open register 2 notes) | Nothing is taken into custody by that person (guarantee 9) | The person newly covering the governance role collects and stores it |
+
+`mgmt.undecided.management-tmlu-not-ratified` is no longer raised here: Management Team members have TMLUs (Management domain map, open question 2, resolved 7 December 2026), and the route for their originals is decided (guarantee 8; open register 2, mgmt2-065).
 
 ## Rules enforced
 
@@ -112,7 +114,7 @@ No edge to TMLU record keeping (`tech:capability/tmlu-record-keeping`), which sh
 ## Open questions
 
 1. What stage 4 of `tech:journey/first-tmlu-agreement` asks of this capability beyond guarantee 3 (entry, open question 1). The contract promises only that the procedures in force can be read and that nothing passes to Governance.
-2. No context-map row carries the procedures to the Technical, Product or Management Teams' Responsibilities & TMLUs, or an original from a team to Governance (entry, open question 5).
+2. No context-map row carries the procedures to the Technical, Product or Management Teams' Responsibilities & TMLUs, or an original to Governance from a Product Team or Business Support (entry, open question 5). The Technical Team's row exists, and the Management row "Responsibilities & TMLUs -> Governance" is decided (open register 2, mgmt2-065).
 3. Guarantee 6 has no scenario.
-4. The content of the full procedures, custody and retention of originals (entry, open questions 2, 4 and 7). Who decides a change is settled (Strategy & Governance 3).
+4. The content of the full procedures, custody of originals from a Product Team or Business Support, and retention of originals (entry, open questions 2, 4 and 7). Who decides a change is settled (Strategy & Governance 3); custody for Management and Technical Team members is settled (guarantee 8). Who covers the governance role when its holder is in a termination case is a role question (guarantee 9).
 5. The capability joins two different things, a published rule and the custody of personal records; the graph gives it a secondary deterministic mode for the custody. Whether they are one capability is not questioned by any source; noted for the steward only if the custody journey is written.

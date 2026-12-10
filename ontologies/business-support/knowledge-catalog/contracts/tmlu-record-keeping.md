@@ -82,7 +82,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | A TMLU is to be recorded for a person who is not a member of the Business Support Team | `bss.not-ready.own-tmlu-record-person-not-a-team-member` | Nothing is recorded | Wait until the person has been handed to the team as its member |
 | A TMLU is to be recorded and no negotiated commitments have been passed on from TMLU negotiation | `bss.not-ready.own-tmlu-commitments-not-passed-on` | Nothing is recorded as the member's TMLU; a current TMLU stands | Have the commitments negotiated (TMLU negotiation), then start again |
-| A TMLU is to be recorded and those affected have not agreed it | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded as the member's TMLU; a current TMLU stands (precondition 1) | Reach consensus in Consensus decisions & escalation; for a first TMLU the team cannot agree, see TMLU negotiation (mediation, then Governance) |
+| A TMLU is to be recorded and the team (for a renegotiation, the member and the team) has not agreed it by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded as the member's TMLU; a current TMLU stands (precondition 1) | Reach consensus in Consensus decisions & escalation; for a TMLU that cannot be agreed, see TMLU negotiation (mediation by a Coaching & Advice member, then Governance, then back to the team) |
 | A record is asked for, closed, held or disposed of, and the team keeps no TMLU record for that member | `bss.not-found.own-tmlu-record-not-found` | Nothing changes | Check which member is meant; a member with no recorded TMLU has no record |
 | The content of a member's TMLU is asked for outside the team's own TMLU records | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | No content is given; a fact about the record may be read (guarantee 2) | Read the fact only; originals for termination cases are Governance's |
 | The content of a member's TMLU is asked for by another member of the team, and no rule says who in the team may see it | `bss.undecided.own-tmlu-record-access-within-the-team` | Open | Stop and raise the open question (open question 3) |
@@ -109,9 +109,9 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/tmlu-negotiation` | precedes | `bss:capability/tmlu-record-keeping` | Precondition 1: the negotiated commitments are passed on to be recorded (TMLU negotiation contract, guarantee 1 and first output; both in stage 4). Not `requires`: precondition 1 holds for recording only, and this capability is used for closing, holds and disposal without a negotiation |
+| `bss:capability/tmlu-negotiation` | precedes | `bss:capability/tmlu-record-keeping` | Precondition 1: the negotiated commitments are passed on to be recorded (TMLU negotiation contract, guarantee 1 and first output; both in stage 5). Not `requires`: precondition 1 holds for recording only, and this capability is used for closing, holds and disposal without a negotiation |
 
-The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/tmlu-record-keeping` is reported in the matching contract, whose precondition it is (matching draws on "Current members' commitments from the team's TMLU records", graph); it is not repeated here as `precedes`. No edge to `bss:capability/tmlu-needs-identification` or `bss:capability/tmlu-commitment-negotiation-support` (stage 4): TMLU facilitation holds no record and passes none here.
+The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/tmlu-record-keeping` is reported in the matching contract, whose precondition it is (matching draws on "Current members' commitments from the team's TMLU records", graph); it is not repeated here as `precedes`. No edge to `bss:capability/tmlu-needs-identification` (stage 3) or `bss:capability/tmlu-commitment-negotiation-support` (stage 5): TMLU facilitation holds no record and passes none here.
 
 ## Links
 
@@ -126,9 +126,9 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 
 1. No context-map row carries the retention schedule or a legal hold to the team's own Responsibilities & TMLUs, a confirmation back, the TMLU procedures in, or an original out to Governance. Those rows of the tables above rest on the graph relations, the journeys and the recorded decisions only.
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
-3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU records at all.
+3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU content at all. (An AI agent proposing matches reads commitment facts only: guarantee 8; open register 2, bss2-060.)
 4. What the TMLU procedures require of a record.
-5. Settled; no longer open: those affected (the member and the colleagues the TMLU affects) agree a TMLU before it is recorded; whole-team consensus only for a dispute (steward survey, Team Management 5, 7 December 2026; conflict 20).
+5. Settled; no longer open: the team agrees a first TMLU by consensus (steward survey, Team Management 5, 7 December 2026), and the member and the team agree a renegotiation after a held review by consensus (open register, bss-118), before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
 6. What closing a record does, and what becomes of the record of a member who transfers.
 7. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
 8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026). Which facts beyond capacity and availability count is not listed.

@@ -16,6 +16,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # TMLU procedure stewardship

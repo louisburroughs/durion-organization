@@ -1344,8 +1344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach record that a person in a disagreement asked for conflict coaching, alone or with others; it names the people who asked and nothing of the matter's content. No AI agent may use it.
+  described: true
 - id: bss:permission/disagreement-mediation/record-conflict-coaching-given
   capability: bss:capability/disagreement-mediation
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach report that conflict coaching has ended so the request's record closes; it says nothing of what was said or whether the people settled. No AI agent may use it.
+  described: true
 - id: bss:permission/disagreement-mediation/read-conflict-coaching-status
   capability: bss:capability/disagreement-mediation
   kind: query
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the self-management coach report to the member who asked that individual coaching has ended so the request's record closes; nothing of the coaching passes to the team. No AI agent may use it.
+  described: true
 - id: bss:permission/individual-management-coaching/read-coaching-status
   capability: bss:capability/individual-management-coaching
   kind: query
@@ -2054,8 +2054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team ask Team & individual coaching for a kaizen or gemba walk, or offer one; a walk is optional and no team must take part. AI may draft the request for a person.
+  described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: command
