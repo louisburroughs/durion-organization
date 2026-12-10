@@ -43,3 +43,9 @@ Answered by The Board in forms, choice by choice. Options as worded in [`CHOICES
 | C-31 Edge proposals | B: confirm both items without `bss-procurement-advisory`'s optional edge |
 
 All 31 choices are answered. With them, The Board confirms the round-2 and round-3 consent of the teams (`ROUND-2-OUTCOME.md`, `ROUND-3-OUTCOME.md`) as decisions.
+
+## Asked during the apply
+
+| Question | Answer |
+| --- | --- |
+| C-32 Board answer on a hire (raised by `pt-management`: C-02 against the 5 December hiring decisions) | The Board's words: "For most decisions, the board can hand down a finalized decision that the team must abide. For hiring decisions, I don't want the board to force a team member on the team whom some team members do not want. They must reach consensus." So C-02 holds for every matter except hiring: on a hiring decision the board's answer is direction, the team must still reach consensus, and nobody is handed over on the board's answer alone (the 5 December rule stands). |

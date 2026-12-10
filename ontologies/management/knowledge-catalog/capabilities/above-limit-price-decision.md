@@ -38,7 +38,7 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason (*Proposa
 
 ## Starts when
 
-A team sends a request for a price, credit or refund above the team pricing limit (Product Team: Go-to-Market 7). The request is sent by `pt:capability/price-setting` in Pricing & subscriptions, on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map, Pricing & subscriptions to the Management Team; Management context map, Product Teams to Governance); no other row carries it (open register 2, pt2-028). Price setting `precedes` this capability, only for a price, credit or refund outside the team pricing limit: most prices never leave the team (mgmt2-010).
+A team sends a request for a price, credit or refund above the team pricing limit (Product Team: Go-to-Market 7). The request is sent by `pt:capability/price-setting` in Pricing & subscriptions, on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map, Pricing & subscriptions to the Management Team; Management context map, Product Teams to Governance); no other row carries it (open register 2, pt2-028). Price setting `precedes` this capability, only for a price, credit or refund outside the team pricing limit: most prices never leave the team (mgmt2-010). A service credit or refund above the limit may also come from Customer success & accounts, sent by `pt:capability/service-credit-and-refund-decisions` (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle), on its own row, to be drawn; Revenue collection & billing operations applies it once the recorded exception exists.
 
 ## Ends when
 
