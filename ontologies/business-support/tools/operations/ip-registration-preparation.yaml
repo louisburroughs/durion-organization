@@ -115,13 +115,12 @@ operations:
         required: always
     outputs:
       - fact: "The prepared IP registration application"
-        to: "open"
+        to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
     preconditions: [1, 3]
     guarantees: [1]
     errors:
       - "bss.declined.ip-registration-application-not-accepted"
-      - "mgmt.undecided.ip-registration-approval"
     permission: "bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application"
     callers:
       roles:
@@ -134,7 +133,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared application, before it is put forward for Management Team approval."
     open: true
-    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13); by which message is open, since no context-map row carries it (contract open question 1)."
+    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). Still open: no cross-domain contract covers registrations on that row, so no event is defined."
 
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
     purpose: "File an application the Management Team has approved with the offices."
@@ -149,7 +148,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-        note: "Approved there, on Legal's advice, with a decline recorded (Strategy & Governance 13). Open: no context-map row carries the decision back."
+        note: "Approved there, on Legal's advice, with a decline recorded (Strategy & Governance 13); the decision comes back on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11)."
       - fact: "The prepared application, held where the capability sits"
         from: "bss:subdomain/intellectual-property-support"
         personal_data: false
@@ -167,7 +166,6 @@ operations:
     guarantees: [2, 7, 8]
     errors:
       - "bss.not-ready.ip-registration-not-approved-by-management"
-      - "mgmt.undecided.ip-registration-approval"
       - "bss.undecided.ip-registration-fee-payment-route"
       - "bss.undecided.personal-data-to-legal-expert-service"
     permission: "bss:permission/ip-registration-preparation/hand-over-ip-registration-filing"

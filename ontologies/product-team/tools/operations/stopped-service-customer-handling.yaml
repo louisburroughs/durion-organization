@@ -181,9 +181,23 @@ operations:
     open: true
     open_note: "Whether customer success acts on a stopped account is open (contract open question 5)."
 
-events: []
+events:
+  - id: "mgmt:event/non-payment-service-stop/service-stopped"
+    direction: consumes
+    fact: "The stopped-service status: service stopped for non-payment"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "pt:operation/stopped-service-customer-handling/notify-stopped-account"
+  - id: "mgmt:event/non-payment-service-stop/service-resumed"
+    direction: consumes
+    fact: "The stopped-service status: service resumed on payment"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "pt:operation/stopped-service-customer-handling/notify-stopped-account"
 
 open_questions:
-  - "No event is written: the notice to Customer success & accounts stays inside the Customer Experience domain, and the status row from Revenue collection & billing operations has no cross-domain contract yet (owned by the Management Team)."
+  - "The stopped-service status is consumed from the Management Team's two events on its cross-domain contract (open register 2, confirmation 23). No event is written for the notice to Customer success & accounts: it stays inside the Customer Experience domain."
   - "The personal-data flags assume the status and notice may name a customer who is a person; Account health monitoring marks the same status as not personal data. Not reviewed by Data Management & Security."
   - "The Support specialist as reviewer of AI answers is proposed; the graph's mode reason names no reviewer."

@@ -75,8 +75,6 @@ All codes are new in this run and are reported for `errors.md`.
 | An approval or a decline is given for a result that was never drafted | `mgmt.not-found.control-test-result-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a result was drafted |
 | It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
 | Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
-| Findings are to go to Governance for the board's reporting | `mgmt.undecided.control-findings-to-governance-link-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
-| It must be known whether a test belongs to the outside financial audit or to control testing (certification audits stay in Standards, guarantee 8) | `mgmt.undecided.audit-and-control-testing-split-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
 | The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
 
 ## Rules enforced

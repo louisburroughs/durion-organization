@@ -69,11 +69,12 @@ Settled by a source:
 - **First responsibilities are allocated by the team's consensus, before the first TMLU.** A new or transferred member's first responsibilities are allocated by the team's consensus; then the first TMLU is negotiated and agreed by consensus; then it is recorded (steward survey, Team Management 5, 7 December 2026).
 - **Needs come before allocation.** In every journey, a rebuilt team included, the team's needs are identified (TMLU facilitation, `bss:capability/tmlu-needs-identification`, where the team asks for the support) before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5, 7 December 2026). In `bss:journey/new-member-onboarding` needs identification now has its own stage 3, before allocation at stage 4 and the first TMLU at stage 5 (open register 2, bss2-001).
 
+- **Every allocation is the team's consensus.** Whatever binds the team is agreed by the team's consensus (steward survey, Team Management 4); an allocation binds it, so allocations outside onboarding need the team's consensus too (confirmed for `bss.undecided.own-allocation-consensus` by open register 2, confirmation point 16).
+- **A responsibility nobody takes leads to the team's choice.** When no present member can cover a responsibility, the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (steward survey, Team Management 9).
+
 Not settled; each is an open question:
 
-- Whether an allocation outside onboarding and the reallocation journey needs the whole team's consensus. `bss:journey/responsibility-reallocation` has a stage "Consensus on the new allocation", and first responsibilities now need it too.
 - The member and the rest of the team do not agree on first responsibilities.
-- No member agrees to take a responsibility (the departure handover contract leaves the same point open, `bss.undecided.responsibility-no-member-takes`).
 - Where the list of the team's responsibilities comes from.
 - How responsibilities are returned to a member who comes back from a long absence (journey gap).
 
@@ -106,8 +107,8 @@ Which member carries which responsibility, and that a member agreed to carry it,
 
 ## Open questions
 
-1. Settled for first responsibilities: a new or transferred member's first responsibilities are allocated by the team's consensus, before the first TMLU (steward survey, Team Management 5, 7 December 2026). The onboarding journey's allocation stage (stage 4 since open register 2, bss2-001) uses `bss:capability/consensus-decision-making`. Still open: whether every other allocation needs it where a journey has no consensus stage.
-2. **What happens when the member and the rest of the team do not agree** on first responsibilities, or when no member takes a responsibility.
+1. Settled for first responsibilities: a new or transferred member's first responsibilities are allocated by the team's consensus, before the first TMLU (steward survey, Team Management 5, 7 December 2026). The onboarding journey's allocation stage (stage 4 since open register 2, bss2-001) uses `bss:capability/consensus-decision-making`. Settled since: every other allocation needs it too (steward survey, Team Management 4; open register 2, confirmation point 16); journeys that use this capability with no consensus stage are listed for the graph.
+2. **What happens when the member and the rest of the team do not agree** on first responsibilities. Settled: when no member takes a responsibility, the team decides by consensus between a staffing need and outside help (steward survey, Team Management 9).
 3. **Where the list of the team's responsibilities comes from.** `bss:journey/responsibility-reallocation`, stage 1, uses Service catalog publication; no graph relation or context-map row links the service catalog to Responsibilities & TMLUs.
 4. **In what record the allocation is kept**, and whether it is anything apart from the member's TMLU.
 5. **Overlap with Member departure handover.** That capability also "reallocat[es] a departing or long-absent member's responsibilities"; three journeys use both in one stage. Where one ends and the other starts is not recorded.

@@ -29,7 +29,7 @@ Promises shareholders and investors, and the lead of the matter voted on, that a
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The matter needing a vote | The corporate action put to shareholders or investors, and that it has been identified as needing their approval | Open: Governance (Board reporting) or Strategy (Corporate restructuring and transactions) in `mgmt:journey/shareholder-vote`, stage 1; no context-map row carries it (entry, open question 4) | no | always |
-| Those entitled to vote | Who may vote and what each holds | Open: where the share register is kept is not stated (entry, open question 3) | yes: identity and holdings of shareholders and investors | always |
+| Those entitled to vote | Who may vote and what each holds, read from the shareholder register | Governance (Corporate records keeping): the shareholder register sits with the corporate records in Governance (Strategy & Governance 8). Open: no context-map row is named for reading it (open question 2) | yes: identity and holdings of shareholders and investors | always |
 | The rules of the vote | Notice, quorum, the majority needed, consent in writing. Open: not recorded (entry, open question 2) | Open (the charter, investor agreements and law) | no | always |
 | That the materials have passed the disclosure gate | That the notice and voting materials are approved under the disclosure policy | Governance and Compliance. Open: by which link (entry, open question 7) | no | before the notice goes out |
 | The approval of the voting materials | That the accountable role holder has approved the notice and materials | Investor relations officer | no | always, before anything goes out |
@@ -48,7 +48,7 @@ Promises shareholders and investors, and the lead of the matter voted on, that a
 ## Preconditions
 
 1. A matter has been identified as needing shareholder or investor approval (specification, first scenario, first Given; `mgmt:journey/shareholder-vote`, stage 1). Open: which matters do, and who establishes it (entry, open question 1).
-2. Those entitled to vote are known (first scenario, second Given). Open: nothing recorded makes this true (entry, open question 3).
+2. Those entitled to vote are known (first scenario, second Given), from the shareholder register kept with the corporate records in Governance (Strategy & Governance 8).
 3. The rules of the vote are known. Open: nothing recorded makes this true (entry, open question 2); no scenario.
 4. The notice and voting materials have passed the disclosure gate (context map, section 3; `mgmt:journey/shareholder-vote`, stage 2).
 
@@ -67,9 +67,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A vote is asked for and the matter has not been identified as needing one | `mgmt.not-ready.vote-matter-not-identified` (*new*) | No vote is organized on it (guarantee 5) | Take the matter to where it is identified (Governance or Strategy) |
-| Whether a company-level transaction needs a shareholder vote is asked | `mgmt.undecided.corporate-transaction-approval` | Open: the law and the corporate documents are not in the RAG (transaction contract) | Stops and raises the open question |
 | The rules of the vote (who may vote, notice, quorum, majority, consent in writing) are needed and not recorded | `mgmt.undecided.shareholder-vote-rules-not-recorded` (*new*) | No notice goes out and no outcome is certified on an assumed rule | Stops and raises the open question (entry, open question 2) |
-| Those entitled to vote cannot be established | `mgmt.undecided.share-register-not-located` (*new*) | No notice goes out | Stops and raises the open question (entry, open question 3) |
 | The notice is to go out and the materials have not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | Nothing goes out | Take the materials through the disclosure gate |
 | The notice is to go out and the accountable role holder has not approved the materials | `mgmt.not-ready.voting-materials-not-approved` (*new*) | Nothing goes out (guarantee 2) | Take the materials to approval |
 | The accountable role holder declines the materials | `mgmt.declined.voting-materials-not-approved` (*new*) | The materials do not stand and nothing goes out | Change the materials and propose them again |
@@ -77,6 +75,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The count or the outcome is disputed | `mgmt.undecided.vote-outcome-disputed` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
 | The matter is withdrawn before the vote is held | `mgmt.withdrawn.vote-matter-withdrawn` (*new*) | No outcome is certified. Open: what those already given notice are told | Open |
 | A vote is asked about and none was organized on that matter | `mgmt.not-found.shareholder-vote-not-found` (*new*) | Nothing is returned as a vote or an outcome | Checks the matter |
+
+`mgmt.undecided.corporate-transaction-approval` and `mgmt.undecided.share-register-not-located` are no longer raised here (open register 2, Confirmation 16): a company-level transaction is signed only on the board's resolution and any required vote, and whether a vote is required is identified where the matter is led, not here (Strategy & Governance 9; guarantee 5; `mgmt.not-ready.vote-matter-not-identified` covers a matter not yet identified); the shareholder register sits with the corporate records in Governance (Strategy & Governance 8).
 
 A vote that does not approve the matter is an outcome, not an error: it is certified and passed on as it is. What the matter's lead then does is open (entry, open question 6).
 

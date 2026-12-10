@@ -139,7 +139,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 2: the criteria for persistent deadlock. Open question 5: no time limit is recorded. Open question 9: what happens if the team still cannot reach consensus after an escalation has returned the matter to it."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: after a failed consensus, facilitation first, then any member may escalate (Strategy & Governance 7, open question 2); a team that still cannot agree after an escalation returns the matter sends it to The Board with each member's position (tech-066, open question 9)."
 
   - id: "pt:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."

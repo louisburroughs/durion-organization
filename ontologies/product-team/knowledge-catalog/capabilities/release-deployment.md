@@ -32,7 +32,8 @@ Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:
 The graph relates the capability to:
 
 - **Product engineering** (same domain): source of releases. Context-map row "Product engineering | DevOps | releases".
-- **Enterprise risk** (Management Team): destination of delivery risk. Rows "DevOps | delivery risk | Out to the Management Team" (Product Team map) and "Product Teams | Enterprise risk | Delivery risk | Into the Management Team" (Management map), carried by [`devops-to-enterprise-risk-delivery-risk`](../contracts/devops-to-enterprise-risk-delivery-risk.md).
+
+The earlier relation to **Enterprise risk** (Management Team) as the destination of delivery risk is removed (open register 2, confirmation 10, 10 December 2026): `relates_to` `mgmt:subdomain/enterprise-risk` goes from the graph and [`devops-to-enterprise-risk-delivery-risk`](../contracts/devops-to-enterprise-risk-delivery-risk.md) is retired. Delivery risk reaches Enterprise risk only inside the team's risk report, from Release planning and rollback's periodic input (open register, pt-029; open register 2, pt2-036).
 
 Same-domain rows also used: "DevOps | SRE | operational signals". Into DevOps from the Technical Team: "DevOps | pipeline tooling, CI checks".
 
@@ -66,6 +67,7 @@ Settled by a recorded decision or a catalog rule:
 - **The change is tracked by the Management Team**, not here (same policies).
 - **A switch-over release needs two acts (conflict 14, decided 9 December 2026).** The team's recorded consensus to switch (its own decision whether and when, Architecture & Standards 15) is an input; the Product engineer's approval to deploy (Product Development 9) is a separate act. The Product engineer's approval cannot override a consensus not to switch, and the team's consensus does not replace the Product engineer's approval of the change bound for production. No Technical, Procurement or Standards approval of a product's release.
 - **A failed release is rolled back in Release planning and rollback**, with Incident response (`pt:journey/production-release`, stage 6), not here.
+- **Delivery risk is not reported here.** The periodic delivery-risk input comes from Release planning and rollback and is an input to the team's risk report (open register 2, confirmation 10).
 
 Not settled; each is an open question:
 

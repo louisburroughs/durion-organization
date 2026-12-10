@@ -28,6 +28,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # TMLU record keeping

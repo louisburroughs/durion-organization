@@ -88,11 +88,11 @@ Not reported as edges: Reliability monitoring and Incident intake and reporting 
 - Rules: [`../policies/security-incidents-coordinated-below-declared-emergency.md`](../policies/security-incidents-coordinated-below-declared-emergency.md)
 - Decisions: Business Support domain map, Scope decisions, "Data management & security": "In scope, all of it."
 - Decisions: Business Support decisions from the steward survey, Data Management & Security 1 (what is watched and how events arrive) and 5 (an alert starts triage).
-- Cross-domain contracts it relies on: none yet. The decision that holders forward agreed security events implies rows from the Product Teams and Workplace technology & support; they are not yet in the context maps (open question 1).
+- Cross-domain contracts it relies on: none yet. The rows from the Product Teams' SRE and from Workplace technology & support that carry agreed security events are drawn in the Business Support context map; no cross-domain contract is written for them (open question 1).
 
 ## Open questions
 
-1. Which security events each holder sends, and the rows that carry them; what is watched is decided (entry, open question 1).
+1. Which security events each holder sends (entry, open question 1). What is watched is decided (Data Management & Security 1) and the rows that carry the events are drawn, so `bss.undecided.security-monitoring-scope` is no longer raised (confirmed 10 December 2026 under The Board's point 16); only agreed events are collected (guarantee 5).
 2. What "needs action" means (entry, open question 2).
 3. Whether monitoring is bought from security vendors (entry, open question 3).
 4. Personal data in monitoring (entry, open question 4).

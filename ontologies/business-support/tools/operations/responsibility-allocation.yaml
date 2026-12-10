@@ -106,7 +106,7 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.own-allocation-person-not-a-team-member"
       - "bss.not-ready.own-new-member-not-passed-on-for-first-responsibilities"
@@ -114,9 +114,7 @@ operations:
       - "bss.not-permitted.own-responsibility-allocation-by-ai-agent"
       - "bss.declined.own-allocation-changes-no-access"
       - "bss.declined.own-consensus-not-reached"
-      - "bss.undecided.own-allocation-consensus"
       - "bss.undecided.own-first-responsibilities-not-agreed"
-      - "bss.undecided.responsibility-no-member-takes"
       - "bss.undecided.return-from-long-absence"
     permission: "bss:permission/responsibility-allocation/record-responsibility-allocation"
     callers:
@@ -125,7 +123,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "First responsibilities need the team's consensus (steward survey, Team Management 5). Whether other allocations need it, and in what record an allocation is kept, are open (contract open questions 1 and 4)."
+    open_note: "Every allocation needs the team's consensus (Team Management 4 and 5), and a responsibility no present member takes goes to the team's consensus between a staffing need and outside help (Team Management 9). Open: in what record an allocation is kept (contract open question 4), and what follows when the member and the team do not agree first responsibilities (open question 2)."
 
   - id: "bss:operation/responsibility-allocation/withdraw-responsibility-allocation"
     purpose: "Record that a member no longer carries a responsibility, so that it is shown as not allocated."

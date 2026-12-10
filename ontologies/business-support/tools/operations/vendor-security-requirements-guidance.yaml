@@ -259,13 +259,13 @@ events:
     direction: emits
     fact: "The approved result of a vendor check: which published vendor security requirements the vendor's evidence meets and what is missing"
     personal_data: false
-    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    cross_domain_contract: "bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice"
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result"
 
 open_questions:
   - "No operation for the team to make the request or hand in the vendor's evidence: both arrive as input facts, and no context-map row carries them (contract open question 3)."
-  - "The event refers to the cross-domain contract for 'sourcing and vendor advice', the only row towards a Product Team; that row names Sourcing & purchasing advice, not Vendor management advice, and its 'Vendor advice' line is open."
+  - "The event refers to the cross-domain contract for the row 'Vendor management advice' (open register bss-022; contract written, bss2-051), whose 'Exposed' table names the approved check result as the security part of the guidance; it was moved from the 'sourcing and vendor advice' contract in the confirm-apply of 10 December 2026. No Product Team tool design consumes it yet: the receiving side named by that contract is pt:capability/team-vendor-management (pt-finance)."
   - "The check is held in Security policy & risk by Vendor security requirements, which signs off the result (Legal 3; open register bss-041). The check operations here (propose-, approve-, decline-, read-vendor-check-result) and the event vendor-check-result are kept until the steward settles whether they are removed or kept as the team-facing side (contract open question 1); the approver here is the capability's accountable role, as the graph has it, and which role approves is a role question."
   - "What follows when a vendor does not meet a requirement is settled (Legal 3; contract guarantee 10): an exception in Security policy & risk, a compensating control, or not buying, the owning team's choice. No exception or non-conformance operation is designed here: the exception is Security policy & risk's, and nothing passes a result to it (contract open question 4)."
   - "The check comes before the team's choice (Data Management & Security 12) and is a condition of engaging a recruiting partner who handles personal data (People Enablement 10). No operation records a written risk acceptance or an exception: those are the owning team's and Security policy & risk's. No operation starts a re-check when a requirement changes: how a change becomes known here is open (contract open question 8)."

@@ -11,9 +11,9 @@
 #          tech:catalog/contract/tmlu-negotiation (guarantee 2),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10;
 #          Talent Development 4 and other 12),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
-# Not specified because undecided: how the original is handed over once a termination case opens; how long a TMLU
-# record is kept; whether an AI agent may read TMLU records; how a hold or a disposal is confirmed to
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2 and 16)
+# Not specified because undecided: how long a TMLU record is kept; how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
   Keeping the Technical Team's own TMLU records current and accessible to the team, and carrying out the
@@ -65,7 +65,8 @@ Feature: TMLU record keeping
   Scenario: Custody of the original passes to Governance when a termination case opens
     Given a member has a current TMLU in the Technical Team's own TMLU records
     When a termination case concerning the member opens
-    Then custody of the original passes to Governance
+    Then the team sends the original to Governance
+    And the person covering the governance role stores it
     And the team keeps a copy
 
   Scenario: No original passes to Governance without a termination case

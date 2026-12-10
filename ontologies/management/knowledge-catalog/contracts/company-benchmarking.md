@@ -29,7 +29,7 @@ Promises strategy work in Strategy, and Product portfolio management for what co
 | Outside information about other companies | Performance and practices of other companies. Open: the source (entry, open question 2) | Open; the context map has "Industry analysts & associations | Strategy | Market intelligence" | no | always |
 | Analytics methods and common metric definitions | How measures are defined so that they compare | Business analytics methods & training, Business Support (context-map row "Analytics methods and training"; placement in Strategy is open) | no | Open |
 | The comparison of technology practices | A view about the corporation, never about a person | Chief technology officer (candidate role) | no | Open |
-| The approval, or the return | The accountable role holder's decision on the compiled comparison | Chief executive officer (candidate role). Open: whether it is the team's consensus decision (entry, open question 5) | no | always, before anything relies on it |
+| The approval, or the return | The accountable role holder's decision on the compiled comparison | The Management Team's consensus (Consensus decisions & escalation), recorded by the chief executive officer (candidate role): approving the comparison is not on Governance's CEO/CTO list, so consensus decides (Strategy & Governance 1; open register mgmt-088; Confirmation 16 of the second open register) | no | always, before anything relies on it |
 
 ## Outputs
 
@@ -55,7 +55,7 @@ Promises strategy work in Strategy, and Product portfolio management for what co
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.strategy-decision-rights-not-defined` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md); they are new with this contract. `mgmt.undecided.strategy-decision-rights-not-defined` is no longer raised: who approves is settled (Strategy & Governance 1; open register mgmt-088; retired under Confirmation 16 of the second open register, 10 December 2026).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -64,8 +64,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undec
 | The accountable role holder does not approve the compiled comparison | `mgmt.declined.benchmark-comparison-returned` | Nothing is available as approved; the reasons are recorded | Has the comparison compiled again |
 | Which companies or which measures to compare is asked | `mgmt.undecided.benchmark-comparators-and-measures-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | The corporation's own figures or the outside information are to be drawn and no agreed source carries them to Strategy | `mgmt.undecided.benchmark-source-not-agreed` | Nothing is drawn on an invented link | Stops and raises the open question (entry, open questions 2 and 3) |
-| Who may approve is asked: the CEO alone or the team by consensus | `mgmt.undecided.strategy-decision-rights-not-defined` | Nothing is approved on an assumed right | Stops and raises the open question with Governance |
-
 ## Rules enforced
 
 No catalog policy or invariant exists for this capability. It upholds statements of the maps that have no catalog entry:

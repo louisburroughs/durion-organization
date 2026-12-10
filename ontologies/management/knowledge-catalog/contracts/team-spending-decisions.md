@@ -77,7 +77,6 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The request is for another team's funding (for example a Product Team's request beyond its budget) | `mgmt.not-permitted.other-team-funding-not-a-team-spending-decision` | Guarantee 5 | Takes it to Capital planning; how a team asks for a change to its funding envelope between rounds is open there (`mgmt.undecided.funding-envelope-change-between-rounds`) |
 | It must be known whether an item is routine or needs the team's consensus | `mgmt.undecided.team-spending-limits-not-set` | Open; no item is treated as routine on an assumed limit | Stops and raises the open question (open question 1) |
 | The item does not fit what is left of the operating budget | `mgmt.undecided.spending-beyond-operating-budget` | Open | Stops and raises the open question (open question 2) |
-| A member has a personal stake in the item | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance |
 
 ## Rules enforced
 
