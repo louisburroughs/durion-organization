@@ -8,6 +8,10 @@
 # recorded, so most operations are marked open. No operation carries the
 # content of a TMLU out of the team's own TMLU records, and no AI agent may
 # call an operation that reads or changes content.
+#
+# Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2):
+# each team keeps its own originals; Governance receives an original only when a termination case
+# starts, from the member's team, and the person covering the governance role stores it.
 
 id: "pt:tools/operations/tmlu-record-keeping"
 status: draft

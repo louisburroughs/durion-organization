@@ -23,6 +23,7 @@ Draft. Not agreed until the steward approves it. It states the Management Team's
 3. **Out to Business Support.** The TMLU procedures go from Governance to Business Support's TMLU facilitation, which facilitates TMLUs under them.[^3]
 4. **Originals for termination cases only.** Governance holds the original TMLUs for cases that lead to termination. Teams keep their own TMLU records otherwise.[^4]
 5. **To the termination case.** A termination case draws on the original TMLU: the original goes from Governance to Employment & separation.[^5]
+6. **From the member's own team, only when the case starts.** Each team keeps its own originals, Product Teams and Business Support included; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it.[^6]
 
 ## Classification
 
@@ -31,8 +32,8 @@ Draft. Not agreed until the steward approves it. It states the Management Team's
 ## Open questions
 
 - The content of the TMLU procedures is not recorded. The operating model proposes parts (quarterly reviews, amendments as needed, confidential records, restricted AI access, and that acceptance procedures be ratified); it is a working draft and evidence only.
-- When an original passes from a team to Governance, what "a case that leads to termination" covers, and what the team keeps then (gap in `mgmt:journey/termination-tmlu-custody`, stage 2).
-- Whether Management Team members have TMLUs is not ratified (Management domain map, open question 2).
+- What "a case that leads to termination" covers. When an original passes is settled (point 6); for a Management Team member the team keeps a copy (open register 2, mgmt2-065); what a Product Team or Business Support keeps then is not recorded.
+- *Resolved* (Management domain map, open question 2, 7 December 2026): Management Team members have TMLUs.
 - No context-map row carries the procedures to the Product, Technical or Management Teams' Responsibilities & TMLUs directly; the only row is to Business Support's TMLU facilitation.
 - Which law applies to a TMLU as an employment record (US federal and the states involved, which are not listed; Canada by province) is not in the RAG; no law is stated here.
 

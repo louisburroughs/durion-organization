@@ -130,5 +130,5 @@ No edge to `mgmt:capability/tmlu-procedure-stewardship` (same stage of `pt:journ
 6. What becomes of the record of a member who leaves, is removed or transfers.
 7. Settled (second-register confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it (guarantee 9). Still open: whether the Product Team keeps a copy (decided for the Technical Team, Team Management 10, and the Management Team, mgmt2-065, not stated for Product Teams); which subdomain tells the team that a termination case has started, given that in a termination the team is told when the member is told, never before (steward survey, Management 15); and who covers the governance role when its holder is the member concerned (a role question, Management domain map open question 13).
 8. Settled; no longer open: applying a legal hold needs no approval from the TMLU steward (guarantee 5; Business Support steward survey, Coaching & Advice 12).
-9. Guarantees 5 and 6 have no scenario.
+9. Guarantees 5, 6 and 9 and precondition 4 have no scenario.
 10. Employment-record law for a TMLU: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.
