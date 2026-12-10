@@ -19,6 +19,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-026)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Signing authority register: capability contract
