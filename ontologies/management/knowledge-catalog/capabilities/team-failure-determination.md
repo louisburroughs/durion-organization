@@ -57,7 +57,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- The criteria for "failing" are not defined, so no determination can be tested against a rule.
+- The figures behind "failing" are not set. The shape is set as draft policy content (The Board, P-56, 10 December 2026, recommended by `pt-product-evolution` and `pt-finance`): Product portfolio management sets an envelope, a time box and milestones for a new product; a review, never automatic, follows missed milestones, losses beyond the envelope over a set number of periods, or a team that cannot keep the product supported. The figures are decided later. Outside Financial Advisory, the Portfolio steward reads a product's P&L view only for a portfolio decision on that product (The Board, R-10).
 - The product's results have not come back from its team.
 - The team disagrees with the determination, or was not heard before it.
 - A determination of failing is taken as the referral of a case that may end in termination (`mgmt:journey/termination`, stage 1).
@@ -88,7 +88,7 @@ A determination is about a team and its product, not about a person, and the pro
 
 ## Open questions
 
-1. **The criteria for "failing"** are not defined (gap in `mgmt:journey/failing-team-response`, stage 3). Until they are, the determination is a judgement with no recorded test, and no rule says which signals are monitored.
+1. **The criteria for "failing"**: the shape is set (P-56: missed milestones, losses beyond the envelope over a set number of periods, a team that cannot keep the product supported; a review, never automatic), the figures are not (gap in `mgmt:journey/failing-team-response`, stage 3, to be narrowed to the figures). Until they are, the determination is a judgement against that shape.
 2. Settled (Strategy & Governance 11, Strategy & Governance 1): the determination, and the choice of response to a failing team, are reached by the Management Team's consensus. A team's health and financial risk reach the portfolio review inside its results report, with Enterprise risk's register summary on a new row and benchmarks and pricing advice as optional inputs. The graph's accountable role is still a candidate.
 3. **Hearing of the team** before the determination: "No capability gives the team a hearing before determination; the step is a proposal" (same journey, stage 2). Whether the team may contest the determination is not recorded.
 4. **From failing to termination.** `mgmt:journey/termination`, stage 1, lists this capability under "Referral of the case". The failing-team journey's responses are support, cover, rebuilding, transfer or retirement, none of which is termination. Whether a determination of failing refers members to a termination case, who refers them, and what is passed to Employment & separation is not recorded; no context-map row carries it.

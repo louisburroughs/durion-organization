@@ -38,9 +38,13 @@ operations:
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: false
         required: always
-        note: "Whether a steward is a role or a named member is open (contract open question 2)."
+        note: "Each steward is a role id, never a named member (contract open question 2, decided)."
       - fact: "The domain list"
         from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "The prefix check"
+        from: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
         required: always
     outputs:
@@ -48,10 +52,11 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 9, 10]
     errors:
       - "pt.not-ready.bundle-decisions-not-agreed"
       - "pt.not-ready.domain-stewards-not-allocated"
+      - "pt.declined.ontology-prefix-already-listed"
     permission: "pt:permission/ontology-bundle-setup/check-setup-readiness"
     callers:
       roles:
@@ -60,7 +65,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No row carries the decision or the allocation into Product Ontology (contract open question 4)."
+    open_note: "The decision travels on row 130; the allocation row (Responsibilities & TMLUs to Catalog stewardship & change control, by role) is decided but not yet drawn (contract open question 4)."
 
   - id: "pt:operation/ontology-bundle-setup/record-bundle-setup"
     purpose: "Set up the bundle from the team's decisions: name, permanent prefix, root index with routing description, licence, stewards, decision rights and layer statuses."
@@ -83,13 +88,17 @@ operations:
       - fact: "The layout and identifier conventions"
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
-        required: open
-        note: "Which row carries them is open (contract open question 5)."
+        required: always
+        note: "On the existing row 366; an input the team adopts (contract open question 5, decided)."
+      - fact: "The prefix check"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
       - fact: "An explicit publication decision"
-        from: "open"
+        from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "Only when one is made; where it is made is open (contract open question 7)."
+        note: "Only when one is made; the team's consensus decision on row 130 (contract open question 7, decided)."
     outputs:
       - fact: "The ontology bundle"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -97,12 +106,17 @@ operations:
       - fact: "The prefix"
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
+      - fact: "The new prefix entry"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
       - "pt.not-ready.bundle-decisions-not-agreed"
       - "pt.declined.vote-or-tie-breaker"
       - "pt.not-ready.domain-stewards-not-allocated"
+      - "pt.declined.steward-named-as-person"
+      - "pt.declined.ontology-prefix-already-listed"
       - "pt.not-permitted.ontology-prefix-change"
       - "pt.not-permitted.matter-reserved-outside-team"
     permission: "pt:permission/ontology-bundle-setup/record-bundle-setup"
@@ -112,7 +126,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Licence advice is sought only on the team's request, never as a step of setup (second confirmation cycle, 10 December 2026, Q-129; contract open question 3 decided). Still open: whether stewards are named members (contract open question 2)."
+    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Licence advice is sought only on the team's request (Q-129). Stewards are role ids, the prefix is checked against and recorded in the shared model registry, and publication is the team's consensus decision (open register 3, pt3-045). Still open: the two new error codes are not yet in errors.md, and no row names the recording of the prefix in the registry."
 
   - id: "pt:operation/ontology-bundle-setup/record-layer-status"
     purpose: "Record the status of a layer of the bundle (empty, drafted or in use)."
@@ -176,5 +190,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event: no cross-domain contract carries anything from this capability; the team's decision and the stewardship allocation reach it by no context-map row (contract open questions 4 and 5). Licence advice, on the team's request, travels on the widened two-way row with Intellectual property support (Q-129), with no cross-domain contract and no operation here."
-  - "The personal-data flags assume stewards are recorded as roles; if named members are recorded, the bundle holds personal data (contract open question 2)."
+  - "No event: no cross-domain contract carries anything from this capability. The team's decision travels on row 130, the conventions on row 366, and the stewardship allocation on a decided row not yet drawn (contract open questions 4 and 5). Licence advice, on the team's request, travels on the widened two-way row with Intellectual property support (Q-129), with no cross-domain contract and no operation here."
+  - "No personal data: stewards are recorded as role ids, never named members (contract open question 2, decided)."

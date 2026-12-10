@@ -38,6 +38,25 @@ Feature: Corporate capital spending planning
     Then the item is taken to the board for approval
     And the item is not approved, and nothing is passed on to be bought, until the board has approved it
 
+  Scenario: An item in the approved budget, within 5% and 12 months, is routine
+    Given a planned capital item is in the board-approved annual budget
+    And it is not a single commitment above 5% of the annual operating budget
+    And it does not commit the corporation for longer than 12 months
+    When the Management Team considers the item
+    Then the item is a routine item, decided inside the team
+
+  Scenario Outline: An item outside the approved budget, above 5% or longer than 12 months goes to the board
+    Given a planned capital item <condition>
+    When the Management Team considers the item
+    Then the item is a larger item
+    And it is not decided inside the team
+
+    Examples:
+      | condition                                                          |
+      | is not in the board-approved annual budget                         |
+      | is a single commitment above 5% of the annual operating budget     |
+      | commits the corporation for longer than 12 months                  |
+
   Scenario: A recorded capital decision reaches Procurement
     Given the Management Team has decided a routine capital item, or the board has approved a larger one
     When what the plan provides for is passed on to Procurement

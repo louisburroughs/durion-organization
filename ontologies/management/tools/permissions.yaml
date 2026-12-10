@@ -5614,7 +5614,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: Lets the holder, or an AI agent acting for them, record a pay and reward decision that applies by rule the one published rate of the employee's role; it touches personal data and allocates no team's profit share.
+  description: Lets the holder, or an AI agent acting for them, apply by rule the one published rate of an employee's role, record the pay and reward decision and pass it to payroll; it touches personal data and allocates no team's profit share.
   described: true
 - id: mgmt:permission/payment-dispute-handling/read-payment-dispute
   capability: mgmt:capability/payment-dispute-handling
@@ -5754,7 +5754,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record Durion's payroll tax registration with a tax or unemployment authority where people work, so that withholding can be set up.
+  description: Lets the holder register Durion for a state's payroll tax withholding and unemployment accounts where it has none yet, so that withholding can be set up.
   described: true
 - id: mgmt:permission/payroll-tax-withholding/record-new-hire-report
   capability: mgmt:capability/payroll-tax-withholding
@@ -5764,7 +5764,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record that a new hire has been reported to the state new-hire reporting agency; it touches personal data about the employee.
+  description: Lets the holder report a new employee to the state where the person works, as Compliance has published the obligation; it passes personal data to a state agency.
   described: true
 - id: mgmt:permission/payroll-tax-withholding/check-withholding-set-up
   capability: mgmt:capability/payroll-tax-withholding
