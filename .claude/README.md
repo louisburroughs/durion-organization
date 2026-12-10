@@ -46,15 +46,15 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 ## Agent teams
 
-The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation; if they still cannot agree, it goes to The Board, the user. Use the `team-consensus` skill.
+The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation. A team other than the Management agents goes to Business Support for mediation, then to the Management agents for a decision, which binds it except on a hiring decision; The Board, the user, weighs in only when the Management agents cannot agree (The Board, 10 December 2026). Use the `team-consensus` skill.
 
 | Team | Members | Facilitation | Escalation | Still no consensus |
 | --- | --- | --- | --- | --- |
 | Founder agents | `durion-ceo`, `durion-cto` | none | none | The Board |
 | Management agents | `mgmt-human-resources`, `mgmt-strategy-governance`, `mgmt-risk-compliance`, `mgmt-finance-investor-relations`, `mgmt-shared-operations`, `mgmt-team-management` | `bss-coaching-advice` | Founder agents | The Board |
-| Business Support agents | `bss-service-management`, `bss-financial-advisory`, `bss-legal`, `bss-coaching-advice`, `bss-people-enablement`, `bss-marketing-analytics-enablement`, `bss-procurement-advisory`, `bss-data-management-security`, `bss-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
-| Technical agents | `tech-experimentation-innovation`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `tech-talent-development`, `tech-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
-| Durion Product Team | `pt-product-development`, `pt-go-to-market`, `pt-customer-experience`, `pt-product-ontology`, `pt-management`, `pt-finance`, `pt-product-evolution`, `research-librarian`, `context-map-cartographer`, `knowledge-steward`, `ontology-consistency-reviewer` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
+| Business Support agents | `bss-service-management`, `bss-financial-advisory`, `bss-legal`, `bss-coaching-advice`, `bss-people-enablement`, `bss-marketing-analytics-enablement`, `bss-procurement-advisory`, `bss-data-management-security`, `bss-team-management` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
+| Technical agents | `tech-experimentation-innovation`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `tech-talent-development`, `tech-team-management` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
+| Durion Product Team | `pt-product-development`, `pt-go-to-market`, `pt-customer-experience`, `pt-product-ontology`, `pt-management`, `pt-finance`, `pt-product-evolution`, `research-librarian`, `context-map-cartographer`, `knowledge-steward`, `ontology-consistency-reviewer` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
 
 ## Topics shared across teams
 

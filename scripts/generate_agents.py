@@ -169,6 +169,10 @@ def route_lines(key, teams, board):
         lines.append(f"If the members cannot agree, `{t['facilitation']}` helps them find a way through: {t['facilitation_kind']}. It advises; it does not decide.")
     if t.get("escalation"):
         esc = teams[t["escalation"]]["title"] + " (" + ", ".join(f"`{a}`" for a in teams[t["escalation"]]["all"]) + ")" if t["escalation"] in teams else f"`{t['escalation']}`"
+        if t.get("escalation_decides"):
+            lines.append(f"Then the matter goes to {esc} for a decision: {t['escalation_kind']}.")
+            lines.append(f"{t['unresolved']} Your team never sends a matter to **{board}** itself.")
+            return lines
         lines.append(f"Then the matter is escalated to {esc}: {t['escalation_kind']}. An escalation gives a new perspective; it never decides for the team, which must then agree itself.")
     lines.append(f"If the team still cannot agree, the matter goes to **{board}** (the user), with each member's position. {'' if t.get('escalation') else t['unresolved']}".rstrip())
     return lines
@@ -296,12 +300,13 @@ def render_index(model, names, common, agent_hosts, topics, teams=None, board=No
     total_s = sum(len(d["subdomains"]) for t in model for d in t["domains"])
     out += ["", f"{total_d} domain agents covering {total_s} subdomains.", "",
             "## Agent teams", "",
-            f"The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation; if they still cannot agree, it goes to {board}, the user. Use the `team-consensus` skill.", "",
+            f"The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation. A team other than the Management agents goes to Business Support for mediation, then to the Management agents for a decision, which binds it except on a hiring decision; {board}, the user, weighs in only when the Management agents cannot agree (The Board, 10 December 2026). Use the `team-consensus` skill.", "",
             "| Team | Members | Facilitation | Escalation | Still no consensus |", "| --- | --- | --- | --- | --- |"]
     for k, t in teams.items():
         esc = teams[t["escalation"]]["title"] if t.get("escalation") in teams else (f"`{t['escalation']}`" if t.get("escalation") else "none")
         fac = f"`{t['facilitation']}`" if t.get("facilitation") else "none"
-        out.append(f"| {t['title']} | {', '.join(f'`{a}`' for a in t['all'])} | {fac} | {esc} | {board} |")
+        last = f"{board}, if the Management agents cannot agree" if t.get("escalation_decides") else board
+        out.append(f"| {t['title']} | {', '.join(f'`{a}`' for a in t['all'])} | {fac} | {esc} | {last} |")
     out += ["",
             "## Topics shared across teams", "",
             "Agents in the same topic cross-reference each other and flag conflicts instead of contradicting each other (`topics.yaml`). For a question on one of these topics, use the `route-to-domain-agent` skill to consult every agent listed.", "",
