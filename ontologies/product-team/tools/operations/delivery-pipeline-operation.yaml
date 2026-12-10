@@ -258,7 +258,59 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  # Technical Team tooling offered on the row "pipeline tooling, CI checks": an optional input the
+  # team takes into its pipeline as a pipeline change (Product Development 3 and 8). Consumers named
+  # in open register 2, confirmation 23.
+  - id: "tech:event/pipeline-tooling-provision/pipeline-tooling-released"
+    direction: consumes
+    fact: "The release of pipeline tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/component-inventory-tooling/inventory-tooling-available"
+    direction: consumes
+    fact: "The component inventory tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/dependency-watch-tooling/watch-tooling-available"
+    direction: consumes
+    fact: "The dependency watch tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/documentation-and-permissions-checks/checks-available"
+    direction: consumes
+    fact: "A release of the documentation and permissions checks"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/mcp-catalog-refresh/catalog-refresh-step-offered"
+    direction: consumes
+    fact: "That a catalog refresh step is offered as pipeline tooling, with the released generator version it runs"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/ontology-check-integration/pipeline-steps-available"
+    direction: consumes
+    fact: "Approved pipeline steps"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+  - id: "tech:event/release-and-roll-back-practice/release-and-roll-back-tooling-available"
+    direction: consumes
+    fact: "The release and roll-back tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
 
 open_questions:
   - "No event is written: the only cross-domain contract on this capability's side is the Technical Team's, into DevOps; nothing crosses out of DevOps on a contract."

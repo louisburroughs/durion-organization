@@ -57,7 +57,7 @@ Promises the corporation that its strategy against financial fraud is set in Com
 5. Expenses and company cards are covered by the strategy and their fraud controls are operated in Accounting & financial reporting ("Expenses and company cards are covered by the strategy and controlled in Accounting & financial reporting"; policy, point 4).
 6. The fraud risk the strategy addresses is passed to Enterprise risk for the register ("The fraud risk the strategy addresses reaches the enterprise risk register"; graph edge).
 7. Nothing is invented where the strategy's content, its review interval or who agrees it is not recorded: the work stops on the open question (entry, open questions 1 and 2).
-8. Where suspected fraud implicates the Financial controller, or anyone else in Accounting & financial reporting, it is not investigated there: the finding passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator ("Fraud implicating the Financial controller is investigated under Compliance"; steward survey Risk & Compliance 15 and Finance & Investor Relations 9). No capability in Compliance runs that investigation yet; this contract promises only where it is placed.
+8. Where suspected fraud implicates the Financial controller, or anyone else in Accounting & financial reporting, it is not investigated there: the finding passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator ("Fraud implicating the Financial controller is investigated under Compliance"; steward survey Risk & Compliance 15 and Finance & Investor Relations 9). The investigation runs in `mgmt:capability/controller-fraud-outside-investigation`; this contract promises only where it is placed.
 9. Every other finding reaches Compliance without names; the strategy is revised from what a finding shows about controls, never from who was involved (steward survey Finance & Investor Relations 9; guarantee 4). No scenario of its own.
 
 ## Error behaviour
@@ -85,7 +85,7 @@ Edges to other capabilities of *Investigating suspected financial fraud* (`mgmt:
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`) | precedes | Fraud-prevention strategy | Stage 5 before stage 6; precondition 1 rests on its findings, but no context-map row carries them to Compliance, so `requires` is not claimed until the link is agreed |
+| Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`) | precedes | Fraud-prevention strategy | Stage 5 before stage 6; precondition 1 rests on its findings, which reach Compliance over the row Accounting & financial reporting to Compliance. `requires` is not claimed: no decision names the edge (open question 3) |
 | Financial fraud controls (`mgmt:capability/financial-fraud-controls`) | requires | Fraud-prevention strategy | The controls' precondition 1: the strategy has reached Accounting & financial reporting (financial fraud controls contract) |
 | Fraud-prevention strategy | parallel_with | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Both used in stage 6; booking the loss does not wait on the strategy, nor the strategy on the booking |
 
@@ -101,8 +101,8 @@ Edges to other capabilities of *Investigating suspected financial fraud* (`mgmt:
 
 1. Who agrees the strategy (entry, open question 1).
 2. Its content and review interval (entry, open question 2).
-3. How findings and the operation of the controls come back from Accounting & financial reporting (entry, open question 3).
+3. *Settled for findings (steward survey Finance & Investor Relations 9, as amended by the second open register's Confirmation 20; confirmations of 10 December 2026, point 16):* findings reach Compliance without names, or by named hand-over where someone in Accounting & financial reporting is implicated, over the row Accounting & financial reporting to Compliance; `mgmt.undecided.fraud-findings-link-not-agreed` is no longer raised here. Still open: how the operation of the controls comes back (entry, open question 3), and whether financial fraud investigation now `requires` this capability (no decision names the edge).
 4. Whether the strategy reaches Payables directly (entry, open question 4).
 5. Whether payroll is covered (entry, open question 5).
 6. Whether the strategy is an obligation in the obligations register (entry, open question 6).
-7. Steward survey Risk & Compliance 15 and Finance & Investor Relations 9 place an investigation implicating the Financial controller, or anyone in Accounting & financial reporting, under Compliance with an outside investigator, on a named hand-over (guarantee 8). No capability, operation, outside-investigator anti-corruption layer or error code exists for it; they are listed in the steward-survey knock-on notes (entry, open question 9).
+7. Steward survey Risk & Compliance 15 and Finance & Investor Relations 9 place an investigation implicating the Financial controller, or anyone in Accounting & financial reporting, under Compliance with an outside investigator, on a named hand-over (guarantee 8). It runs in `mgmt:capability/controller-fraud-outside-investigation` (open register mgmt-065; second open register mgmt2-032).

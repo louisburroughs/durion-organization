@@ -28,6 +28,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-054)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team vendor exit planning: capability contract

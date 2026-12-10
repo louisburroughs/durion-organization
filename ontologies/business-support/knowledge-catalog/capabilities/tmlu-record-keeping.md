@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
 ---
 
 # TMLU record keeping

@@ -69,9 +69,8 @@ The Management Team learns which earlier steps have been taken from Business Sup
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The team's members have not decided to escalate | `pt.not-ready.escalation-not-decided-by-members` | Nothing; nothing is escalated |
-| A hiring decision is to be escalated and consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` | Nothing; nothing is escalated |
-| An issue that is not a hiring decision is to be escalated and no procedure says how | `pt.undecided.escalation-procedure-not-defined` | Open (open question 5) |
+| No member has decided to escalate (only a draft exists) | `pt.not-ready.escalation-not-decided-by-members` | Nothing; nothing is escalated |
+| A matter is to be escalated and consensus facilitation has not been tried | `pt.not-ready.consensus-facilitation-not-tried` | Nothing; nothing is escalated |
 | The outcome of an escalated matter that is not a reserved matter (a hiring decision or any other) is to be used as the team's decision | `pt.declined.escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
 | The team reaches consensus after escalating | `pt.withdrawn.escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 6) |
 
@@ -88,7 +87,7 @@ The Management Team learns which earlier steps have been taken from Business Sup
 2. The row mixes limits, contract signature and escalations. Whether each flow gets a row and a contract of its own is not decided; limits and contract signature are not covered here, and the limits are Governance's to expose.
 3. What an escalated issue holds, and whether anything about a named member or a candidate crosses.
 4. Settled (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039): on a matter that is not a hiring decision the outcome is direction that returns the matter to the team, binding only on a reserved matter. The row for `pt.undecided.escalation-outcome-for-other-matters` was removed.
-5. The escalation procedure and the criteria for persistent deadlock (Product Team domain map, open question 2).
-6. What happens when the team reaches consensus after escalating, and when it still cannot after a hiring decision is returned.
+5. Settled (Management decisions steward survey, Strategy & Governance 7; second-register confirmations 15 and 16): direct discussion and consensus facilitation come before escalation, any member may escalate once facilitation has failed, and a reserved matter is referred, not escalated. The row for `pt.undecided.escalation-procedure-not-defined` was removed on 10 December 2026.
+6. What happens when the team reaches consensus after escalating. Settled for a matter it still cannot agree after the return (tech-066; second-register confirmation 6): it goes to The Board with each member's position, through Governance, which puts it to the board.
 7. Which Management Team role receives and resolves it.
 8. Whether the three teams' escalation links (Product Team, Business Support, Technical) should be one contract written once (`tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated`, open question 5).

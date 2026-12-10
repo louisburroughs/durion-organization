@@ -154,7 +154,6 @@ operations:
       - "tech.declined.team-risk-report-not-accepted"
       - "tech.declined.outside-team-risk-reporting"
       - "tech.not-permitted.member-named-in-team-risk-report"
-      - "tech.undecided.team-risk-report-link-not-agreed"
       - "tech.not-ready.team-risk-report-not-agreed"
     permission: "tech:permission/team-risk-reporting/approve-team-risk-report"
     callers:

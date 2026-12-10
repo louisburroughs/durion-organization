@@ -15,6 +15,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations other 19; Strategy & Governance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Board membership changes: capability contract
@@ -93,7 +95,7 @@ No edge to Investor reporting (`mgmt:capability/investor-reporting`), which shar
 
 ## Open questions
 
-1. How a change is approved, and who gives the decision (entry, open question 1). Precondition 2 cannot be tested until this is answered.
+1. *Settled* (Finance & Investor Relations other 19; Strategy & Governance 1; Confirmation 16 of the second open register): board membership follows the stockholders' election or the investor agreement, and Governance records it (entry, open question 1). Which act applies to which seat depends on the investor agreements and Delaware (US) law, neither in the RAG; who may propose a change other than an investors' nomination stays open.
 2. The conflict-of-interest check of a nominee (entry, open question 3): the input is listed and left Open.
 3. No context-map row carries the fact of the change from Governance to Existing investor relations for notice to investors; Brand & corporate communications is in the same domain and may share a model.
 4. Guarantee 5 has no scenario; guarantee 2's approval and precondition 3 rest on a candidate mode.

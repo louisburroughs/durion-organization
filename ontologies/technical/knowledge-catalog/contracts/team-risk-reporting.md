@@ -113,7 +113,7 @@ No edge to the other stage 1 capabilities (Business Support's Team risk reportin
 
 ## Open questions
 
-1. No context-map row carries the team's delivery and financial risk to Enterprise risk; guarantee 2 and the second output rest on a graph edge and the Management domain map only (entry, open question 1).
+1. *Narrowed (open register tech-068; open register 2, confirmation 16):* the Technical context map now has the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" from Project management to the Management Team, so `tech.undecided.team-risk-report-link-not-agreed` is no longer used. Left as work: no cross-domain contract and no event for the report (entry, open question 1).
 2. What a team risk is and how it is described (entry, open question 2).
 3. When reporting happens; precondition 1 rests on it (entry, open question 3). Settled (Risk & Compliance 5): one approved report is given each cycle, and it says "no risk" when there is none (guarantee 8).
 4. *Closed (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk; "the team's own rules" is read as the Technical Team's consensus (entry, open question 4).
