@@ -67,20 +67,23 @@ Feature: Consensus facilitation
     Given a team's discussion has been facilitated at its request
     When the facilitation ends
     Then Business Support reports to the team that its help has ended, so that the team's record of the request closes
+    And the report carries only the request reference, no coaching content and no outcome
     And whether the team reached consensus is not noted in Business Support
+    And the team's own decision does not wait for the report
 
   Scenario: The Business Support Team's own disagreement is facilitated by a member not party to it
     Given the Business Support Team cannot reach consensus on a matter
     When it asks for consensus facilitation
     Then a Coaching & Advice member who is not party to the matter steps outside the debate and mediates
     And that member takes no side on the matter
+    And if mediation does not bring consensus, the matter goes to the Management Team for a decision
 
   Scenario: A first TMLU a transferred member and the team cannot agree is mediated by a member outside the debate
     Given a member has transferred into a team
     And the member and the team cannot agree the member's first TMLU
     When the team asks for help
     Then a Coaching & Advice member who steps outside the debate mediates, taking no side
-    And a first TMLU still not agreed goes to Governance for a new perspective and returns to the team
+    And a first TMLU still not agreed goes to the Management Team for a decision
     And the transfer stands
 
   Scenario: A data owner asks for facilitation on a data problem it has not fixed

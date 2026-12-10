@@ -93,8 +93,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 ## Open questions
 
-1. What the capability does at stage 2 of `pt:journey/product-transfer`: a receiving team or successors are not among the three audiences the graph names, and no context-map row carries the published language to them.
-2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify).
+1. *Decided* (third open register, pt3-043.3, 10 December 2026): nothing of its own at stage 2 of `pt:journey/product-transfer` (guarantee 7). `pt.undecided.published-language-in-product-transfer` retires with no replacement; the gap on that stage can be removed in the graph.
+2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify). The third open register (pt3-045, `ontology-bundle-setup` open question 7, 10 December 2026) settled that a decision to publish part of the curated catalog is the team's consensus decision under its decision rights (row 130), and that licensing to others stays reserved outside the team. Whether that also retires `pt.undecided.publication-outside-the-team` is not stated there, so the code stays.
 3. *Decided* (Product Evolution 16): it does; the version is recorded at approval, before publishing, in every journey. The journeys whose stages do not yet show that order (for example `pt:journey/product-transfer`, stage 2) are listed in the survey knock-on notes.
 4. What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired.
 5. Whether the product's own AI agent reads the published language unattended when it answers customers; not examined.

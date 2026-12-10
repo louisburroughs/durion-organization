@@ -50,7 +50,7 @@ operations:
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [1, 3, 4]
-    guarantees: [2, 4, 5, 8]
+    guarantees: [2, 4, 5, 8, 9]
     errors:
       - "mgmt.not-found.bonus-allocation-not-received"
       - "mgmt.not-ready.bonus-allocation-facts-missing"
@@ -104,7 +104,7 @@ operations:
         to: "pt:subdomain/profit-participation-allocation"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-found.bonus-allocation-not-received"
       - "mgmt.not-ready.bonus-allocation-facts-missing"
@@ -162,8 +162,9 @@ events:
     operation: "mgmt:operation/bonus-payout/record-bonus-allocations"
 
 open_questions:
-  - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) is carried by the Product Team's cross-domain contract pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations; record-bonus-allocations consumes its event under the Product Team's own id (second open register, Confirmation 23, 10 December 2026). The other teams' allocations have no row or contract yet."
+  - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) is carried by the Product Team's cross-domain contract pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations; record-bonus-allocations consumes its event under the Product Team's own id (second open register, Confirmation 23, 10 December 2026). For the other teams the row is drawn (Technical line 290, Management line 450; also Business Support and the Management Team's own Team budget & profit-share allocation); no cross-domain contract or event yet (third open register, conflict A10 and tech3-040). The Technical Team's event is to be tech:event/profit-share-allocation/bonus-allocations-agreed; this entry is removed once the contracts and events exist."
   - "What is checked before paying, and what follows a failed check, are settled (steward survey Human Resources 13; Product Team Finance 3); no error code yet covers an unrecorded decision, a Management Team allocation without board-approved rules, or a failing item."
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
-  - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13), but no context-map row carries them yet, so only the Product Team's source is named."
+  - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13). The row is drawn (Technical line 290, Management line 450); no cross-domain contract or event yet, so only the Product Team's source is named (third open register, conflict A10)."
+  - "An allocation already in a pay run is never edited: a revision is a new record naming the one it corrects, agreed by the team's consensus; an increase is paid in the next run; a decrease is recorded as 'difference not recovered', and a paid bonus is never recovered until the recovery rule is set (contract guarantee 9; pt3-049; P-47). Every corporate bonus counts toward the overtime rate of hourly staff (contract guarantee 10; P-59). No operation records a revision separately: record-bonus-allocations takes it as a new allocation record."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

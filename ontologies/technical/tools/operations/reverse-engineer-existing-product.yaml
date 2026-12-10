@@ -31,8 +31,8 @@ operations:
       Use it when a method gap is named, for example from what a team found running the tooling. An
       AI agent may draft the revision; it is used only once the Ontology methodologist approves it.
     when_not_to_use: >-
-      It changes no team's drafts or ontology. Do not draft handling of personal data in artifacts on
-      an assumption: it is open.
+      It changes no team's drafts or ontology. A revision may not loosen the personal-data rule:
+      artifacts are read only inside the team's environment and drafts carry no values (P-69 A).
     inputs:
       - fact: "A drafted method revision"
         from: "tech:role/ontology-methodologist"

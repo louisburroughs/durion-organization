@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046)
 ---
 
 # AI agent standards proposal: capability contract
@@ -51,6 +52,7 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 3. For a revision: the AI standards concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
 4. For anything to be proposed: Agent requirements drafting has handed over a finished draft; nothing is drafted here (scenario "AI agent requirements are not drafted here"; steward survey, Architecture & Standards 4 and AI & Agent Engineering 5).
 5. For a submitted proposal to be read: it has been submitted (guarantee 1).
+6. For a resubmission of requirements Standards returned: the new version answers each of Standards' recorded reasons (third open register, tech3-046).
 
 ## Guarantees
 

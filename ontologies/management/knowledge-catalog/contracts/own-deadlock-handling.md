@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-28, E-0 to E-3)
 ---
 
 # Own-deadlock handling: capability contract
@@ -123,6 +124,6 @@ No edge to Decision conflict handling: it is in stage 5 here and in the same sta
 4. No cross-domain contract carries the coaching row, the row does not name the steps already taken as a fact that comes back, and no row carries the referral or Governance's operating rules. The tool design has no event.
 5. *Settled (steward survey decision, Strategy & Governance 6):* the Management Team resolves another team's escalated deadlock by its own consensus, and this route applies when that fails (guarantees 7 and 12). Which role tells the escalating team that the matter has stalled is Governance's.
 6. A deadlock on the team's own matter that the decider is party to (on an escalated matter, guarantee 12) is still open. A team that still cannot reach consensus after direction: settled on 10 December 2026 (The Board, D-02) and now written as guarantee 17; kept by The Board's escalation answers of the same day (E-1: the Management Team's own disagreements keep their path). Still open: what follows on a hiring decision if the team cannot reach consensus after The Board's direction. (A reserved matter on which the CEO and the CTO do not agree now has a code, guarantee 15.)
-9. Guarantee 7 and The Board's escalation answers (E-0, 10 December 2026): E-0 says The Board weighs in when the Management Team cannot reach consensus on another team's matter; guarantee 7 applies this route (coaching, then the CEO or the CTO, then The Board) to that failure. Whether the CEO or the CTO step comes before The Board on another team's escalated matter is a point to confirm (third open register, apply notes `apply-3/mgmt-team-management.md`).
 7. Guarantee 8 rests on a candidate mode.
 8. Whether any law or corporate document bears on a deadlock among those who run the corporation (United States: Delaware; Canada would differ) is not in the RAG.
+9. Guarantee 7 and The Board's escalation answers (E-0, 10 December 2026): E-0 says The Board weighs in when the Management Team cannot reach consensus on another team's matter; guarantee 7 applies this route (coaching, then the CEO or the CTO, then The Board) to that failure. Whether the CEO or the CTO step comes before The Board on another team's escalated matter is a point to confirm (third open register, apply notes `apply-3/mgmt-team-management.md`).

@@ -70,7 +70,6 @@ operations:
       - "pt.not-ready.catalog-version-not-recorded"
       - "pt.not-permitted.publishing-changes-no-meaning"
       - "pt.undecided.publication-outside-the-team"
-      - "pt.undecided.published-language-in-product-transfer"
     permission: "pt:permission/approved-knowledge-publishing/publish-approved-catalog"
     callers:
       roles:
@@ -175,7 +174,7 @@ events:
     operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
 
 open_questions:
-  - "No operation makes the published language available to a receiving team or successors: what the capability does at stage 2 of pt:journey/product-transfer is not recorded (contract open question 1)."
+  - "No operation makes the published language available to a receiving team or successors, by design: in a product transfer the capability does nothing of its own; the bundle passes by Product handover and the version history on the row to Product succession & continuity (third open register, pt3-043.3, 10 December 2026; contract guarantee 7)."
   - "No operation publishes catalog content outside the team: who makes an explicit publication decision is not recorded (contract open question 2)."
   - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 4)."
   - "The three events have no consuming side yet: the receiving capabilities have no tool design."

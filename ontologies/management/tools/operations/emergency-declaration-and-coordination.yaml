@@ -39,7 +39,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Enterprise risk declares (steward survey Risk & Compliance 1); which role declares is a role question (contract open question 1)."
+        note: "Enterprise risk declares (steward survey Risk & Compliance 1); the Continuity and emergency coordinator declares, with the Enterprise risk officer contributing (third open register, R-15)."
     outputs:
       - fact: "The declared emergency"
         to: "mgmt:subdomain/enterprise-risk"
@@ -80,7 +80,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Enterprise risk decides (steward survey Risk & Compliance 1); which role is a role question (contract open question 1)."
+        note: "Enterprise risk decides (steward survey Risk & Compliance 1); the Continuity and emergency coordinator (third open register, R-15)."
     outputs:
       - fact: "The record that a referral was not declared"
         to: "open"
@@ -229,7 +229,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 1. How the closure reaches Brand & corporate communications is carried by the declared-emergencies cross-domain contract (open register, mgmt-047). The review afterwards sits here too, in record-binding-decision-review (open register 2, mgmt2-042)."
+    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 1. The Continuity and emergency coordinator closes (third open register, R-15). How the closure reaches Brand & corporate communications is carried by the declared-emergencies cross-domain contract (open register, mgmt-047). The review afterwards sits here too, in record-binding-decision-review (open register 2, mgmt2-042)."
 
   - id: "mgmt:operation/emergency-declaration-and-coordination/record-binding-decision-review"
     purpose: "Record the later review of the binding decisions taken during a closed emergency, and send its result to Governance for the board."
@@ -369,6 +369,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"
     counterpart: "tech:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-closed-for-product-team"
+    direction: emits
+    fact: "That the emergency the Product Team referred is closed in Enterprise risk, so its binding decisions no longer prevail"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure"
   - id: "pt:event/emergency-referral-and-response/emergency-referred"
     direction: consumes
     fact: "That a Product Team has a situation that crosses teams or cannot wait for consensus, and what is known of it"

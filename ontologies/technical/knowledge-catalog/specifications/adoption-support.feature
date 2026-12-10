@@ -11,7 +11,8 @@
 #          tool, stages 5 and 6; Adopting a packaged innovation, stages 1 to 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6;
-#          AI & Agent Engineering 9 and 11)
+#          AI & Agent Engineering 9 and 11),
+#          ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-51: who confirms a demonstration)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # Not covered, because undecided: whether the capability covers recommended frameworks and components not
@@ -23,16 +24,17 @@ Feature: Adoption support
   Scenario: A team that wants a recommended framework is shown it working
     Given the Technical Team has recommended an agent framework and the register shows it
     And a Product Team asks to see the framework
-    And Packaging & dissemination has confirmed that the demonstration honestly shows the framework's value
+    And the Innovation generalizer has confirmed, against the validation evidence, that the demonstration honestly shows the framework's value
     When the Innovation disseminator demonstrates it
     Then the team has seen the framework working in a tools-development sandbox
     And the demonstration is recorded with the framework and the team
 
   Scenario: A demonstration is shown only once it is confirmed to show the value honestly
     Given a demonstration of a recommended tool or method has been prepared
-    And Packaging & dissemination has not confirmed that it honestly shows the value
+    And the Innovation generalizer has not confirmed that it honestly shows the value
     When a Product Team asks to see it
     Then the demonstration is not shown to the team
+    And the Innovation disseminator who prepared it cannot confirm it in the generalizer's place
 
   Scenario: An architecture is shown in Architecture demonstration, not here
     Given a packaged innovation is an architecture

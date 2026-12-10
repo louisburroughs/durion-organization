@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3, 10 December 2026; they supersede tech-066, pt2-039, Strategy & Governance 6 and 7 as far as they set the escalation path and the outcome, confirmation 6, and C-32 as far as it concerns the board's answer binding a team)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17; R-20)
 ---
 
 # Escalated deadlock resolution
@@ -38,9 +40,9 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`). The resolution itself is the Management Team's consensus (Strategy & Governance 6); a CEO or CTO who is party to the matter steps aside.
+- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), for running the process; the outcome stays the Management Team's (The Board, R-20, 10 December 2026). A CEO or CTO who is party to the matter steps aside.
 - Contributing: Management Team consensus facilitator (framing of the escalated decision with the conflict-of-interest rule applied); Chief technology officer (technical judgement on escalated technical deadlocks); Governance rules steward (record of the resolution against the operating rules).
-- On the other side, in the journey: the Team governance liaison (Product Team), the Business Support consensus steward and the Consensus facilitator (Technical Team) escalate; the Consensus facilitator and the Conflict coach (Business Support Team) report the steps already taken.
+- On the other side: in each team the **Consensus facilitator** sends the matter to the Management Team and records the Management Team's decision (The Board, E-3, 10 December 2026; R-40, R-42 and R-55 settle the same way). The journey's stage 3 still names the Team governance liaison (Product Team) and the Business Support consensus steward; the graph change is listed for the steward. The Consensus facilitator and the Conflict coach (Business Support Team) report the steps already taken.
 
 ## How it is done
 

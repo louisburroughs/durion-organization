@@ -69,6 +69,9 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Check before publication** (Marketing & Analytics Enablement 1): a new or changed method is published only after its advertising, consent and privacy check (Marketing compliance guidance) has passed; an unchecked or failed method is not published, and what was last published stays.
 - **A rule built into a published method changes** (Marketing & Analytics Enablement 3): the method stays available, flagged as carrying a superseded constraint, until a revised release is approved; teams are told, and each team re-checks its own material. A legal obligation binds the team directly, not through the method.
 - **Retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a method to keep, revise or retire. A retired method stays readable, marked retired, for a notice period; Service catalog & service levels receives all three marks.
+- **Notice period** (third open register, P-02, bss3-050; draft): a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
+- **Review point** (third open register, P-03, bss3-051; draft): each method is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
+- **Who marks** (third open register, R-04, bss3-072): the Marketing methods steward proposes and approves the keep, revise or retire mark for marketing methods.
 - **Corporate brand rules** (Marketing & Analytics Enablement 9): a method may carry the corporate brand's usage rules as advice; they bind a method only if approved as a standard. Product marketing passes no disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 - **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Marketing methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
 
@@ -79,7 +82,6 @@ Resting on the graph's mode (candidate):
 
 Not settled; each is an open question:
 
-- How long the notice period for a retired method is.
 - A team's own practice that is product-specific or competitively sensitive is offered for the library.
 - A draft method is to be tried with a team before it is published.
 
@@ -110,7 +112,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Retirement (decided, Marketing & Analytics Enablement 4): how long the notice period is, and who in Business Support marks a method to retire (a role question, not yet agreed; gap in `bss:journey/method-library-review`, stage 2), are not recorded.
+1. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050), and the Marketing methods steward marks a marketing method to retire (R-04, bss3-072). The gap in `bss:journey/method-library-review`, stage 2, is for the steward to remove.
 2. Settled (Marketing & Analytics Enablement 5): templates and training are reviewed at stage 2 of `bss:journey/method-library-review` by Marketing template provision and the training deliveries; the graph does not yet show them at that stage.
 3. The usage and satisfaction evidence the review uses comes from Service usage & demand reporting (stage 1), and the review's marks go to Service catalog & service levels (decided, Marketing & Analytics Enablement 4). No context-map row yet carries either between Service Management and Marketing methods & training. Service level definition for the method offer waits for an approved review; a declined or pending review keeps the last published level (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
 4. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for the methods unless approved as a standard. Needs agreement from `mgmt-strategy-governance`.

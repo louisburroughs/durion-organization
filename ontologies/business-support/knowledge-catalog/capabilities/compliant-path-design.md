@@ -61,10 +61,11 @@ Settled by a recorded source:
 - **Privacy is checked in Data Management & Security.** Whether a plan meets the published privacy requirements, and the privacy-side compliant path, come from [Data protection impact checks](data-protection-impact-checks.md), used beside this capability at stage 4 (journey `hands_to`).
 - **Referral from method help** (decided 7 December 2026, Marketing & Analytics Enablement 15). The method steward refers a legal question raised in method help to Legal; the alternatives go to the team subdomain that asked.
 - **No compliant path found** (same decision). The team decides with Legal's advice on record, and legal obligations still bind.
+- **A reserved matter is referred by the team, not escalated** (Q-046; third open register, bss3-039). Where only the Management Team's Compliance can settle a constraint, the team is told that the matter is reserved and that it goes to Compliance; the team refers it. Legal makes no referral and keeps no gate.
 
 Not settled; each is an open question below:
 
-- The constraint is a matter only the Management Team's Compliance can settle.
+- Which Compliance capability receives a reserved matter.
 - The team keeps to its blocked path.
 - The asker is a team or subdomain no context-map row connects to Regulatory & compliance advisory for this.
 - The outside service cannot deliver.
