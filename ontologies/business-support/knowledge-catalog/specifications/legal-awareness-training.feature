@@ -9,14 +9,15 @@
 #          third-party expert service), bss:catalog/contract/legal-obligation-tracking (guarantee 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-106)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside
-# service cannot deliver; what is recorded about
-# participants; how the advertising and consent constraints reach Marketing methods & training; which US
+# service cannot deliver; a named record of who completed training a law requires (an employer's record,
+# not kept here; which states require it is evidence still needed); how the advertising and consent constraints reach Marketing methods & training; which US
 # states are involved. See Open questions in capabilities/legal-awareness-training.md.
 Feature: Legal awareness training
   Teams are taught the legal constraints that recur in their work, so they recognise them before asking for
@@ -61,3 +62,9 @@ Feature: Legal awareness training
     When legal awareness training on it is offered
     Then taking it is required of the team members the requirement names
     And any other legal awareness training stays on request
+
+  Scenario: Only a count of participants per team and session is recorded
+    Given approved legal awareness training has been delivered in a session
+    When the delivery is recorded
+    Then Regulatory & compliance advisory holds the number of participants per team for that session
+    And no participant is named in the record

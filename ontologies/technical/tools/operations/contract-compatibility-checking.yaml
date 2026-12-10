@@ -79,7 +79,8 @@ operations:
       catalog changes for a roadmap item, or before a release.
     when_not_to_use: >-
       It changes nothing in the team's contracts, API documentation or permissions and approves
-      or blocks nothing; whether the pipeline stops on a finding is not decided. The Technical
+      or blocks nothing; a finding is the team's to weigh, and stops the team's pipeline only where
+      the team or an approved standard makes the check blocking (contract guarantee 6). The Technical
       Team never runs it for a team, and the findings stay with the team.
     inputs:
       - fact: "The earlier version of the contract"
@@ -101,11 +102,10 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "tech.not-ready.compatibility-check-not-released"
       - "tech.not-found.contract-version-not-given"
-      - "tech.undecided.compatibility-failure-effect-not-defined"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/contract-compatibility-checking/check-contract-versions"
     callers:

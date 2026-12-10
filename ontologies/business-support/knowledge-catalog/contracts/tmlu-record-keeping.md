@@ -115,11 +115,12 @@ Guarantee 6 rests on the steward survey, Coaching & Advice 12 (7 December 2026);
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/new-member-onboarding` only.
+Edges to capabilities of `bss:journey/new-member-onboarding`, and the edge to Governance's custody of originals (open register 2 confirm-apply, Q-038).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/tmlu-negotiation` | precedes | `bss:capability/tmlu-record-keeping` | Precondition 1: the negotiated commitments are passed on to be recorded (TMLU negotiation contract, guarantee 1 and first output; both in stage 5). Not `requires`: precondition 1 holds for recording only, and this capability is used for closing, holds and disposal without a negotiation |
+| `bss:capability/tmlu-record-keeping` | precedes | `mgmt:capability/tmlu-procedure-stewardship` | Precondition 4 and guarantee 10. Condition: "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"; from `bss:operation/tmlu-record-keeping/hand-over-tmlu-original`, then `mgmt:operation/tmlu-procedure-stewardship/record-original-custody` (Q-038; the same props text as the Product Team and Technical edges). Not yet in the Business Support graph (listed for the steward) |
 
 The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/tmlu-record-keeping` is reported in the matching contract, whose precondition it is (matching draws on "Current members' commitments from the team's TMLU records", graph); it is not repeated here as `precedes`. No edge to `bss:capability/tmlu-needs-identification` (stage 3) or `bss:capability/tmlu-commitment-negotiation-support` (stage 5): TMLU facilitation holds no record and passes none here.
 
@@ -130,17 +131,17 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 - Rules: [`business-support-team-keeps-its-own-tmlu-records`](../policies/business-support-team-keeps-its-own-tmlu-records.md); [`retention-schedule-and-legal-holds-reach-everything`](../policies/retention-schedule-and-legal-holds-reach-everything.md); [`tmlu-facilitation-holds-no-tmlu-record`](../policies/tmlu-facilitation-holds-no-tmlu-record.md)
 - Decisions: Business Support domain map, Decisions from review: "Who keeps TMLU records?"; "How far do legal holds and the retention schedule reach?"; "Who may request a legal hold?". Management domain map, Decisions from review: "Who owns the TMLU procedures?".
 - Capability contracts it follows: [`tmlu-negotiation.md`](tmlu-negotiation.md).
-- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (open question 1).
+- Cross-domain contracts it relies on: none exists, and none was written. The rows for the original out to Governance and (drawn in this apply) the case notice in from Employment & separation exist; no row links the team's own Responsibilities & TMLUs with Records management & retention (open question 1).
 
 ## Open questions
 
-1. No context-map row carries the retention schedule or a legal hold to the team's own Responsibilities & TMLUs, a confirmation back, the TMLU procedures in, or an original out to Governance. Those rows of the tables above rest on the graph relations, the journeys and the recorded decisions only.
+1. No context-map row carries the retention schedule or a legal hold to the team's own Responsibilities & TMLUs or a confirmation back; those rows of the tables above rest on the graph relations, the journeys and the recorded decisions only. The original out to Governance has a row (CONFIRMATIONS point 2). The notice that a termination case has started, from Employment & separation, gets its own row in this apply (Q-036; C-01 A). The TMLU procedures reach Responsibilities & TMLUs on the contract Governance adds on its "TMLU procedures, out to the team" row (Q-051 B); they are read in TMLU negotiation, not here.
 2. How long a TMLU record is kept, from when the period runs, and whether earlier versions follow it. Precondition 3 cannot be checked until the schedule sets a period.
 3. Who in the team may see the content of a member's TMLU, and whether an AI agent may read TMLU content at all. (An AI agent proposing matches reads commitment facts only: guarantee 8; open register 2, bss2-060.)
 4. What the TMLU procedures require of a record.
 5. Settled; no longer open: the team agrees a first TMLU by consensus (steward survey, Team Management 5, 7 December 2026), and the member and the team agree a renegotiation after a held review by consensus (open register, bss-118), before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
 6. What closing a record does, and what becomes of the record of a member who transfers.
-7. Settled in part: the team keeps its originals and hands an original to Governance only when a termination case concerning the member starts; the person covering the governance role stores it (guarantee 10; open register 2, confirmation point 2). Still open: whether the team keeps a copy once the original is handed over (the Management Team's own design says it does, from mgmt2-065; no Business Support decision says so), and by which row the request reaches the team (open question 1).
+7. Settled; no longer open: the team keeps its originals and hands an original to Governance only when a termination case concerning the member starts; the person covering the governance role stores it (guarantee 10; open register 2, confirmation point 2). Employment & separation tells the team that the case has started, after telling the member, in its own message with no grounds, and Governance sends no routine request (The Board, C-01 A; Q-036). The team keeps a marked copy (guarantee 11; Q-033). How long the copy is kept is policy content for Records management & retention (open question 2).
 8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026); Data Management & Security's agreement that an AI agent proposing matches reads only these facts, under a grant limited to `read-commitment-facts` and recorded in Identity & access management, is recorded as Business Support's decision (open register 2, bss2-060). Which facts beyond capacity and availability count is not listed (policy content, bss2-059).
 9. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted.
 10. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).

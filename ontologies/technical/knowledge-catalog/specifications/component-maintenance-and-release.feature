@@ -80,3 +80,11 @@ Feature: Component maintenance and release
     Given the Component maintainer has approved a release
     When the release is made available
     Then the released version is entered in the recommendation and adoption register
+
+  # Q-122 (billing-integration fold), open register 2 confirmation apply, confirmed by The Board on 10 December 2026.
+  Scenario: A release of the standard billing integration gives Product Teams one event
+    Given the Component maintainer has approved a release of the standard billing integration
+    When the release is made available
+    Then Product Teams are given one event for it, that the standard billing integration was released
+    And no separate event that a shared component was released is given for the same release
+    And Standard billing integration publishes no release of its own

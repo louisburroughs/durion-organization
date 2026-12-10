@@ -9,7 +9,9 @@
 #          guidelines guide 3 (Change control, Established), guide 8 step 21, pt:catalog/contract/catalog-version-history
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # Not covered, because undecided: which moment a version is in force from; whether customers given a wrong
-# answer are told; how a team learns of a revised method; how a shared case reaches the Technical Team.
+# answer are told; how a shared case reaches the Technical Team. How a team learns of a revised method is settled
+# (Q-126, second confirmation cycle, 10 December 2026: from the method events on the existing row), but this
+# capability emits no method event yet (no row carries it), so no scenario is added.
 # See Open questions in capabilities/ontology-rule-correction-method.md.
 Feature: Ontology rule correction method
 

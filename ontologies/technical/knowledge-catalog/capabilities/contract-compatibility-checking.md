@@ -22,6 +22,7 @@ sources:
   - pt:catalog/contract/contract-definition
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Contract compatibility checking
@@ -68,7 +69,6 @@ Settled by recorded decisions:
 Not settled; each is an open question:
 
 - Who runs the check in the Product Team (a role question; Open questions, 1).
-- What follows an incompatible change: whether the team's pipeline stops, and how it bears on the team's release decision (Open questions, 3).
 - How a deliberate breaking change is versioned and announced (journey-map gap, `tech:journey/contract-compatibility-check-lifecycle`, stage 2) (Open questions, 4).
 - Which kinds of change count as incompatible (Open questions, 2).
 
@@ -100,7 +100,7 @@ Not settled; each is an open question:
 
 1. *Closed* (open register 2, tech2-032, 10 December 2026): a release of the check reaches Product Teams only on the row "pipeline tooling, CI checks" (to `pt:subdomain/devops`), as contract guarantee 5 states; DevOps takes it into the team's pipeline; its results stay inside the team; no row is drawn from API documentation & contract tooling to a Product Team. Who runs the check is a role question, left open (parked for the Management domain map's open questions). Earlier text: **The route to Product Teams.** The graph relates this capability to CI/CD practices & pipeline tooling for "running of the checks in pipelines", and that subdomain's row "pipeline tooling, CI checks" reaches DevOps. Both subdomains are in Delivery Practices & Tooling, so they may share a model without a row. *Proposed:* the check reaches teams on that row, and its cross-domain contract (open question 1 there) gains the check. In this journey, though, the check is run by the Contract and tool curator, in Contracts & MCP tool catalog, not by DevOps. Needs agreement from `pt-product-ontology` and `pt-product-development`; the same gap is recorded for OpenAPI generation (`tech:catalog/capability/openapi-specification-generation`, open question 1).
 2. **What is compared, and what counts as incompatible.** The graph says "versions of an API contract" and relates the capability to the source of "capability and cross-domain contracts". Whether the check compares the capability and cross-domain contracts, the generated `OpenAPI.yaml`, or both, and which kinds of change it reports as incompatible, is not recorded. The rules are to come from the contract method (`tech:journey/contract-compatibility-check-lifecycle`, stage 1), which does not state them (`tech:catalog/contract/capability-and-cross-domain-contract-method`).
-3. **What follows an incompatible change.** Whether the team's pipeline stops and how a finding bears on the team's release decision is not decided; the Product Team records the same question from its side (`pt:catalog/contract/contract-definition`, open question 3, `pt.undecided.incompatible-contract-change`). A rule a team must accept would have to be an approved standard.
+3. **What follows an incompatible change.** *Closed on the Technical side* (open register 2, Q-126, the same reading as Q-006, confirmed by The Board on 10 December 2026): a reported incompatible change is a finding the Product Team weighs in its release decision; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check (contract guarantee 6). The Product Team records the same question from its side (`pt:catalog/contract/contract-definition`, open question 3, `pt.undecided.incompatible-contract-change`); that code is the Product Team's and this decision does not retire it.
 4. **Deliberate breaking changes.** How a breaking change the team intends is versioned and announced is not defined (journey-map gap). No versioning scheme is recorded in the repository.
 5. **Missed or false findings.** The lifecycle ends with "Learning from missed or false findings" (`tech:capability/tooling-needs-gathering`), but no context-map row carries a team's findings back to the Technical Team.
 6. **Which earlier version the change is compared with:** the version last released with the product, or the version tied to the catalog version (`pt:journey/contract-and-tool-release-cycle`, stage 6), is not recorded.

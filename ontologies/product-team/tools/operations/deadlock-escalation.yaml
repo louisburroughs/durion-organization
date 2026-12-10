@@ -13,6 +13,11 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6, 15 and 16);
 #   Management decisions-steward-survey.md, Strategy & Governance 7: facilitation before every escalation,
 #   any member may escalate once facilitation has failed.
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md
+#   (Q-046: pt.undecided.escalation-without-failed-consensus retired; Q-086 option B: the board's answer comes
+#   back through Governance and is recorded as the board's answer; Q-087: the team's step is only sending the
+#   matter to Governance) and BOARD-ANSWERS.md (C-02: the board's answer binds the team; C-06: the new command
+#   hand-over-unresolved-matter confirmed), 10 December 2026.
 
 id: "pt:tools/operations/deadlock-escalation"
 status: draft
@@ -61,7 +66,7 @@ operations:
     errors:
       - "pt.not-ready.consensus-not-sought"
       - "pt.undecided.escalation-content"
-      - "pt.undecided.escalation-without-failed-consensus"
+      - "pt.not-permitted.matter-reserved-outside-team"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
     permission: "pt:permission/deadlock-escalation/propose-escalation"
     callers:

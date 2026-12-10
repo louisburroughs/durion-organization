@@ -46,7 +46,7 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The TMLU procedures in force | The procedures a TMLU follows; content not recorded | TMLU facilitation (Business Support Team; context-map row). Each team's Responsibilities & TMLUs: Open, no row (entry, open question 5) | no |
+| The TMLU procedures in force | The procedures a TMLU follows; content not recorded. One event, published once and sent to each consumer (Strategy & Governance other 18) | TMLU facilitation (Business Support Team; context-map row). Business Support's Responsibilities & TMLUs, on the same row "TMLU procedures, out to the team" (`governance-to-bss-responsibilities-tmlus-tmlu-procedures`; second confirmation cycle, Q-051 option B). The Management Team's Responsibilities & TMLUs, for `member-tmlu-agreement` (`governance-to-responsibilities-tmlus-tmlu-procedures`; Q-050; the row "Governance \| Responsibilities & TMLUs \| The TMLU procedures in force and their changes" is to be drawn). The Product and Technical Teams' Responsibilities & TMLUs: Open (open question 2) | no |
 | That an original is held | That Governance holds the original TMLU for a case; never its content | Employment & separation | yes |
 | The original TMLU, supplied to the case | The original itself | Employment & separation, for the termination decision (context-map row) | yes |
 
@@ -69,6 +69,8 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 8. For a Management Team member, custody of the original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, in one hand-over from Responsibilities & TMLUs; the member's team, the Management Team, keeps a copy and records only the fact of the hand-over. Governance is the Management Team's own subdomain, not a separate team, so both the copy and the original stay with the Management Team ("A Management TMLU original passes to Governance when a termination case opens"; open register 2, mgmt2-065, Board answer 10).
 9. The original is never collected or kept by the person it concerns. Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original ("The holder of the governance role never keeps their own original"; Board answer 10). Who covers the role is a role question and stays open.
 10. Every team keeps its own original TMLUs, Product Teams and Business Support included; Governance receives an original only when a termination case starts, from the member's own team, and the person covering the governance role stores it. Business Support follows the same rule ("Any team's original passes to Governance only when a termination case starts"; Confirmation 2 of the second open register, The Board, 10 December 2026).
+11. Governance sends no routine request for an original. The member is told when a termination case starts; Employment & separation then tells the member's team, in its own message, that a case under the TMLU procedures concerning the member has started and that the original is to be handed to Governance, never the grounds. Governance acts only if the original does not arrive, and then only after the member has been told the case has started; its follow-up carries the request alone and names no grounds ("Governance follows up only when an original does not arrive"; The Board, second confirmation cycle, C-01; Q-036 agreed wording, items 1 to 3).
+12. The member's team keeps a copy of an original it hands to Governance, marked as a copy, with the fact and date of the hand-over; Governance holds the original only. A copy is never offered or accepted in place of the original, and a termination case never rests on a copy ("A copy is never taken in place of the original"; Q-033 agreed wording, confirmed by The Board, second confirmation cycle).
 
 ## Error behaviour
 
@@ -80,8 +82,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | A drafted change is to be put in force and the Management Team has not agreed it, or it has not been published | `mgmt.not-ready.tmlu-procedure-change-not-approved` | The procedures in force stand | Takes the draft to the Management Team, then to Operating procedure documentation |
 | The procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Open | Stops and raises the open question |
 | A TMLU, or a copy of one, is offered to or asked of Governance and no case that may lead to termination is open for the member | `mgmt.declined.original-tmlu-for-termination-cases-only` | Governance holds nothing of it (guarantee 3) | The team keeps the TMLU in its own records |
-| An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Nothing is supplied | Ask the member's own team to hand the original over now that the case is open (guarantees 8 and 10) |
-| Anyone other than Employment & separation, for the termination case, asks for an original or its content | `mgmt.not-permitted.original-tmlu-outside-termination-case` | Nothing of the original is given (guarantee 5) | Asks the member's own team for a fact about its record, never the content |
+| An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Nothing is supplied | Once the member has been told the case has started, follow up with the member's own team for the original; the follow-up names no grounds (guarantees 8, 10 and 11) || Anyone other than Employment & separation, for the termination case, asks for an original or its content | `mgmt.not-permitted.original-tmlu-outside-termination-case` | Nothing of the original is given (guarantee 5) | Asks the member's own team for a fact about its record, never the content |
 | The case does not lead to termination, or is closed, and no rule says what happens to the original | `mgmt.undecided.original-tmlu-after-case` | The original stays held | Stops and raises the open question (entry, open question 7) |
 | The original is to be collected or kept by the person it concerns (the member whose employment is ending holds the governance role) | `mgmt.not-permitted.original-tmlu-kept-by-person-concerned` (*new*, open register 2 notes) | Nothing is taken into custody by that person (guarantee 9) | The person newly covering the governance role collects and stores it |
 
@@ -105,7 +106,15 @@ Edges inside `tech:journey/first-tmlu-agreement`.
 | TMLU procedure guidance (`bss:capability/tmlu-procedure-guidance`) | requires | TMLU procedure stewardship | Business Support can explain only the TMLU procedures that have reached TMLU facilitation from Governance (context-map row "TMLU procedures"; guarantee 1) |
 | TMLU commitment negotiation support (`bss:capability/tmlu-commitment-negotiation-support`) | requires | TMLU procedure stewardship | That contract's precondition 3: the TMLU procedures have reached TMLU facilitation from Governance |
 
-No edge to TMLU record keeping (`tech:capability/tmlu-record-keeping`), which shares stage 4: its contract lists the TMLU procedures as an input that is Open, and no context-map row carries them to the Technical Team. No edge to TMLU negotiation (`tech:capability/tmlu-negotiation`) for the same reason.
+No edge to TMLU record keeping (`tech:capability/tmlu-record-keeping`) inside that journey, which shares stage 4: its contract lists the TMLU procedures as an input that is Open, and no context-map row carries them to the Technical Team. No edge to TMLU negotiation (`tech:capability/tmlu-negotiation`) for the same reason.
+
+Edges for the hand-over of an original (Q-038 agreed wording, confirmed by The Board in the second confirmation cycle), one props text in each of the three graphs: condition "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"; basis "open-register-2 CONFIRMATIONS.md (2)".
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| TMLU record keeping (`pt:capability/tmlu-record-keeping`) | precedes | TMLU procedure stewardship | `pt:operation/tmlu-record-keeping/hand-over-tmlu-original`, then `record-original-custody` (guarantee 10) |
+| TMLU record keeping (`bss:capability/tmlu-record-keeping`) | precedes | TMLU procedure stewardship | `bss:operation/tmlu-record-keeping/hand-over-tmlu-original`, then `record-original-custody` (guarantee 10) |
+| TMLU record keeping (`tech:capability/tmlu-record-keeping`) | precedes | TMLU procedure stewardship | `tech:operation/tmlu-record-keeping/hand-over-tmlu-original` (a draft Proposal, kept under C-05), then `record-original-custody` (guarantee 10) |
 
 ## Links
 

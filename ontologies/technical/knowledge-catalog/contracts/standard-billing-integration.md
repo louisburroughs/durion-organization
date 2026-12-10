@@ -70,13 +70,12 @@ It promises nothing about what was checked before approval, about when a Product
 
 ## Error behaviour
 
-The first two codes exist in the team's `errors.md` or are proposed by Billing service sourcing in this run; the rest are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows.
+The first two codes exist in the team's `errors.md` or are proposed by Billing service sourcing in this run; the rest are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows. Since the fold (Q-122), a release that is not approved is refused in Component maintenance and release with `tech.not-ready.component-release-not-approved`, and the rows for the provided-not-run decline, the checks before release and release uptake are raised there, at `publish-component-release`; they stay listed here because they state this capability's promises. `tech.not-ready.billing-integration-release-not-approved` is no longer raised (retirement proposed in the second confirmation cycle).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change is to be drafted or released and no billing provider has been selected | `tech.not-found.no-shared-vendor-selected` | Nothing is released (precondition 1) | Has the provider selected in Shared vendor selection |
 | An integration to a billing service other than the standard one is asked for | `tech.declined.one-standard-billing-service-only` | No such integration is provided (guarantee 7) | The product embeds the standard billing integration |
-| A change is to be in a release, or a release published, and the Component maintainer has not approved the change | `tech.not-ready.billing-integration-release-not-approved` | No release contains the change (guarantee 2) | Takes the draft to the Component maintainer |
 | The Component maintainer declines a drafted change | `tech.declined.billing-integration-release-change-not-accepted` | The change is in no release; the released integration is unchanged (guarantee 3) | Changes the draft and proposes it again |
 | A drafted change is asked about, approved or declined and none exists | `tech.not-found.billing-integration-draft-not-found` | Nothing is changed | Has the change drafted |
 | A release is asked for and none has been published | `tech.not-found.no-billing-integration-released` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
@@ -124,3 +123,4 @@ No edge to Billing provider management or Company software administration (same 
 6. What follows a faulty release (entry, open question 6).
 7. No law is stated. Card-data and sales-tax rules that bear on an integration (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.
 8. Decided (tech-048, 9 December 2026): the one approval is the release approval in Component maintenance and release; the approve operation of this capability's tool design is removed (entry, open question 9).
+9. Decided (Q-122, confirmed 10 December 2026): the publish operation and the event `tech:event/standard-billing-integration/billing-integration-released` are removed from this capability's tool design; the release is published, and `tech:event/component-maintenance-and-release/billing-integration-released` emitted, in Component maintenance and release.

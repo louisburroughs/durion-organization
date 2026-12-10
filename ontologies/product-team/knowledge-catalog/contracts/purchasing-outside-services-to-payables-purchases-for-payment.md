@@ -11,7 +11,7 @@ context_map_link:
   carries: purchases for payment
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/purchasing-outside-services, mgmt:subdomain/payables]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, pt:catalog/capability/purchase-submission-for-payment, pt:catalog/specification/purchase-submission-for-payment, mgmt:catalog/contract/team-purchase-payment, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, pt:catalog/capability/purchase-submission-for-payment, pt:catalog/specification/purchase-submission-for-payment, mgmt:catalog/contract/team-purchase-payment, mgmt:catalog/policy/corporate-buying-sits-in-procurement, ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)]
 ---
 
 # Purchasing & outside services to Payables, purchases for payment: cross-domain contract
@@ -21,7 +21,7 @@ Promises Payables that a purchase a Product Team passes on is one the team made 
 ## Context-map link realized
 
 - Product Team context map, Management Team: "Purchasing & outside services | purchases for payment | Out to the Management Team" (`ontologies/product-team/domain-models/context-map.md`).
-- Management context map, Product Teams: "Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+- Management context map, Product Teams: "Product Teams | Payables | Purchases the team has made within its limits, for payment | Into the Management Team" (`ontologies/management/domain-models/context-map.md`). Under Q-024 (open register 2, confirmed by The Board on 10 December 2026) this row is to be widened with "or above them, with the Management Team's recorded decision" (for the cartographer); the Product Team row needs no change.
 
 The two maps word what crosses differently. The front matter copies the Product Team's row; neither wording is chosen over the other (open question 1).
 
@@ -33,7 +33,7 @@ Purchasing & outside services (Product Team, Finance) owns the meaning of what i
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The purchase for payment | That the team made a purchase within its limits: from which supplier, for what amount, for which team | no by kind; yes where the supplier is an individual. Held in Purchasing & outside services, and in Payables once handed over | When receipt is confirmed (`pt:catalog/contract/purchase-submission-for-payment`, precondition 2). Open: payment due before receipt (question 3) |
+| The purchase for payment | That the team made a purchase within its limits, or above them with the Management Team's recorded decision (Q-024; C-15): from which supplier, for what amount, for which team | no by kind; yes where the supplier is an individual. Held in Purchasing & outside services, and in Payables once handed over | When receipt is confirmed (`pt:catalog/contract/purchase-submission-for-payment`, precondition 2). Open: payment due before receipt (question 3) |
 | That what was ordered was received | The confirmation of receipt | no | With the purchase |
 
 ## Required
@@ -68,7 +68,8 @@ This is an **agreed message**: the team passes on what it has bought, and the Ma
 | Receipt of what was ordered is not confirmed | `pt.not-ready.receipt-not-confirmed` | Nothing: nothing is passed on |
 | Payment is due before anything is received | `pt.undecided.payment-before-receipt` | Nothing until the open question is answered |
 | Payables looks for a purchase the team has not passed on | `mgmt.not-found.team-purchase-not-passed-for-payment` | Asks the team whether it made the purchase |
-| The purchase passed on is above the team's limit, or the limit has no value | `mgmt.undecided.team-purchase-above-limit`; `mgmt.undecided.outside-buying-limit-not-defined` | Stops and raises the open question |
+| The purchase passed on is above the team's limit and no recorded decision of the Management Team comes with it | `mgmt.not-ready.above-limit-purchase-not-decided` (replaces the retired `mgmt.undecided.team-purchase-above-limit`; open register 2, Q-024, 10 December 2026) | Payables does not pay it and does not weigh the purchase; the team passes it on again with Governance's recorded decision (`mgmt:capability/above-limit-purchase-decision`, The Board's answer C-15) |
+| The limit has no value | `mgmt.undecided.outside-buying-limit-not-defined` | Stops and raises the open question |
 | The supplier's invoice differs from the purchase passed on | `mgmt.undecided.invoice-differs-from-team-purchase` | Stops and raises the open question |
 
 ## Links

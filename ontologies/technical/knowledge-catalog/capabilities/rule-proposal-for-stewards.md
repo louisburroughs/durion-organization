@@ -74,7 +74,7 @@ Not settled; each is an open question:
 
 ## Trial and test
 
-A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for rule proposal (open-register tech-041).
+A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved; a version put for approval before its trial has run is not approved (`tech.not-ready.method-version-not-trialled`, second confirmation cycle, Q-120). The missed-ambiguity test applies to Ambiguity detection only; no test is invented for rule proposal (open-register tech-041).
 
 ## Rules it depends on
 
@@ -104,7 +104,7 @@ None is needed to define the method. A team applying it may draft proposals from
 
 1. **Testing the method.** Decided: no separate test is defined for keeping proposals labelled and leaving decisions to human stewards; the version's sandbox trial (stage 4 of `tech:journey/domain-agent-method-release`) and the Agent methods engineer's approval are the check (open-register tech-041). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). The graph no longer carries the earlier stage 5 gap (checked 10 December 2026).
 2. **Decision behind a rule.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, this journey, stage 13). Whether a rule proposal must name where its decision is recorded depends on it. Needs agreement from `pt-product-ontology`.
-3. **Receiving subdomain.** The context maps carry the method to Knowledge acquisition & practitioner research; the graph relates this capability to Catalog stewardship & change control. Needs agreement from `pt-product-ontology`.
+3. **Receiving subdomain.** Decided (second confirmation cycle, 10 December 2026, Q-055, agreed with `pt-product-ontology`): the method goes to Knowledge acquisition & practitioner research on the "domain agent methods" row, and no row goes to Catalog stewardship & change control; Rule classification and state modeling uses the method inside the Product Ontology domain. The graph edge to Catalog stewardship & change control stays. `tech.undecided.rule-proposal-method-receiver-not-agreed` is retired with no replacement.
 4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
 5. **Stage 13 roles.** The stage names no Technical Team role although it uses two Technical Team method capabilities beside this one.
 6. **Revision.** Whether proposals drafted under an earlier version of the method are re-checked when the method is revised is not recorded.

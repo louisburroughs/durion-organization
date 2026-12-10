@@ -153,3 +153,4 @@ No typed edge is proposed from this capability to `mgmt:capability/board-reporti
 9. Which Management Team role receives the escalation.
 10. Guarantee 7 has no scenario.
 11. No legal point is stated; none has a source in the RAG.
+12. What a matter sent to the board holds beyond each member's position is as open as open question 5. Which role sends it and which role records the board's answer are role questions (Management domain map open question 13).

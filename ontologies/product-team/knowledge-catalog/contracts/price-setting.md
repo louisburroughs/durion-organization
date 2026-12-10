@@ -31,6 +31,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-089, confirmed by The Board on 10 December 2026)
 ---
 
 # Price setting: capability contract
@@ -121,5 +122,5 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 1. The limit's value and what it measures (entry, open question 1).
 2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request, and Governance's answer approves that one price as a recorded exception without changing the limit (guarantee 9). Settled (open register 2 pt2-028): no new row; the existing two-way row Pricing & subscriptions to the Management Team, "Requests for a price outside the team pricing limit; the answer back" (Management map: Product Teams to Governance), carries the request from this capability to `mgmt:capability/above-limit-price-decision`. Pricing & subscriptions records no count of exceptions (guarantee 10; open register 2 mgmt2-058).
 3. Settled (steward survey, Go-to-Market 6): every new price and price change needs the team's consensus.
-4. No rows land the advice or the limit in Pricing & subscriptions (entry, open question 4). Needs agreement from `bss-financial-advisory` and `bss-service-management`.
+4. Settled for the advice (second open register, Q-089 b and Q-053, confirmed by The Board on 10 December 2026): pricing advice has its own two-way row to Pricing & subscriptions, and `record-price-proposal` consumes `bss:event/pricing-advice/pricing-options-given` on its conditional input. Still open: no row lands the published limit in Pricing & subscriptions (entry, open question 4); needs agreement from `bss-service-management`. `pt.undecided.pricing-inputs-handover-not-agreed` stays, narrowed to the limit.
 5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. The law on price changes is not stated (entry, open question 5).

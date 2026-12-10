@@ -7,7 +7,9 @@
 #          ontologies/business-support/domain-models/context-map.md (section 1, "vendor security requirements"),
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 3),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-100) and
+#          BOARD-ANSWERS.md (C-27, 10 December 2026)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: what follows when a vendor does not meet a requirement, beyond recommended terms;
@@ -58,3 +60,17 @@ Feature: Vendor security requirements
     Then the team has the approved result before it chooses the vendor
     And the result reaches contract drafting as recommended terms
     And the team decides which recommended terms it adopts, and chooses and buys itself
+
+  Scenario: The vendor check is held here and Vendor security requirements guidance only explains it
+    Given a team has asked for a vendor check and has provided the vendor's evidence
+    When the evidence is checked against the published requirements
+    Then the check is carried out in Security policy & risk and the Security risk architect signs off the result
+    And Vendor security requirements guidance explains the requirements, helps work out which evidence to gather and reads the signed-off result
+    And Vendor security requirements guidance produces no check result and approves or declines none
+
+  Scenario: A Product Team receives the signed-off result as advice before its choice
+    Given a Product Team's Purchasing & outside services has asked for a vendor check and has provided the vendor's evidence
+    When the Security risk architect has signed off the result
+    Then the result goes back to Purchasing & outside services before the team chooses the vendor
+    And the result is advice, not an approval of the purchase
+    And the team's contract request does not wait on the result as a precondition

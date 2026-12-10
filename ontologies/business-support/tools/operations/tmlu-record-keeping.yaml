@@ -251,11 +251,11 @@ operations:
       the original to Governance only, never to another team or capability, and changes nothing of the member's
       employment. Who stores it in Governance (the person covering the governance role) is Governance's side.
     inputs:
-      - fact: "That a termination case concerning a Business Support Team member has started and the original of the member's TMLU is needed"
+      - fact: "That a termination case under the TMLU procedures concerning a Business Support Team member has started and that the original of the member's TMLU is to be handed to Governance; never the grounds"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "From the Management Team (mgmt:journey/termination-tmlu-custody). No context-map row brings the request to the team's own Responsibilities & TMLUs (contract open question 1)."
+        note: "Employment & separation's own notice, sent when the case starts and after the member has been told, separate from the departure notice; Governance sends no routine request (The Board, C-01 A; open register 2 confirm-apply, Q-036). Its row, Employment & separation to Responsibilities & TMLUs, is drawn in this apply; no cross-domain contract or event id yet."
     outputs:
       - fact: "The original TMLU record of the member concerned"
         to: "mgmt:subdomain/governance"
@@ -263,8 +263,11 @@ operations:
       - fact: "That the original went to Governance for a termination case, and when"
         to: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
+      - fact: "A copy of the original, marked as a copy, kept in the team's own TMLU records with the fact and date of the hand-over"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
     preconditions: [4]
-    guarantees: [2, 7, 10]
+    guarantees: [2, 7, 10, 11]
     errors:
       - "bss.not-found.own-tmlu-record-not-found"
       - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
@@ -275,7 +278,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The rule is settled (contract guarantee 10; open register 2, CONFIRMATIONS point 2). Open: the context-map rows for the request in and the original out (contract open question 1), and whether the team keeps a copy (contract open question 7). Operation name chosen by bss-team-management (draft name)."
+    open_note: "The rule is settled (contract guarantee 10; open register 2, CONFIRMATIONS point 2), and so are who tells the team (Employment & separation, after the member; The Board, C-01 A; Q-036) and the marked copy the team keeps (guarantee 11; Q-033). Open: no cross-domain contract or event for the notice in or the original out, and how long the copy is kept (policy content for Records management & retention). The operation stays a draft Proposal (The Board, C-05 A); its name was chosen by bss-team-management."
 
   - id: "bss:operation/tmlu-record-keeping/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."

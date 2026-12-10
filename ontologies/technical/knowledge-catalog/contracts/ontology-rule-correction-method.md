@@ -108,5 +108,5 @@ Edges to other capabilities of `pt:journey/catalog-error-correction` only. Repor
 3. Whether and how customers given a wrong answer are told (gap, `pt:journey/catalog-error-correction`, stage 7).
 4. How a case a team chooses to share reaches the Technical Team, and whether any of the team's evidence may come with it (precondition 3).
 5. How domain agents pick up a corrected rule: needs agreement from `tech-ai-agent-engineering` (`tech:journey/wrong-rule-lesson-feedback`, stage 4, gap).
-6. How a team learns of a new approved version: no capability or row covers notice.
+6. How a team learns of a new approved version: settled 10 December 2026 (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team. `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. Still open: this capability emits no method event, because no context-map row or cross-domain contract carries it to a Product Team subdomain (open question 1); until one does, a team reads the approved version with `read-method`.
 7. Guarantee 2 rests on a *Proposed* outline drawn from Established guidance; the method's content is not agreed.

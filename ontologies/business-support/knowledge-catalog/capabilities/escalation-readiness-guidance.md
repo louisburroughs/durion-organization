@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/escalation-readiness-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-045), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-11)]
 ---
 
 # Escalation readiness guidance
@@ -35,7 +35,7 @@ The route is decided for every matter: a matter a team cannot settle by consensu
 
 Any member may escalate once facilitation has failed, and reserved matters are referred; no escalation is blocked for want of direct discussion (OUTCOME.md, conflict 4).
 
-The escalation procedure itself and the "criteria for persistent deadlock" are still "To define" in the operating model (open question 1).
+The operating model lists the escalation procedure and the "criteria for persistent deadlock" as "To define" (evidence only). No such criteria are needed: any member may escalate once facilitation has failed (open question 1).
 
 ## Starts when
 
@@ -43,7 +43,7 @@ A team that cannot reach consensus on a matter asks which resolution steps remai
 
 Any member may ask for the check alone, through the team's own request operation (Facilitation and mediation requests in a Product Team), and the Consensus facilitator may also offer it after a failed facilitation (Product Team steward survey, Management 11). An offer is not a start: the check is given when the team, or a member, takes it up.
 
-When a failed consensus counts as a deadlock is not defined (open question 1). The scenarios take the team's own statement that it cannot reach consensus.
+The team's own statement that it cannot reach consensus is taken; no persistent-deadlock criterion applies (open question 1).
 
 ## Ends when
 
@@ -65,7 +65,7 @@ The team knows which of the named steps remain (journey outcome: "knows it is de
 - [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md) (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 - Steward survey, Coaching & Advice 1 (decided 7 December 2026): every matter a team cannot settle by consensus goes first to consensus facilitation, then to escalation to Governance; other earlier steps are information only; the guidance is never itself a condition. It extends the hiring route of 5 December 2026. No policy or invariant in a catalog states it yet.
 - Context-map design principle 2, "Enable, don't gate" (`ontologies/business-support/domain-models/context-map.md`). Not a catalog entry of its own.
-- The escalation procedure and the criteria for persistent deadlock are not recorded (open question 1).
+- No criteria for persistent deadlock are needed (second confirmation cycle, Q-045; open question 1).
 
 ## Used by
 
@@ -85,7 +85,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Contract
 
-[`../contracts/escalation-readiness-guidance.md`](../contracts/escalation-readiness-guidance.md) (draft). No cross-domain contract was written: no context-map row carries this guidance to any team (open question 3).
+[`../contracts/escalation-readiness-guidance.md`](../contracts/escalation-readiness-guidance.md) (draft). No cross-domain contract was written: the Product Team row carries this guidance with consensus facilitation, and no row names it for the other teams (open question 3).
 
 ## Open questions
 

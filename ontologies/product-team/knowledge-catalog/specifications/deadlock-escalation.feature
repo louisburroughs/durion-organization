@@ -15,7 +15,9 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7: direct
 #          discussion and consensus facilitation come before escalation; any member may escalate once facilitation
-#          has failed), carried through 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 16)
+#          has failed), carried through 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 16);
+#          open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-046, Q-086, Q-087) and BOARD-ANSWERS.md (C-02, C-06):
+#          the team's step is only sending an unresolved matter to Governance; the board's answer binds the team
 # Not specified because undecided: what an escalation holds; what happens when the team resolves the issue itself
 #          after escalating. See Open questions in capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
@@ -80,3 +82,26 @@ Feature: Deadlock escalation
     Then it is not escalated
     And the team holds a TMLU review or renegotiates the commitment directly first
     And Business Support's conflict coaching is offered but is not required first
+
+  # Management decisions steward survey, Strategy & Governance 7; open-register-2 Q-046.
+  Scenario: A reserved matter is referred, not escalated
+    Given a matter is reserved outside the team
+    When the matter is to be escalated to the Management Team
+    Then it is not escalated
+    And it is taken to where it is reserved
+
+  # Open register, tech-066; second-register confirmation 6; open-register-2 Q-087 (The Board's answer C-06).
+  Scenario: A matter the team still cannot agree after an escalation's outcome is sent to the board through Governance
+    Given an escalation's outcome has returned a matter to the team as direction and is recorded
+    And the team has sought consensus on the matter again and still not reached it
+    When the team sends the matter on with each member's position
+    Then the matter goes to Governance, which puts it to the board
+    And there is no second escalation
+    And nothing is decided for the team and the status quo stands until the board answers
+
+  # Open-register-2 Q-086, option B; The Board's answer C-02 (10 December 2026).
+  Scenario: The board's answer binds the team and is recorded as the board's answer
+    Given the team has sent a matter it could not agree to the board through Governance
+    When the board's answer comes back through Governance
+    Then the team records it as the board's answer, apart from its own consensus
+    And the answer binds the team

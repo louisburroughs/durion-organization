@@ -33,7 +33,7 @@ Promises the teams it serves that training on the legal constraints recurring in
 | Proposed training release | Drafted new or revised legal awareness training | Regulatory advisor (`bss:role/regulatory-advisor`) | no |
 | Approved legal awareness training | Training whose release the Regulatory advisor approved, each constraint with its jurisdiction | The teams taught. Open: no context-map row carries it (entry, open question 2) | no |
 | Notice of a change in the law | That an approved change in the obligations view affects the team, with its jurisdiction; no date and no mandatory change | Affected teams. Open: no context-map row carries it (entry, open questions 1 and 2) | no |
-| Training delivered | That the training was delivered to the teams. Open: whether it names individuals and which subdomain holds it (entry, open question 7) | Regulatory & compliance advisory | Open |
+| Training delivered | That the training was delivered, with a count of participants per team and session; no participant is named (Q-106, second confirmation cycle, 10 December 2026) | Regulatory & compliance advisory, which holds it | no |
 | The record of the Regulatory advisor's approval | That the release was approved before teams were taught | Regulatory & compliance advisory | no |
 
 ## Preconditions
@@ -51,6 +51,7 @@ Promises the teams it serves that training on the legal constraints recurring in
 4. A change in the law is never taught as a constraint before Compliance has recorded it in the obligations register, and training keeps no version of an obligation of its own: obligations are as Compliance publishes them (Legal 14; scenario "A change in the law is taught only once it is in the obligations register"; `mgmt:catalog/policy/obligations-published-once-for-every-domain`, point 2).
 5. No team is told here that it must make a change by a fixed date; a mandatory change and its date reach a team only from the Management Team (scenario "A notice of a change in the law declares no mandatory change"). Compliance declares a change that comes from a legal obligation, and Shared services management publishes it, tracks it and takes later-date requests (Legal 14; conflict 13, answer B). A change in the law that needs teams to change their work therefore becomes a mandatory change only through Compliance's declaration; the notice here states the change and no date, and `bss.undecided.legal-change-to-mandatory-change` is retired (second open register, confirmation 16, 10 December 2026).
 6. It promises nothing about which laws are covered: the repository does not record which laws bind Durion or which states are involved (entry, Evidence; no scenario).
+7. A delivery is recorded as a count of participants per team and session, held in Regulatory & compliance advisory, and no participant is named; a named record of who completed training a law requires is an employer's record and is not kept here (Q-106, `bss-legal`'s own decision naming this capability, second confirmation cycle; scenario "Only a count of participants per team and session is recorded").
 
 ## Error behaviour
 
@@ -69,7 +70,6 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | Training, a notice, recurring questions, the training format or the advertising and consent constraints are to cross a boundary no context-map row carries | `bss.undecided.legal-awareness-training-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
 | The outside service does not supply or check the content | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is delivered in its place (guarantee 2). Open: what happens next | Open (entry, open question 6) |
 | A constraint depends on a US state or Canadian province and it is not recorded whether Durion is there | `bss.undecided.jurisdictions-involved-not-listed` | No state or province is assumed (guarantee 1) | Stops and raises the open question (entry, open question 9) |
-| Something is to be recorded about the people who took part | `bss.undecided.training-participant-record` | Nothing about an individual is recorded | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -107,5 +107,5 @@ No edge is reported to the stage 3 and 4 capabilities (obligations register publ
 3. *Closed by Legal 6:* training is required only where the law requires it and Compliance publishes it (guarantee 3).
 4. Whether the service supplies, checks or both, and which outside party it is (entry, open question 5).
 5. What happens when the service cannot deliver or the Regulatory advisor declines (entry, open question 6).
-6. What is recorded about participants, and where (entry, open question 7). If it is personal data, the Outputs table changes and Data Management & Security must review it. Marketing & Analytics Enablement 6 (a count per team and session, no named participants) decides this for marketing and analytics training only; it was not read as settling legal awareness training, so `bss.undecided.training-participant-record` stays (second open register, confirmation 16, 10 December 2026).
+6. *Closed (second confirmation cycle, 10 December 2026, Q-106):* not as an extension of Marketing & Analytics Enablement 6, but by Legal's own decision for this capability: a count of participants per team and session, held in Regulatory & compliance advisory, with no named participants (guarantee 7). `bss.undecided.training-participant-record` is retired with no replacement. Still open as evidence (E): which US states (and Canadian provinces) require a named record of who completed required training; where such an employer's record sits is for `mgmt-human-resources` and `bss-data-management-security`.
 7. Which US states and Canadian provinces the training must cover (entry, open question 9); accessibility of training material (entry, open question 10).

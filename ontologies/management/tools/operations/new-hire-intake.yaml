@@ -136,6 +136,9 @@ operations:
         to: "pt:subdomain/membership-hiring"
         personal_data: true
       - fact: "The hire approval"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The hire approval"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
@@ -174,6 +177,9 @@ operations:
     outputs:
       - fact: "The decline with the condition it rests on"
         to: "pt:subdomain/membership-hiring"
+        personal_data: true
+      - fact: "The decline with the condition it rests on"
+        to: "bss:subdomain/membership-hiring"
         personal_data: true
       - fact: "The decline with the condition it rests on"
         to: "mgmt:subdomain/employment-separation"

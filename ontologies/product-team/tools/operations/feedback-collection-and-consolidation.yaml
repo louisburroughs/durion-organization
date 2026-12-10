@@ -58,9 +58,6 @@ operations:
       - fact: "The body of feedback"
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: true
-      - fact: "The body of feedback, for the roadmap"
-        to: "pt:subdomain/product-roadmap-improvement"
-        personal_data: true
     preconditions: [1]
     guarantees: [1, 2, 3, 4]
     errors:

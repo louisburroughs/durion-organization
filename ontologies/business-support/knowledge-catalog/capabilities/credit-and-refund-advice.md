@@ -17,6 +17,8 @@ sources:
   - bss:catalog/capability/contract-obligation-advice
   - mgmt:catalog/capability/refund-and-credit-issuance
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Credit and refund advice

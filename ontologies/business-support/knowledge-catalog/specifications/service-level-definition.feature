@@ -72,3 +72,23 @@ Feature: Service level definition
     When its service levels are drafted
     Then the Technical Team drafts them as a party to the service agreement
     And they are published in the same service catalog as Business Support's service levels
+
+  Scenario: Any service's level may be published provisional before its service agreement is in force
+    Given a Business Support service, or a Technical Team service whose level the Technical Team has drafted, is listed in the service catalog
+    And no service agreement is in force yet for that service
+    When the Service catalog owner sets its service level
+    Then the level is published with the service catalog marked provisional
+    And it stays marked provisional until the service agreement is in force
+
+  Scenario: A changed service agreement brings a provisional level into step with it
+    Given a service level is published marked provisional
+    When the service agreement for that service comes into force or changes
+    Then a service level is proposed against the service agreement now in force
+    And once the Service catalog owner sets it, it is recorded without the provisional mark
+    And no new approval step is added
+
+  Scenario: A provisional service level makes nothing binding on a team
+    Given a service level is published marked provisional
+    When a team reads it in the service catalog
+    Then the level describes the service offered
+    And it makes no Technical Team method or tooling binding on the team

@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-089, confirmed by The Board on 10 December 2026)
 ---
 
 # Price setting
@@ -33,7 +34,7 @@ Sets and revises the product's prices within the Management Team's pricing limit
 
 ## Where it sits
 
-Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team"; the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph). Financial Advisory's explanations and analyses reach the team as one message, "team P&L explained", landing in Team budget & P&L; Pricing & subscriptions reads it there (steward survey, Financial Advisory 3).
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team", on its own two-way row to Pricing & subscriptions (second open register, Q-089 b); the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph). Financial Advisory's explanations and analyses reach the team as one message, "team P&L explained", landing in Team budget & P&L; Pricing & subscriptions reads it there (steward survey, Financial Advisory 3).
 
 ## Roles
 
@@ -102,6 +103,6 @@ Not settled; each is an open question:
 1. The team pricing limit has no value and nothing says what it measures (Product Team domain map, open question 1). By decision, until it has a value prices stand and are re-checked once one is published (steward survey, Go-to-Market 7).
 2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request; the answer approves that one price as a recorded exception and leaves the limit unchanged. Settled (open register 2 pt2-028): the existing two-way row Pricing & subscriptions to the Management Team carries the request; no new row.
 3. Settled (steward survey, Go-to-Market 6): every new price and every price change is agreed by the team's consensus.
-4. No context-map row lands pricing advice or the published limit in Pricing & subscriptions: the advice row lands in Team budget & P&L, the service catalog row in Purchasing & outside services, and the Management row on limits in Consensus decisions & escalation.
+4. Settled for the advice (second open register, Q-089 b and Q-053, confirmed by The Board on 10 December 2026): pricing advice has its own two-way row between Pricing, budgeting & expense advisory and Pricing & subscriptions (the request out from Price setting, the advice back), and the existing Team budget & P&L row narrows to expense, budget and funding advice. Still open: no context-map row lands the published limit in Pricing & subscriptions (the service catalog row lands in Purchasing & outside services, and the Management row on limits in Consensus decisions & escalation).
 5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. What law governs price changes and how prices are shown to customers (US federal and the customers' states, which are not listed; then Canada) is not in the RAG; no rule is stated.
 6. Whether a price needs anything from the Management Team on sales tax (the journey "leads to" sales tax oversight on new plans).

@@ -22,6 +22,7 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Contract compatibility checking: capability contract
@@ -88,7 +89,7 @@ Edges within `pt:journey/catalog-first-behavior-change` only. Report only; propo
 | --- | --- | --- | --- |
 | `pt:capability/contract-definition` | precedes | `tech:capability/contract-compatibility-checking` | The changed version of the contract comes from contract definition; in `pt:journey/contract-and-tool-release-cycle` the change (stage 1) comes before the check (stage 2). Not `requires`: a team may run the check on any two versions it holds |
 | `tech:capability/contract-compatibility-checking` | parallel_with | `pt:capability/api-documentation` | Both in stage 5; their order differs between journeys (check before documentation in `pt:journey/contract-and-tool-release-cycle`, alongside the documentation checks in `pt:journey/pre-release-ontology-check`) |
-| `tech:capability/contract-compatibility-checking` | precedes | `pt:capability/mcp-catalog-generation` | Journey order (stage 5, then stage 6). Not `requires`: no recorded rule makes the catalog regeneration wait for a clean check (entry, open question 3) |
+| `tech:capability/contract-compatibility-checking` | precedes | `pt:capability/mcp-catalog-generation` | Journey order (stage 5, then stage 6). Not `requires`: no recorded rule makes the catalog regeneration wait for a clean check; a finding is the team's to weigh (guarantee 6) |
 
 ## Links
 

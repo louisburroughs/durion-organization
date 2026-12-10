@@ -105,7 +105,6 @@ operations:
       - "pt.not-ready.domain-stewards-not-allocated"
       - "pt.not-permitted.ontology-prefix-change"
       - "pt.not-permitted.matter-reserved-outside-team"
-      - "pt.undecided.bundle-licence-advice"
     permission: "pt:permission/ontology-bundle-setup/record-bundle-setup"
     callers:
       roles:
@@ -113,7 +112,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Still open: whether stewards are named members and licence advice at setup (contract open questions 2 and 3)."
+    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Licence advice is sought only on the team's request, never as a step of setup (second confirmation cycle, 10 December 2026, Q-129; contract open question 3 decided). Still open: whether stewards are named members (contract open question 2)."
 
   - id: "pt:operation/ontology-bundle-setup/record-layer-status"
     purpose: "Record the status of a layer of the bundle (empty, drafted or in use)."
@@ -177,5 +176,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event: no cross-domain contract carries anything from this capability; the team's decision, the stewardship allocation and licence advice reach it by no context-map row (contract open questions 3 to 5)."
+  - "No event: no cross-domain contract carries anything from this capability; the team's decision and the stewardship allocation reach it by no context-map row (contract open questions 4 and 5). Licence advice, on the team's request, travels on the widened two-way row with Intellectual property support (Q-129), with no cross-domain contract and no operation here."
   - "The personal-data flags assume stewards are recorded as roles; if named members are recorded, the bundle holds personal data (contract open question 2)."
