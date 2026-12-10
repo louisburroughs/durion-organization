@@ -115,8 +115,12 @@ operations:
       - fact: "The decision on the assignment"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
+      - fact: "The decision on the assignment"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        note: "Back on the two-way row 'IP assignments and registrations for approval; the decision back' (Q-107)."
     preconditions: [1, 4]
-    guarantees: [1, 4, 5, 7, 8]
+    guarantees: [1, 4, 5, 7, 8, 10]
     errors:
       - "mgmt.not-ready.ip-assignment-not-prepared"
       - "mgmt.not-ready.sale-decision-or-ip-clauses-missing"
@@ -153,8 +157,12 @@ operations:
       - fact: "The decision on the assignment"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
+      - fact: "The decision on the assignment"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        note: "The decline with its reason, back on the two-way row (Q-107)."
     preconditions: [1]
-    guarantees: [3]
+    guarantees: [3, 10]
     errors:
       - "mgmt.declined.ip-assignment-not-approved"
       - "mgmt.not-ready.ip-assignment-not-prepared"
@@ -169,6 +177,87 @@ operations:
       approver_role: "mgmt:role/portfolio-steward"
       moment: before_effect
       what_is_approved: "That the prepared assignment is declined."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration"
+    purpose: "Approve a prepared registration application for Durion's intellectual property, on Legal's advice."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role accepts a registration application Intellectual
+      property support has prepared and put forward for decision.
+    when_not_to_use: >-
+      Never called by an AI agent. It files nothing, signs nothing and approves no licence;
+      approval ends at "approved".
+    inputs:
+      - fact: "The prepared IP registration application"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+        note: "Emitted by bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application under the widened cross-domain contract (Q-107)."
+    outputs:
+      - fact: "The decision on the registration"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "The decision on the registration"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        note: "Back on the two-way row 'IP assignments and registrations for approval; the decision back' (Q-107)."
+    preconditions: []
+    guarantees: [8, 10]
+    errors:
+      - "mgmt.not-ready.ip-registration-not-prepared"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-registration"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared registration application is approved for the Management Team."
+    open: true
+    open_note: "Added in the second confirmation cycle (Q-107; Strategy & Governance 13: registrations are approved here). No precondition number covers a registration yet (contract preconditions 1 and 2 name an assignment); what the approver checks is open (mgmt.undecided.ip-assignment-approval-criteria)."
+
+  - id: "mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-registration"
+    purpose: "Decline a prepared registration application so that it does not go forward, recording the reason."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role does not accept a prepared registration application.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not redraft the application.
+    inputs:
+      - fact: "The prepared IP registration application"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the registration"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "The decision on the registration"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        note: "The decline with its reason, back on the two-way row (Q-107)."
+    preconditions: []
+    guarantees: [8, 10]
+    errors:
+      - "mgmt.declined.ip-registration-not-approved"
+      - "mgmt.not-ready.ip-registration-not-prepared"
+    permission: "mgmt:permission/ip-ownership-and-assignment-approval/decline-ip-registration"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/portfolio-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared registration application is declined, with its reason."
     open: false
     open_note: ""
 

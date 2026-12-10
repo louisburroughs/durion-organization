@@ -92,6 +92,13 @@ Feature: Joiner and leaver setup
     Then holds are checked again when that disposal takes effect
     And a hold found then stops that disposal
 
+  # Decided by The Board, C-23 (10 December 2026).
+  Scenario: Closing a leaver's account is approved before it takes effect
+    Given a leaver's access has been revoked, the records are preserved and the legal hold check has cleared
+    When the leaver's accounts are to be closed
+    Then the Workplace technology administrator approves the closure before it takes effect
+    And no account is closed without that approval
+
   Scenario: A move or a hire that does not go ahead triggers access revocation
     Given the joiner setup has started for a person, or a person moves between teams
     When the hire does not go ahead, or the move is signalled
