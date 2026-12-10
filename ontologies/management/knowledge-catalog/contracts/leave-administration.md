@@ -105,6 +105,8 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Leave administration | precedes | Payroll processing (`mgmt:capability/payroll-processing`) | The balance is stated before final pay is settled (graph description, "applies it to pay"; in `mgmt:journey/payroll-run` the collection of leave is stage 1 and the calculation of pay stage 3). Both are in stage 4 of this journey |
 | Leave administration | parallel_with | Benefits administration (`mgmt:capability/benefits-administration`) | Both are in stage 4 of `mgmt:journey/voluntary-separation`; no source orders them |
 | Leave administration | parallel_with | Termination execution (`mgmt:capability/termination-execution`) | Same stage in the graph. To be removed: termination execution does nothing after a resignation (steward survey Human Resources 2) |
+| Leave administration | triggers | Responsibility deputy cover (`mgmt:capability/responsibility-deputy-cover`) | Only the notice of a long absence (guarantee 7; `record-long-absence`). Not `requires`: deputy cover also runs for sudden unavailability and as standing cover. Replaces `precedes` (Q-048, second confirmation cycle, 10 December 2026) |
+| Long absence cover (`pt:capability/long-absence-cover`) | requires | Leave administration | The Product Team's cover planning needs the notice of a long absence, sent by `record-long-absence` (Human Resources 16). Replaces Leave administration `precedes` long absence cover (Q-048) |
 
 ## Links
 

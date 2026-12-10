@@ -96,14 +96,14 @@ Only the first has been taken through phases 5 to 8.
 
 ## Personal data
 
-The allocation of responsibilities ties a responsibility to a member, and a finding of overcommitment is about a member: both are personal data, held in Responsibilities & TMLUs in the team's own records. None is stored in this repository. A finding that a subdomain has no responsible member names a subdomain, not a person. A member's commitments would come from the member's TMLU, which is not ratified for Management Team members (open question 4).
+The allocation of responsibilities ties a responsibility to a member, and a finding of overcommitment is about a member: both are personal data, held in Responsibilities & TMLUs in the team's own records. None is stored in this repository. A finding that a subdomain has no responsible member names a subdomain, not a person. A member's commitments would come from the member's TMLU, kept in the team's own TMLU records (open question 4).
 
 ## Open questions
 
 1. **How often.** "Periodically" has no period, and "a scheduled review" has no schedule.
 2. **What overcommitted means.** No source gives a measure, a threshold or a period; the graph says only that overcommitment "can be estimated". The specification has no scenario on finding overcommitment.
 3. *Settled (steward survey decision, Team Management 6):* a finding is proposed in Responsibilities & TMLUs and confirmed by the member concerned; it is not a consensus decision. Still open: which role proposes (Management domain map, open question 7), and who confirms a finding that names no member, such as an uncovered subdomain.
-4. **Where members' commitments come from.** Whether Management Team members have TMLUs is not ratified (Management domain map, open question 2). Until then the only recorded evidence of load is the work plan in Project management.
+4. **Where members' commitments come from.** Management Team members have TMLUs (Coaching & Advice 13; second confirmation cycle, Q-001, 10 December 2026). Whether the review reads the commitment facts from [Member TMLU record keeping](member-tmlu-record-keeping.md) is not recorded; the only recorded evidence of load is still the work plan in Project management.
 5. **Subdomain or role.** The capability checks that each *subdomain* has a responsible member. The domain map records that a subdomain says where a responsibility lives and that who does the work is a role question, with candidate roles not agreed (Decisions from review; open question 7). Whether coverage is to be checked per subdomain, per role or per responsibility is not recorded.
 6. **Deputies.** The outcome of the coverage cycle is "a responsible member and a deputy" for every subdomain; the capability's description names the responsible member only. Whether a subdomain with no deputy is a finding of this review is not recorded.
 7. *Settled (steward survey decision, Team Management 6):* only a gap that reallocation has not closed goes to Membership & hiring. Whether stage 1 of the hiring journey therefore also uses Responsibility allocation is for the graph (a deliberate difference from the shape would have to be recorded).

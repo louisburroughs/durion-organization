@@ -52,6 +52,9 @@ The earlier input "The agreed need for a new member" was removed by the decision
 | The selected hire, handed over for employment | The selected person's identity and the vacancy (published role) the person was selected for. What else is handed over is Open | Talent acquisition, Management Team (New-hire intake) | yes; held in Membership & hiring until hand-over, then in Human Resources |
 | No selection | That nobody was selected | The team | no |
 | Notice of the hand-over | That the selected person has been handed over, which triggers the direct transfer of that person's applicant record to Human Resources | Candidate screening support, Business Support Team (a new context-map link, steward survey, Management 3) | yes (the person's identity only; the applicant record itself never passes through the team) |
+| A request for screening | That the team asks for preliminary screening for an open vacancy; screening starts only on it | Candidate screening support, Business Support Team (context map, "screened candidates", two-way); event `screening-requested` (Q-112) | no |
+| A request for training | That the team asks for hiring and interviewing training | People-practice training & materials, Business Support Team (context map, "people-practice training ..."); event `training-requested` (Q-112) | no |
+| The end of the hiring | That the hiring for a vacancy has ended (the selected person taken on, or the vacancy withdrawn), naming the vacancy only | Candidate screening support, Business Support Team; event `hiring-ended` (Q-113; C-06) | no |
 
 The hand-over carries no applicant record (steward survey, Management 3, 7 December 2026). Nothing is sent to Talent acquisition when the vacancy opens.
 
@@ -75,6 +78,9 @@ There is no budget condition on the selection or on the hand-over: the budget ch
 7. Any reference check is part of the team's selection; no Business Support role takes part in the selection (scenario "A reference check is part of the team's selection"; steward survey, Management 4).
 8. A hire declined at intake on a published condition, or a selected person's withdrawal, returns the hiring to the selection among the remaining candidates, and to sourcing if none is left (scenario "A hire declined at intake or withdrawn returns to the selection"; steward survey, Management 2).
 9. The hand-over carries no applicant record; it triggers the direct transfer of the selected person's applicant record from Candidate screening support to Human Resources, received by Talent acquisition (`mgmt:subdomain/talent-acquisition`, through `mgmt:capability/new-hire-intake`; open register, mgmt-078) (scenario "The hand-over triggers the transfer of the applicant record"; steward survey, Management 3).
+10. Preliminary screening and hiring training start only on the team's own request, which the team sends as its own message; neither is ever a condition of the selection or the hand-over (scenario "Screening starts only on the team's request"; Q-112; People Enablement 1; `bss:catalog/policy/screening-is-advisory`).
+11. Candidate screening support is told that a hiring has ended, naming the vacancy only and no personal data about any candidate, when the selected person has been taken on (the employee handed back) or the vacancy is withdrawn; never at the hand-over and never on an approval at intake alone (scenario "Candidate screening support is told only that the hiring has ended"; Q-113; The Board's answer C-06).
+12. An approval at intake, a decline or a withdrawal handed back by Talent acquisition is recorded in Membership & hiring; an approval does not end the hiring, and a decline or a withdrawal returns it to the selection as guarantee 8 states (Q-104; The Board's answer C-06). No scenario beyond guarantee 8's.
 
 ## Error behaviour
 
@@ -110,7 +116,7 @@ The earlier first row (the team has not agreed by consensus that it needs a new 
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Delivered when the team is about to interview (its specification, scenario 1); offered, not a condition |
 | `mgmt:capability/new-hire-intake` | requires | `pt:capability/member-selection-and-hiring` | Intake starts when the team passes on the person it has selected |
 | `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 9: the hand-over triggers the direct transfer of the selected person's applicant record to Human Resources (steward survey, Management 3). Not in the graph yet |
-| `pt:capability/member-selection-and-hiring` | precedes | `bss:capability/non-hire-record-disposal` | Stage 8 follows; disposal starts when the team's hiring has ended |
+| `pt:capability/member-selection-and-hiring` | precedes | `bss:capability/non-hire-record-disposal` | Stage 8 follows; disposal starts when the team's hiring has ended, told by `record-hiring-ended` (guarantee 11; Q-113). Not `triggers`: a hiring that ends with nobody selected and the vacancy given up has no end event yet (open question 8) |
 
 ## Links
 

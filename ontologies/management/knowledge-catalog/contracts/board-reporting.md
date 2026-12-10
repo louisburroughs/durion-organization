@@ -25,6 +25,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-043)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (1, 4, 20)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-06)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, Q-019, Q-086, Q-087)
 ---
 
 # Board reporting: capability contract

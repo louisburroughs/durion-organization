@@ -12,11 +12,13 @@ sources:
   - mgmt:catalog/capability/funding-envelope-accounting
   - mgmt:catalog/capability/capital-allocation
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-028)
 ---
 
 # Finance system configuration
 
-Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. This entry covers only what the journey *Allocating capital and funding envelopes across the product portfolio* needs: a change to the finance system's configuration so that the funding envelopes of a capital allocation can be held in the books against their products and teams. The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, a product or plan in central billing, a system brought into use) are not covered.
+Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. This entry covers only what the journey *Allocating capital and funding envelopes across the product portfolio* needs: a change to the finance system's configuration so that the funding envelopes of a capital allocation can be held in the books against their products and teams. The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, a product or plan in central billing, a system brought into use) are not covered. It also covers one duty on the data, decided in the second confirmation cycle (Q-028, C-06, 10 December 2026): on the outside fraud investigation, Compliance says which records in the finance system to preserve under the legal hold it has requested, and they are kept from change and disposal while the hold lasts (`record-preservation-instruction`). Only which records is taken in: the hold notice stays with Compliance, and nothing about who is implicated is received (Confirmation 5).
 
 ## Where it sits
 

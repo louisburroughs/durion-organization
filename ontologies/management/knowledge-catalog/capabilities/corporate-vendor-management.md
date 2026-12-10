@@ -90,7 +90,7 @@ Not settled; each is an open question:
 
 1. Decided (Human Resources 18): benefits, well-being and outplacement providers are chosen in Organizational well-being, and Procurement sources, contracts and holds their contracts; providers are engaged in advance. Still open: how the day-to-day contact the context map gives Organizational well-being ("Benefits & wellness providers", two-way) and the contract held here divide the relationship.
 2. What this capability does in the stage "Contracting with the providers": the stage names it beside corporate purchasing and renewal and licence tracking, and names no contract drafting or signature, which *Buying for the corporation* places in a stage of their own.
-3. When a vendor relationship starts (choice, contract or first order) and when it ends.
+3. When a vendor relationship starts (choice, contract or first order). It ends with a decided exit (The Board, C-18); what is kept afterwards, and how Durion's data comes back, are not recorded.
 4. What performance is measured against, how often it is reviewed, and what a review can lead to: nothing is recorded.
 5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (decisions-steward-survey.md, Shared Operations 8); which of the two capabilities takes them is not recorded.
 6. The point at which a vendor issue becomes a claim. How the record reaches Disputes & claims is decided (The Board, C-19, 10 December 2026: the Corporate buyer hands over the contract facts on the row Procurement to Disputes & claims).

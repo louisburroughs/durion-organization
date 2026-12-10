@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089, Q-053)
 ---
 
 # Pricing advice: capability contract
@@ -125,3 +126,4 @@ Parked:
 8. What a pricing option and its effect contain; the record of the advice; the service level; teams other than Product Teams; the candidate mode and role names (entry, open questions 8 to 11).
 9. The cross-domain contract's "Pricing advice" rows (Exposed, Required, Error behaviour) are still Open there; they were not edited in this run.
 10. Legal constraints on pricing (US federal and state; Canada) have no source in the RAG (entry, open question 12).
+11. A cross-domain contract for each of the two new pricing rows (Q-089), or one contract for both: no source names it. Until written, the event's `cross_domain_contract` names the Team budget & P&L contract (Q-053).

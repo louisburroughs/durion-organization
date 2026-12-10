@@ -121,6 +121,6 @@ operations:
     open_note: "What the review tests, and what happens to shared insight found wrong, are open (contract open question 6)."
 
 open_questions:
-  - "No event is defined: an event needs a cross-domain contract, and no context-map row carries risk insight out of Enterprise risk (contract open question 1)."
+  - "No event is defined: an event needs a cross-domain contract, and none of the rows that carry 'risk insight back' has one (contract open question 1)."
   - "No operation withdraws or corrects shared insight: what follows a review that finds it wrong is not decided (contract open question 6)."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of issue-risk-insight, as in the enterprise risk register's design."

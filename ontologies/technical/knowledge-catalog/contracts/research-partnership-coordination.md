@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11; Talent Development 11)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084)
 ---
 
 # Research partnership coordination: capability contract
@@ -31,8 +32,8 @@ Promises the Technical Team, and a university or member of the research communit
 | A research partner's approach | That a university or member of the research community has approached Durion, and with what question | External party: universities & research community, through an anti-corruption layer (context-map row "research partnerships") | no | when the partner starts it |
 | Who at the partner the work is done with | That a person at the partner is Durion's counterpart in the work | External party: universities & research community; held in Technology research & experiments | yes | always |
 | Results of joint experiments | What the joint experiments showed | Practical experimentation, same subdomain (`tech:journey/research-partnership`, stage 4) | no | when shared results are recorded |
-| The research agreement | That an agreement with the partner exists, and what it lets each side share. Open: ownership of results, intellectual property, data sharing and signature authority are not defined (entry, open question 3) | Open: Contract support (Business Support Team); no context-map row carries it | no | before anything is shared with the partner (Talent Development 11) |
-| The Management Team's agreement to the partnership | That the Management Team has agreed to the research partnership; it is needed before anything is shared (Talent Development 11) | Management Team; the decision names no subdomain and no context-map row carries it (open question 2; needs agreement from `mgmt-strategy-governance`) | no | before anything is shared with the partner |
+| The research agreement | That an agreement with the named partner exists, signed within the delegated limit or, above it, by the Management Team, and what it lets each side share; or that none was made. Open: what it must settle (ownership of results, intellectual property, data sharing; entry, open question 3) | Contract support (Business Support Team), on the two-way row Technology research & experiments to Contract support agreed in Q-084 (to be drawn by the cartographer); any IP assignment goes to Product portfolio management on the existing IP row (Legal 16) | no | before anything is shared with the partner (Talent Development 11) |
+| The Management Team's agreement to the partnership | That the Management Team has agreed to the research partnership by consensus, or refused it with its reason; it is needed before anything is shared (Talent Development 11) | Strategy (Management Team), recorded in `mgmt:capability/strategic-partnership-planning`, on the two-way row Technology research & experiments to the Management Team agreed in Q-084 (Strategy & Governance 1; to be drawn by the cartographer) | no | before anything is shared with the partner |
 
 ## Outputs
 

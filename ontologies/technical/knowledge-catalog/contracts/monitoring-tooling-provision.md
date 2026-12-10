@@ -24,6 +24,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085)
 ---
 
 # Monitoring tooling provision: capability contract
@@ -48,6 +50,7 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 | An offered version of the monitoring tooling | Monitoring and observability tooling a Product Team installs and operates itself | SRE, Product Teams (context-map row "observability practices & tooling", out to the team); read in Reliability monitoring (`pt:catalog/contract/reliability-monitoring`, Inputs, "Observability practices and tooling") | no |
 | That a version is offered to no team | That the build was declined or is not approved | Whoever built or asked for it | no |
 | The monitoring tooling the trail fits into | The offered tooling, as Agent action trail tooling reads it (`tech:catalog/contract/agent-action-trail-tooling`, Inputs) | Automation & agent tooling. Open: no subdomain row (entry, open question 7) | no |
+| A security-relevant finding about recommended observability or monitoring tooling | That a fault in offered tooling has a security effect, what it is and which version it affects | Security operations & incident response (Business Support Team), once, for vulnerability tracking, which tells the owning team; on the finding row Reliability & observability practices to Security operations & incident response (open register 2, Q-085; Experimentation & Innovation 5) | no |
 
 ## Preconditions
 
@@ -68,6 +71,7 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 8. A fault in tooling offered here that is not a packaged innovation is handled in this subdomain, which warns its adopters using the one register; it does not go through Adopter fault notification (decision, Experimentation & Innovation 4; no scenario states it).
 
 9. Agent observability is not part of this capability: Agent action observability (same subdomain) adds the practices, dashboards and alerts for an agent's actions on top of the trail component; what is fitted here for an agent's trail is the released trail component itself (decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6; no scenario states it).
+10. A security-relevant finding about the observability or monitoring tooling offered here goes once, from this subdomain, to Business Support's Security operations & incident response for vulnerability tracking, which tells the owning team; the warning to adopters covers everything else and does not repeat the security notice. It is a finding about the tooling, never run-time security events, which this subdomain does not forward (decision, Experimentation & Innovation 5; open register 2, Q-085, consented in round 2 and confirmed by The Board on 10 December 2026; open register tech-076; no scenario states it). What counts as security-relevant is not recorded.
 
 It promises nothing about the line with Observability pattern adoption, about a team's monitoring need, about what the approval checks, about what personal data the tooling captures or about retiring a version (entry, open questions 1 to 6).
 

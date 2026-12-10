@@ -164,7 +164,9 @@ operations:
       Never to record the outcome as the team's decision, to open a vacancy or to hand anybody over for
       employment. It does not record the team's decision itself: that is Team decision log. It does not
       cover the team resolving the issue itself after escalating (not decided), nor the referral to The
-      Board of a matter the team still cannot agree (no operation records it).
+      Board of a matter the team still cannot agree (no operation records it). The board's answer, which
+      binds the team, is recorded by consensus-decision-making/record-consensus-outcome as the board's
+      answer, not here (Q-086 option B; The Board, C-02 A).
     inputs:
       - fact: "What the Management Team returns on the escalated issue"
         from: "mgmt:subdomain/governance"
