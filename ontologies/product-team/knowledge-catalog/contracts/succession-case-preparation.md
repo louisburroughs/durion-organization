@@ -51,7 +51,8 @@ Promises the team that its succession case is the members' own account of the te
 
 1. For a succession case to stand: the members have set out the team's situation and the options themselves (specification, scenario "A succession case sets out the team's situation and its options"; rests on the capability's candidate mode).
 2. For a succession case to stand: the Continuity steward has recorded it (scenarios "A succession case sets out the team's situation and its options" and "A drafted text alone is not the team's succession case").
-3. For the case to go to the Management Team: a succession case stands (scenario "A drafted text alone is not the team's succession case"). Open: on which agreed message it goes (open question 1), and whether the team must first agree it (open question 3).
+3. For the case to go to the Management Team: a succession case stands (scenario "A drafted text alone is not the team's succession case"). Open: on which agreed message it goes (open question 1).
+4. For the case to go to the Management Team: the team has agreed it by consensus, recorded in Consensus decisions & escalation (third open register pt3-040, 10 December 2026; Product Evolution 1). Where the team has lost most of its people, the remaining members agree it; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team (Product Evolution 11). No scenario yet.
 
 ## Guarantees
 

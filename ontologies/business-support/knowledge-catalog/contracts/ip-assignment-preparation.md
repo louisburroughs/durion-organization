@@ -23,7 +23,7 @@ Promises Product portfolio management (Management Team) that an IP assignment re
 | The IP clauses that decide ownership | The clauses of the contracts concerned | Contract support, Contract counsel (context map, section 1, "IP clauses") | no | when a contract decides who owns what |
 | The record of the assets concerned | Which recorded IP assets the assignment must cover | Intellectual property support (`bss:capability/ip-recording`). Open: where the record is kept (entry, open question 5) | no | always |
 | The outside service's drafted assignment | The assignment as drafted, in the service's own terms | External party: the third-party expert service | yes, where the other party is a person | always |
-| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management, on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md`; Management `context-map.md`; Strategy & Governance 13; second confirmation cycle, Q-107). Open: the Management event that carries the decision is Governance's to name | no | when an assignment is to be prepared again |
+| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management, on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md`; Management `context-map.md`; Strategy & Governance 13; second confirmation cycle, Q-107). It arrives as Governance's event `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided` (third open register, bss3-037); one IP record, no second approval | no | when an assignment is to be prepared again |
 
 ## Outputs
 

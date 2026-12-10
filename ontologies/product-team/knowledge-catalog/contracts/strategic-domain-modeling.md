@@ -33,7 +33,7 @@ Promises the team, and Catalog stewardship & change control, that the model of t
 | Ontology methods and coaching | The Technical Team's method for modelling a domain, and coaching in using it | Ontology engineering methods, Technical Team (context map, "ontology methods, coaching") | no | Open: the methods are "adopted by demonstrated value"; no source makes them a condition |
 | The product ontology guidelines | The rules every product ontology follows | Published in the organization ontology (approved in the Management Team's Standards subdomain, proposed by the Technical Team). Open: no context-map row brings them into Domain modeling & context mapping | no | always (the Domain modeler keeps the model "consistent with the product ontology guidelines"; graph, role description) |
 | Practitioner evidence behind the subdomain boundaries | Findings about how practitioners divide their work; never who said what | Practitioner researcher (`pt:role/practitioner-researcher`), Knowledge acquisition & practitioner research, which holds the research records | no | when evidence exists |
-| The team's agreement | That the team has agreed the division by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way (question 5) | no | always, for the agreed model. Open for a draft division for a new product idea (question 2) |
+| The team's agreement | That the team has agreed the division by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way (question 5) | no | always, for the agreed model. Not needed for a draft division for a new product idea, which stays a draft (question 2, decided) |
 
 ## Outputs
 
@@ -72,7 +72,6 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | The team has not reached consensus on the division | `pt.declined.consensus-not-reached` | The division stays a draft (guarantees 2 and 3) | Keeps working on it, asks Business Support for coaching and advice, or escalates an unresolved issue to the Management Team (invariant, point 3) |
 | A vote or tie-breaker is offered as the team's agreement | `pt.declined.vote-or-tie-breaker` | No model is agreed by it (guarantee 3) | Returns to seeking consensus |
 | The capability is asked to record a model in the catalog, or to treat a model as approved meaning | `pt.not-permitted.catalog-record-outside-change-control` (*new*) | Nothing in the catalog is changed (guarantee 4) | Takes the agreed model to Catalog stewardship & change control |
-| The caller asks whether a draft division for a new product idea may support the outline without the team's consensus | `pt.undecided.proposal-model-agreement` (*new*) | The draft stays a draft; nothing is settled by this capability | Stops and raises the open question (entry, open question 2) |
 | The caller asks whether a model holds what it must hold to be agreed | `pt.undecided.domain-model-content` (*new*) | The team's agreement stands as its judgement; no test is applied | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
@@ -97,7 +96,7 @@ Only capabilities of `pt:journey/new-product-proposal` are listed.
 | Opportunity assessment (`pt:capability/opportunity-assessment`) | precedes | Strategic domain modeling | Order only: stage 2 before stage 3 |
 | Strategic domain modeling | precedes | Product business model outline (`pt:capability/product-business-model-outline`) | Order only: stage 3 before stage 4 |
 
-Not reported: New product idea referral (stage 1) makes precondition 1 true in this journey only; the capability starts in other ways in the eight other journeys that use it, so no `requires` edge is reported. Consensus decision-making is used in this journey at stage 5 for the agreement to submit, not for the model; whether the model of a new product idea needs it is Open (question 2).
+Not reported: New product idea referral (stage 1) makes precondition 1 true in this journey only; the capability starts in other ways in the eight other journeys that use it, so no `requires` edge is reported. Consensus decision-making is used in this journey at stage 5 for the agreement to submit, not for the model; the model of a new product idea does not need it while it is a draft (question 2, decided).
 
 ## Links
 
@@ -110,7 +109,7 @@ Not reported: New product idea referral (stage 1) makes precondition 1 true in t
 ## Open questions
 
 1. *Decided* (Product Evolution 2): this capability drafts the outline of a proposed ontology; Scope change modeling stays for changes to an existing product (guarantee 7). The graph's description and relations of Scope change modeling still say otherwise (entry, open question 1).
-2. Whether a draft division for a new product idea needs the team's consensus before it supports the outline (entry, open question 2). If it does, guarantee 5 changes: only an agreed division would be available for the outline.
+2. *Decided* (third open register, pt3-043.1, 10 December 2026): a draft division for a new product idea needs no team consensus before it supports the outline; it stays `status: draft` and needs consensus only when it becomes the first model of an authorized product (Product Ontology 1). Whether the outline itself is approved is checked with `pt.declined.ontology-outline-not-approved` (C-08 B). `pt.undecided.proposal-model-agreement` retires with no replacement.
 3. What a model must contain before it can be agreed (entry, open question 4), and what consensus on a model requires (entry, open question 3).
 4. The draft division for a new product idea crosses from Product Ontology to Product Evolution with no context-map row (the only row runs the other way). Reported in the run's notes; no link is invented here.
 5. The team's agreement crosses from the team's Management domain (Consensus decisions & escalation) to Product Ontology with no context-map row. Reported in the run's notes.

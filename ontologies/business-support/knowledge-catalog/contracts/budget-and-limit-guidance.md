@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 ---
 
 # Budget and limit guidance: capability contract
@@ -79,7 +80,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The review afterwards finds guidance already given to be wrong | `bss.undecided.guidance-found-wrong-at-review` | Open; the team's decision stays its own | Open: Open question 4 |
 | Guidance is looked for and none has been given | `bss.not-found.no-budget-and-limit-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
 
-Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5).
+A budget the team has not shared is not an error either: `bss.undecided.team-budget-handover-to-sourcing` is retired (bss3-034); the team shares the budget line and amount with its request, or the budget part is "not given, values missing". Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5).
 
 ## Rules enforced
 
@@ -94,7 +95,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Budget advice from Business Support"; neither is named as the other's input |
-| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Expense advice is the graph's source of the team budget for sourcing advice, but that hand-over is open, so not `requires` |
+| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Nothing of a team's budget passes from Expense advice automatically; the team shares the budget line and amount with its request (bss3-034), so not `requires` |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/funding-and-phasing-options` | Same stage 3. Guarantee 5 points to it; not `triggers`, because asking for alternatives is the team's choice |
 | `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | As the graph has it: stage 3 before stage 4, "Drafting of the operating budget". Finance 5 puts the guidance on the draft, so the edge is to be reversed with the journey's stages (a Product Team graph change, not made here) |
 | `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
@@ -110,7 +111,7 @@ Stage 2 collects "purchasing costs", which is where the planned buying (precondi
 - Specification: [`../specifications/budget-and-limit-guidance.feature`](../specifications/budget-and-limit-guidance.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/alternatives-when-a-plan-does-not-fit.md`](../policies/alternatives-when-a-plan-does-not-fit.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Business Support domain map, scope decisions "Procurement", "Funding" and "Buying services from outside"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" and "Who buys, and who advises?"
-- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (written in this run); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (exists; mostly open). The published limits reach the team over [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md); no row brings them to this subdomain.
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (written in this run); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (exists; under bss3-034 nothing passes automatically, only what the team shares with its request). The published limits reach the team over [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md); no row brings them to this subdomain.
 
 ## Open questions
 

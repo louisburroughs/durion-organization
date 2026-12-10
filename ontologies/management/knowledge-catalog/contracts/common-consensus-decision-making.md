@@ -54,7 +54,7 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 
 1. A matter is a decision of the team only when the team has reached consensus on it ("The team decides a matter by consensus").
 2. A majority never decides, and no vote or tie-breaker settles a matter ("A majority does not decide for the team").
-3. A matter without consensus stays undecided; the team can ask Business Support to coach and advise it, and a matter that stays unresolved goes to the Management Team ("An unresolved matter leaves the team undecided, not outvoted").
+3. A matter without consensus stays undecided; the team can ask Business Support to coach and advise it, and a matter that stays unresolved goes to the Management Team for a decision, which binds the team except on a hiring decision (guarantee 8) ("An unresolved matter leaves the team undecided, not outvoted"). A team never sends a matter to The Board itself; The Board weighs in only when the Management Team cannot reach consensus. The Management Team's own unresolved matters go to Business Support coaching, then to the CEO or the CTO, then to The Board (The Board, E-0 to E-3, 10 December 2026, `open-register-3/REVISIT.md`).
 4. Opening a vacancy is a decision of the team only by consensus; no vacancy is defined or opened while consensus is not reached ("The team agrees by consensus to open a vacancy").
 5. One candidate is the team's selection only by consensus; no candidate is selected while consensus is not reached ("The team selects a candidate by consensus").
 6. The capability carries the decision being reached properly, not its content; nobody consents for a member (entry, Roles and How it is done; no scenario).
@@ -74,7 +74,6 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | A decision on opening a vacancy is asked for and the result of the budget check is "does not fit" | `mgmt.declined.hire-does-not-fit-budget` | Opening the vacancy is not a decision of the team, whatever the members' positions; no vacancy is defined or opened (guarantee 7) | Do not open the vacancy. The decision can be taken only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Operating budget planning (common), open questions 9 to 11) |
 | A selection is asked for and the team has no candidates for its vacancy | `mgmt.not-ready.no-candidates-for-vacancy` | Nobody is selected | See the Member selection (common) contract |
 | A member, or a candidate for membership, has a personal stake in the matter | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stop and raise the open question (the conflict-of-interest rule comes from Governance and is not in a catalog) |
-| A failed consensus may have become a persistent deadlock | `mgmt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question |
 
 ## Rules enforced
 
