@@ -124,7 +124,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2."
+    open_note: "Contract open question 2 is settled (guarantee 16); the coaching row still has no cross-domain contract (contract open question 4)."
 
   - id: "mgmt:operation/own-deadlock-handling/request-executive-decision"
     purpose: "Refer a matter coaching has not resolved to the CEO or the CTO to decide, with the steps already taken."

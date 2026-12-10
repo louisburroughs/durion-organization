@@ -84,8 +84,10 @@ operations:
       Use it when a team has asked for help checking a vendor and has provided the vendor's
       evidence. Nothing reaches the team until a person approves the result.
     when_not_to_use: >-
-      Do not use it to check against a draft, to say whether the team may buy, or to say what
-      a vendor that does not meet a requirement must do, which is not decided. Do not use it
+      Do not use it to check against a draft, to say whether the team may buy, or to choose
+      for the team what follows a "not met": the owning team handles that risk by an exception
+      in Security policy & risk, a compensating control, or not buying (contract guarantee 10;
+      Legal 3). Do not use it
       where it cannot be told whether the evidence may be relied on. It checks no privacy
       requirement.
     inputs:
@@ -123,7 +125,6 @@ operations:
       - "bss.not-found.no-vendor-security-requirement-published"
       - "bss.not-ready.vendor-security-requirements-not-approved"
       - "bss.undecided.vendor-evidence-acceptable"
-      - "bss.undecided.vendor-check-holder"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result"
     callers:

@@ -67,7 +67,7 @@ A **published language**, as the context map names the pattern.
 
 ## Links
 
-- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). No capability contract exists yet on the receiving side (User guide and help content authoring, Customer training delivery and Help content currency are used at the same journey stages and have no catalog entry).
+- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). Receiving side: [`user-guide-and-help-content-authoring.md`](user-guide-and-help-content-authoring.md), [`customer-training-delivery.md`](customer-training-delivery.md) and [`help-content-currency.md`](help-content-currency.md). The event `pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge` has no consuming tool design yet; which of these consumes it is for `pt-customer-experience` (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
 - Rules: none in a catalog. Product ontology guidelines, rules 2 and 3 (Established).
 - Decisions: Product Team domain map, Decisions from review, "Who onboards customers and writes user guides and help content?" (a new subdomain, Customer onboarding & education).

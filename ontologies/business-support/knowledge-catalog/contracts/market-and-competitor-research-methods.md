@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/market-and-competitor-research-methods
 graph_nodes: [bss:capability/market-and-competitor-research-methods]
-sources: [bss:catalog/capability/market-and-competitor-research-methods, bss:catalog/specification/market-and-competitor-research-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)]
+sources: [bss:catalog/capability/market-and-competitor-research-methods, bss:catalog/specification/market-and-competitor-research-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)]
 ---
 
 # Market and competitor research methods: capability contract
@@ -77,8 +77,8 @@ Edges within `mgmt:journey/corporate-strategy-cycle`.
 
 ## Open questions
 
-1. The row to Strategy is decided (Marketing & Analytics Enablement 12) but not yet in either context map, and has no cross-domain contract (entry, open question 2).
+1. The row to Strategy (Marketing & Analytics Enablement 12) is now drawn in both teams' context maps (Business Support: "Marketing methods & training | Market and competitor research methods, for Strategy | Out to the team"; Management: "Business Support Team | Strategy | Market and competitor research methods"); it has no cross-domain contract yet (entry, open question 2). `bss.undecided.research-methods-for-corporate-market-intelligence` is retired (second open register, points confirmed, point 16).
 2. Whether the methods are published through the Marketing method library (entry, open question 3).
-3. Revision and retirement (entry, open question 4).
+3. Settled (Marketing & Analytics Enablement 4; second open register, points confirmed, point 16): revision through a new approved release, retirement by an approved mark at the scheduled review (guarantee 5); `bss.undecided.method-revision-or-retirement` is retired. Still open: which capability marks these methods at the review (open question 2), the notice period (bss2-036), who marks a method to retire (bss2-038) and the review point (bss2-039).
 4. Legal limits on competitor research and on the use of market and customer data (entry, open question 5). United States federal and state law first, the states not listed; Canada after.
 5. Help with applying a method has no input, output or guarantee here: its boundary is not defined (entry, open question 6).

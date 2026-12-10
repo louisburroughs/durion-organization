@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmations 5 and 20)
 ---
 
 # Financial fraud investigation

@@ -39,7 +39,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The prepared result, for approval | What the check found; a finding, not the outcome | Compliance officer | no |
-| The outcome of the check against obligations | Cleared against obligations, or returned for change or stopped with the obligation it rests on. Compliance's half of the gate only | The subdomain that brought the material; Governance (the other half of the gate). Open: how the two halves combine, and which of them tells the one who brought the material | no |
+| The outcome of the check against obligations | Cleared against obligations, or returned for change or stopped with the obligation it rests on. An input to the one decision of the disclosure gate, not a decision of its own | Governance (Disclosure policy), which gives the gate's one decision and tells the one who brought the material (steward survey Strategy & Governance 10) | no |
 
 ## Preconditions
 
@@ -51,7 +51,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 1. Material is shown as cleared against obligations only when it was checked against the published version of the obligations register and found to meet it ("Material that meets the published obligations passes Compliance's half of the gate"; "The check uses the obligations as published").
 2. Material that does not meet a published obligation is returned for change or stopped, and the one who brought it is told which obligation the result rests on ("Material that does not meet an obligation is not cleared").
 3. No result is given out until the accountable role holder has approved it; a prepared result clears nothing ("A result is not given out until a role holder has approved it"; rests on the capability's candidate mode).
-4. The outcome is Compliance's half of the gate only: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2).
+4. The outcome is an input to the one decision the disclosure gate gives in Disclosure policy (Governance), which tells the one who brought the material: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2; steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16).
 5. The check changes nothing in the material and releases nothing: the material stays with the subdomain that prepared it, which releases it. No scenario; it mirrors guarantee 6 of the disclosure policy contract.
 6. The outcome names an obligation and gives no advice on how to meet it: explanation and help sit in Business Support (obligations policy, point 4). No scenario.
 7. The outcome rests on legal obligations, so the step that relies on it waits for it. In a product's sale or spin-off (`mgmt:journey/product-sale-or-spin-off`), the check is a step of stage 7, and material for the buyer or the public does not leave before it ("In a product's sale, the check is a step of stage 7 and release waits for it"; steward survey Risk & Compliance 12).

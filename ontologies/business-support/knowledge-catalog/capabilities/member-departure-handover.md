@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/access-revocation
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9; Team Management 9; Conflict 2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Member departure handover
@@ -120,8 +122,8 @@ That a member is leaving or is on long absence, which responsibilities and commi
 5. **Where this capability ends and Responsibility allocation and Responsibility cover planning begin.** The three are used together in one stage of three journeys; the graph gives no line between "reallocating" here and "deciding which member carries which of the team's responsibilities" there.
 6. **How a reallocated commitment reaches the taking member's TMLU.** `bss:journey/responsibility-reallocation` renegotiates affected TMLUs; the departure journeys have no such stage.
 7. Settled for a member who leaves or moves: the team reallocates the responsibilities by consensus (steward survey, Data Management & Security 8, 7 December 2026). Still open: whether cover for a long absence is a consensus decision, or an agreement between the members concerned.
-8. **No remaining member takes a responsibility**, and whether that states a staffing need (`bss:journey/member-resignation`, stage 6).
-9. **The member cannot take part in the handover.**
+8. Settled; no longer open: when no remaining member takes a responsibility, the team decides by consensus between a staffing need and outside help, after its own budget check (steward survey, Team Management 9; contract guarantee 11).
+9. Settled; no longer open: a handover the member cannot take part in continues from preserved records and break-glass custody (steward survey, Conflict 2; contract guarantee 13).
 10. **The return from a long absence** (`bss:journey/long-absence-cover`, stage 4, gap), and what length makes an absence long.
 11. **Law on leave, job protection during an absence and what a team may be told of either:** none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
 12. **Role question, parked:** who holds the Business Support TMLU record keeper role is a role question for the Management domain map's open questions.

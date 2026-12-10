@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Agent requirements drafting: capability contract
@@ -104,7 +105,7 @@ Edges to other capabilities of `tech:journey/agent-evaluation-tooling-release` o
 
 ## Open questions
 
-1. The context-map row of the confirmed draft to AI agent standards proposal in Technical standards (entry, open question 1). Needs agreement from `tech-architecture-standards`.
+1. Settled: the Technical context map row "Automation & agent tooling → Technical standards: finished AI agent requirements draft, for submission" carries the confirmed draft (guarantee 7); `tech.undecided.agent-requirements-route-to-technical-standards` is no longer raised (open-register-2 CONFIRMATIONS point 16). Still open: the row has no cross-domain contract (entry, open question 1).
 2. The route of the security and privacy policies to this subdomain (entry, open question 2). Needs agreement from `bss-data-management-security`.
 3. Decided: a draft is not evaluation criteria (decisions-steward-survey, AI & Agent Engineering 5).
 4. Decided: drafting is here; AI agent standards proposal hands on the finished draft (decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4).
