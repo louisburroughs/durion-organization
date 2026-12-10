@@ -186,10 +186,17 @@ operations:
     open: true
     open_note: "Whether the Security risk architect, the MCP generator maintainer or the Standards steward may read an incorporation is open; none is a caller (contract open questions 1 and 5)."
 
-events: []
+events:
+  - id: "bss:event/security-policy-and-standards/security-policy-published-to-technical-standards"
+    direction: consumes
+    fact: "That a security policy, or its revision, has been published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "tech:operation/security-policy-incorporation/propose-security-policy-incorporation"
 
 open_questions:
   - "No operation checks an MCP generator's permission mapping against security policy: what tech:journey/mcp-generator-release stage 3 checks, and where, is undecided (contract open question 1)."
-  - "No event is emitted: the only cross-domain contract on this capability's side is owned by Business Support, and the proposal to Standards is submitted by Standards proposal drafting."
+  - "No event is emitted: the only cross-domain contract on this capability's side is owned by Business Support (its event security-policy-published-to-technical-standards is consumed here, open register 2, confirmation 23), and the proposal to Standards is submitted by Standards proposal drafting."
   - "No operation acts on a notice that an incorporated policy was revised or retired (contract open question 3)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that a policy and a proposed standard state rules only."

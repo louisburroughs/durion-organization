@@ -37330,3 +37330,8 @@ edges:
     props:
       role: "receives a team's funding request and gives the decision back, with Capital planning"
       basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)"
+  - from: mgmt:capability/termination-decision
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2); contracts/termination-decision.md precondition 3 and guarantee 5"
