@@ -137,8 +137,16 @@ operations:
     open: true
     open_note: "Contract open question 2: no context-map row carries the team's selection back to the Technical Team. Open question 1: whether the member selected must agree. Open question 5: role, pay and the record of the change of team."
 
+events:
+  - id: "tech:event/transfer-candidate-availability/members-available-for-selection"
+    direction: consumes
+    fact: "Members available for selection"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection"
+    counterpart: "tech:subdomain/advancement-transfer-pathways"
+    operation: "pt:operation/technical-team-member-selection/list-members-available"
+
 open_questions:
-  - "No event is written: no cross-domain contract exists for the context-map row 'members available for selection' (the Technical Team's to write, as owner of what is exposed), and no row carries the selection back (contract open question 2)."
-  - "The list of members available is a fact the Technical Team emits (tech:capability/transfer-candidate-availability); its event id is the Technical Team's to define."
+  - "The list of members available arrives under tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection (open register 2, confirmation 23), consumed by list-members-available. No event carries the selection back: no context-map row carries it (contract open question 2)."
   - "Asking the Technical Team for people, where none is available, is not an operation here: tech:journey/candidate-request-from-receiving-team uses this capability at its stage 1, and what is asked and of whom is not recorded."
   - "Nothing here tells the Management Team of the agreed move; mgmt:journey/employee-transfer-between-teams records that no Human Resources capability receives a transfer explicitly."
