@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
 ---
 
 # TMLU negotiation

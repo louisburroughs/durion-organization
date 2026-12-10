@@ -161,7 +161,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the original is taken into Governance's custody for this case and no other."
     open: true
-    open_note: "When and how custody passes from the team is not decided (journey gap; contract open questions 2 and 4). The originals are held outside this repository."
+    open_note: "Custody passes when a termination case opens for a Management Team member (open register 2, mgmt2-065) and a Technical Team member (Technical Team Management 10); the route from a Product Team or Business Support stays open (contract open questions 2 and 4). Who covers the governance role is a role question. The originals are held outside this repository."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
     purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."
@@ -221,6 +221,6 @@ events:
 
 open_questions:
   - "In tech:journey/first-tmlu-agreement, stage 4, only read-procedures is used: recording a first TMLU passes nothing to Governance (contract guarantee 3). What else the stage asks of this capability is open (contract open question 1)."
-  - "No operation takes an original from a team: no context-map row carries it and custody transfer is not decided."
+  - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. For a Product Team or Business Support member, custody transfer is not decided."
   - "No operation returns or disposes of an original after a case: what happens then, and for how long it is kept, are open."
   - "Employment & separation's request for an original is an input fact, not a command with an approval; the approval on hand-over-original is Governance's own check that a termination case is open."
