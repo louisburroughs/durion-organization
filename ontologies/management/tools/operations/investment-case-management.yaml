@@ -75,7 +75,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: conditional
-        note: "When a team's request is to be weighed against the case; the request itself is decided by decide-funding-request (open register 2, pt2-027; Confirmation 9, 10 December 2026)."
+        note: "When a team's request is to be weighed against the case; the request itself is decided by record-funding-request-decision (open register 2, pt2-027; Confirmation 9, 10 December 2026)."
     outputs:
       - fact: "The drafted investment case"
         to: "mgmt:role/portfolio-steward"
@@ -204,7 +204,7 @@ operations:
     open: true
     open_note: "Whether a case may be sent while an earlier approved case is under revision is open (contract open question 5). The mode's rule puts an approval on the sending as well as on the case; whether the two are one approval is for the Technical Team's method and the steward."
 
-  - id: "mgmt:operation/investment-case-management/decide-funding-request"
+  - id: "mgmt:operation/investment-case-management/record-funding-request-decision"
     purpose: "Decide a Product Team's request for extra funding with Capital planning, and send the decision back to the team."
     kind: command
     when_to_use: >-
@@ -232,7 +232,7 @@ operations:
     guarantees: [7, 9]
     errors:
       - "mgmt.not-ready.funding-request-capital-planning-part-missing"
-    permission: "mgmt:permission/investment-case-management/decide-funding-request"
+    permission: "mgmt:permission/investment-case-management/record-funding-request-decision"
     callers:
       roles:
         - "mgmt:role/portfolio-steward"
@@ -253,21 +253,21 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
     counterpart: "pt:subdomain/team-budget-pl"
-    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+    operation: "mgmt:operation/investment-case-management/record-funding-request-decision"
   - id: "pt:event/budget-tracking-and-variance/extra-funding-requested"
     direction: consumes
     fact: "A funding request for a running team's shortfall"
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
     counterpart: "pt:subdomain/team-budget-pl"
-    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+    operation: "mgmt:operation/investment-case-management/record-funding-request-decision"
   - id: "mgmt:event/investment-case-management/funding-request-decided"
     direction: emits
     fact: "The decision back on a team's funding request"
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
     counterpart: "pt:subdomain/team-budget-pl"
-    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+    operation: "mgmt:operation/investment-case-management/record-funding-request-decision"
   - id: "mgmt:event/investment-case-management/investment-case-sent"
     direction: emits
     fact: "The investment case for a product and its Product Team"
@@ -288,7 +288,7 @@ events:
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/capital-planning"
-    operation: "mgmt:operation/investment-case-management/decide-funding-request"
+    operation: "mgmt:operation/investment-case-management/record-funding-request-decision"
 open_questions:
   - "What workforce planning takes from the portfolio (the cases, their capacity element or a separate capacity request) is open; no operation or event hands anything to Talent acquisition."
   - "Product results come from a Product Team and funding envelopes from Capital planning; both are named as input facts, and no cross-domain contract on those rows exists yet."

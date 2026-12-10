@@ -776,11 +776,11 @@ permissions:
   ai_agent: with_person
   description: Pass the funding envelopes of a decided allocation to Product portfolio management.
   described: true
-- id: mgmt:permission/capital-allocation/give-funding-request-part
+- id: mgmt:permission/capital-allocation/hand-over-funding-request-part
   capability: mgmt:capability/capital-allocation
   kind: command
   operations:
-  - mgmt:operation/capital-allocation/give-funding-request-part
+  - mgmt:operation/capital-allocation/hand-over-funding-request-part
   personal_data: false
   approval: false
   ai_agent: with_person
@@ -3886,11 +3886,11 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
-- id: mgmt:permission/investment-case-management/decide-funding-request
+- id: mgmt:permission/investment-case-management/record-funding-request-decision
   capability: mgmt:capability/investment-case-management
   kind: command
   operations:
-  - mgmt:operation/investment-case-management/decide-funding-request
+  - mgmt:operation/investment-case-management/record-funding-request-decision
   personal_data: false
   approval: true
   ai_agent: with_person

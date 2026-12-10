@@ -205,7 +205,7 @@ operations:
     open: false
     open_note: "Envelopes reach teams and Financial Advisory only through Product portfolio management (Finance & Investor Relations 1). How Human Resources reads them stays open (contract open question 2) and is not sent from here."
 
-  - id: "mgmt:operation/capital-allocation/give-funding-request-part"
+  - id: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
     purpose: "Give Capital planning's part in the answer on a team's funding request: whether, and how much, the funding envelopes allow."
     kind: command
     when_to_use: >-
@@ -234,7 +234,7 @@ operations:
     errors:
       - "mgmt.not-found.funding-envelope-not-set"
       - "mgmt.undecided.funding-envelope-change-between-rounds"
-    permission: "mgmt:permission/capital-allocation/give-funding-request-part"
+    permission: "mgmt:permission/capital-allocation/hand-over-funding-request-part"
     callers:
       roles:
         - "mgmt:role/treasurer"
@@ -257,7 +257,7 @@ events:
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/product-portfolio-management"
-    operation: "mgmt:operation/capital-allocation/give-funding-request-part"
+    operation: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
 
 open_questions:
   - "Approval is Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). No event carries the allocation to Board reporting or the consensus back from Team Management: no context-map row or cross-domain contract exists yet."

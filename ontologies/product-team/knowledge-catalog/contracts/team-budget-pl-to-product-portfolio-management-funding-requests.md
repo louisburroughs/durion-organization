@@ -49,7 +49,7 @@ Team budget & P&L (Product Team, Finance) owns the meaning of the request. Produ
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The decision back | Whether, and how much, extra funding is granted, decided by Product portfolio management with Capital planning. Event `mgmt:event/investment-case-management/funding-request-decided`, emitted by `mgmt:operation/investment-case-management/decide-funding-request` and received by `pt:operation/budget-tracking-and-variance/record-funding-decision`, for a request from either Product Team capability (confirmation 9; draft names, confirmation 17) | no | After each request |
+| The decision back | Whether, and how much, extra funding is granted, decided by Product portfolio management with Capital planning. Event `mgmt:event/investment-case-management/funding-request-decided`, emitted by `mgmt:operation/investment-case-management/record-funding-request-decision` and received by `pt:operation/budget-tracking-and-variance/record-funding-decision`, for a request from either Product Team capability (confirmation 9; draft names, confirmation 17) | no | After each request |
 
 ## Permitted interactions
 

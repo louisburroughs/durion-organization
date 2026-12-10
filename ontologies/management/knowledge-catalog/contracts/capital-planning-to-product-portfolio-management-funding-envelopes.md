@@ -48,7 +48,7 @@ Source capability: `mgmt:capability/capital-allocation`.
 | --- | --- | --- | --- |
 | The funding envelope for each product and team | Funding envelope. Open: what it contains (open question 1) | no | When the capital allocation is decided (capability contract, guarantees 1, 2 and 5) |
 | *Proposed:* notice that an envelope has changed, been released or been transferred | A change to an envelope already made known | no | Open (open question 2) |
-| Capital planning's part in the answer on a team's funding request | Whether, and how much, the funding envelopes allow for the request; event `mgmt:event/capital-allocation/funding-request-part-given` (draft name, Confirmation 17), consumed by `mgmt:operation/investment-case-management/decide-funding-request` | no | When Product portfolio management passes on a team's funding request (Confirmation 9, 10 December 2026) |
+| Capital planning's part in the answer on a team's funding request | Whether, and how much, the funding envelopes allow for the request; event `mgmt:event/capital-allocation/funding-request-part-given` (draft name, Confirmation 17), consumed by `mgmt:operation/investment-case-management/record-funding-request-decision` | no | When Product portfolio management passes on a team's funding request (Confirmation 9, 10 December 2026) |
 
 ## Required
 

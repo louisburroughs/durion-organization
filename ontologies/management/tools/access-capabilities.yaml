@@ -444,7 +444,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
-  - mgmt:permission/capital-allocation/give-funding-request-part
+  - mgmt:permission/capital-allocation/hand-over-funding-request-part
   basis: owned_by
   roles:
   - mgmt:role/treasurer
@@ -2373,7 +2373,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
-  - mgmt:permission/investment-case-management/decide-funding-request
+  - mgmt:permission/investment-case-management/record-funding-request-decision
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward

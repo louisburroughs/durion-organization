@@ -35,7 +35,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 | The corporation's own capital spending plan and retained funds | Open: what the liaison carries (graph, candidate role edge; no context-map row) | Team budget & profit-share allocation | no | Open |
 | The Management Team's agreement of the allocation | That the Management Team has agreed it by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | always |
 | The board's approval of the allocation | That the board approved it, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | always |
-| A team's funding request, as passed on for Capital planning's part | The need, its cost and, for a running team, the shortfall against its agreed budget (Product Team Finance 9) | Product portfolio management (`mgmt:capability/investment-case-management`, operation `decide-funding-request`) | no | when Product portfolio management asks for Capital planning's part in the answer (Confirmation 9, 10 December 2026) |
+| A team's funding request, as passed on for Capital planning's part | The need, its cost and, for a running team, the shortfall against its agreed budget (Product Team Finance 9) | Product portfolio management (`mgmt:capability/investment-case-management`, operation `record-funding-request-decision`) | no | when Product portfolio management asks for Capital planning's part in the answer (Confirmation 9, 10 December 2026) |
 
 ## Outputs
 
