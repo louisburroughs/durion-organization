@@ -8,13 +8,14 @@
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review, "What is shared on escalation?"),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 6, 7, other 17),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # Not covered, because undecided: the criteria for persistent deadlock beyond failed facilitation and how
 # long a stall lasts before the team is told; what the conflict-of-interest rule requires of a person with
-# a personal stake; a team that resolves the matter itself after escalating, or still cannot after the
-# matter is returned.
+# a personal stake; a team that resolves the matter itself after escalating.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
 Feature: Escalated deadlock resolution
@@ -100,6 +101,14 @@ Feature: Escalated deadlock resolution
     Given an escalated decision touches a reserved matter
     When the Management Team reaches consensus on the resolution
     Then the outcome binds the team on the reserved matter
+
+  Scenario: A team that still cannot agree sends the matter to The Board
+    Given the outcome of an escalation has returned a matter other than a hiring decision to the team as direction
+    And the team still cannot reach consensus on it
+    When the team acts on the matter
+    Then it sends the matter to The Board with each member's position
+    And it is not escalated to the Management Team a second time
+    And the status quo stands until The Board answers
 
   Scenario: The outcome of an escalated hiring decision is direction to the team
     Given a team has escalated a hiring decision after consensus facilitation
