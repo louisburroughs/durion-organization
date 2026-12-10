@@ -5,6 +5,7 @@ id: "mgmt:tools/operations/device-provisioning-and-lifecycle"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20).
 
 capability: "mgmt:capability/device-provisioning-and-lifecycle"
 contract: "mgmt:catalog/contract/device-provisioning-and-lifecycle"
@@ -181,11 +182,11 @@ operations:
         personal_data: true
         required: always
         note: "A return stands on the role holder's confirmation (Shared Operations other 18)."
-      - fact: "The legal hold check cleared for a leaver"
-        from: "bss:subdomain/legal-contract-services"
+      - fact: "That the legal hold check has cleared"
+        from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
-        note: "Before any wipe; on the row Business Support Team to Workplace technology & support."
+        note: "Before any wipe; on the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'."
     outputs:
       - fact: "That the device is recovered"
         to: "mgmt:subdomain/workplace-technology-support"
@@ -219,8 +220,8 @@ operations:
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-      - fact: "The legal hold check cleared for a leaver"
-        from: "bss:subdomain/legal-contract-services"
+      - fact: "That the legal hold check has cleared"
+        from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
         note: "Before a remote wipe; a remote lock does not wait for it."

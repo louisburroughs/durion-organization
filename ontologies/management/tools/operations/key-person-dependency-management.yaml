@@ -191,12 +191,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: no context-map row to Enterprise risk; whether the input names members. The route for the team's residual key-person dependency is settled (Risk & Compliance 5 and 7; second open register, Confirmation 16): it goes in the team's one approved risk report per cycle, so mgmt.undecided.team-people-risk-signal-route is removed; the Management Team's own report row and sending capability are not named (contract open question 3)."
+    open_note: "Contract open questions 1 and 2: no context-map row to Enterprise risk; whether the input names members. The route for the team's residual key-person dependency is settled (Risk & Compliance 5 and 7; second open register, Confirmation 16): it goes in the team's one approved risk report per cycle, so mgmt.undecided.team-people-risk-signal-route is removed; the report is sent by mgmt:capability/team-risk-reporting in Project management (second confirmation cycle, Q-083; The Board, C-14), which reads the residual dependency as an aggregate input."
 
 events: []
 
 open_questions:
   - "No event is written: no context-map row, and so no cross-domain contract, links Responsibilities & TMLUs with Enterprise risk or with Workplace technology & support (contract open question 1)."
-  - "No operation passes accounts only one member holds to Workplace technology & support (what and how are undecided). None passes the team's residual key-person dependency to Enterprise risk: it goes in the team's per-cycle risk report (Risk & Compliance 5), and no Management capability is yet named to send that report."
+  - "No operation passes accounts only one member holds to Workplace technology & support (what and how are undecided). None passes the team's residual key-person dependency to Enterprise risk: it goes in the team's per-cycle risk report (Risk & Compliance 5), assembled and sent by mgmt:capability/team-risk-reporting (second confirmation cycle, Q-083; The Board, C-14), whose propose operation reads it from Responsibilities & TMLUs."
   - "The input to the continuity plan is marked as not personal data because it is given by responsibility only; if members may be named, this changes (contract open question 2)."
   - "mgmt.not-ready.allocation-of-responsibilities-missing is reused; its meaning in errors.md is worded for the coverage review and would need widening."

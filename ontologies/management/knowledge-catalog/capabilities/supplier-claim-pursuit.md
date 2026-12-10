@@ -61,8 +61,7 @@ Not settled; each is an open question:
 
 - Who decides whether a claim is worth pursuing, and how hard (journey gap, stage 3).
 - When outside counsel is needed: the journey says "with counsel where needed" (stage 4) and records no test.
-- When a supplier failure becomes a claim at all (gap in `mgmt:journey/vendor-performance-issue`, stage 4; `mgmt.undecided.vendor-issue-to-claim-handover`). This sits before intake, but it decides whether pursuit ever starts.
-- How the vendor record, a team's report of a supplier failure and a fraud finding reach Disputes & claims (no context-map row for any of them).
+- How a team's report of a supplier failure reaches Disputes & claims (no context-map row). *Decided 10 December 2026 (The Board, second confirmation cycle, C-19):* when a vendor issue with a corporate or shared vendor becomes a claim, the Corporate buyer hands the contract facts to Disputes & claims on the row Procurement to Disputes & claims ("Contract facts for a vendor claim"), and lawsuit and claim intake confirms whether it is a claim; `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here. A fraud finding arrives on the row Accounting & financial reporting to Disputes & claims (steward survey Risk & Compliance 15).
 - Whether a claim on a supplier a Product Team bought from is pursued by the team or here (Business Support journey gap; see Open questions).
 
 ## Rules it depends on

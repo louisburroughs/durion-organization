@@ -12,6 +12,9 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2):
 # each team keeps its own originals; Governance receives an original only when a termination case
 # starts, from the member's team, and the person covering the governance role stores it.
+# Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ (second confirmation cycle,
+# 10 December 2026): Q-033 (the team keeps a marked copy); Q-036 with The Board's answer C-01 (Employment &
+# separation tells the team that a case has started, after the member; no routine Governance request).
 
 id: "pt:tools/operations/tmlu-record-keeping"
 status: draft

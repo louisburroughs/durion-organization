@@ -126,7 +126,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team; for the tooling the approver is a Pipeline tooling engineer other than its builder, and the tooling is released directly, versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4)."
     open: true
-    open_note: "The route of the practice (as distinct from its tooling) to DevOps and the Reliability practice engineer's part are open (contract open questions 1 and 2). The versioning of the tooling is settled (Delivery Practices & Tooling 4)."
+    open_note: "The Reliability practice engineer's part is open (contract open question 1). The versioning of the tooling is settled (Delivery Practices & Tooling 4); the route of the practice to DevOps is settled (the widened row 'pipeline tooling, CI checks and release practice'; open register 2, Q-126)."
 
   - id: "tech:operation/release-and-roll-back-practice/decline-release-practice"
     purpose: "Decline a drafted release and roll-back practice, so that no team is offered it."
@@ -218,7 +218,7 @@ events:
 
 open_questions:
   - "The cross-domain contract for the row 'pipeline tooling, CI checks' does not yet list the release and roll-back tooling in its Exposed table (its open question 1)."
-  - "No event carries the practice itself to DevOps: whether practices travel on that row is open (contract open question 2)."
+  - "No event carries the practice itself to DevOps yet: practices travel on the widened row 'pipeline tooling, CI checks and release practice' (open register 2, Q-126), but the cross-domain contract for the row names no event for a practice."
   - "The lesson from a team's failed release is an input of propose-release-practice, on the row 'pipeline tooling, CI checks' marked two-way (open register tech-075); the row's mirror on the Product Team side needs agreement from pt-product-development."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "Other journeys use this capability (tech:journey/release-and-rollback-practice-adoption); those uses are outside this design."

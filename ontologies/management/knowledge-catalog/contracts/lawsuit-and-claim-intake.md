@@ -90,7 +90,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | The hold is to be released because the claim has ended | `mgmt.undecided.legal-hold-release-not-defined` (*new*, shared with `mgmt:catalog/contract/government-inquiry-response`) | The hold stays in place | Stops and raises the open question (entry, open question 4) |
 | What must be done by when after service depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 
-Records management & retention raises its own codes on a legal hold request (Business Support Team's `errors.md`); they are not raised here.
+Records management & retention raises its own codes on a legal hold request (Business Support Team's `errors.md`); they are not raised here. `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here (The Board, second confirmation cycle, C-19, 10 December 2026): when a vendor issue becomes a claim, the Corporate buyer hands the contract facts over on the row Procurement to Disputes & claims, and whether the matter is a claim is confirmed at intake (guarantee 1; a record not accepted stands as `mgmt.declined.claim-intake-not-accepted`).
 
 ## Rules enforced
 
@@ -121,7 +121,7 @@ The `requires` edges from Outside counsel instruction, Defence direction and Dis
 - Specification: [`../specifications/lawsuit-and-claim-intake.feature`](../specifications/lawsuit-and-claim-intake.feature)
 - Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md), [`who-may-request-a-legal-hold`](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md)
 - Decisions: Management domain map, Decisions from review, "Who owns disputes and litigation ...?", "Where do card chargebacks end and disputes begin ...?", "When does a card chargeback become a legal claim?" and "Who may request a legal hold?"
-- Cross-domain contracts it relies on: none written. The row "Business Support Team, Disputes & claims, Legal hold requests" has no contract: which side writes it is open (`bss:catalog/contract/legal-hold-handling`, open question 7). The row "Revenue collection & billing operations to Disputes & claims" belongs with `mgmt:capability/escalated-chargeback-takeover`, which this journey does not use.
+- Cross-domain contracts it relies on: none written. The row "Procurement to Disputes & claims, Contract facts for a vendor claim" (C-19) has no contract yet; Procurement exposes the facts and would write it. The row "Business Support Team, Disputes & claims, Legal hold requests" has no contract: which side writes it is open (`bss:catalog/contract/legal-hold-handling`, open question 7). The row "Revenue collection & billing operations to Disputes & claims" belongs with `mgmt:capability/escalated-chargeback-takeover`, which this journey does not use.
 
 ## Open questions
 
