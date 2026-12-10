@@ -7,8 +7,9 @@
 #          ontologies/business-support/domain-models/journey-map.md (Introducing a new Business Support service, stages 2 to 5),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
 #          mgmt:catalog/contract/service-agreement-management (guarantee 4), mgmt:catalog/contract/standards-publication-and-versioning (guarantee 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
-# Limited to bss:journey/new-service-introduction. Not covered, because undecided: a new service that cannot meet an
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-036, the follow-up check after a realignment)
+# Written first for bss:journey/new-service-introduction. Not covered, because undecided: a new service that cannot meet an
 # applicable service standard; which service standards apply to which service. See Open questions in capabilities/service-standards-alignment.md.
 Feature: Service standards alignment
 
@@ -53,3 +54,11 @@ Feature: Service standards alignment
     When the service agreement is to be made
     Then no agreement is made for the service
     And it is made only once the check is finished
+
+  Scenario: A realigned agreement is checked afterwards and never held up
+    Given an agreement has been realigned to a changed service standard and the realignment is recorded
+    And the realigned agreement makes a method binding through a service standard that Standards has not approved
+    When the realigned agreement is checked against the published service standards
+    Then the realignment already recorded stands
+    And the standards alignment result names the unapproved method
+    And the finding is raised as an unapproved method made binding by a service standard

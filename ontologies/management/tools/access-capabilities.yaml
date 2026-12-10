@@ -3119,9 +3119,9 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/new-hire-intake
-  label: TODO
-  description: TODO
-  described: false
+  label: Hand over a joiner and record a withdrawal
+  description: Lets the people and pay framework steward send the joiner signal for an approved hire and record that a selected person withdrew, closing the record as withdrawn and not used.
+  described: true
   permissions:
   - mgmt:permission/new-hire-intake/hand-over-joiner-signal
   - mgmt:permission/new-hire-intake/record-withdrawal
@@ -3183,9 +3183,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/offboarding
-  label: TODO
-  description: TODO
-  described: false
+  label: Notify a team of a departure and decide on an unreturned device
+  description: Lets the Employment and separation officer issue the departure notice to the person's team and record the decision when a device is not returned within the period allowed.
+  described: true
   permissions:
   - mgmt:permission/offboarding/issue-departure-notice-to-team
   - mgmt:permission/offboarding/record-device-not-returned-decision
@@ -3431,9 +3431,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/pay-and-reward-decisions
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a pay and reward decision
+  description: Lets the reward and retention specialist record a pay or reward decision made within the published pay rates.
+  described: true
   permissions:
   - mgmt:permission/pay-and-reward-decisions/record-pay-and-reward-decision
   basis: owned_by
@@ -3518,9 +3518,9 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
 - id: mgmt:access/payroll-tax-withholding
-  label: TODO
-  description: TODO
-  described: false
+  label: Record payroll tax registrations and new-hire reports
+  description: Lets the payroll and benefits administrator record a payroll tax registration and a new-hire report made to the authority that requires it.
+  described: true
   permissions:
   - mgmt:permission/payroll-tax-withholding/record-payroll-tax-registration
   - mgmt:permission/payroll-tax-withholding/record-new-hire-report
