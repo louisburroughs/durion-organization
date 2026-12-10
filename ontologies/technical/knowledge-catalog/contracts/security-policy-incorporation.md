@@ -87,12 +87,13 @@ It promises nothing about privacy requirements, or about what follows the revisi
 
 ## Related capabilities
 
-Edges to other capabilities of `tech:journey/mcp-generator-release`. Report only; proposed.
+Report only; proposed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Security policy incorporation | requires | Security policy and standards (`bss:capability/security-policy-and-standards`, Business Support) | Precondition 1: a published policy exists only because Security policy & risk approved and published it (cross-domain contract; both at stage 3) |
-| MCP tool catalog generation (`tech:capability/mcp-tool-catalog-generation`) | precedes | Security policy incorporation | Stage 2 before stage 3 only, as the graph still draws it. AI & Agent Engineering 3 puts the generator check in MCP tool generation, against an approved standard this capability may have helped propose; whether the edge is kept, removed or redrawn is listed for the graph in the open register 2 confirmation notes |
+| Security policy incorporation | requires | Security policy and standards (`bss:capability/security-policy-and-standards`, Business Support) | Precondition 1: a published policy exists only because Security policy & risk approved and published it (cross-domain contract) |
+
+The edge `mcp-tool-catalog-generation` `precedes` `security-policy-incorporation` is removed and not redrawn, not as `requires` either (Q-119 option B, confirmed by The Board on 10 December 2026): MCP tool generation depends on an **approved** permission-mapping standard (its precondition 4, `tech.not-ready.permission-mapping-standard-not-approved`; AI & Agent Engineering 3), not on this capability, which only carries policy into a proposed standard (guarantee 6). No `requires` edge to a Standards capability is drawn; none is needed under option B.
 
 Not reported: an edge with Sandbox provisioning, Cross-context validation, Component maintenance and release or the Product Team's capabilities; no source shows anything passing between them and this capability.
 
@@ -106,7 +107,7 @@ Not reported: an edge with Sandbox provisioning, Cross-context validation, Compo
 
 ## Open questions
 
-1. Decided (steward survey, AI & Agent Engineering 3): the generator check sits in MCP tool generation and release waits on it (guarantee 6); `tech.undecided.generator-security-check-not-defined` is retired here and replaced by the proposed `tech.declined.generator-check-sits-in-mcp-tool-generation` (open register 2, confirmations point 16). Stage 3 of `tech:journey/mcp-generator-release` still names this capability (entry, open question 1).
+1. Decided (steward survey, AI & Agent Engineering 3): the generator check sits in MCP tool generation and release waits on it (guarantee 6); `tech.undecided.generator-security-check-not-defined` is retired here and replaced by the proposed `tech.declined.generator-check-sits-in-mcp-tool-generation` (open register 2, confirmations point 16). Stage 3 of `tech:journey/mcp-generator-release` no longer uses this capability and the `precedes` edge from MCP tool catalog generation is removed (Q-119 option B; C-30 item 3, 10 December 2026; entry, open question 1).
 2. How privacy requirements reach Technical standards (entry, open question 2).
 3. What follows the revision or retirement of an incorporated policy (entry, open question 3).
 4. Whether a security standard binds before incorporation (entry, open question 4).

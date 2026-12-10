@@ -47,7 +47,7 @@ operations:
         from: "open"
         personal_data: true
         required: open
-        note: "A TMLU for Management Team members is not ratified (contract open question 1)."
+        note: "Management Team members have TMLUs (Q-001); whether the commitment facts are read from member-tmlu-record-keeping is not yet recorded (contract open question 1)."
       - fact: "That a member has left, is absent or is on leave, and when; never the reason"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true

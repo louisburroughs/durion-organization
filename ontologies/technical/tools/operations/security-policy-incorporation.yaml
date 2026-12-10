@@ -196,7 +196,7 @@ events:
     operation: "tech:operation/security-policy-incorporation/propose-security-policy-incorporation"
 
 open_questions:
-  - "No operation checks an MCP generator's permission mapping against security policy: what tech:journey/mcp-generator-release stage 3 checks, and where, is undecided (contract open question 1)."
+  - "No operation checks an MCP generator's permission mapping: the check sits in MCP tool generation against an approved permission-mapping standard (AI & Agent Engineering 3), and this capability leaves stage 3 of tech:journey/mcp-generator-release (Q-119 option B, confirmed 10 December 2026, C-30 item 3; contract open question 1)."
   - "No event is emitted: the only cross-domain contract on this capability's side is owned by Business Support (its event security-policy-published-to-technical-standards is consumed here, open register 2, confirmation 23), and the proposal to Standards is submitted by Standards proposal drafting."
   - "No operation acts on a notice that an incorporated policy was revised or retired (contract open question 3)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that a policy and a proposed standard state rules only."

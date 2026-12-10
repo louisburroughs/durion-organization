@@ -95,7 +95,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "mgmt.not-ready.member-not-employed"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "mgmt:permission/new-member-onboarding/record-onboarding-start"
     callers:
       roles:

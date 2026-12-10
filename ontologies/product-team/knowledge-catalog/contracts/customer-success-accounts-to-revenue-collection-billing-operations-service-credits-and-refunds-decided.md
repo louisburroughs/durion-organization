@@ -76,7 +76,8 @@ An **agreed message** from a Product Team to the Management Team. It is not a re
 | A credit or refund is to be passed on and the decision is not approved | `pt.not-ready.credit-or-refund-decision-not-approved` | Nothing arrives; nothing is issued |
 | Revenue collection & billing operations is asked to decide, change or refuse a credit or refund | `mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team` | Takes it to the team's Customer success & accounts |
 | The team is asked to issue the credit or refund itself | `pt.not-permitted.credit-or-refund-issued-through-central-billing` | Receives the decision and issues it |
-| It must be said whether the credit or refund is within the team pricing limit and the limit has no value, or it is above the limit | `pt.undecided.credit-or-refund-against-pricing-limit`; on the Management side `mgmt.undecided.credit-or-refund-above-pricing-limit` | Stops and raises the open question (open question 3) |
+| It must be said whether the credit or refund is within the team pricing limit and the limit has no value or measure | `pt.undecided.credit-or-refund-against-pricing-limit` | Stops and raises the open question (open question 3) |
+| The credit or refund is above the team pricing limit and Governance has recorded no exception for it | `pt.not-ready.above-limit-item-not-decided`; on the Management side `mgmt.undecided.credit-or-refund-above-pricing-limit` until its owners retire it (open register 2, Q-093) | Nothing is passed on or issued on the team's decision; the team sends a request to Governance (Above-limit price decision), and the credit or refund is applied once Governance's recorded exception exists |
 
 ## Links
 
@@ -89,6 +90,6 @@ An **agreed message** from a Product Team to the Management Team. It is not a re
 
 1. What the decided credit or refund carries (which customer, a credit or a refund, how much, the reason). Needs agreement from `mgmt-finance-investor-relations`.
 2. Whether anything flows back: that the credit or refund was issued, failed or was returned. The Management contract proposes "That the credit or refund was issued" as shape only; no row carries it.
-3. Whether the team pricing limit is checked on either side, and what happens above it (*Issuing a service credit or refund*, stage 2, gap). The Management contract says the decision is not weighed again; a check against a published limit might still be wanted and no source says.
+3. Whether the team pricing limit is checked on either side (*Issuing a service credit or refund*, stage 2, gap). The Management contract says the decision is not weighed again; a check against a published limit might still be wanted and no source says. What happens above it is settled (open register pt-022; Strategy & Governance 5; open register 2, Q-093, confirmed by The Board on 10 December 2026): a request to Governance, decided in Above-limit price decision as a recorded exception that does not change the limit; Revenue collection & billing operations applies the credit or refund once the recorded exception exists. Whether the exception reaches Revenue collection & billing operations with the decided credit or refund or from Governance is for `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
 4. Who decides the final credits or refunds when a product is retired, sold or spun off, and so whether this message is used then.
 5. Privacy requirements for a message that names a customer who is a person are not written (Privacy & data protection, Business Support Team).

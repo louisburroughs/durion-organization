@@ -31,6 +31,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-054)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-061, Q-062)
 ---
 
 # Team vendor exit planning: capability contract
@@ -48,7 +50,7 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 | The cost of a second source or replacement vendor | What a second source or a replacement would cost | Team finance steward (graph contributing role); Team budget & P&L, same domain | no | when the plan names a second source or a replacement |
 | The drafted assessment and plan | How far the product depends on the vendor, and how it would be replaced, with a second source and the return of data, as drafted | Purchasing & outside services; Team purchasing coordinator | Open: the kinds of data the vendor holds may include personal data (question 8) | always |
 | The approval of the plan | That the accountable role approves or declines the drafted plan | Team purchasing coordinator (Finance 15, with Finance 7) | no | always, before a plan stands |
-| Vendor dependency advice; renewal and exit advice | Business Support's advice on the vendor, advice only: Business Support drafts no plan for the team (Finance 15). Renewal and exit advice covers a vendor already failing | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
+| Vendor dependency advice; renewal and exit advice | Business Support's advice on the vendor, advice only: Business Support drafts no plan for the team (Finance 15). Renewal and exit advice covers a vendor already failing | Vendor management (Business Support Team), over the row "sourcing and vendor advice", as `bss:event/vendor-dependency-advice/vendor-dependency-advice` and, for the exit side only, `bss:event/renewal-and-exit-advice/renewal-and-exit-advice` (open register 2, Q-053, 10 December 2026) | no | when the team asks for it; never a precondition |
 | Notice that a model changes or is ending | That an AI model provider the product depends on changes a model or ends its support | Product engineering (Product Team), which receives it from Automation & agent tooling (Technical Team) and passes it on inside the team (Finance other 18; pt-054: `pt:capability/live-product-maintenance` passes it), on the row "Product engineering | Purchasing & outside services | Model change notice" | no | when the vendor is a model provider |
 | The decision that the product ends | That the Management Team has decided to retire, sell or spin off the product | Open: no context-map row carries it to this subdomain; the journeys show it reaching the team through Product retirement execution (question 2) | no | when the plan is used in a wind-down |
 
@@ -109,6 +111,8 @@ Edges within `mgmt:journey/product-financial-wind-down` only.
 | --- | --- | --- | --- |
 | `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/team-purchase-payment` | Both in stage 3; no source shows either using the other's output (what the plan passes to Payables is question 2) |
 | `pt:capability/team-vendor-exit-planning` | parallel_with | `mgmt:capability/company-card-administration` | Both in stage 3; no source shows either using the other's output |
+
+Outside this journey, listed for the graph (second confirmation cycle, 10 December 2026): `pt:capability/vendor-data-recovery` `requires` `pt:capability/team-vendor-exit-planning` (The Board's answer C-26, item 4; Q-065: the recovery's input "The decision to leave the vendor", its precondition 2, comes from the approved plan; `pt:journey/team-vendor-exit`, stages 2 and 4). The capability no longer `relates_to` `mgmt:subdomain/procurement` (Q-061 option A) or `mgmt:subdomain/enterprise-risk` (Q-062): the boundary with Procurement stays in precondition 2, guarantees 3 and 7, the `governed_by` edge to `mgmt:catalog/policy/corporate-buying-sits-in-procurement` and `pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement`; supplier risk reaches Enterprise risk only inside the team's one risk report (L3; output "Supplier risk the team reports").
 
 Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2 here, but in `pt:journey/product-retirement` it runs before and after the ending of vendor contracts, and its contract takes "vendor arrangements ended" as an input from the Team purchasing coordinator; the order is not one direction); a `requires` on `pt:capability/team-vendor-management` (precondition 1; that capability is not in this journey).
 

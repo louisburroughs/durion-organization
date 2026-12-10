@@ -39,6 +39,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | That the person has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person has died |
 | The employment record | That a record is open for the person | Employee record keeping (Employment & separation); held there | yes | always |
 | That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
+| That a leaver's device is not returned | A fact about the device and the person, so that Employment & separation decides any step with the person (guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a leaver's device is not returned. When a device counts as not returned is policy content, not set |
 
 ## Outputs
 

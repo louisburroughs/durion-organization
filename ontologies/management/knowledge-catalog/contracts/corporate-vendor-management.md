@@ -35,6 +35,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row. The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no context-map row carries them yet | no | when a performance review is prepared |
 | What was agreed with the vendor | What the vendor's service is measured against | Open: nothing records where the agreed terms are read from, or what is measured (entry, open question 4) | no | Open |
 | The renewal dates | When the vendor's contract comes up for renewal | Procurement (renewal and licence tracking; same subdomain) | no | Open |
+| The subdomains that use the vendor | Whether only one Management subdomain uses the vendor, or the corporation or more than one subdomain or team does | Procurement (the vendor record) | no | for an exit |
+| The exit decision | That the exit is decided: for a vendor only one Management subdomain uses, by that subdomain with the Corporate buyer; for any vendor used more widely, by Management Team consensus (The Board, C-18) | The subdomain that has the need, or the Management Team's consensus (Consensus decisions & escalation) | no | before an exit is recorded |
 
 ## Outputs
 
@@ -42,7 +44,9 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | --- | --- | --- | --- |
 | That the vendor is managed | That the relationship with the vendor is held in Procurement | Corporate buyer; the subdomain that uses the vendor | no |
 | The performance review | How the vendor performed, as reviewed | Corporate buyer; for a renewal, the review of use and performance (*Renewing or ending a subscription or licence*, stage 2) | no |
-| The vendor relationship and performance record, for a claim | The record a claim against the vendor rests on | Disputes & claims (graph edge). Open: no context-map row carries it | Open (entry, open question 8) |
+| Contract facts for a vendor claim | The contract, its terms and the record of the issue, when a vendor issue becomes a claim; Procurement decides nothing about the claim (The Board, C-19) | Disputes & claims, on the context-map row Procurement to Disputes & claims, "Contract facts for a vendor claim". No cross-domain contract yet | no (never a fact about an employee; whether a vendor's contact person is named is open, entry, open question 8) |
+| The escalation and its outcome | A performance or contract issue raised with the vendor, and its answer | Corporate buyer; the subdomain that has the need | no |
+| The proposed exit, and that the vendor is exited | An exit prepared for decision, then recorded once decided | The decider (C-18); every subdomain that used the vendor | no |
 | That the vendor is not managed here | That the vendor is a Product Team's own | Whoever put it to Procurement | no |
 
 ## Preconditions
@@ -50,6 +54,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 1. The vendor is the corporation's own, not a Product Team's (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2).
 2. A supplier has been chosen for a need of the corporation ("The relationship with a vendor of the corporation is held in Procurement"; vendor sourcing and selection contract, guarantee 1). Open: whether a contract or an order must also be in place.
 3. For a performance review: experience of the vendor's service has been reported ("A vendor's performance is reviewed from the experience reported and discussed by a person"). Needed for guarantee 2 only.
+4. For an exit to be recorded: the exit is decided where it sits (guarantee 7; "A vendor only one subdomain uses is exited by that subdomain with the Corporate buyer"; "A vendor used more widely is exited by Management Team consensus").
 
 ## Guarantees
 
@@ -59,6 +64,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 4. The vendor record holds no fact about an employee, and nothing about an employee passes through Procurement to a vendor ("A vendor engaged for Human Resources is managed without facts about any employee").
 5. A Product Team's own vendor is never managed here ("A Product Team's own vendor is not managed in Procurement").
 6. The contract with a benefits, well-being or outplacement provider that Organizational well-being has chosen is held in Procurement, and the provider is engaged in advance; the choice is not made here (Human Resources 4 and 18).
+7. Escalating with, or exiting, a vendor of the corporation is decided by the subdomain that has the need, with the Corporate buyer, for a vendor only that one Management subdomain uses, and by Management Team consensus for any vendor the corporation or more than one subdomain or team uses; no new gate is put on a Product Team (The Board, C-18, 10 December 2026; scenarios "A vendor only one subdomain uses is exited by that subdomain with the Corporate buyer" and "A vendor used more widely is exited by Management Team consensus"). A vendor every product depends on follows Shared Operations 5 (shared vendor contract ownership).
+8. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a vendor claim go to Disputes & claims").
 
 ## Error behaviour
 

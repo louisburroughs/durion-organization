@@ -248,4 +248,5 @@ open_questions:
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
+  - "No operation sends an above-limit credit or refund to Governance as a request, and no event carries it or Governance's answer: open register 2, Q-093 names the route (Above-limit price decision), the edge, the contract input row and a context-map row, but no command. Whether propose-credit-or-refund-decision or a new command sends it is for this domain to propose and The Board to confirm."
   - "The personal-data flags have not been reviewed by Data Management & Security."

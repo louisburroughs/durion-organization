@@ -194,5 +194,5 @@ open_questions:
   - "No event is written: what passes to Membership & hiring and Project management stays inside the Team Management domain, and no context-map row or cross-domain contract carries anything between Responsibilities & TMLUs and another domain, including the report of access nobody else holds to Workplace technology & support that the steward survey decision (Team Management 5) requires."
   - "No operation tells Business Support's Identity & access management about a shared secret the member can still hand over: what the handover does there is open (contract open question 3)."
   - "No operation hands responsibilities back on the return from a long absence: no capability names the return (contract open question 5)."
-  - "Two existing codes are reused with a wider meaning than errors.md gives them: mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified."
+  - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026)."
   - "The handover inventory is personal data about a member; no review of the personal-data flags by Data Management & Security has been done."

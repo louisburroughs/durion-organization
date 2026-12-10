@@ -121,7 +121,7 @@ These are all from ROUND-2-OUTCOME section 3 a. None is new here.
   - If the screening is split onto a new contract, give the new id to the Product Team steward for both `consumes` entries in `ontologies/product-team/tools/operations/customer-screening-referral.yaml`.
   - Either way, the contract `compliance-to-product-engineering-trade-compliance-programme-and-screening` narrows to the programme or is relinked (Q-032).
 - **`bss-legal`:** `ontologies/business-support/tools/operations/contract-drafting.yaml`, event `contract-draft-for-deal`. No change; its counterpart is already `pt:subdomain/sales-customer-contracts`.
-- **Product Team steward:** `ontologies/product-team/knowledge-catalog/contracts/errors.md`, row `pt.declined.price-outside-team-pricing-limit`. If its text still names `bss.undecided.price-outside-pricing-limit` as "what follows", reword it to the decided route: a request from Price setting to Governance (Go-to-Market 7). This was raised earlier by `bss-financial-advisory` and I have not re-checked the row.
+- **Product Team steward:** nothing beyond the error-code rows above. The earlier point from `bss-financial-advisory` about `pt.declined.price-outside-team-pricing-limit` naming `bss.undecided.price-outside-pricing-limit` is already resolved: the Product Team `errors.md` no longer names it (checked by search).
 
 ## Open points
 

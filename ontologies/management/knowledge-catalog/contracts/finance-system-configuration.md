@@ -22,7 +22,7 @@ sources:
 
 # Finance system configuration: capability contract
 
-Promises Accounting & financial reporting, and through it the rest of Finance & Investor Relations, that the finance system can hold a funding envelope against each product and team concerned, in a tested, reversible change a role holder approved, made only after the capital allocation is approved and only where an envelope needs new accounts or forms, by someone who does not post entries, with the data already in the system intact, and that configuration never sets or alters an envelope. It covers only that change (`mgmt:journey/portfolio-capital-allocation`, stage 6); the capability's other configuration and data changes are not covered.
+Promises Accounting & financial reporting, and through it the rest of Finance & Investor Relations, that the finance system can hold a funding envelope against each product and team concerned, in a tested, reversible change a role holder approved, made only after the capital allocation is approved and only where an envelope needs new accounts or forms, by someone who does not post entries, with the data already in the system intact, and that configuration never sets or alters an envelope. It covers that change (`mgmt:journey/portfolio-capital-allocation`, stage 6) and one more duty on the finance system's data: on the outside fraud investigation, the records Compliance names are preserved under the legal hold, from an instruction that says only which records (Confirmation 5; second confirmation cycle, Q-028 and C-06, 10 December 2026). The capability's other configuration and data changes are not covered.
 
 ## Inputs
 
@@ -33,6 +33,7 @@ Promises Accounting & financial reporting, and through it the rest of Finance & 
 | The approval or the decline of a prepared change | A role holder's decision on the change | Financial controller (candidate role). Open: who may approve (entry, open question 2) | no | always, before a change takes effect |
 | That the capital allocation is approved | The board's approval after the Management Team's consensus (Finance & Investor Relations 2 and 3) | Capital planning (capital allocation; same domain) | no | always |
 | The test result of a prepared change | That the change was tested before use (Finance & Investor Relations 3). Open: how a test is run and recorded | Accounting & financial reporting (same subdomain) | no | always, before a change takes effect |
+| What to preserve | Only which records in the finance system are to be preserved under the legal hold; never the hold notice, which Compliance holds, and never who is implicated (Confirmation 5) | Compliance (`mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction`), on the row Compliance to Accounting & financial reporting (Q-028) | no | when Compliance has requested a legal hold on the outside fraud investigation |
 
 ## Outputs
 
@@ -40,6 +41,7 @@ Promises Accounting & financial reporting, and through it the rest of Finance & 
 | --- | --- | --- | --- |
 | The configuration the finance system holds | Which products and teams it can hold a funding envelope against | Accounting & financial reporting (held there, with the system's configuration and data) | no |
 | That the change is in effect | A fact funding envelope accounting can rely on | Accounting & financial reporting (funding envelope accounting; same subdomain) | no |
+| The records under a preservation instruction | Which records are kept from change and disposal while the hold lasts | Accounting & financial reporting (held there, with the system's data) | no |
 
 No input or output is a fact about a person. The finance system's other data may include personal data; it is held in Accounting & financial reporting and is outside this contract.
 

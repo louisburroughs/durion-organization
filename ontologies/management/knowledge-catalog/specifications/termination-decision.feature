@@ -6,7 +6,8 @@
 #          Decisions from review, "Who owns employment termination?"),
 #          ontologies/management/domain-models/context-map.md (Governance to Employment & separation,
 #          original TMLUs for termination cases), mgmt:catalog/contract/collective-separation-measures,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01; Q-036)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: who advises when the CEO and the CTO cannot agree; the grounds and the steps
 # that come first; whether a collective case draws on the original TMLU; review or reversal of a
@@ -57,3 +58,18 @@ Feature: Termination decision
     When the case is prepared for decision
     Then the original TMLU is obtained from Governance
     And the decision is not made on a copy held elsewhere
+
+  # Q-036, agreed wording of round 3; Board answer C-01 (second confirmation cycle, 10 December 2026)
+  Scenario: The team is told a case has started only after the member, and never the grounds
+    Given a termination case under the TMLU procedures concerning a member starts
+    When the member's team is to be told
+    Then the member is told first that the case has started
+    And Employment & separation then tells the member's team that a case concerning the member has started and that the original TMLU is to be handed to Governance
+    And the notice names no grounds
+    And the notice is not the departure notice
+    And Governance sends no routine request for the original
+
+  Scenario: A case that ends without termination produces no departure notice
+    Given the member's team has been told that a termination case concerning the member has started
+    When the case ends without a decision to terminate
+    Then no departure notice is sent to the team
