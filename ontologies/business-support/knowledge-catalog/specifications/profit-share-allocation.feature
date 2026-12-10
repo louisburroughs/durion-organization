@@ -14,7 +14,8 @@
 # Scope: mgmt:journey/profit-share-bonus-payout, stage 2, for the Business Support Team's own share.
 # Decided 7 December 2026 (steward survey): every team's allocation reaches Bonus payout by one route, with the team's
 #          recorded decision, and nothing is paid while consensus fails (Management, Human Resources 13); a failed consensus
-#          follows the common route (Technical, Team Management 2; Coaching & Advice 1); the effect of a profit-rule change is
+#          follows the common route (Technical, Team Management 2; Coaching & Advice 1), which since The Board's E-0 to E-3
+#          (10 December 2026) ends in a binding Management Team decision; the effect of a profit-rule change is
 #          explained before its effective date (Financial Advisory 11).
 # Not specified because undecided: uses of the share other than payments to members; a person who joined or left during
 #          the period; a member's personal stake; an allocation that does not add up to the share; the context-map row that
@@ -63,12 +64,15 @@ Feature: Profit-share allocation
     And the team's recorded decision goes with it
     And the allocation stays in the team's own records
 
-  # Technical steward survey, Team Management 2; Coaching & Advice 1 (7 December 2026).
-  Scenario: A failed consensus on the allocation follows the common route
+  # Technical steward survey, Team Management 2; Coaching & Advice 1 (7 December 2026); changed by The Board,
+  # E-0 to E-3 (10 December 2026): the Management Team decides, and its decision binds the team (not a hiring decision).
+  Scenario: A failed consensus on the allocation goes to mediation, then to the Management Team for a decision
     When the team cannot reach consensus on the allocation
     Then nothing is passed on for payout and nothing is paid
-    And the matter goes to consensus facilitation, then to escalation to Governance
-    And the outcome returns the matter to the team, which must reach consensus itself
+    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate
+    And a matter still unresolved is sent by the Business Support consensus steward to the Management Team for a decision
+    And the Management Team's decision binds the team and is recorded as the Management Team's, not as the team's consensus
+    And nothing is sent from the team to The Board
 
   # Steward survey, Financial Advisory 11 (7 December 2026).
   Scenario: A profit-rule change is explained before it applies
