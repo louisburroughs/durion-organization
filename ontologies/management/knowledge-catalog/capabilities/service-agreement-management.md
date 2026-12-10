@@ -90,7 +90,7 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 ## Used by
 
 - `bss:journey/service-change-or-retirement`, stage 3, "Update of the service agreements".
-- Also, per the journey maps and the graph: `mgmt:journey/service-agreement-lifecycle`, stages 4 and 6; `mgmt:journey/service-performance-review`, stage 4; `bss:journey/new-service-introduction`, stage 5; `bss:journey/technical-offering-listing`, stage 3; `tech:journey/technical-service-offering-cycle`, stage 4.
+- Also, per the journey maps and the graph: `mgmt:journey/service-agreement-lifecycle`, stages 4 and 6; `mgmt:journey/service-performance-review`, stage 4; `bss:journey/new-service-introduction`, stage 6; `bss:journey/technical-offering-listing`, stage 3; `tech:journey/technical-service-offering-cycle`, stage 4.
 
 ## Specification
 

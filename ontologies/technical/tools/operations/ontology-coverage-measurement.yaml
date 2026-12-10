@@ -70,7 +70,7 @@ operations:
       - "tech.undecided.coverage-comparison-limits-not-set"
       - "tech.not-ready.measurement-sandbox-not-available"
       - "tech.undecided.sandbox-data-rules-not-stated"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
       - "tech.undecided.coverage-measurement-route-not-agreed"
       - "tech.declined.outside-ontology-coverage-measurement"
     permission: "tech:permission/ontology-coverage-measurement/record-coverage-measurement"

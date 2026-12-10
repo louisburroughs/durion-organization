@@ -136,7 +136,7 @@ operations:
       - "tech.provider-unavailable.ontology-layer-not-readable"
       - "tech.undecided.consistency-criteria-not-defined"
       - "tech.undecided.product-graph-schema-not-agreed"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
       - "tech.undecided.migration-method-input-not-agreed"
       - "tech.declined.outside-ontology-consistency-checking"
     permission: "tech:permission/ontology-consistency-checking/check-ontology-consistency"

@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 87 links between 27 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 88 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -77,7 +77,6 @@ Click the diagram to open it full size.
 | Profit participation allocation | Consensus decisions & escalation | The agreed split, for the team decision record | Steward survey decision Finance 4 |
 | Product engineering | Purchasing & outside services | Model change notice | Steward survey decision Finance 18 |
 | Pricing & subscriptions | Customer success & accounts | A failed activation after signature | Steward survey decision Go-to-Market 3 |
-| SRE | Pricing & subscriptions | Confirmation that a plan's service levels can be delivered | Steward survey decision Go-to-Market 6 |
 | Marketing | Customer support | Launch readiness request; the area's explicit confirmation back | Steward survey decision Go-to-Market 10 |
 | Marketing | Customer onboarding & education | Launch readiness request; the area's explicit confirmation back | Steward survey decision Go-to-Market 10 |
 | Consensus decisions & escalation | Marketing | The team's recorded consensus on a launch or a product brand (team decision record) | Steward survey decision Go-to-Market 10, 12 |
@@ -92,7 +91,7 @@ Click the diagram to open it full size.
 | Consensus decisions & escalation | SRE | A declared emergency's binding decisions, to the Incident coordinator | Steward survey decision Product Development 1 |
 | Knowledge acquisition & practitioner research | Product design & UX | Research privacy safeguards for usability session material | Steward survey decision Product Development 15 |
 | Product engineering | Purchasing & outside services | Hosting or provider chosen, to buy | Steward survey decision Product Development 16 |
-| Product engineering | Product roadmap & improvement | Assessment of an imposed change | Steward survey decision Product Evolution 3 |
+| Product engineering | Product roadmap & improvement | Assessment of an imposed change | Steward survey decision Product Evolution 3; open register pt-053 |
 | Product succession & continuity | DevOps | Order to switch off a retired product | Steward survey decision Product Evolution 13 |
 | Customer feedback & discovery | New product & ontology proposals | Evidence of customer needs | Steward survey decision Product Evolution 9 |
 | Marketing | New product & ontology proposals | Market study, where one exists | Steward survey decision Product Evolution 9 |
@@ -111,9 +110,11 @@ Click the diagram to open it full size.
 | Product succession & continuity | Project management | The residual key-person dependency, an aggregate with no personal data, an input to the team's risk report | Open register decision pt-030 |
 | Team budget & P&L | Project management | Financial risk report, an input to the team's risk report | Open register decision pt-031 |
 | SRE | Project management | Periodic AI-agent risk (from production AI agent oversight), an input to the team's risk report | Open register decision pt-029 |
+| DevOps | Project management | Periodic delivery risk (from release planning and rollback), an input to the team's risk report | Open register decision pt-029; open register 2, pt2-017 |
 | Sales & customer contracts | Customer support | Service levels promised to each customer, read from the contract register | Steward survey decision Customer Experience 6; open register item pt-092 |
 | Profit participation allocation | Local innovation | Trial funding: the R&D share committed to a trial once a profit share exists | Open register decision pt-093 |
 | Team budget & P&L | Local innovation | Trial funding: the operating budget committed to a trial until a profit share exists | Open register decision pt-093 |
+| Sales & customer contracts | Customer success & accounts | Customers' notice contacts, read from the customer contract register, for delivering an approved breach notice | Open register 2, pt2-019 |
 
 ## 2. Domain coupling
 
@@ -203,7 +204,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product succession & continuity | Cover for a product whose team cannot run it | Into the Product Team |
 | Customer support | Approved outside messages in a declared emergency, which the team delivers to its own customers | Into the Product Team |
 | Project management | Mandatory cross-team changes and their dates from the Management Team; progress back | Two-way |
-| Purchasing & outside services | Contracts with vendors every product depends on, and the published list of shared vendors; the team orders under a shared vendor's contract through Procurement and holds no separate contract with that vendor for what it covers (no approval gate added) | Into the Product Team |
+| Purchasing & outside services | Contracts with vendors every product depends on, and the published list of shared vendors; the team orders under a shared vendor's contract through Procurement and holds no separate contract with that vendor for what it covers (no approval gate added) | Two-way |
 | Product engineering | Trade-compliance programme and screening from the Management Team; the product's classification back | Two-way |
 | Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
@@ -222,7 +223,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Sales & customer contracts | Above-limit customer contracts for signature; the signed contract or reasons back | Two-way |
 | Sales & customer contracts | Trade-screening referrals; the result back | Two-way |
 | Sales & customer contracts | Requests for chargeback evidence; the evidence back | Two-way |
-| Pricing & subscriptions | Agreed prices and plans for configuration in central billing, without re-checking the price | Out to the Management Team |
+| Pricing & subscriptions | Agreed prices and plans for configuration in central billing, without re-checking the price; the acceptance of the hand-over (configured, or returned with reasons) back, from Revenue collection & billing operations' Billing service configuration (open register 2, pt2-030) | Two-way |
 | Pricing & subscriptions | Requests for a price outside the team pricing limit; the answer back | Two-way |
 | Customer success & accounts | End of a subscription stopped past the set period, for off-boarding | Into the Product Team |
 | Customer success & accounts | Customer disputes that have become claims; requests for a service-credit decision in a settlement, and the decision back | Two-way |
@@ -269,7 +270,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | SRE | Help with a non-breach data loss when personal data is involved | Into the Product Team |
 | Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered, and on customer renewals | Into the Product Team |
 | Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team |
-| Team budget & P&L | team P&L explained (Profit participation allocation and Pricing & subscriptions read it there) | Into the Product Team |
+| Team budget & P&L | team P&L explained and the issued profit participation (Profit participation allocation and Pricing & subscriptions read them there) (open register 2, bss2-021) | Into the Product Team |
 | Consensus decisions & escalation | Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back | Two-way |
 | SRE | Agreed security events, forwarded through the team's observability | Out to the Business Support Team |
 | SRE | Agent activity, for security monitoring | Out to the Business Support Team |
@@ -279,10 +280,10 @@ The team is Business Support's customer. Everything here is a service the team r
 | Product engineering | Single vulnerability notice | Into the Product Team |
 | Product engineering | Requests for an exception to a security policy; the decision back | Two-way |
 | Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Into the Product Team |
-| Customer success & accounts | Breach decision for customers | Into the Product Team |
+| Customer success & accounts | Breach decision for customers; "notice delivered", or a failed delivery (after the retry on the account's other recorded contact), per customer back for the breach record (open register 2, pt2-019) | Two-way |
 | Knowledge acquisition & practitioner research | Privacy referral of research or assessment work | Out to the Business Support Team |
 | Team budget & P&L | Dispute of a figure that feeds pay | Out to the Business Support Team |
-| Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team | Two-way |
+| Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team; the signature result back, or the contract returned with the reason when a listed signer declines (open register 2, bss2-026) | Two-way |
 | Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
 | Purchasing & outside services | Requests for support with a single team vendor's exit | Out to the Business Support Team |
 | DevOps | Notice to suspend disposal and the hold check at disposal (one list of holders per team), including legal holds to preserve before a product's switch-off | Into the Product Team |
@@ -302,6 +303,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Membership & hiring | The single-holder flag from the privileged access register, for the team's side of a departure and its handover | Into the Product Team |
 | Product design & UX | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Product Team |
 | DevOps | Quality expectations (advice) and data-problem assessments for customer data inside the product | Into the Product Team |
+| The subdomain that asked (named in the message) | Compliant alternatives to a legal question raised in method help, from Regulatory & compliance advisory; one team-level row, the receiving subdomain named in the message (open register decision bss-064; open register 2, bss2-035) | Into the Product Team |
 
 ### Technical Team
 
@@ -309,7 +311,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Local innovation | innovations discovered locally ⇄ adoption report, outcome and credit of a shared innovation | Two-way |
+| Local innovation | innovations discovered locally ⇄ adoption report; from Generalization & validation through Product Team innovation intake, the outcome and credit of a shared innovation, the experiment's findings and the meaning query, with the team's answer back as advice (it does not bind the team to adopt the result) (open register 2, tech2-044 and pt2-054) | Two-way |
 | Product engineering | packaged reusable assets | Into the Product Team |
 | Product engineering | technology transfer support | Two-way |
 | Domain modeling & context mapping | ontology methods, coaching | Into the Product Team |

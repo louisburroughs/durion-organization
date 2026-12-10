@@ -163,7 +163,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team |
 | Design systems & UX practices | Accessibility practice guidance for help content and training | Out to the team |
 | Automation & agent tooling | Agent evaluation tooling | Out to the team |
-| Generalization & validation | Outcome and credit of a shared innovation | Out to the team |
+| Generalization & validation | Through Product Team innovation intake, to the origin team's Local innovation: the outcome and credit of a shared innovation; the experiment's findings; the meaning query, with the origin team's answer back as advice (approval does not wait for it, and it does not bind the origin team to adopt the result) (open register 2, tech2-044 and pt2-054) | Two-way |
 | Shared semantic model registry | Harvested ontology of a retired product | Into the Technical Team |
 | Ontology engineering methods | Labelled draft proposals from a running product's code and stories, at the team's request | Out to the team |
 | Architecture decision practice (ADRs) | Architecture decision records the team chooses to share | Into the Technical Team |
@@ -195,13 +195,14 @@ Business Support sets the security and privacy policies the Technical Team build
 | Advancement & transfer pathways | A transfer reported with the first TMLU marked pending | Into the Technical Team |
 | Onboarding & capability assessment | Lab access granted to an existing sandbox | Into the Technical Team |
 | Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Into the Technical Team |
-| Responsibilities & TMLUs | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support), from TMLU facilitation; advice only and no approval | Into the Technical Team |
+| Responsibilities & TMLUs | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support, quarterly review facilitation), from TMLU facilitation; advice only and no approval | Into the Technical Team |
 | Reusable frameworks & components | A single vulnerability notice, through component advisory and withdrawal; passed on inside the team | Into the Technical Team |
 | Membership & hiring | The single-holder flag from the privileged access register, for the team's side of a departure and its handover | Into the Technical Team |
 | Tools-development sandboxes | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Technical Team |
 | Automation & agent tooling | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Technical Team |
 | Reliability & observability practices | The security-event format, a published constraint from Security operations & incident response (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations; Technical tooling forwards no security events at run time | Into the Technical Team |
 | Onboarding & capability assessment | Privacy referral for the restricted stores of assessments, development plans (Mentoring & skill growth) and readiness findings (Advancement & transfer pathways); runs alongside the assessment and does not stop it | Out to the team |
+| Mentoring & skill growth | Feedback on Business Support's people-practice materials and training, from Learning effectiveness review, to People-practice training & materials, aggregated with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the team; feedback, not a gate (open register 2, bss2-042) | Out to the team |
 
 ### Management Team
 

@@ -188,7 +188,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/model-provider-watch/model-change-notice"
+    direction: consumes
+    fact: "Which model is affected and what the provider announced"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice"
+    counterpart: "tech:subdomain/automation-agent-tooling"
+    operation: "pt:operation/live-product-maintenance/propose-live-product-change"
 
 open_questions:
   - "The disposal operation was removed: the disposal of product records held in production sits in Backup and restore operation (open register, bss-039; contract open question 1)."

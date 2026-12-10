@@ -13,6 +13,7 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/agent-evaluation-tooling
   - tech:catalog/contract/ontology-check-integration
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-009)
 ---
 
 # Pipeline automation
@@ -92,6 +93,6 @@ None is needed to build the automation. When a Product Team runs it in its own p
 1. **Onward route.** The automation reaches a Product Team only through CI/CD practices & pipeline tooling; whether its row "pipeline tooling, CI checks" (to DevOps) carries it is CI/CD practices & pipeline tooling's to say. Needs agreement from `tech-delivery-practices-tooling`.
 2. **A team's request.** `tech:journey/pipeline-automation-request` starts with a Product Team's request, taken in by the Innovation disseminator and the team's Delivery engineer; no context-map row carries it into Automation & agent tooling.
 3. **Approver.** The mode reason says "a role holder approves each release"; this entry takes the accountable role.
-4. **Effect of a failing step.** Whether a failing automation step stops a team's pipeline or release is not recorded (as for ontology checks, `tech.undecided.ontology-check-failure-effect-not-defined`).
+4. **Effect of a failing step.** Whether a failing automation step stops a team's pipeline or release is not recorded (for ontology checks it is settled: the team sets whether a failed check blocks its pipeline, Knowledge Engineering 2).
 5. **Tool-catalog refresh.** The graph names the tool-catalog refresh as one of the pipeline automations, but the context map carries it on its own row from MCP tool generation to CI/CD practices & pipeline tooling ("tool-catalog refresh"). Which row and capability hold it is not recorded.
 6. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

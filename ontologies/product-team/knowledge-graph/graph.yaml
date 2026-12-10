@@ -1816,13 +1816,13 @@ nodes:
   - id: pt:capability/financial-risk-reporting
     type: Capability
     label: "Financial risk reporting"
-    description: "Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk."
+    description: "Identifying the financial risks in the product's budget, forecast and P&L and giving them, approved by the Team finance steward, as an input to the team's risk report (Team risk reporting), which goes to the Management Team's Enterprise risk."
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can find and draft the risks, but a report to Enterprise risk carries the team's accountability and needs approval."
+      mode_reason: "AI can find and draft the risks, but the input to the team's risk report carries the team's accountability and needs the Team finance steward's approval."
 
   # Capabilities of Profit participation allocation
     sources: ["pt:catalog/capability/financial-risk-reporting", "pt:catalog/contract/financial-risk-reporting"]
@@ -3035,7 +3035,7 @@ nodes:
       hands_from: ["pt-finance: profit-share-allocation"]
       hands_to: ["Management: payroll processing"]
       stages:
-        - name: "Reading of the corporate bonus and pay rules"
+        - name: "Reading of the corporate bonus rules"
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/profit-participation-steward"]
         - name: "Design or update of the bonus structure"
           roles: ["pt:role/profit-participation-steward", "pt:role/membership-coordinator", "pt:role/tmlu-steward"]
@@ -3144,7 +3144,7 @@ nodes:
       trigger: "A team vendor fails, announces the end of a service or model, or the team decides not to renew"
       outcome: "The product no longer depends on the vendor, data is returned, the contract is closed and records are kept"
       hands_from: ["Technical: model provider watch", "pt-finance: team-vendor-review-and-renewal"]
-      hands_to: ["Management: supplier risk and exit planning"]
+      hands_to: ["Management: Enterprise risk, through pt:capability/team-risk-reporting"]
       stages:
         - name: "Notice of vendor failure or service end"
           roles: ["tech:role/model-provider-watcher", "pt:role/site-reliability-engineer", "pt:role/team-purchasing-coordinator"]
@@ -5870,6 +5870,22 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure"]
+  - id: pt:contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget
+    type: Document
+    label: "Team budget & P&L to Accounting & financial reporting, the team's agreed budget: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget"]
+  - id: pt:contract/team-budget-pl-to-product-portfolio-management-funding-requests
+    type: Document
+    label: "Team budget & P&L to Product portfolio management, funding requests: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"]
   - id: pt:contract/team-decision-record
     type: Document
     label: "Team decision record: capability contract"
@@ -7704,7 +7720,7 @@ nodes:
     sources: ["pt:catalog/contract/price-setting"]
   - id: pt:specification/billing-service-configuration
     type: Document
-    label: "Billing service configuration (Product Team) (specification)"
+    label: "Agreed price and plan handover (specification)"
     props:
       status: draft
       kind: specification
@@ -7726,7 +7742,7 @@ nodes:
     sources: ["pt:catalog/specification/customer-analysis"]
   - id: pt:contract/billing-service-configuration
     type: Document
-    label: "Billing service configuration (Product Team): capability contract"
+    label: "Agreed price and plan handover: capability contract"
     props:
       status: draft
       kind: contract
@@ -13973,11 +13989,6 @@ edges:
     type: relates_to
     props:
       role: "advice on the budget and forecast the risks are read from"
-  - from: pt:capability/financial-risk-reporting
-    to: pt:subdomain/consensus-decisions-escalation
-    type: relates_to
-    props:
-      role: "the team's agreement on what it reports and how it responds"
   - from: pt:capability/team-vendor-exit-planning
     to: pt:subdomain/purchasing-outside-services
     type: part_of
@@ -15301,11 +15312,6 @@ edges:
   - from: pt:capability/product-launch-coordination
     to: pt:role/product-marketer
     type: owned_by
-  - from: pt:role/account-executive
-    to: pt:capability/product-launch-coordination
-    type: relates_to
-    props:
-      role: "Sales readiness for the release"
   - from: pt:role/roadmap-steward
     to: pt:capability/product-launch-coordination
     type: relates_to
@@ -17811,11 +17817,6 @@ edges:
     props:
       home: true
   - from: pt:journey/bonus-structure-and-payout
-    to: mgmt:capability/role-and-pay-frameworks
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/bonus-structure-and-payout
     to: bss:capability/role-and-pay-framework-alignment
     type: uses
     props:
@@ -18161,15 +18162,10 @@ edges:
     props:
       stage: 4
   - from: pt:journey/team-vendor-exit
-    to: pt:capability/customer-environment-and-data-migration
+    to: pt:capability/vendor-data-recovery
     type: uses
     props:
       stage: 4
-  - from: pt:journey/team-vendor-exit
-    to: mgmt:capability/supplier-risk-and-exit-planning
-    type: uses
-    props:
-      stage: 5
   - from: pt:journey/team-vendor-exit
     to: bss:capability/retention-schedule-management
     type: uses
@@ -25856,12 +25852,6 @@ edges:
       basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
       note: "The one delegated-limit check is in Signature routing; this capability has no check of its own."
   - from: pt:capability/contract-signature-routing
-    to: bss:capability/signature-routing
-    type: parallel_with
-    props:
-      basis: "bss:journey/contract-request-to-signature stage 6"
-      note: "Both are in stage 6 and both check a contract against the limit; which does what for a customer contract is open."
-  - from: pt:capability/contract-signature-routing
     to: mgmt:capability/above-limit-contract-signature
     type: precedes
     props:
@@ -31214,3 +31204,47 @@ edges:
     type: owned_by
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 3, pt-049)"
+  - from: pt:capability/customer-breach-notice-delivery
+    to: bss:capability/breach-notification
+    type: requires
+    props:
+      basis: "open-register-2 pt2-001; pt:catalog/contract/customer-breach-notice-delivery, precondition 1"
+  - from: pt:capability/support-service-design
+    to: pt:capability/support-launch-readiness-confirmation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/support-launch-readiness-confirmation, Related capabilities; open-register-2 pt2-002"
+      note: "The design is agreed before readiness is confirmed; mere order: an unagreed design gives not ready, not a failed precondition"
+  - from: pt:capability/rule-correctness-review
+    to: tech:capability/ontology-rule-correction-method
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007); tech:catalog/contract/ontology-rule-correction-method; open-register-2 pt2-006"
+      note: "Stage 2 before stage 5 of pt:journey/catalog-error-correction; order only, the method is optional."
+  - from: pt:capability/price-setting
+    to: mgmt:capability/above-limit-price-decision
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022); open-register-2 mgmt2-010"
+      condition: "Only for a price, credit or refund outside the team pricing limit; most prices never leave the team"
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)"
+      note: "An input to the team's risk report."
+  - from: pt:capability/production-ai-agent-oversight
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)"
+      note: "An input to the team's risk report."
+  - from: pt:subdomain/team-budget-pl
+    to: pt:contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget
+    type: documented_by
+  - from: pt:subdomain/team-budget-pl
+    to: pt:contract/team-budget-pl-to-product-portfolio-management-funding-requests
+    type: documented_by
+  - from: pt:capability/customer-breach-notice-delivery
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by

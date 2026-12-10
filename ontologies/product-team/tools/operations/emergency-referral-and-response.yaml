@@ -149,7 +149,6 @@ operations:
       - "pt.not-found.emergency-referral-not-found"
       - "pt.declined.binding-decision-not-the-teams-decision"
       - "mgmt.undecided.emergency-binding-decision-scope"
-      - "mgmt.undecided.emergency-closure"
       - "pt.not-permitted.emergency-outside-message-approved-outside-team"
     permission: "pt:permission/emergency-referral-and-response/record-management-answer"
     callers:
@@ -159,7 +158,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a binding decision may require of the team, whether it also enters the team's decision record, and how closure is learned are open (contract open questions 4 and 5)."
+    open_note: "What a binding decision may require of the team and whether it also enters the team's decision record are open (contract open question 4)."
 
   - id: "pt:operation/emergency-referral-and-response/read-referral"
     purpose: "Read where the team's emergency referral stands: drafted, referred, not declared, or declared with the binding decisions received."

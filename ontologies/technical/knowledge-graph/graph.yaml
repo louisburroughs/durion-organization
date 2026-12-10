@@ -165,7 +165,7 @@ nodes:
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
-    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation."
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation. Sends the origin team an experiment's findings and the Innovation generalizer's meaning query, whose answer is advice."
     props:
       status: candidate
       basis: map
@@ -2770,7 +2770,7 @@ nodes:
           roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
         - name: "Sharing of the findings with the Technical Team"
           roles: ["pt:role/innovation-liaison", "tech:role/technology-researcher"]
-          gap: "No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route."
+          gap: "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."
         - name: "Analysis against tooling, methods and integrations"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer"]
         - name: "Hand-over of a confirmed fault to the correction of agent tooling"
@@ -3668,7 +3668,7 @@ nodes:
           roles: ["tech:role/technology-researcher", "tech:role/mentor", "pt:role/innovation-liaison"]
         - name: "Recording of findings and reply to the origin team"
           roles: ["tech:role/technology-researcher", "pt:role/innovation-liaison"]
-          gap: "No capability covers reporting the findings back to the origin team; where experiment records are kept and how long (retention rules from Records management & retention) is not stated."
+          gap: "How long experiment records are kept is not stated."
   - id: tech:journey/technology-scouting-to-experiment
     type: Journey
     label: "Scouting a new technology into an experiment"
@@ -3861,7 +3861,6 @@ nodes:
           roles: ["tech:role/portability-method-steward", "tech:role/technology-researcher", "tech:role/sandbox-steward"]
         - name: "Check that the ontology survived the transfer"
           roles: ["tech:role/ontology-quality-toolsmith"]
-          gap: "What 'without losing its ontology' is measured against is not defined."
         - name: "Capture as a portability pattern"
           roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator", "tech:role/reference-architect"]
         - name: "Documentation for adopters"
@@ -6200,6 +6199,22 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"]
+  - id: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    type: Document
+    label: "Advancement & transfer pathways to Talent acquisition, agreed advancement criteria: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria"]
+  - id: tech:contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
+    type: Document
+    label: "Mentoring & skill growth to People-practice training & materials, feedback on materials and training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback"]
   - id: tech:contract/tmlu-record-keeping
     type: Document
     label: "TMLU record keeping: capability contract"
@@ -11185,11 +11200,6 @@ edges:
   - from: tech:capability/product-ontology-guideline-drafting
     to: tech:subdomain/ontology-engineering-methods
     type: part_of
-  - from: tech:capability/product-ontology-guideline-drafting
-    to: mgmt:subdomain/standards
-    type: relates_to
-    props:
-      role: "approval of the guidelines as standards"
   - from: tech:capability/semantic-model-registration
     to: tech:subdomain/shared-semantic-model-registry
     type: part_of
@@ -16799,6 +16809,11 @@ edges:
     props:
       stage: 6
   - from: tech:journey/innovation-intake-and-experiment
+    to: tech:capability/product-team-innovation-intake
+    type: uses
+    props:
+      stage: 6
+  - from: tech:journey/innovation-intake-and-experiment
     to: tech:domain/experimentation-innovation
     type: relates_to
     props:
@@ -20808,6 +20823,17 @@ edges:
   - from: tech:subdomain/advancement-transfer-pathways
     to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
     type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    type: documented_by
+  - from: tech:contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:subdomain/mentoring-skill-growth
+    to: tech:contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
+    type: documented_by
   - from: tech:capability/tmlu-record-keeping
     to: tech:contract/tmlu-record-keeping
     type: documented_by
@@ -24516,18 +24542,6 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/shared-model-fault-notification.md; pt:catalog/contract/shared-asset-dependency-tracking; pt:journey/shared-asset-change-response trigger, stages 1 and 2"
       note: "The warning is a notice about a shared asset that starts the adopting team's response (dependency tracking's input 'A notice about a shared asset ... to start a response')."
-  - from: tech:capability/ontology-rule-correction-method
-    to: pt:capability/rule-correctness-review
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both used at stage 2 of pt:journey/catalog-error-correction, Confirmation against evidence, with no order given"
-  - from: tech:capability/ontology-rule-correction-method
-    to: pt:capability/catalog-error-correction
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/catalog-error-correction preconditions 1 to 4"
-      note: "Journey order, stage 2 then stage 5; not requires, as no precondition of Catalog error correction rests on the method"
   - from: tech:capability/security-policy-incorporation
     to: mgmt:capability/technical-standards-approval
     type: precedes
@@ -25771,3 +25785,15 @@ edges:
   - from: bss:subdomain/data-governance-stewardship
     to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
     type: documented_by
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063, tech-059); open-register-2/FINAL-SET.md (tech2-055)"
+      note: "Agreed criteria, and a request about the role and pay framework, go into the next report. Order only: a report also runs for transfers with no new criteria."
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by

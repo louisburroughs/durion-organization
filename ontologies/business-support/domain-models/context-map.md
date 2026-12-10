@@ -161,7 +161,7 @@ Click the diagram to open it full size.
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 53 with the Product Teams, 26 with the Technical Team and 72 with the Management Team" width="100%"></a>
+<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 53 with the Product Teams, 27 with the Technical Team and 72 with the Management Team" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -201,7 +201,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Security operations & incident response | Customer security reports out of hours, from the team's customer support | Into Business Support |
 | Security operations & incident response | Dependency-watch findings and the shipped-component inventory, from Product engineering | Into Business Support |
 | Security operations & incident response | A single vulnerability notice | Out to the team |
-| Privacy & data protection | The breach decision for customers, to Customer success & accounts | Out to the team |
+| Privacy & data protection | The breach decision for customers, to Customer success & accounts; "notice delivered", or a failed delivery (after the retry on the account's other recorded contact), per customer back for the breach record (open register 2, pt2-019) | Two-way |
 | Privacy & data protection | The privacy policy governing customer off-boarding, to Customer success & accounts | Out to the team |
 | Privacy & data protection | Privacy referral of research or assessment work | Into Business Support |
 | Identity & access management | Single-holder flags, to Membership & hiring | Out to the team |
@@ -212,7 +212,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Data governance & stewardship | The approved assessment of a wrong catalog entry, to Catalog stewardship & change control | Out to the team |
 | Security policy & risk | Requests from Product engineering for an exception to a security policy (among them data other than synthetic or masked data in a sandbox); the decision back | Two-way |
 | Product economics & profit participation | Dispute of a figure that feeds pay, from Team budget & P&L | Into Business Support |
-| Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, the check's result is that the contract goes to Management Team signature (Governance); the signature result back. The check confirms only that the results that apply to the route are on record, without judging them; a Product Team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2) | Two-way |
+| Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, the check's result is that the contract goes to Management Team signature (Governance); the signature result back, or the contract returned to the team with the reason when a listed signer declines (open register 2, bss2-026). The check confirms only that the results that apply to the route are on record, without judging them; a Product Team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2) | Two-way |
 | Contract support | Support with a single team vendor's exit, requested by Purchasing & outside services | Two-way |
 | Contract support | Signed contract-ending notices, to Product succession & continuity | Out to the team |
 | Intellectual property support | The approved inventory from Catalog stewardship & change control, for recording the bundle as Durion IP by notice | Two-way |
@@ -231,7 +231,7 @@ The Technical Team builds or sources components and runs nothing in production. 
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Service catalog & service levels | service catalog | Two-way |
+| Service catalog & service levels | service catalog, with Packaging & dissemination (Technical service offering) as the single contact point (open register 2, bss2-056) | Two-way |
 | Product economics & profit participation | profit participation | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
@@ -252,11 +252,12 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Intellectual property support | Licence advice and a pointer to the licence clearance record, for Component sourcing (build or buy) | Out to the team |
 | Responsibilities & TMLUs | A transfer reported with the first TMLU marked pending, to the transfer pathway | Out to the team |
 | Membership & hiring | Views on advancement and transfer criteria, to Advancement & transfer pathways | Out to the team |
-| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
+| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support, quarterly review facilitation) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
 | Security operations & incident response | Referral of a mapping that grants more than permissions.yaml allows, from MCP tool generation | Into Business Support |
 | Identity & access management | permissions.yaml and the access capabilities, from MCP tool generation | Into Business Support |
 | Security operations & incident response | The security-event format, a published constraint (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations, for Reliability & observability practices; no run-time forwarding by Technical tooling | Out to the team |
 | Privacy & data protection | Privacy referral for the restricted stores of assessments, development plans and readiness findings, from Onboarding & capability assessment; runs alongside the assessment and does not stop it | Into Business Support |
+| People-practice training & materials | Feedback on Business Support's people-practice materials and training, from Mentoring & skill growth (Learning effectiveness review), aggregated with no member names and no assessment, development-plan or coaching content; feedback, not a gate (open register 2, bss2-042) | Into Business Support |
 
 ### Management Team
 
@@ -266,7 +267,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | --- | --- | --- |
 | Service catalog & service levels | service agreements | Two-way |
 | Product economics & profit participation | team books & actuals | Into Business Support |
-| Product economics & profit participation | profit rules ⇄ allocations; calculated figures for confirmation against the books and the confirmation back; disputes on the rules passed on | Two-way |
+| Product economics & profit participation | profit rules ⇄ allocations; calculated figures for confirmation against the books, and the confirmation, or the decline with the reason, back; disputes on the rules passed on | Two-way |
 | Consensus facilitation & escalation support | escalation: steps already taken, also on Governance's request, with consensus facilitation required and direct discussion not verified by Business Support | Two-way |
 | Consensus facilitation & escalation support | Coaching through the Management Team's own deadlocks | Two-way |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
@@ -290,14 +291,14 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Records management & retention | Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
 | Identity & access management | The joiner signal (the identity created at or before the accounts) and the accounts created in the Management Team's Workplace technology & support, its leaver, move and hire-not-going-ahead signal, and its request to revoke a leaver's access at once, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
-| Consensus decisions & escalation | Business Support's own hiring decisions escalated when consensus is still not reached after facilitation | Out to the team |
+| Consensus decisions & escalation | Business Support's own unresolved matters (hiring decisions and any other) escalated to Governance when consensus is still not reached after facilitation; direction back to the team, binding only on a reserved matter (Strategy & Governance 6 and 7; open register 2, pt2-039) | Two-way |
 | Team & individual coaching | The aggregate-only policy for anonymised patterns (the owning Management subdomain to be confirmed) | Into Business Support |
 | Team & individual coaching | Coaching offered for a peer disagreement, from Employment & separation | Into Business Support |
 | Team & individual coaching | Coaching patterns after a privacy check, to Organizational well-being | Out to the team |
 | Security operations & incident response | Agreed security events from corporate systems, from Workplace technology & support | Into Business Support |
 | Identity & access management | Single-holder flags, to Membership & hiring | Out to the team |
 | Identity & access management | The privileged access register, read by Workplace technology & support | Out to the team |
-| Records management & retention | Notice to suspend disposal and the hold check at disposal, including the legal hold check cleared for a leaver, to Workplace technology & support and to Procurement (one list of holders per team) | Out to the team |
+| Records management & retention | Notice to suspend disposal and the hold check at disposal, including the legal hold check cleared for a leaver, to Workplace technology & support, to Procurement and to Governance for the corporate records it keeps (one list of holders per team; open register 2, mgmt2-027) | Out to the team |
 | Data governance & stewardship | Quality expectations (advice) and assessment of HR/payroll data, to Payroll & benefits, to fix at source in the owning subdomain | Out to the team |
 | Data governance & stewardship | Quality expectations (advice) and assessment of financial records, to Accounting & financial reporting, to fix at source in the owning subdomain | Out to the team |
 | Privacy & data protection | Privacy referral of research or assessment work | Into Business Support |
@@ -329,7 +330,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Team budget & profit-share allocation | All the team's actuals from the books (payroll cost, supplier, expense and card spend), from Accounting & financial reporting | Into Business Support |
 | Team budget & profit-share allocation | Orders, claims and card spend the team has confirmed against its budget, to Payables for payment | Out to the team |
 | Team budget & profit-share allocation | Bonus allocations, to Payroll & benefits | Out to the team |
-| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
+| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support, quarterly review facilitation) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
 | Service catalog & service levels | Service review reports and proposed improvements from Shared services management; adoption or decline back, recorded for follow-up | Two-way |
 | Security policy & risk | Vendor security requirements and the assessment result before the buying choice, to Procurement, as advice and not an approval gate | Out to the team |
 | Privacy & data protection | The vendor privacy check result before the buying choice, to Procurement, as advice and not an approval gate | Out to the team |

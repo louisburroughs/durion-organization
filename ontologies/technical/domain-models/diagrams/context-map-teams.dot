@@ -125,7 +125,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMC -> MT [label="any matter escalated after facilitation ⇄ outcome back to the team", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   DX -> PTM [label="accessibility practice guidance for help content and training", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AU -> PTM [label="agent evaluation tooling", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  GV -> PTM [label="outcome and credit of a shared innovation", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  GV -> PTM [label="outcome and credit, experiment findings, meaning query\n(via innovation intake) ⇄ the origin team's advice", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   SM -> PTM [label="harvested ontology of a retired product", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   OM -> PTM [label="labelled draft proposals from a running product, on request", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   AD -> PTM [label="architecture decision records a team chooses to share", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
@@ -140,7 +140,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AP -> BST [label="transfer reported with the first TMLU pending", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   OA -> BST [label="lab access to an existing sandbox", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TMR -> BST [label="TMLU facilitation when negotiation or review stalls", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
-  TMR -> BST [label="TMLU facilitation (advice only)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  TMR -> BST [label="TMLU facilitation, incl. quarterly reviews (advice only)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   MG -> BST [label="permissions.yaml and access capabilities\n(to Identity & access management)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   RF -> BST [label="single vulnerability notice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TMM -> BST [label="single-holder flags", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
@@ -148,6 +148,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AU -> BST [label="notice to suspend disposal, hold check", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   OB -> BST [label="security-event format (published constraint)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   OA -> BST [label="privacy referral of assessment stores", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  MS -> BST [label="aggregated feedback on people-practice materials and training (no names)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   TMM -> MT [label="places offered to people affected by a collective measure", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TMM -> MT [label="exit feedback in aggregate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMM -> MT [label="selected hire, by the Product Team's route", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];

@@ -55,7 +55,7 @@ operations:
       - "tech.not-ready.portability-pattern-not-approved"
       - "tech.not-found.portability-pattern-not-found"
       - "tech.undecided.pattern-evidence-source-not-defined"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
     permission: "tech:permission/pattern-catalog-curation/propose-catalog-pattern"
     callers:
       roles:

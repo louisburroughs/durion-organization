@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-010)
 ---
 
 # Ontology coverage measurement: capability contract
@@ -78,7 +79,7 @@ Codes marked (existing) are in the Technical `errors.md`; the others are new and
 | An AI comparison is to run and its sources and limits are not set | `tech.undecided.coverage-comparison-limits-not-set` | No AI estimate is recorded; a plain count of entries may still be | Stops and raises the open question (entry, open question 3) |
 | The Technical Team is to measure and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` | Nothing is measured anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox |
 | A product's ontology or data is to enter a Technical Team sandbox for measurement | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox | Stops and raises the open question |
-| A measurement of a trial transfer is to be shown as preserving the ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The measurement stands as a measurement; nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 2) |
+| A measurement of a trial transfer on a sample application, which has no product catalog, is to be shown as preserving the ontology | `tech.not-ready.ontology-check-missing` (existing; open register 2, tech2-010) | The measurement stands as a measurement; the result is marked "ontology check missing" and nothing is shown as preserving the ontology | Has the check run against a product's catalog and graph where one exists (Experimentation & Innovation 9) |
 | A trial's ontology is to arrive from Technology transfer experiments, or a measurement to go to Technology portability & migration methods, by a link no context-map row carries | `tech.undecided.coverage-measurement-route-not-agreed` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 5). The receiving side raises `tech.undecided.migration-method-input-not-agreed` (existing) |
 | Tooling is to be offered and the version has not been validated on more than one ontology | `tech.not-ready.coverage-tooling-not-validated` | Nothing is offered (guarantee 5) | Asks Cross-context validation to validate it |
 | A Product Team's results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-coverage-measurement` | Nothing is passed (guarantee 6) | The results stay with the team; the team shares them on "ontology validation tooling" if it chooses |

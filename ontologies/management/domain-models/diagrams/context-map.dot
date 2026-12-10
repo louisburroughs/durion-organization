@@ -1,5 +1,5 @@
 digraph ContextMap {
-  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=3.2, newrank=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Management Team: external and cross-team interfaces\n ", fontcolor="#1c2e48"];
+  graph [rankdir=LR, splines=true, compound=true, nodesep=0.45, ranksep=3.2, newrank=true, pad=0.6, bgcolor="#ffffff", fontname="Helvetica", fontsize=34, labelloc=t, label="Management Team: external and cross-team interfaces\n ", fontcolor="#1c2e48"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, margin="0.25,0.12", penwidth=2];
   edge [fontname="Helvetica", fontsize=14, arrowsize=0.9, penwidth=1.6];
   subgraph cluster_ext { label="External parties"; fontsize=26; fontcolor="#1c2e48"; style="rounded,dashed"; color="#727986"; penwidth=2; margin=24;
@@ -154,7 +154,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ER -> TT [label="technical risk ⇄\nrisk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PM -> TT [label="technical priorities", color="#158f83", fontcolor="#0f6b62", penwidth=2.2];
   SUPP -> PRC [label="quotes, orders, renewals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  AC -> BST [label="profit rules, confirmation ⇄\nallocations, disputes on the rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  AC -> BST [label="profit rules, confirmation or decline (with reason) ⇄\nallocations, disputes on the rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   BC -> BST [label="marketing methods,\ntemplates, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ST -> BST [label="analytics methods, training", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> BST [label="IP decisions, one IP record kept ⇄\nIP assignments & registrations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
@@ -170,7 +170,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   PM -> PT [label="cover for a product whose\nteam cannot run it", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   BC -> PT [label="approved outside messages\nin a declared emergency", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   SSM -> PT [label="mandatory cross-team changes\n& dates ⇄ progress & evidence", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  PRC -> PT [label="contracts with vendors every product depends on;\nlist of shared vendors; orders under them", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  PRC -> PT [label="contracts with vendors every product depends on;\nlist of shared vendors ⇄ orders under them", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> PT [label="trade-compliance programme & screening\n⇄ product classification, screening referrals", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   RV -> PT [label="service stopped or resumed\nfor non-payment", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   GV -> PT [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
@@ -195,14 +195,14 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   DC -> BST [label="legal hold requests\n& requests to lift them", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   CO -> BST [label="legal hold requests (place, widen, release),\nalso for Tax & statutory filings", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   WT -> BST [label="joiner, leaver, move & hire-not-going-ahead\nsignals, accounts, revocation requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
-  GV -> BST [label="outcome as direction, stall notice ⇄ own hiring\ndecisions escalated after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> BST [label="outcome as direction (binding only on a reserved matter),\nstall notice ⇄ own matters (hiring and any other)\nescalated after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ES -> TT [label="team member's resignation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SD -> TT [label="proposals to retire a standard;\nadvice on exception requests", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> TT [label="declared mandatory change ⇄\nmethod for it by a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> TT [label="tooling for a mandatory change\nby a fixed date", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   GV -> TT [label="outcome as direction, stall notice ⇄ any\nmatter escalated after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   BOARD -> TMB [label="larger items of the corporation's own capital\nspending, for approval ⇄ the team's budget view", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  BOARD -> TMM [label="founder-role need,\nvacancy, selection", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  BOARD -> TMM [label="successor CEO or CTO: the team's view and\nhiring assistance; the board appoints (Governance)", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LEGAL -> NIR [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LEGAL -> CP [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   LEGAL -> EIR [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
@@ -221,14 +221,14 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   CO -> PT [label="vendor screening\nat selection ⇄ result", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> PT [label="corporate bonus rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   AC -> PT [label="actuals, incl. credits & refunds\n⇄ agreed budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  RV -> PT [label="stops to apply, ended subscriptions, chargeback evidence\n⇄ prices & plans to configure, stop disputes, reports", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  RV -> PT [label="stops to apply, ended subscriptions, chargeback evidence,\nacceptance of a price hand-over ⇄ prices & plans to configure,\nstop disputes, reports", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PY -> PT [label="final invoices of ended vendors", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PM -> PT [label="objections to a rebuild ⇄ answers", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   WT -> BST [label="security events ⇄ privileged access register,\naccess policies, disposal & hold notices", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   OW -> BST [label="aggregate-only policy ⇄\ncoaching patterns", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   AC -> BST [label="own actuals, cost allocation method ⇄ advice on it,\nagreed budget; data-quality assessments", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TMB -> BST [label="effect of a profit-rule or\npricing-limit change", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  TMR -> BST [label="TMLU facilitation (advice only)", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  TMR -> BST [label="TMLU facilitation, incl. quarterly\nreview facilitation (advice only)", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   TMM -> BST [label="single-holder flags", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   DC -> BST [label="obligation questions that\nbecame disputes", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ST -> BST [label="market & competitor\nresearch methods", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
@@ -255,6 +255,8 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   PRC -> TT [label="provider accounts, supplier-risk findings\n⇄ AI model provider selection", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> TT [label="TMLU procedures ⇄ original\nTMLU for a termination case", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> TT [label="service reviews via Packaging & dissemination ⇄\nadoption or decline; notice a method or tooling will be late", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  GV -> BST [label="hold notice & check at disposal\nfor the corporate records Governance keeps", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  ST -> BST [ltail=cluster_mgmt, label="compliant alternatives to a legal question raised\nin method help (to the subdomain that asked)", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#158f83" point-size="18">━━  Interface with another Durion team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Links between Management Team subdomains: see section 1 of context-map.md</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr></table>>];
   }

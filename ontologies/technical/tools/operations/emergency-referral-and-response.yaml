@@ -118,8 +118,8 @@ operations:
       - fact: "That the emergency is closed and the matter returned"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "How an emergency is closed is not defined (contract open question 4)."
+        required: conditional
+        note: "Enterprise risk closes the emergency (mgmt contract emergency-declaration-and-coordination, guarantee 9); until it does the emergency stays declared for the team (open register 2, mgmt2-046)."
     outputs:
       - fact: "That the matter is declared an emergency, or stays with the team"
         to: "tech:subdomain/consensus-decisions-escalation"
@@ -128,7 +128,6 @@ operations:
     guarantees: [4]
     errors:
       - "tech.not-found.emergency-referral-not-found"
-      - "mgmt.undecided.emergency-closure"
     permission: "tech:permission/emergency-referral-and-response/record-emergency-outcome"
     callers:
       roles:
@@ -136,7 +135,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Closure and the return to consensus decision-making are open (contract open question 4)."
+    open_note: "The closure is an input from Enterprise risk (contract open question 4, closed by open register 2, mgmt2-046); what else remains open in this operation is in the contract's open questions."
 
   - id: "tech:operation/emergency-referral-and-response/record-binding-decision-action"
     purpose: "Record a binding emergency decision that binds the Technical Team and what the team did to carry it out."
@@ -224,6 +223,6 @@ events:
 open_questions:
   - "What kind of matter the Technical Team can refer, given that it runs nothing in production, is open (contract open question 1); the referral operations are designed but may never be used."
   - "No operation withdraws a referral; whether one can be withdrawn is open (contract open question 6)."
-  - "No operation records the team's return to consensus decision-making: how an emergency is closed is open (contract open question 4)."
+  - "No operation records the team's return to consensus decision-making: the closure is Enterprise risk's input (record-emergency-closure, contract open question 4, closed by open register 2, mgmt2-046)."
   - "The event carries personal data only if a referral may hold facts about people, which is open; flagged true until decided."
   - "No review of the personal-data flags by Data Management & Security has been done."

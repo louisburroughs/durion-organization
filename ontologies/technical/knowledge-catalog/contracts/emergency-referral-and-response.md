@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency referral and response: capability contract
@@ -34,7 +35,7 @@ Promises the Technical Team's members and Enterprise risk that a matter crossing
 | A person's judgement | That a person in the team judges the matter crosses teams or cannot wait for consensus | Consensus facilitator (candidate); which role refers is Open (open question 2) | no | always, for a referral |
 | The declaration, or the decision not to declare | That the referred matter is, or is not, a declared emergency | Enterprise risk, Management Team (cross-domain contract, Exposed) | no | when Enterprise risk decides |
 | A binding emergency decision | What was decided and that it binds the Technical Team | Enterprise risk, Management Team (cross-domain contract, Exposed; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 6) | Open (as there) | when made |
-| The closure | That the emergency is closed and the matter returned | Enterprise risk, Management Team (cross-domain contract, Exposed) | no | Open: how it is closed is not defined (open question 4) |
+| The closure | That the emergency is closed and the matter returned | Enterprise risk, Management Team (cross-domain contract, Exposed; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9, operation `record-emergency-closure`) | no | when Enterprise risk closes it; until it arrives the emergency stays declared for the team (open register 2, mgmt2-046) |
 
 ## Outputs
 
@@ -76,7 +77,6 @@ Codes with the prefix `tech` are new with this contract, proposed in this run's 
 | A binding decision is to be carried out and no declared emergency is known for it | `tech.not-found.declared-emergency-not-known` | Nothing is carried out as binding (precondition 4) | Check with Enterprise risk which emergency is meant |
 | A binding decision would reach into what the team decides for itself by consensus | `mgmt.undecided.emergency-binding-decision-scope` (existing) | Nothing is recorded as carried out on an assumption | Stop and raise the open question (open question 5) |
 | A binding decision would have the Technical Team operate something in production | `tech.undecided.binding-decision-needs-production-operation` | Open; nothing is operated on an assumption | Stop and raise the open question (open question 5) |
-| The emergency is to be closed and the team to return to consensus decision-making | `mgmt.undecided.emergency-closure` (existing) | The emergency stays declared for the team | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
@@ -110,7 +110,7 @@ Not reported as an edge: the binding decision coming back makes precondition 4 h
 1. What kind of matter the Technical Team refers, given that it runs nothing in production (cross-domain contract, open question 1).
 2. Which Technical Team role refers (gap, `mgmt:journey/cross-team-emergency`, stage 1); role question, parked.
 3. The criteria for "crosses teams or cannot wait for consensus", and how a person in the team judges them without the team's consensus.
-4. How the emergency is closed and the team returns to consensus decision-making (gap, `mgmt:journey/cross-team-emergency`, stage 6).
+4. Closed (open register 2, mgmt2-046, as for the Product Team's pt2-011): the closure is an input from Enterprise risk (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`), and the emergency stays declared for the team until it arrives. No code replaces `mgmt.undecided.emergency-closure`; it is no longer used here.
 5. What a binding decision may cover, how it sits with the team's consensus, and whether it may have the Technical Team operate something in production.
 6. Whether a referral can be withdrawn before Enterprise risk decides. No operation withdraws one.
 7. Whether a referral or the record of a binding decision may hold facts about people.
