@@ -57,9 +57,9 @@ Which evidence must be present before a conclusion is drafted is Open (open ques
 3. A declined conclusion does not stand ("A declined conclusion does not stand").
 4. An outcome judgement changes no agreed roadmap by itself; the roadmap changes only when the team reaches consensus on a new order through Roadmap prioritization ("An outcome judgement does not change the roadmap by itself"; `pt:catalog/invariant/consensus-not-voting`; `pt:catalog/contract/roadmap-prioritization`, guarantees 1 to 3).
 5. No conclusion is drafted for an improvement that has not been released to customers ("An improvement not yet released is not reviewed").
-6. Every conclusion compares what the improvement achieved with the measurable intended result stated for its roadmap item, and the review covers product improvements only; a kaizen walk's review sits in Business Support's Team & individual coaching ("A kaizen walk is not reviewed here"; Product Evolution 18).
+6. Every conclusion compares what the improvement achieved with the measurable intended result stated for its roadmap item, and the review covers product improvements only; a kaizen walk's review sits in Business Support's Team & individual coaching ("A kaizen walk is not reviewed here"; Product Evolution 18). The comparison reads the named measure from its stated source against the baseline and the target, at the time the item said it would be checked (P-55, pt3-060; draft).
 
-It promises nothing about how long after a release the review is made, which evidence it rests on, or whether the team agrees the judgement by consensus (open questions 1, 2 and 6).
+It promises nothing about which evidence beyond the named measure it rests on, or whether the team agrees the judgement by consensus (open questions 2 and 6).
 
 ## Error behaviour
 
@@ -68,8 +68,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An outcome review is asked for and the improvement has not been released to customers (precondition 1) | `pt.not-ready.improvement-not-released` | No conclusion is drafted (guarantee 5) | Wait for the release |
-| No intended result has been stated for the improvement (precondition 2) | `pt.not-ready.intended-result-not-stated` | No conclusion is drafted | Have the intended result stated in Product roadmap & improvement |
-| The comparison depends on how an intended result is expressed | `pt.undecided.intended-result-form-not-defined` | Open; nothing is concluded on an assumed form. That the result is measurable is settled (Product Evolution 18); its form is not | Stop and raise the open question (open question 1) |
+| No intended result has been stated for the improvement, or it lacks any of P-55's five parts (precondition 2) | `pt.not-ready.intended-result-not-stated` (meaning to widen, P-55) | No conclusion is drafted | Have the intended result stated in Product roadmap & improvement |
 | A review of a kaizen walk is asked for (precondition 4) | `pt.not-permitted.kaizen-walk-not-reviewed-here` (Product Evolution 18) | Nothing is reviewed here (guarantee 6) | Take it to Team & individual coaching (Business Support Team) |
 | It must be said which evidence must be present, or how long after release, before a conclusion is drafted | `pt.undecided.outcome-evidence-required-not-defined` | Open; no evidence is treated as required or as enough on an assumption | Stop and raise the open question (open question 2) |
 | Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` (exists) | Nothing is concluded from absent insights | Ask the Business analyst, or raise open question 2 |

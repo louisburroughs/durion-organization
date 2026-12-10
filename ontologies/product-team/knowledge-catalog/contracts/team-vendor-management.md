@@ -63,7 +63,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 1. To file a vendor: the contract with the provider has been signed, under the delegated authority within the limits or by the Management Team above them (scenario "A signed contract is filed and the provider becomes a team vendor"; made true at stage 7 by `bss:capability/signature-routing` or `mgmt:capability/above-limit-contract-signature`).
 2. Before an entry stands: the Team purchasing coordinator has approved it (same scenario; rests on the candidate mode in the graph).
 3. Before vendor records are disposed of: no legal hold covers them (scenario "Vendor records under a legal hold are kept"). The retention period is Open (question 5).
-4. To record a renewal decision (third open register, pt3-030 and R-37, The Board, 10 December 2026): for a renewal on unchanged terms, the Team purchasing coordinator decides and the renewal fits the team budget and the outside-buying limit; for a renegotiation or an exit, the Product Team has agreed it by consensus. No scenario yet.
+4. To record a renewal decision (third open register, pt3-030 and R-37, The Board, 10 December 2026): for a renewal on unchanged terms, the Team purchasing coordinator decides and the renewal fits the team budget and the outside-buying limit; for a renegotiation or an exit, the Product Team has agreed it by consensus (scenarios "The Team purchasing coordinator renews a team vendor on unchanged terms" and "A renegotiation or an exit stands only on the team's consensus").
 
 ## Guarantees
 
@@ -78,7 +78,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 9. A summary of an incident's outcome and the notification decision, without the incident record, is a conditional input to the team's handling of a failing vendor and never a precondition of anything here; the operation `record-vendor-incident-summary` records its receipt (pt-082, 9 December 2026; scenario "An incident summary is taken in and holds nothing up").
 
-10. A renewal decision is recorded only as R-37 sets it: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit stands only on the team's consensus, never on the coordinator alone, a vote or a tie-breaker. Renewal advice is a conditional input and never a precondition of the decision or of an order (pt3-030). Recording the decision signs nothing, gives no notice and pays nothing; an exit then follows Team vendor exit planning. No scenario yet.
+10. A renewal decision is recorded only as R-37 sets it: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit stands only on the team's consensus, never on the coordinator alone, a vote or a tie-breaker. Renewal advice is a conditional input and never a precondition of the decision or of an order (pt3-030). Recording the decision signs nothing, gives no notice and pays nothing; an exit then follows Team vendor exit planning (same scenarios, and "Renewal advice is an input, never a precondition").
 
 It promises nothing about a vendor's performance or about when a review is due (question 4).
 

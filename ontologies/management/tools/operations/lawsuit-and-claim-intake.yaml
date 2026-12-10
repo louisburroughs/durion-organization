@@ -30,7 +30,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "For a claim that is served. Open: no context-map row carries it."
+        note: "For a claim that is served: served legal papers received through the registered agent, passed on the day received, on the row Governance to Disputes & claims (third open register, mgmt3-043)."
       - fact: "A claim referred or raised inside Durion"
         from: "open"
         personal_data: true
@@ -70,7 +70,7 @@ operations:
     errors:
       - "mgmt.declined.chargeback-not-handed-back"
       - "mgmt.declined.matter-is-a-government-inquiry"
-      - "mgmt.undecided.served-papers-handover-not-agreed"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/lawsuit-and-claim-intake/propose-claim-record"
     callers:

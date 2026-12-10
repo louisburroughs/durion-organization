@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # Decision conflict handling: capability contract
@@ -37,7 +38,7 @@ Promises the Management Team's members that a member's personal stake in one of 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| That the member has declared the stake and stood aside | The declaration; nothing is judged. Open: what standing aside covers | Consensus decisions & escalation (Consensus decision-making); at stage 6 also Membership & hiring (Member selection) | yes; held in Consensus decisions & escalation |
+| That the member has declared the stake and stood aside | The declaration, noted in one line with the reason; nothing is judged (guarantee 10) | Consensus decisions & escalation (Consensus decision-making); at stage 6 also Membership & hiring (Member selection) | yes; held in Consensus decisions & escalation |
 | That no personal stake was raised | That the decision proceeds unchanged | Consensus decisions & escalation (Consensus decision-making) | no |
 | A disputed stake, referred | The stake, the matter and that it is disputed | Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance, complaint intake in Employment & separation; for a C-level subject, the board, as recorded (steward survey decision, Team Management 9, as amended in review). No context-map row carries it | yes |
 
@@ -95,7 +96,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-hiring` only.
 
 ## Open questions
 
-1. What Governance's conflict-of-interest rule says: what counts as a personal stake, and whether standing aside means leaving the discussion, the consensus or both. It is not in a catalog or in the RAG.
+1. What Governance's conflict-of-interest rule says: what counts as a personal stake. It is not in a catalog or in the RAG. *Settled (The Board, 10 December 2026):* what standing aside covers (P-40, guarantee 10) and a member's stake in its own TMLU (P-27, guarantee 11); both are draft and are inputs to Governance's rule.
 2. No context-map row carries the rule from Governance to the Management Team's own Consensus decisions & escalation, none carries Business Support's facilitation of a decision to it, and none carries a disputed stake to Governance's intake or to complaint intake in Employment & separation. No cross-domain contract was written and the tool design has no event.
 3. *Settled (Team Management 10):* anyone may raise a stake, and the member declares it. Whether members declare interests ahead of every decision is not recorded.
 4. *Settled (Team Management 9, as amended in review):* guarantees 8 and 9. A disputed stake is referred as guarantee 8 says and is not an error; `mgmt.undecided.personal-stake-disputed` is no longer raised (second open register, Confirmation 16). Which route applies to a C-level executive who works in Governance is not said.

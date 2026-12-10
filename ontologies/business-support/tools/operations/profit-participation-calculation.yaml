@@ -90,7 +90,7 @@ operations:
       moment: before_effect
       what_is_approved: "The calculated result for the team and that it follows the rules in force, before it is issued or returned; never a rule, and never the team's use of its share."
     open: true
-    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
+    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Service credits and refunds are not a separate input: they reach the view through the books, in the period recorded (third open register, P-20). Still open: whether allocated costs are checked apart from the view."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
     purpose: "A person in Business Support reviews and accepts the calculated result, and with that the calculated allocation is returned to Accounting & financial reporting for confirmation against the books. Nothing is issued to the team by this operation."
@@ -168,10 +168,11 @@ operations:
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [2, 6, 8]
+    guarantees: [2, 6, 8, 9]
     errors:
       - "bss.not-ready.allocation-not-confirmed-by-accounting"
       - "bss.declined.allocation-not-confirmed-by-accounting"
+      - "bss.not-permitted.issue-approved-by-calculator"
     permission: "bss:permission/profit-participation-calculation/issue-profit-participation"
     callers:
       roles:
@@ -182,7 +183,7 @@ operations:
       required: true
       approver_role: "bss:role/profit-participation-calculator"
       moment: before_effect
-      what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team."
+      what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team. The approver holds the Profit participation calculator role and is a different person from the one who calculated the figure (third open register, R-01)."
     open: true
     open_note: "Added by open register bss-081. The event it consumes, `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, is the id the Management side emits and carries the confirmed outcome only; a decline travels on its own event to `propose-profit-participation` (open register 2, bss2-020, mgmt2-006). The issued profit participation itself lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095; open register 2, bss2-021). Still open: whether the issued fact can name a member (contract open question 6) and the approver role (open register 2, bss2-019, a role question)."
 

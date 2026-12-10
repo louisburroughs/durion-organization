@@ -209,7 +209,7 @@ open_questions:
   - "What follows when the team still cannot reach consensus after the Management Team's direction on a hiring decision is not recorded: the earlier route to The Board (open register tech-066) is superseded by E-0, and nothing replaces it (contract open question 9)."
   - "The emitted event hiring-decision-escalated has no consumer: the receiving side is mgmt:capability/escalated-deadlock-resolution (Governance), whose tool design declares no events (open register 2, confirmation 23; for mgmt-strategy-governance)."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact."
-  - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the candidate Consensus facilitator role only."
+  - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the Consensus facilitator, who sends the matter and records the Management Team's decision (E-3; R-55; R-53: no new role)."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 9)."
   - "No review of the personal-data flags by Data Management & Security has been done."

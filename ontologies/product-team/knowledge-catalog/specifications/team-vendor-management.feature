@@ -72,3 +72,25 @@ Feature: Team vendor management
     Given a legal hold covers the team's vendor and purchase records
     When disposal of those records is asked for
     Then the records are kept
+
+  # Decision: R-37 and pt3-030 (third open register, The Board, 10 December 2026)
+  Scenario: The Team purchasing coordinator renews a team vendor on unchanged terms
+    Given a team vendor's contract comes up for renewal
+    And the renewal keeps the contract's terms unchanged
+    And the renewal fits the team budget and the outside-buying limit
+    When the Team purchasing coordinator decides to renew
+    Then the renewal decision is recorded against the team vendor
+    And no consensus of the team is needed for it
+
+  # Decision: R-37 and pt3-030 (third open register, The Board, 10 December 2026)
+  Scenario: A renegotiation or an exit stands only on the team's consensus
+    Given the team weighs renegotiating with a team vendor, or leaving it
+    When the Team purchasing coordinator alone decides it
+    Then nothing is recorded as decided
+    And the decision is brought to the Product Team for its consensus
+
+  # Decision: pt3-030 (third open register)
+  Scenario: Renewal advice is an input, never a precondition
+    Given the team has not asked Business Support for renewal and exit advice
+    When a renewal on unchanged terms is decided
+    Then the decision is recorded without the advice

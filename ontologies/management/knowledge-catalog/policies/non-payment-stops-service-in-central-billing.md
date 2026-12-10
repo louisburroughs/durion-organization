@@ -12,6 +12,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service
   - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
 ---
 
 # Non-payment stops service, and Revenue collection & billing operations stops, resumes and tells the customer
@@ -43,3 +44,4 @@ Points 5 and 6 are figures The Board accepted as the recommended option of `mgmt
 [^1]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who decides customer credit and what happens on non-payment?".
 [^2]: Same table, "Who stops and resumes service on non-payment, and who tells the customer?"; Finance & Investor Relations, Revenue collection & billing operations row.
 [^3]: Same row; `ontologies/management/domain-models/context-map.md`, section 3, "Product Teams | Revenue collection & billing operations | Status of service stopped or resumed for non-payment, for the team to see | Out to the team"; `ontologies/product-team/domain-models/context-map.md`, "Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team".
+[^4]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4, P-33 and P-34 (item mgmt3-077; The Board, 10 December 2026); Management `decisions-steward-survey.md`, Finance & Investor Relations 6 (the period and the time are policy content).

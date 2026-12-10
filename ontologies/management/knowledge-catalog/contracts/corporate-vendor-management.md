@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-18, C-19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018, mgmt3-033, mgmt3-037, mgmt3-044)
+  - mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim
 ---
 
 # Corporate vendor management: capability contract
@@ -65,7 +67,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 5. A Product Team's own vendor is never managed here ("A Product Team's own vendor is not managed in Procurement").
 6. The contract with a benefits, well-being or outplacement provider that Organizational well-being has chosen is held in Procurement, and the provider is engaged in advance; the choice is not made here (Human Resources 4 and 18).
 7. Escalating with, or exiting, a vendor of the corporation is decided by the subdomain that has the need, with the Corporate buyer, for a vendor only that one Management subdomain uses, and by Management Team consensus for any vendor the corporation or more than one subdomain or team uses; no new gate is put on a Product Team (The Board, C-18, 10 December 2026; scenarios "A vendor only one subdomain uses is exited by that subdomain with the Corporate buyer" and "A vendor used more widely is exited by Management Team consensus"). A vendor every product depends on follows Shared Operations 5 (shared vendor contract ownership).
-8. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a vendor claim go to Disputes & claims").
+8. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a vendor claim go to Disputes & claims"). They cross under [`procurement-to-disputes-claims-contract-facts-for-a-vendor-claim`](procurement-to-disputes-claims-contract-facts-for-a-vendor-claim.md) (third open register, mgmt3-018). When a vendor issue becomes a claim is not defined (mgmt3-044).
+9. An escalation with a vendor every product depends on, or any vendor used more widely, is decided by Management Team consensus; the Corporate buyer prepares it and the CTO takes part. Nothing is recorded as escalated before that decision (C-18, extended by the third open register, mgmt3-037, 10 December 2026; "An escalation with a vendor every product depends on is decided by Management Team consensus"). The CTO's part needs `durion-cto`'s consent, not yet given.
 
 ## Error behaviour
 

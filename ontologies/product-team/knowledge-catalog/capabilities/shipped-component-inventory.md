@@ -31,8 +31,8 @@ Subdomain **Product engineering**, in the Product Team's **Product Development**
 
 The graph relates the capability to:
 
-- **Security operations & incident response** (Business Support Team): adopters of a shared component are found from each team's shipped-component inventory, so that one vulnerability notice reaches them (Data Management & Security 6). The decision calls for a new context-map row; it is not yet in the Product Team context map.
-- **Reusable frameworks & components** (Technical Team): "the one register of recommended components and packaged innovations and who adopted them". No context-map row carries anything from Product engineering to it; the register is not this record ([`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../../../technical/knowledge-catalog/policies/one-register-of-recommendations-and-adoptions.md), point 3).
+- **Security operations & incident response** (Business Support Team): adopters of a shared component are found from each team's shipped-component inventory, so that one vulnerability notice reaches them (Data Management & Security 6). The context-map row is drawn.
+- **Reusable frameworks & components** (Technical Team): "the one register of recommended components and packaged innovations and who adopted them". A context-map row is drawn for it; the Product engineer records the team's adoptions there (third open register, R-28); the register is not this record ([`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../../../technical/knowledge-catalog/policies/one-register-of-recommendations-and-adoptions.md), point 3).
 
 ## Roles
 
@@ -97,8 +97,8 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Licence advice before shipping.** Whether a component may be shipped, and so appear in the inventory, before licence advice is on record. The journey's stage 1 puts the inventory beside the request; no rule says advice must come first. For the steward.
-2. **Hand-overs with no row.** Settled for Security operations & incident response (Data Management & Security 6): it finds adopters from the team's inventory; its context-map row is still to be added. The inventory is reconciled with the Technical Team's register (`tech:journey/recommendation-register-upkeep`); a request for licence advice goes to Intellectual property support. No context-map row carries any of these. Needs agreement from `bss-data-management-security`, `bss-legal` and `tech-architecture-standards`.
+1. **Licence advice before shipping.** Settled (third open register, pt3-047, 10 December 2026): advice is optional, never a gate; the inventory marks "no licence advice on record" (contract guarantee 6). `pt.undecided.licence-advice-before-shipping` retires.
+2. **Hand-overs.** The rows to Security operations & incident response and to the Technical Team's register are drawn (Product Team context map lines 325 and 389), so `pt.undecided.shipped-component-inventory-handover-not-agreed` retires (third open register, pt3-047). No cross-domain contract carries either yet. A request for licence advice to Intellectual property support still has no row.
 3. **The tooling.** Which Technical Team tooling generates the inventory, and on which row it reaches the team.
 4. **What an entry holds** beyond component and version, for instance its licence or clearance status.
 5. **How long the inventory is kept**: the retention schedule sets no period.

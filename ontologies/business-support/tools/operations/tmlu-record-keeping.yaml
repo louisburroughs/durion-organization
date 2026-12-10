@@ -139,14 +139,16 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-record-keeping/read-commitment-facts"
-    purpose: "Give Work-to-commitment matching the facts about a member's commitments that matching may read: capacity and availability, never the content of the TMLU."
+    purpose: "Give Work-to-commitment matching the facts about a member's commitments that matching may read: capacity, availability and the names of the team responsibilities the member holds or covers, never the content of the TMLU."
     kind: query
     when_to_use: >-
-      Use it when Project management matches planned work to members' commitments and needs a member's capacity and
-      availability (open register, bss-092; steward survey, Team Management 8).
+      Use it when Project management matches planned work to members' commitments and needs a member's capacity,
+      availability and the names of the team responsibilities the member holds or covers (open register, bss-092;
+      steward survey, Team Management 8; The Board, P-09, 10 December 2026).
     when_not_to_use: >-
-      Never to give the content of a TMLU or what a commitment says, and never to a capability other than Work-to-commitment
-      matching. Use read-tmlu-record inside the team for content, which matching never receives.
+      Never to give the content of a TMLU, what a commitment says, what was committed or how well, and never to a
+      capability other than Work-to-commitment matching. Names of responsibilities only (P-09). Use read-tmlu-record
+      inside the team for content, which matching never receives.
     inputs:
       - fact: "That the person is a member of the Business Support Team"
         from: "bss:subdomain/responsibilities-tmlus"
@@ -154,7 +156,7 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "The member's capacity and availability, as commitment facts"
+      - fact: "The member's capacity and availability and the names of the team responsibilities the member holds or covers, as commitment facts"
         to: "bss:subdomain/project-management"
         personal_data: true
     preconditions: []

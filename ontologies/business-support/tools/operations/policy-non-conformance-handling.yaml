@@ -226,7 +226,7 @@ operations:
     open_note: "Decided who accepts and where it is recorded (Data Management & Security 11). Still open: the risk appetite and which policies allow an exception (contract open question 2); no context-map row carries the team's acceptance in (contract open question 1)."
 
   - id: "bss:operation/policy-non-conformance-handling/hand-over-unfollowed-path"
-    purpose: "Hand a team's unfollowed path to consensus facilitation, with the steps already taken, so that it can go on to Governance if needed."
+    purpose: "Hand a team's unfollowed path to consensus facilitation, with the steps already taken, so that it can go on to the Management Team for a decision if needed (E-0 to E-3, 10 December 2026)."
     kind: command
     when_to_use: >-
       Use it when follow-up shows the team is not following the agreed path. The published
@@ -305,6 +305,6 @@ events:
 open_questions:
   - "No context-map row carries a team's report of a shortfall in, or the agreed path back (contract open question 1), so no event is defined for either and the team side is 'open'."
   - "Who accepts a risk and where an exception is recorded are decided (Data Management & Security 11); record-risk-acceptance stays open until the risk appetite is set."
-  - "An unfollowed path goes to consensus facilitation, then Governance (Data Management & Security 11); hand-over-unfollowed-path stays open until a row carries it."
+  - "An unfollowed path goes to consensus facilitation, then, sent by the team's Consensus facilitator, to the Management Team for a decision that binds the team (Data Management & Security 11; E-0 to E-3, The Board, 10 December 2026, superseding 'then Governance'); hand-over-unfollowed-path stays open until a row carries it."
   - "The rating scale is not defined, so the risk left open cannot be rated today."
   - "Where a shortfall also concerns an approved technical standard, no row links Security policy & risk to Standards; no referral operation is designed."

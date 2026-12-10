@@ -77,6 +77,7 @@ It promises nothing about how many customers took part.
 ## Rules enforced
 
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 4 (points 2 and 4 of the policy: every team, accepted as given). The policy states no requirement and no law.
+- Guarantees 7 and 8 rest on The Board's answers P-57 and P-52 (open register 3, `FINAL-SET.md` section 4), draft policy content not yet written as a catalog policy entry.
 - No Product Team policy or invariant exists for this capability. Guarantee 3 upholds the split the journey map and context map show (needs for the roadmap come from Customer need synthesis as "feedback & needs"); guarantee 5 upholds the domain map's "The Management Team decides whether to authorize a new venture". Neither has a catalog entry.
 
 ## Related capabilities
@@ -99,10 +100,10 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 ## Open questions
 
-1. Privacy safeguards for customer research other than research into a new product idea (which applies the Research privacy safeguards, widened: Product Evolution 9; kept open on 10 December 2026 because that decision covers only new-product research, open register 2, confirmation 16): no capability covers them, the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada).
-2. No context-map row carries the findings to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain. The outputs above follow the graph's edges and the journey stages only.
+1. Settled as draft policy content (open register 3, P-57 and P-52, The Board, 10 December 2026): every discovery study follows the practitioner research safeguards plus five points (guarantee 7), and session material is kept and masked as guarantee 8 says; `pt.undecided.customer-research-privacy-safeguards` is no longer raised here. Still open: the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada; evidence item pt3-087, E-08). Both answers are marked "needs evidence".
+2. The rows "feedback & needs" and "Customer feedback & discovery → New product & ontology proposals: Evidence of customer needs" carry findings to both Product Evolution subdomains. No context-map row carries the findings to Product design & UX or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain (`pt.undecided.discovery-findings-handover`, narrowed, open register 3, pt3-046 code 7).
 3. No external-party row connects Customers to Customer feedback & discovery, so the route by which participants are approached is not recorded.
 4. Whether the findings may identify a customer or a person. The "no" in the Outputs table is *Proposed*, not decided.
 5. Whether research the team starts itself sits in this subdomain at all (entry, open question 1).
 6. Whether anyone confirms the findings before they are used (entry, open question 7). Guarantee 2 rests on the candidate mode only.
-7. Who may be researched for a new product idea; what happens on a shortfall of participants or a withdrawal; how long research material is kept.
+7. Who may be researched for a new product idea, and who agrees that non-customers are approached (P-57 says "only where agreed" and names no one); what happens on a shortfall of participants or a withdrawal. How long research material is kept is settled as draft (guarantee 8).

@@ -32,7 +32,7 @@ Promises a team that cannot yet meet a published security or privacy policy that
 | The agreed path | What the team will do to meet the policy, worked out with it | The team. Open: no context-map row carries it back (open question 1) | no |
 | The open risk | The risk the shortfall leaves open, as rated in the approved assessment | Enterprise risk, Management Team (context map, "security risk"; cross-domain contract) | no |
 | The record of the team's risk acceptance | That the owning team accepted the risk, in writing and time-limited, within the risk appetite and where the policy allows (Data Management & Security 11) | Security policy & risk | no |
-| An unfollowed path, for facilitation | That the team has not followed the agreed path, with the steps already taken | Consensus facilitation & escalation support (Business Support), then Governance (Management Team) (Data Management & Security 11). Open: no context-map row yet | no |
+| An unfollowed path, for facilitation | That the team has not followed the agreed path, with the steps already taken | Consensus facilitation & escalation support (Business Support), then, sent by the team's Consensus facilitator, the Management Team for a decision that binds the team (Data Management & Security 11; escalation path E-0 to E-3, The Board, 10 December 2026, superseding "then Governance"). Open: no context-map row yet | no |
 
 ## Preconditions
 
@@ -49,7 +49,7 @@ Promises a team that cannot yet meet a published security or privacy policy that
 4. The open risk is passed to Enterprise risk only from an assessment the Security risk architect has approved (scenario "The open risk reaches Enterprise risk only as an approved assessment"). Open: whether every open risk is passed (entry, open question 9).
 5. The team carries out the agreed path; this capability helps and follows up, carries out none of the team's work and is not a routine approval gate (scenario "A team's shortfall is recorded and a path to meeting the policy is agreed with the team"; graph, Product Development "carrying out of the agreed path"; context map, Conformist row).
 6. A team's acceptance of a security risk is recorded only when it is within the risk appetite, in writing, time-limited and allowed by the policy; a risk above the appetite is accepted by nobody and the shortfall stays open ("The owning team accepts a security risk only within the appetite, in writing and for a limited time"; Data Management & Security 11).
-7. An agreed path that is not followed goes to consensus facilitation, then Governance; the policy keeps binding throughout ("An agreed path that is not followed goes to consensus facilitation, then Governance"; Data Management & Security 11).
+7. An agreed path that is not followed goes to consensus facilitation, then to the Management Team for a decision, which binds the team; the policy keeps binding throughout ("An agreed path that is not followed goes to consensus facilitation, then to the Management Team for a decision"; Data Management & Security 11; E-0 to E-3, 10 December 2026).
 8. A team's request for an exception to a security policy is taken here as an exception request while the published policy applies; a legal obligation is not excepted here (scenario "A team that cannot meet a security policy asks for an exception, and a legal obligation is not excepted"; Shared Operations 3).
 
 ## Error behaviour
