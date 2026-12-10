@@ -20,3 +20,7 @@ owner: Management Team
 | R-02 | bss3-070 | Business Support signer within the delegated limit; buyer of outside counsel | Delegated contract signatory signs; Regulatory advisor decides the need and buys (recommended) |
 | R-03 | bss3-071 | Who signs financing documents | The CEO, as the board authorises (recommended) |
 | R-04 | bss3-072 | Who marks a method, template or training offer to be retired | Marketing methods steward and Analytics methods steward, each for its own items (recommended) |
+| R-05 | bss3-073 | Accountable role at stage 4 of the capacity-shortfall journey | Business Support work coordinator, carrying the remedy to the engagement owner (recommended) |
+| R-06 | bss3-074 | Who is accountable for service level performance reporting | Service demand analyst; catalog owner and request coordinator contribute (recommended) |
+| R-07 | bss3-075 | Legal role at stage 6 of the lawsuit-defence journey | Regulatory advisor; Contract counsel contributes only where the claim concerns a contract (recommended) |
+| R-08 | bss3-076 | Who holds the out-of-hours security on-call rotation | Security incident responder, in turn; Access administrator contributes (recommended) |
