@@ -351,3 +351,14 @@ The questions the first carry-through left (`ontologies/management/domain-models
 | Q-123 | Intake of a team's request for a standard | `standards-proposal-drafting` holds the one intake (`record-standard-request`); no capability added. |
 | Q-124 | `agent-tooling-notice-without-corrected-version` | Narrowed to the case where withdrawal is proposed instead of a corrected version and no rule says when. |
 | Q-126 | Technical codes kept open | Retired: `agent-activity-route-to-security-monitoring`, `documentation-check-rejection-effect-not-defined`, `compatibility-failure-effect-not-defined`, `api-contract-tooling-route-to-teams`, `release-practice-route-to-devops` (on the widened row label), `trial-licence-terms-not-defined`, `validation-in-product-team-sandbox` (allowed at a willing Product Team's choice, no gate), `migration-method-development-for-mandatory-change`, `guideline-retirement-drafting-not-defined`, `ontology-method-change-notice-not-defined`, `reverse-engineering-run-by-technical-team-not-agreed`, `availability-outside-receiving-teams`, `hand-over-outside-receiving-teams`. Narrowed: `experiment-findings-handover-not-agreed`, `mandatory-change-tooling-route`. Kept: `approved-backup-requirements-route-to-practice` (until the cartographer confirms the Standards row), `tracked-status-found-wrong-at-review`. |
+
+### Points to confirm after the apply
+
+The Board answered these on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md`, section "Points to confirm after the second apply"); the rows below are those that touch this team's files; the notes are `apply-2/board-points.md`.
+
+| Point | Subject | Decision |
+| --- | --- | --- |
+| D-03 | C-32 in the journeys | The hiring exception is shown in the outcome of `tech:journey/unresolved-issue-escalation`. |
+| D-09 | Billing integration event (Q-122) | The specific event `tech:event/component-maintenance-and-release/billing-integration-released` stays. Nothing to change. |
+| D-10 | Technical interview code | `tech.not-ready.agent-interview-method-not-piloted` retires; `agent-conducted-practitioner-interviews` raises `tech.not-ready.method-version-not-trialled`. |
+| D-11 | Technical findings rows | Both rows are drawn (Technology research & experiments to Component sourcing, and to Automation & agent tooling). `tech.undecided.experiment-findings-handover-not-agreed` is to retire but is still cited by `practical-experimentation`'s contract and tool design, so it is not retired yet. |

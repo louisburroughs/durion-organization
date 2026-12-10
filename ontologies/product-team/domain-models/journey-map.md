@@ -2013,10 +2013,11 @@ The team selects and orders goods or outside services for the product within its
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
+- **Branch** *above-limit-purchase*: the purchase is above the outside-buying limit (stages 4 to 4, then rejoins at stage 5; decided: BOARD-ANSWERS.md, D-07 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md); D-06). Its route is shown in the stages as *above-limit-purchase:*.
 | 1 | Check of the need against budget and buying limits<br>*Gap:* The limits for outside buying are not yet defined (CLAUDE.md known gaps). | Budget tracking and variance, Delegated limit setting (Management Team), Delegated limits publication (Business Support Team) | Team purchasing coordinator, Team finance steward |
 | 2 | Build-or-buy position for technical components | Build-or-buy evaluation (Technical Team), Vendor and licence assessment (Technical Team), Open-source licence advice (Business Support Team) | Sourcing analyst (Technical Team), Product engineer |
 | 3 | Sourcing advice and selection of the supplier | Sourcing options advice (Business Support Team), Vendor selection guidance (Business Support Team), Vendor security requirements guidance (Business Support Team) | Sourcing advisor (Business Support Team), Vendor security liaison (Business Support Team), Team purchasing coordinator |
-| 4 | Ordering of the good or service | Product purchasing | Team purchasing coordinator, Team finance steward |
+| 4 | Ordering of the good or service<br>*Gap:* Which Governance role decides an above-limit purchase is not agreed (Management open question 13); a declined request ends the journey with no order. | Product purchasing<br>*above-limit-purchase:* Above-limit purchase decision (Management Team) as well | Team purchasing coordinator, Team finance steward |
 | 5 | Confirmation of receipt and submission for payment | Purchase submission for payment | Team purchasing coordinator |
 | 6 | Invoice processing and payment of the supplier | Supplier invoice processing (Management Team), Team purchase payment (Management Team), Payment run planning (Management Team) | Payables specialist (Management Team) |
 | 7 | Report of the spend against the team's budget | Team spend reporting (Management Team), Budget tracking and variance | Payables specialist (Management Team), Team finance steward |

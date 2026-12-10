@@ -393,3 +393,13 @@ The agent teams settled the questions the first carry-through left by consent in
 | Q-119 | Generator permission-mapping check | Option B; `bss:capability/security-policy-and-standards` stays at stage 3 of `tech:journey/mcp-generator-release` (ROUND-3-OUTCOME; confirmed with C-30 item 3) |
 | Q-129 | `bundle-licence-advice` | The IP row with Catalog stewardship & change control is widened with licence advice for the bundle, on the team's request; `bss.undecided.ip-asset-notice-route` narrows to assets other than a product's ontology bundle (ROUND-2-OUTCOME) |
 | Q-130 | `pt.undecided.budget-comparison-handover-not-agreed` | Retired; the budget comparison reaches Business Support's advisors only on the Team budget & P&L row, when the team asks for advice (ROUND-3-OUTCOME) |
+
+### Points to confirm after the apply
+
+The Board answered these on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md`, section "Points to confirm after the second apply"); the rows below are those that touch this team's files; the notes are `apply-2/board-points.md`.
+
+| Point | Subject | Decision |
+| --- | --- | --- |
+| D-03 | C-32 in the journeys | The hiring exception is shown in the outcome of `bss:journey/unresolved-issue-escalation` (and `tech:journey/unresolved-issue-escalation`). |
+| D-08 | Context-map wording | The Candidate screening support row reads "screened candidates; the team's request for screening and notice that its hiring has ended" (mirror of the Product Team's). |
+| D-12 | Service-level code (Q-111) | `bss.undecided.service-level-without-service-agreement` stays open, for `bss-service-management` to reword later. Nothing changed. |

@@ -341,3 +341,17 @@ The first carry-through of the second open register left questions (`ontologies/
 | Q-122, Q-139, Q-140 | Billing integration event; retirement completion; consolidated feedback | `billing-integration-released` is consumed under its emitter's id; Product portfolio management confirms a retirement is complete; the body of feedback reaches the roadmap only through stated needs (`feedback-consolidated` dropped). (consent, confirmed by The Board) |
 | Q-134 | What makes a new customer won | A new-customer opportunity is won at signature, when the customer contract is signed and recorded in the customer contract register; `pt.undecided.opportunity-won-not-defined` is replaced by `pt.not-found.customer-contract-not-in-register`. (consent, confirmed by The Board) |
 | Q-086, Q-087 | What comes back from the board; who sends a matter to the board | The team's step is only sending the matter to Governance after an escalation's outcome has returned it and the team has sought consensus again; the board's answer comes back through Governance and is recorded as the board's answer, apart from the team's own consensus (binding except on a hiring decision, C-32). (consent, confirmed by The Board) |
+
+### Points to confirm after the apply
+
+The Board answered these on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md`, section "Points to confirm after the second apply"); the rows below are those that touch this team's files; the notes are `apply-2/board-points.md`.
+
+| Point | Subject | Decision |
+| --- | --- | --- |
+| D-01 | Emergency referral, stage 4 | `pt:journey/emergency-referral` stage 4 uses `pt:capability/incident-intake-and-reporting` in place of `pt:capability/support-request-handling` (follows C-24). |
+| D-05 | New operation | `pt:operation/team-vendor-management/record-vendor-review` added (Q-053); it consumes `bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance`. |
+| D-06 | Capability link | `pt:capability/product-purchasing` `precedes` `mgmt:capability/above-limit-purchase-decision`, only above the outside-buying limit. |
+| D-07 | Above-limit purchase decision in a journey | Branch `above-limit-purchase` at stage 4 of `pt:journey/product-purchase-to-payment`, rejoining at stage 5; no role variant; the deciding Governance role stays a gap. |
+| D-08 | Context-map wording | "And Pricing & subscriptions" is dropped from the P&L row's mirror; the Membership & hiring row reads "screened candidates; the team's request for screening and notice that its hiring has ended". |
+| D-09 | Billing integration event (Q-122) | The specific event `tech:event/component-maintenance-and-release/billing-integration-released` stays. Nothing to change. |
+| D-13 | Above-limit price decision in a journey | Used by no journey; `pt-go-to-market` and `mgmt-strategy-governance` propose the stage, and The Board confirms it. Recorded only: the proposal is pending. |
