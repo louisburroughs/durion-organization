@@ -1234,3 +1234,7 @@ The team of the first-named owning agent; other agents named on the item are in 
 - Q-139: Business Support Legal 12 also says data under a legal hold or the retention schedule counts as complete and P (owners: pt-product-evolution; bss-legal)
 - Q-140: Does consolidated feedback (`pt (owners: pt-product-evolution)
 - Q-141: Which Customer Experience capability delivers the approved emergency message (owners: pt-customer-experience; mgmt-strategy-governance; mgmt-risk-compliance)
+
+## Board answers
+
+- Verb check (B item, Q-010): The Board chose A, rename, 10 December 2026; new ids: `mgmt:operation/capital-allocation/hand-over-funding-request-part` (was `give-funding-request-part`; permission `mgmt:permission/capital-allocation/hand-over-funding-request-part`; chosen by mgmt-finance-investor-relations) and `mgmt:operation/investment-case-management/record-funding-request-decision` (was `decide-funding-request`; permission `mgmt:permission/investment-case-management/record-funding-request-decision`; a single operation, not split, keeping the event `mgmt:event/investment-case-management/funding-request-decided`; proposed by mgmt-finance-investor-relations, matching mgmt-strategy-governance's own round-1 answer). The verb list in `validate_tools.py` is unchanged. The question texts above (Q-010) and in `stage3-management.md` (Q2 and the check note) keep the old names as the record of what was asked.
