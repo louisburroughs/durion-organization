@@ -2,7 +2,7 @@
 id: tech:domain-model/review/semantic-tooling
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Pydantic, SHACL, SPARQL and SWRL in the ontology build (Proposal)
@@ -12,13 +12,14 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 ## Decided since
 
 - 11 December 2026 (Technical domain map, Decisions from review): The Board accepted the recommendation on all five questions for the steward, (a) in each case, and reworded rule 25 as the reviewers suggested (see "Changes to the guidelines"). The guideline changes stay *Proposed* until the Standards subdomain approves them; the CI steps wait for a Governance decision. The other concerns in "Review by the ontology topic" are not decided.
+- 11 December 2026, the same day (Technical domain map, Decisions from review, item 5): The Board **amended** answer 5. SHACL still takes on new rules first, as warnings. Once that first step has been validated, a later step of the migration plan moves the existing Python graph checks to SHACL too. This changes our earlier recommendation that existing checks stay in Python; the sections changed are marked "Changed by The Board, 11 December 2026". The Board also asked for a migration plan for all the repository's current content; it is in "Migration plan" below.
 
 ## Answer
 
 Three of the four tools have a place; SWRL does not.
 
 - **Pydantic** checks single records (one graph file, one catalog front matter, one operations file). It belongs in phase 3 (step 10) and phase 8 (step 22) as shared typed models for the Python scripts. It is repository tooling, not a method we ask Product Teams to use.
-- **SHACL** checks rules that span the whole graph. It should start by adding the rules that **no script checks today** (rules 20 and 23: one subdomain, one accountable role, every capability in a journey), not by re-writing checks that already work.
+- **SHACL** checks rules that span the whole graph. It should start by adding the rules that **no script checks today** (rules 20 and 23: one subdomain, one accountable role, every capability in a journey), not by re-writing checks that already work. *Changed by The Board, 11 December 2026:* once the export and those first shapes are validated, the existing graph checks move to SHACL as well, after a period in which both give the same findings (see "Migration plan", wave 8).
 - **SPARQL** turns the graph-answerable competency questions (kinds *dependency*, *impact*, *placement*) into tests with expected answers, in phase 7 (step 20). The others (*exception*, *hand-over*) are answered from contract prose and stay agent-read.
 - **SWRL** is left out: it needs OWL and a reasoner, and nothing we need is missing without it.
 - **Neo4j** is for local exploration only, loaded straight from `graph.yaml`. No check depends on it.
@@ -74,11 +75,11 @@ All of this needs one prerequisite: a published **mapping from `graph.yaml` to R
 
 | Script | Change | Replaces or adds |
 | --- | --- | --- |
-| `validate_graphs.py` | Load files through Pydantic models | Replaces untyped dictionary access. Id, prefix, duplicate and dangling checks stay; journey shape and branch checks stay |
+| `validate_graphs.py` | Load files through Pydantic models | Replaces untyped dictionary access. Id, prefix, duplicate and dangling checks and the journey shape and branch checks stay at first; they move to SHACL in a later wave (changed by The Board, 11 December 2026; "Migration plan", waves 8 and 9) |
 | `validate_catalog.py` | Parse front matter through a model | Replaces the hand-written status and kind checks. Links, sources and error codes stay |
 | `validate_tools.py`, `generate_tools.py`, `tools_common.py` | One operations model, shared | Replaces repeated field handling. Approval-per-mode logic stays |
 | New `export_rdf.py` | Writes Turtle for all four graphs to a build folder | Adds |
-| New `validate_shapes.py` | Runs the shapes (pySHACL) | Adds rules 20 and 23 and the catalog-concept rules |
+| New `validate_shapes.py` | Runs the shapes (pySHACL) | Adds rules 20 and 23 and the catalog-concept rules; later takes over the ported checks |
 | New `run_competency_queries.py` | Runs `.rq` files, compares with expected answers | Adds |
 | Generators (maps, diagrams, agents, indexes), `journey.py` | None at first | May read the models later |
 
