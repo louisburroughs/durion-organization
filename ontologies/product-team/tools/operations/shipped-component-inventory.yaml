@@ -96,7 +96,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Both rows are drawn (context map lines 325 and 389; third open register pt3-047), but no cross-domain contract or event carries the answer yet. The Product engineer records the team's adoptions in the Technical Team's register (third open register, R-28); that recording is the register's operation, not this one."
+    open_note: "Both rows are drawn (context map lines 325 and 389; third open register pt3-047), but no cross-domain contract or event carries the answer yet. The Product engineer records the team's adoptions in the Technical Team's register (third open register, R-28), with tech:operation/recommendation-and-adoption-register/record-adoption; that recording is the register's operation, not this one. Both records travel on one widened row to Reusable frameworks & components (fourth open register, tech4-048 (a), pt4-061)."
 
   - id: "pt:operation/shipped-component-inventory/read-shipped-component-inventory"
     purpose: "Read the whole inventory of components and versions the product ships."

@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
   - bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-052, confirmed by The Board on 10 December 2026)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-41, C-01, P-03)
+  - ontologies/management/domain-models/reviews/open-register-4/CHOICES.md (P-41 option A, full text)
 ---
 
 # Customer terms negotiation: capability contract
@@ -89,6 +91,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 - Product Team domain map, Decisions from review ("Who decides customer credit and what happens on non-payment?"): guarantee 5 and the declined error. Not yet a catalog rule.
 - Product Team domain map and context map ("plans & prices"): precondition 1 and guarantee 1. Not yet a catalog rule.
 - Guarantee 2 rests on the graph's mode (candidate).
+- The Board's answers P-41, C-01 and P-03 (fourth open register, draft): guarantees 8 (last sentence), 9 and 10. Not yet catalog rules.
 
 ## Related capabilities
 

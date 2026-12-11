@@ -92,7 +92,7 @@ Edges within `bss:journey/open-source-licence-clearance` only.
 - Specification: [`../specifications/shipped-component-inventory.feature`](../specifications/shipped-component-inventory.feature)
 - Rules: [`team-records-the-components-its-product-ships`](../policies/team-records-the-components-its-product-ships.md), [`one-register-of-recommendations-and-adoptions`](../../../technical/knowledge-catalog/policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Product Team, Management and Technical domain maps, Decisions from review, "Who records the third-party and open-source components the product ships?".
-- Cross-domain contracts it relies on: none. No context-map row links Product engineering with Intellectual property support, Security operations & incident response for the inventory, or Reusable frameworks & components for adoptions.
+- Cross-domain contracts it relies on: none written. No context-map row links Product engineering with Intellectual property support. The row to Reusable frameworks & components (`tech:capability/recommendation-and-adoption-register`) carries both records on one widened row, "Shipped-component records, read for adoption; component adoptions recorded in the recommendation and adoption register by the adopting team's Product engineer (R-28)", out to the Technical Team (fourth open register, pt4-061 and tech4-048 (a), 11 December 2026; the cartographer widens it). Adoption still counts from this inventory, and the register asks nothing of the team beyond it (tech4-048).
 
 ## Open questions
 

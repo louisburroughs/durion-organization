@@ -4814,8 +4814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Close the TMLU record of a member who leaves the Management Team or whose TMLU is replaced, starting its retention period. Its content passes to no other team.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command
@@ -4824,8 +4824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a legal hold covers a Management Team member's TMLU record, or that it has been lifted, so that the record is not disposed of while held.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command
@@ -4834,8 +4834,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of a closed TMLU record, and its marked copy, three years after it closed, once a person has approved and no legal hold applies.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/hand-over-member-tmlu-original
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command
@@ -4844,8 +4844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Hand a member's original TMLU to Governance once a termination case concerning the member has started, keeping a marked copy in the team's records. Never to the member concerned.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
