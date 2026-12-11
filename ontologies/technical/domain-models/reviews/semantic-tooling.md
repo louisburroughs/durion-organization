@@ -487,7 +487,7 @@ Exit criteria, all met:
 - **Every prop key is mapped:** no key falls back to the unlisted-key warning.
 - **Journey structure:** all 32 concrete stages with `of` and all 10 deviations link to the shape's stage nodes; every `uses` edge with a stage links to its stage node.
 
-**Not done: the export is not in CI.** Governance's rule is that a new check of this kind first joins CI as a report that does not fail it. Adding it would also add rdflib to CI (about 18 seconds a run). That waits for The Board's go-ahead.
+**In CI as a report.** At The Board's go-ahead (11 December 2026), the export runs in CI as a report that does not fail it, as Governance decided for a new check of this kind; CI installs rdflib 7.6.0 for it (about 18 seconds a run). A failure shows on the step but does not block a pull request.
 
 Wave 6 (new SHACL shapes, as warnings) can start: it needs wave 5.
 
