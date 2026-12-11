@@ -80,6 +80,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-hiring` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Responsibility coverage review | precedes | Membership needs assessment (`mgmt:capability/membership-needs-assessment`) | Guarantee 3: a gap reallocation has not closed is passed to Membership & hiring, where the need is worked out (graph relation "destination of gaps that need a new member"; the coverage cycle has the review at stage 1 and the referral at stage 5). Mere order, not `requires`: no source says the need can be worked out only from this review, and both sit in stage 1 of the hiring journey |
+| Responsibility coverage review | requires | Member TMLU record keeping (`mgmt:capability/member-tmlu-record-keeping`) | The commitment facts always come from the record (mgmt3-061 B); confirmed as `requires` (fourth open register mgmt4-050 (a)). Outside this journey's edges, kept here because the graph holds it |
 
 Responsibility allocation (precondition 1; and, since the steward survey decision Team Management 6, the step every confirmed gap goes to first) is not a capability of this journey. Whether it is added to stage 1 is for the graph; if it is, the edges would be this capability `precedes` Responsibility allocation, which `precedes` Membership needs assessment.
 

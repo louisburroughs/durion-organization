@@ -53,7 +53,8 @@ operations:
       - "tech.undecided.capacity-usage-metrics-tooling-split"
       - "tech.declined.capacity-practice-sets-no-budget"
       - "pt.undecided.capacity-plan-periods-undefined"
-      - "pt.undecided.capacity-cost-tracking-source-undefined"
+    # pt.undecided.capacity-cost-tracking-source-undefined no longer cited: retired by pt3-047 (DevOps reads the
+    # providers' figures; reconciliation is Team budget & P&L's job); fourth open register, W row pt4-021.
     permission: "tech:permission/capacity-planning-practice/propose-capacity-planning-practice"
     callers:
       roles:

@@ -42,3 +42,9 @@ Feature: Backup and recovery requirements approval
     When the corporation's own continuity plan is prepared or revised
     Then the plan is kept in Enterprise risk
     And approving the product requirements has not set or changed the plan
+
+  Scenario: Approved requirements reach Enterprise risk for the corporate continuity plan
+    Given backup and recovery requirements have been approved and published
+    When Enterprise risk checks the corporate continuity plan against them
+    Then the approved requirements reach Enterprise risk from Standards on their own row
+    And they are not carried on the row for the risk of an accepted exception or an open shortfall

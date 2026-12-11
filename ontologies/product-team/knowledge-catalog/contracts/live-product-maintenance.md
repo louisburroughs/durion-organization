@@ -59,7 +59,7 @@ Promises the Product Team that no fix, patch or upgrade changes the live product
 4. (Moved to Backup and restore operation, as guarantee 3.)
 5. (Moved to Backup and restore operation, as guarantee 3.)
 6. It sets no retention period and places or lifts no legal hold (bss policy, point 1; capability entry, Exceptions; no scenario).
-7. A model change notice that reaches Product engineering is passed on to Purchasing & outside services and to SRE inside the team (scenario "A model change notice is passed on to Purchasing & outside services and SRE"; Finance other 18).
+7. A model change notice that reaches Product engineering is passed on to Purchasing & outside services and to SRE inside the team (scenario "A model change notice is passed on to Purchasing & outside services and SRE"; Finance other 18). It is received by task (R-08, The Board, 11 December 2026): a model change or end of support that affects the product's model integration is received by the Product engineer (`pt:role/product-engineer`); a provider exit that touches the team's vendor account is for the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with the Site reliability engineer (`pt:role/site-reliability-engineer`) contributing. The sender stays `tech:role/model-provider-watcher`.
 
 It promises nothing about the order of fixes against planned work (open question 6).
 

@@ -70,11 +70,14 @@ operations:
     purpose: "Draft the list of risks to the team's delivery and budget, for the Business Support work coordinator to approve."
     kind: command
     when_to_use: >-
-      Use it when a risk review falls due, a new risk to the team's delivery or budget appears, or a
-      reporting period for enterprise risk has opened. The draft reports nothing: nothing reaches the
-      Management Team until it is approved.
+      Use it when a quarter has ended and the team's quarterly report is due. A new risk found between
+      quarters is added to the next quarterly report under "changes since the last report" (fourth open
+      register, bss4-060). The draft reports nothing: nothing reaches the Management Team until it is
+      approved.
     when_not_to_use: >-
-      Do not use it to report a security risk, or to name a member. It assesses nothing for the
+      Do not use it to report a security risk, or to name a member. Do not use it for a second report
+      between quarters: a risk that cannot wait goes to Enterprise risk as a referral of a possible
+      emergency (escalation-to-management-team/hand-over-emergency-referral). It assesses nothing for the
       enterprise, puts nothing into the enterprise risk taxonomy and changes neither plan nor budget.
     inputs:
       - fact: "The team's planned work and its progress, in which a risk to delivery may show"
@@ -97,7 +100,7 @@ operations:
         personal_data: false
         required: open
         note: "Open: whether it must exist before reporting (contract open question 4)."
-      - fact: "That a quarter has ended and the team's report is due within 15 working days, or a new risk has appeared"
+      - fact: "That a quarter has ended and the team's report is due within 15 working days"
         from: "bss:subdomain/project-management"
         personal_data: false
         required: always

@@ -117,7 +117,7 @@ operations:
         from: "bss:subdomain/recruiting-partner-sourcing"
         personal_data: false
         required: always
-        note: "The hand-back from recruiting-partner-search.yaml (bss3-025). No hand-back event exists until the cross-domain contract is written; bss-people-enablement's Proposal for its id is bss:event/recruiting-partner-search/partner-recommendation-approved. Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. Partners are firms; a sole trader is named by trading name only."
+        note: "The hand-back from recruiting-partner-search.yaml (bss3-025). No hand-back event exists until the cross-domain contract is written; bss-people-enablement's Proposal for its id is bss:event/recruiting-partner-search/partner-recommendation-approved. Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. The personal_data flag is unreviewed by Data Management & Security."
     outputs:
       - fact: "The list of fitting partners with their check results, for the team's consensus"
         to: "pt:subdomain/consensus-decisions-escalation"

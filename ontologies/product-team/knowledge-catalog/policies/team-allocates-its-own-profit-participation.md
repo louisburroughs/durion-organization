@@ -47,7 +47,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 ## Open questions
 
 1. Whether marketing, bonuses and R&D are the only uses, and whether the whole share must be allocated in the period it is calculated for (whether unallocated or unspent funds carry over is not decided).
-2. What the team allocates when the calculated profit participation is nil or a loss. Distributable profit, losses and reserves are open (domain map, open question 4).
+2. What the team allocates when the calculated profit participation is nil or a loss (domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of a product's positive period profit, taken before the team's share, set by The Board each year with the operating budget (first value at the first operating budget); funding for a product not yet profitable counts as a loss carried forward and is repaid from later profit before any participation is paid. What happens to a held share is still open.
 3. Whether this entry and `bonus-structure-within-corporate-rules` should be one entry: both rest on the same delegated-column sentence of the domain map.
 
 [^1]: `ontologies/product-team/domain-models/domain-map.md`, Finance, Profit participation allocation row: "Allocating the team's share of net subscription profits to marketing, bonuses or R&D"; "What the team decides, and what is reserved", delegated column: "Allocate its profit participation to marketing, bonuses and R&D".

@@ -28,6 +28,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-060)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-079)
 ---
 
@@ -145,5 +146,5 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 5. Which rules govern the customer's data on its way to migration. No law is stated; US federal and state law (states not listed) and Canadian federal and provincial law would bear on it and no source is in the RAG.
 6. Settled (Customer Experience 2; open register, pt-079): training follows acceptance in both journeys, and in `pt:journey/account-expansion` the stages are now setup (4), change of the subscription (5) and training (6), as Go-to-Market 15 fixes.
 7. What Product engineering hands back. Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back. Still open: what the hand-back carries.
-8. Who grants the customer's users access to the environment.
+8. Settled (open register 4, pt4-060): the customer's own user accounts at setup are created in Customer environment and data migration (DevOps), under Business Support's security policy; Identity & access management covers only Durion people's access; `pt.undecided.customer-access-on-environment-setup` retires.
 9. No context-map row from Customer onboarding & education to Customers.

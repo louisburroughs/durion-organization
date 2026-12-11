@@ -107,5 +107,5 @@ Product Team journeys (from the graph):
 5. **What "named R&D work" is**: a roadmap item, an innovation trial, or something else, and who names it. The journey names the Roadmap steward and the Innovation liaison at the commitment stage; no source says what they supply.
 6. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus.
 7. **What the R&D fund contributes to the "Check of funding and capacity"** in the roadmap round beyond its amount and the work it is committed to, and whether the Team finance steward's "budget fit" contribution is a check with a result. Not recorded.
-8. **A nil share or a loss** leaves no R&D portion; distributable profit, losses and reserves are open (Product Team domain map, open question 4).
+8. **A nil share or a loss** leaves no R&D portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. What happens to a held share is still open.
 9. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

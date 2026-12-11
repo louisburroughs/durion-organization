@@ -91,7 +91,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Specification: [`../specifications/capability-and-specification-writing.feature`](../specifications/capability-and-specification-writing.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
 - Decisions: none recorded.
-- Cross-domain contracts it relies on: none. [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) carries approved contracts and the MCP catalog, not specifications or stories.
+- Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-product-engineering-specifications-for-stories.md`](catalog-stewardship-change-control-to-product-engineering-specifications-for-stories.md) (draft, fourth open register, pt4-035) for the specifications and the stories back. [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) carries approved contracts and the MCP catalog, not specifications or stories.
 
 ## Open questions
 
