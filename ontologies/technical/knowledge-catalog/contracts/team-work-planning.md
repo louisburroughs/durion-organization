@@ -28,6 +28,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-031)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-25)
 ---
 
 # Team work planning: capability contract

@@ -3374,9 +3374,9 @@ access_capabilities:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
 - id: mgmt:access/own-deadlock-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking the Management Team's own deadlock to The Board
+  description: Handing a matter the Management Team still cannot agree on to The Board, with each member's position and whose matter it is, and recording The Board's answer.
+  described: true
   permissions:
   - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
   - mgmt:permission/own-deadlock-handling/record-board-answer
@@ -4770,9 +4770,9 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-decision-recording
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording the Management Team's own decisions
+  description: Recording a decision the Management Team reached, recording a correction to it, and proposing that a recorded decision be reopened.
+  described: true
   permissions:
   - mgmt:permission/team-decision-recording/record-received-decision
   - mgmt:permission/team-decision-recording/record-decision-correction

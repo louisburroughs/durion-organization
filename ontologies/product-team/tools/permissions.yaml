@@ -2694,7 +2694,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
+  description: Approve a drafted go-live so that the product may serve its first customers.
   described: false
 - id: pt:permission/go-live-readiness-check/decline-go-live
   capability: pt:capability/go-live-readiness-check
@@ -2704,7 +2704,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
+  description: Decline a drafted go-live so that the product does not serve its first customers.
   described: false
 - id: pt:permission/go-live-readiness-check/read-go-live-check
   capability: pt:capability/go-live-readiness-check
@@ -2714,7 +2714,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
+  description: Read the result of the go-live check and whether the go-live is approved.
   described: false
 - id: pt:permission/help-content-currency/check-content-currency
   capability: pt:capability/help-content-currency
