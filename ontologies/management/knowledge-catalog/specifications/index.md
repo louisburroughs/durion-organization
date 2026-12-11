@@ -137,7 +137,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outside auditor arrangement](outside-auditor-arrangement.feature) | 6 scenarios. | draft |
 | [Outside counsel instruction](outside-counsel-instruction.feature) | 7 scenarios. | draft |
 | [Failed payment follow-up](overdue-payment-follow-up.feature) | 4 scenarios. | draft |
-| [Own-deadlock handling](own-deadlock-handling.feature) | 17 scenarios. | draft |
+| [Own-deadlock handling](own-deadlock-handling.feature) | 18 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 8 scenarios. | draft |
 | [Payment dispute handling](payment-dispute-handling.feature) | 6 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 7 scenarios. | draft |

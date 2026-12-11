@@ -751,3 +751,11 @@ Decided by The Board on 11 December 2026:
 - **Waiting on an event:** P-25, the standing default review for new products is rechecked after the first venture's results.
 - **Parked:** E-03, the list of states and provinces where Durion has people and customers is parked again; research answers stay US and Canada federal only, and the state parts of about 20 other items stay held back.
 - **Research:** E-01 (the ten items that can start now, including pt5-083 and pt5-089), E-02 (the licence check first, including pt5-080) and E-05 (the owners state the question first, pt5-090) are answered but the research has not returned; E-04 keeps the failing websites (pt5-081, pt5-082, pt5-084, pt5-086) listed for a retry in the next research run.
+
+### Confirmations (CONFIRMATIONS-5.md)
+
+On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../../management/domain-models/reviews/open-register-5/LEFT-OPEN-5.md) Part 1. The answers are in [`CONFIRMATIONS-5.md`](../../management/domain-models/reviews/open-register-5/CONFIRMATIONS-5.md). The Board confirmed the bookkeeping rows as applied and asked one by one the rows that change an owner, stages or an outcome. Every point below is **confirmed as applied** except where it says otherwise (L-04, L-09, L-11, L-12, L-13, L-31, L-34 to L-37 and L-40 were asked one by one and confirmed as applied; L-31 with its placement confirmed).
+
+- **Points that concern this team:** L-01, L-06, L-07, L-12, L-14, L-18, L-20, L-24, L-25, L-32, L-33, L-37, L-38.
+- **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
+- **L-53, the "provisional" label (P-29).** No, the label stays until in force. The method (direct costs only) is decided. The "provisional" label stays until Accounting & financial reporting issues it as accounting policy. `bss.not-ready.cost-allocation-method-not-in-force` stays.

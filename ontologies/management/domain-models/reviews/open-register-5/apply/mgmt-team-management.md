@@ -115,3 +115,40 @@ Rows addressed to `mgmt-team-management` in `apply/`, checked against this domai
 - Business Support's recruiting-partner contract for bss5-055 (`bss-people-enablement`); then this domain names the events.
 - A source naming the member-count operation (R-01) and the `member-declined-move` consumer.
 - Step-1 points still open: guarantee 12 of `own-deadlock-handling` (retire or keep); P-07 figure set at the first operating budget.
+
+## L-29 (The Board, 11 December 2026)
+
+The Board's answer: "Hiring-decision implies a vacancy exists. The decision to create a vacancy is blocked by a "no decision". The decision to chose a candidate is also blocked by a "no-decision", but they are different decisions."
+
+So mgmt5-021 joined two decisions. Each is now stated separately: (1) without consensus on opening a vacancy, no vacancy is opened; (2) a hiring decision is the choice of a candidate for a vacancy that already exists, and without consensus on it no candidate is selected or handed over. The rest of mgmt5-021 is kept: the matter stays with the team, the team may withdraw the need, and there is no further step. "Direction" and "input" were not changed.
+
+**Changed (this domain's files):**
+- `knowledge-catalog/contracts/own-deadlock-handling.md`: guarantee 17; the `mgmt.undecided.no-consensus-after-direction` row of the error table (both columns); open question 6.
+- `knowledge-catalog/capabilities/own-deadlock-handling.md`: the mgmt5-021 exception; open question 5.
+- `knowledge-catalog/capabilities/member-selection.md`: open question 6 (the hiring decision is the choice of a candidate; opening the vacancy is a separate decision).
+- `tools/operations/own-deadlock-handling.yaml`: the two `open_note` texts that state mgmt5-021.
+
+**Also changed (at the coordinator's request):**
+- `knowledge-catalog/specifications/own-deadlock-handling.feature`: the mgmt5-021 scenario is split in two, "Opening a vacancy still without consensus after the board's direction stays with the team" (no vacancy is opened until the team agrees) and "A hiring decision still without consensus after the board's direction stays with the team" (given a vacancy is open; no candidate is selected or handed over until the team agrees). Both keep "no further step" and "the team may withdraw the need". The header comment cites L-29.
+- `knowledge-catalog/contracts/common-consensus-decision-making.md` open question 12 and `capabilities/common-consensus-decision-making.md` open question 13 (slot files): the mgmt5-021 sentence now states the two decisions separately and cites L-29.
+
+**errors.md, as reworded by the steward, compared with this wording** (`mgmt.undecided.no-consensus-after-direction`; not edited here):
+1. Meaning calls both decisions a hiring decision: "A hiring decision (opening a vacancy, or choosing a candidate: two separate decisions ...)". The Board's L-29 says a hiring decision implies a vacancy exists, so it is only the choice of a candidate. Suggested: "A decision to open a vacancy or a hiring decision (the choice of a candidate for a vacancy that already exists; two separate decisions, each blocked by its own lack of consensus) came back ...".
+2. Meaning says "no candidate is selected". This wording says "no candidate is selected or handed over".
+3. "What the caller does next" still joins the two decisions: "On a hiring decision: keeps working towards consensus, or withdraws the need; no vacancy is opened and nobody is handed over meanwhile." Suggested: "On opening a vacancy or on a hiring decision: keeps working towards consensus on that decision, or withdraws the need; meanwhile no vacancy is opened without consensus on opening it, and no candidate is selected or handed over without consensus on the choice."
+4. The decision column does not cite L-29.
+
+**L-29a (The Board, 11 December 2026): "Binds on opening a vacancy".** This answers the point below. When the Management Team cannot agree on opening a vacancy, the CEO's or the CTO's answer, or the board's where the matter reaches it, binds the team. On the hiring decision (the choice of a candidate) the answer stays direction only, and the team must still agree. So the mgmt5-021 rule (the matter stays with the team, it may withdraw the need, no further step) now applies only to the hiring decision. Carried through in:
+- `contracts/own-deadlock-handling.md`: guarantee 6 (the hiring decision is the choice of a candidate; on opening a vacancy the answer binds; this replaces the 5 December 2026 reading for opening a vacancy), guarantee 17, the error-table row for `mgmt.undecided.no-consensus-after-direction` (opening a vacancy does not raise it), and open question 6.
+- `capabilities/own-deadlock-handling.md`: the "subject decides" exception (an exception for opening a vacancy), "A hiring decision comes back as direction" (narrowed), a new exception "On opening a vacancy the answer binds", the mgmt5-021 exception (hiring decision only), and open question 5.
+- `specifications/own-deadlock-handling.feature`: the two direction scenarios now cover the hiring decision only; the opening-a-vacancy scenario became "On opening a vacancy the answer binds the team"; header comment updated.
+- `contracts/common-consensus-decision-making.md` and `capabilities/common-consensus-decision-making.md`: the Management Team's own-hire clauses and the mgmt5-021 sentence. Guarantee 8 for the other teams was not changed: L-29a speaks only of the Management Team.
+- `tools/operations/own-deadlock-handling.yaml`: both `open_note` texts.
+
+**errors.md not edited.** The permission check refused the edit (the user's instruction says not to edit errors.md, and an agent's authorisation does not override it). Wording for the steward, `mgmt.undecided.no-consensus-after-direction`:
+1. Meaning: replace "A hiring decision (opening a vacancy, or choosing a candidate: two separate decisions, each blocked by its own lack of consensus) came back" with "A hiring decision (the choice of a candidate for a vacancy that already exists) came back".
+2. Meaning: replace "on a hiring decision the answer is input and the team must still reach consensus. While the decision to open a vacancy lacks consensus, no vacancy is opened; while the decision to choose a candidate lacks consensus, no candidate is selected." with "on a hiring decision the answer is input and the team must still reach consensus, and no candidate is selected or handed over meanwhile. Opening a vacancy is a separate decision, blocked by its own lack of consensus: no vacancy is opened without the team's consensus, and when the team cannot agree the CEO's or the CTO's answer, or the board's, binds it, so it does not raise this code."
+3. What the caller does next: replace "no vacancy is opened and nobody is handed over meanwhile" with "no candidate is selected or handed over meanwhile".
+4. Decision column: append "; narrowed by L-29 and L-29a, The Board, 11 December 2026 (opening a vacancy and the hiring decision are separate decisions; on opening a vacancy the answer binds, on the hiring decision it is direction only)".
+
+**Point to confirm (answered by L-29a above; changes outcome: yes):** older text uses "hiring decision" in the wider sense of the 5 December 2026 decision ("to open a vacancy, or to select a new member"): own-deadlock guarantees 6 and 17 ("except on a hiring decision, where the board's answer is direction only"), the error table's "On any matter but a hiring decision the board's answer binds", the capability exception "A hiring decision comes back as direction", and scenario "On a hiring decision the board's answer is direction to the team". These were left as written, so the board's or an executive's answer on opening a vacancy is still read as direction only. Under L-29's narrower meaning that reading needs confirming: is the answer on opening a vacancy also direction only (the 5 December wording says yes), or does it bind?

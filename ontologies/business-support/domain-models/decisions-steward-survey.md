@@ -707,3 +707,11 @@ The Board decided on 11 December 2026:
 - **E-03:** The Board parked the list of states and provinces again. Research answers stay US and Canada federal only, and the state parts of the items that list `bss5-080`, `bss5-083`, `bss5-084`, `bss5-085` and `bss5-087` stay held back.
 - **E-02, E-04, E-05:** the licence check runs first in the next research run, the websites that did not load stay listed and are tried again, and the owner of each item with no stated law states the legal question (for `bss5-076`, `bss-team-management`). None of these research results is in yet.
 - The signs of a failing team (P-31) and the other decide-later answers belong to the other teams; they are in `FINAL-SET.md`.
+
+### Confirmations (CONFIRMATIONS-5.md)
+
+On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../../management/domain-models/reviews/open-register-5/LEFT-OPEN-5.md) Part 1. The answers are in [`CONFIRMATIONS-5.md`](../../management/domain-models/reviews/open-register-5/CONFIRMATIONS-5.md). The Board confirmed the bookkeeping rows as applied and asked one by one the rows that change an owner, stages or an outcome. Every point below is **confirmed as applied** except where it says otherwise (L-04, L-09, L-11, L-12, L-13, L-31, L-34 to L-37 and L-40 were asked one by one and confirmed as applied; L-31 with its placement confirmed).
+
+- **Points that concern this team:** L-01, L-04, L-05, L-11, L-16, L-18, L-24, L-27, L-32, L-36, L-41, L-51.
+- **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
+- **L-53, the "provisional" label (P-29).** No, the label stays until in force. The method (direct costs only) is decided. The "provisional" label stays until Accounting & financial reporting issues it as accounting policy. `bss.not-ready.cost-allocation-method-not-in-force` stays.

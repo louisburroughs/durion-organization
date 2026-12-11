@@ -630,3 +630,10 @@ Decided by The Board on 11 December 2026: **The Board** (capitalised) is the use
 - E-02: the licence check on the research notes (tech5-075, 078, 079, 080) runs first in the next research run; the notes that pass are then added.
 - E-05: tech5-076 has no stated legal question yet; `tech-architecture-standards` with `tech-ai-agent-engineering` states it, then the research librarian researches it.
 - P-17 (the length of the TMLU keeping period, research item bss5-091) and P-31 (which signs show a failing team) are still for The Board and are not Technical items.
+
+### Confirmations (CONFIRMATIONS-5.md)
+
+On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../../management/domain-models/reviews/open-register-5/LEFT-OPEN-5.md) Part 1. The answers are in [`CONFIRMATIONS-5.md`](../../management/domain-models/reviews/open-register-5/CONFIRMATIONS-5.md). The Board confirmed the bookkeeping rows as applied and asked one by one the rows that change an owner, stages or an outcome. Every point below is **confirmed as applied** except where it says otherwise (L-04, L-09, L-11, L-12, L-13, L-31, L-34 to L-37 and L-40 were asked one by one and confirmed as applied; L-31 with its placement confirmed).
+
+- **Points that concern this team:** L-01, L-08, L-13, L-21, L-24, L-41, L-47, L-48, L-49.
+- **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
