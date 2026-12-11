@@ -19,6 +19,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-051)
 ---
 
 # Outbound disclosure compliance check: capability contract

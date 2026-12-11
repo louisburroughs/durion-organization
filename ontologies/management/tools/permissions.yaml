@@ -3299,7 +3299,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
+  description: Release a transaction the fraud controls held, once a person has cleared the alert. Never done by an AI agent.
+  described: true
   described: false
 - id: mgmt:permission/financial-fraud-investigation/record-investigation
   capability: mgmt:capability/financial-fraud-investigation
@@ -3399,7 +3400,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Draft an instruction to outside financing counsel for a raise, a shareholder matter, a credit facility or planned capital. Sends nothing.
+  described: true
   described: false
 - id: mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
   capability: mgmt:capability/financing-counsel-instruction
@@ -3409,7 +3411,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Send an instruction to outside financing counsel, by the role that instructs for that kind of matter. Signs no financing document.
+  described: true
   described: false
 - id: mgmt:permission/financing-counsel-instruction/hand-over-financing-dispute
   capability: mgmt:capability/financing-counsel-instruction
@@ -3419,7 +3422,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Hand a financing that has become a dispute to Disputes & claims. Pursues no claim itself.
+  described: true
   described: false
 - id: mgmt:permission/fixed-asset-accounting/record-asset-acquisition
   capability: mgmt:capability/fixed-asset-accounting
@@ -8369,8 +8373,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the Management Team's agreed risk report for the quarter to Enterprise risk; a second report for the same quarter is declined and the first stands.
+  described: true
 - id: mgmt:permission/team-risk-reporting/read-team-risk-report
   capability: mgmt:capability/team-risk-reporting
   kind: query
@@ -8379,8 +8383,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the Management Team's agreed risk report for a quarter. Never returns a draft, and gives nothing about one person.
+  described: true
 - id: mgmt:permission/team-spend-reporting/issue-spend-report
   capability: mgmt:capability/team-spend-reporting
   kind: command

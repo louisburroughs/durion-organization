@@ -21,6 +21,8 @@ sources:
   - pt:catalog/contract/customer-discovery-research
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-024)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
 ---
 
 # Customer feedback & discovery to Product roadmap & improvement, feedback and needs: cross-domain contract

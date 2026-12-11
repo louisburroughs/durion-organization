@@ -41,6 +41,7 @@ Promises Customer need synthesis and the roles that pass feedback on that questi
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The body of feedback | Each customer problem raised, held once, with the sources it came from | Customer feedback & discovery (held there; Customer need synthesis, same subdomain); Customer insight steward | Open (open question 3) |
+| Feedback evidence on a delivered improvement | What the body of feedback holds about one improvement under review, aggregated and anonymised (*Proposed* name; open register 3, pt3-024; open register 4, pt4-024) | Product roadmap & improvement, for Improvement outcome review only, on [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) | no, unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use |
 
 Not an output: the body of feedback for the roadmap. Consolidated feedback reaches Product roadmap & improvement only through stated needs, from Customer need synthesis, on the row "feedback & needs" ([`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)); the body of feedback stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026).
 
