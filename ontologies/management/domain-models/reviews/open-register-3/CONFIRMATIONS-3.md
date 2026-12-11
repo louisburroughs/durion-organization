@@ -35,3 +35,7 @@ The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) P
 | K-22 | P-80 against tech-064 | (a) A finding renewed before it lapses counts as current, so the 12-month wait can pass (recommended). |
 | K-23 | P-20 against Finance 10 | (b) Keep Finance 10: a credit or refund is booked as a cost; P-20 and P-49 change to match (The Board's own choice). |
 | K-24 | P-27 against P-40 | (a) P-40 governs the meeting, P-27 the record; both apply in every team (recommended). |
+| K-25 | Stage and branch changes | (a) Confirmed as applied: pt3-020, tech3-021, tech3-025, branch names `single-subdomain-vendor` and `wider-vendor`; tech3-027 stays out (recommended). |
+| K-26 | A9, a Technical member moving into the Management Team | (a) Allowed, through the Management Team's own hiring like any other candidate (recommended). |
+| K-27 | mgmt3-035 (A2) | (a) Option B: MCP tool catalog generation `requires` standards publication and versioning (recommended). |
+| K-28 | The cartographer's choices | (a) Confirmed: the two Board rows on the Management side are two-way, and "notice that a matter has stalled" stays (recommended). |
