@@ -18,8 +18,9 @@
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # Not covered, because undecided: how long a stall lasts before the team is told; a team that resolves
-# the matter itself after escalating; a hiring decision the team still cannot agree after the Management
-# Team's direction; which Management capability records a referral to The Board.
+# the matter itself after escalating; which Management capability holds the operation that records a
+# referral to The Board (its role is the Management Team's Consensus facilitator, K-07). A hiring decision
+# still without consensus after the Management Team's input is settled by K-04: no vacancy, nobody handed over.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
 Feature: Escalated deadlock resolution
@@ -102,9 +103,10 @@ Feature: Escalated deadlock resolution
     Then that executive steps aside
     And the other executive takes that executive's place where the route names one
 
-  # open-register-3/REVISIT.md (E-0, E-2, E-3)
+  # open-register-3/REVISIT.md (E-0, E-2, E-3); CONFIRMATIONS-3.md (K-03)
   Scenario: The Management Team's decision binds the team
-    Given a team has escalated a decision that is not a hiring decision
+    Given a team has escalated a decision that belongs to the team and is not a hiring decision
+    And the team and Business Support's facilitation have both failed to reach consensus
     When the Management Team reaches consensus on the resolution
     Then the decision is returned to the team
     And the decision binds the team
@@ -145,10 +147,10 @@ Feature: Escalated deadlock resolution
     And the team must still reach consensus itself
     And no vacancy is opened and nobody is handed over on The Board's answer alone
 
-  Scenario: The outcome of an escalated hiring decision is direction to the team
+  Scenario: The outcome of an escalated hiring decision is input to the team
     Given a team has escalated a hiring decision after consensus facilitation
     When the escalated decision is resolved in Governance
-    Then the outcome is returned to the team as direction
+    Then the outcome is returned to the team as the Management Team's input
     And the team must reach consensus itself before anything proceeds
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
