@@ -146,8 +146,9 @@ How the Technical Team runs itself. The same TMLU framework applies to every tea
 
 Open (9 December 2026, from the leftover decisions L1 and L2, `ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md`; not decided):
 
-- Is there a limit or waiting period before a further ask to place a person the Technical Team has declined? It is the Technical Team's policy content and is not set.
-- How long are decline records kept? It stays open (Records management & retention).
+- Answered on 10 December 2026 (P-73, third open register; carried here on 11 December 2026, tech4-032): there is no waiting period before a further ask to place a person the Technical Team has declined; the ask must state what changed. For a person declined at placement, a readiness finding cannot exist, so the change is a new assessment of the person made outside the Technical Team, or any other change measured against what the decline record says would have to change (tech4-068, fourth open register). The wording is a draft.
+- Answered on 10 December 2026 (P-74, third open register) and 11 December 2026 (P-29, fourth open register): a decline record is kept 2 years from the decline, or until 1 year after employment ends if that is later; a legal hold overrides disposal, and the record is then kept, unchanged, until the hold is lifted and disposed of at the later of the hold's end and that date. The evidence for the figure is still needed.
+- Parked (11 December 2026, C51, with tech4-069 and tech4-070): the Management side of the hand-over of a Technical member who moves to another team (the row of the Management context map and its contract) is not yet written.
 
 Open (10 December 2026, third open register, `ontologies/management/domain-models/reviews/open-register-3/apply-3/`; not decided):
 

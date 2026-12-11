@@ -214,5 +214,5 @@ open_questions:
   - "The cross-domain contract for the row does not yet list the raising of a fault or the warning (contract open question 5)."
   - "Notices of a new version are carried by issue-fault-warning (Product Ontology 16; contract guarantee 6); changes that are neither a fault, a withdrawal nor a new version are carried by no operation (contract open question 3)."
   - "The Product Team side does not yet mirror the event; Shared asset dependency tracking is the likely receiver."
-  - "The proposed-version notice (tech4-063, fourth open register): pt-product-ontology adds the matching consumes entry on shared-model-registration; until then validate_tools.py warns that no tool design consumes it."
+  - "The proposed-version notice (tech4-063, fourth open register): the matching consumes entry now exists on pt:operation/shared-model-registration/propose-model-adoption."
   - "Other journeys use this capability (the home journey and the governance hand-over); those uses are outside this design."

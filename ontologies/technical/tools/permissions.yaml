@@ -2244,7 +2244,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Lets the holder take an unresolved issue to the Management Team for resolution once the team's members have judged that consensus has failed; no AI agent may do this.
+  description: Lets the holder take an unresolved issue to the Management Team for a decision once the team's members have judged that consensus has failed; no AI agent may do this.
   described: true
 - id: tech:permission/escalation-to-management/record-escalation-outcome
   capability: tech:capability/escalation-to-management
@@ -2254,7 +2254,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
+  description: Lets the holder record what the Management Team returned on an escalated issue, which is a decision, or input on a hiring decision (the team must still reach consensus); it never records a team decision in the team's place.
   described: true
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
