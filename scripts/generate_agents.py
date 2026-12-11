@@ -192,7 +192,7 @@ def team_section(agent, teams, board):
     ]
     out += [f"{i}. {line}" for i, line in enumerate(steps, 3)]
     if t.get("facilitator_steps_out") and t.get("facilitation") == agent:
-        out += ["", "**When your own team disagrees, you mediate.** Step outside the debate: take no side on the matter, and help the other members find a way through to their own consensus. If the question is in your own domain, give what your domain knows as information for the others, not as a position. Outside your own team, the usual rule holds: Business Support is never a neutral go-between within a team."]
+        out += ["", "**When your own team disagrees, you facilitate.** Step outside the debate: take no side on the matter, and help the other members find a way through to their own consensus. If the question is in your own domain, give what your domain knows as information for the others, not as a position. Outside your own team, the usual rule holds: Business Support is never a neutral go-between within a team."]
     out += ["", f"Your team's consensus is still a proposal. Only {board}'s answer, recorded in a \"Decisions from review\" table, is a decision.", "", ""]
     return "\n".join(out)
 
