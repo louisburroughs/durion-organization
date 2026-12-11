@@ -199,3 +199,75 @@ sources:
     licence: "Government of Canada; reuse terms not checked; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
+  - id: bss:rag/research-note-de-identification-standards
+    title: "Research note: de-identification standards (US federal, California, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/de-identification-standards.md
+    area: data-management-security
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows bss4-080, bss4-087, tech4-090. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-vendor-contracts-sanctions-screening-and-processor-terms
+    title: "Research note: vendor contracts, sanctions screening and processor terms"
+    kind: research-note
+    path: sources/research-notes/vendor-contracts-sanctions-screening-and-processor-terms.md
+    area: procurement-advisory
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row bss4-083. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-ending-a-leavers-access-nist-ps-4
+    title: "Research note: ending a leaver's access (NIST PS-4)"
+    kind: research-note
+    path: sources/research-notes/ending-a-leavers-access-nist-ps-4.md
+    area: data-management-security
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row bss4-082. From search summaries; PS-4 text not read. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-securities-offerings-and-state-notice-filings
+    title: "Research note: securities offerings and state notice filings (US federal)"
+    kind: research-note
+    path: sources/research-notes/securities-offerings-and-state-notice-filings.md
+    area: financial-advisory
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row bss4-088. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-using-customer-data-in-analysis
+    title: "Research note: using customer data in analysis (California, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/using-customer-data-in-analysis.md
+    area: marketing-analytics-enablement
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows bss4-084, bss4-089. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-who-notifies-individuals-controller-and-processor
+    title: "Research note: who notifies individuals, controller and processor (California, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/who-notifies-individuals-controller-and-processor.md
+    area: legal
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row bss4-091. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-marketing-and-consent
+    title: "Research note: marketing and consent (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/marketing-and-consent.md
+    area: marketing-analytics-enablement
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row bss4-093. CASL part from search summaries. Paraphrase; verify wording before relying on it. Not policy."
+  - id: bss:rag/research-note-hiring-and-eligibility-record-keeping
+    title: "Research note: hiring, eligibility and background-check record keeping"
+    kind: research-note
+    path: sources/research-notes/hiring-and-eligibility-record-keeping.md
+    area: people-enablement
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows bss4-086, bss4-094. Paraphrase; verify wording before relying on it. Not policy."

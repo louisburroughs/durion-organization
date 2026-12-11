@@ -9,4 +9,32 @@
 #   owner     person or role responsible for keeping it current
 #   licence   how we may store and use it
 #   reviewed  date last checked, YYYY-MM-DD
-sources: []
+sources:
+  - id: pt:rag/research-note-digital-accessibility-and-research-participants
+    title: "Research note: digital accessibility and research participants (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/digital-accessibility-and-research-participants.md
+    area: customer-experience
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row pt4-091. Paraphrase; verify wording before relying on it. Not policy."
+  - id: pt:rag/research-note-retention-and-disposal-of-product-and-customer-records
+    title: "Research note: retention and disposal of product and customer records"
+    kind: research-note
+    path: sources/research-notes/retention-and-disposal-of-product-and-customer-records.md
+    area: product-development
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row pt4-092. Paraphrase; verify wording before relying on it. Not policy."
+  - id: pt:rag/research-note-research-participants-consent-and-payments
+    title: "Research note: research participants, consent and payments"
+    kind: research-note
+    path: sources/research-notes/research-participants-consent-and-payments.md
+    area: go-to-market
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows pt4-093, pt4-094. The $2,000 1099 figure was not confirmed. Paraphrase; verify wording before relying on it. Not policy."
+

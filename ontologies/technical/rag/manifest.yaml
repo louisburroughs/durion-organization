@@ -9,4 +9,41 @@
 #   owner     person or role responsible for keeping it current
 #   licence   how we may store and use it
 #   reviewed  date last checked, YYYY-MM-DD
-sources: []
+sources:
+  - id: tech:rag/research-note-public-data-about-people-california-and-canada
+    title: "Research note: public data about people (California, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/public-data-about-people-california-and-canada.md
+    area: ai-agent-engineering
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row tech4-093. Paraphrase; verify wording before relying on it. Not policy."
+  - id: tech:rag/research-note-least-privilege-for-ai-agent-tools
+    title: "Research note: least privilege for AI-agent tools (OWASP, NIST AC-6)"
+    kind: research-note
+    path: sources/research-notes/least-privilege-for-ai-agent-tools.md
+    area: ai-agent-engineering
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row tech4-094. OWASP page names no licence; linked and summarised only. Paraphrase; verify wording before relying on it. Not policy."
+  - id: tech:rag/research-note-sharing-employee-and-graduate-information
+    title: "Research note: sharing employee and graduate information (California, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/sharing-employee-and-graduate-information.md
+    area: talent-development
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row tech4-092. Paraphrase; verify wording before relying on it. Not policy."
+  - id: tech:rag/research-note-sandbox-records-retention
+    title: "Research note: sandbox records retention"
+    kind: research-note
+    path: sources/research-notes/sandbox-records-retention.md
+    area: delivery-practices-tooling
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; row tech4-091. Paraphrase; verify wording before relying on it. Not policy."
+

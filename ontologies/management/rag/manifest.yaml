@@ -1164,3 +1164,39 @@ sources:
     licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-11
     notes: "Cited in research note mgmt:rag/research-note-record-retention-legal-hold-sanctions."
+  - id: mgmt:rag/research-note-unclaimed-property-which-state-may-claim
+    title: "Research note: unclaimed property, which state may claim (US federal, Delaware)"
+    kind: research-note
+    path: sources/research-notes/unclaimed-property-which-state-may-claim.md
+    area: finance
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass, fifth open register (11 December 2026); row mgmt4-076. Paraphrase; verify wording before relying on it. Not policy."
+  - id: mgmt:rag/research-note-recovering-wages-and-bonuses-already-paid
+    title: "Research note: recovering wages and bonuses already paid (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/recovering-wages-and-bonuses-already-paid.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows mgmt4-077, mgmt4-078. Paraphrase; verify wording before relying on it. Not policy."
+  - id: mgmt:rag/research-note-sanctions-reporting-dealing-and-compliance-programmes
+    title: "Research note: sanctions reporting, dealing with blocked parties, compliance programmes (US federal)"
+    kind: research-note
+    path: sources/research-notes/sanctions-reporting-dealing-and-compliance-programmes.md
+    area: risk-and-compliance
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows mgmt4-078, mgmt4-079. The OFAC framework part is from a search summary. Paraphrase; verify wording before relying on it. Not policy."
+  - id: mgmt:rag/research-note-valid-ip-assignments-us-federal
+    title: "Research note: valid IP assignments (US federal)"
+    kind: research-note
+    path: sources/research-notes/valid-ip-assignments-us-federal.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence pass; rows mgmt4-078, pt4-096. Owner of Positivity IP stays undecided (E-06). Paraphrase; verify wording before relying on it. Not policy."
