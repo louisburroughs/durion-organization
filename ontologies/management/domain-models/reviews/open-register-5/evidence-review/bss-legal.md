@@ -77,3 +77,41 @@ If the answer matters, put the first point to Management's Risk and Compliance o
 
 - The two P-11 notes and the IP note still mark the findings [C] that I read again today. The notes belong to the knowledge steward, so I did not edit them.
 - Validator: `python3 scripts/validate_catalog.py`, 0 errors.
+
+## Unknown payer check (11 December 2026)
+
+**Answer.** Finding 1 of `mgmt:rag/research-note-unclaimed-property-which-state-may-claim` is correct as worded, including the head-office point. Two things it leaves out matter to the Proposal. First, Delaware's claim is not final: a state that later proves the payer's address takes priority. Second, no source I may read says whether a billing provider's records count as Durion's. I don't object to the Proposal if one sentence is added (point 3).
+
+### 1. Finding 1 against the cases (US federal case law)
+
+I read both opinions on `www.law.cornell.edu` on 11 December 2026, through a fetch summary that quoted the text.
+
+- **First claim: the address state.** *Texas v. New Jersey*, 379 U.S. 674 (1965), https://www.law.cornell.edu/supremecourt/text/379/674. Only the state of "the last known address of the creditor, as shown by the debtor's books and records" may take the money. "Creditor" means the person owed the money (the payer, here). "Debtor" means the business that owes it (Durion, here). Footnote 11 says the address in the debtor's records is the one that counts, not where the creditor legally lives. *Delaware v. New York*, 507 U.S. 490 (1993), https://www.law.cornell.edu/supremecourt/text/507/490, restates the rule in the same words. **Matches finding 1.**
+- **Fallback: the state of incorporation.** Both cases say that when the records show no address, or the address state has no law letting it take the property, the debtor's state of incorporation may take it. *Delaware v. New York* says "the secondary rule awards the right to escheat to the State in which the debtor is incorporated." ("Escheat" means a state taking property that has no owner who can be found.) **Matches finding 1.** For Durion, incorporated in Delaware from 1 January 2027, that state is Delaware.
+- **The head-office state.** The Special Master proposed giving the money to the state where "the principal executive offices of the securities issuer are located." (The Special Master is the official the Court appoints to hear the evidence.) The Court rejected this: "Precedent, efficiency, and equity all dictate the rejection of the Master's 'principal executive offices' proposal." It also held that the issuer was not the debtor at all, because the intermediaries holding the money in their own names were. **Finding 1 is correct.** Its short wording ("the issuer's head-office state") is accurate.
+- **One gap in the wording.** Finding 1 calls Durion the "holder". The cases say "debtor". The meaning is the same here. Delaware's own code says "holder" (12 Del. C. § 1130(11)).
+
+### 2. Evidence on the two open readings
+
+**(a) Can a state that later proves the payer's address still claim the money? Yes, under US federal case law.**
+
+- *Texas v. New Jersey*, Part 7: the state of incorporation may "cut off the claims of private persons only." It keeps the money "only until some other State comes forward with proof" of a better right. It also keeps it subject to the address state's right to recover it once that state's law provides for escheat.
+- *Delaware v. New York*: if New York proves the creditors' addresses, "New York's right to escheat under the primary rule will supersede Delaware's right under the secondary rule." Proof must come from the debtor's records. The Court refused to let New York estimate the addresses from samples.
+- **Delaware law (12 Del. C., Ch. 11, Subch. II)**, https://delcode.delaware.gov/title12/c011/sc02/index.html. Section 1153(c) covers a holder that pays Delaware in good faith and then faces another state's claim. Delaware's State Escheator must then defend the holder and indemnify it, up to the value of the property. No section says Delaware gives the money up to that state. The fetch summary read about 100,000 of the page's 139,000 characters, so the rest of the page was not checked.
+- **Not found:** any time limit on a later state's claim.
+
+**(b) Do a billing provider's records count as the holder's records? Not found.**
+
+No source I may read answers this directly. Three pointers, none of them an answer:
+
+- The cases speak only of "the debtor's books and records" (*Texas v. New Jersey*; *Delaware v. New York*).
+- Delaware defines the last-known address as an indication "on the holder's books and records" (§ 1139(a)). A holder may keep its records "through an agent" (§ 1145(c)). An examination may cover "the records in the possession of an agent" (§ 1171(1)). These sections are about keeping records and examining them. None says that an agent's records decide the address.
+- *Delaware v. New York* held that an intermediary holding money in its own name is the debtor. If the billing provider ever held unmatched money in its own name rather than passing it to Durion, the provider, not Durion, could be the debtor. This is my reading, not a finding. It does not touch the Proposal, which deals with money already in Durion's suspense account.
+
+**Reading for the Proposal.** The Proposal treats the money as having no address only when neither Durion's records nor the provider's show one. That is the cautious choice, and it does not depend on how question (b) is answered. If the provider's records do count, using them is required. If they don't, using them only sends more money into the stop than needed. No money goes to Delaware by mistake either way. Before a rule relies on this, it still needs confirmation from counsel or from `mgmt-risk-compliance`.
+
+**Not checked.** State law other than Delaware's (E-03). Canada: these cases bind only US states. Whether Delaware treats a payment made in good faith as discharging the holder against another state, beyond § 1153(c).
+
+### 3. Consent
+
+Needed rewording, otherwise no objection. Wherever the Proposal says the money is "held for Delaware" (the operation's `when_not_to_use` and `open_note`, contract guarantee 5, the capability entry, the scenario's `Then` step and the error meaning), add: "Delaware's claim yields to any state that later proves the payer's last known address from Durion's or the billing service provider's records (*Texas v. New Jersey*; *Delaware v. New York*)." Also remove "whether a state that later proves the address may still claim" from the open questions, since the cases answer it. Question (b) stays open.
