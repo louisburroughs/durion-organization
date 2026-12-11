@@ -147,6 +147,9 @@ These rows were not applied because no source names an operation, event, capabil
 - **D-29. Yearly reserve setting.** Whether "sets it each year" is the board of directors' step (P-03, P-37), and whether "figure for The Board to set" should read the board of directors (`pt-finance.md`, `steward-business-support.md`).
 - **D-30. Other policy points.** Which masking method version the Privacy officer approves (P-14, so `hand-over-product-material` cannot complete); P-22 sets no minimum time between vendor selection and the fixed date, if one is wanted; the P-39 reopen window is unsourced (`pt-product-development.md`, `tech-delivery-practices-tooling.md`, `pt-customer-experience.md`).
 
+- **D-41. Talent feedback kept less than a year if used in a decision** (`evidence-review/bss-data-management-security.md`, `tech-talent-development.md`; P-72). If raw talent feedback were ever used in a decision about a person, a US federal rule (29 CFR 1602.14) would require keeping it at least one year, longer than "deleted within 12 months". Today the feedback judges no member. For The Board in the next register (The Board, 11 December 2026).
+- **D-42. Letting backups expire, against Canadian guidance on destroying them** (`evidence-review/bss-data-management-security.md`; P-53). An earlier note says the Canadian regulator's guidance lists destroying copies and backups as a disposal method, while P-53 lets backups expire normally. The guidance itself was not read. For The Board in the next register (The Board, 11 December 2026).
+
 ### Role
 
 - **D-31. Who masks** (bss5-073) and which role approves the masking method (`tech-knowledge-engineering.md`).
@@ -182,5 +185,5 @@ These rows were not applied because no source names an operation, event, capabil
 ## Counts
 
 - Part 1: 54 rows (L-01 to L-54). Rows marked "yes": 13 (L-04, L-09, L-11, L-12, L-13, L-29, L-31, L-34, L-35, L-36, L-37, L-40, L-53).
-- Part 2: 40 rows (D-01 to D-40).
+- Part 2: 42 rows (D-01 to D-42; D-41 and D-42 added after the evidence review, 11 December 2026).
 - Part 3: 13 rows (N-01 to N-13).

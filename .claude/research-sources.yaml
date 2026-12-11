@@ -176,7 +176,7 @@ agents:
   # Business Support Team
   bss-service-management: [www.iso.org, sre.google, www.nngroup.com]
   bss-financial-advisory: [www.fasb.org, www.irs.gov, www.sba.gov, www.aicpa-cima.com, docs.stripe.com, www.ifrs.org, www.oecd.org, taxation-customs.ec.europa.eu]
-  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, delcode.delaware.gov, laws-lois.justice.gc.ca, www.ecfr.gov]
+  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, delcode.delaware.gov, laws-lois.justice.gc.ca, www.ecfr.gov, www.canada.ca]
   bss-coaching-advice: [coachingfederation.org, www.adr.org, www.pon.harvard.edu, www.sociocracyforall.org, uncitral.un.org, iccwbo.org]
   bss-people-enablement: [www.td.org, www.shrm.org, www.eeoc.gov, www.consumerfinance.gov, www.ftc.gov, www.dol.gov, www.ilo.org, commission.europa.eu, www.gov.uk, ico.org.uk]
   bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, www.worldbank.org, fightspam.gc.ca, crtc.gc.ca]
