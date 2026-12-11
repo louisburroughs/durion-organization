@@ -346,7 +346,7 @@ Run with `python3 scripts/migration_baseline.py` on commit `f82c9f1`. It writes 
 
 **Libraries.** `tech-architecture-standards` (Component sourcing) checked the licences on GitHub: Pydantic v2 MIT, rdflib BSD 3-Clause, pySHACL Apache-2.0 and its dependency owlrl the W3C Software Notice and Licence, neosemantics Apache-2.0, Neo4j GPLv3. Its **Proposal**: adopt Pydantic, rdflib and pySHACL (with owlrl) at pinned versions; keep Neo4j and neosemantics an optional local tool, never in CI, never bundled. Whether the GPL is acceptable for that local use is a legal judgement that needs `bss-legal`. Not decided.
 
-**Exit criterion:** "Baseline agreed; recounts match this table or the difference is explained." **Met on 11 December 2026:** The Board agreed the baseline and accepted the library proposal above (Neo4j's GPL for local use still needs `bss-legal`). The same day the two blank lines were removed, so the 68 error-code rows are back in their tables; no code or text changed, so the baseline's counts stand (68 rows outside a table becomes 0). Wave 1 can start.
+**Exit criterion:** "Baseline agreed; recounts match this table or the difference is explained." **Met on 11 December 2026:** The Board agreed the baseline and accepted the library proposal above (Neo4j's GPL for local use is parked by The Board, not put to `bss-legal` for now). The same day the two blank lines were removed, so the 68 error-code rows are back in their tables; no code or text changed, so the baseline's counts stand (68 rows outside a table becomes 0). Wave 1 can start.
 
 ### Converting the competency questions
 
