@@ -71,6 +71,17 @@ The Management Team learns which earlier steps have been taken from Business Sup
 | The outcome is to be used as the team's decision | `tech.declined.escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
 | A decision arrives after the team withdrew the escalation because it reached consensus itself | `tech.withdrawn.escalated-issue-resolved-in-team` | Nothing; Governance has the withdrawal (`escalation-withdrawn`, tech5-038), and the decision is not recorded |
 
+## Events
+
+| Direction | Event | Operation | Note |
+| --- | --- | --- | --- |
+| Out | `tech:event/escalation-to-management/hiring-decision-escalated` | `tech:operation/escalation-to-management/hand-over-escalation` | The escalated hiring decision |
+| Back | `mgmt:event/escalated-deadlock-resolution/management-decision-returned` | `mgmt:operation/escalated-deadlock-resolution/hand-over-outcome`, received by `tech:operation/escalation-to-management/record-escalation-outcome` | On a hiring decision it is input (K-03) (tech5-037) |
+| Back | `mgmt:event/escalated-deadlock-resolution/escalation-stalled` | received by `tech:operation/escalation-to-management/record-escalation-outcome` | The stalled notice (P-09) |
+| Back | `mgmt:event/escalated-deadlock-resolution/board-answer-returned` | received by `tech:operation/escalation-to-management/record-escalation-outcome` | The board of directors' answer on the Management Team's referral; input too (bss4-059) |
+
+The same three events also come back under `consensus-decisions-escalation-to-governance-escalated-matters`; Escalated deadlock resolution emits them under both contracts.
+
 ## Links
 
 - Capability contracts on each side: [`escalation-to-management.md`](escalation-to-management.md); Management Team side: `mgmt:catalog/contract/escalated-deadlock-resolution`. The way back: [`consensus-decisions-escalation-to-governance-escalated-matters.md`](consensus-decisions-escalation-to-governance-escalated-matters.md).

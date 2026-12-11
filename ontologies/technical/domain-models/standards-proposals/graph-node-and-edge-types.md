@@ -1,6 +1,6 @@
 ---
 id: tech:standards-proposal/graph-node-and-edge-types
-status: proposed
+status: approved
 owner: Technical Team (Architecture & Standards)
 contributors: [Technical Team (Knowledge Engineering)]
 sources:
@@ -24,5 +24,7 @@ The type lists match the JSON Schema (checked, mgmt-098). The `props` convention
 **Why.** The rule is stated today only in `CLAUDE.md` ("Never store personal data here"). Business Support's second security condition (no personal data in any graph node or `props`) needs it in the approved text itself.
 
 **Decision.** Standards (Management Team, Shared Operations) decides, with the CTO agent's agreement. The agent teams agreed option B by consent on 11 December 2026 (mgmt5-025; X1). This file's status becomes `approved` only once Standards' decision is recorded in the Management domain map's "Decisions from review".
+
+**Approved.** Standards' decision is recorded in `ontologies/management/domain-models/domain-map.md`, Decisions from review (11 December 2026; mgmt5-023, mgmt5-024, mgmt5-025, X1), and the template and schema edits are made (tech5-052).
 
 **When approved.** Add the line to `ontologies/_schemas/README.md`; the type lists and the JSON Schema do not change.

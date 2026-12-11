@@ -43,7 +43,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "For a Product Team venture only (fifth open register, mgmt5-004 (b)): the other three teams work from their operating budgets and have no envelope. Arrives on the existing row Product portfolio management to Accounting & financial reporting, widened (mgmt5-001 (a)), as the event mgmt:event/new-venture-authorization/venture-envelope-set. Product portfolio management sets and owns the funding record; this capability keeps the copy it receives and tracks spending against it; the first operating budget cites it by venture (pt5-040). The consumes entry waits for the row's cross-domain contract, which is not written."
+        note: "For a Product Team venture only (fifth open register, mgmt5-004 (b)): the other three teams work from their operating budgets and have no envelope. Arrives on the existing row Product portfolio management to Accounting & financial reporting, widened (mgmt5-001 (a)), as the event mgmt:event/new-venture-authorization/venture-envelope-set. Product portfolio management sets and owns the funding record; this capability keeps the copy it receives and tracks spending against it; the first operating budget cites it by venture (pt5-040). Consumed under mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope."
       - fact: "The accounts of the product and team in the books"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -152,9 +152,18 @@ operations:
     open: true
     open_note: "No context-map row carries the tracking to Product portfolio management, a team or Business Support, so the Portfolio steward (a contributing role in the graph) and team roles are not callers (contract open question 2)."
 
+events:
+  - id: "mgmt:event/new-venture-authorization/venture-envelope-set"
+    direction: consumes
+    fact: "The venture envelope set at authorization (amount, time box, milestones)"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/funding-envelope-accounting/record-funding-envelope"
+
 open_questions:
   - "What a funding envelope contains is not defined, so what is recorded and compared cannot be designed beyond 'the envelope as set'."
-  - "No event is defined: everything this capability gives stays inside Finance & Investor Relations, and no cross-domain contract carries its tracking to Product portfolio management, a team or Business Support."
-  - "The venture envelope arrives as mgmt:event/new-venture-authorization/venture-envelope-set on the widened row Product portfolio management to Accounting & financial reporting (fifth open register, mgmt5-001). The consumes entry on record-funding-envelope is added once that row's cross-domain contract exists; Product portfolio management, the sender, writes it."
+  - "No event is emitted: everything this capability gives stays inside Finance & Investor Relations, and no cross-domain contract carries its tracking to Product portfolio management, a team or Business Support."
+  - "The venture envelope arrives as mgmt:event/new-venture-authorization/venture-envelope-set on the widened row Product portfolio management to Accounting & financial reporting (fifth open register, mgmt5-001). record-funding-envelope consumes it under mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope (fifth open register, stage 2)."
   - "No operation changes, releases or transfers an envelope in the books; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
   - "Whether record-spend-against-envelopes may run unattended after each close is not decided; the mode is deterministic and the design keeps a person in the session."

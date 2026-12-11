@@ -203,7 +203,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
 | [Team process improvement](team-process-improvement.md) | Measuring and improving the Management Team's own working processes (graph description). | draft |
-| [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases Product Teams have made within their limits. | draft |
+| [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases teams have made within their limits: a Product Team's, the Business Support Team's and the Management Team's own (fifth open register, mgmt5-005 and X13, 11 December 2026). | draft |
 | [Team risk reporting](team-risk-reporting.md) | Assembling the Management Team's own one risk report for each reporting cycle ("no risk" when there is none), agreeing it by the team's consensus and sending it to Enterprise risk, as the other three teams do. | draft |
 | [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team, which shares it with Financial Advisory when it requests advice (decided 7 December 2026, Finance & Investor... | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |

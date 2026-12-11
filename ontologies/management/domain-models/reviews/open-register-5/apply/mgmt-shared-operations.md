@@ -130,3 +130,27 @@ Paths are under `ontologies/management/` unless given in full.
 4. `mgmt-rolepay-01` (code `mgmt.undecided.configuration-change-testing`) was not retested here. The HR/payroll load is not a Shared Operations capability, though the system platform is. For `mgmt-human-resources` to confirm.
 5. The `tech:` row Procurement to Component sourcing, and a non-Product team's request to use a provider not yet paid for, stay without a row (mgmt5-028; X15).
 6. The validators will fail until the steward adds `mgmt.not-ready.emergency-access-custodian-not-named` and `generate_tools.py` is run.
+
+## Stage 2
+
+Paths are under `ontologies/management/` unless given in full. Rows searched: every `apply/*.md` for `mgmt-shared-operations` and this domain's 27 capability slugs.
+
+**Rows applied:**
+
+- **Validator error, `steward-management.md` (mgmt5-009)** (applied): the operation's verb `reassign` is not allowed. Renamed to `mgmt:operation/break-glass-access-custody/hand-over-emergency-access-custody` (verb hand-over), with its permission, in `tools/operations/break-glass-access-custody.yaml` (open_note says why), `tools/permissions.yaml` (id, operation, description, `described: true`), `tools/access-capabilities.yaml` (bundle list), `knowledge-catalog/contracts/break-glass-access-custody.md` (guarantee 10) and `knowledge-catalog/capabilities/break-glass-access-custody.md` (open question 12).
+- **`tech-team-management.md`, mgmt5-071** (applied): `consumes` entry for `tech:event/responsibility-cover-planning/emergency-access-requested` on `request-emergency-access-use` in `tools/operations/break-glass-access-custody.yaml` (open question 2 updated). `knowledge-catalog/contracts/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access.md`: sending operation `tech:operation/responsibility-cover-planning/request-emergency-access`, the event (*Proposal*), the consuming operation `tech:operation/responsibility-cover-planning/record-emergency-access-use`, Links; open question 1 closed. Break-glass contract open question 5 updated.
+- **`pt-management.md`, mgmt5-008** (applied): `knowledge-catalog/contracts/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access.md`, "Event back" and open question 1 now name `pt:operation/responsibility-allocation/record-emergency-access-use` (a Proposal, mgmt5-008).
+- **`bss-team-management.md`** (applied): `knowledge-catalog/contracts/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access.md`, "Event back" and open question 1 now say `bss:operation/responsibility-allocation/record-emergency-access-use` is written.
+- **`mgmt-human-resources.md`, mgmt5-034/P-11** (applied): `request-overdue-device-decision` now emits `mgmt:event/workplace-asset-register/overdue-device-decision-requested` (*Proposal*, id named here at that agent's request) on `workplace-technology-support-to-employment-separation-device-not-returned`, counterpart Employment & separation. Changed: `tools/operations/workplace-asset-register.yaml` (events, open_note) and the contract's line under the renewed request. The leaver-notice input of the hand-over operation was already in place (step 1).
+- **`mgmt-team-management.md`, mgmt5-005** (applied): open question 5 was closed in step 1. Added: the confirmation of need and budget from Team budget no longer applies to the Management Team's own team purchase. Changed: `knowledge-catalog/capabilities/corporate-purchasing.md` (open question 1) and `knowledge-catalog/contracts/corporate-purchasing.md` (capital-decision input row).
+- **`bss-data-management-security.md`, mgmt5-074** (applied): the `list-held-critical-accounts` output note now gives the review's condition. The flag stays `false` because accounts are listed by system and kind of account. Where an account identifier names a person, the flag is `true`.
+- **Already done in step 1, checked**: `bss-procurement-advisory.md` (the `emits` of `shared-vendor-listed` to `bss:subdomain/sourcing-purchasing`); `tech-delivery-practices-tooling.md` (mandatory-change contract open question 4); `tech-architecture-standards.md` (the mgmt5-080 contract, and Standards' decisions on mgmt5-023/024/025 in the domain map).
+
+**Rows not applied:** none addressed to this domain's files.
+
+**Still needed from others:**
+
+- `mgmt-human-resources`: `tools/operations/offboarding.yaml` line 128 note still names `reassign-emergency-access-custody`. Change it to `hand-over-emergency-access-custody`. Also add a `consumes` entry for `mgmt:event/workplace-asset-register/overdue-device-decision-requested` on `record-device-not-returned-decision`. Until then the tool check warns "no tool design consumes it".
+- Main session: run `generate_tools.py`. The permission keeps its description because it is marked `described: true`.
+- `bss-data-management-security`: say whether any critical account's identifier names a person. If one does, `list-held-critical-accounts`' output flag must become `true`.
+- Checks after these edits: `validate_tools.py` OK, 0 errors. The only warning in this domain's files is the overdue event that no tool design consumes yet. `validate_catalog.py` reports 0 errors.

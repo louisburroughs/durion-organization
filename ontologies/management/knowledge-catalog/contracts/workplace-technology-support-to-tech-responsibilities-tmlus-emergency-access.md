@@ -41,7 +41,7 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 Workplace technology & support subdomain, Shared Operations domain, Management Team: it holds emergency access and owns the meaning of a request, an authorisation and a use (The Board, C-17). The request and the team's consensus on it are the Technical Team's (`tech:subdomain/responsibilities-tmlus`; owned by `tech-team-management`). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: the Technical operation that sends the request is work item tech4-024 (`tech-team-management`: in `responsibility-allocation` or `responsibility-cover-planning`), not yet written. Receiving capability: `mgmt:capability/break-glass-access-custody` (operations `request-emergency-access-use`, `approve-emergency-access-use`, `record-emergency-access-use`).
+Source capability: on the team's side, `tech:capability/responsibility-cover-planning` (operation `tech:operation/responsibility-cover-planning/request-emergency-access`, tech4-024, written by `tech-team-management`). Receiving capability: `mgmt:capability/break-glass-access-custody` (operations `request-emergency-access-use`, `approve-emergency-access-use`, `record-emergency-access-use`).
 
 ## Exposed
 
@@ -50,7 +50,7 @@ Source capability: the Technical operation that sends the request is work item t
 | The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset |
 | That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
-Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `tech-team-management`'s to name.
+Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `tech:operation/responsibility-cover-planning/record-emergency-access-use` (*Proposal*, `tech-team-management`; fifth open register, mgmt5-008).
 
 ## Required
 
@@ -59,7 +59,7 @@ Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitt
 | The request to use emergency access | Which registered critical account, that its holder is unavailable, and who asks: the holder of the team's responsibilities role, `tech:role/tmlu-steward` (R-32; caller of `request-emergency-access-use`) | yes (who asks; who holds the account) | Before emergency access is used |
 | The authorisation of the use | That the team agreed the use by consensus, recorded by its consensus facilitator (`tech:role/consensus-facilitator`, caller of `approve-emergency-access-use`), a holder of a role different from the requester's (The Board, C-17, R-32) | yes (who authorises) | Before anything is recovered |
 
-Event: none named yet. `tech-team-management` names it with its sending operation (tech4-024); Workplace technology & support then adds the `consumes` entry on `request-emergency-access-use`.
+Event (*Proposal*, `tech-team-management`; mgmt5-071): `tech:event/responsibility-cover-planning/emergency-access-requested`, emitted by `tech:operation/responsibility-cover-planning/request-emergency-access` and consumed by `mgmt:operation/break-glass-access-custody/request-emergency-access-use`.
 
 ## Permitted interactions
 
@@ -90,10 +90,10 @@ Kind of interface: a service to a team, as a customer; not an approval gate. The
 
 ## Links
 
-- Capability contracts on each side: Workplace technology & support: [`break-glass-access-custody`](break-glass-access-custody.md) (preconditions 1, 2 and 5; guarantees 2 to 4, 6 and 9). Technical Team: the sending side is `tech-team-management`'s (tech4-024).
+- Capability contracts on each side: Workplace technology & support: [`break-glass-access-custody`](break-glass-access-custody.md) (preconditions 1, 2 and 5; guarantees 2 to 4, 6 and 9). Technical Team: `tech-team-management`'s `responsibility-cover-planning` (tech4-024).
 - Decisions: The Board, C-17; R-32 and mgmt3-041 (third open register).
 
 ## Open questions
 
-1. Decided (fifth open register, mgmt5-008): `mgmt:event/break-glass-access-custody/emergency-access-used` carries the use back. Open: the request event (`tech-team-management`'s Proposal: `tech:event/responsibility-cover-planning/emergency-access-requested`, with no `events` entry on its side yet; mgmt5-071) and the team's consuming operation for the use.
+1. Decided (fifth open register, mgmt5-008): `mgmt:event/break-glass-access-custody/emergency-access-used` carries the use back. The request event is `tech:event/responsibility-cover-planning/emergency-access-requested` and the team's consuming operation is `tech:operation/responsibility-cover-planning/record-emergency-access-use`, both `tech-team-management`'s Proposals (mgmt5-071).
 2. What makes an account critical, who names the authorised holder and what a reset consists of stay open (capability contract, open questions 3, 4 and 6).

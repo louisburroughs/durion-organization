@@ -119,3 +119,53 @@ All paths are under `ontologies/business-support/`.
   - States are parked (E-03).
 - **bss5-058:** no file of this domain changes. Guarantee 7 and `bss.declined.own-security-risk-not-reported-as-team-risk` stay. The security line under P-32's heading sits in each team's report (team management domains).
 - **mgmt5-023, mgmt5-024 and mgmt5-025:** the template and schema lines are Standards' files, which `mgmt-shared-operations` and `tech-architecture-standards` record. This domain's condition (the personal-data lines in `_templates/errors.md` and `_schemas/README.md`) must reach the approved text.
+
+## Stage 2
+
+All paths are under `ontologies/business-support/`.
+
+### Rows applied
+
+- **`bss-coaching-advice` (bss5-034)** (applied):
+  - `knowledge-catalog/contracts/data-protection-impact-checks.md`: new input "A stripped pattern to check" (from Team & individual coaching, personal data no, the coach's stripped pattern only) and new output "Check passed or not passed" (to Team & individual coaching). No content is kept.
+  - `tools/operations/data-protection-impact-checks.yaml`: the same input on `propose-privacy-check-result` and the same output on `approve-privacy-check-result`. Both have `personal_data: false`.
+- **`pt-finance`** (applied): `tools/operations/vendor-security-requirements.yaml` now has a `consumes` entry for `pt:event/outside-service-contracting/vendor-check-requested` on `bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check`. The operation is `propose-vendor-assessment-result`, the only operation that takes the request. The fact is copied from the emitter.
+- **`tech-delivery-practices-tooling` (tech5-064)** (applied):
+  - `tools/operations/vulnerability-tracking.yaml`, `record-advisory`: two `consumes` entries, `tech:event/contract-compatibility-checking/security-relevant-finding-referred` and `tech:event/openapi-specification-generation/security-relevant-finding-referred`. Both are on `tech:catalog/contract/api-documentation-contract-tooling-to-security-operations-incident-response-security-relevant-finding`, with counterpart `tech:subdomain/api-documentation-contract-tooling`. The input note is updated.
+  - `knowledge-catalog/contracts/vulnerability-tracking.md`: the input row and "Cross-domain contracts it relies on" now name both events and the contract. This closes this note's step-1 open point "No contract or event yet for the tech5-064 row".
+- **`bss-people-enablement` (bss5-053)** (applied):
+  - `knowledge-catalog/capabilities/retention-schedule-management.md`, the older "Feedback on people-practice materials" line (now line 87, not 84): appended "A legal hold pauses the deletion (fifth open register, bss5-053)."
+  - `knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md`, rule 2: bss5-053 added to the particular records whose deletion a hold pauses.
+- **`bss-procurement-advisory` (bss5-014)** (applied): `knowledge-catalog/contracts/vendor-security-requirements.md`, open question 10, no longer names `bss.undecided.vendor-check-required`. It now says the code was retired in the fourth open register and is no longer cited here. The contract tables never cited it.
+
+### Rows already done in step 1
+
+- `bss-people-enablement`: the `requires` row to `recruiting-partner-search` in the DPIA contract was dropped in step 1 (bss5-040 B).
+- `bss-marketing-analytics-enablement`: the "Retired reference material" schedule entry was written in step 1 (P-15 A). No figure is set.
+- `mgmt-risk-compliance`: the `legal-hold-handling.yaml` input and `consumes` entry, and contract open question 11, were done in step 1 (mgmt5-010).
+- `pt-product-ontology` (pt5-064): the "Research records" entry was written in step 1. Its id is `bss:catalog/capability/retention-schedule-management`, entry "Research records".
+
+### Reviews asked of this domain (no file of this domain changes)
+
+- **C-02, for `bss-procurement-advisory`:** The Board's answer (C-02 A) applies the privacy requirements to a sole trader's vendor record. It does not say whether a trading-name-only record is personal data in law; that needs evidence (P-21, E-01/E-02, US federal and Canada federal; states parked, E-03).
+  - Until that evidence is in, follow bss4-054: a record or event that names the trading name only keeps `personal_data: false`.
+  - A record that holds the individual's own name or contact details is `true`.
+- **`emergency-access-used` (`mgmt-shared-operations`, mgmt5-074):** agree with `true`, because an account id may point to its holder. This is consistent with this note's step-1 review of `list-held-critical-accounts`.
+- **pt5-031 flags (`pt-management`'s list):**
+  - Agree with every flag as listed.
+  - `record-hiring-ended`: `false` is acceptable only if it names the vacancy and no candidate or member. Otherwise keep `true`. Any change is `pt-management`'s.
+  - This closes step 1's "pt5-031: not done".
+
+### Rows not applied
+
+- **Steward Business Support, still open 1 (mgmt5-012):** the older scenario in `legal-hold-handling.feature`, "In an outside fraud investigation Compliance holds the hold notice", is not applied. No source gives the new wording. It is for The Board or `mgmt-risk-compliance`.
+- **Steward Business Support, still open 3:** `anonymised-pattern-sharing`, open question 3, is not applied. It is `bss-coaching-advice`'s file.
+
+### Still needed from a steward or the main session
+
+- **Main session:** run `generate_tools.py`. Three operations files changed: `data-protection-impact-checks`, `vendor-security-requirements` and `vulnerability-tracking`.
+- **Cartographer:**
+  - Coaching to Privacy row (bss5-034): "Stripped coaching pattern for the re-identification check; check passed or not", two-way, inside Business Support. The `bss-coaching-advice` notes imply it.
+  - The tech5-064 row with its mirror.
+- **Business Support steward:** widen `bss.declined.records-under-legal-hold` (bss5-053), as in step 1.
+- **Checks:** this note records no check result. Stage 2 started `validate_tools.py` and `validate_catalog.py`, but neither result is written here. The main session's Step 3 checks still need to pass.

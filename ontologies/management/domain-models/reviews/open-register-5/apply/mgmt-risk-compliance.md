@@ -80,3 +80,27 @@ None. No role answer names a role missing from the graph. The new operations are
 4. **P-16:** no source names which Enterprise risk operation takes in the withheld-line reason (probably `record-risk-report`, but not decided). No `consumes` entry was added.
 5. **No scenario yet** for `record-reserved-matter-referral`, `record-referred-trade-matter` or the new guarantee 7 of `trade-compliance-programme`. What Compliance does with a recorded referral that is not a new or changed obligation is still open (`obligations-register-publication` contract, open question 8).
 6. **P-01:** the dollar values still wait for the first operating budget. Jurisdiction-dependent points stay parked under E-03.
+
+## Stage 2
+
+Rows addressed to `mgmt-risk-compliance` in the other notes in `apply/`. Paths are under `ontologies/management/`.
+
+### Rows applied
+
+- **bss5-022, from `bss-team-management`** (applied). `tools/operations/emergency-declaration-and-coordination.yaml`: a `consumes` entry for `bss:event/escalation-to-management-team/emergency-referred` on `record-emergency-declaration`, contract `bss:catalog/contract/consensus-decisions-escalation-to-enterprise-risk-emergency-referral`, counterpart `bss:subdomain/consensus-decisions-escalation`. The referral input's note and the events open question now name Business Support's Consensus decisions & escalation.
+- **mgmt5-081, from `mgmt-team-management`** (applied). New `knowledge-catalog/contracts/enterprise-risk-to-project-management-team-risk-report.md` (cross-domain, inside the Management Team, draft) for the existing row Project management to Enterprise risk (context map section 1), in the form of the other teams' report contracts. It names `mgmt:operation/team-risk-reporting/record-risk-insight` as the consumer of `risk-insight-issued`. The report's event id is a Proposal: `mgmt:event/team-risk-reporting/team-risk-report-handed-over`, needing agreement from `mgmt-team-management`. `tools/operations/risk-insight-sharing.yaml`: a fourth `emits` entry for `risk-insight-issued` on the new contract, counterpart `mgmt:subdomain/project-management`; the open question is updated. `knowledge-catalog/contracts/risk-insight-sharing.md`: the Outputs row names the Management consumer, Links list all four team-report contracts, sources added. This closes step 1 open point 3.
+- **pt5-030, from `pt-product-development`** (already done in step 1): the `consumes` entry is in `corporate-continuity-planning.yaml`. `continuity-plan-exercising.yaml` reads the recovery results from the plan's inputs, not from the row, so it needs no `consumes` entry.
+- **tech5-034, from `tech-team-management`** (already done in step 1): the `emits` entry on the Technical contract is in `risk-insight-sharing.yaml`.
+- **mgmt5-081 for the Product Team, from `pt-management`** (already done in step 1): `enterprise-risk-to-pt-project-management-team-risk-report.md`.
+
+### Rows not applied
+
+- **pt5-022, from `pt-management`: a `policies/` entry stating P-32** (not applied: no source names a policy file, and APPLY.md lets a policy answer go into the capability entry it governs). P-32 is stated in `capabilities/enterprise-risk-register.md` (Exceptions, the P-32 bullet, which calls itself "Enterprise risk's policy content") and in `contracts/enterprise-risk-register.md` guarantee 13. The condition of pt5-022 is met; retiring the code is the Product Team's.
+- **P-16, from `bss-service-management`: the receiving operation and role for the withheld-line reason** (not applied: no source names them). Step 1 open point 4 stands.
+- **mgmt5-012, from `steward-business-support` and `bss-data-management-security`: the Business Support scenario "In an outside fraud investigation Compliance holds the hold notice"** (not applied: the file is Business Support's and no source gives the new wording). This domain's own scenario was changed in step 1.
+
+### Still needed from a steward or another agent
+
+- `mgmt-team-management`: in `tools/operations/team-risk-reporting.yaml`, agree or rename the Proposal event `mgmt:event/team-risk-reporting/team-risk-report-handed-over` and add an `emits` entry from `hand-over-team-risk-report`, and a `consumes` entry for `risk-insight-issued` on `record-risk-insight`, both on `mgmt:catalog/contract/enterprise-risk-to-project-management-team-risk-report`. Then this domain adds the `consumes` entry for the report in `enterprise-risk-register.yaml`.
+- Steward (Management): a `documented_by` Document node for `mgmt:contract/enterprise-risk-to-project-management-team-risk-report`, if kept for the other team-report contracts (ends `mgmt:subdomain/project-management`, `mgmt:subdomain/enterprise-risk`).
+- `continuity-plan-exercising.yaml` open question 3 still says a Product Team's recovery results cross no context-map row, while its input note names the row SRE to Enterprise risk (mgmt4-056). No row asked for a change; left for this domain's next pass.

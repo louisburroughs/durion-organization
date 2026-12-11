@@ -80,3 +80,24 @@ Scope: Finance & Investor Relations only (Capital planning, New and Existing inv
 - Whether Payables' payment record carries the kind of service (mgmt5-027 condition): not confirmed by any source.
 - My pt5-039 accounting-policy Proposal (book a late invoice in the period received as a corporate cost) is not written to the catalog; A leaves the place to Period close.
 - Parked: mgmt5-061, mgmt5-062 (E-03); mgmt5-066 (E-04, retry the FASB host).
+
+## Stage 2
+
+Rows applied:
+
+- `pt-finance`: profit participation policy, P-28 (applied: new point 11, held portion carried into the next allocation, time limit for the board of directors, "needs evidence" flag kept; summary line and footnote 6 cite P-28). P-29 and P-33 were already written in step 1 (points 6 and 10).
+- `pt-finance`: P-29 method in Accounting & financial reporting's accounting policy (applied in step 1: `accounting-policy-maintenance` capability open question 5, contract guarantee 6; no further change).
+- `pt-go-to-market`: `tools/operations/non-payment-service-stop.yaml` open question with both full operation ids, X14 side A (applied in step 1; the open question is the old line 260 and now says the Product Team operation records the end).
+- `mgmt-strategy-governance`: `tools/operations/funding-envelope-accounting.yaml`: `consumes` entry for `mgmt:event/new-venture-authorization/venture-envelope-set` on `record-funding-envelope`, contract `mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope` (applied); input note and open question updated. `contracts/funding-envelope-accounting.md`: input row, open question 7 and Links now cite the contract (applied).
+- `mgmt-strategy-governance`: `contracts/capital-allocation.md`, mgmt5-002 wording (applied in step 1, guarantee 9).
+- `bss-financial-advisory`: `contracts/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals.md`: `carries` widened to "Team and corporate books and actuals, ..." to match the row the cartographer drew; open question 4 updated (applied). The Exposed row was added in step 1.
+- `mgmt-team-management` (mgmt5-005, X13): `capabilities/team-purchase-payment.md` (description, exception, open question 1), `contracts/team-purchase-payment.md` (input source, error row, open question 1), `tools/operations/team-purchase-payment.yaml` (when to use, when not, input note, open note, open question; `mgmt:role/management-budget-steward` added as a caller, the role that records Team spending decisions), `specifications/team-purchase-payment.feature` (header comment) (applied). The step-1 note that the contract already said this was wrong; it is now done.
+
+Rows not applied:
+
+- `mgmt-shared-operations` (mgmt5-027): confirm that Payables' payment record carries the vendor and the kind of service. Not applied: no source says the payment record carries the kind of service; `contracts/supplier-payment.md` keeps the condition as open (step 1).
+
+Still needed from the steward (Management):
+
+- `errors.md`: narrow `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` to the Technical Team only (the Business Support and Management Teams' own purchases are settled); still cited by `record-team-purchase-for-payment` and the contract, so do not retire. The step-1 error rows (P-12, P-13 retries; narrowed non-payment notice code) stand.
+- Main session: `generate_tools.py` for the new caller on `record-team-purchase-for-payment` (access bundle roles).

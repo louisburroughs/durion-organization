@@ -24,6 +24,7 @@ sources:
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17; C-11)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045; P-15; R-09)
+  - ontologies/management/domain-models/reviews/open-register-5/README.md (W bss5-024)
 ---
 
 # Usage reports to the Technical Team: cross-domain contract
@@ -39,7 +40,7 @@ At domain level the pattern is **Open host service**: one published service for 
 
 ## Owner
 
-**Service usage & demand reporting**, Service Management domain, Business Support Team, owns the meaning of the usage report and so governs this contract. **Team budget & profit-share allocation** (Technical Team) is its customer and owns the team's budget and every decision on it.
+**Service usage & demand reporting**, Service Management domain, Business Support Team, owns the meaning of the usage report and so governs this contract. **Team budget & profit-share allocation** (Technical Team) is its customer and owns the team's budget and every decision on it. On the Technical side the report is consumed by `tech:operation/budget-tracking/record-spend-against-budget` (bss5-024, fifth open register, 11 December 2026).
 
 ## Exposed
 
@@ -86,4 +87,3 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 ## Open questions
 
 1. The reporting period, and whether a report is issued when a team used nothing (as in the Product Team's contract).
-2. No consuming operation on the Technical side is written; it is `tech-team-management`'s to add.

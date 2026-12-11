@@ -65,3 +65,21 @@ owner: Product Team
 4. **pt5-058:** the personal-data flag on the new operation has not been reviewed by Data Management & Security. P-42 still needs evidence (pt5-083, E-01).
 5. **pt5-084** (consent and incentive law for practitioner research, P-60) is for the research librarian under E-01 to E-04. No file was changed for it.
 6. No check was run beyond `validate_graphs.py` (0 errors) and `validate_tools.py`. The tool check reports the one undefined code above, as expected. The generators were not run.
+
+## Stage 2
+
+### Rows applied
+
+- `tech-knowledge-engineering`, tech5-059 (applied): `tools/operations/ontology-bundle-setup.yaml`, `record-bundle-setup` `open_note`: the "Still open" sentence replaced by the receiving operation and contract ids, as the row gives them. The file-level note "no contract yet" now names the same contract. `knowledge-catalog/contracts/ontology-bundle-setup.md`: Outputs row "The new prefix entry" and open question 6 name `tech:operation/semantic-model-registration/record-prefix-entry` and `tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry`; open question 6 closed (the contract now exists in the Technical catalog). Capability entry open question 6 aligned.
+- `bss-data-management-security`, pt5-064 and pt5-065 (applied): `knowledge-catalog/contracts/research-privacy-safeguards.md`: guarantee 4 cites `bss:catalog/capability/retention-schedule-management` ("Research records") and states no period of its own; the input row on the retention period and the "Rules enforced" line cite the entry; open question 5 closed (the row's missing cross-domain contract and event stay with the entry's open question 5). Capability entry open question 5 and the `research-privacy-safeguards.yaml` open note ("are to be cited" now names the entry id) aligned.
+- `steward-product-team`, still open 2, pt5-055 (applied): `rule-correctness-review.yaml`, its contract and its capability entry now name `pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error`, as written in `support-issue-pattern-capture.yaml`. The name still needs confirming (settled name `report-...`; the tool check has no verb "report").
+
+### Rows not applied
+
+- `bss-data-management-security`, `usability-testing.md` guarantee 6 (pt5-064): already done in the file; it is Product design & UX's contract (`pt-product-development`), not this domain's. Nothing changed.
+
+### Still needed from a steward
+
+- Stage 13 gap on `pt:journey/initial-ontology-establishment` (Open point 1) remains the steward's call.
+- The row Records management & retention ⇄ Knowledge acquisition & practitioner research still has no cross-domain contract or event (Business Support side).
+- `pt.not-ready.draft-proposal-masking-not-stated` must be in the Product Team `errors.md` (steward), if not already.

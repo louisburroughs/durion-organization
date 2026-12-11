@@ -68,3 +68,17 @@ All in `ontologies/technical/`, all draft.
 2. **"Prefix" has no glossary entry** in either team.
 3. **Which role masks (bss5-073) and the masking method (bss5-063)** are still R and P. Precondition 3 rests on the Product Team's statement until they are settled.
 4. **mgmt5-023, mgmt5-024, mgmt5-025**: Standards decides. None of the files they touch (`_templates/contract.md`, `_templates/errors.md`, `_schemas/README.md`) is in this domain, and there is nothing to apply here.
+
+## Stage 2
+
+- **Rows applied:** none were left to apply. Both rows addressed to this agent were already carried out in step 1 (see Changed above):
+  - `pt-product-development` row (pt5-059, bss5-041): the input "The masking statement" from `pt:subdomain/sre`, sent by `pt:operation/sandbox-environment-provisioning/hand-over-product-material`, is in `reverse-engineer-existing-product.yaml` and its contract. `tech.not-ready.product-artifacts-not-masked` stays. (applied in step 1)
+  - `pt-product-ontology` rows (tech5-059, pt5-060): `record-prefix-entry` is in `semantic-model-registration.yaml`; the contract `shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry.md` exists; guarantee 9 of the reverse-engineering contract carries the masking statement and record id. (applied in step 1)
+- **Rows not applied:** the `sandbox-provisioning` row in `apply/pt-product-development.md`. That capability sits in Tools-development sandboxes (Experimentation & Innovation), not this domain. (not applied: owned by `tech-experimentation-innovation`)
+- **Checks:** `validate_tools.py` and `validate_catalog.py` report no errors in this domain's 27 capabilities' files.
+- **Still needed from a steward or the main session:**
+  - The graph relabel of `tech:capability/shared-model-fault-notification`. `apply/steward-technical.md` lists it as done.
+  - The two Technical `errors.md` rows. `apply/steward-technical.md` lists both as done.
+  - The competency-question wording (tech5-012).
+  - tech5-015: the template comment and the check rule, outside `ontologies/technical/`, for the main session.
+  - The catalog index for the new contract (`generate_catalog_index.py`).

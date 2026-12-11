@@ -58,8 +58,8 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (fourth open register, bss4-064) |
-| Deadlock (of the Management Team) | none yet | Reported for the glossary (fourth open register, bss4-064) |
+| Help has ended | Business Support | `bss:term/help-has-ended`; says nothing about the outcome (fourth open register, bss4-064; fifth open register, bss5-019) |
+| Deadlock (of the Management Team) | Business Support | `bss:term/deadlock-of-the-management-team`, pointer entry (fourth open register, bss4-064; fifth open register, bss5-060, C-01) |
 | Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
 | Steps already taken | Business Support | `bss:term/steps-already-taken` (bss4-064) |
 | Process history | Business Support | `bss:term/process-history` (bss4-064) |

@@ -177,7 +177,7 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: always
-        note: "P-14 (The Board, 11 December 2026): personal fields emptied or replaced with synthetic values of the same shape, free text cleared, nothing reversible leaves the team's environment. The Privacy officer approves the method and its versions."
+        note: "P-14 (The Board, 11 December 2026): personal fields emptied or replaced with synthetic values of the same shape, free text cleared, nothing reversible leaves the team's environment. The Privacy officer approves the method and its versions. Privacy requirements point 15 (bss:catalog/policy/privacy-requirements-published-once-for-every-team)."
       - fact: "Which fields are personal"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
@@ -195,7 +195,7 @@ operations:
       - fact: "Masked product material, with its masking statement"
         to: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
-      - fact: "A content-free hand-over record"
+      - fact: "A content-free hand-over record, with the masking method version used"
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [4]

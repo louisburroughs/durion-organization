@@ -78,3 +78,27 @@ For the cartographer; all decided rows, none drawn by this agent.
 4. New guarantees (escalation 15 to 17, team risk 10, membership change 9, withdrawal precondition 4) have no scenario yet.
 5. What happens when an escalated matter falls away without a consensus is not stated beyond K-04 for hiring.
 6. The main session must run `generate_tools.py`: five new permissions (`withdraw-escalation`, `request-screening`, `request-training`, `issue-member-count`, `record-emergency-access-use`) are not yet in `permissions.yaml` or an access capability.
+
+## Stage 2
+
+Rows in `apply/` addressed to this domain's files. Paths under `ontologies/technical/`.
+
+**Applied in stage 2**
+- `mgmt-strategy-governance` row (hiring-decisions contract): `knowledge-catalog/contracts/consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md` has a new Events section listing `hiring-decision-escalated` (out) and `management-decision-returned`, `escalation-stalled`, `board-answer-returned` (back, on a hiring decision input). `tools/operations/escalation-to-management.yaml`: three `consumes` entries for those events on `record-escalation-outcome` under the hiring-decisions contract, mirroring the `emits` that `escalated-deadlock-resolution.yaml` already has under that contract (applied).
+- `tech-experimentation-innovation` rows (tech5-040): `knowledge-catalog/contracts/team-work-planning.md` guarantee 11 now cites `tech:catalog/policy/scouted-work-share-of-planned-research` and drops "The policy entry is not yet written (open question 9)"; open question 9 and the sources entry were already done in step 1 (applied). `knowledge-catalog/capabilities/team-work-planning.md`: "Rules it depends on" cites the policy, and it is added to the sources (applied).
+
+**Already applied in step 1 (no change in stage 2)**
+- `bss-people-enablement`: `member-selection.yaml` emits `candidate-screening-requested` and `hiring-practice-training-requested`, caller `tech:role/membership-coordinator` (applied).
+- `bss-service-management`: `budget-tracking.yaml` consumes `bss:event/team-usage-reporting/usage-report` on `record-spend-against-budget` (applied). Member count (R-01): `membership-change-handling.yaml` `issue-member-count` (applied; the operation name is this domain's, Proposal).
+- `mgmt-risk-compliance`: `team-risk-reporting.yaml` emits and consumes on `enterprise-risk-to-tech-project-management-team-risk-report` (applied).
+- `mgmt-shared-operations`: `responsibility-cover-planning.yaml` emits `emergency-access-requested`, consumes `emergency-access-used`, operation `record-emergency-access-use` (Proposal) (applied).
+- `mgmt-human-resources`: `placed-person-admission.yaml` note on the end-of-employment date, declined persons only (tech5-042 part 2) (applied; event id still not named).
+
+**Not applied**
+- `tech-talent-development`: `tech.undecided.development-plan-and-first-tmlu-relation` in the `responsibility-allocation` and `tmlu-negotiation` contracts: its note says keep the codes; nothing to change (not applied: no change asked).
+- `steward-technical`: the R-08 and R-09 edges for `tech:role/consensus-facilitator` and `tech:role/tmlu-steward` (not applied: graph, and no source names the capability; Responsibility allocation is `tech-talent-development`'s reading, not a source. Needs The Board).
+
+**Still needed from a steward or others**
+- Technical steward: R-08/R-09 graph edges once a capability is named (above).
+- `mgmt-human-resources`: event id for the end-of-employment fact for a declined person (tech5-042 part 2).
+- Main session: `generate_tools.py` (permissions for the step-1 operations); the stage-2 changes add no operation.

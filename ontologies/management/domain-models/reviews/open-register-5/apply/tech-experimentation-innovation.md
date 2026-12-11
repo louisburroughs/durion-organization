@@ -68,3 +68,24 @@ Paths below are under `ontologies/technical/` unless they say otherwise.
 - tech5-032 contract open question 2 and tech5-023 contract open question 3: each needs the other side's agreement (`tech-architecture-standards`; `bss-legal`).
 - How a scouted topic's person-days are recorded against the share in the work plan is not stated (policy, Not settled).
 - Not run: no checks (no generator or validator was run by this agent).
+
+## Stage 2
+
+Rows applied:
+
+- `apply/pt-product-development.md`, "Technical owner of `sandbox-provisioning`" (pt5-059, bss5-041): new input "Masked product material, with its masking statement" from `pt:subdomain/sre`, conditional (when product material is to be placed in the sandbox), sent by `pt:operation/sandbox-environment-provisioning/hand-over-product-material` (Proposal). Added to `ontologies/technical/tools/operations/sandbox-provisioning.yaml` (`issue-sandbox` inputs) and the Inputs table of `ontologies/technical/knowledge-catalog/contracts/sandbox-provisioning.md`. `tech.declined.data-not-allowed-in-sandbox` stays. (applied)
+- `apply/mgmt-strategy-governance.md`, open question 3 of `ontologies/technical/knowledge-catalog/contracts/technology-research-experiments-to-strategy-research-partnership-agreement.md`: the "named as proposed" remark is replaced; the Management tools file now lists both events (checked in `strategic-partnership-planning.yaml`; mgmt5-073). (applied)
+- `apply/steward-technical.md`, retest flag for `tech-vendor-reselection-04` (tech5-013, tech5-014): a method-side retest line added in `ontologies/technical/domain-models/competency-questions.md`. Still partly; "Answered today" unchanged. (applied)
+- `apply/tech-architecture-standards.md`, the tech5-032 contract (sender's file): already written in step 1. (applied in step 1)
+
+Rows not applied:
+
+- `apply/steward-business-support.md`, mirror edge from `bss:subdomain/contract-support`: not mine (Business Support steward, graph). Its remark "the Technical contract has no event named (its open question 1)" is out of date: step 1 named the Proposed event `tech:event/practical-experimentation/unclear-licence-terms-referred`. (not applied: graph and another team's steward)
+- tech5-047 second row (Project management to Technology portability & migration methods) and tech5-048 rows: context-map tables, the cartographer's. (not applied: context map)
+
+Still needed from a steward or the main session:
+
+- Context-map row SRE (Product Team) to Tools-development sandboxes for the masked product material, in both teams' maps (cartographer; pt-product-development's note).
+- The graph, error-code and context-map items in step 1 above, where `steward-technical.md` and `context-maps.md` have not already done them.
+- Validators: see below.
+- Checks run after these edits: `validate_tools.py` OK (0 errors) and `validate_catalog.py` 0 errors. Nothing to fix in my files.

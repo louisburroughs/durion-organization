@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: mgmt:subdomain/accounting-financial-reporting
   to: bss:subdomain/product-economics-profit-participation
-  carries: "Team books and actuals, so Business Support can explain each team's numbers"
+  carries: "Team and corporate books and actuals, so Business Support can explain each team's numbers"
   maps:
     - ontologies/management/domain-models/context-map.md
     - ontologies/business-support/domain-models/context-map.md
@@ -99,5 +99,5 @@ Kind of interface. *Proposed:* a service: the Management Team makes the books an
 1. Whether actuals of a period that is not closed may be given to Business Support, and how they are marked.
 2. Whether a team's books, as given to Business Support, can show one person's pay or expenses, and which safeguard applies. For Business Support's Data Management & Security to say.
 3. Whether the books given are those of Product Teams only, or of every team (the map says "each team's numbers").
-4. The row is widened to "team and corporate books & actuals" (fifth open register, bss5-051); the cartographer draws the wider row in both maps, and this contract's `carries` line follows the map once it is drawn.
+4. The row is widened to "team and corporate books & actuals" (fifth open register, bss5-051); the cartographer drew the wider row in both maps, and this contract's `carries` line now follows it (stage 2).
 5. Whether a team receives its own books and actuals directly. No context-map row runs from Accounting & financial reporting to a Product Team; the Product Team's map shows the product P&L and advice coming from Business Support.

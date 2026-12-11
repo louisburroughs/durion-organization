@@ -264,7 +264,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The periods are cited as draft (P-52 for session recordings and masked notes, P-12 for other raw material, consent records as long as the material plus 12 months; third open register P-12, P-52, K-20; fourth open register pt4-065, C-03; contract guarantee 4; needs evidence). Open: a record kind neither covers (contract open question 3). The periods are to be cited by the id of Business Support's retention schedule entry (pt5-064) and the legal hold travels on the row settled by pt5-065 (contract open question 5)."
+    open_note: "The periods are cited as draft (P-52 for session recordings and masked notes, P-12 for other raw material, consent records as long as the material plus 12 months; third open register P-12, P-52, K-20; fourth open register pt4-065, C-03; contract guarantee 4; needs evidence). Open: a record kind neither covers (contract open question 3). The periods are cited by the id of Business Support's retention schedule entry, bss:catalog/capability/retention-schedule-management, 'Research records' (pt5-064) and the legal hold travels on the row settled by pt5-065 (contract open question 5)."
 
   - id: "pt:operation/research-privacy-safeguards/dispose-research-records"
     purpose: "Dispose of research records whose period has passed and which no legal hold covers."

@@ -181,6 +181,7 @@ operations:
     open_note: "What the sampling covers and how often is not recorded (contract open question 8); a comparison it finds wrong is corrected through the corrected-comparison operation (guarantee 9); the record it reads is open (6)."
 
   - id: "bss:operation/quote-comparison/publish-quote-comparison-template"
+    mode: deterministic
     purpose: "Publish the quote-comparison template: one fixed table, one column per quote and one row per element."
     kind: command
     when_to_use: >-

@@ -42,7 +42,7 @@ operations:
         from: "pt:role/catalog-steward"
         personal_data: true
         required: always
-        note: "A support question or incident report may hold a customer's details; de-identified before review, or used under a privacy impact check with restricted access (decided 10 December 2026, P-67; contract guarantee 11). Still flagged, since it may hold personal data at source. From Customer support a suspected catalog error travels on row 134, widened (fourth open register, pt4-062), sent by pt:operation/support-issue-pattern-capture/report-suspected-catalog-error (Proposal), de-identified per P-67, and received as a signal (guarantee 9, P-61; fifth open register, pt5-055); no row carries it in from Product engineering (open question 4)."
+        note: "A support question or incident report may hold a customer's details; de-identified before review, or used under a privacy impact check with restricted access (decided 10 December 2026, P-67; contract guarantee 11). Still flagged, since it may hold personal data at source. From Customer support a suspected catalog error travels on row 134, widened (fourth open register, pt4-062), sent by pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error (Proposal), de-identified per P-67, and received as a signal (guarantee 9, P-61; fifth open register, pt5-055); no row carries it in from Product engineering (open question 4)."
     outputs:
       - fact: "The rule under review"
         to: "pt:role/catalog-steward"

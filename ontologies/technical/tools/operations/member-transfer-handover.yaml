@@ -35,7 +35,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to (C-29), and the team the member joins. A selection is a hiring decision: no hand-over until the selecting team reaches consensus (K-03, K-04; pt4-037). For a team formed or rebuilt by Product portfolio management the fact comes from mgmt:subdomain/product-portfolio-management; for a member exchange it comes from pt:capability/member-exchange (tech3-037); for a move to the Management Team it is the Management Team's selection through its own hiring, on the K-26 row widened to two-way (tech5-045); for the Business Support Team the source is open (contract open question 9)."
+        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to (C-29), and the team the member joins. A selection is a hiring decision: no hand-over until the selecting team reaches consensus (K-03, K-04; pt4-037). For a team formed or rebuilt by Product portfolio management the fact comes from mgmt:subdomain/product-portfolio-management; for a member exchange it comes from pt:capability/member-exchange (tech3-037); for a move to the Management Team it is the Management Team's selection through its own hiring, on the K-26 row widened to two-way (tech5-045); for the Business Support Team it is the Business Support Team's selection through its own hiring, on the row widened to two-way (C50, bss5-022)."
       - fact: "Summary of assessed skills and remaining development needs"
         from: "tech:role/capability-assessor"
         personal_data: true
@@ -77,7 +77,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to, and the team the member joins (C-29). A selection is a hiring decision: no hand-over until the selecting team reaches consensus (K-03, K-04; pt4-037). For a member exchange the fact comes from pt:capability/member-exchange (tech3-037); for a move to the Management Team it is the Management Team's selection through its own hiring, on the K-26 row widened to two-way (tech5-045); for the Business Support Team the source is open (contract open question 9)."
+        note: "An input fact, not a request to approve: a selection, or another agreed move the member consents to, and the team the member joins (C-29). A selection is a hiring decision: no hand-over until the selecting team reaches consensus (K-03, K-04; pt4-037). For a member exchange the fact comes from pt:capability/member-exchange (tech3-037); for a move to the Management Team it is the Management Team's selection through its own hiring, on the K-26 row widened to two-way (tech5-045); for the Business Support Team it is the Business Support Team's selection through its own hiring, on the row widened to two-way (C50, bss5-022)."
       - fact: "Summary of assessed skills and remaining development needs"
         from: "tech:role/capability-assessor"
         personal_data: true
@@ -125,6 +125,9 @@ operations:
       - fact: "That the member has declined the move"
         to: "mgmt:subdomain/membership-hiring"
         personal_data: true
+      - fact: "That the member has declined the move"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: true
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
@@ -142,7 +145,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Decided (C-29): the hand-over runs for every agreed move the member consents to, to the team the member joins. Fourth open register (11 December 2026): the Product Team row is widened and carries the event hand-over-made-to-receiving-team on its own cross-domain contract (tech4-069, tech4-070); a decline and an objection to part of the content are settled (tech4-071); for a move into the Management Team (allowed, K-26) the receiver is mgmt:subdomain/membership-hiring and the receiving role the Management membership steward (R-03). Fifth open register (11 December 2026): the K-26 row is widened to two-way and carries the hand-over and the decline on its own cross-domain contract (tech5-045); a decline is announced by the event member-declined-move, emitted here when the operation stops on tech.withdrawn.member-declined-move, with no operation of the Talent pathway steward's own (tech5-043). The Business Support row is still to be widened (C50, bss5-022), so that output has no contract or event yet. Still open: a withdrawn selection (contract open question 6). The notice to the Management Team of the move is decided: none from here (Talent Development 5)."
+    open_note: "Decided (C-29): the hand-over runs for every agreed move the member consents to, to the team the member joins. Fourth open register (11 December 2026): the Product Team row is widened and carries the event hand-over-made-to-receiving-team on its own cross-domain contract (tech4-069, tech4-070); a decline and an objection to part of the content are settled (tech4-071); for a move into the Management Team (allowed, K-26) the receiver is mgmt:subdomain/membership-hiring and the receiving role the Management membership steward (R-03). Fifth open register (11 December 2026): the K-26 row is widened to two-way and carries the hand-over and the decline on its own cross-domain contract (tech5-045); a decline is announced by the event member-declined-move, emitted here when the operation stops on tech.withdrawn.member-declined-move, with no operation of the Talent pathway steward's own (tech5-043). The Business Support row is widened to two-way and carries the hand-over and the decline on its own cross-domain contract, written by Business Support (C50, bss5-022), with the same event ids. Still open: a withdrawn selection (contract open question 6). The notice to the Management Team of the move is decided: none from here (Talent Development 5)."
 
   - id: "tech:operation/member-transfer-handover/read-hand-over"
     purpose: "Read what was handed over about a selected member, or that the hand-over has been made."
@@ -187,7 +190,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who in the receiving team may see what was handed over, and for how long, is open (contract open question 4); the Business Support caller has no drawn row behind it yet (C50; contract open questions 2 and 9)."
+    open_note: "Who in the receiving team may see what was handed over, and for how long, is open (contract open question 4); the Business Support caller rests on the row widened to two-way and its contract (C50, bss5-022)."
 
 events:
   - id: "tech:event/member-transfer-handover/hand-over-made-to-receiving-team"
@@ -218,9 +221,23 @@ events:
     cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over"
     counterpart: "mgmt:subdomain/membership-hiring"
     operation: "tech:operation/member-transfer-handover/hand-over-skills-and-development-needs"
+  - id: "tech:event/member-transfer-handover/hand-over-made-to-receiving-team"
+    direction: emits
+    fact: "The hand-over to the receiving team"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "tech:operation/member-transfer-handover/hand-over-skills-and-development-needs"
+  - id: "tech:event/member-transfer-handover/member-declined-move"
+    direction: emits
+    fact: "That the member has declined the move"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "tech:operation/member-transfer-handover/hand-over-skills-and-development-needs"
 
 open_questions:
-  - "Two events, each with one entry per cross-domain contract (bss4-044): hand-over-made-to-receiving-team (tech4-069, tech4-070) and member-declined-move (tech5-043), for the Product Team and, on the K-26 row widened to two-way, for the Management Team (tech5-045). The Management side's consumes entries (read-onboarding-context for the hand-over, tech4-069; none named for the decline) and the Product Team side's are for those teams' agents to add. The Business Support Team gets its own entries once its row is widened and its contract written (C50, bss5-022)."
+  - "Two events, each with one entry per cross-domain contract (bss4-044): hand-over-made-to-receiving-team (tech4-069, tech4-070) and member-declined-move (tech5-043), for the Product Team and, on the K-26 row widened to two-way, for the Management Team (tech5-045). The Management side's consumes entries (read-onboarding-context for the hand-over, tech4-069; none named for the decline) and the Product Team side's are for those teams' agents to add. For the Business Support Team, the row is widened and its contract written by Business Support (C50, bss5-022), with emits entries here; which Business Support operation consumes the two events is open (that contract's open question 1)."
   - "No operation tells the Management Team of the agreed move: decided that the named transfer outcome is reported in Advancement and transfer reporting, after the TMLU is closed (Talent Development 4 and 5); a request to do so here is declined."
   - "No operation records the member's own part or agreement: no role in the graph stands for a member. A decline and an objection to part of the content are settled (tech4-071) and named as input facts of the hand-over. No separate operation sends the Talent pathway steward's decline notice; it is an output of hand-over-skills-and-development-needs, announced by the event member-declined-move, when the operation stops on tech.withdrawn.member-declined-move. Decided that the steward has no operation of its own for it (tech5-043, fifth open register)."
   - "No operation gives Identity & access management a signal for the change of access (bss:journey/person-access-lifecycle, stage 3, gap)."

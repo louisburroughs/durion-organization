@@ -208,8 +208,17 @@ events:
     counterpart: "bss:subdomain/security-operations-incident-response"
     operation: "tech:operation/contract-compatibility-checking/issue-fault-warning"
 
+  # Proposal (fifth open register, pt5-030): the id is a Proposal until pt-product-development agrees and adds the consumes on delivery-pipeline-operation.yaml.
+  - id: "tech:event/contract-compatibility-checking/fault-warning-issued"
+    direction: emits
+    fact: "A warning of a fault in a released version of the contract compatibility check: what is affected and what teams can do; advice only, no team is required to move"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/contract-compatibility-checking/issue-fault-warning"
+
 open_questions:
-  - "The approved contract method is consumed from Specification & contract methods (confirm-apply of 10 December 2026, point 23); no event is emitted for a release (the only event emitted is the security-relevant finding, fifth open register, tech5-064): the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
+  - "The approved contract method is consumed from Specification & contract methods (confirm-apply of 10 December 2026, point 23); no event is emitted for a release (the events emitted are the security-relevant finding, fifth open register, tech5-064, and the fault warning to DevOps, pt5-030, its id a Proposal): the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
   - "The check is a query because it changes nothing; if a rule were adopted that a finding stops a team's pipeline, that stop is the team's pipeline's, not an operation here."
   - "No operation records a team's report of a missed or false finding: no context-map row carries findings back (contract open question 5)."
   - "A fault in a released version is warned about by the API contract steward through issue-fault-warning, at stage 3 of tech:journey/delivery-tooling-fault-response (third open register, R-45; fourth open register, tech4-055 and tech4-056). No approval step: the capability is deterministic and the steward's own call is the act. No operation withdraws a release."

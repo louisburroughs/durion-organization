@@ -73,3 +73,21 @@ Sources: `BOARD-ANSWERS.md` (P-17, R-01, R-07, E-05), `FINAL-SET.md` (bss5-052, 
 6. bss5-091 (state and provincial retention law for the TMLU record) stays parked (E-03).
 7. P-28: the time limit after which a held profit-share portion lapses is not set.
 8. Done early, from `bss-financial-advisory`'s Other-domains rows: the `consumes` entry and the P-12, P-08, P-28 citations in profit-share-allocation. Stage 2 has nothing else addressed to me so far.
+
+## Stage 2
+
+**Rows applied**
+
+- `bss-service-management` (bss5-024): `tools/operations/budget-to-actuals-tracking.yaml`: `events` entry consuming `bss:event/team-usage-reporting/usage-report` on `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports`, counterpart `bss:subdomain/service-usage-demand-reporting`, operation `record-budget-comparison`, `personal_data: false` (applied). The first open question now says it is about the spend report only.
+- `bss-financial-advisory` (bss5-052, P-08, P-12, P-28): `profit-share-allocation.yaml` consumes entry, and the P-12, P-08, P-28 citations in the capability entry and contract (applied in step 1; checked).
+- `mgmt-strategy-governance`: the three Management events consumed on `record-escalation-outcome` for both escalation contracts (applied in step 1; checked, 6 entries).
+
+**Rows not applied**
+
+- `bss-service-management` (bss4-056, R-01): the member count from Membership & hiring to Service usage & demand reporting (not applied: no source names the operation or the event).
+
+**Still needed from others**
+
+- `bss-service-management`: the contract `service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports.md`, open question 2 ("no consuming operation ... is written") can now be closed; it is that agent's file.
+- Steward: nothing new. Step 1's error-code and graph points stand.
+- Checks: `validate_tools.py` reports 2 errors, neither in my files (`quote-comparison.yaml`, Procurement Advisory; `break-glass-access-custody.yaml`, Management); `validate_catalog.py` 0 errors.

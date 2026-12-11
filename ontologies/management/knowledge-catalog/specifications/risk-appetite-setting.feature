@@ -4,9 +4,10 @@
 # capability: mgmt:capability/risk-appetite-setting
 # sources: ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037, mgmt2-038)
-# Not covered, because undecided: what the appetite states; its review interval; who accepts a residual
-# risk above it.
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037, mgmt2-038),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-06, mgmt5-046)
+# Not covered, because undecided: the thresholds of the tolerance measures (after four quarterly team risk
+# reports); its review interval; who accepts a residual risk above it.
 # See Open questions in capabilities/risk-appetite-setting.md.
 Feature: Risk appetite setting
 
@@ -46,3 +47,9 @@ Feature: Risk appetite setting
     Given the board has not approved the risk appetite
     When a delegated limit is to be drafted
     Then no limit is drafted
+
+  Scenario: A drafted appetite states each of the six categories with a sentence, a level and tolerance measures
+    Given Governance drafts the risk appetite
+    When it states the appetite
+    Then each of the six categories has one plain sentence, a level and its named tolerance measures
+    And no threshold is given for a measure before four quarterly team risk reports have been made

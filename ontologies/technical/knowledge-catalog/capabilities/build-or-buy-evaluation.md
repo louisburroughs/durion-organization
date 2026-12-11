@@ -101,7 +101,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/build-or-buy-evaluation.md`](../contracts/build-or-buy-evaluation.md) (draft). No cross-domain contract is written. The two-way row with Technology portability & migration methods (tech4-073 link 2) gets one, decided in the fifth open register (tech5-032 A, 11 December 2026): `technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`, owned by the sending side and not yet written; it does not set the method's timing (tech5-068, The Board's P-22).
+[`../contracts/build-or-buy-evaluation.md`](../contracts/build-or-buy-evaluation.md) (draft). Cross-domain contract: [`technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`](../contracts/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md), on the two-way row with Technology portability & migration methods (tech4-073 link 2; fifth open register, tech5-032 A, 11 December 2026), owned by the sending side; it does not set the method's timing (tech5-068, The Board's P-22).
 
 ## Personal data
 

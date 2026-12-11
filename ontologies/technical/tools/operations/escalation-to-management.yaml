@@ -377,6 +377,29 @@ events:
     cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
     counterpart: "mgmt:subdomain/governance"
     operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  # Fifth open register, stage 2 (mgmt-strategy-governance apply row): the same three events, as
+  # Escalated deadlock resolution emits them on the hiring-decisions contract too.
+  - id: "mgmt:event/escalated-deadlock-resolution/management-decision-returned"
+    direction: consumes
+    fact: "The Management Team's input on an escalated hiring decision (K-03), which goes back to the team's own consensus"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/escalation-stalled"
+    direction: consumes
+    fact: "That the escalated hiring decision has stalled, and which step it is at"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/board-answer-returned"
+    direction: consumes
+    fact: "The board of directors' answer on the escalated hiring decision, given on the Management Team's referral; input too"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
   # Third open register, bss3-042: Business Support's "help has ended", consumed by the receiving side.
   # Fourth open register, tech4-045: moved from hand-over-escalation to close-facilitation-request.
   - id: "bss:event/consensus-facilitation/help-ended"

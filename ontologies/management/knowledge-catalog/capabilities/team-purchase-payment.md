@@ -25,7 +25,7 @@ sources:
 
 # Team purchase payment
 
-Pays suppliers for the purchases Product Teams have made within their limits.
+Pays suppliers for the purchases teams have made within their limits: a Product Team's, the Business Support Team's and the Management Team's own (fifth open register, mgmt5-005 and X13, 11 December 2026).
 
 ## Where it sits
 
@@ -66,7 +66,7 @@ Not settled; each is an open question:
 - The supplier's invoice differs from the purchase the team passed on, or no purchase was passed on for an invoice.
 - Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
 - The payments due do not fit within the cash plan, so the purchase waits.
-- The purchase comes from the Technical Team or the Management Team's own budget (the Business Support Team's is settled: Team Management 12).
+- The purchase comes from the Technical Team (the Business Support Team's is settled: Team Management 12; the Management Team's own: mgmt5-005).
 
 ## Rules it depends on
 
@@ -99,7 +99,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Whether this capability pays the purchases of teams other than Product Teams: settled for the Business Support Team.** The Business Support Team places its own orders and confirms its own claims and card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The Technical Team's graph uses this capability too, and nothing says the same for the Technical Team or the Management Team's own budget; the contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` for those two only. No context-map row yet carries the Business Support Team's purchases to Payables.
+1. **Whether this capability pays the purchases of teams other than Product Teams: settled for the Business Support Team.** The Business Support Team places its own orders and confirms its own claims and card spend against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). **Settled for the Management Team's own team purchases** (fifth open register, mgmt5-005 and X13, 11 December 2026): they are recorded in `mgmt:capability/team-spending-decisions` and paid here, as every team's own purchase; `corporate-purchasing` does not record them. The Technical Team's graph uses this capability too, and nothing says the same for the Technical Team; the contract stops on `mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team` for it only. No context-map row yet carries the Business Support Team's purchases to Payables.
 2. **Above the limit: settled** (Product Team Finance 11; second confirmation cycle, Q-024 and C-15, 10 December 2026). Above a limit the team may plan the item but the Management Team decides it, in Governance (`mgmt:capability/above-limit-purchase-decision`, a recorded exception that never changes the limit). The purchase is paid here only when that recorded decision comes with it; Payables never weighs the purchase. Without it the contract stops on `mgmt.not-ready.above-limit-purchase-not-decided`, which replaces the retired `mgmt.undecided.team-purchase-above-limit`. Still open: what the check uses while the limits have no values.
 3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
 4. Whether receipt of what was bought is confirmed before payment, and by whom.

@@ -104,3 +104,25 @@ Sources: `BOARD-ANSWERS.md` (R-01, P-31), `FINAL-SET.md` (pt5-042, pt5-044, pt5-
 6. **pt5-067:** live-file rewording of "mediation" and "direction" is the knowledge steward's. My live files only use these words as dated records. The capability id `facilitation-and-mediation-requests` stays: ids are stable.
 7. **Stage 2 rows already addressed to me:** I left these for stage 2, as the brief says. One is from `apply/tech-talent-development.md`: add a `consumes` entry for `tech:event/member-transfer-handover/member-declined-move` to `technical-team-member-selection.yaml` (tech5-043). The other is the bss5-054 row in `apply/bss-people-enablement.md`, already covered above.
 8. **Personal data:** none recorded.
+
+## Stage 2
+
+Paths below are under `ontologies/product-team/` unless stated otherwise.
+
+### Rows applied
+
+- **`apply/mgmt-risk-compliance.md`, `tools/operations/team-risk-reporting.yaml` (mgmt5-081, pt5-022)** (applied). New `events` entries, both on `mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report`: emits `pt:event/team-risk-reporting/team-risk-report-handed-over` from `hand-over-team-risk-report` (`mgmt-risk-compliance`'s Proposal id, adopted here by `pt-management`); consumes `mgmt:event/risk-insight-sharing/risk-insight-issued` in `record-risk-insight`. `pt.undecided.team-risk-reporting-cycle-not-defined` removed from `propose-team-risk-report`. Notes, open notes and open questions updated.
+- **`apply/mgmt-risk-compliance.md`, `knowledge-catalog/contracts/team-risk-reporting.md`** (applied). The `cycle-not-defined` error row removed, with a dated note (condition of pt5-022 met: the cycle is in `enterprise-risk-register` guarantee 13); open questions 1 and 5 updated; the new contract linked in sources, the input and output rows and Links. Also `knowledge-catalog/capabilities/team-risk-reporting.md` open questions 3 and 8, to match.
+- **`apply/tech-talent-development.md`, `tools/operations/technical-team-member-selection.yaml` (tech5-043)** (applied). `consumes` `tech:event/member-transfer-handover/member-declined-move` on `tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over`, taken in by `record-team-selection` (which already had the decline as an input); personal data true, as the emitter.
+- **`apply/mgmt-shared-operations.md`, `responsibility-allocation.yaml`** and **`apply/mgmt-strategy-governance.md`, the escalations contract and `deadlock-escalation.yaml`**, and **`apply/bss-people-enablement.md`, `member-selection-and-hiring.yaml`**: already done in step 1; checked present. No change.
+
+### Rows not applied
+
+- **`apply/bss-service-management.md`, member count to Service usage & demand reporting (R-01)** (not applied: no source names the operation; the role is settled, `pt:role/membership-coordinator`).
+
+### Still needed from a steward or another agent
+
+- **Product Team steward:** retire `pt.undecided.team-risk-reporting-cycle-not-defined` in `errors.md` once Management's `enterprise-risk-to-pt-project-management-team-risk-report.md` open question 2 no longer cites it (`mgmt-risk-compliance`'s file; no Product Team file cites it now).
+- **`mgmt-risk-compliance`:** take the Proposal mark off the event id in that contract (adopted here) and close its open question 1; add the `consumes` entry in `mgmt:operation/enterprise-risk-register/record-risk-report`.
+- **Open, not addressed to me in this stage:** the Product Team side has no `consumes` entry for `tech:event/member-transfer-handover/hand-over-made-to-receiving-team` (tech4-069); the consuming operation is not named in the sources I read.
+- The step 1 items to others still stand (main session descriptions for the four new permissions; P-31 policy entry; `issue-stall-notice` or `send-stall-notice`).

@@ -54,6 +54,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When it bears on the check."
+      - fact: "A stripped pattern to check"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: conditional
+        note: "The coach's already-stripped pattern only, for the re-identification check at stage 4 of bss:journey/anonymised-pattern-sharing; no content is kept (fifth open register, bss5-034; stage 2, bss-coaching-advice row)."
     outputs:
       - fact: "The proposed result of the check and compliant path, awaiting approval"
         to: "bss:role/privacy-officer"
@@ -111,6 +116,10 @@ operations:
         to: "bss:subdomain/recruiting-partner-sourcing"
         personal_data: false
         note: "Emitted as bss:event/data-protection-impact-checks/privacy-check-result-approved when the check concerned a recruiting partner (fourth open register, bss4-054). It never carries the assessment's detail. If the partner is a sole trader, the event names the firm's trading name only, so personal_data stays false."
+      - fact: "Check passed or not passed"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        note: "For a stripped coaching pattern only; no content of the pattern is kept (fifth open register, bss5-034; stage 2, bss-coaching-advice row)."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:

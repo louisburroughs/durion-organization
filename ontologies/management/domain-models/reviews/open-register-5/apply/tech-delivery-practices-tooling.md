@@ -105,3 +105,19 @@ Items: tech5-031, tech5-047, tech5-053, tech5-061, tech5-062, tech5-063, tech5-0
 3. P-22 sets no minimum time between vendor selection and the fixed date. No source gives one; it is for The Board to set if wanted.
 4. The new contract's open question 2: whether any law or customer contract requires notice of such a fault is not in the research library (US federal and Canadian federal law not checked).
 5. `tech-production-release-01` is now answered **yes**, but its "Answered today" field still reads "partly". The field was left as it is, following the retest convention the other agents use.
+
+## Stage 2
+
+Rows applied:
+- pt5-030, fault-warning half (`apply/pt-product-development.md`) (applied). `tools/operations/contract-compatibility-checking.yaml`: a new `emits` event `tech:event/contract-compatibility-checking/fault-warning-issued` (a Proposal until `pt-product-development` agrees), operation `issue-fault-warning`, counterpart `pt:subdomain/devops`. It travels under `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, the row the output already named (tech4-056). The open question saying only one event is emitted is reworded. That contract's Exposed table gets a matching row. `pt-product-development` now adds the `consumes` on `delivery-pipeline-operation.yaml`.
+- tech5-031, backup-and-recovery practice (`apply/tech-architecture-standards.md`) (applied). The input row already cited the contract in Stage 1. In Stage 2 the contract is also added to Links in `knowledge-catalog/contracts/backup-and-recovery-practice.md`.
+- tech5-064, the finding row (`apply/bss-data-management-security.md`) (applied in Stage 1). The events and the contract are named in "Other domains' files" 1. `bss-data-management-security` adds the `consumes`.
+
+Rows not applied:
+- pt5-027, the link in `tech:catalog/contract/recommendation-and-adoption-register` (not applied: the register belongs to Reusable frameworks & components, `tech-architecture-standards`, not to this domain. The pt contract `product-engineering-to-reusable-frameworks-components-shipped-components-and-adoptions` exists; the "No cross-domain contract is written" text is in the capability entry line 112 and in the yaml `open_note`).
+- mgmt5-026, widening the context-map row (not applied: context-map tables are the cartographer's).
+- tech5-013, the flags left by `tech-talent-development` (not applied: lines 1511 and 3014–3015 cite Talent and sandbox codes, which are not this domain's. The codes at lines 1809–1810 belong to this domain, but no retired code is cited there: `api-tooling-sandbox-not-available` is still live).
+
+Still needed:
+- The other fault-warning operations whose output goes to DevOps have no event id yet: `openapi-specification-generation`, `pipeline-tooling-provision`, `mandatory-change-tooling` and `monitoring-tooling-provision`, all `issue-fault-warning`. No row names them. If The Board wants one event per tool, the same pattern applies (open point).
+- Steward or graph: nothing new from Stage 2.

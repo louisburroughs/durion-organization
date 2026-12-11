@@ -52,3 +52,19 @@ None to retire, add or widen. The new contracts cite existing codes only: `pt.no
 - pt5-087 and pt5-088 (E-03 parked; E-04 retry): the flags on `pt.undecided.customer-data-use-in-analysis` and `marketing-material-compliance-check` stay as they are.
 - The event id `mgmt:event/non-payment-service-stop/subscription-ended` is still a Proposal for Management.
 - The legal question in pt5-090 goes to `research-librarian` (E-05 A).
+
+## Stage 2
+
+Rows applied:
+- pt5-024, from `apply/pt-product-evolution.md` (W rows): `pt-product-evolution` agrees with the launch-review contract as written. In `ontologies/product-team/knowledge-catalog/contracts/marketing-to-product-roadmap-improvement-launch-review.md`, the description and open question 1 now record the agreement; only the receiving operation is still open. In `contracts/product-launch-coordination.md`, the output row and open question 4 match (applied).
+
+Rows not applied:
+- `pt-product-evolution`'s Proposal that `record-prioritization-proposal` takes the launch review as a conditional input (not applied: it is a Proposal, needs a decision, and the file is Product Evolution's).
+- pt5-025, from `apply/bss-legal.md`: Legal's side is done, but its note gives no explicit agreement to `sales-customer-contracts-to-contract-support-customer-contract-approval` and does not say whether an event or a record read carries the approval. The contract stays as it is, with open question 2 (not applied: no exact change named).
+- No other row in `apply/` names a Go-to-Market file. The `billing-service-configuration` rows in `apply/mgmt-finance-investor-relations.md` are for Management's file of the same name, not mine.
+
+Validators: `validate_tools.py` reports 4 errors, none in Go-to-Market files (break-glass-access-custody `reassign` verb and its permission, and quote-comparison, belong to other domains). `validate_catalog.py` reports 0 errors. No Go-to-Market warning.
+
+Still needed from a steward:
+- Product Team graph: `Document` nodes for the two new Go-to-Market contracts, only if the steward's practice adds them (steward left this open; no source requires it).
+- `bss-legal` or the main session: the answer to pt5-025's event-or-record question, and Legal's explicit agreement.

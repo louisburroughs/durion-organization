@@ -51,7 +51,7 @@ Source capability: on the team's side, the sending operation is `bss:operation/r
 | The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset |
 | That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
-Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `bss-team-management`'s to name (Proposal: `bss:operation/responsibility-allocation/record-emergency-access-use`).
+Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `bss:operation/responsibility-allocation/record-emergency-access-use` (`bss-team-management`'s Proposal, now written; fifth open register, mgmt5-008).
 
 ## Required
 
@@ -95,5 +95,5 @@ Kind of interface: a service to a team, as a customer; not an approval gate. The
 
 ## Open questions
 
-1. Decided: the request event is `bss:event/responsibility-allocation/emergency-access-requested` (named by `bss-team-management`); the use goes back on `mgmt:event/break-glass-access-custody/emergency-access-used` (fifth open register, mgmt5-008). Open: the team's consuming operation (`bss-team-management`'s Proposal: `bss:operation/responsibility-allocation/record-emergency-access-use`).
+1. Decided: the request event is `bss:event/responsibility-allocation/emergency-access-requested` (named by `bss-team-management`); the use goes back on `mgmt:event/break-glass-access-custody/emergency-access-used` (fifth open register, mgmt5-008). The team's consuming operation is `bss:operation/responsibility-allocation/record-emergency-access-use` (`bss-team-management`'s Proposal, now written).
 2. What makes an account critical, who names the authorised holder and what a reset consists of stay open (capability contract, open questions 3, 4 and 6).

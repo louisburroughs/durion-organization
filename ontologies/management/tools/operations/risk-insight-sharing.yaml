@@ -143,8 +143,15 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"
     counterpart: "pt:subdomain/project-management"
     operation: "mgmt:operation/risk-insight-sharing/issue-risk-insight"
+  - id: "mgmt:event/risk-insight-sharing/risk-insight-issued"
+    direction: emits
+    fact: "The risk insight that concerns the receiving team, for the quarter or the follow-up; no personal data"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/project-management"
+    operation: "mgmt:operation/risk-insight-sharing/issue-risk-insight"
 
 open_questions:
-  - "One event, risk-insight-issued, for every team (fourth open register, mgmt4-041). It is listed once per cross-domain contract; the Business Support, Technical and Product Team team-report rows have one (enterprise-risk-to-bss-project-management-team-risk-report; enterprise-risk-to-tech-project-management-team-risk-report, fifth open register tech5-034; enterprise-risk-to-pt-project-management-team-risk-report, mgmt5-081). The Management Team's own row (Project management to Enterprise risk, inside the team) has no cross-domain contract, so no events entry (mgmt5-081, open point). Each team's team-risk-reporting tool design names its own consuming operation."
+  - "One event, risk-insight-issued, for every team (fourth open register, mgmt4-041). It is listed once per cross-domain contract; the Business Support, Technical and Product Team team-report rows have one (enterprise-risk-to-bss-project-management-team-risk-report; enterprise-risk-to-tech-project-management-team-risk-report, fifth open register tech5-034; enterprise-risk-to-pt-project-management-team-risk-report, mgmt5-081). The Management Team's own row (Project management to Enterprise risk, inside the team, between two domains) has enterprise-risk-to-project-management-team-risk-report (fifth open register, mgmt5-081, stage 2), taken in by mgmt:operation/team-risk-reporting/record-risk-insight. Each team's team-risk-reporting tool design names its own consuming operation."
   - "No operation withdraws or corrects shared insight: what follows a review that finds it wrong is not decided (contract open question 6)."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of issue-risk-insight, as in the enterprise risk register's design."

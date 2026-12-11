@@ -23,7 +23,7 @@ sources:
 
 # Marketing to Product roadmap & improvement, the launch review: cross-domain contract
 
-Promises Product roadmap & improvement (Product Team, Product Evolution) that the review of each launch, once a person has recorded it in Marketing, comes back to it. The link is inside one team but between two of its domains (Go-to-Market and Product Evolution), so only an agreed message crosses. Draft, written for the fifth open register (pt5-024, 11 December 2026); it needs `pt-product-evolution`'s agreement before the mark comes off (open question 1).
+Promises Product roadmap & improvement (Product Team, Product Evolution) that the review of each launch, once a person has recorded it in Marketing, comes back to it. The link is inside one team but between two of its domains (Go-to-Market and Product Evolution), so only an agreed message crosses. Draft, written for the fifth open register (pt5-024, 11 December 2026); `pt-product-evolution` agreed to it as written (stage 2, 11 December 2026); its receiving operation is still not named (open question 1).
 
 ## Context-map link realized
 
@@ -75,5 +75,5 @@ An **agreed message** between two domains of one team. It is not an approval gat
 
 ## Open questions
 
-1. Needs `pt-product-evolution`'s agreement (pt5-024): that the review comes back as recorded, and which operation on its side takes it in. No receiving operation is named.
+1. Agreement settled in part (pt5-024; `pt-product-evolution`, fifth open register stage 1, 11 December 2026): it agrees to the contract as written, that the review comes back only once a person records it and changes no roadmap. Still open: which operation on its side takes the review in. No receiving operation is named; `pt-product-evolution` has a Proposal (Roadmap prioritization's `record-prioritization-proposal` takes it as a conditional input) that needs a decision.
 2. Whether an event carries the review. None is defined here.

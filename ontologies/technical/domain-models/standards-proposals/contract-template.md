@@ -1,6 +1,6 @@
 ---
 id: tech:standards-proposal/contract-template
-status: proposed
+status: approved
 owner: Technical Team (Architecture & Standards)
 contributors: [Technical Team (Knowledge Engineering)]
 sources:
@@ -19,5 +19,7 @@ sources:
 **Checks before the decision.** Business Support's security check: passed. Compliance's check: passed, with no condition (fifth open register, mgmt5-023).
 
 **Decision.** Standards (Management Team, Shared Operations) decides, with the CTO agent's agreement. The agent teams agreed option (a), approve unchanged, by consent on 11 December 2026 (fifth open register, mgmt5-023). This file's status becomes `approved` only once Standards' decision is recorded in the Management domain map's "Decisions from review" (`mgmt-shared-operations`, tech5-052).
+
+**Approved.** Standards' decision is recorded in `ontologies/management/domain-models/domain-map.md`, Decisions from review (11 December 2026; mgmt5-023, mgmt5-024, mgmt5-025, X1), and the template and schema edits are made (tech5-052).
 
 **When approved.** Remove the `TEMPLATE STATUS: Proposed` comment from `ontologies/_templates/contract.md`; nothing else in the template changes.

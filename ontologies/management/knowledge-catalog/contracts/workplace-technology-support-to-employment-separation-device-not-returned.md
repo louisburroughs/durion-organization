@@ -58,7 +58,7 @@ Event: `mgmt:event/device-provisioning-and-lifecycle/device-not-returned`, emitt
 | --- | --- | --- | --- |
 | The renewed request for a decision on an overdue device | The device id and the overdue flag only: the device has stayed still pending for more than 30 calendar days | no | 30 calendar days after the device was recorded as not returned, if no written off or recovered status has come back (The Board, P-05, mgmt4-065, fourth open register); then again every 30 calendar days until a decision is recorded or the device is returned (The Board, P-11, fifth open register, mgmt5-034, draft) |
 
-Sent by `mgmt:operation/workplace-asset-register/request-overdue-device-decision`. No event id yet: Employment & separation's consuming operation is not named (for `mgmt-human-resources`).
+Sent by `mgmt:operation/workplace-asset-register/request-overdue-device-decision`. Event (*Proposal*, fifth open register, stage 2, at `mgmt-human-resources`' request): `mgmt:event/workplace-asset-register/overdue-device-decision-requested`, for `mgmt:operation/offboarding/record-device-not-returned-decision` to consume (its `consumes` entry is `mgmt-human-resources`').
 
 ## Required
 

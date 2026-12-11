@@ -54,3 +54,7 @@ None. The archive stays inside Business analytics methods & training and Marketi
 3. How the retirement of a reporting standard that Standards has approved for company-wide reporting works (Marketing & Analytics Enablement 10; contract open question 8).
 4. bss5-084 (identifiable customer data by state or province): parked again by E-03; federal only. bss5-088 (advertising and marketing-consent rules): the host is kept listed for a retry (E-04); nothing for this agent to change until the research librarian returns.
 5. The specifications of the five existing withdraw operations have no scenario for an early move refused with `bss.not-ready.notice-period-not-ended`; no source asks for one, so none was added.
+
+## Stage 2
+
+No row in `apply/` is addressed to this domain's files (searched every notes file for the agent name and the eleven capability slugs); `validate_tools.py` and `validate_catalog.py` report no error in this domain's files (the three tool errors are in `quote-comparison.yaml`, `break-glass-access-custody.yaml` and `risk-insight-sharing.yaml`, owned by other domains), so nothing was applied and nothing is needed from a steward.

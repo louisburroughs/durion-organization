@@ -472,9 +472,9 @@ access_capabilities:
   - pt:role/account-executive
   - mgmt:role/corporate-buyer
 - id: bss:access/contract-drafting
-  label: TODO
-  description: TODO
-  described: false
+  label: Passing Service usage & demand reporting the count of deal requests
+  description: Pass each team's count of deal requests for the period to Service usage & demand reporting; a count only, never deal terms, names, values or wording.
+  described: true
   permissions:
   - bss:permission/contract-drafting/notify-deal-request-count
   basis: owned_by

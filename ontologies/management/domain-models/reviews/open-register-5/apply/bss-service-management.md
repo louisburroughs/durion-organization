@@ -66,3 +66,22 @@ None. `mgmt.undecided.service-agreement-disagreement` is no longer cited in Busi
 3. The Business Support work coordinator is still not a caller of `read-usage-report` (competency question `bss-usage-03`). No row reaches Project management for the capacity review.
 4. The deal-request count's kind and event (bss5-043, `bss-legal`). My receiving side follows in Stage 2.
 5. Dollar cap and limit values: set at the first operating budget (P-02); `bss.undecided.delegated-limit-values` stays until then.
+
+## Stage 2
+
+Rows applied:
+
+| Row (from) | File | Change |
+| --- | --- | --- |
+| bss5-043 (`apply/bss-legal.md`, Other domains' files) | `ontologies/business-support/tools/operations/service-usage-recording.yaml`, input "Count of deal requests" note | "Which Contract support operation sends it is bss-legal's to name." replaced by the sender `bss:operation/contract-drafting/notify-deal-request-count` (bss5-043), marked as a Proposal name still to be confirmed (bss-legal Open point 1). (applied) |
+| W bss5-024 (`apply/tech-team-management.md`, Changed) | `ontologies/business-support/knowledge-catalog/contracts/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports.md` | Open question 2 closed; Owner section names the consumer `tech:operation/budget-tracking/record-spend-against-budget`; source `README.md (W bss5-024)` added. (applied) |
+
+Rows not applied:
+
+- `knowledge-catalog/capabilities/service-usage-recording.md` (deal-requests point) and `knowledge-catalog/contracts/service-usage-recording.md` (input row) still say "Which Contract support capability sends the count is not named". No row names this change, and the operation's name is still a Proposal (bss-legal Open point 1). (not applied: no row; update once the name is confirmed)
+- `knowledge-catalog/contracts/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports.md` open question 2 (no Management consumer written): `apply/mgmt-team-management.md` says `record-spend-against-budget` in `budget-spend-tracking.yaml` now consumes the usage report, but no row addresses this contract. (not applied: no row; candidate for the same closure as the Technical contract)
+- Business Support budget-to-actuals `events` entry (bss5-024) and membership member-count operations (R-01): other domains' files, listed in step 1. (not applied: not mine)
+
+Checks: `validate_tools.py` reports 2 errors, neither in my files (`quote-comparison.yaml` autonomy, `break-glass-access-custody.yaml` verb `reassign`). `validate_catalog.py`: 0 errors.
+
+Still needed from a steward: nothing new. Step 1's graph and error-code items stand.

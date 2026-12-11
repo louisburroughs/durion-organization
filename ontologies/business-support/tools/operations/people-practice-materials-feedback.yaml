@@ -157,7 +157,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "P-04 sets the period and deletion; a legal hold pauses it (fifth open register, bss5-053). Still open: whether Records management & retention's schedule lists the period (bss5-030, for bss-data-management-security)."
+    open_note: "P-04 sets the period and deletion; a legal hold pauses it (fifth open register, bss5-053). The period and the hold are listed in Records management & retention's schedule, entry \"Feedback on people-practice materials\" of `bss:catalog/capability/retention-schedule-management` (bss5-030, bss5-053)."
 
 events:
   - id: "tech:event/learning-effectiveness-review/materials-feedback-handed-over"

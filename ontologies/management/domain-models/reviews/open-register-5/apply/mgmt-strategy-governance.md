@@ -110,3 +110,34 @@ All under `ontologies/management/`.
 5. **The Management Team's own purchase above its limit.** No row or message is named from Team budget to Governance (mgmt5-005).
 6. **The upper dollar cap's figure** waits for the first operating budget (P-02).
 7. **Generators.** `generate_tools.py` must run for the two new permissions (`issue-stall-notice`, `record-venture-envelope`), and `generate_catalog_index.py` for the new contract. `validate_tools.py` reports only those missing permissions for this domain's files. `validate_catalog.py` reports no errors in this domain's files.
+
+## Stage 2
+
+Rows addressed to this agent in `apply/`, all in `ontologies/management/`.
+
+### Applied
+
+- `tools/operations/escalated-deadlock-resolution.yaml` (from `tech-team-management`; tech5-019, tech5-037, tech5-038) (applied):
+  - `consumes` `tech:event/escalation-to-management/matter-escalated` on `read-escalated-decision`, and `tech:event/escalation-to-management/escalation-withdrawn` on `record-resolution` (resolution stops, as for pt4-038). Both on `tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters`.
+  - `emits` `management-decision-returned`, `board-answer-returned` and `escalation-stalled` on that Technical contract.
+  - Open questions 1 and 4 updated.
+- Same file (from `bss-team-management`) (applied): the three return events also emitted on `bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters`. With step 1's entries, this mirrors Business Support's six `consumes` entries.
+- Same file (from `pt-management`) (applied): open question 1 now says that the Product Team's contract lists the return events. The `send-stall-notice` / `issue-stall-notice` name stays open (step 1, open point 1).
+- `tools/operations/tmlu-procedure-stewardship.yaml` (from `tech-team-management` and `mgmt-human-resources`; pt5-029, tech5-019) (applied): `consumes` `pt:event/tmlu-record-keeping/tmlu-original-handed-over` and `tech:event/tmlu-record-keeping/tmlu-original-handed-over` on `record-original-custody`. They are on each team's `responsibilities-tmlus-to-governance-original-tmlu` contract.
+- `knowledge-catalog/{capabilities,contracts,specifications}/risk-appetite-setting.*` (from `mgmt-risk-compliance`; P-06, mgmt5-046) (applied):
+  - Each of the six categories now has its sentence, level and tolerance measures, as in `capabilities/risk-appetite-reporting.md`.
+  - The thresholds are for The Board after four quarterly team risk reports. The three financial measures stay open, and the "needs evidence" flag is kept.
+  - The specification has one new scenario and an updated header. The stale "which six categories is not recorded" is removed.
+- `tools/operations/product-succession-and-retirement.yaml` (from `pt-product-evolution`, optional) (applied): the first open question names the consumer `pt:operation/product-retirement-execution/record-retirement-complete` (pt5-028, mgmt5-070). The comment already named it, and "Proposed" was dropped in step 1.
+- Already done in step 1, no change: `strategic-partnership-planning.yaml` events (`tech-experimentation-innovation`, mgmt5-073); `venture-envelope-set` and its contract (`mgmt-finance-investor-relations`); P-31 in the team-failure policy (`pt-management`).
+
+### Not applied
+
+- From `tech-talent-development`: a `consumes` for `tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding` (tech5-019). Not applied: no source names the receiving operation.
+- `bss:event/escalation-to-management-team/matter-escalated`: Business Support's tool design emits it on its escalated-matters contract, but no row asks for this domain's `consumes`. Not added. It needs a row from `bss-team-management`.
+- From `mgmt-team-management`: the glossary "Deadlock (of the Management Team)" (C-01). Not applied: the glossary belongs to the steward. This agent agrees with the wording, citing `own-deadlock-handling` guarantees 16 and 17.
+
+### Still needed
+
+- **Steward or main session:** run `generate_tools.py` for this domain's new permissions (`issue-stall-notice`, `record-venture-envelope`). No new permission comes from stage 2.
+- **The Board:** confirm `issue-stall-notice` against `send-stall-notice`.

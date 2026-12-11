@@ -63,3 +63,7 @@ Sources: `BOARD-ANSWERS.md` (P-09, P-18, P-28, P-29), `FINAL-SET.md` (bss5-051, 
 3. **Graph edge for bss5-052.** No source names a `relates_to` from `bss:capability/profit-participation-calculation` to `bss:subdomain/team-budget-profit-share-allocation`. The steward should decide whether it mirrors bss5-062.
 4. **P-28.** The time limit after which a held share lapses is for The Board to set. Needs evidence on deferred-pay rules: US federal, the states where members work (parked under E-03), and Canada. This is not in the RAG.
 5. No scenario was added for P-18. Guarantee 11 keeps "no scenario" until the cap has a dollar amount.
+
+## Stage 2
+
+No row in `apply/` is addressed to `bss-financial-advisory` or to my capabilities' files (searched every notes file for the agent name and the slugs of profit-participation-calculation, cost-allocation, product-p-l-reporting, credit-and-refund-advice, funding-and-phasing-options, budget and expense advice, and the alternatives policy). `validate_tools.py`: 3 errors, none in my files (quote-comparison, break-glass-access-custody, risk-insight-sharing). `validate_catalog.py`: 0 errors. Still needed from the Business Support steward: open points 1 (P-29 reading) and 3 (graph edge for bss5-052) above.

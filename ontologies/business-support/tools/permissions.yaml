@@ -814,8 +814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Pass each team's count of deal requests for the period to Service usage & demand reporting; a count only, never deal terms, names, values or wording.
+  described: true
 - id: bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -3834,8 +3834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish the quote-comparison template, one fixed table that every comparison follows.
+  described: true
 - id: bss:permission/records-disposal/check-disposal-allowed
   capability: bss:capability/records-disposal
   kind: query

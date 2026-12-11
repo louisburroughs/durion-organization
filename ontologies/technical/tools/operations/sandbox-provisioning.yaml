@@ -52,6 +52,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061; Data Management & Security's answer governs, FINAL-SET A6; both lists allowed, K-21). A copy of a product's own application counts as a non-personal artifact only on P-21's four conditions (code, configuration and schema only; secrets, keys and production addresses removed; no customer or personal data; the owning Product Team agreed), and personal data in product material is masked before hand-over (C-05, a Business Support privacy-policy rule; no method named). No context-map row carries the rule (contract open question 3)."
+      - fact: "Masked product material, with its masking statement"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "Only when product material is to be placed in the sandbox. Sent by pt:operation/sandbox-environment-provisioning/hand-over-product-material (Proposal): code, configuration and schema only, with the statement that personal data is masked, the method and its version, the date, the confirming role and the masking record id (fifth open register, pt5-059, bss5-041, 11 December 2026, draft). tech.declined.data-not-allowed-in-sandbox stays. The context-map row is not drawn yet."
     outputs:
       - fact: "The ready sandbox"
         to: "tech:subdomain/technology-research-experiments"

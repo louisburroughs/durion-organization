@@ -98,3 +98,26 @@ These are for the steward. The Technical graph has all the role nodes, so no new
 3. tech5-042 part 2 (end-of-employment fact from Employment & separation) is in `tech-team-management`'s and `mgmt-human-resources`' files. Nothing in mine.
 4. The Business Support hand-over (C50) is still without a contract. The tool design still lists the Business Support output with no event.
 5. These personal-data flags are not yet reviewed by Data Management & Security (tech5-026): the new contract's two facts, and the hold notice where it names a member.
+
+## Stage 2
+
+Rows addressed to `tech-talent-development` in other notes: one, from `apply/bss-team-management.md`. Nothing committed.
+
+**Applied**
+
+- `ontologies/technical/tools/operations/member-transfer-handover.yaml` (C50, bss5-022) (applied):
+  - two `events` entries added, `hand-over-made-to-receiving-team` and `member-declined-move`, on `bss:catalog/contract/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over`, counterpart `bss:subdomain/membership-hiring`, from `hand-over-skills-and-development-needs`;
+  - output "That the member has declined the move" to `bss:subdomain/membership-hiring` added, so the decline event has its fact;
+  - the two "receiving team's selection" input notes, the hand-over `open_note`, the `read-hand-over` `open_note` and the first `open_questions` entry no longer say the Business Support row has no contract.
+
+**Not applied**
+
+- None. Step-1 point 4 (Business Support hand-over without a contract) is closed by this.
+
+**Still needed from others**
+
+- `bss-team-management`: a Business Support operation that consumes the two events. No source names one (that contract's open question 1).
+- `steward-technical`: the `documented_by` edge from the Technical sender to the Business Support contract node, once the Business Support graph has it (steward-technical note, line 63).
+- Talent Development contracts and the capability `member-transfer-handover.md` still mention C50 as open (`advancement-transfer-pathways-to-membership-hiring-member-hand-over.md` open question 3, `member-transfer-handover.md` contract, `member-transfer-handover.feature` header). No apply row names these changes, so they wait for an exact row.
+
+**Checks:** `validate_tools.py` OK and `validate_catalog.py` 0 errors. My files have one warning left: no tool design consumes `members-available-for-forming-or-rebuilding` (tech5-019). The consumer belongs to Management Product portfolio management, and no source names the operation.

@@ -25,7 +25,7 @@ sources:
 
 Promises Enterprise risk (Management Team) that the results of a Product Team's recovery tests reach it from SRE, for the corporate continuity plan. It is a report and never a gate: nothing the team does waits on Enterprise risk (fourth open register, mgmt4-056 row 3).
 
-The contract id and its event id are **Proposals** (fifth open register, pt5-030, W): they stand until `mgmt-risk-compliance`, the receiving side, agrees.
+The contract id and its event id are agreed by `mgmt-risk-compliance`, the receiving side, which consumes the event in `corporate-continuity-planning.yaml` (`propose-continuity-plan`) (fifth open register, pt5-030, stage 2).
 
 ## Context-map link realized
 
@@ -75,10 +75,10 @@ An **agreed message** out of the team. It is not an approval gate.
 ## Links
 
 - Capability contracts on each side: [`recovery-exercising.md`](recovery-exercising.md) (guarantee 6); Management side: `mgmt:catalog/contract/corporate-continuity-planning` (input "A Product Team's recovery results").
-- Event: `pt:event/recovery-exercising/recovery-results-reported` (Proposal), emitted by `pt:operation/recovery-exercising/approve-recovery-result`.
+- Event: `pt:event/recovery-exercising/recovery-results-reported`, emitted by `pt:operation/recovery-exercising/approve-recovery-result` and consumed by `mgmt:operation/corporate-continuity-planning/propose-continuity-plan`.
 - Decisions: fourth open register, mgmt4-056 row 3; fifth open register, pt5-047 and pt5-030.
 
 ## Open questions
 
-1. The contract id and the event id are Proposals until `mgmt-risk-compliance` agrees and adds the `consumes` entry on its side (`corporate-continuity-planning.yaml`).
+1. Closed (fifth open register, pt5-030, stage 2): `mgmt-risk-compliance` agrees the contract id and the event id, and the `consumes` entry is in `corporate-continuity-planning.yaml`.
 2. How often results are sent beyond each confirmed rehearsal is not recorded (`recovery-exercising` open question 5).

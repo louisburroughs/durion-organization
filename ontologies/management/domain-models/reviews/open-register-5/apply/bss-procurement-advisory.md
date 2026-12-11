@@ -43,3 +43,11 @@ Domain: Procurement Advisory (Sourcing & purchasing advice, Vendor management ad
 - No cross-domain contract for Procurement to Sourcing & purchasing advice; whose it is to write is not named.
 - Where the quote-comparison template is published, and the template text itself, not recorded.
 - Personal-data flags for a sole-trader vendor (C-02), for Privacy & data protection.
+
+## Stage 2
+
+- **Rows from other domains addressed to my files:** none. A search of every file in `apply/` for `bss-procurement-advisory` and this domain's nine capability slugs found only my own notes; the steward and cartographer notes name no change to my files.
+- **Tool-check error fixed (applied):** `business-support/tools/operations/quote-comparison.yaml`, `bss:operation/quote-comparison/publish-quote-comparison-template` failed "an AI-autonomous command is unattended with review after effect" (named in `apply/steward-management.md`). Added `mode: deterministic`, the capability's graph secondary mode (`mode_secondary: [deterministic]`): publishing the fixed table of contract guarantee 10 (P-15, bss4-069) takes no AI judgment, and the Procurement guidance curator stays the caller and the after-effect approver. Precedent: `renewal-and-exit-advice.yaml`, `issue-advice-not-ready-warning`. Steward to confirm the mode with the points to confirm.
+- **Checks:** `validate_catalog.py` reports 0 errors; `validate_tools.py` now passes (OK). Its warning that `bss:permission/quote-comparison/publish-quote-comparison-template` had a TODO description is fixed: description written in `business-support/tools/permissions.yaml`, `described: true` (applied).
+- **Checked, nothing to do:** the steward applied the stage 3 graph change for `bss:journey/over-limit-purchase-advice` (bss5-049, R-05). `mgmt-shared-operations` added the `shared-vendor-listed` output to `bss:subdomain/sourcing-purchasing` (mgmt5-028), mirroring my `consumes` entry. `bss.undecided.vendor-check-required` is no longer in `vendor-security-requirements.md` or `external-training-programme-sourcing.md`.
+- **Still needed from a steward / main session:** run `generate_tools.py --check` after the mode change; `competency-questions.md` still cites `bss.undecided.vendor-check-required` (steward-business-support open point 2).

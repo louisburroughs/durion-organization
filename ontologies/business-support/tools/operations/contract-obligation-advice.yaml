@@ -38,12 +38,12 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: conditional
-        note: "Unclear licence terms offered for an evaluation trial, with those terms provided (two-way row, tech4-046; fifth open register, bss5-042). The terms stand in for the signed contract. A needed change of terms is a separate request, not this question."
+        note: "Unclear licence terms offered for an evaluation trial, with those terms provided (two-way row, tech4-046; fifth open register, bss5-042; cross-domain contract tech:catalog/contract/automation-agent-tooling-to-contract-support-unclear-licence-terms, no event named). The terms stand in for the signed contract. A needed change of terms is a separate request, not this question."
       - fact: "The team's question"
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false
         required: conditional
-        note: "As above (two-way row, tech4-046; fifth open register, bss5-042)."
+        note: "As above (two-way row, tech4-046; fifth open register, bss5-042; cross-domain contract tech:catalog/contract/technology-research-experiments-to-contract-support-unclear-licence-terms, consumed as the event below)."
       - fact: "The signed contract and its history"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true

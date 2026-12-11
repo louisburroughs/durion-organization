@@ -6344,8 +6344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Mask the personal data in product material inside the team's environment by the approved method version, state the masking, and hand it over to a Technical Team sandbox or for reverse engineering; nothing unmasked leaves.
+  described: true
 - id: pt:permission/sandbox-environment-provisioning/list-sandboxes
   capability: pt:capability/sandbox-environment-provisioning
   kind: query
@@ -7634,8 +7634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a usability participant's fresh, separate consent to a new use of session material, with a reference to the team's consensus on that use.
+  described: true
 - id: pt:permission/usability-testing/dispose-research-material
   capability: pt:capability/usability-testing
   kind: command
@@ -7644,8 +7644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of session material in the product research repository when its schedule period ends, after a legal-hold check, keeping a disposal record with no content.
+  described: true
 - id: pt:permission/usability-testing/read-usability-findings
   capability: pt:capability/usability-testing
   kind: query

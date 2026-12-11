@@ -81,3 +81,29 @@ Retire: none from this domain. `pt.undecided.failed-migration-or-unaccepted-setu
 - pt5-030: the recovery-results event and contract ids are Proposals until `mgmt-risk-compliance` agrees.
 - The tool check will report errors for the four new codes until the steward adds them in step 2.
 - No figure added. No personal data recorded.
+
+## Stage 2
+
+Paths under `ontologies/product-team/`. No commit, push or branch switch.
+
+### Rows applied
+
+- (applied) `mgmt-risk-compliance` row, pt5-030: `knowledge-catalog/contracts/sre-to-enterprise-risk-recovery-results.md` loses the Proposal mark (intro, Links) and open question 1 is closed: the receiving side agrees and `mgmt:operation/corporate-continuity-planning/propose-continuity-plan` consumes the event (checked in `corporate-continuity-planning.yaml`). Same wording carried into `tools/operations/recovery-exercising.yaml` (event comment; its open question removed) and `knowledge-catalog/contracts/recovery-exercising.md` (Links, open question 1).
+- (applied) `bss-data-management-security` row, P-14: `hand-over-product-material` in `tools/operations/sandbox-environment-provisioning.yaml` cites privacy requirements point 15 (`bss:catalog/policy/privacy-requirements-published-once-for-every-team`) on the method input, and its hand-over record now carries the masking method version used; the contract's hand-over record row says the same.
+- (applied, already done in step 1) `bss-data-management-security` rows pt5-061 (`dispose-research-material`: legal-hold check before each disposal, content-free disposal record) and pt5-062 (backup and restore guarantee 9 and its scenario). Checked; no change.
+- (applied) Steward's retired-code prose: `knowledge-catalog/capabilities/usability-testing.md` open question 5 now names `pt.not-permitted.discovery-research-outside-safeguards`, replacing the retired `pt.undecided.research-with-non-customers` (pt5-057).
+- (applied) pt5-017, this domain's part: descriptions written and `described: true` in `tools/permissions.yaml` for `hand-over-product-material`, `usability-testing/record-new-use-consent`, `usability-testing/dispose-research-material`.
+- Steward's proposed "What the caller does next" and "Retry" for the four new codes in `errors.md`: read; they follow the meanings given. No objection.
+
+### Rows not applied
+
+- (not applied: the id is not named) pt5-030, fault-warning half. `tech-delivery-practices-tooling` named no fault-warning event id or contract for `issue-fault-warning` (its note covers only the security-finding referral, tech5-064), so no `consumes` was added on `delivery-pipeline-operation.yaml`.
+- (not applied: no exact change named) `tech-ai-agent-engineering` open point 2 (tech5-061): whether `delivery-pipeline-operation` needs a line that a failed automation step is a result reported to the team, and that the team sets whether it stops its own pipeline or release. FINAL-SET tech5-061 states the rule; neither file nor wording is named, and the contract has no such line today. Left open for this domain to propose with the Product Team steward.
+- (not applied: files not this domain's) `pt.undecided.failed-migration-or-unaccepted-setup` prose in `customer-environment-and-data-migration.md` and its specification: `pt-customer-experience`'s files.
+
+### Still needed
+
+- Steward (Product Team) / graph: nothing new. `documented_by` for the two cross-domain contracts stays the steward's call.
+- `tech-delivery-practices-tooling`: name the fault-warning event and its cross-domain contract; then this domain adds the `consumes`.
+- Main session: pt5-034 (`pt:access/go-live-readiness-check` grouping) and the duplicate `pt:access/production-ai-agent-oversight` remain generator issues.
+- Validators: `validate_catalog.py` 0 errors. `validate_tools.py` 2 errors, neither in this domain's files (Business Support `quote-comparison.yaml` approval; Management `break-glass-access-custody.yaml` verb `reassign`). Run started before the permission descriptions were written; those touch only `description`.

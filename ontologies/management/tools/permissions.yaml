@@ -706,16 +706,16 @@ permissions:
   ai_agent: none
   description: Lets a person record that emergency access to a critical account was reset after it was used.
   described: true
-- id: mgmt:permission/break-glass-access-custody/reassign-emergency-access-custody
+- id: mgmt:permission/break-glass-access-custody/hand-over-emergency-access-custody
   capability: mgmt:capability/break-glass-access-custody
   kind: command
   operations:
-  - mgmt:operation/break-glass-access-custody/reassign-emergency-access-custody
+  - mgmt:operation/break-glass-access-custody/hand-over-emergency-access-custody
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person hand custody of emergency access to the remaining holder of the Workplace technology administrator role when a holder leaves, and change the stored emergency credentials.
+  described: true
 - id: mgmt:permission/break-glass-access-custody/check-emergency-access-custody
   capability: mgmt:capability/break-glass-access-custody
   kind: query

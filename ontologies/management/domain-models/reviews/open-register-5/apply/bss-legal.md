@@ -77,3 +77,21 @@ Items carried through for the Legal domain (Contract support, Regulatory & compl
 3. The agreement back on the research-agreement row has no event id; no source names one (bss4-034).
 4. The new `notify-deal-request-count` and the tech consumes entries were not run through `validate_tools.py` here.
 5. Sanctions screening's legal basis (US: OFAC; Canada differs) is still not in the RAG (bss5-078, research under E-01).
+
+## Stage 2
+
+Rows applied:
+
+- `tech-ai-agent-engineering` (bss5-042) (applied): `knowledge-catalog/contracts/contract-obligation-advice.md` output row and Links now name both Technical cross-domain contracts on the receiving side (`automation-agent-tooling-to-contract-support-unclear-licence-terms`, `technology-research-experiments-to-contract-support-unclear-licence-terms`), replacing "no cross-domain contract written". `tools/operations/contract-obligation-advice.yaml`: the two Technical inputs' notes cite their contract ids. `automation-agent-tooling` was already a source of the question in stage 1.
+- Own stage 1 row, bss5-043 (applied): `tools/permissions.yaml` `bss:permission/contract-drafting/notify-deal-request-count` description written, `described: true`; `tools/access-capabilities.yaml` `bss:access/contract-drafting` label and description written, `described: true` (warning cleared). Both are generated files that keep hand-written descriptions.
+- `pt-product-evolution` (pt5-052) and `pt-finance` (bss5-045 guarantee): already done in stage 1 (compliant-path-design input; signature-routing guarantee 18). Nothing more.
+
+Rows not applied:
+
+- `tech-experimentation-innovation`, `tech-ai-agent-engineering`, `steward-technical`: an event for Contract counsel's answer back on the licence rows (not applied: no source names an event id; the answer goes back on the two-way rows without one).
+- `pt-go-to-market` (pt5-025): whether Signature routing reads the team's approval or an event carries it (not applied: no source decides; Legal can live with either).
+- `bss-service-management` (bss5-043): receiving side in `service-usage-recording.yaml` is theirs; the sender is `bss:operation/contract-drafting/notify-deal-request-count` (not `report-`, which the tool check rejects).
+
+Checks: `validate_tools.py` OK (0 errors; no warning left in Legal's files); `validate_catalog.py` 0 errors.
+
+Still needed from a steward: Business Support steward, the mirror edge from `bss:subdomain/contract-support` to the Automation & agent tooling licence contract as well as the Technology research & experiments one (graph); confirm the `notify-` id for bss5-043 (open point 1).

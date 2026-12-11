@@ -91,3 +91,27 @@ Team Management domain (Management Team). Sources: `BOARD-ANSWERS.md` (P-07, R-0
 - **bss5-055:** the two request operations and their candidate event ids are this agent's Proposal. The cross-domain contract for the row is Business Support's to write.
 - **tech5-045:** `tech:event/member-transfer-handover/member-declined-move` has no Management consumer yet. No source names the receiving operation.
 - **mgmt5-006:** the stall notice and its events are Governance's (`escalated-deadlock-resolution`). Nothing changed here.
+
+## Stage 2
+
+Rows addressed to `mgmt-team-management` in `apply/`, checked against this domain's files on 11 December 2026.
+
+**Applied (already in place from step 1; checked, no further edit):**
+- `bss-coaching-advice.md` (mgmt5-038): `mgmt:operation/own-deadlock-handling/request-steps-already-taken` and the emitted `mgmt:event/own-deadlock-handling/steps-already-taken-requested` are in `tools/operations/own-deadlock-handling.yaml` and `knowledge-catalog/contracts/own-deadlock-handling.md`; Business Support's deadlock-coaching contract cites the same id. (applied)
+- `bss-service-management.md` (bss5-024): `budget-spend-tracking.yaml` consumes `bss:event/team-usage-reporting/usage-report` under `bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports` on `record-spend-against-budget`; the contract file exists. Operation confirmed by the owner. (applied)
+- `mgmt-shared-operations.md` (mgmt5-005, X13): `team-spending-decisions` entry, contract and tool design carry the X13 wording and send the output to `mgmt:subdomain/payables` (Team purchase payment). (applied)
+- `tech-talent-development.md` (tech5-045): `new-member-onboarding.yaml` `read-onboarding-context` consumes `tech:event/member-transfer-handover/hand-over-made-to-receiving-team` under `tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over`; its `open_note` is updated. (applied)
+
+**Not applied:**
+- `bss-people-enablement.md` (bss5-055): "name the request operation and event". (not applied: no source names them; the two operations `request-partner-search` and `request-partner-engagement-help` and the candidate event ids stay this agent's step-1 Proposal, pending Business Support's cross-domain contract.)
+- `bss-service-management.md` (bss4-056, R-01): member-count output to `bss:subdomain/service-usage-demand-reporting`, caller `mgmt:role/management-membership-steward`. (not applied: no source names the operation or the capability that carries it.)
+- `tech-talent-development.md`: a Management consumer for `tech:event/member-transfer-handover/member-declined-move`. (not applied: no source names the receiving operation.)
+- `mgmt-risk-compliance.md` (mgmt5-081): whether the Management Team's own team-report row (Project management to Enterprise risk) gets a cross-domain contract. (not applied: no decision; `record-risk-insight` keeps no `consumes` entry until a contract exists.)
+
+**Checks:** `validate_tools.py` reports 2 errors, neither in this domain's files (`bss quote-comparison`; `mgmt break-glass-access-custody` verb `reassign`, owned by `mgmt-shared-operations`). `validate_catalog.py` exits 0.
+
+**Still needed from a steward or other agent:**
+- A decision on mgmt5-081 (contract or not for the Management Team's internal team-report row), with `mgmt-risk-compliance`.
+- Business Support's recruiting-partner contract for bss5-055 (`bss-people-enablement`); then this domain names the events.
+- A source naming the member-count operation (R-01) and the `member-declined-move` consumer.
+- Step-1 points still open: guarantee 12 of `own-deadlock-handling` (retire or keep); P-07 figure set at the first operating budget.

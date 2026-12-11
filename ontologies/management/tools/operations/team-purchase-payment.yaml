@@ -25,18 +25,19 @@ operations:
     purpose: "Record a purchase a team has made within its limits and passed on, as a payment due."
     kind: command
     when_to_use: >-
-      Use it when a Product Team, or the Business Support Team for its own budget, passes on a
+      Use it when a Product Team, the Business Support Team for its own budget, or the
+      Management Team for its own team purchases (fifth open register, mgmt5-005), passes on a
       purchase it has made and confirmed, so that the supplier can be paid in a payment run.
     when_not_to_use: >-
       It is not an approval of the purchase and never weighs the team's choice. Do not use it
       for a purchase placed for the corporation through Procurement. For a purchase by the
-      Technical Team or the Management Team's own budget it stops, because that is not decided.
+      Technical Team it stops, because that is not decided.
     inputs:
       - fact: "The purchase for payment"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "Carries the team's confirmation that what was bought was received (Shared Operations 9; Product Team contract purchasing-outside-services-to-payables-purchases-for-payment). Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
+        note: "Carries the team's confirmation that what was bought was received (Shared Operations 9; Product Team contract purchasing-outside-services-to-payables-purchases-for-payment). Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Or from mgmt:subdomain/team-budget-profit-share-allocation for the Management Team's own team purchases, recorded in mgmt:capability/team-spending-decisions (fifth open register, mgmt5-005 and X13, 11 December 2026). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
       - fact: "The team's limit"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -70,10 +71,11 @@ operations:
         - "mgmt:role/payables-specialist"
         - "pt:role/team-purchasing-coordinator"
         - "bss:role/bss-budget-steward"
+        - "mgmt:role/management-budget-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The Business Support Team's own purchases are paid as a Product Team's (Team Management 12), so its budget steward is a caller. Above the limit is settled: the purchase is recorded only with the Management Team's recorded decision (Q-024; mgmt.not-ready.above-limit-purchase-not-decided). Whether the Technical Team or the Management Team's own budget may pass a purchase on, the limit's value and what the purchase carries are open (contract open questions 1 to 3)."
+    open_note: "The Business Support Team's own purchases are paid as a Product Team's (Team Management 12), so its budget steward is a caller. Above the limit is settled: the purchase is recorded only with the Management Team's recorded decision (Q-024; mgmt.not-ready.above-limit-purchase-not-decided). The Management Team's own team purchases are paid here too, so its budget steward is a caller (mgmt5-005). Whether the Technical Team may pass a purchase on, the limit's value and what the purchase carries are open (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/team-purchase-payment/check-team-purchase-payment"
     purpose: "Check what has become of a purchase a team passed on: waiting, paid, or stopped on an open question."
@@ -183,5 +185,5 @@ events:
 
 open_questions:
   - "The purchase for payment arrives as the Product Team's event under its cross-domain contract (open register 2, Confirmation 23); the payment for recording stays inside Finance & Investor Relations."
-  - "record-team-purchase-for-payment takes the Business Support Team's own purchases (Team Management 12), but no context-map row carries them to Payables yet. No operation takes a purchase from the Technical Team or the Management Team's own budget."
+  - "record-team-purchase-for-payment takes the Business Support Team's own purchases (Team Management 12), but no context-map row carries them to Payables yet. The Management Team's own team purchases arrive from Team spending decisions on the row Team budget & profit-share allocation to Payables (mgmt5-005, X13); no event is written for them. No operation takes a purchase from the Technical Team."
   - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

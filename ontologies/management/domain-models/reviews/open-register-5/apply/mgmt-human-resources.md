@@ -74,3 +74,21 @@ Rows for the cartographer, both sides where they cross a team:
 4. **mgmt5-009**: when the leaver signal is given, and its event id, stay open.
 5. **E-03** parks mgmt5-063, mgmt5-064 and mgmt5-065 (US state and Canadian provincial law on records, device deductions, and final pay, leave and overtime). No change.
 6. I did not run `validate_catalog.py` to the end, because other agents' edits were in flight. The partial `validate_tools.py` run showed no error in the files changed here.
+
+## Stage 2
+
+**Rows applied**
+- `apply/tech-team-management.md`, row 1 for `technical-team-placement.yaml` (tech5-018) (applied): `ontologies/management/tools/operations/technical-team-placement.yaml` gets a `consumes` entry for `tech:event/placed-person-admission/placement-declined` on `record-placement-decline`, under `tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement`, mirroring the `emits` entry in `ontologies/technical/tools/operations/placed-person-admission.yaml`. The event id stays a Proposal of `tech-team-management` (comment on the entry). The stale open question "no event is defined for the decline" now names the event.
+- `apply/mgmt-risk-compliance.md`, row for `people-risk-reported-in-aggregate-only.md` (P-16, bss5-065) (applied): point 5 of `ontologies/management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md` gets the P-16 sentence: a merged confidential-service line sends no reason; a withheld line sends the periods and "withheld under P-15" only, never a count or a team. The number of periods stays for The Board to set. `BOARD-ANSWERS.md` (P-16) added to `sources`. Note: the policy's Owner section names `mgmt:subdomain/enterprise-risk` as owner, with Organizational well-being bound by it; I applied it because the row addresses this agent as a shared policy.
+
+- `apply/mgmt-shared-operations.md`, row on the repeated overdue-device request (mgmt5-034, P-11) (applied): Shared Operations named the event in stage 2 (`mgmt:event/workplace-asset-register/overdue-device-decision-requested`, a Proposal, emitted by `request-overdue-device-decision`). `ontologies/management/tools/operations/offboarding.yaml` now consumes it on `record-device-not-returned-decision`, under `mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned`; the input note, the operation's open_note and the closing note say so.
+
+**Rows not applied**
+- `apply/tech-team-management.md`, row 1, second part (tech5-042 part 2) (not applied: no source names the event or operation for the end-of-employment fact for a declined person; my Proposal in Open point 1 stands, for agreement with `tech-team-management`).
+- `apply/mgmt-shared-operations.md`, row on the leaver notice (mgmt5-009): already done in step 1; nothing more.
+- `apply/mgmt-shared-operations.md`, Open point 4 (`mgmt-rolepay-01`, `mgmt.undecided.configuration-change-testing`): not retested here; no source names a change. Left open.
+
+**Still needed from a steward**
+- None. Graph and context map: nothing new from Stage 2.
+
+**Checks**: `validate_tools.py` OK (0 errors) and `validate_catalog.py` 0 errors, run after the first two edits; the YAML of the third edit parses. The warning "overdue-device-decision-requested: no tool design consumes it" is cleared by the third edit.

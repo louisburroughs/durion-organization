@@ -168,7 +168,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Retention risk review](retention-risk-review.feature) | 7 scenarios. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.feature) | 3 scenarios. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.feature) | 7 scenarios. | draft |
-| [Risk appetite setting](risk-appetite-setting.feature) | 6 scenarios. | draft |
+| [Risk appetite setting](risk-appetite-setting.feature) | 7 scenarios. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.feature) | 6 scenarios. | draft |
 | [Risk insight sharing](risk-insight-sharing.feature) | 6 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 12 scenarios. | draft |

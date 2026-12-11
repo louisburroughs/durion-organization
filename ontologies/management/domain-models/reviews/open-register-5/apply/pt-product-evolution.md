@@ -79,3 +79,25 @@ None. pt5-046 is explicitly "no context-map row". pt5-052, pt5-054 and pt5-028 u
 3. pt5-052: no event id is named for the request for compliant alternatives, so no `emits` entry was written. The tool check may warn.
 4. pt5-046: the graph form of a stage precondition is not named by any source (Graph changes needed 2).
 5. No checks or generators were run (`validate_tools.py`, `validate_catalog.py`, `generate_tools.py`); the four edited YAML files parse.
+
+## Stage 2
+
+Searched every file in `apply/` for `pt-product-evolution` and my 20 capability slugs. Three rows name me.
+
+**Rows applied**
+
+- `apply/pt-customer-experience.md`, pt5-054: conditional input and `consumes` entry for `pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued` in `tools/operations/improvement-outcome-review.yaml` (applied in step 1; checked present, lines 56 and 210). No new edit.
+- `apply/pt-management.md`, pt5-046: the receiving team's consensus as a precondition of stage 1 of `pt:journey/product-transfer` (applied: my files in step 1; the graph `gap` text by the Product Team steward, `apply/steward-product-team.md`). No new edit.
+
+**Rows not applied**
+
+- `apply/pt-go-to-market.md`, pt5-024, "name its receiving operation" for `marketing-to-product-roadmap-improvement-launch-review` (not applied: no source names the operation; my step 1 Proposal, a conditional input on `roadmap-prioritization`'s `record-prioritization-proposal`, needs a decision first). The agreement part is done (step 1, W rows).
+
+**Checks**
+
+- `python3 scripts/validate_tools.py`: 2 errors, neither in my files (`bss` `quote-comparison.yaml`, `mgmt` `break-glass-access-custody.yaml`). One warning in my files: `pt:event/product-results-reporting/product-results-reported` has no consumer. Left as is: no source names the consumer, and the consumer would be in another domain.
+- `python3 scripts/validate_catalog.py`: 0 errors.
+
+**Still needed from a steward**
+
+- None. `pt-ending-02` is already **partly** (pt5-016, `apply/steward-product-team.md`).

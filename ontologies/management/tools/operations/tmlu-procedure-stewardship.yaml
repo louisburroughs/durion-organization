@@ -241,6 +241,22 @@ events:
     counterpart: "mgmt:subdomain/employment-separation"
     operation: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
 
+  # Fifth open register, stage 2 (11 December 2026): the originals in from the Product Team and the Technical Team (pt5-029, tech5-019; event ids agreed by mgmt-human-resources).
+  - id: "pt:event/tmlu-record-keeping/tmlu-original-handed-over"
+    direction: consumes
+    fact: "The member's original TMLU record, with the fact and date of the hand-over, for a termination case"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu"
+    counterpart: "pt:subdomain/responsibilities-tmlus"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/record-original-custody"
+  - id: "tech:event/tmlu-record-keeping/tmlu-original-handed-over"
+    direction: consumes
+    fact: "The original of the member's TMLU, handed over when a termination case concerning the member has started; the team keeps a marked copy"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu"
+    counterpart: "tech:subdomain/responsibilities-tmlus"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/record-original-custody"
+
 open_questions:
   - "In tech:journey/first-tmlu-agreement, stage 4, only read-procedures is used: recording a first TMLU passes nothing to Governance (contract guarantee 3). What else the stage asks of this capability is open (contract open question 1)."
   - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. A Product Team or Business Support member's original comes the same way, from that team, only when the termination case starts (Confirmation 2): the sending operations are pt:operation/tmlu-record-keeping/hand-over-tmlu-original and bss:operation/tmlu-record-keeping/hand-over-tmlu-original (Q-038), and the Technical Team's tech:operation/tmlu-record-keeping/hand-over-tmlu-original, a draft Proposal (C-05)."

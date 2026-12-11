@@ -63,3 +63,26 @@ All paths are under `ontologies/product-team/`.
 4. **pt5-063.** Off-boarding does not yet list `mgmt:event/non-payment-service-stop/subscription-ended` under `consumes`. Whether that id is used is the Management Team's to define.
 5. **Figures not yet set:** the two P-26 minimums; the P-27 answer scale, and whether times count business or calendar hours; the dollar cap (P-03, set at the first operating budget). P-39's 30-day reopen window stays a figure not sourced.
 6. **Evidence still needed:** pt5-081, pt5-083 and pt5-089 (research librarian, under E-01 and E-02; states parked by E-03), and the P-26 privacy-law threshold.
+
+## Stage 2
+
+Paths are under `ontologies/product-team/`.
+
+**Rows applied**
+- `pt-product-evolution`, pt5-054: `tools/operations/feedback-collection-and-consolidation.yaml` (the `issue-improvement-feedback-evidence` `open_note` and the first `open_questions` item) and `knowledge-catalog/contracts/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md` (Exposed row "Feedback evidence on a delivered improvement") now say Improvement outcome review consumes the event. `improvement-outcome-review.yaml` already lists it under `consumes`. The event id was already accepted in step 1. (applied)
+- This domain's own open point 2, pt5-064: the entry id is now known. `knowledge-catalog/contracts/customer-discovery-research.md` (Rules enforced note, and the end of guarantee 8) and the open question on disposal in `tools/operations/customer-discovery-research.yaml` now cite `bss:catalog/capability/retention-schedule-management`, "Research records". (applied)
+- `pt-go-to-market`, pt5-063 (off-boarding carries billing's end date to `record-subscription-end` on row 112): already done in step 1. (applied)
+- `pt-product-ontology`, pt5-055 (add the suspected-catalog-error operation to `support-issue-pattern-capture.yaml`): already done in step 1 as `issue-suspected-catalog-error` (a *Proposal*), received by `rule-correctness-review/request-rule-review`. It emits no event, so there is no event id for `pt-product-ontology` to consume. (applied)
+
+**Rows not applied**
+- `pt-product-evolution`, pt5-054, "drop the Proposed mark on … the operation": (not applied: pt5-054 option A accepts only the event id (`FINAL-SET.md`, `ROUND-2-OUTCOME.md`). The operation id `issue-improvement-feedback-evidence` stays *Proposed*.)
+- `bss-data-management-security`, pt5-064 and pt5-065, `research-privacy-safeguards.md` guarantee 4 and open question 5: (not applied: the file belongs to Knowledge acquisition (`pt-product-ontology`), not to this domain. Open question 5 is already marked settled and guarantee 4 already says the team sets no period of its own. Guarantee 4 still repeats the periods and does not cite the entry id. That is for `pt-product-ontology`.)
+- `bss-data-management-security`, pt5-064, `usability-testing.md` guarantee 6: (not applied: the file belongs to Product design & UX (`pt-product-development`). Guarantee 6 already cites the entry.)
+- My own note, descriptions for the two new permissions (`support-issue-pattern-capture/issue-suspected-catalog-error` and `customer-discovery-research/record-new-use-consent`): (not applied: `generate_tools.py` has not been run, so neither entry exists yet in `tools/permissions.yaml` or `access-capabilities.yaml`.)
+
+**Checks:** `validate_catalog.py` reports 0 errors. `validate_tools.py` reports 2 errors, neither in this domain's files: `bss quote-comparison` and `mgmt break-glass-access-custody` (verb `reassign`).
+
+**Still needed**
+- From the main session: run `generate_tools.py`. After that, this domain or the steward writes the two permission descriptions and marks them `described: true`.
+- From the Product Team steward: the error-code retirements listed under "Error codes needed" above, which are unchanged.
+- Open points 1 and 3 to 6 above are unchanged.

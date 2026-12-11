@@ -233,10 +233,18 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people"
     counterpart: "tech:subdomain/onboarding-capability-assessment"
     operation: "mgmt:operation/technical-team-placement/hand-over-placed-person"
+  # Fifth open register, tech5-018: the event id is a Proposal of tech-team-management.
+  - id: "tech:event/placed-person-admission/placement-declined"
+    direction: consumes
+    fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/technical-team-placement/record-placement-decline"
 
 open_questions:
   - "A placed person needs no further selection by the Technical Team, and a self-selected Technical Team hire skips placement (steward survey Human Resources 8). No operation receives a role-changing assessment outcome (contract guarantee 8); no context-map row carries it."
-  - "A declined placement returns to this capability (point 1, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md); no event is defined for the decline."
+  - "A declined placement returns to this capability (point 1, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md); the decline arrives as tech:event/placed-person-admission/placement-declined (a Proposal of tech-team-management) under tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement (fifth open register, tech5-018)."
   - "The hand-over of the placement to Employment & separation, and any pay change to Talent retention, stay inside Human Resources; no event is defined for them."
   - "No operation records a withdrawal of a placement or its end; the handling is open (mgmt.withdrawn.placement-withdrawn)."
   - "The Technical Team's Membership coordinator and Talent pathway steward appear in the candidate journeys but no context-map row links Talent acquisition to their subdomains for a placement, so neither is a caller."

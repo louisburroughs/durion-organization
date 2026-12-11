@@ -77,3 +77,19 @@ None new. bss5-045 changes no row. Its guarantee belongs to Signature routing (`
 2. **P-28's lapse time limit** is not set (for The Board to set). Needs evidence: deferred-pay rules (US federal and the states where members work, E-03 parked; Canada differs).
 3. **Reserve wording (two-boards).** "Sets it each year with the operating budget" now names the board of directors. The first value stays a figure for The Board (P-03). Confirm that the yearly setting is the board of directors' step.
 4. **Access bundle ids.** Three bundle ids were changed by hand, because `generate_tools.py` keys kept bundles by id. The main session should run the generator and check that all three survive.
+
+## Stage 2
+
+Two rows in `apply/` are addressed to `pt-finance`.
+
+**Applied:**
+
+- `bss-financial-advisory`, bss5-015 (`contracts/product-p-l-review.md`: replace `bss.undecided.p-l-view-readers` with `bss.not-permitted.p-l-view-reader-not-named`): already in. The contract cites the new code and marks the old one retired. No edit was needed. (applied)
+
+**Not applied:**
+
+- `mgmt-shared-operations`: add a `consumes` entry for `mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed` in the Purchasing & outside services tool design. (not applied: the row names neither the file nor the consuming operation. `tools/operations/product-purchasing.yaml` already consumes `shared-vendor-contract-held` under `mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors`, so it is the likely file. But choosing the operation, such as `request-order-under-shared-contract`, would be a guess.) `mgmt-shared-operations` or the Product Team steward needs to name the operation. Until then, `validate_tools.py` may warn that the event has no consumer in the Product Team.
+
+**Checks:** `validate_tools.py` and `validate_catalog.py` report no error or warning in Finance's files. The Product Team warnings that remain (TODO permissions and bundles) belong to other domains.
+
+**Still needed from a steward:** nothing new. The step-1 items still stand: pt5-037 gap note on the graph; narrowing `pt.undecided.bonus-portion-remainder` and widening `pt.not-ready.profit-participation-not-calculated` in errors.md; the main session's `generate_tools.py` run to check the access bundle ids.

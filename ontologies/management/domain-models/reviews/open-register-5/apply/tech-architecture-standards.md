@@ -75,3 +75,28 @@ All paths under `ontologies/technical/`.
 2. tech5-052: the folder still has to be confirmed by the steward or the main session. The proposal files are not catalog entries and carry no graph node.
 3. tech5-022: guide 8 steps 20 and 21 and its front-matter table were not re-read for this file. The steward should check the proposal's wording against the guide before Standards takes it.
 4. tech5-024: the list of other Technical guarantees with no scenario was not drawn up for this domain's 30 contracts.
+
+## Stage 2
+
+Searched every file in `apply/` for `tech-architecture-standards` and this domain's 30 capability slugs. All paths under `ontologies/technical/` unless stated.
+
+### Rows applied
+
+1. **tech5-032** (`tech-experimentation-innovation`, line 53). `tools/operations/build-or-buy-evaluation.yaml`: the input "A request for a replacement vendor or component that a mandatory change needs" cites `tech:catalog/contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`; the third open question no longer says "no cross-domain contract is written for that row yet". `knowledge-catalog/contracts/build-or-buy-evaluation.md`: the same input row and Links cite it. The capability entry `knowledge-catalog/capabilities/build-or-buy-evaluation.md` (Contract) said "not yet written": corrected the same way (applied)
+2. **mgmt5-080** (`mgmt-shared-operations`, line 92). `tools/operations/recommendation-and-adoption-register.yaml`: the note on the input "A corporate adoption of a recommended item" cites `mgmt:catalog/contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption`; the first open question now names both contracts in place of "no cross-domain contract". Mirrored in the register contract's input row, Links and open question 5 (applied)
+3. **pt5-027** (`pt-product-development`, line 63). `knowledge-catalog/contracts/recommendation-and-adoption-register.md`: the Product engineering input row, Links and open question 5 cite `pt:catalog/contract/product-engineering-to-reusable-frameworks-components-shipped-components-and-adoptions` in place of "No cross-domain contract is written". Also the matching input note in the tool design and the Contract line of `knowledge-catalog/capabilities/recommendation-and-adoption-register.md` (applied)
+4. **P-21 sandbox wording** (`tech-experimentation-innovation`, line 55, "Architecture contracts"). `knowledge-catalog/contracts/architecture-demonstration.md`, error row on data not allowed: "public data" now reads "public data that relates to no person (The Board, P-21, 11 December 2026)". No other file of this domain restates the list (applied)
+5. **tech5-052** (`steward-management.md`, still open 6). The decision is recorded in `ontologies/management/domain-models/domain-map.md` (Decisions from review, mgmt5-023 to mgmt5-025) and the template and schema edits are in place (no `TEMPLATE STATUS` comment left; the errors line and the schema personal-data line present). `domain-models/standards-proposals/contract-template.md`, `error-scheme.md`, `graph-node-and-edge-types.md`: `status: approved`, with an "Approved." line naming the record (applied)
+
+### Rows not applied
+
+1. `standards-proposals/permission-mapping.md` status `draft` versus `proposed` (`steward-technical.md`, still open 6): not applied. It stays `draft` on purpose: it is not submitted until the evidence row tech5-076 (E-05) is done and `tech-ai-agent-engineering` agrees the stated question.
+2. `standards-proposals/guide-8-and-versioning.md`: stays `proposed`. No Standards decision on tech5-022 is recorded.
+3. `tech-ai-agent-engineering` line 67 (contribute the six rules of P-79): not a change to this domain's files; the six rules are already in `permission-mapping.md`.
+4. tech5-015 template comment and check rule: done by the main session, as stated.
+
+### Still needed from a steward or the main session
+
+1. Index and generated files: `generate_tools.py` and `generate_catalog_index.py` after these edits (no generated file was edited).
+2. The Technical graph has no node for the three approved Standards proposals (none needed: they are not catalog entries).
+3. Validators (run after these edits): `validate_catalog.py` 0 errors; `validate_tools.py` 1 error, in Business Support's `quote-comparison.yaml` (unattended AI command), none in this domain's files.

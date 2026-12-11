@@ -100,3 +100,15 @@ Paths below are under `ontologies/business-support/`. No script was run.
 3. C-01 (The Board: a Management Team matter counts as a deadlock "after direct discussion") bears on the Management glossary entry (bss5-060). That entry is the Management agents' and the steward's. Business Support only carries the pointer.
 4. bss5-075 / E-01, E-02: P-16 stays "needs evidence". This waits on the research librarian.
 5. The specification `escalation-process-history.feature` has no scenario for the Management Team's own deadlock request (event-driven). None was added, because no source gives wording.
+
+## Stage 2
+
+Rows applied:
+- `steward-business-support` (not-applied row, term ids given): in `knowledge-catalog/contracts/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching.md`, Shared meaning rows "Help has ended" and "Deadlock (of the Management Team)" now cite Business Support, `bss:term/help-has-ended` and `bss:term/deadlock-of-the-management-team` (bss5-019, bss5-060) (applied).
+- `steward-business-support` still open 3 (and my own open point 2): `knowledge-catalog/capabilities/anonymised-pattern-sharing.md` open question 3 now says the check is at stage 4, not stage 2, as the graph has it (bss4-063). The home-journey paragraph no longer says the graph has yet to follow or that the holder of the check is open; it names Data protection impact checks (bss5-034, option C) (applied).
+- `bss-data-management-security`: contract `anonymised-pattern-sharing` open question 3, holder `data-protection-impact-checks` (applied, already done in step 1).
+- `mgmt-team-management`: Required row, `consumes` entry on `issue-steps-already-taken`, Exposed row and second `emits` for `steps-already-taken` (applied: done in step 1 or already present from bss4-042).
+
+Rows not applied: none.
+
+Still needed from a steward: none from this domain. My step 1 open points 1 (no operation named for the hand-over to the check), 3, 4 and 5 stay open.

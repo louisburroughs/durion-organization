@@ -166,7 +166,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The provider's checks come before adoption and the contract (Q-101; precondition 4). A provider that receives no personal or restricted data is checked by a self-declaration only, recorded with the purchase, and a renewal is re-checked only on a change, after 24 months or after an incident (P-13, third open register; guarantee 13 of `vendor-security-requirements`); `bss.undecided.vendor-check-required` is no longer cited here (fourth open register, bss4-022). Still open: what the provider permits Durion to change, and how an adapted programme is released to teams (contract open questions 6, 7 and 8)."
+    open_note: "The provider's checks come before adoption and the contract (Q-101; precondition 4). A provider that receives no personal or restricted data is checked by a self-declaration only, recorded with the purchase, and a renewal is re-checked only on a change, after 24 months or after an incident (P-13, third open register; guarantee 13 of `vendor-security-requirements`); the former vendor-check error code is no longer cited here (fourth open register, bss4-022; bss5-014). Still open: what the provider permits Durion to change, and how an adapted programme is released to teams (contract open questions 6, 7 and 8)."
 
   - id: "bss:operation/external-training-programme-sourcing/list-outside-programmes"
     purpose: "List the outside programmes that have been brought in."

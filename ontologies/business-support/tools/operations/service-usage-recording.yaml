@@ -50,7 +50,7 @@ operations:
         from: "bss:subdomain/contract-support"
         personal_data: false
         required: conditional
-        note: "For deal requests: one count per team per period, never with deal terms, customer names, values or the request's wording; the deal request itself goes straight to Contract support, not through Service request intake (bss4-058, fourth open register, 11 December 2026; bss3-047). Which Contract support operation sends it is bss-legal's to name."
+        note: "For deal requests: one count per team per period, never with deal terms, customer names, values or the request's wording; the deal request itself goes straight to Contract support, not through Service request intake (bss4-058, fourth open register, 11 December 2026; bss3-047). The sender is bss:operation/contract-drafting/notify-deal-request-count (bss5-043, fifth open register, 11 December 2026; its name is a Proposal still to be confirmed)."
       - fact: "The fixed rules for recording"
         from: "open"
         personal_data: false

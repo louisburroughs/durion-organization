@@ -49,7 +49,7 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 | The provided sandbox | A non-production environment, created from the template, available for development and testing | Product engineering (row "fixes, sandbox environments") | no |
 | The removal of a sandbox | That the sandbox no longer exists | Product engineering | no |
 | Masked product material, with its masking statement | The material, and a statement: "personal data masked: yes", the method and its version, the date, the confirming role and the masking record id, with no personal data (bss5-041) | Tools-development sandboxes or Ontology engineering methods, Technical Team (*Proposed* routes; no context-map row yet) | no (masked by P-14's method; Privacy & data protection to confirm) |
-| A hand-over record | What kind of material, to whom or for what use, the masking record, the P-21 checks, the owning team's agreement, the date and the role; no content | SRE | no |
+| A hand-over record | What kind of material, to whom or for what use, the masking record and the masking method version used (privacy requirements point 15, `bss:catalog/policy/privacy-requirements-published-once-for-every-team`; P-14), the P-21 checks, the owning team's agreement, the date and the role; no content | SRE | no |
 
 ## Preconditions
 

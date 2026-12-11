@@ -68,3 +68,17 @@ Sources: `BOARD-ANSWERS.md` (R-04), `FINAL-SET.md` (bss5-040, bss5-053, bss5-054
 - The Product Team and Technical request events are Proposal ids and warn "consumed, not emitted" until their owners emit them.
 - The bss5-053 source names the operation `delete-expired-feedback`; the live id is `dispose-expired-feedback`.
 - The main session still has to run `generate_tools.py` to pick up the new events and callers. `validate_tools.py` currently stops on a YAML error in `ontologies/product-team/tools/permissions.yaml`, line 3477, which is not in my domain.
+
+## Stage 2
+
+Rows applied:
+- From `apply/bss-procurement-advisory.md` (bss5-014): the literal code `bss.undecided.vendor-check-required` is dropped from `business-support/knowledge-catalog/contracts/external-training-programme-sourcing.md` (open question 6), `capabilities/external-training-programme-sourcing.md` (open question 6) and `tools/operations/external-training-programme-sourcing.yaml` (`open_note`). Each now says "the former vendor-check error code is no longer cited here (bss5-014)". (applied)
+- From `apply/bss-data-management-security.md` (bss5-053): the hold check was already on the live operation `dispose-expired-feedback` (step 1; the row's `delete-expired-feedback` is the pre-rename id), so no second operation was added. The part still missing, "cite the schedule entry", is done: the `open_note` now cites the entry "Feedback on people-practice materials" of `bss:catalog/capability/retention-schedule-management`, and the bss5-030 open point is closed. (applied)
+
+Rows not applied: none.
+
+Validators (run in stage 2): `validate_catalog.py` reports 0 errors. `validate_tools.py` reports 3 errors, none in my files (`quote-comparison.yaml`, Management's `break-glass-access-custody.yaml` with the verb `reassign`, and `risk-insight-sharing.yaml`).
+
+Still needed from a steward (`steward-business-support`):
+- `contracts/errors.md`, line 471: the retired `bss.undecided.vendor-check-required` row still lists `bss:catalog/contract/external-training-programme-sourcing` in "Raised by". No contract table or `errors` list of mine cites the code now.
+- `capabilities/retention-schedule-management.md`, line 100 (owned by `bss-data-management-security`): it names `bss:operation/people-practice-materials-feedback/delete-expired-feedback`. The live id is `dispose-expired-feedback`.

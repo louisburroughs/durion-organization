@@ -162,7 +162,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the evidence issued was aggregated and anonymised and concerned only the improvement under review."
     open: true
-    open_note: "'Aggregated' means each figure draws on at least a minimum number of customers and of people, and a figure below either minimum is left out (open register 5, P-26, option A; draft, needs evidence); both minimums are not yet set (for The Board to set). pt-product-evolution adds the consumes entry on Improvement outcome review (open register 5, pt5-054)."
+    open_note: "'Aggregated' means each figure draws on at least a minimum number of customers and of people, and a figure below either minimum is left out (open register 5, P-26, option A; draft, needs evidence); both minimums are not yet set (for The Board to set). Improvement outcome review now consumes the event (improvement-outcome-review.yaml lists it under consumes; open register 5, pt5-054)."
 
 events:
   - id: "pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued"
@@ -174,7 +174,7 @@ events:
     operation: "pt:operation/feedback-collection-and-consolidation/issue-improvement-feedback-evidence"
 
 open_questions:
-  - "pt:event/feedback-collection-and-consolidation/feedback-consolidated stays dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). The Q-140 fallback accepted as an optional addition (open register 3, pt3-024) is now written (open register 4, pt4-024): issue-improvement-feedback-evidence emits pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued on the 'feedback & needs' contract, aggregated and anonymised, naming no person unless the privacy check (bss:capability/data-protection-impact-checks) is done. The event id is accepted (open register 5, pt5-054, option A); the operation id stays Proposed; pt-product-evolution adds the consumes entry on Improvement outcome review."
+  - "pt:event/feedback-collection-and-consolidation/feedback-consolidated stays dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). The Q-140 fallback accepted as an optional addition (open register 3, pt3-024) is now written (open register 4, pt4-024): issue-improvement-feedback-evidence emits pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued on the 'feedback & needs' contract, aggregated and anonymised, naming no person unless the privacy check (bss:capability/data-protection-impact-checks) is done. The event id is accepted (open register 5, pt5-054, option A); the operation id stays Proposed; Improvement outcome review now consumes the event (improvement-outcome-review.yaml, consumes)."
   - "The mode's rule puts a review after the effect on the recording; the graph's mode reason names no reviewing role."
   - "The personal-data flags are set to true because feedback may name a customer contact; not reviewed by Data Management & Security."
   - "Settled (open register 3, pt3-024 B): the Business analyst no longer reads the body of feedback; stage 3 of Reviewing whether an improvement achieved its aim collects feedback as stated needs (pt3-022)."

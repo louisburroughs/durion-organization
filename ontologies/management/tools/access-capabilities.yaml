@@ -410,7 +410,7 @@ access_capabilities:
   - mgmt:permission/break-glass-access-custody/request-emergency-access-use
   - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
   - mgmt:permission/break-glass-access-custody/list-held-critical-accounts
-  - mgmt:permission/break-glass-access-custody/reassign-emergency-access-custody
+  - mgmt:permission/break-glass-access-custody/hand-over-emergency-access-custody
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator

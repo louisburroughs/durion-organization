@@ -83,3 +83,12 @@ In `ontologies/technical/knowledge-catalog/contracts/errors.md`:
 2. tech5-061 settles automation steps; whether the guarantee 6 wording also needs a line on the Product Team's side (Delivery pipeline operation) is `pt-product-development`'s to say. Not touched.
 3. P-21 needs evidence (whether public personal information is still personal data under US federal and Canadian federal law); this domain's wording follows the answer and keeps no figure.
 4. No check was run; the main session runs `generate_tools.py`, `generate_catalog_index.py` (one new contract) and the eight checks.
+
+## Stage 2
+
+- **Rows applied:** none. The only row addressed to this domain's files that names a change is the main session's `scripts/generate_tools.py` change (mgmt5-039), already made by the main session (applied by the main session).
+- **Rows not applied:**
+  - `bss-legal.md`, row on `knowledge-catalog/contracts/automation-agent-tooling-to-contract-support-unclear-licence-terms.md` ("name an event if one is wanted"): (not applied: conditional, and no source names an event id; naming one would be invention. The contract's open question 1 stays.) If an event is wanted, it is a Proposal for The Board, after which `bss-legal` adds the `consumes` entry.
+  - `tech-architecture-standards.md` open point 1 (E-05 / tech5-076 question for the research librarian): (not applied: no file change; this agent agrees with the question as stated in its Step 1 open point 1, subject to the hosts being confirmed in `.claude/research-sources.yaml`.)
+- **Checks:** `python3 scripts/validate_tools.py` and `python3 scripts/validate_catalog.py` report no error in Technical Team files, so none in this domain's files.
+- **Still needed from a steward:** the graph node and edge and the error-code changes listed in Step 1 (Graph changes needed; Error codes needed), if `steward-technical.md` has not already made them.
