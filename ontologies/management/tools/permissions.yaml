@@ -7937,8 +7937,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record, for a person's approval, that a vendor every product depends on goes back to the Technical Team because a vendor check failed or it will not sign on acceptable terms, and why.
+  described: true
 - id: mgmt:permission/supplier-risk-and-exit-planning/read-supplier-risk-position
   capability: mgmt:capability/supplier-risk-and-exit-planning
   kind: query
@@ -9139,8 +9139,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Show a leaver's unreturned device as still pending, flagged overdue after 30 days, then with the status Employment & separation's decision gives (written off, recovered or still pending).
+  described: true
 - id: mgmt:permission/workplace-asset-register/record-software-released
   capability: mgmt:capability/workplace-asset-register
   kind: command
@@ -9319,8 +9319,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, confirm before it takes effect a support resolution that cannot be undone or reaches outside the corporation (disposing, paying, closing an account, wiping a device).
+  described: true
 - id: mgmt:permission/workplace-user-support/hand-over-support-request
   capability: mgmt:capability/workplace-user-support
   kind: command

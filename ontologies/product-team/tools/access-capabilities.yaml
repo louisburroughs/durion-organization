@@ -890,9 +890,9 @@ access_capabilities:
   roles:
   - pt:role/customer-success-partner
 - id: pt:access/customer-contract-register
-  label: TODO
-  description: TODO
-  described: false
+  label: Hand over evidence for a chargeback
+  description: Handing the signed contract and its record from the register to central billing as evidence when a customer disputes a card payment.
+  described: true
   permissions:
   - pt:permission/customer-contract-register/hand-over-chargeback-evidence
   basis: owned_by
@@ -1223,9 +1223,9 @@ access_capabilities:
   roles:
   - pt:role/onboarding-specialist
 - id: pt:access/customer-screening-referral
-  label: TODO
-  description: TODO
-  described: false
+  label: Tell a blocked prospect the outcome
+  description: Sending a prospect whose trade screening blocked the sale the agreed message, without giving the screening details.
+  described: true
   permissions:
   - pt:permission/customer-screening-referral/issue-blocked-prospect-message
   basis: owned_by
@@ -2234,9 +2234,9 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
 - id: pt:access/marketing-material-compliance-check
-  label: TODO
-  description: TODO
-  described: false
+  label: Check marketing material before release
+  description: Proposing, approving, declining and reading the result of the compliance check a piece of marketing material goes through before it is released.
+  described: true
   permissions:
   - pt:permission/marketing-material-compliance-check/propose-compliance-check-result
   - pt:permission/marketing-material-compliance-check/approve-compliance-check-result
@@ -2800,9 +2800,9 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
 - id: pt:access/price-setting
-  label: TODO
-  description: TODO
-  described: false
+  label: Ask for a price outside the pricing limits
+  description: Sending a price the team wants that falls outside the Management Team's pricing limits on the above-limit route, where the decision is taken outside the team.
+  described: true
   permissions:
   - pt:permission/price-setting/request-price-outside-limit
   basis: owned_by
