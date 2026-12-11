@@ -106,8 +106,7 @@ class OperationsFile(Record):
     capability: NodeId
     contract: CatalogId
     mode: Mode
-    # A list everywhere but in one file, which writes a single mode as text; both load as they are.
-    mode_secondary: list[Mode] | Mode = None
+    mode_secondary: list[Mode] = None        # as in the graph
     provider: Literal["in-house", "third-party"]
     realization: Literal["not_decided", "build", "buy", "provider_handover", "manual"]
     realization_note: StrictStr

@@ -461,7 +461,7 @@ Exit criteria, all met:
 - **Planted faults:** eleven faults planted one at a time in a Management operations file. Every fault the old `validate_tools.py` caught, the new one catches too; it also catches five it let through (an `on_behalf_of` outside its list, `personal_data` as text, a version not `x.y.z`, `open` as text, an unknown key on an operation).
 - **Design only:** `tech-ai-agent-engineering` (MCP tool generation) read the models and confirmed they stay at design, with nothing to remove. Its **Proposal**, not decided: when MCP tools are generated, their input schemas and the OpenAPI go in a separate model file, so this one stays free of implementation detail.
 
-**Found while modelling** (the data was left as it is): `mode_secondary` is a list in every file but one, `business-support/tools/operations/kaizen-and-gemba-walk-organization.yaml`, which writes a single mode as text. The models accept both. Writing it as a list would be a one-line content edit.
+**Found while modelling, and fixed** (The Board asked for the fix, 11 December 2026): `mode_secondary` was a list in every file but one, `business-support/tools/operations/kaizen-and-gemba-walk-organization.yaml`, which wrote a single mode as text. It is now a list, as in the graph, and the models accept only a list.
 
 Wave 5 (the RDF export) can start: it needs wave 1 and the M2 answer, both done.
 
