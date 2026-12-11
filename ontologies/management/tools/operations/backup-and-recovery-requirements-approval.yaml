@@ -79,13 +79,17 @@ operations:
         required: always
     outputs:
       - fact: "The approved requirements, for a check"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        note: "For the corporate continuity plan, on the row Standards to Enterprise risk, 'Approved backup and recovery requirements, for the corporate continuity plan' (fourth open register, mgmt4-056, row 1)."
+      - fact: "The approved requirements, for a check"
         to: "open"
         personal_data: false
+        note: "For a product's backups; the Product Team rows end in Product engineering (contract open question 6)."
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 4]
     errors:
       - "mgmt.not-found.no-approved-backup-recovery-requirements"
-      - "mgmt.undecided.continuity-input-link-not-agreed"
       - "mgmt.undecided.requirements-route-to-product-reliability"
     permission: "mgmt:permission/backup-and-recovery-requirements-approval/check-requirements"
     callers:
@@ -97,7 +101,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No row carries the requirements to Enterprise risk, and the Product Team rows end in Product engineering (contract open questions 6 and 7)."
+    open_note: "The row to Enterprise risk is decided (fourth open register, mgmt4-056, row 1: a separate row from Standards); no cross-domain contract or event is written for it yet. The Product Team rows end in Product engineering (contract open question 6)."
 
 events:
   - id: "tech:event/backup-and-recovery-requirements-proposal/backup-and-recovery-requirements-proposed"
@@ -111,5 +115,5 @@ events:
 open_questions:
   - "No event is emitted: the assessment passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
   - "The proposal arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "No context-map row carries the requirements to Enterprise risk, so no event announces them."
+  - "The row Standards to Enterprise risk is decided (mgmt4-056, row 1), but no cross-domain contract is written for it, so no event announces the requirements to Enterprise risk yet."
   - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval. permissions.yaml and access-capabilities.yaml need regenerating."

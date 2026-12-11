@@ -4,8 +4,9 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: no operation records a result the Site reliability engineer has
-# not confirmed, restores production data, sets a requirement or reports to
-# Enterprise risk (no context-map row carries that).
+# not confirmed, restores production data or sets a requirement. Recorded
+# results go to Enterprise risk as a report, never a gate (fourth open
+# register, mgmt4-056 row 3).
 
 id: "pt:tools/operations/recovery-exercising"
 status: draft
@@ -100,8 +101,11 @@ operations:
       - fact: "A recorded recovery result"
         to: "pt:role/delivery-engineer"
         personal_data: false
+      - fact: "The team's recovery results, as a report"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "pt.not-ready.recovery-result-not-confirmed"
       - "pt.not-ready.backup-and-recovery-requirements-not-approved"
@@ -164,7 +168,8 @@ operations:
       Use it before go-live, before correcting a shortfall, or when the
       corporate continuity plan asks how the product recovers.
     when_not_to_use: >-
-      It changes nothing and sends nothing to Enterprise risk.
+      It changes nothing and sends nothing; results go to Enterprise risk
+      from approve-recovery-result.
     inputs:
       - fact: "The product asked about"
         from: "pt:subdomain/sre"
@@ -179,7 +184,6 @@ operations:
     guarantees: [1, 2]
     errors:
       - "pt.not-found.recovery-result-not-found"
-      - "pt.undecided.recovery-results-to-enterprise-risk"
     permission: "pt:permission/recovery-exercising/read-recovery-results"
     callers:
       roles:
@@ -187,12 +191,12 @@ operations:
         - "pt:role/delivery-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: how results reach Enterprise risk; no context-map row carries them."
+    open: false
+    open_note: ""
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries recovery results from SRE to Enterprise risk (contract open question 1)."
+  - "No event is written: the row SRE to Enterprise risk (mgmt4-056 row 3) is settled, but no cross-domain contract or event id is named on either side yet (contract open question 1)."
   - "Whether a rehearsal may touch production is open (contract open question 3); until it is decided, a rehearsal must not overwrite production data."
   - "Recovery from loss of service has no operation; no scenario covers it (contract open question 5)."

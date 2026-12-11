@@ -14,8 +14,7 @@
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001, Q-033),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036; C-01)
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-29, P-44, R-17; The Board, 10 December 2026)
-# Not specified because undecided: who covers the governance role for a Management Team member's original
-# (R-41 was answered on the Product Team's item; its reading here is to be confirmed).
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043: R-41 applies to every team)
 # See Open questions in capabilities/member-tmlu-record-keeping.md.
 Feature: Member TMLU record keeping
   Keeping the Management Team's own TMLU records current and held in the team, and carrying out the retention
@@ -70,6 +69,14 @@ Feature: Member TMLU record keeping
     When the original is handed over
     Then the original is kept in Governance, within the Management Team
     And the team keeps a copy and records only the fact of the hand-over
+
+  # Third open register R-41; fourth open register tech4-043 (a), 11 December 2026.
+  Scenario: The member concerned never keeps the original of their own TMLU
+    Given a termination case concerning a member has started
+    And that member holds the role keeping TMLU originals
+    When the original is handed over
+    Then the Corporate secretary covers the role and keeps the original
+    And if one person holds both roles, the team names another member by consensus to keep it
 
   # Second confirmation cycle, Q-033 (10 December 2026).
   Scenario: The copy of a handed-over original is marked as a copy and stays in the team

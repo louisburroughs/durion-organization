@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-29, P-44, R-17, R-41, mgmt3-061)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043, mgmt4-050)
 ---
 
 # Member TMLU record keeping: capability contract
@@ -118,5 +119,5 @@ The row for `mgmt.undecided.member-tmlu-record-retention-period` was removed: Th
 2. *Settled (third open register P-29, mgmt3-073; P-44, mgmt3-085; The Board, 10 December 2026):* three years after the member leaves or a new TMLU replaces the record (guarantee 9); the copy of an original goes with its record (guarantee 6). Both rest on evidence still to be gathered.
 3. No context-map row for the schedule, a hold or the TMLU procedures (entry, open question 3).
 4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads facts only, never content (guarantee 8).
-5. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody passes at stage 2 of `mgmt:journey/termination-tmlu-custody` when a termination case opens; the team keeps a copy (guarantee 6). Confirmed on 10 December 2026 (second open register, Confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it. Who covers the governance role: R-41 (Corporate secretary; reading for a Management Team member to confirm). The copy is kept as guarantee 6 says (Q-033), as long as its record (P-44). The start of a case reaches the team as Employment & separation's own notice, after the member has been told; Governance sends no routine request (Q-036; The Board, C-01).
+5. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody passes at stage 2 of `mgmt:journey/termination-tmlu-custody` when a termination case opens; the team keeps a copy (guarantee 6). Confirmed on 10 December 2026 (second open register, Confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it. Who covers the governance role: R-41 (the Corporate secretary; another member named by consensus if one person holds both roles), settled for every team (fourth open register tech4-043 (a)). The copy is kept as guarantee 6 says (Q-033), as long as its record (P-44). The start of a case reaches the team as Employment & separation's own notice, after the member has been told; Governance sends no routine request (Q-036; The Board, C-01).
 6. Law on a TMLU as an employment record: none is stated.

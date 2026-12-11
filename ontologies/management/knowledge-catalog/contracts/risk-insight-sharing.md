@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-047, Q-078, Q-083)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-047)
+  - mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-041, bss4-061)
 ---
 
 # Risk insight sharing: capability contract
@@ -37,7 +39,7 @@ Promises a domain or team that reported risk that it receives the insight from t
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over its own context-map row ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, the Management Team's Project management, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6; second confirmation cycle, Q-047, Q-078 and Q-083). Open: the receiving role (entry, open question 4), and the rows from Procurement, Standards and Accounting & financial reporting, which do not name "risk insight back" (open question 1) | no |
+| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over its own context-map row ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, the Management Team's Project management, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6; second confirmation cycle, Q-047, Q-078 and Q-083). Open: the receiving role (entry, open question 4), and the rows from Procurement, Standards and Accounting & financial reporting, which do not name "risk insight back" (open question 1). To a team, sent as the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`, on the existing two-way team-report rows; no new row (fourth open register, mgmt4-041) | no |
 | Insight awaiting review | What was shared and not yet reviewed | Enterprise risk officer | no |
 
 ## Preconditions
@@ -90,7 +92,7 @@ Only edges to capabilities of `mgmt:journey/enterprise-risk-reporting-cycle`.
 - Specification: [`../specifications/risk-insight-sharing.feature`](../specifications/risk-insight-sharing.feature)
 - Rules: none in the catalog; see Rules enforced.
 - Decisions: Management domain map, Decisions from review, "Must a risk be in the register before it is assessed, and does risk insight go back to every reporter?" (7 December 2026; steward survey Risk & Compliance 6).
-- Cross-domain contracts it relies on: none yet. The context-map rows that now carry "risk insight back" have no cross-domain contract.
+- Cross-domain contracts it relies on: [`enterprise-risk-to-bss-project-management-team-risk-report`](enterprise-risk-to-bss-project-management-team-risk-report.md) (draft; the event `risk-insight-issued` on its back direction, fourth open register mgmt4-041). The other rows that carry "risk insight back" have no cross-domain contract yet; each gets the same event when its contract is written.
 
 ## Open questions
 

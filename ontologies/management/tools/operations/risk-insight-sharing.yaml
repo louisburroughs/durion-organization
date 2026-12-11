@@ -67,7 +67,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was the insight that concerns the recipient and stayed within the limits."
     open: true
-    open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
+    open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. The insight goes as the event risk-insight-issued (fourth open register, mgmt4-041). No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
 
   - id: "mgmt:operation/risk-insight-sharing/read-risk-insight"
     purpose: "Read the risk insight that was shared with a domain or team."

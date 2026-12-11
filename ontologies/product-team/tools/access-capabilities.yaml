@@ -263,9 +263,9 @@ access_capabilities:
   roles:
   - pt:role/profit-participation-steward
 - id: pt:access/budget-tracking-and-variance
-  label: TODO
-  description: TODO
-  described: false
+  label: Handling needs and funding requests against the budget
+  description: Record that an unplanned need was deferred or refused, send a funding request for a shortfall to Product portfolio management, and record the decision that comes back.
+  described: true
   permissions:
   - pt:permission/budget-tracking-and-variance/record-need-deferral
   - pt:permission/budget-tracking-and-variance/request-extra-funding
@@ -2559,9 +2559,9 @@ access_capabilities:
   roles:
   - pt:role/catalog-steward
 - id: pt:access/operating-budget-planning
-  label: TODO
-  description: TODO
-  described: false
+  label: Sending the agreed budget and first-budget funding requests
+  description: Send the budget the team agreed, or an agreed change to it, to the Management Team's books, and send a new product's first-budget funding request to Product portfolio management.
+  described: true
   permissions:
   - pt:permission/operating-budget-planning/hand-over-agreed-budget
   - pt:permission/operating-budget-planning/request-extra-funding
@@ -3066,9 +3066,9 @@ access_capabilities:
   roles:
   - pt:role/team-finance-steward
 - id: pt:access/product-purchasing
-  label: TODO
-  description: TODO
-  described: false
+  label: Ordering under a shared vendor's contract
+  description: Pass an approved order to Procurement to place under the contract of a vendor every product depends on.
+  described: true
   permissions:
   - pt:permission/product-purchasing/request-order-under-shared-contract
   basis: owned_by
@@ -4621,9 +4621,9 @@ access_capabilities:
   roles:
   - pt:role/work-coordinator
 - id: pt:access/team-vendor-management
-  label: TODO
-  description: TODO
-  described: false
+  label: Keeping the team vendor record current
+  description: Record a team vendor's performance review, the summary of an incident at the vendor, and the decision to renew, renegotiate or leave it.
+  described: true
   permissions:
   - pt:permission/team-vendor-management/record-vendor-incident-summary
   - pt:permission/team-vendor-management/record-vendor-review

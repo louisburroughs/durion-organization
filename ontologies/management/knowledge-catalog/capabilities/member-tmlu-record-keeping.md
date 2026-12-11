@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043)
 ---
 
 # Member TMLU record keeping
@@ -103,6 +104,6 @@ A member's TMLU and its earlier versions are personal to the member and confiden
 3. **Context-map rows.** None carries the retention schedule or a legal hold to Responsibilities & TMLUs. The row from Governance bringing the TMLU procedures waits for `mgmt-strategy-governance`'s agreement (Q-050; Member TMLU agreement, open question 4); the operations here consume no event.
 4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads the facts of a record only, never its content (Exceptions).
 5. *Settled (The Board's role answer R-17, mgmt3-094, 10 December 2026):* every Management Team member may read every member's TMLU content. Confirmed with safeguards (K-09): reads only for the team's work, every read logged, no AI agent reads the content, no copies.
-6. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* see Exceptions. Who covers the governance role: R-41 (pt3-081) names the Corporate secretary, or another member the team names by consensus if one person holds both roles; it was answered on the Product Team's item and its reading here is to be confirmed.
+6. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* see Exceptions. Who covers the governance role: R-41 (pt3-081) names the Corporate secretary, or another member the team names by consensus if one person holds both roles. *Settled (fourth open register tech4-043 (a)):* R-41 applies to every team, the Management Team included; nobody keeps the record of their own TMLU.
 7. **Law.** Which law applies to a TMLU as an employment record: none is stated (US federal and the states involved, not listed; Canada by province); the RAG holds no source.
 8. **Role question, parked:** who holds the responsibilities steward role (domain map, open question 7).

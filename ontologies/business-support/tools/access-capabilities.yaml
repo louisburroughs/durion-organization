@@ -986,9 +986,9 @@ access_capabilities:
   roles:
   - bss:role/consensus-facilitator
 - id: bss:access/expense-advice
-  label: TODO
-  description: TODO
-  described: false
+  label: Advise teams on expenses
+  description: Prepare expense advice for a team that asked and accept it so it is given as advice; the team's expense decision stays its own.
+  described: true
   permissions:
   - bss:permission/expense-advice/propose-expense-advice
   - bss:permission/expense-advice/approve-expense-advice
@@ -1086,9 +1086,9 @@ access_capabilities:
   roles:
   - bss:role/mediator
 - id: bss:access/hiring-and-interviewing-training
-  label: TODO
-  description: TODO
-  described: false
+  label: Mark hiring and interviewing materials under revision
+  description: Mark the current hiring and interviewing materials 'under revision' when an employment obligation they rest on changes, keeping the release available until the revised one is approved.
+  described: true
   permissions:
   - bss:permission/hiring-and-interviewing-training/record-release-under-revision
   basis: owned_by
@@ -1802,9 +1802,9 @@ access_capabilities:
   roles:
   - bss:role/bss-membership-coordinator
 - id: bss:access/onboarding-and-feedback-materials
-  label: TODO
-  description: TODO
-  described: false
+  label: Mark onboarding and feedback materials under revision
+  description: Mark the current onboarding and feedback materials 'under revision' when an employment obligation they rest on changes, keeping the release available until the revised one is approved.
+  described: true
   permissions:
   - bss:permission/onboarding-and-feedback-materials/record-release-under-revision
   basis: owned_by
@@ -2354,13 +2354,14 @@ access_capabilities:
   roles:
   - bss:role/people-practice-trainer
 - id: bss:access/people-practice-materials-feedback
-  label: TODO
-  description: TODO
-  described: false
+  label: Collect and review feedback on people-practice materials
+  description: Record teams' and screeners' feedback on the materials and screening guides, and the Technical Team's aggregated report, review it every quarter, state the training gap it shows, and delete each piece after 2 years while its summary stays with the materials version. Names no member.
+  described: true
   permissions:
   - bss:permission/people-practice-materials-feedback/record-materials-feedback
   - bss:permission/people-practice-materials-feedback/record-training-gap
   - bss:permission/people-practice-materials-feedback/read-materials-feedback
+  - bss:permission/people-practice-materials-feedback/delete-expired-feedback
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
@@ -2633,9 +2634,9 @@ access_capabilities:
   roles:
   - bss:role/product-economics-analyst
 - id: bss:access/product-results-explanation
-  label: TODO
-  description: TODO
-  described: false
+  label: Prepare and accept explanations of a team's numbers
+  description: Prepare an explanation of a team's results and profit participation and accept it so it is given to the team; no figure or rule is changed.
+  described: true
   permissions:
   - bss:permission/product-results-explanation/propose-results-explanation
   - bss:permission/product-results-explanation/approve-results-explanation
@@ -2673,9 +2674,9 @@ access_capabilities:
   roles:
   - bss:role/profit-participation-calculator
 - id: bss:access/profit-participation-calculation
-  label: TODO
-  description: TODO
-  described: false
+  label: Issue profit participation and pass on rules disputes
+  description: Issue a team's confirmed profit participation, approved by someone other than the calculator, and pass a dispute about the rules to Accounting & financial reporting.
+  described: true
   permissions:
   - bss:permission/profit-participation-calculation/issue-profit-participation
   - bss:permission/profit-participation-calculation/hand-over-rules-dispute
@@ -2820,9 +2821,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: bss:access/recruiting-partner-engagement-support
-  label: TODO
-  description: TODO
-  described: false
+  label: Ask for an engaged recruiting partner's re-check
+  description: Ask Privacy & data protection and Security policy & risk to repeat their checks of an engaged recruiting partner who handles personal data, after a requirement changed. Ends no engagement; the team decides what follows a failed re-check.
+  described: true
   permissions:
   - bss:permission/recruiting-partner-engagement-support/request-partner-recheck
   basis: owned_by
@@ -3638,9 +3639,9 @@ access_capabilities:
   roles:
   - bss:role/contract-counsel
 - id: bss:access/training-provider-review
-  label: TODO
-  description: TODO
-  described: false
+  label: Review outside training providers' results
+  description: Collect the results of adopted outside training providers, summarise them within the set measures, and read or list the summaries for periodic review. Renews, ends and buys nothing.
+  described: true
   permissions:
   - bss:permission/training-provider-review/record-provider-results
   - bss:permission/training-provider-review/record-provider-performance-summary

@@ -53,10 +53,9 @@ operations:
         to: "bss:role/bss-work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [4, 7]
+    guarantees: [4, 7, 9]
     errors:
       - "bss.not-found.own-no-team-risk-to-report"
-      - "bss.undecided.own-team-risk-not-defined"
     permission: "bss:permission/team-risk-reporting/list-team-risks"
     callers:
       roles:
@@ -65,7 +64,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What a team risk is is open (contract open question 2)."
+    open_note: "Settled: what a team risk is (The Board, P-22, option A, fourth open register; contract guarantee 9). Still open: whether a key-person dependency in a small team can be put without pointing to one member (contract open question 5)."
 
   - id: "bss:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft the list of risks to the team's delivery and budget, for the Business Support work coordinator to approve."

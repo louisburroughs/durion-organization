@@ -2734,8 +2734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the scheduled review, propose a mark to keep, to revise or to retire the marketing training offer, from usage evidence and the trainer's delivery evidence; no mark stands until the Marketing methods steward approves it.
+  described: true
 - id: bss:permission/marketing-training-delivery/approve-review-outcome
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -2744,8 +2744,28 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review mark for the marketing training offer; a person only, never an AI agent.
+  described: true
+- id: bss:permission/marketing-training-delivery/withdraw-retired-training-offer
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/withdraw-retired-training-offer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired marketing training offer to the archive once its 90-day notice period has ended, after the Marketing methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/marketing-training-delivery/read-archived-training-offer
+  capability: bss:capability/marketing-training-delivery
+  kind: query
+  operations:
+  - bss:operation/marketing-training-delivery/read-archived-training-offer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired marketing training offer from the archive, marked for reference and not as training to take; open to the teams that take the training, with no request or approval.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command

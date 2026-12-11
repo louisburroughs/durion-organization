@@ -46,6 +46,16 @@ Feature: Complaint investigation
     When the investigation is to start
     Then that person does not investigate it
 
+  # Fourth open register, R-02 (The Board, 11 December 2026)
+  Scenario: An outside investigator investigates when every holder of the investigator role is named
+    Given a complaint has been passed on for investigation
+    And every holder of the Employee relations investigator role is named in it
+    When the investigation is to start
+    Then no holder of the role investigates it
+    And an outside employee relations investigator engaged through Procurement investigates it
+    And the outside investigator reports only to the deciding role
+    And the CEO and the CTO decide the outcome jointly, or the board where either of them is named
+
   Scenario: Conduct is measured against the code of conduct Governance sets
     Given a conduct complaint is being investigated
     When conduct is measured

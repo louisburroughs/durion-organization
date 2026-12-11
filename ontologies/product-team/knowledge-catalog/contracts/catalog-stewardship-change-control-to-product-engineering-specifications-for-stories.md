@@ -11,7 +11,16 @@ context_map_link:
   carries: Gherkin specifications for stories; the stories back as evidence
   maps: [ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/catalog-stewardship-change-control, pt:subdomain/product-engineering]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/contract/capability-and-specification-writing, pt:catalog/specification/capability-and-specification-writing, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.12), ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-035)]
+sources:
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/capability-and-specification-writing
+  - pt:catalog/specification/capability-and-specification-writing
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.12)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-035)
 ---
 
 # Catalog stewardship & change control and Product engineering, specifications for stories: cross-domain contract

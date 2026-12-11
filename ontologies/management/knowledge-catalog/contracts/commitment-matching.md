@@ -88,6 +88,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-departure-handover` only.
 | --- | --- | --- | --- |
 | Commitment matching | requires | Team work planning (`mgmt:capability/team-work-planning`) | Precondition 1: there is planned work to match only because Team work planning drafted, revised or approved it (its contract's outputs name Commitment matching). Both in stage 5 |
 | Commitment matching | requires | Responsibility allocation (`mgmt:capability/responsibility-allocation`) | Precondition 2: work is matched against the allocation of responsibilities, which Responsibility allocation records (stage 4 before stage 5; graph relation "source of members' responsibilities and commitments") |
+| Commitment matching | requires | Member TMLU record keeping (`mgmt:capability/member-tmlu-record-keeping`) | The commitment facts always come from the record (mgmt3-061 B); confirmed as `requires` (fourth open register mgmt4-050 (a)). Outside this journey's edges, kept here because the graph holds it |
 
 No edge to Member departure handover: its open commitments reach this capability through Team work planning (its guarantee 2), not directly.
 

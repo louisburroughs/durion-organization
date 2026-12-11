@@ -10,14 +10,24 @@
 #          mgmt:journey/termination stage 1),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-21)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-21),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
+# "C-level executive" means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049).
 # Not covered, because undecided: which outcomes exist and on what grounds; what a correction of pay holds
-# and by when it is paid; what the people concerned and the team are told; who decides when the
-# Employment and separation officer is named in the complaint; a challenge to an outcome; how a board
-# decision about a C-level executive is applied.
+# and by when it is paid; what the people concerned and the team are told; a challenge to an outcome; how a
+# board decision about a C-level executive is applied.
 # See Open questions in capabilities/corrective-outcome-decisions.md.
 Feature: Corrective outcome decisions
+
+  # Fourth open register, R-02 (The Board, 11 December 2026)
+  Scenario: The CEO and the CTO decide when every holder of the deciding role is named in the complaint
+    Given a complaint has been investigated and its findings are recorded
+    And every holder of the Employment and separation officer role is named in the complaint
+    When the outcome is to be decided
+    Then no holder of that role decides it
+    And the CEO and the CTO decide the outcome jointly
+    And the board decides it where either the CEO or the CTO is named
 
   Scenario: The outcome of an investigated complaint is decided by a person and recorded
     Given a complaint has been investigated and its findings are recorded

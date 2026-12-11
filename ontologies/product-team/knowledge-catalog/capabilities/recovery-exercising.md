@@ -29,7 +29,7 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain, which shares a model): source of the backups and the restore procedure ([Backup and restore operation](backup-and-restore-operation.md)).
-- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan. No context-map row carries them (open question 2).
+- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan, as a report and never a gate (fourth open register, mgmt4-056 row 3: SRE to Enterprise risk, `mgmt:capability/corporate-continuity-planning`; the row is for the cartographer to draw).
 - **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The context-map row "SRE | observability practices & tooling | Into the Product Team" is to become "reliability and observability practices & tooling" and carries recovery practice (Delivery Practices & Tooling 1).
 
 The Management graph also relates `mgmt:capability/backup-and-recovery-requirements-approval` to SRE: "fulfilment of the approved requirements for its product".
@@ -64,7 +64,7 @@ How often recovery is rehearsed otherwise is not recorded.
 - The result of a rehearsal, whether recovery met the approved requirements, has been recorded and confirmed by the Site reliability engineer (graph mode reason; stage 7 of `pt:journey/backup-and-recovery-assurance`, "Recording of whether recovery met the requirements").
 - A result that did not meet the requirements stands as a shortfall; correcting it is stage 9 of the assurance journey (Backup and restore operation), not this capability.
 
-The assurance journey's outcome says recovery results are "passed to Enterprise risk"; how is not recorded (open question 2).
+The assurance journey's outcome says recovery results are "passed to Enterprise risk"; they go there from SRE as a report, never a gate (fourth open register, mgmt4-056 row 3; open question 2).
 
 ## Exceptions
 
@@ -79,7 +79,6 @@ Not settled; each is an open question:
 
 - The approved requirements are not written; until they are, results are confirmed against the team's own recorded targets.
 - Whether a rehearsal may touch production, or runs only in a non-production environment.
-- How the results reach Enterprise risk.
 
 ## Rules it depends on
 

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-08, P-36)
 ---
 
 # New venture authorization: capability contract
@@ -38,12 +39,14 @@ Promises a team that proposes a new product or ontology that its proposal ends i
 | The view on technical feasibility | Whether the proposed product or ontology is technically feasible | Chief technology officer (candidate contributing role) | no | Open: how it weighs |
 | The investment case for the proposed venture | Product, outcome, capacity, cost and timing | Product portfolio management (Investment case management; same subdomain) | no | Open: whether it is a condition of the decision (entry, open question 3) |
 | The Management Team's decision | That the team has decided, by consensus, to authorize the proposal or not to, and its reasons | Consensus decisions & escalation (Management Team) | no | always, before anything is recorded as a venture decision |
+| The portfolio funding envelope | The capital available for ventures and any conditions on its use, within which the venture envelope is set (C-08) | Capital planning (existing row "Funding envelopes") | no | before a venture envelope is set |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The venture decision | Authorized, or declined with reasons | New product & ontology proposals (Product Team), under the cross-domain contract below | no |
+| The venture envelope | The venture's amount, time box and milestones, set within the portfolio envelope at the investment decision (C-08, P-36) | Venture establishment (first-member choice) and the first budget. Open: no context-map row or contract names the receiver of the first budget's precondition | no |
 | The record of the venture decision | The same, held as the portfolio's record of the proposal | Product portfolio management (held there) | no |
 | The evaluation of the proposal | An assessment of the proposal and its assumptions, prepared for the deciding members | The Management Team's members, through the Portfolio steward | no |
 
@@ -62,12 +65,14 @@ The graph also relates this capability to Talent acquisition ("destination of te
 3. Nothing is a venture by a proposing team's own agreement: a proposal becomes a venture only by the Management Team's decision ("A proposing team does not authorize its own venture"; `mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`).
 4. An evaluation decides nothing: while the Management Team has not decided, the proposal is neither authorized nor declined and nothing is returned as a decision ("An evaluation does not decide"; graph, mode reason).
 5. Without consensus the proposal stays undecided; no vote or tie-breaker settles it ("Without consensus the proposal stays undecided"; common consensus contract, guarantees 2 and 3).
-6. It sets no funding envelope and allocates no capital, and it selects no person: funding sits in Capital planning and the forming of first members in Venture establishment (Management domain map; entry, Exceptions; no scenario).
+6. It allocates no capital and sets no portfolio funding envelope, and it selects no person: the funding envelope for the whole portfolio (the capital available for ventures and any conditions on its use) sits in Capital planning, and the forming of first members in Venture establishment (Management domain map; The Board, C-08, 11 December 2026; no scenario).
 7. Venture authorization requires an approved investment case; a funding envelope requires the authorization, and the authorization lapses without a funding envelope (Strategy & Governance 12).
 8. A declined proposal ends "declined" (Strategy & Governance 12).
 9. A proposal from any team carries all three parts, a proposed ontology included (Strategy & Governance 12).
 10. The decision is the Management Team's consensus (Strategy & Governance 1, Strategy & Governance 12).
 11. A member of the Management Team with a personal stake in the proposal declares it and stands aside, and anyone may raise it; the handling is judged and recorded only if the stake is disputed, in the Management Team's decision conflict handling, and a disputed stake goes to Governance's intake (or, for someone in Governance, to complaint intake in Employment & separation) (Team Management 10; Team Management 9 as amended; Confirmation 16 of the second open register, 10 December 2026).
+12. When it authorizes a venture, Product portfolio management sets the venture's own envelope (its amount, time box and milestones) within the portfolio envelope Capital planning sets, at the investment decision (P-56; The Board, C-08, 11 December 2026). A venture envelope that would go beyond the portfolio envelope or its conditions goes back to Capital planning first, before the investment decision is made. The venture envelope then travels from Product portfolio management as the precondition of first-member choice and the first budget. No scenario yet.
+13. No company-wide figures apply to a venture not yet profitable: the envelope, time box and milestones are set per venture at its authorization. Unless the authorization says otherwise, a review (never automatic closure) opens when the venture's losses exceed its envelope for two consecutive quarters, or a milestone is missed by more than one quarter (The Board, P-36, 11 December 2026; the figures are Proposals, not checked against any Durion number). No scenario yet.
 
 ## Error behaviour
 

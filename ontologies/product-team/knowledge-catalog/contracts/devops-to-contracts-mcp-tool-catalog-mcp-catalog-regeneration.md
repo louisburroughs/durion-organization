@@ -11,7 +11,16 @@ context_map_link:
   carries: the regeneration of the MCP catalog in the pipeline; the result of the generation back
   maps: [ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/devops, pt:subdomain/contracts-mcp-tool-catalog]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/contract/mcp-catalog-generation, pt:catalog/specification/mcp-catalog-generation, pt:catalog/contract/catalog-change-control, ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7, 8 and 10), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.8), ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-035)]
+sources:
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/mcp-catalog-generation
+  - pt:catalog/specification/mcp-catalog-generation
+  - pt:catalog/contract/catalog-change-control
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7, 8 and 10)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.8)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-035)
 ---
 
 # DevOps and Contracts & MCP tool catalog, MCP catalog regeneration: cross-domain contract

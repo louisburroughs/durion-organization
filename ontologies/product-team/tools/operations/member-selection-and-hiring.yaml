@@ -101,6 +101,39 @@ operations:
     open: true
     open_note: "Contract open question 6: what AI may do in comparing candidates, and which selection criteria are lawful, has no rule (US federal law first, then the states involved, not yet listed; Canada differs by province). Open question 5: what record of interviews the team keeps and for how long."
 
+  # Fourth open register, pt4-041 (FINAL-SET, 11 December 2026), with bss-people-enablement's wording change
+  # and pt-finance's condition.
+  - id: "pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners"
+    purpose: "Read Business Support's hand-back of fitting recruiting partners, for the team's consensus on whether to use a partner and which."
+    kind: query
+    when_to_use: >-
+      Use it when the team asked Business Support for recruiting-partner sourcing and the hand-back has come,
+      to prepare the team's consensus on whether to use a partner and which.
+    when_not_to_use: >-
+      It decides nothing and chooses no partner. A chosen partner is bought through Outside service contracting
+      (Purchasing & outside services), under P-31 and P-11, not here.
+    inputs:
+      - fact: "The fitting recruiting partners, the sourcing advice, and both check results (vendor and privacy), each passed, not passed or not yet done; no assessment detail"
+        from: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        required: always
+        note: "The hand-back from recruiting-partner-search.yaml (bss3-025). No hand-back event exists until the cross-domain contract is written; bss-people-enablement's Proposal for its id is bss:event/recruiting-partner-search/partner-recommendation-approved. Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. Partners are firms; a sole trader is named by trading name only."
+    outputs:
+      - fact: "The list of fitting partners with their check results, for the team's consensus"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [13]
+    errors: []
+    permission: "pt:permission/member-selection-and-hiring/read-fitting-recruiting-partners"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by pt4-041 (fourth open register, 11 December 2026). Open: the hand-back's cross-domain contract and event (bss-people-enablement); until they exist the input is a fact, not a consumed event."
+
   - id: "pt:operation/member-selection-and-hiring/record-team-selection"
     purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
     kind: command

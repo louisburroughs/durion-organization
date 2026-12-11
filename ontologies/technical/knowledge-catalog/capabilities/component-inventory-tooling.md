@@ -16,6 +16,7 @@ sources:
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling other 8)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047)
 ---
 
 # Component inventory tooling
@@ -31,8 +32,8 @@ Subdomain **CI/CD practices & pipeline tooling**, in the Technical Team's **Deli
 The graph relates the capability to:
 
 - The Product Team's **DevOps** ("running of the tooling in the team's pipeline and keeping of its product's component record"). The context-map row "pipeline tooling, CI checks" carries pipeline tooling from this subdomain to DevOps, in both teams' maps. The inventory itself sits in the Product Team's **Product engineering** (`pt:capability/shipped-component-inventory`); DevOps uses it in the pipeline, and this subdomain supplies the tooling (decision, Delivery Practices & Tooling other 8).
-- Business Support's **Security operations & incident response** ("use of the component records to tell teams what needs fixing"). No context-map row carries component records there (Open questions 3).
-- The Technical Team's **Reusable frameworks & components** ("the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"). No context-map row runs between it and CI/CD practices & pipeline tooling (Open questions 3).
+- Business Support's **Security operations & incident response** ("use of the component records to tell teams what needs fixing"). The records reach it from the Product Team's Product engineering, on the drawn row "Dependency-watch findings and shipped-component inventory" (Open questions 3).
+- The Technical Team's **Reusable frameworks & components** ("the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"). The records reach it from the Product Team's Product engineering, on the drawn row "Shipped-component records, read for adoption" (Open questions 3).
 
 The coupling from Delivery Practices & Tooling to the Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, Domain coupling).
 
@@ -71,7 +72,6 @@ Not settled; each is an open question:
 
 - Which build manifests are read and what an entry holds (Open questions 1).
 - A build whose manifests cannot be read (Open questions 5).
-- The component records are to reach Security operations & incident response or the register (Open questions 3).
 
 ## Rules it depends on
 
@@ -101,7 +101,7 @@ None is needed. The list names a product, components and versions.
 
 1. **Sources and contents.** Which build manifests the tooling reads, and what an inventory entry holds beyond component and version (for instance licence), are not recorded (also `pt:catalog/contract/shipped-component-inventory`, open question 4).
 2. *Closed* (Delivery Practices & Tooling 4): a release is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it.
-3. **Links the graph has and the context maps do not:** component records to Business Support's Security operations & incident response, and use alongside the register in Reusable frameworks & components.
+3. *Closed* (third open register, pt3-047; fourth open register, W row pt4-021): both links are drawn, from the Product Team's Product engineering, which keeps the inventory: "Dependency-watch findings and shipped-component inventory" to Business Support, and "Shipped-component records, read for adoption" to the Technical Team. `pt.undecided.shipped-component-inventory-handover-not-agreed` is no longer cited here.
 4. *Closed* (Delivery Practices & Tooling other 8): the inventory sits in Product engineering; DevOps uses it in the pipeline. The Technical graph's relation from this capability to DevOps ("running of the tooling in the team's pipeline and keeping of its product's component record") still names the keeping of the record and is to be reworded.
 5. **Unreadable build.** What the team is told when a build's manifests cannot be read.
 6. **Must a team use this tooling?** The decision says teams record "using tooling the Technical Team provides"; whether that binds a team to this tooling, or to any tooling from the Technical Team, is not recorded.
