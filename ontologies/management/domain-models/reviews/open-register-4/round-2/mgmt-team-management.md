@@ -1,0 +1,34 @@
+---
+id: mgmt:review/open-register-4-round-2/mgmt-team-management
+status: draft
+owner: Management Team
+---
+
+# Round 2: mgmt-team-management
+
+Rows in `ROUND-2.md` that name `mgmt-team-management`: 14 T items and 4 conflicts. P rows (mgmt4-067, mgmt4-069, mgmt4-070, mgmt4-072, bss4-074, bss4-076) and R rows (mgmt4-075, tech4-089, pt4-085) also name this agent but go to The Board, so they are not answered here. mgmt4-059 does not name this agent, so it is not answered either. Anything marked **Proposal** is this agent's own, inside Team Management.
+
+| Id | Response | Option or wording | Reason, and what would change my mind |
+| --- | --- | --- | --- |
+| mgmt4-035 | Can live with | A | A referral to The Board has one cause: the Management Team itself could not agree (E-0, E-1). Own-deadlock handling already holds both operations and the caller (K-07). B would add a second record of the same referral, and I could live with it only if it replaced `hand-over-matter-to-board` and `record-board-answer` rather than sitting beside them. A holds whichever way C27 is settled. |
+| mgmt4-040 | Can live with | A or B (prefer B) | Both keep the one code. B matches bss4-060, which says there is no second regular report within a quarter. How Enterprise risk takes in a correction belongs to `mgmt-risk-compliance`, so I do not block on it. If A is chosen, please word the late item as "an addition to the quarter's report", not "a risk report", so that it does not contradict bss4-060 (C18). |
+| mgmt4-042 | Can live with | (a), as written | This is my own round-1 answer, and `mgmt-risk-compliance` gives the same. P-32 (mgmt3-076) sets the list, and the inputs serve it. |
+| mgmt4-043 | Can live with | (a), as written | This follows bss3-028: each team asks from its own selection capability, with its own events. The caller is `mgmt:role/management-membership-steward`. |
+| mgmt4-044 | Can live with | (a), with the Finance & Investor Relations addition | The addition says the budget includes the corporation's own capital spending and excludes other teams' budgets and funding envelopes. That matches my domain map row ("the corporation's own capital spending is planned here"). I will add the line to the `operating-budget-planning` binding entry. |
+| mgmt4-048 | Can live with | Either merge wording | No exception from P-15. Either the fixed corporate group (`mgmt-human-resources`) or the company-wide total (`mgmt-strategy-governance`) protects the members. Role facts stay at role level in `responsibility-coverage-review` and never say why a holder is absent or may leave. |
+| mgmt4-050 | Can live with | (a) `requires` | mgmt3-061 B says the commitment facts always come from the record. |
+| mgmt4-054 | Can live with | Either; prefer B's id | Both describe the same contract and receiver. B's id, `mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes`, matches the names of the Business Support and Technical contracts. A's extra `triggers` edge is fine if the steward adds the matching edges for the other teams too. |
+| mgmt4-058 | Can live with | Pairs (1) to (5); stand aside on (6) | Team Management follows Governance's TMLU and escalation rules (Conformist). It publishes its records to Governance (published language). It is a customer of Human Resources and of Finance. Pair (6), Human Resources to Shared Operations, is outside my domain. |
+| bss4-042 | Can live with | As written | It keeps E-1: coaching, then the CEO or the CTO by subject (P-28), then The Board (K-07). Business Support only gives the steps already taken and sends nothing about the outcome. I will add the matching `consumes` entries and inputs on the `own-deadlock-handling` side (see C1). |
+| bss4-047 | Can live with | As written | The share is calculated under the same rules as every team's and arrives in `mgmt:subdomain/team-budget`, where Team budget & profit-share allocation allocates it. Until P-42 and P-49 are set, the existing `mgmt.not-ready.management-profit-share-not-calculated` stands. Where the figures come from (C5) is between Finance & Investor Relations and Financial Advisory. |
+| bss4-056 | Can live with | As written | `mgmt:subdomain/membership-hiring` can give a member count, as a number only and with no names. Only yes or no ("fewer than 5") goes into the report, which matches mgmt4-048. |
+| tech4-043 | Can live with | (a) every team | For `mgmt:capability/member-tmlu-record-keeping`: when the role holder keeping the originals is the member concerned, the Corporate secretary covers. If one person holds both roles, the Management Team names another member by consensus. This applies R-41 as it stands, with no new role. |
+| tech4-069 | Can live with | As written | `new-member-onboarding` sits in my Membership & hiring subdomain and is owned by the membership steward, so the consumer fits. My condition is already in the text: the hand-over is read only after the Management Team's consensus selection and the member's consent (K-26, C-29), and selection stays in `member-selection`. |
+| C1 | Can live with | `bss-coaching-advice`'s reading | **Proposal (my side):** in `own-deadlock-handling` (contract line 39), the source of "The outcome of coaching" becomes the Management Team's members only, recorded by `mgmt:role/management-consensus-facilitator`. Business Support is removed as a source. From Business Support come only "help has ended" and, on request, the steps already taken (bss4-042). Precondition 3, guarantee 5 and `mgmt.not-ready.coaching-outcome-not-known` keep their meaning. Once `bss-coaching-advice` agrees, nothing is left for the steward. |
+| C26 | Can live with | Park, as stated | My domain map row says the CEO or the CTO decides "depending on the domain the matter belongs to and how weighty it is". Read with P-28, weight decides who answers, not whether a matter may go up, so the files do not contradict each other in substance. **Proposal** for the wording sweep: "the CEO or the CTO decides by the matter's subject; both for a reserved matter (P-28)". |
+| C27 | Can live with | Already parked | This is my own dependency note. mgmt4-035 A holds either way, and the point stays with `own-deadlock-handling` open question 9. |
+| C51 | Can live with | Park in the Technical domain map, beside tech4-069 and tech4-070 | When the contract is written, the Management row (context map line 471) should be widened as tech4-070 widens the Product Team row. It would add the hand-over of skills and development needs after selection, with the member taking part. This changes no stage, owner or outcome. |
+
+## Cross-team conflicts
+
+None new. C1 is resolved on the Management side if `bss-coaching-advice` accepts the Proposal above. mgmt4-040 touches C18 (`bss-team-management`, `mgmt-risk-compliance`). I can live with either option, provided the wording keeps bss4-060's "no second regular report".
