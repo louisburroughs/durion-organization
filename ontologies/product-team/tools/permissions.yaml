@@ -504,7 +504,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
+  description: Apply and report back a stop or resumption of a customer's service that central billing has instructed.
   described: false
 - id: pt:permission/billing-integration-operation/check-integration-status
   capability: pt:capability/billing-integration-operation
@@ -2684,7 +2684,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
+  description: Check that a recovery rehearsal is recorded as met and monitoring works, and draft the go-live for approval.
   described: false
 - id: pt:permission/go-live-readiness-check/approve-go-live
   capability: pt:capability/go-live-readiness-check

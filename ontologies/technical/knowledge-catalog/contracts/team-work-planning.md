@@ -138,3 +138,5 @@ Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `t
 6. Where the plan is recorded, and for how long; what a planning period is.
 7. Guarantee 7 has no scenario in the specification.
 8. What happens to planned work that no remaining member can carry after a member leaves: the workload view goes to Staffing needs planning; nothing else is recorded.
+9. P-25 (The Board, open register 4) sets the scouted-work share at up to 20% of planned research person-days, counted from this plan. Which catalog holds the policy entry (Experimentation & Innovation's research agenda or this capability) is not named; `tech-experimentation-innovation` owns the "scouted work share used up" state.
+10. *Settled (open register 4, tech4-031):* the late notice for a mandatory change is sent by CI/CD practices & pipeline tooling (tooling) or Technology portability & migration methods (method), not by Project management. No context-map row inside the Technical Team carries the hand-off from Project management to either subdomain; both sit in other domains, so only an agreed message may cross (listed for the steward).

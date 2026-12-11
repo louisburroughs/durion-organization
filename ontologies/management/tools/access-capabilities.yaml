@@ -3095,9 +3095,9 @@ access_capabilities:
   roles:
   - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/member-tmlu-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Keeping the Management Team members' TMLU records
+  description: Recording, checking and reading the TMLUs Management Team members agreed by consensus, closing a record, placing or lifting a legal hold, disposing of a record when its time is up, and handing over an original for a termination case.
+  described: true
   permissions:
   - mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
   - mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
