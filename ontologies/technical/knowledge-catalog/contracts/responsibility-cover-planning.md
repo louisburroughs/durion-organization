@@ -95,11 +95,11 @@ No edge to `tech:capability/mentor-capacity-monitoring`, the other capability of
 - Rules: none in a catalog (see Rules enforced).
 - Decisions: Technical Team domain map and Management domain map, Decisions from review: "Who holds the company-wide view of key-person dependency?"; "Where does a team member's long absence sit?". Management domain map, Decisions from review (5 December 2026): the order of need, budget check and consensus to open; the deliberate differences from the common shape.
 - Slot it works alongside: [Need identification (common)](../../../management/knowledge-catalog/contracts/common-need-identification.md), filled in this team by Staffing needs planning.
-- Cross-domain contracts it relies on: none exists, and none was written: no context-map row carries the notice of a long absence or the break-glass hand-over (open question 1). The hand-over of a cover gap to Membership & hiring stays inside the Team Management domain.
+- Cross-domain contracts it relies on: none exists yet. The break-glass row's contract is mgmt4-018's (mgmt-shared-operations); the long-absence row has none (open question 1). The hand-over of a cover gap to Membership & hiring stays inside the Team Management domain.
 
 ## Open questions
 
-1. No context-map row links Responsibilities & TMLUs with Payroll & benefits (notice of a long absence) or with Workplace technology & support (break-glass access for critical accounts). Those rows of the tables above rest on the graph and the journeys only.
+1. *Narrowed:* the Technical context map now carries the fact of a long absence from Payroll & benefits and the two-way break-glass row with Workplace technology & support (mgmt3-041); the request is designed (guarantee 7; tech4-024). Neither row has a cross-domain contract yet; the break-glass one is mgmt4-018's (mgmt-shared-operations, with this domain). What list of single-holder critical accounts is passed is still Open.
 2. Where the view of tool and sandbox access held by one member comes from, and who gives the covering member the access.
 3. *Closed (Team Management 4):* no role holder's approval; the members' agreement is the approval. Which role records it stays parked (Management open question 7).
 4. What counts as a long absence.

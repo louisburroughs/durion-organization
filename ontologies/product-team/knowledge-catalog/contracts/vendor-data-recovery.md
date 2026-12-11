@@ -32,7 +32,7 @@ Promises the Product Team that the product's data held by a vendor it is leaving
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What the vendor contract obliges on data return | The vendor's duty to return data, and any period | Contract ending and transfer support, Business Support Team (Legal; row Legal 11 to DevOps) | no | always |
-| The decision to leave the vendor | That the team is leaving a vendor | Purchasing & outside services (Team vendor exit planning; `pt:journey/team-vendor-exit`) | no | always |
+| The decision to leave the vendor | That the team is leaving a vendor: the approved vendor exit plan, agreed by the team's consensus (R-37) | Purchasing & outside services (Team vendor exit planning; `pt:journey/team-vendor-exit`), on the row "Purchasing & outside services \| DevOps" (pt3-032), carried by [`purchasing-outside-services-to-devops-vendor-exit-plan`](purchasing-outside-services-to-devops-vendor-exit-plan.md) as the event `pt:event/team-vendor-exit-planning/vendor-exit-plan-approved` (fourth open register, pt4-027) | no by kind; yes where the vendor or its contact is a person | always |
 | The product's data held by the vendor | The data to recover | The vendor | open: may include personal data | always |
 | The approval | That the role approves or declines the drafted result | The approving role (*Proposal*: Delivery engineer) | no | before the team leaves the vendor |
 

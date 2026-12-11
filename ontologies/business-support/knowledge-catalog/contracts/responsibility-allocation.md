@@ -78,6 +78,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 7. Responsibilities are allocated after the team's needs are identified, in every journey, a rebuilt team included; where the team asked TMLU facilitation for support, the allocation follows it ("The team's needs are identified before responsibilities are allocated"; steward survey, Coaching & Advice 5).
 8. Any allocation, not only first responsibilities, is recorded only on the team's consensus (precondition 3; steward survey, Team Management 4). No scenario yet for an allocation other than first responsibilities.
 9. A responsibility no present member can or will take stays not allocated and is shown so until the team has decided by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (steward survey, Team Management 9). No scenario yet.
+10. A request to use emergency (break-glass) access to a critical account is made only by the holder of the Business Support TMLU record keeper's role (`bss:role/bss-tmlu-record-keeper`), who never authorises its own request. The use is authorised by the team's consensus, recorded by the Business Support consensus steward, a holder of a different role; Workplace technology & support carries the use out and records it, and the record comes back to the team. The request carries no credentials, recovers nothing itself and reallocates no responsibility (The Board, R-06, option A, fourth open register; R-32; C-17; pt4-039; `mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`). Scenario "Break-glass access is asked for by the record keeper and authorised by the team".
 
 ## Error behaviour
 
@@ -94,6 +95,8 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The member and the rest of the team do not agree on the member's first responsibilities | `bss.undecided.own-first-responsibilities-not-agreed` | Open; nothing is recorded, and the first TMLU has no allocation to rely on | Stop and raise the open question (open question 2) |
 | The list of the team's responsibilities is needed and no source says where it comes from | `bss.undecided.own-responsibilities-list-source` | Open | Stop and raise the open question (open question 3) |
 | Responsibilities are to be returned to a member who comes back from a long absence | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 6) |
+| Emergency access is asked for an account not registered for it | `mgmt.not-found.critical-account-not-registered` (exists; Management) | Nothing is used | Have the account registered; registration has no row yet (Management contract) |
+| Emergency access is to be used and the team's consensus, recorded by a holder of a different role, is not on record, or the requester would authorise its own request | `mgmt.not-ready.emergency-access-not-authorised`, `mgmt.not-permitted.emergency-access-self-authorisation` (exist; raised by Workplace technology & support) | Nothing is recovered (guarantee 10) | Take the use to the team's consensus; the consensus steward records it |
 
 ## Rules enforced
 
@@ -125,7 +128,7 @@ Not reported: an edge to `bss:capability/work-to-commitment-matching` (it matche
 - Rules: [`access-follows-access-policy`](../policies/access-follows-access-policy.md)
 - Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?" and "Where does a team member's long absence sit?".
 - Capability contracts it follows or feeds: [`new-member-onboarding.md`](new-member-onboarding.md), [`tmlu-negotiation.md`](tmlu-negotiation.md), [`member-departure-handover.md`](member-departure-handover.md).
-- Cross-domain contracts it relies on: none exists, and none was written. Every hand-over stays inside Team Management, where the context map records no links yet.
+- Cross-domain contracts it relies on: [`workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`](../../../management/knowledge-catalog/contracts/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access.md) (Management catalog; mgmt4-018), for the break-glass request. The other hand-overs stay inside Team Management, where the context map records no links.
 
 ## Open questions
 
@@ -136,4 +139,5 @@ Not reported: an edge to `bss:capability/work-to-commitment-matching` (it matche
 5. Where this capability ends and Member departure handover starts when a member leaves or is on long absence.
 6. How responsibilities are returned after a long absence.
 7. Whether the hand-overs inside Team Management need an agreed message.
-8. Guarantee 5 has a scenario but no source that an allocation was ever meant to carry access; it is stated so that nobody reads an allocation as an access grant.
+8. Guarantee 5 has a scenario but no source that an allocation was ever meant to carry access; it is stated so that nobody reads an allocation as an access grant. Guarantee 10 is not an access grant either: the team asks, and Workplace technology & support carries out and records the use.
+9. The break-glass request sits here as the mirror of the Product Team's `request-emergency-access` (pt4-039, a `bss-team-management` Proposal); which capability holds it was not named by a source for Business Support, and `bss:capability/responsibility-cover-planning` is the other candidate. The event carrying the record of the use back, and the operation that takes it in, are not named (Management contract, open question 1).

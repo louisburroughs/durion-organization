@@ -41,9 +41,9 @@ operations:
         note: "Legal 11 row to DevOps, from Contract ending and transfer support (bss:capability/contract-ending-and-transfer-support, in Contract support)."
       - fact: "The decision to leave the vendor"
         from: "pt:subdomain/purchasing-outside-services"
-        personal_data: false
+        personal_data: true
         required: always
-        note: ""
+        note: "The approved vendor exit plan, agreed by the team's consensus (R-37), consumed as pt:event/team-vendor-exit-planning/vendor-exit-plan-approved on the row Purchasing & outside services | DevOps (pt3-032; fourth open register, pt4-027). Personal data only where the vendor or its contact is a person, as the cross-domain contract says."
       - fact: "The product's data held by the vendor"
         from: "open"
         personal_data: true
@@ -178,9 +178,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/team-vendor-exit-planning/vendor-exit-plan-approved"
+    direction: consumes
+    fact: "The decision to leave the vendor: the team vendor and the exit plan the Product Team agreed by consensus"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/purchasing-outside-services-to-devops-vendor-exit-plan"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "pt:operation/vendor-data-recovery/propose-vendor-data-recovery"
 
 open_questions:
-  - "No event is written: the Legal 11 row has no cross-domain contract on the Product Team side yet."
+  - "The Legal 11 row (what the vendor contract obliges on data return) has no cross-domain contract on the Product Team side yet, so no event is consumed for it."
+  - "The approved vendor exit plan is consumed here (fourth open register, pt4-027); the cross-domain contract is pt-finance's (Purchasing & outside services owns the meaning). Whether a recovery result goes back to Purchasing & outside services on a row is open (that contract's open question 2); approve-vendor-data-recovery already names it as an output."
   - "The accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026); the approving role is still a Proposal."
   - "The recovered data may include personal data; the flag is not reviewed by Data Management & Security."

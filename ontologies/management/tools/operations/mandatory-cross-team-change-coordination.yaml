@@ -90,6 +90,10 @@ operations:
       - fact: "The start of the Technical Team's method"
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
+      - fact: "The declared mandatory change and its fixed date"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        note: "The declared change that starts the tooling, on the tooling row widened to two-way (fourth open register, tech4-060 part 2): the declared change out, the tooling for it back."
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 7, 11]
     errors:
@@ -201,7 +205,7 @@ operations:
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
         required: conditional
-        note: "When the tooling cannot be ready (tech-078)."
+        note: "When the tooling cannot be ready (tech-078): what tooling is late, for which declared change, by how much, as an output fact of tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice (fourth open register, tech4-059; no event ids)."
     outputs:
       - fact: "The Technical Team cannot be ready in time"
         to: "mgmt:role/shared-services-agreement-owner"

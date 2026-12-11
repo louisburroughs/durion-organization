@@ -4784,8 +4784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a TMLU the member and the Management Team have agreed as the member's current TMLU, in the team's own TMLU records. Never by an AI agent.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: query
