@@ -26,8 +26,8 @@
 #          that cannot be agreed is not recorded and follows the same route (facilitation, then the Management Team for a
 #          decision; E-0 to E-3).
 # Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): after facilitation, a matter the team
-#          cannot agree goes to the Management Team for a decision, which binds the team (direction only on a hiring
-#          decision); it no longer returns from Governance for the team to agree itself. This replaces the step
+#          cannot agree goes to the Management Team for a decision, which binds the team (input only on a hiring
+#          decision; K-03); it no longer returns from Governance for the team to agree itself. This replaces the step
 #          "then to Governance, which returns the matter to the team" above. Whether a Management Team decision can
 #          stand in for the member's own agreement to a TMLU is a point to confirm.
 # Not specified because undecided: what becomes of a transferred member's earlier TMLU.

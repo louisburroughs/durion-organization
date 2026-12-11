@@ -50,6 +50,7 @@ Promises the Product Team that each customer contract with agreed terms, and wit
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
+| The team's own approval, for the one check | That the team's approval required by P-41 is on record, with the contract it approves, passed on as the input Signature routing checks for a customer contract (C-01; `bss:catalog/contract/signature-routing`, guarantee 15). No cross-domain contract or event names this hand-over yet | Business Support Team (Signature routing) | no |
 | The route | Delegated authority (standard terms) or the Management Team (a term outside the standard terms) | Account executive; Sales & customer contracts (held there) | no |
 | The contract passed on for signature under delegated authority | The contract, that it is on standard terms and that the team's approval is on record | A Contract support role on Governance's list of delegated signatories (conflict 10); the signed result returns to Sales & customer contracts | Open, as the contract |
 | The signature request to the Management Team | The contract and the terms that lie outside the published standard terms | Governance (Management Team), sent by this capability (decision). The row exists in the Product Team context map (the above-limit contract row between Sales & customer contracts and the Management Team, Strategy & governance; open register pt-021, bss-017) | Open, as the contract |

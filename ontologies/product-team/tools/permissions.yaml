@@ -1534,8 +1534,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the breach notice that Privacy & data protection approved, unchanged, to each affected customer, and record each delivery.
+  described: true
 - id: pt:permission/customer-breach-notice-delivery/read-breach-notice-delivery
   capability: pt:capability/customer-breach-notice-delivery
   kind: query
@@ -1544,8 +1544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See, for each customer, whether the breach notice was delivered and whether the customer has replied.
+  described: true
 - id: pt:permission/customer-contract-register/propose-register-entry
   capability: pt:capability/customer-contract-register
   kind: command
@@ -6364,8 +6364,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Ask Governance to decide a service credit or refund that is above the team's pricing limit, and record its answer.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command
@@ -6814,8 +6814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record, from the team's records, whether each support readiness check for a launch is met.
+  described: true
 - id: pt:permission/support-launch-readiness-confirmation/approve-support-launch-readiness
   capability: pt:capability/support-launch-readiness-confirmation
   kind: command
@@ -6824,8 +6824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that support is ready for a launch, or report it as not ready, with the reason.
+  described: true
 - id: pt:permission/support-performance-measurement/record-satisfaction-response
   capability: pt:capability/support-performance-measurement
   kind: command

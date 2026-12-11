@@ -56,7 +56,7 @@ Feature: Vacancy definition
   Scenario: No vacancy is opened on the outcome of an escalation alone
     Given the Business Support Team has not agreed by consensus to open a vacancy
     And the matter has gone through consensus facilitation and escalation
-    And the escalation has given its direction
+    And the escalation has given its outcome, which on a hiring decision is input (K-03)
     When a vacancy is to be defined for the staffing need
     Then no role description is put forward
     And no vacancy is opened

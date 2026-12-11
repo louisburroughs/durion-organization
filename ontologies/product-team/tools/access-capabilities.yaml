@@ -880,9 +880,9 @@ access_capabilities:
   roles:
   - pt:role/business-analyst
 - id: pt:access/customer-breach-notice-delivery
-  label: TODO
-  description: TODO
-  described: false
+  label: Delivering a breach notice to customers
+  description: Send the breach notice Privacy & data protection approved to each affected customer and follow each delivery; touches customer data and needs approval.
+  described: true
   permissions:
   - pt:permission/customer-breach-notice-delivery/issue-breach-notice
   - pt:permission/customer-breach-notice-delivery/read-breach-notice-delivery
@@ -891,7 +891,7 @@ access_capabilities:
   - pt:role/customer-success-partner
 - id: pt:access/customer-contract-register
   label: Hand over evidence for a chargeback
-  description: Handing the signed contract and its record from the register to central billing as evidence when a customer disputes a card payment.
+  description: Sending central billing evidence from confirmed register entries for its answer to a card chargeback; can touch customer data and needs approval.
   described: true
   permissions:
   - pt:permission/customer-contract-register/hand-over-chargeback-evidence
@@ -1224,7 +1224,7 @@ access_capabilities:
   - pt:role/onboarding-specialist
 - id: pt:access/customer-screening-referral
   label: Tell a blocked prospect the outcome
-  description: Sending a prospect whose trade screening blocked the sale the agreed message, without giving the screening details.
+  description: Sending a blocked prospect the one fixed message that Durion cannot go ahead with the sale; it says nothing about the screening.
   described: true
   permissions:
   - pt:permission/customer-screening-referral/issue-blocked-prospect-message
@@ -2801,7 +2801,7 @@ access_capabilities:
   - pt:role/pricing-steward
 - id: pt:access/price-setting
   label: Ask for a price outside the pricing limits
-  description: Sending a price the team wants that falls outside the Management Team's pricing limits on the above-limit route, where the decision is taken outside the team.
+  description: Sending a price the team prefers that is outside the team pricing limit to Governance as a request; it sets no price.
   described: true
   permissions:
   - pt:permission/price-setting/request-price-outside-limit
@@ -3924,9 +3924,9 @@ access_capabilities:
   roles:
   - pt:role/account-executive
 - id: pt:access/sales-readiness-confirmation
-  label: TODO
-  description: TODO
-  described: false
+  label: Confirm and read sales readiness for a launch
+  description: Recording that Sales has met its minimum launch-ready list, and reading that confirmation, before a release goes on sale.
+  described: true
   permissions:
   - pt:permission/sales-readiness-confirmation/record-sales-readiness
   - pt:permission/sales-readiness-confirmation/read-sales-readiness
@@ -4065,9 +4065,9 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
 - id: pt:access/service-credit-and-refund-decisions
-  label: TODO
-  description: TODO
-  described: false
+  label: Asking Governance about an above-limit credit or refund
+  description: Send Governance a service credit or refund above the team's pricing limit and record its recorded exception or decline; touches customer data and needs approval.
+  described: true
   permissions:
   - pt:permission/service-credit-and-refund-decisions/request-above-limit-credit-or-refund
   basis: owned_by
@@ -4289,9 +4289,9 @@ access_capabilities:
   roles:
   - pt:role/retirement-coordinator
 - id: pt:access/subscription-order-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Activate a subscription order
+  description: Activating a taken order in the billing service once payment and screening allow, or recording that activation failed; can touch customer data.
+  described: true
   permissions:
   - pt:permission/subscription-order-handling/record-subscription-activation
   basis: owned_by
@@ -4436,9 +4436,9 @@ access_capabilities:
   roles:
   - pt:role/customer-insight-steward
 - id: pt:access/support-launch-readiness-confirmation
-  label: TODO
-  description: TODO
-  described: false
+  label: Confirming support is ready for a launch
+  description: Check the support readiness items for a launch from the team's records, then confirm support as ready or report it as not ready, with the reason.
+  described: true
   permissions:
   - pt:permission/support-launch-readiness-confirmation/record-support-readiness-checks
   - pt:permission/support-launch-readiness-confirmation/approve-support-launch-readiness
@@ -4768,9 +4768,9 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/domain-modeler
 - id: pt:access/usage-analysis
-  label: TODO
-  description: TODO
-  described: false
+  label: Approve a usage insight for decisions
+  description: Approving a usage insight before it informs a decision such as a price, a plan or positioning; no AI agent may approve.
+  described: true
   permissions:
   - pt:permission/usage-analysis/approve-insight-for-decision
   basis: owned_by

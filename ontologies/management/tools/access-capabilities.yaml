@@ -1215,10 +1215,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/corporate-vendor-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-vendor-issues-and-exit
+  label: Handling issues with and exits from corporate vendors
+  description: Record issues raised with a vendor of the corporation, prepare and record a decided exit, and hand the contract facts to Disputes & claims when an issue becomes a claim.
+  described: true
   permissions:
   - mgmt:permission/corporate-vendor-management/record-vendor-escalation
   - mgmt:permission/corporate-vendor-management/propose-vendor-exit
@@ -1420,10 +1420,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/device-provisioning-and-lifecycle
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/leaver-device-recovery
+  label: Recovering a leaver's device
+  description: Record that a leaver's device came back, or that it did not and Employment & separation is told; nothing is wiped until the legal hold check clears.
+  described: true
   permissions:
   - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
   - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
@@ -2568,10 +2568,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/joiner-and-leaver-setup
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/joiner-licence-and-leaver-access
+  label: Completing a joiner's licences and closing a leaver's access
+  description: Start the purchase of a licence a joiner lacks, ask for a leaver's access to be revoked, and close the leaver's accounts after the legal hold check.
+  described: true
   permissions:
   - mgmt:permission/joiner-and-leaver-setup/request-missing-licence
   - mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
@@ -3018,10 +3018,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
-- id: mgmt:access/mandatory-cross-team-change-coordination
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/mandatory-change-readiness
+  label: Following the readiness of a mandatory change
+  description: Record the method and tooling the Technical Team supplies for a declared mandatory change, its notice when they cannot be ready, and what the Management Team decided gives way.
+  described: true
   permissions:
   - mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
   - mgmt:permission/mandatory-cross-team-change-coordination/record-readiness-notice
@@ -3970,10 +3970,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/renewal-and-licence-tracking
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/leaver-licence-release
+  label: Releasing a leaver's licence
+  description: Record that a leaver's licence is released once the legal hold check has cleared.
+  described: true
   permissions:
   - mgmt:permission/renewal-and-licence-tracking/record-licence-release
   basis: owned_by
@@ -4206,10 +4206,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/service-agreement-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/service-agreement-recording
+  label: Drafting and recording shared-service agreements
+  description: Draft a first service agreement, record it once both parties agree, and record its renewals and the realignments a changed service standard makes.
+  described: true
   permissions:
   - mgmt:permission/service-agreement-management/propose-service-agreement
   - mgmt:permission/service-agreement-management/record-service-agreement
@@ -4242,10 +4242,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/service-standards-alignment
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/realigned-agreement-checking
+  label: Checking a realigned service agreement
+  description: Check, as a follow-up, an agreement realigned to a changed service standard and name any method it makes binding that Standards has not approved.
+  described: true
   permissions:
   - mgmt:permission/service-standards-alignment/check-realigned-agreement
   basis: owned_by
@@ -4420,10 +4420,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/standards-proposer
-- id: mgmt:access/standards-exception-and-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/standards-exception-lapse-review
+  label: Reviewing a standards exception at its lapse
+  description: Record whether a granted exception to a standard ends, is renewed or becomes a change to the standard when it lapses.
+  described: true
   permissions:
   - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
   basis: owned_by
