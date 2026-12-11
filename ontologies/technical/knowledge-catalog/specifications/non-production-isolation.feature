@@ -12,8 +12,9 @@
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78: no customer or personal
 #          data in a sandbox)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: whether public data and Durion's own non-personal artifacts may enter a
-# sandbox (point to confirm); what the isolation rules hold; whether work stops while a breach is open;
+# Public data and Durion's own non-personal artifacts were confirmed by The Board (K-21); the data scenarios
+# are in sandbox-provisioning.feature (open register 4, tech4-033, P-21, C-05).
+# Not covered, because undecided: what the isolation rules hold; whether work stops while a breach is open;
 # how a breach is reported to Business Support; how a breach is found.
 # See Open questions in capabilities/non-production-isolation.md.
 Feature: Non-production isolation
