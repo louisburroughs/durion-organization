@@ -447,6 +447,24 @@ With these fixed, **all 5,012 error codes and all 1,810 glossary rows load.**
 
 Wave 4 (the tool-design models) can start; it depends only on wave 1.
 
+### Wave 4 result (11 December 2026)
+
+`scripts/tool_models.py` holds the tool-design models: one for an operations file (`tools/operations/<capability-slug>.yaml`) with its operations, inputs, outputs, callers, approval and events, and one each for the three assembled files (permissions, access capabilities, lexicon). They are strict, like the graph and catalog models, and they stop at the design stage: inputs and outputs are facts in words, with no data types, no OpenAPI and no MCP input schema.
+
+`tools_common.py` loads every operations file through the models, so `validate_tools.py` and `generate_tools.py` read the same model; `validate_tools.py` reports what a model refuses as an error. `generate_tools.py` reads the described entries of the assembled files through the models and checks each file it builds against its model before writing it; `journey_apply.py` does the same when it adds the agents' descriptions. No new dependency.
+
+Exit criteria, all met:
+
+- **695 files and 3,006 operations load,** with the 12 assembled files, and every one loads to the same data as read directly (`python3 scripts/tool_models.py`).
+- **Byte-for-byte:** `generate_tools.py --check` passes, and running `generate_tools.py` and `journey_apply.py`'s tools step for real changes no file. So the 12 assembled files and every described text are unchanged.
+- **Same check output:** all eight checks of the baseline give its output line for line, with `validate_tools.py`'s 83 warnings and no new error; `generate_schema.py --check` passes.
+- **Planted faults:** eleven faults planted one at a time in a Management operations file. Every fault the old `validate_tools.py` caught, the new one catches too; it also catches five it let through (an `on_behalf_of` outside its list, `personal_data` as text, a version not `x.y.z`, `open` as text, an unknown key on an operation).
+- **Design only:** `tech-ai-agent-engineering` (MCP tool generation) read the models and confirmed they stay at design, with nothing to remove. Its **Proposal**, not decided: when MCP tools are generated, their input schemas and the OpenAPI go in a separate model file, so this one stays free of implementation detail.
+
+**Found while modelling, and fixed** (The Board asked for the fix, 11 December 2026): `mode_secondary` was a list in every file but one, `business-support/tools/operations/kaizen-and-gemba-walk-organization.yaml`, which wrote a single mode as text. It is now a list, as in the graph, and the models accept only a list.
+
+Wave 5 (the RDF export) can start: it needs wave 1 and the M2 answer, both done.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

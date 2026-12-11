@@ -1,6 +1,13 @@
-"""Shared loading for generate_tools.py and validate_tools.py. Needs PyYAML."""
+"""Shared loading for generate_tools.py and validate_tools.py. Needs PyYAML and Pydantic.
+
+Operations files are read through the models in tool_models.py (wave 4 of the semantic-tooling
+migration), so both scripts read the same model.
+"""
 import glob, pathlib
 import yaml
+from pydantic import ValidationError
+
+import tool_models as tm
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
@@ -19,14 +26,35 @@ def load_graphs():
 
 
 def load_operations(team):
-    """Return [(path, data or None, error or None)] for a team's operations files, sorted."""
+    """Return [(path, data or None, error or None, refusals)] for a team's operations files, sorted.
+
+    data is the file read through tool_models.OperationsFile. Where the model refuses it, refusals
+    lists the reasons and data is the file as YAML reads it, so the other checks still run."""
     out = []
     for p in sorted(glob.glob(str(ONT / team / "tools/operations/*.yaml"))):
         try:
-            out.append((pathlib.Path(p), yaml.safe_load(open(p)), None))
+            raw = yaml.safe_load(open(p))
         except yaml.YAMLError as e:
-            out.append((pathlib.Path(p), None, str(e).replace("\n", " ")))
+            out.append((pathlib.Path(p), None, str(e).replace("\n", " "), []))
+            continue
+        try:
+            out.append((pathlib.Path(p), tm.dump(tm.OperationsFile.model_validate(raw)), None, []))
+        except ValidationError as e:
+            out.append((pathlib.Path(p), raw, None, tm.messages(e)))
     return out
+
+
+def load_assembled(path):
+    """An assembled file (permissions, access capabilities or lexicon) read through its model;
+    {} when the file does not exist."""
+    if not path.exists():
+        return {}
+    return tm.dump(tm.ASSEMBLED[path.name].model_validate(yaml.safe_load(open(path)) or {}))
+
+
+def assembled(name, data):
+    """The data of an assembled file, checked by its model before it is written. Raises ValidationError."""
+    return tm.dump(tm.ASSEMBLED[name].model_validate(data))
 
 
 def dump(header, data):

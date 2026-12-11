@@ -17,7 +17,7 @@ capability: "bss:capability/kaizen-and-gemba-walk-organization"
 contract: "bss:catalog/contract/kaizen-and-gemba-walk-organization"
 
 mode: "ai-assisted"
-mode_secondary: "ai-autonomous"
+mode_secondary: ["ai-autonomous"]
 provider: "in-house"
 
 realization: buy
