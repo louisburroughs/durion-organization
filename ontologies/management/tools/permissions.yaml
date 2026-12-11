@@ -2946,7 +2946,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
+  description: Remind a team whose quarterly risk report is late, and mark it "not reported" for the quarter when 10 more working days pass with no report.
+  described: true
   described: false
 - id: mgmt:permission/enterprise-risk-register/read-risk-register
   capability: mgmt:capability/enterprise-risk-register
@@ -3633,7 +3634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Ask Records management & retention to widen a hold Compliance requested while the facts for a government inquiry are gathered. Places no hold itself.
+  described: true
   described: false
 - id: mgmt:permission/government-inquiry-response/request-legal-hold-release
   capability: mgmt:capability/government-inquiry-response
@@ -3643,7 +3645,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Ask Records management & retention to release every hold Compliance requested for a government inquiry, once the inquiry closes.
+  described: true
   described: false
 - id: mgmt:permission/government-inquiry-response/request-inquiry-counsel
   capability: mgmt:capability/government-inquiry-response
@@ -3653,7 +3656,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Ask Disputes & claims to instruct outside counsel for a recorded government inquiry that Compliance leads.
+  described: true
   described: false
 - id: mgmt:permission/government-inquiry-response/request-facts-and-records
   capability: mgmt:capability/government-inquiry-response
@@ -3913,7 +3917,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Pass Talent acquisition a condition of employment an insurer requires, with its source, to be kept and published with the other conditions of employment.
+  described: true
   described: false
 - id: mgmt:permission/insurance-programme-management/read-insurance-claim
   capability: mgmt:capability/insurance-programme-management
@@ -5114,7 +5119,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
+  description: Give Talent acquisition the register entry of a legally required condition of employment, so the published condition cites it.
+  described: true
   described: false
 - id: mgmt:permission/offboarding/record-departure
   capability: mgmt:capability/offboarding
