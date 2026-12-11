@@ -39,3 +39,8 @@ The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) P
 | K-26 | A9, a Technical member moving into the Management Team | (a) Allowed, through the Management Team's own hiring like any other candidate (recommended). |
 | K-27 | mgmt3-035 (A2) | (a) Option B: MCP tool catalog generation `requires` standards publication and versioning (recommended). |
 | K-28 | The cartographer's choices | (a) Confirmed: the two Board rows on the Management side are two-way, and "notice that a matter has stalled" stays (recommended). |
+| K-29 | The profit participation query row | (a) Product economics & profit participation receives it (recommended). |
+
+## What to carry through
+
+One steward per team carries these answers into its own team's files (open questions settled, wording changed, the decision recorded under "The third open register (10 December 2026)" in `decisions-steward-survey.md`), and the cartographer draws the rows K-26 and K-29 now allow. The Board's own choices that change files: K-03 (the Management decision binds only on a team's own decision after the team and facilitation fail), K-13 (a Workplace technology & support role records break-glass use), K-18 (the Management Team sets the cap), K-23 (a credit or refund is a cost).
