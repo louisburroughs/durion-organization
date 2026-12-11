@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/team-decision-recording]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
-  - ontologies/management/domain-models/domain-map.md (Team Management; Decisions from review: how the Management Team's own deadlocks are resolved; how the executives fit a team that decides by consensus; how far legal holds and the retention schedule reach; who may request a legal hold)
+  - "ontologies/management/domain-models/domain-map.md (Team Management; Decisions from review: how the Management Team's own deadlocks are resolved; how the executives fit a team that decides by consensus; how far legal holds and the retention schedule reach; who may request a legal hold)"
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/capability/consensus-decision-making

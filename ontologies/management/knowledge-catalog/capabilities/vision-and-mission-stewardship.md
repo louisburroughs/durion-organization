@@ -7,10 +7,10 @@ graph_nodes: [mgmt:capability/vision-and-mission-stewardship]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
-  - ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy, Governance, Brand & corporate communications; open question 6)
+  - "ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy, Governance, Brand & corporate communications; open question 6)"
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Strategy; section 2, Strategy & Governance shared kernel)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)
+  - "ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)"
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
 ---

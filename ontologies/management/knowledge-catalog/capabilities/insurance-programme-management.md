@@ -8,7 +8,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Responsibilities confirmed in review, Insurance; Decisions from review, how insurers' requirements reach the published conditions of employment)
-  - ontologies/management/domain-models/context-map.md (section 3, External parties: Insurers and Enterprise risk; section 1, Enterprise risk to Talent acquisition)
+  - "ontologies/management/domain-models/context-map.md (section 3, External parties: Insurers and Enterprise risk; section 1, Enterprise risk to Talent acquisition)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 4; mgmt:journey/insurance-claim; mgmt:journey/insurance-programme-renewal)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/contract/lawsuit-and-claim-intake

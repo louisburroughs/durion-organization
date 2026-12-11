@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/ai-agent-standards-approval]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, "Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked?")
+  - "ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, \"Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked?\")"
   - ontologies/management/domain-models/context-map.md (Other Durion teams, "Technical Team | Standards | AI agent and backup-and-recovery requirements proposed for approval")
   - ontologies/technical/domain-models/context-map.md (Management Team, "Technical standards | AI agent and backup-and-recovery requirements proposed for approval")
   - ontologies/management/domain-models/journey-map.md

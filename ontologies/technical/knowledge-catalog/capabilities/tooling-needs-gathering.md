@@ -7,7 +7,7 @@ graph_nodes: [tech:capability/tooling-needs-gathering]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to pt:subdomain/product-roadmap-improvement, tech:subdomain/technology-research-experiments and mgmt:subdomain/shared-services-management; none agreed)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; purpose "Practices and tooling, not execution" and "Demonstrate, don't police")
-  - ontologies/technical/domain-models/context-map.md (section 2, shared kernel of Experimentation & Innovation; section 4, "Packaging & dissemination | service agreements: research, tools, methods | Two-way" and "Packaging & dissemination | service catalog | Two-way")
+  - "ontologies/technical/domain-models/context-map.md (section 2, shared kernel of Experimentation & Innovation; section 4, \"Packaging & dissemination | service agreements: research, tools, methods | Two-way\" and \"Packaging & dissemination | service catalog | Two-way\")"
   - ontologies/management/domain-models/context-map.md (Other Durion teams, "Technical Team | Shared services management | Service agreements for research, tools and methods ... | Two-way")
   - ontologies/management/domain-models/domain-map.md (Shared services management, "The service agreements with the Business Support and Technical Teams for the services they provide")
   - ontologies/technical/domain-models/journey-map.md (Setting the research agenda, stage 1; Keeping the Technical Team's service offering current, stages 1 and 5)

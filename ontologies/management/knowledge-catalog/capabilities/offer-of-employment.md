@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/offer-of-employment]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?")
+  - "ontologies/management/domain-models/domain-map.md (Decisions from review, \"Who makes the offer to the person a team has selected: the team or the Management Team?\")"
   - ontologies/product-team/domain-models/domain-map.md (Decisions from review, "Who makes the offer to the person the team has selected?")
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md

@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/industry-and-analyst-relations]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
-  - ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy and Brand & corporate communications rows; Decisions from review, "Who owns the corporate brand and corporate communications?")
+  - "ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy and Brand & corporate communications rows; Decisions from review, \"Who owns the corporate brand and corporate communications?\")"
   - ontologies/management/domain-models/context-map.md (section 1, Strategy & Governance shared kernel; section 3, External parties, "Industry analysts & associations | Strategy | Market intelligence | Into the team", and the design rules on the anti-corruption layer and the disclosure gate)
   - ontologies/management/domain-models/journey-map.md (Releasing a corporate communication, stage 1)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journey; none agreed)

@@ -9,7 +9,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
-  - ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review: how roles and base pay are set)
+  - "ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review: how roles and base pay are set)"
   - ontologies/management/knowledge-graph/graph.yaml (mgmt:journey/new-role-request)
   - mgmt:catalog/contract/hiring-procedures
   - bss:catalog/contract/hiring-under-corporate-procedures

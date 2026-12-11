@@ -9,7 +9,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
-  - ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer; how the teams run themselves)
+  - "ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer; how the teams run themselves)"
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/contract/new-hire-intake

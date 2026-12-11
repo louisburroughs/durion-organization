@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/complaint-investigation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Governance; Decisions from review, "Who owns employee relations ...?", "Who sets the code of conduct ...?", "Who handles a complaint about a Management Team member?", "Who decides the outcome of a complaint about a Management Team member?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?")
-  - ontologies/management/domain-models/context-map.md (section 1, Governance to Employment & separation: code of conduct; complaints about Management Team members, for investigation; Other parties, Board of directors & advisors)
+  - "ontologies/management/domain-models/context-map.md (section 1, Governance to Employment & separation: code of conduct; complaints about Management Team members, for investigation; Other parties, Board of directors & advisors)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/management-member-complaint; mgmt:journey/conduct-complaint; mgmt:journey/wage-complaint; mgmt:journey/management-member-complaint-investigation; mgmt:journey/governance-report-handling)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance

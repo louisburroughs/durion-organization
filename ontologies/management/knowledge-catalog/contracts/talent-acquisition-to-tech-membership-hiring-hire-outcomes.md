@@ -17,8 +17,8 @@ graph_nodes:
   - tech:subdomain/membership-hiring
   - mgmt:capability/new-hire-intake
 sources:
-  - ontologies/technical/domain-models/context-map.md (Management Team: Membership & hiring, "The selected hire, by the Product Team's route", to be widened to "approval, decline or the selected person's withdrawal"; conflict A7)
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Technical Team and Talent acquisition, "The team's selected hire, handed over by the team")
+  - "ontologies/technical/domain-models/context-map.md (Management Team: Membership & hiring, \"The selected hire, by the Product Team's route\", to be widened to \"approval, decline or the selected person's withdrawal\"; conflict A7)"
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Technical Team and Talent acquisition, \"The team's selected hire, handed over by the team\")"
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, mgmt3-058, conflict A7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - mgmt:catalog/capability/new-hire-intake

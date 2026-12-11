@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/board-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Team Management, Team budget & profit-share allocation; Decisions from review on the board, the outside auditor, the C-level roles, the Management Team's profit rules and the corporation's own capital spending)
-  - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Governance; section 3, External parties: Board of directors & advisors, External auditors)
+  - "ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Governance; section 3, External parties: Board of directors & advisors, External auditors)"
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/capital-allocation

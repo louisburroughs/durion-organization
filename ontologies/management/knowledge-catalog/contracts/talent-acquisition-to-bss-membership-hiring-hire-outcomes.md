@@ -17,8 +17,8 @@ graph_nodes:
   - bss:subdomain/membership-hiring
   - mgmt:capability/new-hire-intake
 sources:
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Talent acquisition, "The outcome of a hire the team handed over", out to the team)
-  - ontologies/business-support/domain-models/context-map.md (Management Team: Membership & hiring, "The outcome of a hire the team handed over", into Business Support)
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Talent acquisition, \"The outcome of a hire the team handed over\", out to the team)"
+  - "ontologies/business-support/domain-models/context-map.md (Management Team: Membership & hiring, \"The outcome of a hire the team handed over\", into Business Support)"
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, mgmt3-058, conflict A7)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)

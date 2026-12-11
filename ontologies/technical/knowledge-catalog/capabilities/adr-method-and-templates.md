@@ -9,7 +9,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Architecture decision practice (ADRs); Knowledge Engineering, Specification & contract methods; scope decision "Architecture & platform services"; Decisions from review, "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, row "Architecture decision practice (ADRs) | Technical standards | decisions"; section 2, Architecture & Standards shared kernel; section 4, Product Teams rows)
   - ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 3 and its gap; Recording an architecture decision, stages 1 to 3 and their gaps)
-  - guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established, DDRs Proposed)
+  - "guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established, DDRs Proposed)"
   - guidelines/product-ontology/README.md (rule 10)
   - mgmt:rag/organizational-operating-model
   - tech:catalog/capability/adr-and-ddr-practice

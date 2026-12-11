@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/calculated-allocation-confirmation]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting: profit participation rules Business Support applies)
+  - "ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting: profit participation rules Business Support applies)"
   - ontologies/management/domain-models/context-map.md (Business Support Team and Accounting & financial reporting, profit participation rules and calculated allocations)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-participation-determination, stage 3)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability; none agreed)

@@ -7,7 +7,7 @@ graph_nodes: [mgmt:capability/regulatory-filings-and-inspections]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; New investor relations; Tax & statutory filings; Decisions from review, who leads a government inquiry or audit)
-  - ontologies/management/domain-models/context-map.md (section 1, Compliance to New investor relations; section 3, External parties: Regulators & government agencies and Compliance; Securities regulators and New investor relations)
+  - "ontologies/management/domain-models/context-map.md (section 1, Compliance to New investor relations; section 3, External parties: Regulators & government agencies and Compliance; Securities regulators and New investor relations)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 6; mgmt:journey/regulatory-filing; mgmt:journey/regulatory-inspection; mgmt:journey/government-inquiry-response, stage 1)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
   - mgmt:catalog/policy/obligations-published-once-for-every-domain

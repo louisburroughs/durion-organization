@@ -11,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team")
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 3)
   - ontologies/technical/domain-models/journey-map.md (Coaching a Product Team on its ontology, stages 1, 3 and 5, and the gap at stage 1; Equipping a new product ontology, stage 2)
-  - guidelines/product-ontology/README.md (Who this is for: the Technical Team "Runs nothing; coaches teams"; rules 2 and 5)
+  - "guidelines/product-ontology/README.md (Who this is for: the Technical Team \"Runs nothing; coaches teams\"; rules 2 and 5)"
   - guidelines/product-ontology/03-knowledge-authority.md (Human semantic stewardship)
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them

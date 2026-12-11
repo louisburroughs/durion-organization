@@ -11,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Catalog stewardship & change control | specification & contract templates | Into the Product Team")
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 13 and its gap)
   - ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 3 and its gap; Recording an architecture decision, stages 1 and 2 and their gaps)
-  - guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established, DDRs Proposed; Decisions while modelling, Proposed)
+  - "guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established, DDRs Proposed; Decisions while modelling, Proposed)"
   - guidelines/product-ontology/08-how-to-build.md (step 16, items 2 and 3)
   - guidelines/product-ontology/README.md (rules 10 and 12; Status)
   - mgmt:rag/organizational-operating-model

@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/team-decision-log]
 sources:
-  - ontologies/business-support/domain-models/domain-map.md (Team Management; Records management & retention; Decisions from review: who may request a legal hold; how far legal holds and the retention schedule reach)
+  - "ontologies/business-support/domain-models/domain-map.md (Team Management; Records management & retention; Decisions from review: who may request a legal hold; how far legal holds and the retention schedule reach)"
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
