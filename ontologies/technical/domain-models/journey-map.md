@@ -233,7 +233,7 @@ Sets up, keeps and retires a non-production sandbox in which the Technical Team 
 | 1 | Request for a sandbox<br>*Gap:* No capability covers requesting a sandbox. | Team work planning | Technology researcher, Agent tooling engineer |
 | 2 | Sourcing of the sandbox infrastructure<br>*Gap:* Whether sandbox infrastructure is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided. | Workplace technology planning (Management Team), Corporate vendor management (Management Team), Budget tracking | Workplace technology planner (Management Team), Team budget steward |
 | 3 | Provisioning of the sandbox | Sandbox provisioning | Sandbox steward, Agent tooling engineer, Ontology quality toolsmith |
-| 4 | Isolation and security set-up<br>*Gap:* Rules for which data may enter a sandbox (for example no customer data) belong to Business Support's security and privacy policies and are not yet stated. | Non-production isolation, Security policy and standards (Business Support Team) | Sandbox steward, Security risk architect (Business Support Team) |
+| 4 | Isolation and security set-up | Non-production isolation, Security policy and standards (Business Support Team) | Sandbox steward, Security risk architect (Business Support Team) |
 | 5 | Upkeep of the sandbox | Sandbox upkeep | Sandbox steward, Technology researcher |
 | 6 | Retirement of the sandbox<br>*Gap:* Disposal of sandbox contents against the retention schedule (Records management & retention) has no capability here. | Sandbox upkeep | Sandbox steward |
 
@@ -1929,7 +1929,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus on an issue after the steps available to it
-- **Outcome:** The Management Team has decided the matter and the Consensus facilitator has recorded its decision, which binds the team and has been carried out, except on a hiring decision, where it is direction and the team must still reach consensus (The Board, E-0 to E-3, 10 December 2026)
+- **Outcome:** The Management Team has decided the matter and the Consensus facilitator has recorded its decision, which binds the team only on a decision that belongs to the team, after the team and facilitation have both failed to reach consensus, and has been carried out; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus (The Board, E-0 to E-3 and K-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving a TMLU commitment shortfall (this domain)
 
 | # | Stage | Capabilities | Roles |

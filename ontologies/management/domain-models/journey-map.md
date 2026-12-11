@@ -639,11 +639,11 @@ Brings the corporate measures, risk and control findings and matters for approva
 
 ### Resolving a team's deadlock
 
-Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3, open-register-3/REVISIT.md).
+Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team only on a decision that belongs to the team, after the team and Business Support's facilitation have both failed; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3 and K-03, open-register-3/REVISIT.md and CONFIRMATIONS-3.md).
 
 - **Kind:** event
 - **Trigger:** A team cannot reach consensus on a matter
-- **Outcome:** The matter is resolved, by the team or by the Management Team's decision (binding, except on a hiring decision, where it is direction), recorded, and the team carries out the outcome
+- **Outcome:** The matter is resolved, by the team or by the Management Team's decision (binding only on a decision that belongs to the team after facilitation failed; on a hiring decision, input), recorded, and the team carries out the outcome
 - **Comes from:** Consensus decision in each team (pt:journey/consensus-decision and the Team Management domains of Business Support and the Technical Team)
 - **Leads to:** The team concerned: carrying out of the outcome
 
@@ -2249,7 +2249,7 @@ Registers critical single-holder accounts for emergency access and uses that acc
 | 1 | Registration of the critical account | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Delivery engineer (Product Team), Access administrator (Business Support Team) |
 | 2 | Report of the single-holder dependency as risk | Enterprise risk register, Key dependency tracking (Product Team) | Enterprise risk officer, Continuity steward (Product Team) |
 | 3 | Request to use emergency access | Break-glass access custody | Workplace technology administrator |
-| 4 | Recovery and hand-over to the authorised holder | Break-glass access custody, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
+| 4 | Recovery and hand-over to the authorised holder | Break-glass access custody, Access provisioning (Business Support Team) | Workplace technology administrator |
 | 5 | Record and reset after use | Break-glass access custody, Security monitoring (Business Support Team) | Workplace technology administrator, Security incident responder (Business Support Team) |
 
 ### Carrying out retention and legal holds on workplace mail and chat
@@ -2296,8 +2296,8 @@ Selects, contracts, manages and ends the relationship with a vendor the corporat
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-- **Branch** *single-subdomain-vendor*: The vendor is used by one subdomain only (stages 5 to 5; proposed). Its route is shown in the stages as *single-subdomain-vendor:*.
-- **Branch** *wider-vendor*: The vendor is used by more than one subdomain, or by the corporation as a whole (stages 5 to 5; proposed). Its route is shown in the stages as *wider-vendor:*.
+- **Branch** *single-subdomain-vendor*: The vendor is used by one subdomain only (stages 5 to 5; decided: Management decisions-steward-survey.md, third open register, mgmt3-032 (10 December 2026); branch names confirmed by The Board, K-25 (CONFIRMATIONS-3.md, 10 December 2026)). Its route is shown in the stages as *single-subdomain-vendor:*.
+- **Branch** *wider-vendor*: The vendor is used by more than one subdomain, or by the corporation as a whole (stages 5 to 5; decided: Management decisions-steward-survey.md, third open register, mgmt3-032 (10 December 2026); branch names confirmed by The Board, K-25 (CONFIRMATIONS-3.md, 10 December 2026)). Its route is shown in the stages as *wider-vendor:*.
 | 1 | Requirements and sourcing | Vendor sourcing and selection, Sourcing strategy and spend overview | Corporate buyer, Workplace technology planner |
 | 2 | Screening and security review | Sanctions and export screening, Vendor security requirements (Business Support Team) | Trade compliance officer, Vendor security liaison (Business Support Team) |
 | 3 | Contracting | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team), Signature routing (Business Support Team) | Contract counsel (Business Support Team), Corporate buyer, Delegated contract signatory (Business Support Team) |

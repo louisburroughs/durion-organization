@@ -940,7 +940,7 @@ Gives the Management Team the history of which steps were taken on an escalated 
 
 - **Kind:** event
 - **Trigger:** A team escalates an unresolved issue to the Management Team
-- **Outcome:** The Management Team knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can decide. Its decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus (The Board, E-0 to E-2, 10 December 2026; open-register-3/REVISIT.md)
+- **Outcome:** The Management Team knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can decide. Its decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself) (The Board, E-0 to E-2, 10 December 2026; open-register-3/REVISIT.md)
 - **Comes from:** Consensus facilitation (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Management Team: escalated deadlock resolution (decision)
 
@@ -2192,7 +2192,7 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus
-- **Outcome:** The Management Team's decision has been recorded by the team's Consensus facilitator and applied. It binds the team, except on a hiring decision, where it is direction and the team must still reach consensus itself; nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)
+- **Outcome:** The Management Team's decision has been recorded by the team's Consensus facilitator and applied. It binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself); nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait
 

@@ -56,7 +56,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer screening referral](customer-screening-referral.feature) | 7 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 9 scenarios. | draft |
 | [Customer training delivery](customer-training-delivery.feature) | 6 scenarios. | draft |
-| [Deadlock escalation](deadlock-escalation.feature) | 10 scenarios. | draft |
+| [Deadlock escalation](deadlock-escalation.feature) | 12 scenarios. | draft |
 | [Delivery pipeline operation](delivery-pipeline-operation.feature) | 8 scenarios. | draft |
 | [Domain agent scoping](domain-agent-scoping.feature) | 6 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |

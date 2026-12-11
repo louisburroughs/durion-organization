@@ -13,7 +13,7 @@ This file lists what is still open. Part 1 is the points The Board is asked to c
 
 ## Part 1: points to confirm with The Board
 
-Each point has lettered options. The first option is the recommended one: it is the reading that fits the decisions already recorded. The Board's answers are recorded in `CONFIRMATIONS-3.md` once given.
+**Answered.** The Board answered all 29 on 10 and 11 December 2026: see [`CONFIRMATIONS-3.md`](CONFIRMATIONS-3.md). Its own choices were K-03, K-13, K-18 and K-23; the rest took the recommended option. One steward per team and the cartographer carried the answers through (`apply-3/confirm-<team>.md`, `apply-3/context-maps.md` section 5), and all eight checks pass. The questions are kept below as they were asked; the first option was the recommended one.
 
 ### The escalation path (E-0 to E-3)
 
@@ -65,3 +65,14 @@ Each point has lettered options. The first option is the recommended one: it is 
 - **Contracts not written.** tech3-013, tech3-015 (the contracts for "matter sent to the board" and "the board's answer" now rest on removed rows), tech3-040, the price-exception answer event, and the requests from Membership & hiring to People Enablement (bss3-028) on the People Enablement side.
 - **Wording still naming Governance as the place a dispute ends.** The service-agreement contract's guarantee 9, the service catalog rule (Service Management 6) and the research agenda were not changed; some specifications still say "Governance" where the Management Team decides. A sweep is needed once K-01 to K-07 are answered.
 - **Not done.** Competency questions flagged for retest were not retested; two generated permission descriptions are still TODO; the tool check gives 368 warnings (most are events no tool design consumes); code 82, mgmt3-054, bss3-047, mgmt3-052, P-68 and bss3-054 value 3 stay parked.
+
+## Part 3: left open after the confirmations
+
+- **K-17:** what a customer contract's own approval is (Sales & customer contracts) is not recorded, and how the purchases-only limit fits Legal 1's single signature check and P-62 is not settled.
+- **K-23:** stage 3 of `bss:journey/credit-refund-financial-effect` is still named "Assessment of the effect on revenue, P&L and participation"; renaming it needs a decision. The Management steward composed the wording of distributable profit in the profit participation policy (point 4: "revenue after sales taxes, minus credits and refunds (as costs), minus direct costs"); `mgmt-finance-investor-relations` should check it.
+- **K-26:** which Management role receives a Technical member's transfer hand-over is open.
+- **K-07:** which Management capability holds the operation that records a referral to The Board for another team's matter is open.
+- **K-21:** whether a copy of a product's own application counts as one of Durion's own non-personal artifacts is not stated.
+- **K-03 wording:** C-32 still reads "direction" for a hiring decision where K-03 says "input"; the meaning is the same (the matter goes back to the team).
+- **Wording still naming the board or Governance as where a dispute ends:** Management context-map row 271 (Board of directors & advisors to Governance), service agreement guarantee 9, the service catalog rule and the research agenda; the graph edge `bss:capability/tmlu-negotiation` to Consensus facilitation & escalation support and its context-map row still say "for mediation". Older review notes and competency questions still say "mediation" or "direction" and were not rewritten or retested.
+- **Product Team profit participation query (K-29):** no Product Team row was drawn, because no source names a Product Team query beyond the product results explanation already drawn.
