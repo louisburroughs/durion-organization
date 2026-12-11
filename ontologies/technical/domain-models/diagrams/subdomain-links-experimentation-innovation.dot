@@ -18,7 +18,9 @@ digraph G {
   x_automation_agent_tooling__packaging_dissemination [label="Automation & agent\ntooling\n(AI & Agent Engineering)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_reusable_frameworks_components__packaging_dissemination [label="Reusable frameworks &\ncomponents\n(Architecture &\nStandards)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_shared_semantic_model_registry__packaging_dissemination [label="Shared semantic model\nregistry\n(Knowledge Engineering)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_component_sourcing_build_or_buy__technology_portability_migration_methods [label="Component sourcing\n(build or buy)\n(Architecture &\nStandards)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_reference_architectures_patterns__technology_portability_migration_methods [label="Reference\narchitectures &\npatterns\n(Architecture &\nStandards)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_ci_cd_practices_pipeline_tooling__technology_portability_migration_methods [label="CI/CD practices &\npipeline tooling\n(Delivery Practices &\nTooling)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_automation_agent_tooling__tools_development_sandboxes [label="Automation & agent\ntooling\n(AI & Agent Engineering)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_technology_research_experiments -> s_generalization_validation [label="promising results", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   s_technology_research_experiments -> s_technology_portability_migration_methods [label="transfer experiments", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
@@ -45,12 +47,18 @@ digraph G {
   m7 [label="shared models for reuse", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_shared_semantic_model_registry__packaging_dissemination -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
   m7 -> s_packaging_dissemination [color="#2b4c78", penwidth=1.8, dir=forward];
-  m8 [label="portability patterns", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  s_technology_portability_migration_methods -> m8 [color="#2b4c78", penwidth=1.8, dir=none];
-  m8 -> x_reference_architectures_patterns__technology_portability_migration_methods [color="#2b4c78", penwidth=1.8, dir=forward];
-  m9 [label="a ready sandbox; notice of a\nbreach that requires retesting", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  s_tools_development_sandboxes -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
-  m9 -> x_automation_agent_tooling__tools_development_sandboxes [color="#2b4c78", penwidth=1.8, dir=forward];
+  m8 [label="a request for a replacement\nvendor or component that a\nmandatory change needs; the\nbuild-or-buy result back", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_technology_portability_migration_methods -> m8 [color="#2b4c78", penwidth=1.8, dir=back];
+  m8 -> x_component_sourcing_build_or_buy__technology_portability_migration_methods [color="#2b4c78", penwidth=1.8, dir=forward];
+  m9 [label="portability patterns", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_technology_portability_migration_methods -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
+  m9 -> x_reference_architectures_patterns__technology_portability_migration_methods [color="#2b4c78", penwidth=1.8, dir=forward];
+  m10 [label="the method for a mandatory\nchange, to match the tooling\nto it; the matched tooling\nback, or notice that it cannot\nbe ready", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_technology_portability_migration_methods -> m10 [color="#2b4c78", penwidth=1.8, dir=back];
+  m10 -> x_ci_cd_practices_pipeline_tooling__technology_portability_migration_methods [color="#2b4c78", penwidth=1.8, dir=forward];
+  m11 [label="a ready sandbox; notice of a\nbreach that requires retesting", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_tools_development_sandboxes -> m11 [color="#2b4c78", penwidth=1.8, dir=none];
+  m11 -> x_automation_agent_tooling__tools_development_sandboxes [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Technical Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

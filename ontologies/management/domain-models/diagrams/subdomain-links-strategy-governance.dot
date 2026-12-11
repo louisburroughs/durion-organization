@@ -125,10 +125,10 @@ digraph G {
   m29 [label="Retirement decision with its\nend date; discretionary\ncredits once the team is gone", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_product_portfolio_management -> m29 [color="#2b4c78", penwidth=1.8, dir=none];
   m29 -> x_accounting_financial_reporting__product_portfolio_management [color="#2b4c78", penwidth=1.8, dir=forward];
-  m30 [label="Investment cases for products\nand teams; a team's funding\nrequest passed on, for the\nanswer Product portfolio\nmanagement gives with Capital\nplanning", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m30 [label="Investment cases for products\nand teams, and a venture\nenvelope that would go beyond\nthe portfolio envelope or its\nconditions, brought back\nfirst; a …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_product_portfolio_management -> m30 [color="#2b4c78", penwidth=1.8, dir=none];
   m30 -> x_capital_planning__product_portfolio_management [color="#2b4c78", penwidth=1.8, dir=forward];
-  m31 [label="Funding envelopes; Capital\nplanning's part in the answer\non a team's funding request", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m31 [label="The funding envelope for the\nportfolio: the capital\navailable for ventures and any\nconditions on its use; Capital\nplanning's part in the answer\non a …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_product_portfolio_management -> m31 [color="#2b4c78", penwidth=1.8, dir=back];
   m31 -> x_capital_planning__product_portfolio_management [color="#2b4c78", penwidth=1.8, dir=none];
   m32 [label="Portfolio progress", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

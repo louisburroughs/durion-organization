@@ -51,7 +51,7 @@ digraph G {
   m7 [label="grounded answers", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_catalog_stewardship_change_control -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
   m7 -> x_customer_support__catalog_stewardship_change_control [color="#2b4c78", penwidth=1.8, dir=forward];
-  m8 [label="Recurring questions the\napproved catalog does not\nanswer", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m8 [label="Recurring questions the\napproved catalog does not\nanswer, and suspected catalog\nerrors", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_catalog_stewardship_change_control -> m8 [color="#2b4c78", penwidth=1.8, dir=back];
   m8 -> x_customer_support__catalog_stewardship_change_control [color="#2b4c78", penwidth=1.8, dir=none];
   m9 [label="accurate positioning", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

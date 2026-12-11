@@ -34,7 +34,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/42/2000e-7"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/usc-42-12112
@@ -43,7 +43,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/42/12112"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/usc-42-2000ff-1
@@ -52,7 +52,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/42/2000ff-1"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/usc-29-623
@@ -61,7 +61,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/29/623"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/usc-29-631
@@ -70,7 +70,7 @@ sources:
     url: "https://www.law.cornell.edu/uscode/text/29/631"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/cfr-29-1602-12
@@ -79,7 +79,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/29/1602.12"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/cfr-29-1627-3
@@ -88,7 +88,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/29/1627.3"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/cfr-29-1607-4
@@ -97,7 +97,7 @@ sources:
     url: "https://www.law.cornell.edu/cfr/text/29/1607.4"
     area: people-enablement
     owner: TBD
-    licence: "Government of Canada; reuse terms not checked; linked only, not stored"
+    licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-04
     notes: "Cited in research note bss:rag/research-note-selection-and-applicant-records."
   - id: bss:rag/eeoc-prohibited-practices

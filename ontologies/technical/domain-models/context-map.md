@@ -23,7 +23,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Experimentation & Innovation**
 
-<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 9 links with 6 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-experimentation-innovation.svg"><img src="diagrams/subdomain-links-experimentation-innovation.svg" alt="Technical Team subdomain links of Experimentation & Innovation: 4 links among its 5 subdomains and 11 links with 7 subdomains of other domains" width="100%"></a>
 
 **Knowledge Engineering**
 
@@ -35,11 +35,11 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Architecture & Standards**
 
-<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 14 links with 10 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-architecture-standards.svg"><img src="diagrams/subdomain-links-architecture-standards.svg" alt="Technical Team subdomain links of Architecture & Standards: 3 links among its 6 subdomains and 15 links with 10 subdomains of other domains" width="100%"></a>
 
 **Delivery Practices & Tooling**
 
-<a href="diagrams/subdomain-links-delivery-practices-tooling.svg"><img src="diagrams/subdomain-links-delivery-practices-tooling.svg" alt="Technical Team subdomain links of Delivery Practices & Tooling: 0 links among its 3 subdomains and 10 links with 6 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-delivery-practices-tooling.svg"><img src="diagrams/subdomain-links-delivery-practices-tooling.svg" alt="Technical Team subdomain links of Delivery Practices & Tooling: 0 links among its 3 subdomains and 11 links with 7 subdomains of other domains" width="100%"></a>
 
 **Talent Development**
 
@@ -87,7 +87,9 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Technical standards | MCP tool generation | approved permission-mapping rules | Steward survey, AI & Agent Engineering 3 |
 | Automation & agent tooling | Technical standards | finished AI agent requirements draft, for submission | Steward survey, AI & Agent Engineering 5 and Architecture & Standards 4 |
 | Ontology engineering methods | Technical standards | drafted product ontology guideline proposals, for submission | Steward survey, Architecture & Standards 4 (product-ontology guideline drafting sits in Ontology engineering methods in the graph) |
-| Reliability & observability practices | Technical standards | drafted backup and recovery requirements, for submission | Open register decision tech-042 (the proposal capability only submits) |
+| Reliability & observability practices (both ways) | Technical standards | drafted backup and recovery requirements, for submission; the check definitions of the approved requirements back, sent by Standards check definition | Open register decision tech-042 (the proposal capability only submits); fourth open register, tech4-058 |
+| Technology portability & migration methods | Component sourcing (build or buy) (both ways) | a request for a replacement vendor or component that a mandatory change needs; the build-or-buy result back | Fourth open register, tech4-073 link 2 (vendor checks and the contract stay with Procurement) |
+| Technology portability & migration methods | CI/CD practices & pipeline tooling (both ways) | the method for a mandatory change, to match the tooling to it; the matched tooling back, or notice that it cannot be ready | Fourth open register, tech4-060 part 3 and tech4-073 link 3 |
 | Automation & agent tooling | Reliability & observability practices | released trail tooling and its reader | Steward survey, AI & Agent Engineering 6 |
 | Automation & agent tooling | Component sourcing (build or buy) (both ways) | candidates for the vendor, licence and security checks; checks and licence clearance back | Steward survey, AI & Agent Engineering 9 |
 | Automation & agent tooling | Packaging & dissemination | recommendation for demonstration and adoption help | Steward survey, AI & Agent Engineering 9 |
@@ -127,6 +129,7 @@ Click the diagram to open it full size.
 | --- | --- | --- |
 | Product Teams → Experimentation & Innovation | **ACL in Experimentation & Innovation** | Innovations arrive in a team's own terms and are generalized before anyone else reuses them. |
 | Experimentation & Innovation → Product Teams | **Open host service** | Packaged assets are published once. Teams adopt them because they help, not because they must. |
+| Architecture & Standards → Product Teams and the Management Team, for corporate adoption | **Open host service** | Reusable components, patterns, ADR practice and design systems are published once and adopted by choice; adoption records and standard requests coming back (pt4-061, pt4-070) are the teams' use of the service (fourth open register, tech4-074 point 1). |
 | Knowledge Engineering → Product Teams | **Open host service** | Methods, templates and coaching. Each team stays accountable for its own ontology. |
 | Delivery Practices & Tooling → Product Teams | **Open host service** | Tooling the teams run themselves. |
 | Knowledge Engineering ↔ AI & Agent Engineering | Partnership | Domain agents apply the knowledge-engineering methods. |
@@ -168,15 +171,15 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 31 interfaces with 22 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 33 interfaces with 23 subdomains" width="100%"></a>
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 34 interfaces with 19 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 37 interfaces with 19 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 43 interfaces with 16 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 44 interfaces with 17 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -187,21 +190,23 @@ Product Teams are where innovation is discovered and where everything the Techni
 | --- | --- | --- |
 | Technology research & experiments | innovations discovered locally; adoption report back to the team where the innovation started | Two-way |
 | Packaging & dissemination | packaged reusable assets | Out to the team |
-| Technology portability & migration methods | technology transfer support | Two-way |
+| Technology portability & migration methods | technology transfer support; the method for a mandatory change, as help to meet it (fourth open register, tech4-060 and tech4-073 link 1) | Two-way |
 | Ontology engineering methods | ontology methods, coaching | Out to the team |
 | Practitioner research methods | practitioner research methods; method pilots run in a willing team's research, de-identified findings about the method back (the team holds recordings, transcripts and consent) | Two-way |
 | Specification & contract methods | specification & contract templates | Out to the team |
 | Ontology quality & validation tooling | ontology validation tooling; ontology quality results and method experience back, when the team chooses to share them | Two-way |
 | Domain agent methods | domain agent methods | Out to the team |
 | MCP tool generation | MCP generators | Out to the team |
+| API documentation & contract tooling | A warning of a fault in delivery tooling, to DevOps; advice, DevOps decides (fourth open register, tech4-056) | Out to the team |
 | Reference architectures & patterns | reference architectures; notice to adopting teams that one is withdrawn | Out to the team |
 | Technical standards | technical standards; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way |
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
 | Design systems & UX practices | design methods & systems | Out to the team |
 | Shared semantic model registry | shared model registry; originating team governs; notice to the governing team of a difference between the registry and the data catalog | Two-way |
+| Shared semantic model registry | The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing (fourth open register, pt4-064) | Two-way |
 | CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way |
 | Reliability & observability practices | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back; the Product Team's end is SRE only, and DevOps capacity planning reaches the practices through the SRE row and the "pipeline tooling, CI checks" row | Two-way |
-| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
+| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back; for a member the team has selected and who consents to the move, the hand-over of the member's skills and remaining development needs, with the member taking part (C-29; fourth open register, tech4-070) | Two-way |
 | Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
 | Automation & agent tooling | Notice when an AI model provider changes a model or ends support | Out to the team |
 | Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team |
@@ -213,7 +218,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review, to a Product Team's Catalog stewardship & change control; using it is optional (open register 3, tech3-036) | Out to the team |
 | Generalization & validation | To a willing Product Team's SRE (sandbox environment provisioning), at that team's choice: the item to validate and the checks to run; the outcome of the run back (open register 3, tech3-034) | Two-way |
 | Architecture decision practice (ADRs) | Architecture decision records the team chooses to share | Into the Technical Team |
-| Reusable frameworks & components | Shipped-component records, read for adoption | Into the Technical Team |
+| Reusable frameworks & components | Shipped-component records, read for adoption; component adoptions recorded in the recommendation and adoption register by the adopting team's Product engineer (R-28; fourth open register, pt4-061) | Into the Technical Team |
 | Component sourcing (build or buy) | A request for a build-or-buy evaluation and a vendor and licence assessment; the evaluation and assessment back | Two-way |
 | Mentoring & skill growth | A request for a mentor for a directly hired member; the mentoring service | Two-way |
 
@@ -223,11 +228,12 @@ Business Support sets the security and privacy policies the Technical Team build
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
+| Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back; for a member the team has selected and who consents to the move, the hand-over of the member's skills and remaining development needs, with the member taking part (C-29; fourth open register, C50) | Two-way |
 | Technical standards | security policies; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032), to Security policy & risk | Two-way |
 | Shared semantic model registry | data catalog, stewardship: data assets by reference to the catalog; notice that a data asset is retired | Two-way |
 | Automation & agent tooling | access requests | Two-way |
 | Mentoring & skill growth | coaching | Into the Technical Team |
+| Membership & hiring | Member count, to Service usage & demand reporting, at the end of the reporting period, as a number only with no names, for the small-group rule; only yes or no ("fewer than 5") enters the usage report (fourth open register, bss4-056) | Out to the team |
 | Packaging & dissemination | service catalog | Two-way |
 | Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team |
 | Project management | Kaizen and gemba walks for sharing process improvements between teams; a request for a walk | Two-way |
@@ -236,7 +242,7 @@ Business Support sets the security and privacy policies the Technical Team build
 | Membership & hiring | A request for hiring-practice training, to People-practice training & materials; the training and materials back (open register 3, bss3-028) | Two-way |
 | CI/CD practices & pipeline tooling | Dependency-watch findings, for vulnerability tracking | Out to the team |
 | Packaging & dissemination | Security-relevant findings from adopters' fault reports, once, for vulnerability tracking | Out to the team |
-| MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response | Out to the team |
+| MCP tool generation | Referral of a security-relevant generator fault (P-14), an over-granting mapping among them, to Security operations & incident response (fourth open register, tech4-052) | Out to the team |
 | MCP tool generation | `permissions.yaml` and the access capabilities, to Identity & access management | Out to the team |
 | Component sourcing (build or buy) | Licence advice, and a pointer to the licence clearance record | Into the Technical Team |
 | Team budget & profit-share allocation | The effect of a profit-rule or pricing-limit change, explained before the effective date | Into the Technical Team |
@@ -255,6 +261,8 @@ Business Support sets the security and privacy policies the Technical Team build
 | Team budget & profit-share allocation | Usage reports, counted per team and per service only (no named individuals), from Service usage & demand reporting (Team Management other 17; receiving subdomain confirmed by Board answer C-11) | Into the Technical Team |
 | Reliability & observability practices | A security-relevant finding about recommended observability or monitoring tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; Q-085) | Out to the team |
 | Technology research & experiments | Request for a research agreement with a named partner, to Contract support; the signed agreement, or that none was made, back (Q-084) | Two-way |
+| Automation & agent tooling | Unclear licence terms for an evaluation trial, to Contract support; Contract counsel's answer back (fourth open register, tech4-046) | Two-way |
+| Technology research & experiments | Unclear licence terms for an evaluation trial, to Contract support; Contract counsel's answer back (fourth open register, tech4-046) | Two-way |
 | Team budget & profit-share allocation | The team's calculated share of company profits for a period, from Profit participation calculation (Q-054) | Into the Technical Team |
 | Team budget & profit-share allocation | A profit participation query (a question about the team's own share of company profits, not a product results explanation), to Business Support's Product economics & profit participation; the answer back (The Board, K-29, 10 December 2026; open register 3, bss3-035 B) | Two-way |
 
@@ -282,7 +290,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Technical Team |
 | Advancement & transfer pathways | Agreed advancement criteria (no member names), also sent to Talent acquisition's role and pay frameworks, and a request for a role missing from the published framework (Talent acquisition receives it and the Management Team decides) | Out to the team |
 | Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way |
-| CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
+| CI/CD practices & pipeline tooling | The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back (fourth open register, tech4-060 part 2) | Two-way |
 | Consensus decisions & escalation | Any matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, sent to Governance for the Management Team's decision (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus); the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Membership & hiring | Places offered to people affected by a collective measure | Out to the team |
 | Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
@@ -298,7 +306,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Responsibilities & TMLUs | TMLU procedures and their changes | Into the Technical Team |
 | Responsibilities & TMLUs | Request for emergency (break-glass) access to a critical account, authorised by a holder of a different role, to Workplace technology & support; the record of the use back (open register 3, mgmt3-041) | Two-way |
 | Responsibilities & TMLUs | The original TMLU when a termination case opens (the team keeps a copy) | Out to the team |
-| Project management | One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input | Out to the team |
+| Project management | One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input; risk insight back (fourth open register, mgmt4-041) | Two-way |
 | CI/CD practices & pipeline tooling | Notice that tooling for a mandatory change cannot be ready by the fixed date, to Shared services management; what gives way back (the date, never one set by law; the scope; or teams proceeding with their own method or proof), decided by the Management Team by consensus (open register 3, mgmt3-040; Board answer C-16). A late method stays on the Technology portability & migration methods row | Two-way |
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
@@ -307,6 +315,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Technology research & experiments | Request for the Management Team's agreement to a research partnership, to Strategy; the agreement, or the refusal with its reason, back (Q-084) | Two-way |
 | Advancement & transfer pathways | Members available for selection, from Transfer candidate availability, to Product portfolio management, only for forming a new Product Team's first members or rebuilding a team that has lost most of its people: the same counts-and-consent view a selecting team is given, never replacing a running team's own selection (Board answer C-29; Q-126) | Out to the team |
 | Reliability & observability practices | The approved backup and recovery requirements in force, from Standards, for a revision (open register 2, tech2-030; Q-126) | Into the Technical Team |
+| Reusable frameworks & components | Corporate adoption of a recommended item, recorded in the register of recommendations and adoptions, by Workplace technology & support (The Board, R-28; fourth open register, mgmt4-055) | Into the Technical Team |
 
 ## Candidate roles by domain
 

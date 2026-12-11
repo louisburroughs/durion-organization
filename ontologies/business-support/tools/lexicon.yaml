@@ -88,8 +88,11 @@ entries:
   operations: []
   documents:
   - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  - bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+  - bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
   - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  - bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:contract/vendor-management-to-purchasing-outside-services-vendor-management-advice
@@ -335,6 +338,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-participation
   - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []
@@ -534,7 +538,11 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+  - bss:contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
   - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  - bss:contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching
+  - bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   - bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
   - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
@@ -585,6 +593,9 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+  - bss:contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
+  - bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
   - pt:contract/consensus-decisions-escalation-to-governance-escalations
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
   related: []
@@ -1113,7 +1124,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+  - bss:contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
+  - bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
   related: []
 - key: bss:term/facilitation-of-a-tmlu-negotiation
   terms:
@@ -1222,6 +1236,15 @@ entries:
   terms:
     en:
     - Hand-over (of records)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/help-has-ended
+  terms:
+    en:
+    - Help has ended
   capabilities: []
   rules: []
   operations: []
@@ -1641,6 +1664,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   related: []
 - key: bss:term/new-employee
@@ -1918,7 +1942,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/people-practice-training-materials-to-bss-membership-hiring-training
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
+  - bss:contract/people-practice-training-materials-to-mgmt-membership-hiring-training
+  - bss:contract/people-practice-training-materials-to-tech-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
 - key: bss:term/personal-data-inventory
@@ -2052,7 +2079,10 @@ entries:
   - bss:operation/preliminary-candidate-screening/approve-screening-result
   - bss:operation/preliminary-candidate-screening/read-screening-result
   documents:
+  - bss:contract/candidate-screening-support-to-bss-membership-hiring-screened-candidates
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  - bss:contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates
+  - bss:contract/candidate-screening-support-to-tech-membership-hiring-screened-candidates
   related: []
 - key: bss:term/prepared-ip-registration-application
   terms:
@@ -2079,7 +2109,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+  - bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
   related: []
 - key: bss:term/pricing-question
   terms:
@@ -2088,7 +2120,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+  - bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
   related: []
 - key: bss:term/privacy-request
   terms:
@@ -2148,6 +2182,7 @@ entries:
   operations: []
   documents:
   - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  - bss:contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching
   related: []
 - key: bss:term/product-level-p-l-view
   terms:
@@ -2353,7 +2388,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners
   related: []
 - key: bss:term/recurring-question-legal
   terms:
@@ -2721,7 +2757,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/candidate-screening-support-to-bss-membership-hiring-screened-candidates
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  - bss:contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates
+  - bss:contract/candidate-screening-support-to-tech-membership-hiring-screened-candidates
   related: []
 - key: bss:term/screened-shortlist
   terms:
@@ -2905,7 +2944,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - bss:contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports
+  - bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
   related: []
 - key: bss:term/severity-rules
   terms:
@@ -3118,7 +3160,9 @@ entries:
   operations: []
   documents:
   - bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
+  - bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
   - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  - bss:contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   - pt:contract/consensus-decisions-escalation-to-governance-escalations
   related: []
@@ -3224,6 +3268,8 @@ entries:
   documents:
   - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  - bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+  - bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
   related: []
 - key: bss:term/team-risk
   terms:
@@ -3569,7 +3615,10 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - bss:contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports
+  - bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
   related: []
 - key: bss:term/users-of-the-data
   terms:
@@ -3588,6 +3637,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
   - bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   related: []
@@ -3598,7 +3648,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
   related: []
 - key: bss:term/vendor-check-result
   terms:
@@ -3690,7 +3741,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
   related: []
 - key: bss:term/vendor-security-requirements
   terms:
@@ -3700,6 +3752,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
   - bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
   related: []
 - key: bss:term/vendor-selection-guidance

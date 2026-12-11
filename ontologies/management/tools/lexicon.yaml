@@ -3570,6 +3570,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-participation
   - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []

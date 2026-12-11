@@ -44,38 +44,39 @@
 <!-- m3 -->
 <g id="node23" class="node">
 <title>m3</title>
-<path fill="none" stroke="#2b4c78" d="M2166.5,-729C2166.5,-729 2033.5,-729 2033.5,-729 2027.5,-729 2021.5,-723 2021.5,-717 2021.5,-717 2021.5,-705 2021.5,-705 2021.5,-699 2027.5,-693 2033.5,-693 2033.5,-693 2166.5,-693 2166.5,-693 2172.5,-693 2178.5,-699 2178.5,-705 2178.5,-705 2178.5,-717 2178.5,-717 2178.5,-723 2172.5,-729 2166.5,-729"/>
-<text text-anchor="middle" x="2100" y="-707.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">reported incidents</text>
+<path fill="none" stroke="#2b4c78" d="M2166.5,-745C2166.5,-745 2033.5,-745 2033.5,-745 2027.5,-745 2021.5,-739 2021.5,-733 2021.5,-733 2021.5,-721 2021.5,-721 2021.5,-715 2027.5,-709 2033.5,-709 2033.5,-709 2166.5,-709 2166.5,-709 2172.5,-709 2178.5,-715 2178.5,-721 2178.5,-721 2178.5,-733 2178.5,-733 2178.5,-739 2172.5,-745 2166.5,-745"/>
+<text text-anchor="middle" x="2100" y="-723.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">reported incidents</text>
 </g>
 <!-- s_customer_support&#45;&gt;m3 -->
 <g id="edge7" class="edge">
 <title>s_customer_support&#45;&gt;m3</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1781.73,-459.2C1806.19,-507.6 1875.26,-630.46 1972,-688 1986.83,-696.82 2004.23,-702.42 2021.31,-705.93"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1780.84,-459.36C1803.99,-510.04 1871.62,-642.22 1972,-704 1986.79,-713.1 2004.26,-718.8 2021.44,-722.32"/>
 </g>
 <!-- m4 -->
 <g id="node24" class="node">
 <title>m4</title>
-<path fill="none" stroke="#2b4c78" d="M2166.5,-682C2166.5,-682 2033.5,-682 2033.5,-682 2027.5,-682 2021.5,-676 2021.5,-670 2021.5,-670 2021.5,-658 2021.5,-658 2021.5,-652 2027.5,-646 2033.5,-646 2033.5,-646 2166.5,-646 2166.5,-646 2172.5,-646 2178.5,-652 2178.5,-658 2178.5,-658 2178.5,-670 2178.5,-670 2178.5,-676 2172.5,-682 2166.5,-682"/>
-<text text-anchor="middle" x="2100" y="-660.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">grounded answers</text>
+<path fill="none" stroke="#2b4c78" d="M2166.5,-698C2166.5,-698 2033.5,-698 2033.5,-698 2027.5,-698 2021.5,-692 2021.5,-686 2021.5,-686 2021.5,-674 2021.5,-674 2021.5,-668 2027.5,-662 2033.5,-662 2033.5,-662 2166.5,-662 2166.5,-662 2172.5,-662 2178.5,-668 2178.5,-674 2178.5,-674 2178.5,-686 2178.5,-686 2178.5,-692 2172.5,-698 2166.5,-698"/>
+<text text-anchor="middle" x="2100" y="-676.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">grounded answers</text>
 </g>
 <!-- s_customer_support&#45;&gt;m4 -->
 <g id="edge9" class="edge">
 <title>s_customer_support&#45;&gt;m4</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1790.86,-466.7C1822.64,-511.03 1891.37,-597.27 1972,-640 1987.07,-647.99 2004.38,-653.35 2021.28,-656.93"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1793.31,-464.71 1785.54,-459.19 1788.17,-468.35 1793.31,-464.71"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1788.88,-467.02C1819.13,-514.55 1887.38,-610.36 1972,-657 1987.01,-665.28 2004.39,-670.66 2021.39,-674.14"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1791.47,-465.22 1784.02,-459.27 1786.14,-468.57 1791.47,-465.22"/>
 </g>
 <!-- m5 -->
 <g id="node25" class="node">
 <title>m5</title>
-<path fill="none" stroke="#2b4c78" d="M2197.5,-634.5C2197.5,-634.5 2002.5,-634.5 2002.5,-634.5 1996.5,-634.5 1990.5,-628.5 1990.5,-622.5 1990.5,-622.5 1990.5,-587.5 1990.5,-587.5 1990.5,-581.5 1996.5,-575.5 2002.5,-575.5 2002.5,-575.5 2197.5,-575.5 2197.5,-575.5 2203.5,-575.5 2209.5,-581.5 2209.5,-587.5 2209.5,-587.5 2209.5,-622.5 2209.5,-622.5 2209.5,-628.5 2203.5,-634.5 2197.5,-634.5"/>
-<text text-anchor="middle" x="2100" y="-618.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">Recurring questions the</text>
-<text text-anchor="middle" x="2100" y="-601.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">approved catalog does not</text>
-<text text-anchor="middle" x="2100" y="-584.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">answer</text>
+<path fill="none" stroke="#2b4c78" d="M2213,-651C2213,-651 1987,-651 1987,-651 1981,-651 1975,-645 1975,-639 1975,-639 1975,-587 1975,-587 1975,-581 1981,-575 1987,-575 1987,-575 2213,-575 2213,-575 2219,-575 2225,-581 2225,-587 2225,-587 2225,-639 2225,-639 2225,-645 2219,-651 2213,-651"/>
+<text text-anchor="middle" x="2100" y="-635" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">Recurring questions the</text>
+<text text-anchor="middle" x="2100" y="-618" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">approved catalog does not</text>
+<text text-anchor="middle" x="2100" y="-601" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">answer, and suspected catalog</text>
+<text text-anchor="middle" x="2100" y="-584" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">errors</text>
 </g>
 <!-- s_customer_support&#45;&gt;m5 -->
 <g id="edge11" class="edge">
 <title>s_customer_support&#45;&gt;m5</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1797.02,-459.12C1833.49,-487.55 1904.29,-539.41 1972,-570 1977.94,-572.68 1984.13,-575.2 1990.44,-577.56"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1797.89,-459.06C1834.83,-486.95 1905.57,-537.65 1972,-570 1975.45,-571.68 1978.99,-573.33 1982.58,-574.93"/>
 </g>
 <!-- s_customer_success_accounts -->
 <g id="node2" class="node">
@@ -101,8 +102,8 @@
 <!-- s_customer_success_accounts&#45;&gt;m6 -->
 <g id="edge13" class="edge">
 <title>s_customer_success_accounts&#45;&gt;m6</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1899.81,-393.05C1912.26,-398.34 1923.96,-405.18 1934,-414 1970.65,-446.21 1934.99,-485.21 1972,-517 1980.79,-524.55 1991.19,-530.12 2002.18,-534.19"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1900.62,-389.99 1891.09,-389.64 1898.32,-395.85 1900.62,-389.99"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1899.83,-393.55C1912.21,-398.75 1923.9,-405.43 1934,-414 1971.21,-445.56 1935.14,-485.03 1972,-517 1980.84,-524.67 1991.33,-530.29 2002.43,-534.39"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1900.69,-390.5 1891.16,-390.18 1898.41,-396.37 1900.69,-390.5"/>
 </g>
 <!-- m7 -->
 <g id="node27" class="node">
@@ -256,25 +257,25 @@
 <!-- x_sre__customer_support -->
 <g id="node7" class="node">
 <title>x_sre__customer_support</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2502.5,-738C2502.5,-738 2303.5,-738 2303.5,-738 2297.5,-738 2291.5,-732 2291.5,-726 2291.5,-726 2291.5,-696 2291.5,-696 2291.5,-690 2297.5,-684 2303.5,-684 2303.5,-684 2502.5,-684 2502.5,-684 2508.5,-684 2514.5,-690 2514.5,-696 2514.5,-696 2514.5,-726 2514.5,-726 2514.5,-732 2508.5,-738 2502.5,-738"/>
-<text text-anchor="middle" x="2403" y="-716.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">SRE</text>
-<text text-anchor="middle" x="2403" y="-698.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Product Development)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2502.5,-754C2502.5,-754 2303.5,-754 2303.5,-754 2297.5,-754 2291.5,-748 2291.5,-742 2291.5,-742 2291.5,-712 2291.5,-712 2291.5,-706 2297.5,-700 2303.5,-700 2303.5,-700 2502.5,-700 2502.5,-700 2508.5,-700 2514.5,-706 2514.5,-712 2514.5,-712 2514.5,-742 2514.5,-742 2514.5,-748 2508.5,-754 2502.5,-754"/>
+<text text-anchor="middle" x="2403" y="-732.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">SRE</text>
+<text text-anchor="middle" x="2403" y="-714.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Product Development)</text>
 </g>
 <!-- x_catalog_stewardship_change_control__customer_support -->
 <g id="node8" class="node">
 <title>x_catalog_stewardship_change_control__customer_support</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2500,-665C2500,-665 2306,-665 2306,-665 2300,-665 2294,-659 2294,-653 2294,-653 2294,-605 2294,-605 2294,-599 2300,-593 2306,-593 2306,-593 2500,-593 2500,-593 2506,-593 2512,-599 2512,-605 2512,-605 2512,-653 2512,-653 2512,-659 2506,-665 2500,-665"/>
-<text text-anchor="middle" x="2403" y="-643.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Catalog stewardship &amp;</text>
-<text text-anchor="middle" x="2403" y="-625.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">change control</text>
-<text text-anchor="middle" x="2403" y="-607.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Product Ontology)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2500,-679C2500,-679 2306,-679 2306,-679 2300,-679 2294,-673 2294,-667 2294,-667 2294,-619 2294,-619 2294,-613 2300,-607 2306,-607 2306,-607 2500,-607 2500,-607 2506,-607 2512,-613 2512,-619 2512,-619 2512,-667 2512,-667 2512,-673 2506,-679 2500,-679"/>
+<text text-anchor="middle" x="2403" y="-657.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Catalog stewardship &amp;</text>
+<text text-anchor="middle" x="2403" y="-639.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">change control</text>
+<text text-anchor="middle" x="2403" y="-621.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Product Ontology)</text>
 </g>
 <!-- x_pricing_subscriptions__customer_success_accounts -->
 <g id="node9" class="node">
 <title>x_pricing_subscriptions__customer_success_accounts</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2468,-547C2468,-547 2338,-547 2338,-547 2332,-547 2326,-541 2326,-535 2326,-535 2326,-487 2326,-487 2326,-481 2332,-475 2338,-475 2338,-475 2468,-475 2468,-475 2474,-475 2480,-481 2480,-487 2480,-487 2480,-535 2480,-535 2480,-541 2474,-547 2468,-547"/>
-<text text-anchor="middle" x="2403" y="-525.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Pricing &amp;</text>
-<text text-anchor="middle" x="2403" y="-507.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">subscriptions</text>
-<text text-anchor="middle" x="2403" y="-489.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Go&#45;to&#45;Market)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2468,-549C2468,-549 2338,-549 2338,-549 2332,-549 2326,-543 2326,-537 2326,-537 2326,-489 2326,-489 2326,-483 2332,-477 2338,-477 2338,-477 2468,-477 2468,-477 2474,-477 2480,-483 2480,-489 2480,-489 2480,-537 2480,-537 2480,-543 2474,-549 2468,-549"/>
+<text text-anchor="middle" x="2403" y="-527.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Pricing &amp;</text>
+<text text-anchor="middle" x="2403" y="-509.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">subscriptions</text>
+<text text-anchor="middle" x="2403" y="-491.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Go&#45;to&#45;Market)</text>
 </g>
 <!-- x_sales_customer_contracts__customer_success_accounts -->
 <g id="node10" class="node">
@@ -461,30 +462,30 @@
 <!-- m3&#45;&gt;x_sre__customer_support -->
 <g id="edge8" class="edge">
 <title>m3&#45;&gt;x_sre__customer_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2178.51,-711C2210.02,-711 2247.14,-711 2281.99,-711"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2282.28,-714.15 2291.28,-711 2282.28,-707.85 2282.28,-714.15"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2178.51,-727C2210.02,-727 2247.14,-727 2281.99,-727"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2282.28,-730.15 2291.28,-727 2282.28,-723.85 2282.28,-730.15"/>
 </g>
 <!-- m4&#45;&gt;x_catalog_stewardship_change_control__customer_support -->
 <g id="edge10" class="edge">
 <title>m4&#45;&gt;x_catalog_stewardship_change_control__customer_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2178.51,-654.99C2213.61,-650.91 2255.7,-646.01 2293.84,-641.58"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2178.51,-670.47C2213.61,-666.16 2255.7,-660.98 2293.84,-656.3"/>
 </g>
 <!-- m5&#45;&gt;x_catalog_stewardship_change_control__customer_support -->
 <g id="edge12" class="edge">
 <title>m5&#45;&gt;x_catalog_stewardship_change_control__customer_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2209.67,-613.66C2234.11,-615.61 2260.16,-617.69 2284.93,-619.67"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2284.77,-622.81 2294,-620.39 2285.28,-616.53 2284.77,-622.81"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2225.17,-625.38C2244.97,-627.35 2265.4,-629.38 2285.02,-631.34"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2284.71,-634.48 2293.98,-632.23 2285.34,-628.21 2284.71,-634.48"/>
 </g>
 <!-- m6&#45;&gt;x_pricing_subscriptions__customer_success_accounts -->
 <g id="edge14" class="edge">
 <title>m6&#45;&gt;x_pricing_subscriptions__customer_success_accounts</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2197.9,-532.7C2239.31,-528.3 2286.96,-523.23 2325.8,-519.1"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2197.9,-533.34C2239.31,-529.21 2286.96,-524.47 2325.8,-520.59"/>
 </g>
 <!-- m7&#45;&gt;x_pricing_subscriptions__customer_success_accounts -->
 <g id="edge16" class="edge">
 <title>m7&#45;&gt;x_pricing_subscriptions__customer_success_accounts</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2228.21,-484.44C2258.05,-489 2289.15,-493.75 2316.64,-497.96"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2316.45,-501.11 2325.82,-499.36 2317.4,-494.88 2316.45,-501.11"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2228.21,-485.29C2258.05,-490.05 2289.15,-495 2316.64,-499.39"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2316.44,-502.55 2325.82,-500.85 2317.43,-496.32 2316.44,-502.55"/>
 </g>
 <!-- m8&#45;&gt;s_customer_success_accounts -->
 <g id="edge18" class="edge">
