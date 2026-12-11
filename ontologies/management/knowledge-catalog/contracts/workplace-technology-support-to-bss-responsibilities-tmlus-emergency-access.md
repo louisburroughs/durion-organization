@@ -41,7 +41,7 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 Workplace technology & support subdomain, Shared Operations domain, Management Team: it holds emergency access and owns the meaning of a request, an authorisation and a use (The Board, C-17). The request and the team's consensus on it are the Business Support Team's (`bss:subdomain/responsibilities-tmlus`; owned by `bss-team-management`). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: on the team's side, the sending operation `bss:operation/responsibility-allocation/request-emergency-access` is `bss-team-management`'s Proposal (pt4-039), not yet written. Receiving capability: `mgmt:capability/break-glass-access-custody` (operations `request-emergency-access-use`, `approve-emergency-access-use`, `record-emergency-access-use`).
+Source capability: on the team's side, the sending operation is `bss:operation/responsibility-allocation/request-emergency-access` (`bss-team-management`'s Proposal, pt4-039; now written). Receiving capability: `mgmt:capability/break-glass-access-custody` (operations `request-emergency-access-use`, `approve-emergency-access-use`, `record-emergency-access-use`).
 
 ## Exposed
 
@@ -58,7 +58,7 @@ No event carries the record back yet (open question 1).
 | The request to use emergency access | Which registered critical account, that its holder is absent or has left and the cover plan needs it, and who asks: `bss:role/bss-tmlu-record-keeper`, which never authorises its own request (The Board, R-06, fourth open register) | yes (who asks; who holds the account) | Before emergency access is used |
 | The authorisation of the use | That the team agreed the use by consensus, recorded by its consensus steward (`bss:role/bss-consensus-steward`, caller of `approve-emergency-access-use`), a holder of a role different from the requester's (The Board, C-17, R-32) | yes (who authorises) | Before anything is recovered |
 
-Event: none named yet. `bss-team-management` names it with its sending operation; Workplace technology & support then adds the `consumes` entry on `request-emergency-access-use`.
+Event: `bss:event/responsibility-allocation/emergency-access-requested`, named by `bss-team-management` with its sending operation. Workplace technology & support adds the `consumes` entry on `request-emergency-access-use` (not yet added).
 
 ## Permitted interactions
 

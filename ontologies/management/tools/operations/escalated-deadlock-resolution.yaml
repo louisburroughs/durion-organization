@@ -178,7 +178,7 @@ operations:
       - fact: "The outcome, returned to the team"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
-        note: "Business Support escalation row made two-way; received by bss:operation/consensus-decision-making/record-consensus-outcome, recorded by the team's Consensus facilitator (E-3)."
+        note: "Business Support escalation row made two-way; received by bss:operation/escalation-to-management-team/record-escalation-outcome (fourth open register, bss-team-management notes), recorded by the team's Consensus facilitator (E-3)."
       - fact: "The outcome, returned to the team"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
