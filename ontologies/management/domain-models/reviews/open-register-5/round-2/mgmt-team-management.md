@@ -1,0 +1,31 @@
+---
+id: mgmt:review/open-register-5-round-2/mgmt-team-management
+status: draft
+owner: Management Team
+---
+
+# Round 2: mgmt-team-management
+
+| Id | Response | Option or wording | Reason, and what would change my mind |
+| --- | --- | --- | --- |
+| bss5-049 | Can live with | Remove the edge to `mgmt:capability/team-spending-decisions` (all three answers) | Team spending decisions covers only the Management Team's own operating budget, not another team's above-limit purchase (mgmt4-037). I stand aside on the signature edge's note ("only where" or "the step that follows"): that is Governance's. |
+| bss5-055 | Can live with | A | Hiring stays with the team that hires, and bss3-028 already drew screening and training rows to Membership & hiring on the same pattern. **Proposal:** the request goes out from `mgmt:capability/team-hiring-within-procedures`. I could not live with B's reason as written: a recruiting partner for a Management Team hire, paid from the team's own budget, is a team purchase under P-31 (mgmt4-037; mgmt5-005 A), not a corporate purchase through Procurement. |
+| mgmt5-005 | Can live with | A | I own Team spending decisions. The policy "Corporate buying sits in Procurement" says a team's own purchase does not travel through Procurement, and mgmt4-037 binds the Management Team's own purchase by P-31 "as for every team". The row B relies on ("recorded capital decision for routine spending") carries corporate capital spending, which P-39 governs. I would change my mind only if The Board decides the Management Team's own purchases are corporate purchases. |
+| mgmt5-006 | Can live with | A | I withdraw my names (`notify-matter-stalled`, `matter-stalled`). The capability is Governance's, so it names its own operations and events, and three teams already use `send-stall-notice` and `escalation-stalled`. When the matter has been referred to the board, the step it is at comes from the referral that `own-deadlock-handling` records (guarantee 18). |
+| mgmt5-021 | Can live with | B; A only with one change | B is K-04 applied to the Management Team's own route. I can live with A if "the vacancy stays open" applies only to a vacancy already opened before the deadlock (K-04: no vacancy is opened until the team agrees). Merged wording I could also live with: "No one is hired, and nobody decides in the team's place. A vacancy not yet opened is not opened. An open vacancy stays open with Talent acquisition, and no candidate is handed over or made an offer. The team keeps working towards consensus, starts a new selection, or withdraws the need. It does not ask the CEO, the CTO or the board again on the same facts." |
+| mgmt5-035 | Can live with | Agreed wording | It matches my round-1 answer: one event (mgmt4-041), and one operation name, `record-risk-insight`, in every team. |
+| mgmt5-036 | Can live with | Agreed wording | My round-1 answer. The field already carries key-person dependency from Responsibilities & TMLUs. |
+| mgmt5-037 | Can live with | (a) `mgmt.not-permitted.item-not-on-short-list` | My round-1 answer. The case already has a contract row and a next step, but no code. |
+| mgmt5-038 | Can live with | (a) `request-steps-already-taken` | My round-1 answer. `bss-coaching-advice` adds the `consumes` entry. |
+| bss5-060 | Can live with | A and B together | A fits the Business Support glossary: a pointer entry to the Management entry. In the Management entry, B's wording (Proposal) replaces "When a failed consensus counts as a deadlock is not defined." It is taken from `own-deadlock-handling` guarantees 16 and 17 and E-1, and it says "the board" for the board of directors. I would object only if the Management entry kept "not defined". |
+| tech5-045 | Can live with | A | K-26 lets a Technical member join through the Management Team's own hiring. R-03 (The Board) names `mgmt:role/management-membership-steward` as the receiver, as a candidate for Member selection. The hand-over is not a hiring decision: the team still selects by consensus. |
+| pt5-042 | Can live with | A | Governance owns the capability and names its events. Two events are needed because the board's answer is input on a hiring decision and binds otherwise. In (2), "the board" means the board of directors, which is right in the ontology. |
+| X10 | Can live with | **Proposal**, wording for `steward-management` | In the Management domain map's "Consensus decisions & escalation" row, change "goes to The Board, whose answer binds, except on a hiring decision, where it is direction" to "goes to the board, whose answer binds, except on a hiring decision, where it is input and the team must still reach consensus" (K-03; glossary). The citation "(The Board, 10 December 2026, …)" stays, because it records a decision. Use the same "board" wording in `hand-over-outcome` and the pt5-042 text. |
+| X11 | Can live with | A | Same as bss5-055. |
+| X13 | Can live with | A, plus a wording change I own | **Proposal:** in `capability-map.md`, the graph relation and `capabilities/team-spending-decisions.md`, replace "Procurement: buying, for the corporation, of what the team decides to purchase" with "Team purchase payment (Payables): payment of the team's own purchases made within its limits". In the output row of `contracts/team-spending-decisions.md`, the receiver becomes `mgmt:capability/team-purchase-payment`. Corporate-purchasing open question 5 closes with "here, in Team spending decisions". The row to Procurement stays, for corporate capital spending only. |
+| X23 | Can live with | A for every id | The same as mgmt5-006 and pt5-042. I withdraw the B names. |
+| X25 | Not a team question (R) | — | Which role gives each team's member count is a role question for The Board (mgmt5-058 and the other three). For the record, every recommended option names that team's membership role, so the four teams' recommendations are already aligned. |
+
+## Cross-team conflicts
+
+- bss5-055 / X11: `mgmt-human-resources`' option B says a Management Team hire's recruiting partner is a corporate purchase through Procurement. That conflicts with mgmt4-037 and with mgmt5-005 A, where the Management Team's own purchase is a team purchase. I do not resolve it here.
