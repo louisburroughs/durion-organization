@@ -103,7 +103,6 @@ operations:
       - "pt.not-permitted.setup-part-done-in-devops-or-product-engineering"
       - "pt.not-permitted.production-access-granted-in-identity-access-management"
       - "pt.undecided.migrated-customer-data-handling-rules"
-      - "pt.undecided.customer-access-on-environment-setup"
     permission: "pt:permission/customer-onboarding/request-setup-work"
     callers:
       roles:
@@ -111,7 +110,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 5 and 8: handling rules for the customer's data on its way to migration, and the customer's users' access. Contact with the customer's people is led here; an integration is handed back only after the Product engineer role approves it and DevOps deploys it through Release deployment (steward survey, Product Development 9 and 10)."
+    open_note: "Contract open question 5: handling rules for the customer's data on its way to migration. The customer's own user accounts at setup are asked of DevOps with the environment and created in Customer environment and data migration (open register 4, pt4-060; contract open question 8 settled). Contact with the customer's people is led here; an integration is handed back only after the Product engineer role approves it and DevOps deploys it through Release deployment (steward survey, Product Development 9 and 10)."
 
   - id: "pt:operation/customer-onboarding/record-configuration"
     purpose: "Record that the product has been configured for the customer as the setup requirements state."

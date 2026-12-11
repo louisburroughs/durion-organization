@@ -2824,8 +2824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand Business Support the part of members' feedback that is about its people-practice materials and training, aggregated, with no member names.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
   capability: tech:capability/licence-clearance-record-keeping
   kind: command

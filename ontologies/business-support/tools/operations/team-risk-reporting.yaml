@@ -104,17 +104,21 @@ operations:
         from: "bss:subdomain/project-management"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. The cycle is quarterly: one report within 15 working days of quarter end, 'no risk' when none (The Board, P-32, 10 December 2026; contract open question 3, settled). Enterprise risk sends a reminder on the due date and marks 'not reported' after 10 more working days; never a gate on work."
+        note: "An input fact, not a request to approve. The cycle is quarterly: one report within 15 working days of quarter end, 'no risk' when none (The Board, P-32, 10 December 2026; contract open question 3, settled). A new risk between quarters waits for the next report (bss4-060; contract guarantee 10). Enterprise risk sends a reminder on the due date and marks 'not reported' after 10 more working days; never a gate on work."
+      - fact: "Insight Enterprise risk has shared that concerns the team's reported risks"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "As recorded by receive-risk-insight, when there is any; for the team's own use (contract guarantee 11)."
     outputs:
-      - fact: "A drafted risk list, awaiting approval, or a drafted 'no risk' report"
+      - fact: "A drafted risk list, awaiting approval, or a drafted 'no risk' report, each risk stated in the team's own words under P-32's headings and rated low, medium or high for likelihood and for harm (P-22)"
         to: "bss:role/bss-work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 7, 8]
+    guarantees: [1, 4, 7, 8, 9, 10]
     errors:
       - "bss.not-permitted.own-member-named-in-team-risk-report"
       - "bss.declined.own-security-risk-not-reported-as-team-risk"
-      - "bss.undecided.own-team-risk-not-defined"
       - "bss.undecided.own-key-person-dependency-risk-reporting"
     permission: "bss:permission/team-risk-reporting/propose-team-risk-report"
     callers:
@@ -129,7 +133,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted risk list, before anything in it reaches the Management Team."
     open: true
-    open_note: "When reporting happens is settled (quarterly, P-32). What a report holds is set at headline level by P-32 (top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes, treatments); how a risk is described or rated, and how key-person risk is put without pointing to one member, stay open (contract open questions 2 and 5)."
+    open_note: "When reporting happens is settled (quarterly, P-32; no separate report between quarters, bss4-060). What a report holds is set at headline level by P-32 (top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes, treatments), and what a team risk is and how it is rated by P-22 (fourth open register). How key-person risk is put without pointing to one member in a small team stays open (contract open question 5)."
 
   - id: "bss:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Approve a drafted risk list, so that the team's risks are reported to the Management Team, in Enterprise risk."
@@ -158,7 +162,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.own-team-risk-list-not-drafted"
       - "bss.declined.own-team-risk-report-not-accepted"

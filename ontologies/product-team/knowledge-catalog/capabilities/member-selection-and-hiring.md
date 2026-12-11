@@ -40,7 +40,7 @@ All candidates from the graph; none is agreed.
 
 The coordinator is accountable for the selection being carried through; the choice is the team's. The selection is always collective: it is never delegated to one member, the coordinator included (steward survey, Management 1, 7 December 2026).
 
-Business Support equips the team before each hiring stage (aligned materials, training, preliminary screening, recruiting-partner sourcing) and takes no part in the selection; its roles are not roles of the selection. Recruiting-partner services reach the team in Membership & hiring. Any reference check the team makes is part of its own selection, not of Business Support's screening (steward survey, Management 4).
+Business Support equips the team before each hiring stage (aligned materials, training, preliminary screening, recruiting-partner sourcing) and takes no part in the selection; its roles are not roles of the selection. Recruiting-partner services reach the team in Membership & hiring: the team reads the fitting partners Business Support hands back, with both check results, for its own consensus on whether to use one, and buys a chosen partner through Outside service contracting (fourth open register, pt4-041). Any reference check the team makes is part of its own selection, not of Business Support's screening (steward survey, Management 4).
 
 ## How it is done
 

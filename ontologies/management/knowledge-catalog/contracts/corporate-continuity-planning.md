@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
+  - ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (mgmt4-056, row 1 option A)
 ---
 
 # Corporate continuity planning: capability contract
@@ -112,4 +114,4 @@ Edges to other capabilities of *Exiting or replacing a critical vendor* (`mgmt:j
 4. Whether and how the approved plan reaches the other teams and Brand & corporate communications (entry, open questions 4 and 5).
 5. What the continuity step adds to stage 2 of the supplier-exit journey: a revision of the plan for each vendor, or a check only (entry, open question 6).
 6. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* key-person facts and other continuity input name responsibilities only (guarantee 8). The refusal of an input that names a person has no error code yet (steward-survey knock-on notes).
-7. *Decided (steward survey Risk & Compliance 5; second confirmation cycle, Q-083 and C-14, 10 December 2026):* a team's continuity input travels in its approved risk report over the row from its Project management to Enterprise risk, now drawn for all four teams, so `mgmt.undecided.continuity-input-link-not-agreed` is no longer raised for a team's continuity input. The code stays here, narrowed, for the inputs that still cross no row (open question 3); Q-047 recorded that it retires once the Q-083 row is drawn, which holds for the team half only, so the steward is asked to narrow it in `errors.md` rather than retire it.
+7. *Decided (steward survey Risk & Compliance 5; second confirmation cycle, Q-083 and C-14, 10 December 2026):* a team's continuity input travels in its approved risk report over the row from its Project management to Enterprise risk, now drawn for all four teams, so `mgmt.undecided.continuity-input-link-not-agreed` is no longer raised for a team's continuity input. *Decided 11 December 2026 (fourth open register, mgmt4-056):* the three remaining inputs have rows (open question 3), so the code is no longer raised here and is to be retired once the rows are drawn (mgmt3-046 a).

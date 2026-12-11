@@ -95,7 +95,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 
 ## Open questions
 
-1. *Decided* (third open register, pt3-043.12, 10 December 2026): a two-way row Catalog stewardship & change control and Product engineering carries approved capability specifications (Gherkin) for building stories, and stories back as evidence of behaviour (Product Ontology 17 treats stories as evidence). `pt.undecided.stories-and-specifications-link` retires once the row is drawn. No cross-domain contract or event for the row is written yet.
+1. *Decided* (third open register, pt3-043.12, 10 December 2026): a two-way row Catalog stewardship & change control and Product engineering carries approved capability specifications (Gherkin) for building stories, and stories back as evidence of behaviour (Product Ontology 17 treats stories as evidence). `pt.undecided.stories-and-specifications-link` retires once the row is drawn. Its cross-domain contract is written as a draft (fourth open register, pt4-035); no event is named for the row.
 2. The Technical Team's "specification & contract templates" row lands in a different subdomain (entry, open question 2).
 3. Who approves meaning (entry, open question 3).
 4. Whether the curator's approval and the Catalog steward's preparation are one check or two (entry, open question 4).

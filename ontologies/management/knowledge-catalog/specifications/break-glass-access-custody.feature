@@ -16,7 +16,9 @@
 # Scope: a critical account that a departing Technical Team member holds alone
 # (journey tech:journey/member-resignation, stage 4).
 # Decided by The Board, C-17 (10 December 2026): the two-person rule for a use of emergency access.
-# Not covered, because undecided: which roles may ask for emergency access and authorise its use; whether
+# Decided since: who asks and who authorises (R-32, third open register; R-06, fourth open register for Business
+# Support); the Product Team's request event (pt4-039); the row to Enterprise risk (mgmt4-056, row 2).
+# Not covered, because undecided: whether
 # emergency access is used while the departing member is still available; what makes an account critical;
 # who the authorised holder is and who names them; who is told of a use.
 # See Open questions in capabilities/break-glass-access-custody.md.
@@ -66,3 +68,15 @@ Feature: Break-glass access custody
     When the requester, or the Workplace technology administrator who would carry out their own request, tries to authorise it
     Then the use is not authorised
     And a holder of a different role has to authorise it
+
+  Scenario: A team's request for emergency access arrives from its Responsibilities & TMLUs
+    Given a Product Team depends on a registered critical account whose holder is unavailable
+    When its TMLU steward asks for emergency access to be used
+    Then the request reaches Workplace technology & support as an emergency-access-requested event
+    And nothing is recovered until the team's consensus, recorded by its consensus facilitator, authorises the use
+
+  Scenario: Enterprise risk learns which critical accounts are held, never the credentials
+    Given emergency access is held for registered critical accounts
+    When Enterprise risk prepares or revises the corporate continuity plan
+    Then it is told which critical accounts are held for emergency access
+    And no credential is passed

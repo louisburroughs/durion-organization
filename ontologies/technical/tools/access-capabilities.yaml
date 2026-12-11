@@ -1856,9 +1856,9 @@ access_capabilities:
   roles:
   - tech:role/capability-assessor
 - id: tech:access/learning-effectiveness-review
-  label: TODO
-  description: TODO
-  described: false
+  label: Hand over feedback on Business Support's materials
+  description: Hand People-practice training & materials the aggregated part of members' feedback that is about its materials and training, naming no member.
+  described: true
   permissions:
   - tech:permission/learning-effectiveness-review/hand-over-materials-feedback
   basis: owned_by

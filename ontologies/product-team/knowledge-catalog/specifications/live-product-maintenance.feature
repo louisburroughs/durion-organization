@@ -34,6 +34,14 @@ Feature: Live product maintenance
     Then Product engineering passes it on to Purchasing & outside services
     And Product engineering passes it on to SRE
 
+  # R-08 (The Board, 11 December 2026): provider notices are received by task.
+  Scenario: A model provider's notice is received by task
+    Given Automation & agent tooling has sent a notice about an AI model provider the product depends on
+    When the notice is a model change or end of support that affects the product's model integration
+    Then the Product engineer receives it
+    When the notice is a provider exit that touches the team's vendor account
+    Then it is for the Team purchasing coordinator, with the Site reliability engineer contributing
+
   # FINAL-SET.md (bss-039): Backup and restore operation disposes of product records held in production, including backups.
   Scenario: Records the product holds are not disposed of here
     Given records the product holds in production have reached the end of their retention period

@@ -85,7 +85,7 @@ operations:
     errors:
       - "mgmt.not-ready.product-results-missing"
       - "mgmt.not-found.themes-and-goals-not-set"
-      - "mgmt.undecided.investment-case-outside-funding-envelope"
+      - "mgmt.not-ready.venture-envelope-beyond-portfolio-envelope"
       - "mgmt.undecided.investment-case-not-aligned-with-themes"
     permission: "mgmt:permission/investment-case-management/propose-investment-case"
     callers:

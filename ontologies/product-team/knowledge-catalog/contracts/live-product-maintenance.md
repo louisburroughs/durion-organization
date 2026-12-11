@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-08)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-054)
 ---
@@ -42,7 +43,7 @@ Promises the Product Team that no fix, patch or upgrade changes the live product
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A release | An approved fix, patch or upgrade, ready for deployment | DevOps (row "Product engineering \| DevOps \| releases") | no |
-| The model change notice, passed on | That an AI model the product depends on changes or is ending | Purchasing & outside services and SRE, inside the team (Finance other 18) | no |
+| The model change notice, passed on | That an AI model the product depends on changes or is ending | Purchasing & outside services and SRE, inside the team (Finance other 18); for a provider exit touching the team's vendor account, the Team purchasing coordinator, with the Site reliability engineer contributing (R-08) | no |
 
 ## Preconditions
 
@@ -59,7 +60,7 @@ Promises the Product Team that no fix, patch or upgrade changes the live product
 4. (Moved to Backup and restore operation, as guarantee 3.)
 5. (Moved to Backup and restore operation, as guarantee 3.)
 6. It sets no retention period and places or lifts no legal hold (bss policy, point 1; capability entry, Exceptions; no scenario).
-7. A model change notice that reaches Product engineering is passed on to Purchasing & outside services and to SRE inside the team (scenario "A model change notice is passed on to Purchasing & outside services and SRE"; Finance other 18). It is received by task (R-08, The Board, 11 December 2026): a model change or end of support that affects the product's model integration is received by the Product engineer (`pt:role/product-engineer`); a provider exit that touches the team's vendor account is for the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with the Site reliability engineer (`pt:role/site-reliability-engineer`) contributing. The sender stays `tech:role/model-provider-watcher`.
+7. A model change notice that reaches Product engineering is passed on to Purchasing & outside services and to SRE inside the team (scenario "A model change notice is passed on to Purchasing & outside services and SRE"; Finance other 18). It is received by task (R-08, The Board, 11 December 2026): a model change or end of support that affects the product's model integration is received by the Product engineer (`pt:role/product-engineer`); a provider exit that touches the team's vendor account is for the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with the Site reliability engineer (`pt:role/site-reliability-engineer`) contributing. The sender stays `tech:role/model-provider-watcher` (scenario "A model provider's notice is received by task").
 
 It promises nothing about the order of fixes against planned work (open question 6).
 
