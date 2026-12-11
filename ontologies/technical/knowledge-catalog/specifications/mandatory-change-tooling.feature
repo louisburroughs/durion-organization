@@ -83,3 +83,12 @@ Feature: Mandatory change tooling
     When cover for the work is needed
     Then the Management Team arranges the cover
     And the Technical Team does not operate the product or make the change in it
+
+  # The Board, P-22 (fifth open register, tech5-068): contract guarantee 11.
+  Scenario: The tooling does not wait for the vendor choice
+    Given a change has been declared mandatory with a fixed date
+    And the change needs a replacement vendor whose build-or-buy result is not yet known
+    When the method for the change is offered
+    Then the parts of the tooling that do not depend on the vendor are drafted at once, matched to the method
+    And the parts that depend on the vendor are drafted when the build-or-buy result comes
+    And if the tooling cannot be ready by the fixed date, Shared services management is told

@@ -78,4 +78,4 @@ Feature: Agent tooling fault notification
     Given a fault from a Product Team's agent incident is to be reproduced in a tools-development sandbox
     When customer or personal data from the incident is offered
     Then the data does not go into the sandbox
-    And the fault is reproduced only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts
+    And the fault is reproduced only with synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts

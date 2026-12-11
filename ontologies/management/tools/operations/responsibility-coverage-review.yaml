@@ -108,6 +108,9 @@ operations:
       - fact: "Which responsibility is not covered; it names no person"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
+      - fact: "Role facts at role level only, for the team risk report (role X has one holder; no cover for role Y; dependency on the CEO or the CTO); never why a holder is absent or may leave"
+        to: "mgmt:subdomain/project-management"
+        personal_data: false
     preconditions: [1]
     guarantees: [2, 3, 4]
     errors:
@@ -124,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the member concerned has confirmed the coverage findings before they stand and are passed on; the role records the confirmation and adds none of its own."
     open: true
-    open_note: "Contract open question 1: who confirms a finding that names no member. A gap goes to Membership & hiring only after reallocation has not closed it (steward survey decision, Team Management 6)."
+    open_note: "Contract open question 1: who confirms a finding that names no member. A gap goes to Membership & hiring only after reallocation has not closed it (steward survey decision, Team Management 6). The role facts go to Team risk reporting, in the residual key-person dependency field (mgmt4-048; fifth open register mgmt5-036)."
 
   - id: "mgmt:operation/responsibility-coverage-review/read-coverage-findings"
     purpose: "Read the confirmed findings of the latest coverage review."

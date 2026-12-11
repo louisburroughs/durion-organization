@@ -41,7 +41,7 @@ The feedback is held and grouped, and any training gap it shows is stated for th
 - **No separate hiring-procedure feedback here.** In stage 1 of `mgmt:journey/hiring-procedure-maintenance`, the use of Recruiting partner performance review for "team feedback" is replaced by a use of this capability (open register bss-038).
 - **What a training gap is** (decided 10 December 2026, open register bss2-040): "A need for people-practice training, shown by feedback from teams (among them the Technical Team's aggregated report from `tech:capability/learning-effectiveness-review`) or screeners on the materials, that the current in-house people-practice materials do not cover; it is stated by the people-practice trainer and names no member." It is never measured against a member's assessed need.
 
-- **How often feedback is reviewed and how long it is kept** (The Board, 10 December 2026, third open register P-04, bss3-052; draft): feedback is reviewed every quarter and at each scheduled review of the materials. Each piece of feedback is kept 2 years, then deleted. Grouped summaries are kept as long as the materials version they changed. No research behind the period is in the repository.
+- **How often feedback is reviewed and how long it is kept** (The Board, 10 December 2026, third open register P-04, bss3-052; draft): feedback is reviewed every quarter and at each scheduled review of the materials. Each piece of feedback is kept 2 years, then deleted. Grouped summaries are kept as long as the materials version they changed. A legal hold pauses the deletion of the pieces it covers (fifth open register, bss5-053; draft). No research behind the period is in the repository.
 
 ## Rules it depends on
 
@@ -65,5 +65,5 @@ The review cycle and the keeping period above (third open register, P-04; draft,
 
 1. *Decided 10 December 2026 (open register bss2-040):* what a training gap is (Exceptions); `bss.undecided.training-gap-not-defined` is retired from the contract. *Decided 10 December 2026 (third open register, P-04):* feedback is reviewed every quarter and at each scheduled review (Exceptions).
 2. Whether screeners' feedback and teams' feedback are kept apart is not stated.
-3. *Decided 10 December 2026 (third open register, P-04):* each piece of feedback is kept 2 years, then deleted; grouped summaries are kept as long as the materials version they changed. Still open: whether Records management & retention's schedule lists this period, and which operation deletes the feedback (none is designed).
+3. *Decided 10 December 2026 (third open register, P-04):* each piece of feedback is kept 2 years, then deleted; grouped summaries are kept as long as the materials version they changed. `dispose-expired-feedback` deletes it (fourth open register, bss4-036). *Decided 11 December 2026 (fifth open register, bss5-053):* a legal hold pauses the deletion; held pieces are skipped. Still open: whether Records management & retention's schedule lists this period (bss5-030, for `bss-data-management-security`).
 4. Whether the Management Team's own use of the materials gives feedback here: no context-map row carries it.

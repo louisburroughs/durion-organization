@@ -39,6 +39,11 @@ operations:
         personal_data: false
         required: always
         note: "Open: what an envelope contains (contract open question 1)."
+      - fact: "The venture envelope set at authorization (amount, time box, milestones)"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "For a Product Team venture only (fifth open register, mgmt5-004 (b)): the other three teams work from their operating budgets and have no envelope. Arrives on the existing row Product portfolio management to Accounting & financial reporting, widened (mgmt5-001 (a)), as the event mgmt:event/new-venture-authorization/venture-envelope-set. Product portfolio management sets and owns the funding record; this capability keeps the copy it receives and tracks spending against it; the first operating budget cites it by venture (pt5-040). The consumes entry waits for the row's cross-domain contract, which is not written."
       - fact: "The accounts of the product and team in the books"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -62,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a funding envelope contains is not defined, and no rule covers recording a changed, released or transferred envelope (contract open questions 1 and 4)."
+    open_note: "What a funding envelope contains is not defined, and no rule covers recording a changed, released or transferred envelope (contract open questions 1 and 4). A venture envelope reaches the books from Product portfolio management on the widened row (fifth open register, mgmt5-001 and pt5-040); only Product portfolio management sets or changes it (C-08)."
 
   - id: "mgmt:operation/funding-envelope-accounting/record-spend-against-envelopes"
     purpose: "Set a closed period's spending and results of each product and team against its funding envelope, calculated from the books."
@@ -150,5 +155,6 @@ operations:
 open_questions:
   - "What a funding envelope contains is not defined, so what is recorded and compared cannot be designed beyond 'the envelope as set'."
   - "No event is defined: everything this capability gives stays inside Finance & Investor Relations, and no cross-domain contract carries its tracking to Product portfolio management, a team or Business Support."
+  - "The venture envelope arrives as mgmt:event/new-venture-authorization/venture-envelope-set on the widened row Product portfolio management to Accounting & financial reporting (fifth open register, mgmt5-001). The consumes entry on record-funding-envelope is added once that row's cross-domain contract exists; Product portfolio management, the sender, writes it."
   - "No operation changes, releases or transfers an envelope in the books; mgmt.undecided.funding-envelope-change-between-rounds is listed where it can surface."
   - "Whether record-spend-against-envelopes may run unattended after each close is not decided; the mode is deterministic and the design keeps a person in the session."

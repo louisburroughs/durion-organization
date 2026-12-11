@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-28)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-048, mgmt4-055, pt4-061)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-040, tech5-033)
 ---
 
 # Recommendation and adoption register
@@ -39,7 +40,7 @@ The graph relates the capability to:
 - **Component sourcing (build or buy)**, same domain ("source of the sourcing recommendations to register"); context-map row "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components".
 - **Packaging & dissemination**, in Experimentation & Innovation ("source of the packaged innovations recommended there and their adoptions, for the one register"); context-map row "Packaging & dissemination | Reusable frameworks & components | reusable components". The row carries components; no row carries adoption reports (Open questions 5).
 - the Product Team's **Product engineering** ("recording of the components its own product ships; confirmation of what it adopted"). It was decided that adoption counts from each product's shipped-component record (steward survey, Architecture & Standards 9), so the register reads those records; no separate report is asked of a team. The records come in on the row Product engineering to Reusable frameworks & components, widened to "Shipped-component records, read for adoption; component adoptions recorded in the recommendation and adoption register by the adopting team's Product engineer (R-28)" (fourth open register, pt4-061, 11 December 2026). It also carries an adoption from a team's own purchase of a recommended component (open register 2, pt2-018). There is one row, not two.
-- the Management Team's **Workplace technology & support**, for a corporate adoption: the row Workplace technology & support to Reusable frameworks & components, "Corporate adoption of a recommended item, recorded in the register (R-28)", one way (fourth open register, mgmt4-055, 11 December 2026).
+- the Management Team's **Workplace technology & support**, for a corporate adoption: the row Workplace technology & support to Reusable frameworks & components, "Corporate adoption of a recommended item, recorded in the register (R-28)", one way (fourth open register, mgmt4-055, 11 December 2026), sent by `mgmt:capability/workplace-technology-planning` (fifth open register, mgmt5-040).
 - the **Shared semantic model registry**, in Knowledge Engineering ("shared semantic models kept as a separate record, governed by the team that built each model").
 - Business Support's **Records management & retention** ("setting of the retention and legal-hold rules the register follows"). No context-map row carries those rules to the Technical Team (Open questions 5).
 
@@ -108,7 +109,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/recommendation-and-adoption-register.md`](../contracts/recommendation-and-adoption-register.md) (draft). No cross-domain contract is written. Two rows now carry adoptions in: the widened Product engineering row (pt4-061) and the corporate-adoption row from Workplace technology & support (mgmt4-055). No contract is written for either yet, and no row carries the register out to another team or the retention rules to it.
+[`../contracts/recommendation-and-adoption-register.md`](../contracts/recommendation-and-adoption-register.md) (draft). No cross-domain contract is written. Two rows now carry adoptions in: the widened Product engineering row (pt4-061) and the corporate-adoption row from Workplace technology & support (mgmt4-055). No contract is written for either yet. Decided (fifth open register, tech5-033 A, 11 December 2026): both rows get a cross-domain contract, written by the sending side: the corporate-adoption contract by `mgmt-shared-operations` from `mgmt:capability/workplace-technology-planning` (`approve-system-requirements`; mgmt5-040, mgmt5-080), then the Product engineering contract by `pt-product-development` (pt5-027). Neither is written yet. No row carries the register out to another team or the retention rules to it.
 
 ## Personal data
 

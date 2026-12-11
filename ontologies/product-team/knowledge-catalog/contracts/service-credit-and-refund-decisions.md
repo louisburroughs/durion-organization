@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, pt3-046 code 43, P-20, P-31, P-64, R-31)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-17)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-18)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-056, pt4-057)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-023, mgmt4-011)
   - pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund
@@ -85,7 +86,7 @@ Above the limit, the decided credit or refund goes to Revenue collection & billi
 10. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management (Management Team) after that ("At a wind-down, refunds of unused prepayments are not decided here"; steward survey, Finance & Investor Relations 7).
 11. A service credit after a breach, including a credit in a settlement, is decided here within the team pricing limit and above the limit by the Management Team (guarantee 8); no separate capability decides it ("A service credit after a breach is decided here within the team pricing limit"; open register, pt-056). Telling customers of the breach is not done here: it is `pt:capability/customer-breach-notice-delivery`.
 12. A credit or refund is measured against the team pricing limit as its amount plus every other discretionary credit or refund to the same customer in the last 12 months; credits promised in the signed contract do not count (open register 3, P-64, draft; no scenario yet).
-13. "One month's fees" is read as the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; for a yearly plan, one twelfth of the yearly fee for the current plan year; only the fee for the product the credit or refund concerns; one-off fees (setup, migration, training) left out. The dollar cap applies on top ("One month's fees is the current monthly fee for the product concerned"; open register 4, P-17, draft).
+13. "One month's fees" is read as the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; for a yearly plan, one twelfth of the yearly fee for the current plan year; only the fee for the product the credit or refund concerns; one-off fees (setup, migration, training) left out. The dollar cap applies on top ("One month's fees is the current monthly fee for the product concerned"; open register 4, P-17, draft). A credit or refund that concerns several products is split by product, as the team states in its request, and each part is tested against that product's current monthly fee; the dollar cap applies to the whole credit ("A credit that concerns several products is split by product"; open register 5, P-18, draft).
 
 ## Error behaviour
 

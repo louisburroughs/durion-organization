@@ -131,7 +131,7 @@ operations:
       - fact: "The Management Team's answer on a research partnership (agreed by consensus, or refused with the reason)"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
-        note: "Back on the same two-way row (Q-084; mgmt4-052). Proposed event mgmt:event/strategic-partnership-planning/research-partnership-decided, listed under events once the cross-domain contract (tech4-019) exists. Recorded by the Chief technology officer (R-11)."
+        note: "Back on the same two-way row (Q-084; mgmt4-052). Event mgmt:event/strategic-partnership-planning/research-partnership-decided, on tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement (tech4-019; listed under events, mgmt5-073, fifth open register). Recorded by the Chief technology officer (R-11)."
     preconditions: [2]
     guarantees: [2, 6, 7, 9]
     errors:
@@ -205,6 +205,23 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
+
+events:
+  # mgmt4-052 (fourth open register) named the two events; listed once the Technical contract (tech4-019) existed (mgmt5-073, fifth open register).
+  - id: "tech:event/research-partnership-coordination/partnership-agreement-requested"
+    direction: consumes
+    fact: "Request for the Management Team's agreement to a research partnership"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement"
+    counterpart: "tech:subdomain/technology-research-experiments"
+    operation: "mgmt:operation/strategic-partnership-planning/record-potential-partner"
+  - id: "mgmt:event/strategic-partnership-planning/research-partnership-decided"
+    direction: emits
+    fact: "The Management Team's answer on a research partnership (agreed by consensus, or refused with the reason)"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement"
+    counterpart: "tech:subdomain/technology-research-experiments"
+    operation: "mgmt:operation/strategic-partnership-planning/record-partnership-decision"
 
 open_questions:
   - "No event is defined: no cross-domain contract carries the partner to Compliance, Enterprise risk or Contract support, and the external-party row for strategic partners has none."

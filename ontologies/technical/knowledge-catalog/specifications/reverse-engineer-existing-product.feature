@@ -14,7 +14,9 @@
 # decisions: Product Ontology 17; Q-126, second confirmation cycle, 10 December 2026 (Product Ontology 17's terms
 #            cover decision records and business-rule documents too); P-69 A, third open register, 10 December 2026
 #            (policy content, draft; evidence still needed); C-05, fourth open register, 11 December 2026
-#            (personal data masked before use; a rule of Business Support's privacy policy; method not named)
+#            (personal data masked before use; a rule of Business Support's privacy policy; method not named);
+#            fifth open register, 11 December 2026 (bss5-041, pt5-059, X16: the Product Team masks in its hand-over
+#            and states it; pt5-060 A: each draft states that it was drawn from masked artifacts)
 # "Ontology draft" and "method revision" are proposed names.
 # Not covered, because undecided: where a recovered rule's decision is drafted. See Open questions in
 # capabilities/reverse-engineer-existing-product.md.
@@ -90,3 +92,9 @@ Feature: Reverse engineer existing product
     When the tooling is asked to draft from them
     Then nothing is drafted from them
     And the team is told to mask the personal data under Business Support's privacy policy first
+
+  Scenario: Each draft states that it was drawn from masked artifacts
+    Given a Product Team has handed over artifacts with a masking statement that says the personal data was masked
+    When the tooling produces a labelled draft proposal from them
+    Then the draft states "Drawn from artifacts recorded as masked (masking record <id>); no value copied; items that still looked like personal data are listed as found, not copied."
+    And the masking record id is the one in the masking statement

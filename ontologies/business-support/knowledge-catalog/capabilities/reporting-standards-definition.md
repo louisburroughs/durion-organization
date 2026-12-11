@@ -69,6 +69,7 @@ Settled by decision (Business Support, `decisions-steward-survey.md`, Marketing 
 Settled by the third open register (10 December 2026; policy content and role answers, draft):
 
 - **Review and retirement**: the library's review may mark a standard to retire (Marketing & Analytics Enablement 4); a retired standard stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (P-02, bss3-050); each standard is reviewed once a year from its publication, earlier if usage reports show no use for six months (P-03, bss3-051); the Analytics methods steward proposes and approves the mark (R-04, bss3-072).
+- **The archive** (fifth open register, bss5-037, Proposal; draft): when the notice period ends and the Analytics methods steward confirms the move (bss5-038), the retired standard is moved to the archive; a move asked for earlier is refused (bss5-039). An archived standard can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the standard that replaced it. Records management & retention's retention schedule covers the archive and this subdomain keeps it (bss5-036, A); the archive keeps a standard for one retention period for retired reference material, counted from the date it is withdrawn (The Board, P-15, A). The figure is not yet set.
 
 Resting on the graph's mode (candidate):
 

@@ -34,7 +34,7 @@ Promises Enterprise risk that what reaches it as the Management Team's own risk 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The residual key-person dependency and continuity input | Which of the team's responsibilities still rest on a single member after cover has been planned, by responsibility and as aggregates (Risk & Compliance 5 and 7) | Responsibilities & TMLUs ([Key-person dependency management](key-person-dependency-management.md)), same domain; Management Team responsibilities steward | Open: may point to one member in a small team; never reported as a named member | when there is one |
+| The residual key-person dependency and continuity input | Which of the team's responsibilities still rest on a single member after cover has been planned, by responsibility and as aggregates; and role facts at role level only (role X has one holder; no cover for role Y; dependency on the CEO or the CTO), never why a holder is absent or may leave (mgmt4-048; fifth open register mgmt5-036) (Risk & Compliance 5 and 7) | Responsibilities & TMLUs ([Key-person dependency management](key-person-dependency-management.md); the role facts also from [Responsibility coverage review](responsibility-coverage-review.md)), same domain; Management Team responsibilities steward | Open: may point to one member in a small team; never reported as a named member | when there is one |
 | Top risks | The team's top risks for the quarter (P-32 item 1). A risk to the team's own operating budget is reported here, when there is one; it is not a separate input (fourth open register, mgmt4-042) | Project management (same subdomain), gathered by the Management Team work coordinator from the team's members; a budget risk from Team budget & profit-share allocation, same domain (Management Team budget steward) | no | when there is one |
 | Delivery risk | What the team's plan and progress show as a risk to its work (P-32 item 3; formerly "Risks to the team's own work", mgmt4-042) | Project management (same subdomain); Management Team work coordinator | no | when there is one |
 | AI agent risk | Risk from the AI agents the team's own work uses (P-32 item 2) | Project management (same subdomain); Management Team work coordinator | no | when there is one |
@@ -42,6 +42,7 @@ Promises Enterprise risk that what reaches it as the Management Team's own risk 
 | Changes since the last report, and treatments | What has changed since the team's previous report, and the treatments the team has agreed (P-32 items 6 and 7) | Project management (same subdomain), from the team's previous report | no | when there is one |
 | A reporting cycle | That a reporting cycle for enterprise risk has opened. An input fact, not a request to approve | Enterprise risk (Risk & Compliance); the row "Project management to Enterprise risk" is two-way only for risk insight | no | always |
 | The team's agreement | That the Management Team has agreed the report by consensus (`mgmt:capability/consensus-decision-making`) | Consensus decisions & escalation, same domain | no | always |
+| Insight from Enterprise risk that concerns the team's reported risks | Risk insight shared back on the team's reported risks, as `mgmt:event/risk-insight-sharing/risk-insight-issued`; insight, not an instruction (fourth open register mgmt4-041; fifth open register mgmt5-035) | Enterprise risk (Risk & Compliance), on the back direction of the row "Project management to Enterprise risk" | no | when Enterprise risk shares it |
 
 ## Outputs
 
@@ -50,6 +51,7 @@ Promises Enterprise risk that what reaches it as the Management Team's own risk 
 | A drafted team risk report, awaiting the team's agreement | The risks found for the cycle, from the inputs; it reports nothing | The Management Team (the candidate caller puts it to the team) | no |
 | The team risk report | The one agreed report for the cycle, in the team's own terms, saying it comes from the Management Team, or saying "no risk"; with the residual key-person dependency and continuity input | Enterprise risk, taken up by `mgmt:capability/enterprise-risk-register` (`record-risk-report`), on the row "Project management to Enterprise risk" (Q-083) | no |
 | That nothing was sent | That no agreed report exists for the cycle asked about | Whoever asked | no |
+| The risk insight, as received | The insight Enterprise risk shared, kept for the team's next report and its own treatment of risks; it changes no budget, plan or TMLU (guarantee 7) | Project management (same subdomain) | no |
 
 ## Preconditions
 
@@ -78,7 +80,7 @@ Codes marked (exists) are in the Management Team's [`errors.md`](errors.md); the
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The report is to be sent, or read as reported, and the team has not agreed it | `mgmt.not-ready.team-risk-report-not-agreed` | Nothing is sent (guarantee 1) | Puts the draft to the team; if consensus fails, the Management Team's own route (Business Support's coaching, then the CEO or the CTO, then The Board) |
+| The report is to be sent, or read as reported, and the team has not agreed it | `mgmt.not-ready.team-risk-report-not-agreed` | Nothing is sent (guarantee 1) | Puts the draft to the team; if consensus fails, the Management Team's own route (Business Support's coaching, then the CEO or the CTO, then the board of directors) |
 | The report is to be agreed and none has been assembled | `mgmt.not-ready.team-risk-report-not-assembled` | Nothing is agreed or sent | Assembles the report from the inputs |
 | A report is asked about and none exists for that cycle | `mgmt.not-found.team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which cycle is meant |
 | A draft or report names a member or holds a fact about one person, or a group is too small to hide one | `mgmt.not-permitted.fact-identifies-a-person` (exists; "Raised by" to be widened) | Nothing identifying a person is sent (guarantee 5) | Puts the risk as a responsibility without cover; merges or withholds the group, giving the reason |
@@ -121,5 +123,5 @@ Edges proposed in the apply notes for the knowledge steward (`apply-2/mgmt-team-
 2. *Settled (fourth open register P-22, The Board, 11 December 2026):* what a team risk is (guarantee 11). Still open: the enterprise risk taxonomy is not defined (the register's code).
 3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* the Management Team work coordinator owns team risk reporting; the responsibilities steward and the consensus facilitator contribute. The graph does not yet carry it (no `owned_by` edge).
 4. *Settled (fourth open register mgmt4-042 (a)):* the inputs follow P-32's list. "Risks to the team's own work" is the delivery risk; a budget risk is reported under top risks, when there is one; the items the inputs lacked are added, each "when there is one".
-5. What comes back from Enterprise risk is the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`, with no personal data, on the existing two-way row (fourth open register mgmt4-041). No cross-domain contract carries the Management row, so no `consumes` entry and no consuming operation are written yet; the consuming operation is named when that contract is written.
+5. What comes back from Enterprise risk is the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`, with no personal data, on the existing two-way row (fourth open register mgmt4-041). *Settled (fifth open register mgmt5-035):* the consuming operation is `mgmt:operation/team-risk-reporting/record-risk-insight`, the same name in every team. Still open: no contract carries the Management row (mgmt5-081, `mgmt-risk-compliance`), so no `consumes` entry is written yet.
 6. Guarantees 6, 8, 11 and 12 have no scenario.

@@ -111,3 +111,17 @@ Feature: Bonus structure design
     When the bonus allocations for the period are to be sent
     Then nothing is sent to Payroll & benefits
     And when allocations are sent they carry the ids of the recorded consensus decisions they rest on
+
+  # Decision: P-08 option A (fourth open register, The Board, 11 December 2026)
+  Scenario: A member for part of the period gets a share counted in calendar days
+    Given a person was employed and a member of the team for only part of the period
+    When the bonus allocations for the period are worked out
+    Then the person's allocation is the allocated bonus times the days they were both employed and a member, divided by the days in the period
+    And the unpaid rest stays in the team's share
+
+  # Decision: P-28 option A (fifth open register, The Board, 11 December 2026)
+  Scenario: A held bonus portion is not allocated to members here
+    Given a bonus portion was held because nothing was allocated, or as a leaver's unpaid rest
+    When the bonus allocations for the next period are worked out
+    Then the held portion is not allocated in Bonus structure design
+    And it is carried into the team's next split of its profit share

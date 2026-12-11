@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-24)
 ---
 
 # TMLU record keeping
@@ -62,7 +63,7 @@ The member whose TMLU is kept is a Technical Team member; no role in the graph s
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
 
-The rules that would drive it (who in the team may see what, the retention period, the TMLU procedures) are not recorded yet (Open questions 2 to 4).
+The rules that would drive it (who in the team may see what, the TMLU procedures) are not recorded yet (Open questions 3 and 4); the retention period is a draft (P-24, Rules).
 
 ## Starts when
 
@@ -87,6 +88,7 @@ Settled by a source:
 - **Nothing is recorded as a member's TMLU before it is agreed.** Nothing stands as the member's TMLU on the negotiation alone ([TMLU negotiation contract](../contracts/tmlu-negotiation.md), guarantee 2). The agreement is that of those affected (the member and affected colleagues); whole-team consensus is kept for a dispute (Technical decisions from the steward survey, Team Management 1). "Affected" is the member and the colleagues the TMLU affects; the team sets who they are in its own practice. Without that agreement nothing is recorded; the matter then goes to facilitation (Business Support's Coaching & Advice), then escalation (conflict 20).
 - **First TMLUs before the procedures are in force.** The team may agree and record first TMLUs now; a TMLU agreed now stands and is reviewed against the procedures at its next review (Team Management 9).
 - **Retention and legal holds reach these records, and the team carries them out.** "Everything Durion holds: ... and the records each team keeps itself. Records management & retention sets the rules and whoever holds the record carries them out" (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). A legal hold on the team's TMLU records needs no approval from the TMLU steward (Business Support decisions from the steward survey, Coaching & Advice 12).
+- **How long a record is kept** (draft). A TMLU record is kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the TMLU steward, unless a legal hold applies; the marked copy of an original follows it (P-44) (The Board, P-24, option A, fifth open register, 11 December 2026: the same rule as Business Support's P-20 A). Marked "needs evidence": the 3 years names no jurisdiction, and no state or provincial employment-record law has been checked.
 - **Originals for termination cases are Governance's.** "Governance, which also holds the original TMLUs for termination cases" (Management domain map, Decisions from review, "Who owns the TMLU procedures?"). Custody of an original passes to Governance only when a termination case opens, and the team keeps a copy (Team Management 10). Until then each team keeps its own originals; the original is sent from the member's team and the person covering the governance role stores it (open register 2, confirmation 2).
 - **No AI agent reads TMLU content for gap and dependency analysis.** Only the member, the affected colleagues and whoever holds the record read a TMLU (Talent Development other 12), so the operating model's "restricted AI access for gap/dependency analysis" gets no content (open register 2, confirmation 16, on that reading).
 - **The TMLU procedures reach the team directly.** Governance records them in the Management catalog and tells the team's Responsibilities & TMLUs (and Business Support) directly; it has no part in a first TMLU (Team Management 10).
@@ -130,7 +132,7 @@ A member's TMLU and every earlier version of it are personal to the member and c
 ## Open questions
 
 1. **No context-map row links Responsibilities & TMLUs (Technical Team) with Records management & retention** (the retention schedule and legal-hold notices in, any confirmation back) **or with Governance** for the TMLU procedures coming in. The row for an original out for a termination case now exists in the Technical context map ("The original TMLU when a termination case opens (the team keeps a copy)"). The graph relates the capability to both; the Business Support context map's rows for the Technical Team do not include Records management & retention, and the Management context map carries originals only between Governance and Employment & separation.
-2. **How long a TMLU record is kept**, from when the period runs (the member leaving the team, leaving Durion, or the TMLU being superseded), and whether earlier versions follow the same period. The retention schedule has no catalog entry.
+2. **How long a TMLU record is kept.** *Settled in part (P-24, fifth open register):* 3 years after the member leaves or a new TMLU replaces it (Rules). Still open: whether each revision restarts the period for the earlier version. The retention schedule has no catalog entry.
 3. *Closed (Talent Development other 12; open register 2, confirmation 16):* only the member, the affected colleagues and whoever holds the record read a TMLU; an AI agent gets no content for gap and dependency analysis. The Board confirmed this reading (second confirmation cycle, 10 December 2026, C-04).
 4. **What the TMLU procedures require of a record** (what it holds, how agreement is shown, whether versions are kept). They sit in Governance and are not in a catalog.
 5. **Closing on a transfer.** Settled (Talent Development 4): the record stays closed in the Technical Team, the receiving team negotiates a new TMLU without it (`tech:journey/transfer-to-product-team`, stage 6), and closing comes before the outcome report. What closing does on a resignation is not stated.

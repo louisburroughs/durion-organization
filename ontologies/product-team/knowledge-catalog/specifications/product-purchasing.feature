@@ -108,3 +108,10 @@ Feature: Product purchasing
     When no licence advice has been asked for
     Then the order is not held back for it
     And the licence obligation still binds the team
+
+  # Decision: pt4-052 (fourth open register); Finance 11
+  Scenario: Budget and limit guidance is asked for only if the team chooses
+    Given the team plans to buy for the product
+    When the team asks Business Support for budget and limit guidance
+    Then the request carries the budget line and amount only if the team chooses to share them
+    And no order, check of the limit or approval waits for the request or the guidance

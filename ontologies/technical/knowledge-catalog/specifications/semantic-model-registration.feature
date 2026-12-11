@@ -56,3 +56,9 @@ Feature: Semantic model registration
     When another team looks for the model in the registry
     Then the registry entry is still found
     And it carries a warning that the model is faulty or withdrawn
+
+  Scenario: A prefix entry is listed and nothing about it is approved
+    Given a Product Team has checked its proposed prefix against the registry and recorded it in its ontology setup
+    When the team records the new prefix entry in the registry
+    Then the prefix is listed with the team that recorded it, so later prefix checks find it
+    And the registry approves, declines or checks nothing about the prefix

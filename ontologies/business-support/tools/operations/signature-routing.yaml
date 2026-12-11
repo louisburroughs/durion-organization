@@ -35,7 +35,7 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: conditional
-        note: "For a customer contract only: that the team's own approval is on record (bss4-050 item 2, C-01 A; its content is the Product Team's, P-41)."
+        note: "For a customer contract only: that the team's own approval is on record (bss4-050 item 2, C-01 A; its content is the Product Team's, P-41). Carried under pt:catalog/contract/sales-customer-contracts-to-contract-support-customer-contract-approval (W pt5-025); whether an event carries it or it is read from the team's record is open (that contract, open question 2)."
       - fact: "The delegated signature limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -51,12 +51,11 @@ operations:
         to: "bss:role/delegated-contract-signatory"
         personal_data: false
     preconditions: [1, 2, 4, 5]
-    guarantees: [3, 5, 7, 8, 9, 15, 16, 17]
+    guarantees: [3, 5, 7, 8, 9, 15, 16, 17, 18]
     errors:
       - "bss.undecided.delegated-limit-values"
       - "bss.not-ready.contract-not-ready-for-signature-routing"
       - "bss.not-ready.required-signature-result-not-on-record"
-      - "bss.undecided.signature-limit-for-contract-change-or-ending"
     permission: "bss:permission/signature-routing/check-contract-against-signature-limit"
     callers:
       roles:
@@ -67,7 +66,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The limit's measure is defined per contract type (fourth open register, bss4-050, C-01, C-02) but it has no dollar value, so a purchase contract has nothing to be checked against yet (contract open question 4). Notices, and terminations and assignments other than a sale's, are still open (contract open question 5)."
+    open_note: "The limit's measure is defined per contract type (fourth open register, bss4-050, C-01, C-02) but it has no dollar value, so a purchase contract has nothing to be checked against yet (contract open question 4). Notices, and terminations and assignments other than a sale's, follow guarantee 18 (fifth open register, bss5-045)."
 
   - id: "bss:operation/signature-routing/record-routing-result"
     purpose: "Record the result of the check for a final contract and tell the team that asked."
@@ -243,6 +242,6 @@ events:
 open_questions:
   - "No operation here signs a contract within the limit, and none should: signing is the separate human-only capability bss:capability/delegated-contract-signing (open register, bss-013, 9 December 2026), which requires the routing result recorded here."
   - "The delegated signature limit has no dollar value, so the check has nothing to run a purchase contract against; its measure per contract type is set (fourth open register, bss4-050, C-01, C-02)."
-  - "A renegotiation or amendment that changes price, term, scope or terms passes the check again; a renewal on unchanged terms does not (fourth open register, pt4-054, guarantee 17). Whether notices, and terminations and assignments other than a sale's, are tested against the same limits is still open."
+  - "A renegotiation or amendment that changes price, term, scope or terms passes the check again; a renewal on unchanged terms does not (fourth open register, pt4-054; The Board, P-32 A; guarantee 17). Notices, and terminations and assignments other than a sale's, follow guarantee 18 (fifth open register, bss5-045)."
   - "The signature decision coming back from Governance is an input fact here; no context-map row or cross-domain contract carries it."
   - "Facts are marked personal data because a final contract may name a person; to be reviewed by Data Management & Security."

@@ -88,6 +88,7 @@ An **agreed message** from the team to the Management Team. It is not an approva
 
 1. *Settled as draft (The Board, P-74, 10 December 2026; P-29, fourth open register):* a decline record is kept 2 years from the decline, or until 1 year after employment ends if later; a legal hold overrides disposal, keeping the record unchanged until the hold is lifted, then disposed of at the later of the hold's end and that date. Evidence still needed.
 2. *Settled as draft (The Board, P-73, 10 December 2026):* no waiting period; a further ask states what changed (row above; tech4-068).
-3. Where the record is kept: the tool design proposes a team register Durion builds (open register tech-070 confirms build); not decided.
+3. *Closed (tech5-041, fifth open register, 11 December 2026):* the decline record is kept in Placed person admission (Team Management); Talent Development keeps no copy. The realization is build (open register tech-070).
 4. Whether this contract and the Management capability contract should be one document; the Management side may carry the crossing instead, with a cross-reference here.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
+6. The event for the decline: *Proposal (`tech-team-management`, tech5-018), needs agreement from `mgmt-human-resources`:* `tech:event/placed-person-admission/placement-declined`, emitted by `tech:operation/placed-person-admission/record-decline` and consumed by `mgmt:operation/technical-team-placement/record-placement-decline`.

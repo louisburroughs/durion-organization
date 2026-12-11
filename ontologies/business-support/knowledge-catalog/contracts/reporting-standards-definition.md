@@ -28,6 +28,7 @@ Promises Product economics & profit participation and the teams that the reporti
 | --- | --- | --- | --- |
 | Published reporting standard | A reporting standard with its common metric definitions, settled by the candidate role `bss:role/analytics-methods-steward` | Product economics & profit participation (context-map row "reporting standards"); Business analytics (Product Team; graph `relates_to`, no context-map row names it: open question 6) | no |
 | Draft reporting standard | A new, changed or clarified standard not yet settled | Analytics methods steward | no |
+| Archived reporting standard | A retired standard after its notice period, kept in the archive and readable for reference only, marked "archived: for reference, not for new work" (fifth open register, bss5-037; Proposal) | Business analytics methods & training (the archive); read by Product economics & profit participation and Business analytics (Product Team) | no |
 | Standard for company-wide reporting, for approval | A settled standard needed for company-wide reporting, put forward for approval as a Management-approved standard | Standards (Management Team; `mgmt:capability/standards-publication-and-versioning`, `bss:journey/reporting-standard-lifecycle`, stage 4; Marketing & Analytics Enablement 10). No context-map row carries it yet | no |
 
 ## Preconditions
@@ -45,6 +46,8 @@ Promises Product economics & profit participation and the teams that the reporti
 5. Business Support produces no team's report or figures (scenario "The team produces its own report, Business Support does not").
 6. A published reporting standard is a shared definition a team adopts by choice; Business Support does not require a team to conform (scenario "A shared reporting standard is adopted by choice"; Marketing & Analytics Enablement 10).
 7. A standard needed for company-wide reporting binds every team once Standards has approved it, and binds none before (scenario "A standard needed for company-wide reporting binds once Standards approves it"; Marketing & Analytics Enablement 10).
+8. A retired standard stays readable, marked retired, for 90 days after the retirement is approved; once that notice period has ended and the Analytics methods steward confirms the move, it is no longer among the published standards and is kept in the archive (P-02, bss3-050; bss5-037, bss5-038; scenario "A retired reporting standard goes to the archive after its notice period"). The archive keeps it for one retention period for retired reference material, counted from the date it is withdrawn, as Records management & retention's retention schedule sets; the figure is not yet set (bss5-036 A; The Board, P-15, A).
+9. An archived standard can be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the standard that replaced it; it is never presented as a published standard for new reporting (scenario "An archived reporting standard can be read for reference"; bss5-037).
 
 ## Error behaviour
 
@@ -58,6 +61,8 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | Business Support is asked to judge or correct a team's numbers | `bss.declined.team-figures-not-judged-or-corrected` | The numbers stay the team's (guarantee 4) | Corrects its own figures; asks for the standard to be clarified if it is unclear |
 | A standard needed for company-wide reporting is relied on as binding before Standards has approved it | `bss.not-ready.reporting-standard-awaiting-standards-approval` | The standard stays a shared definition; no team is bound by it | Waits for the Standards approval, or uses it by choice meanwhile |
 | A standard is to go to Standards and no one has said whether it is needed for company-wide reporting | `bss.undecided.reporting-standard-company-wide-scope` | The standard is published as a shared definition only | Stops and raises the open question (open question 1) |
+| A retired standard is to be moved to the archive before its 90-day notice period has ended (fifth open register, bss5-039) | `bss.not-ready.notice-period-not-ended` | The standard is not moved; it stays readable, marked retired, until the period ends | Waits for the notice period to end, then confirms the move |
+| An archived standard is asked for and the archive does not hold it (fifth open register, bss5-037) | `bss.not-found.no-reporting-standard-published` | Nothing is presented, archived or current | Raises the standard need if one is still wanted |
 | An inconsistency may come from a team's data rather than from the standard | `bss.undecided.reporting-inconsistency-cause` | The standard is not changed on a guess; no team's data is judged | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -97,3 +102,4 @@ Within `bss:journey/reporting-standard-lifecycle`, the graph's edge `bss:capabil
 5. Publication through this capability or through the Analytics method library (entry, open question 5).
 6. No context-map row carries the standards to the Management Team or names them on the row to Product Teams (entry, open question 6).
 7. The standard need from Service request intake has no context-map row (entry, open question 7).
+8. How the retirement of a standard Standards has approved for company-wide reporting works (entry, "Not settled"; Marketing & Analytics Enablement 10). Guarantees 8 and 9 apply to shared definitions; this question is not changed by bss5-037.

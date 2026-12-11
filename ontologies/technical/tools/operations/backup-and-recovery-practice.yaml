@@ -51,7 +51,7 @@ operations:
         from: "tech:subdomain/technical-standards"
         personal_data: false
         required: conditional
-        note: "When the practice is offered as meeting approved requirements. From tech:capability/standards-check-definition, on the Technical-internal row 'drafted backup and recovery requirements, for submission; the check definitions of the approved requirements back' (fourth open register, tech4-058, option B). Whether the tooling runs the checks stays open (contract open question 5)."
+        note: "When the practice is offered as meeting approved requirements. From tech:capability/standards-check-definition, on the Technical-internal row 'drafted backup and recovery requirements, for submission; the check definitions of the approved requirements back' (fourth open register, tech4-058, option B). Whether the tooling runs the checks stays open (contract open question 5). The back direction is under tech:catalog/contract/technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions (fifth open register, tech5-031)."
     outputs:
       - fact: "The drafted practice, awaiting acceptance"
         to: "tech:role/reliability-practice-engineer"

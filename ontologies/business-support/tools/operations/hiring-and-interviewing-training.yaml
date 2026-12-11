@@ -168,6 +168,7 @@ operations:
         - "pt:role/membership-coordinator"
         - "bss:role/bss-membership-coordinator"
         - "mgmt:role/management-membership-steward"
+        - "tech:role/membership-coordinator"
         - "bss:role/candidate-screener"
         - "bss:role/people-practice-trainer"
       ai_agent: unattended
@@ -205,7 +206,7 @@ operations:
         from: "tech:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "The Technical Team's own event, not yet named (tech4-023; C11 parked)."
+        note: "The Technical Team's own event `tech:event/member-selection/hiring-practice-training-requested`, from its own selection capability (fifth open register, tech5-044 A and bss5-026; a Proposal id until tech-team-management emits it). Sent by tech:role/membership-coordinator after the team's consensus to ask (The Board, R-04, 11 December 2026)."
       - fact: "Outside programmes and materials"
         from: "external party: training provider"
         personal_data: false
@@ -319,6 +320,14 @@ events:
     cross_domain_contract: "bss:catalog/contract/people-practice-training-materials-to-mgmt-membership-hiring-training"
     counterpart: "mgmt:subdomain/membership-hiring"
     operation: "bss:operation/hiring-and-interviewing-training/record-training-delivered"
+  # Fifth open register, tech5-044 A and bss5-026: the Technical Team's own request event.
+  - id: "tech:event/member-selection/hiring-practice-training-requested"
+    direction: consumes
+    fact: "Request for training"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/people-practice-training-materials-to-tech-membership-hiring-training"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "bss:operation/hiring-and-interviewing-training/record-training-delivered"
   - id: "bss:event/hiring-and-interviewing-training/training-delivered"
     direction: emits
     fact: "Training delivered"
@@ -363,7 +372,7 @@ events:
     operation: "bss:operation/hiring-and-interviewing-training/approve-materials-release"
 
 open_questions:
-  - "The team's request for training arrives as the team's own event, `pt:event/member-selection-and-hiring/training-requested`, emitted by `pt:operation/member-selection-and-hiring/request-training` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-training` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/training-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/training-requested`, mgmt4-043); each warns 'consumed, not emitted' until its team writes the `emits`. The Technical Team's event is not named yet (tech4-023), so it has no `consumes` entry."
+  - "The team's request for training arrives as the team's own event, `pt:event/member-selection-and-hiring/training-requested`, emitted by `pt:operation/member-selection-and-hiring/request-training` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-training` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/training-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/training-requested`, mgmt4-043); each warns 'consumed, not emitted' until its team writes the `emits`. The Technical Team's event is `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A, bss5-026), with its `consumes` entry; it warns the same way until tech-team-management emits it."
   - "The notice of what changed and the 'under revision' mark are listed to the Product Team and to Candidate screening support only; whether the other three teams get the same notice is not stated on their rows (bss3-028 names the training and materials only)."
   - "No error code exists for an outside training provider that cannot deliver a programme (contract error behaviour: Open)."
   - "The published frameworks arrive from Talent acquisition under `mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`; the event is consumed in Role & pay framework alignment (`check-materials-alignment`, Q-051 (3)). This capability reads the published frameworks as a standing input and consumes no event."

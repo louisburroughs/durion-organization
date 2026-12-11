@@ -152,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No waiting period applies before asking again: a further ask must state what changed, and a new readiness finding or assessment counts as a change (third open register, P-73); no count of declines is kept (L2). Decline records are kept 2 years from the decline, or until 1 year after employment ends if later (P-74)."
+    open_note: "No waiting period applies before asking again: a further ask must state what changed, and a new readiness finding or assessment counts as a change (third open register, P-73); no count of declines is kept (L2). Decline records are kept 2 years from the decline, or until 1 year after employment ends if later (P-74). The Technical Team keeps the decline record (tech5-041); this fact of a decline is how Human Resources knows the Technical Team declined the person, so that Employment & separation sends the end of that person's employment (date and person reference only, no reason) to the Technical Team's Membership & hiring, and only for a person it declined (fifth open register, tech5-042 part 2). No operation or event id carries that fact yet."
 
   - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
     purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."

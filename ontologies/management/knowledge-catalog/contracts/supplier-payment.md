@@ -50,7 +50,7 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 | The payment | The payment made to the supplier (context map: "Invoices, payments") | Suppliers (external party); Banks & lenders (external party), which carry it out | as above |
 | The payment, for recording | That the supplier was paid, and for which purchase (context map, Payables to Accounting & financial reporting: "Payments") | Accounting & financial reporting (same domain) | as above |
 | What became of the invoice | Whether it is waiting for a run, paid or stopped on an open question. *Proposed:* shape only (entry, open question 7) | Payables. Open: nothing carries it back to Procurement | no |
-| Payment records, for the spend overview | The payments Payables records, for Procurement's spend overview (Shared Operations 8) | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
+| Payment records, for the spend overview | The payments Payables records, for Procurement's spend overview (Shared Operations 8). Fifth open register, mgmt5-027 (a), by consent: the use of a shared vendor reaches Procurement's `record-shared-vendor-listing` on the row Payables to Procurement only if a payment record carries the vendor and the kind of service; if not, use is reported on the request row. No source says the record carries the kind of service; it is not confirmed here | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
 
 ## Preconditions
 

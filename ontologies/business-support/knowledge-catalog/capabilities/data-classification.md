@@ -37,6 +37,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Data steward (`bss:role/data-steward`).
 - Contributing: Security risk architect (`bss:role/security-risk-architect`), "Security controls tied to each classification level"; Privacy officer (`bss:role/privacy-officer`), "Classification criteria for personal data"; Records manager (`bss:role/records-manager`), "Retention rules tied to each classification".
 - At this journey's stage 2: the Security risk architect and the Vendor security liaison (`bss:role/vendor-security-liaison`), who apply the vendor security requirements.
+- **Masking before product material is handed over** (The Board, R-06 A, fifth open register, 11 December 2026): the Data steward contributes through data classification, which says which fields are personal; the Privacy officer is accountable for the masking method; the Product Team role that hands the material over masks it ([privacy requirements](../policies/privacy-requirements-published-once-for-every-team.md), point 15).
 
 ## How it is done
 

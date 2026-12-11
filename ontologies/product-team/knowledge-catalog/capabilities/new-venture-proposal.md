@@ -61,7 +61,7 @@ Not settled; each is an open question:
 - [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): the decision to propose is a collective decision.
 - Product Team domain map, Product Evolution: "Proposing a new ontology or application. The Management Team decides whether to authorize a new venture." and the reserved column ("Replace the product mandate with an entirely new product"). No catalog entry states this rule yet; the decision it reserves sits in Product portfolio management.
 - Product Team context map, design rule 4: "Reserved decisions are explicit. The Management Team decides on ventures".
-- Incubation criteria for new products are set per venture: Product portfolio management sets the envelope, time box and milestones when it authorizes the venture, within the portfolio envelope Capital planning sets, with a standing default review (fourth open register P-36 and C-08, The Board, 11 December 2026; draft). A proposal is not judged against them here.
+- Incubation criteria for new products are set per venture: Product portfolio management sets the envelope, time box and milestones when it authorizes the venture, within the portfolio envelope Capital planning sets, with a standing default review (fourth open register P-36 and C-08, The Board, 11 December 2026; draft; the default kept by fifth open register P-25, pt5-070, The Board, 11 December 2026, and rechecked after the first venture's results). A proposal is not judged against them here.
 
 ## Used by
 

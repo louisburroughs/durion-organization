@@ -34,7 +34,7 @@ Advancement & transfer pathways (Technical Team, Talent Development) owns the me
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The hand-over to the receiving team | What the team needs to know about the member's skills and remaining development needs, leaving out any part the member still objects to, with any short statement the member adds (tech4-071). Event `tech:event/member-transfer-handover/hand-over-made-to-receiving-team`, emitted by `tech:operation/member-transfer-handover/hand-over-skills-and-development-needs` (tech4-069) | yes; held in Advancement & transfer pathways, and by the team once handed over | Once the team has selected the member by consensus, the member consents, and the hand-over is made with the member taking part |
-| That the member has declined the move | Only that the member has declined; no reasons (tech4-071) | yes | When the member declines; the selection then ends |
+| That the member has declined the move | Only that the member has declined; no reasons (tech4-071). Event `tech:event/member-transfer-handover/member-declined-move`, emitted by the same operation when it stops on `tech.withdrawn.member-declined-move` (tech5-043, fifth open register, 11 December 2026) | yes | When the member declines; the selection then ends |
 
 ## Required
 
@@ -76,11 +76,11 @@ This is a **service the Product Team uses once it has selected a member**. It is
 - Capability contracts on each side: [`member-transfer-handover.md`](member-transfer-handover.md); Product Team side: `pt:catalog/contract/technical-team-member-selection`.
 - Specification: [`../specifications/member-transfer-handover.feature`](../specifications/member-transfer-handover.feature)
 - Rules: [`../policies/transfer-needs-selection-by-the-receiving-team.md`](../policies/transfer-needs-selection-by-the-receiving-team.md); [`team-selects-members-from-the-technical-team`](../../../product-team/knowledge-catalog/policies/team-selects-members-from-the-technical-team.md)
-- Decisions: C-29 (The Board, 10 December 2026); fourth open register tech4-069 (event id), tech4-070 (this row and contract), tech4-071 (decline and objection), pt4-037 (a selection is a hiring decision).
+- Decisions: C-29 (The Board, 10 December 2026); fourth open register tech4-069 (event id), tech4-070 (this row and contract), tech4-071 (decline and objection), pt4-037 (a selection is a hiring decision); fifth open register tech5-043 (decline event).
 
 ## Open questions
 
-1. The Product Team side's `consumes` entry for the event, and any event for its selection, are for `pt-management` to add to `technical-team-member-selection.yaml`. Until then the tool check warns that no operation consumes the event.
+1. The Product Team side's `consumes` entries for the two events, and any event for its selection, are for `pt-management` to add to `technical-team-member-selection.yaml`. Until then the tool check warns that no operation consumes the event.
 2. What the receiving team "needs to know", who in the team may see it and for how long (`member-transfer-handover` contract, open question 4). No law is stated: the research note on sharing members' information inside the company (E-05) is not yet in the RAG, and the states involved are not listed (E-02, parked). US federal law first, then the states; Canada federal and provincial law differs.
-3. The same hand-over to the Business Support Team (C50) and to the Management Team (C51) has no contract yet; each will be its own contract with the same event id (bss4-044).
+3. The same hand-over to the Management Team (C51) has its own contract with the same event ids: [`advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md`](advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md) (tech5-045). The hand-over to the Business Support Team (C50) has no contract yet; Business Support writes it (bss5-022), with its own `events` entries and the same event ids (bss4-044).
 4. The personal-data flags have not been reviewed by Data Management & Security (tech4-035).

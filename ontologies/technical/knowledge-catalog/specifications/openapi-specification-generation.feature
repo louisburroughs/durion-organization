@@ -64,3 +64,12 @@ Feature: OpenAPI specification generation
     Then each adopting team's DevOps receives a warning saying what is affected and what the team can do
     And the team's DevOps decides whether to roll back or keep the version
     And the Technical Team repairs nothing in any team's pipeline and requires no team to move
+
+  # Added by the fifth open register, tech5-064 and X20: contract guarantee 8.
+  Scenario: A security-relevant fault is referred once to Vulnerability tracking
+    Given a fault is confirmed in a released version of the OpenAPI generation tooling
+    And the fault exposes or could expose data or secrets, or matches a published vulnerability
+    When the API contract steward issues the fault warning
+    Then the finding is referred once to Business Support's Vulnerability tracking, with no personal data
+    And the warning to the adopting teams' DevOps is not held back for the referral
+    And Security operations & incident response decides whether it is a security incident and tells the teams concerned

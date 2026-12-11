@@ -52,7 +52,12 @@ operations:
         from: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
         required: open
-        note: "Only as stated needs, with no person named (Q-140; pt3-024). Whether it is required is open (contract open questions 2 and 4); an aggregated, anonymised fallback event is accepted as optional but not yet designed."
+        note: "Only as stated needs, with no person named (Q-140; pt3-024). Whether it is required is open (contract open questions 2 and 4)."
+      - fact: "Feedback evidence on a delivered improvement"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: conditional
+        note: "When the Customer insight steward issues it for the improvement under review: aggregated and anonymised, the Q-140 fallback (open register 3, pt3-024; open register 4, pt4-024). Event id accepted (fifth open register pt5-054)."
     outputs:
       - fact: "A drafted outcome conclusion"
         to: "pt:role/roadmap-steward"
@@ -200,6 +205,15 @@ operations:
       on_behalf_of: required
     open: false
     open_note: ""
+
+events:
+  - id: "pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued"
+    direction: consumes
+    fact: "Feedback evidence on a delivered improvement"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"
+    counterpart: "pt:subdomain/customer-feedback-discovery"
+    operation: "pt:operation/improvement-outcome-review/propose-outcome-conclusion"
 
 open_questions:
   - "Every roadmap item states a measurable intended result (Product Evolution 18) in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (P-55, pt3-060, 10 December 2026); the comparison reads that measure against baseline and target."

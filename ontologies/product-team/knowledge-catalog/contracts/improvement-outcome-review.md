@@ -13,6 +13,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  - pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -32,6 +33,7 @@ Promises a Product Team that what its earlier improvements achieved reaches the 
 | The intended result | The measurable result the roadmap item stated when it was handed on: one named measure and its source, its baseline at hand-off, the target, and when it is checked; no personal data (Product Evolution 18; third open register P-55, pt3-060) | Product roadmap & improvement (Roadmap item handoff, which states it for every item) | no | always |
 | Usage insights after release | Analysis of how the product is used and of its results since the release | Business analytics; Business analyst (row "usage insights"; [cross-domain contract](business-analytics-to-product-roadmap-improvement-usage-insights.md)) | Open (that contract, open question 3) | Open (open question 2) |
 | Customer feedback on the change | What customers said about the released change, only as stated needs; the body of feedback is not read here and no person is named (open register 2, Q-140; third open register pt3-024: the Business analyst no longer reads `list-feedback`) | Customer feedback & discovery; Customer insight steward (row "feedback & needs"; open question 4) | no | Open (open question 2) |
+| Feedback evidence on a delivered improvement | What the body of feedback holds about the improvement under review, aggregated and anonymised; the Q-140 fallback (third open register pt3-024; fourth open register pt4-024) | Customer feedback & discovery; event `pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued` on `pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`, consumed by `propose-outcome-conclusion` (id accepted, fifth open register pt5-054) | no: it names no person unless `bss:capability/data-protection-impact-checks` has been done for that use | when the Customer insight steward issues it for the improvement under review |
 | The acceptance or the decline | That the Roadmap steward accepts or declines the drafted conclusion | Roadmap steward | no | always, before a conclusion takes effect |
 
 ## Outputs
@@ -109,7 +111,7 @@ Not reported: `requires` from Roadmap prioritization (no source makes a judgemen
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: none recorded for this capability.
 - Capability contracts it meets: [`roadmap-prioritization.md`](roadmap-prioritization.md).
-- Cross-domain contracts it relies on: [`business-analytics-to-product-roadmap-improvement-usage-insights.md`](business-analytics-to-product-roadmap-improvement-usage-insights.md) (Business analytics owns it). The row "feedback & needs" is owned by Customer feedback & discovery. None is written here: the judgement stays in Product roadmap & improvement and crosses no domain boundary.
+- Cross-domain contracts it relies on: [`business-analytics-to-product-roadmap-improvement-usage-insights.md`](business-analytics-to-product-roadmap-improvement-usage-insights.md) (Business analytics owns it) and [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) for the feedback evidence (Customer feedback & discovery owns it). The row "feedback & needs" is owned by Customer feedback & discovery. None is written here: the judgement stays in Product roadmap & improvement and crosses no domain boundary.
 
 ## Open questions
 
@@ -121,7 +123,7 @@ Parked:
 
 2. Which evidence beyond the named measure must be present before a conclusion is drafted. (How long after release is now stated by each item, P-55.)
 3. No context-map row from DevOps to Product roadmap & improvement carries the release.
-4. Whether the row "feedback & needs" carries feedback on a released change. Needs agreement from `pt-customer-experience`. Settled in part (open register 2, Q-140; third open register pt3-024): feedback reaches the review only as stated needs, with no person named. *Optional addition accepted in the consent, not yet designed:* a fallback event from Customer feedback & discovery carrying feedback evidence on the improvement, aggregated and anonymised, naming no person unless `bss:capability/data-protection-impact-checks` has been done; it would be consumed by this capability, never by Roadmap prioritization. No such event exists yet.
+4. Whether the row "feedback & needs" carries feedback on a released change. Needs agreement from `pt-customer-experience`. Settled in part (open register 2, Q-140; third open register pt3-024): feedback reaches the review only as stated needs, with no person named. *Optional addition accepted in the consent, not yet designed:* a fallback event from Customer feedback & discovery carrying feedback evidence on the improvement, aggregated and anonymised, naming no person unless `bss:capability/data-protection-impact-checks` has been done; it is consumed by this capability, never by Roadmap prioritization. *Settled (fifth open register pt5-054, 11 December 2026):* the event id `pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued` is accepted, and this capability takes it as a conditional input.
 5. Whether a judgement informs product health (row "product health").
 6. Whether the team agrees a judgement by consensus, or only the roadmap change it leads to.
 7. Whether usage insights or feedback on a change can identify a customer or a person; if so, the personal-data columns change.

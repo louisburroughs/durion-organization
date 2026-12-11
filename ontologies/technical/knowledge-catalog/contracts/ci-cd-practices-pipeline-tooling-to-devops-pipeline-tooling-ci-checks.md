@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: tech:subdomain/ci-cd-practices-pipeline-tooling
   to: pt:subdomain/devops
-  carries: "pipeline tooling, CI checks and release practice; lessons from release incidents back"
+  carries: "pipeline tooling, CI checks and release practice; the tooling for a mandatory change, as help to meet it; lessons from release incidents back"
   maps:
     - ontologies/technical/domain-models/context-map.md
     - ontologies/product-team/domain-models/context-map.md
@@ -62,7 +62,7 @@ CI/CD practices & pipeline tooling makes pipeline tooling, CI checks and release
 
 ## Context-map link realized
 
-- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way" (`ontologies/technical/domain-models/context-map.md`). Widened by the fifth open register (mgmt5-026) with "; the tooling for a mandatory change, as help to meet it": the tools go directly to the Product Teams and Shared services management does not pass them on. The widening is the cartographer's to draw.
 - Product Team context map, Other Durion teams, Technical Team: "DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
 The two maps word what crosses the same way and both show it two-way (open register, tech-075; open register 2, Q-126, which widened the label). The Technical map names no Product Team subdomain; the Product Team map names DevOps, which this contract uses.

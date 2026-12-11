@@ -43,6 +43,7 @@ No budget fact is an input: the row "The budget confirmation" was removed by the
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
+| A request to find recruiting partners, with the hiring need; or a request for help engaging a chosen partner | That the team wants outside help to fill a hiring need and what it needs filled; or the partner it has chosen (a business, not a person). No candidate data (guarantee 6) | Recruiting partner sourcing, Business Support Team, on the two-way row of bss5-055 (to be drawn by the cartographer; no cross-domain contract yet) | no |
 | The selected hire, handed over for employment | The selected person's identity and the published role the person was selected for. Open: what else is handed over | Talent acquisition (New-hire intake); held in Membership & hiring until hand-over, then in Human Resources | yes |
 
 No budget fact is an output: the row "The budget confirmation, recorded" was removed by the same decision.
@@ -62,6 +63,7 @@ There is no budget condition on the hand-over: the budget check is the team's ow
 3. The hand-over never employs the person and carries no offer: the offer and the hire approval sit in Talent acquisition and the employment agreement in Employment & separation ("The hand-over does not itself employ the person").
 4. The hand-over names the published role, and no base pay other than its published rate is put forward ("The new member is hired into a published role at its published base pay").
 5. A founder is not hired: no hand-over is made on the team's consensus for the CEO or CTO role. When a founder leaves, the Management Team's hiring journey assists the board: the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints the successor (Governance); the appointee then joins through the usual new-hire intake ("A founder is not hired; the board appoints a successor CEO or CTO"; Team Management 14 as corrected by Board answer 1, open register mgmt2-011, and Confirmation 1 of 10 December 2026). Any other C-suite role is handed over as for any member, on the team's selection by consensus, within the role the board has set ("Another C-suite role is hired as for any member").
+6. When the team wants outside help to fill a hiring need, it may ask Business Support's Recruiting partner sourcing to find recruiting partners, or to help engage a partner it has chosen. The request carries the hiring need, or the chosen partner (a business), never candidate data; what comes back is advice only and binds nobody; Procurement's supplier risk result stays the one that counts; and whether the purchase is a team or a corporate purchase follows mgmt5-005 (the team's own purchase, paid through Team purchase payment) (fifth open register bss5-055, option A; X11). No scenario.
 
 ## Error behaviour
 

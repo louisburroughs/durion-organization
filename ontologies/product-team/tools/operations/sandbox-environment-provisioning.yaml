@@ -154,6 +154,65 @@ operations:
     open: true
     open_note: "Contract open question 2: retirement of sandboxes nobody asks to remove, and their cost."
 
+  - id: "pt:operation/sandbox-environment-provisioning/hand-over-product-material"
+    # Proposal name (fifth open register, pt5-059, bss5-041, X16; R-06 and P-14 answered by The Board).
+    purpose: "Mask the personal data in product material inside the team's environment, state the masking, and hand the material over to a Technical Team sandbox or for reverse engineering."
+    kind: command
+    when_to_use: >-
+      Use it whenever product material leaves the team for a Technical Team sandbox or is made
+      available for reverse engineering. Masking, the masking statement and the hand-over are one
+      step: personal data is removed by the approved method version inside the team's environment,
+      and the statement goes with the material.
+    when_not_to_use: >-
+      Never hand over anything unmasked, and never a database copy, backup or log from a running
+      environment, or material with a secret, key or production address left in (P-21). It does not
+      set or approve the masking method; Privacy & data protection does (P-14).
+    inputs:
+      - fact: "The product material to hand over"
+        from: "pt:subdomain/product-engineering"
+        personal_data: true
+        required: always
+        note: "Code, configuration and schema only, picked by the Product engineer; personal until masked."
+      - fact: "The approved masking method and its version"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "P-14 (The Board, 11 December 2026): personal fields emptied or replaced with synthetic values of the same shape, free text cleared, nothing reversible leaves the team's environment. The Privacy officer approves the method and its versions."
+      - fact: "Which fields are personal"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "From data classification (R-06: the Data steward contributes)."
+      - fact: "The owning team's agreement"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "P-21: the owning Product Team agreed."
+    outputs:
+      - fact: "Masked product material, with its masking statement"
+        to: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+      - fact: "Masked product material, with its masking statement"
+        to: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+      - fact: "A content-free hand-over record"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [8]
+    errors:
+      - "pt.not-ready.product-material-not-masked"
+      - "pt.declined.product-material-outside-sandbox-copy-conditions"
+    permission: "pt:permission/sandbox-environment-provisioning/hand-over-product-material"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal name (pt5-059). The two Technical receiving routes and their context-map rows are not drawn; for reverse engineering, P-69 keeps tooling reading inside the team's environment. Personal-data flag of the masked output rests on P-14's method; Privacy & data protection to confirm."
+
   - id: "pt:operation/sandbox-environment-provisioning/list-sandboxes"
     purpose: "List the team's sandboxes."
     kind: query
@@ -190,5 +249,6 @@ operations:
 events: []
 
 open_questions:
+  - "hand-over-product-material (pt5-059) is a Proposal name; its two error codes are new and wait for the steward; the rows to Tools-development sandboxes and Ontology engineering methods are for the cartographer."
   - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged true and stays true until Privacy & data protection records a review of the data set (open register, pt-014; contract open question 1)."
   - "Retirement of sandboxes nobody asks to remove, and their cost, has no operation (contract open question 2)."

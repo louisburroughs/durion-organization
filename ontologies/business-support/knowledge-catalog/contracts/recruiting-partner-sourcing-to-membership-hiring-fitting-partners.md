@@ -8,10 +8,10 @@ contract_kind: cross-domain
 context_map_link:
   from: bss:subdomain/recruiting-partner-sourcing
   to: pt:subdomain/membership-hiring
-  carries: fitting recruiting partners with the sourcing advice and the check results; the team's request for a search or for engagement help back
+  carries: fitting recruiting partners with the sourcing advice and the check results; the agreed terms and the signed partner contract; the team's request for a search or for engagement help back
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/recruiting-partner-sourcing, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/recruiting-partner-search, bss:catalog/contract/recruiting-partner-search, bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/contract/recruiting-partner-engagement-support, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11; Data Management & Security 12; bss3-024, bss3-025), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-054, bss4-055, pt4-041), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (pt4-041)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/recruiting-partner-search, bss:catalog/contract/recruiting-partner-search, bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/contract/recruiting-partner-engagement-support, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11; Data Management & Security 12; bss3-024, bss3-025), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-054, bss4-055, pt4-041), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (pt4-041), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-054), ontologies/management/domain-models/reviews/open-register-5/round-1/pt-management.md (bss5-054, event ids)]
 ---
 
 # Recruiting partner sourcing to Membership & hiring, fitting recruiting partners: cross-domain contract
@@ -23,7 +23,7 @@ Promises a Product Team that asks for it the outside recruiting partners that fi
 - Business Support context map, Product Teams: "Recruiting partner sourcing | Fitting recruiting partners with the sourcing advice and the vendor check results (passed, not passed or not yet done; no assessment detail), to Membership & hiring; the team's request for a search or for engagement help back (open register 3, bss3-025) | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
 - Product Team context map, Business Support Team: "Membership & hiring | Fitting recruiting partners with the sourcing advice and the vendor check results ...; the team's request for a search or for engagement help back (open register 3, bss3-025) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps agree. Both name only the vendor check result. The fourth open register (bss4-054, pt4-041) adds the privacy impact check result to the same hand-back; the rows should be widened to say "the check results (vendor and privacy)" (see open question 1).
+The two maps agree. Both name only the vendor check result. The fifth open register (bss5-054) adds the agreed terms and the signed partner contract going back to Membership & hiring; the rows should say so (open question 3). The fourth open register (bss4-054, pt4-041) adds the privacy impact check result to the same hand-back; the rows should be widened to say "the check results (vendor and privacy)" (see open question 1).
 
 ## Owner
 
@@ -36,13 +36,14 @@ Recruiting partner sourcing (Business Support Team, People Enablement) owns the 
 | Fitting recruiting partners, with the sourcing advice | The partners that fit the team's hiring need, each recommendation approved, with the sourcing advice and any fitting vendor the Management Team's Procurement already holds (People Enablement 11). Event `bss:event/recruiting-partner-search/partner-recommendation-approved`, emitted by `bss:operation/recruiting-partner-search/approve-partner-recommendation` (a Proposal id, pt4-041) | no; partners are businesses. For a sole trader, the firm's trading name only (bss4-054) | When the recommendation is approved, after a request |
 | Check results for each fitting partner who will handle personal data | The vendor security check and the privacy impact check, each as passed, not passed or not yet done, never the assessment's detail (bss3-025, bss4-054) | no | In the same hand-back as the fitting partners |
 | Notice that no partner fits | That the search found none, with help to find another way to fill the need | no | When the search finds none |
+| Agreed terms and signed partner contract | One notice once the contract is signed: a summary of the agreed terms and the contract record's reference, not the contract text (business documents). Event `bss:event/recruiting-partner-engagement-support/partner-contract-signed`, emitted by `bss:operation/recruiting-partner-engagement-support/record-signed-contract` (fifth open register, bss5-054) | no; partners are businesses. For a sole trader, the firm's trading name only (bss4-054) | When a contract within the delegated limits is signed |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request to find recruiting partners, with the hiring need | That the team wants outside help to fill a hiring need, and what it needs filled | no | To start a search; no request, no search. No event is named for it: the Product Team has not named one (open question 2) |
-| Request for help engaging a partner, with the chosen partner | That the team has chosen a partner (a business, not a person) and wants help engaging it | no | To start engagement support. No event is named for it (open question 2) |
+| Request to find recruiting partners, with the hiring need | That the team wants outside help to fill a hiring need, and what it needs filled | no | To start a search; no request, no search. Event `pt:event/member-selection-and-hiring/partner-search-requested`, emitted by `pt:operation/member-selection-and-hiring/request-partner-search` (fifth open register, bss5-054; ids as `pt-management` proposed them) |
+| Request for help engaging a partner, with the chosen partner | That the team has chosen a partner (a business, not a person) and wants help engaging it | no | To start engagement support. Event `pt:event/member-selection-and-hiring/partner-engagement-help-requested`, emitted by `pt:operation/member-selection-and-hiring/request-partner-engagement-help` (fifth open register, bss5-054) |
 
 ## Permitted interactions
 
@@ -81,7 +82,7 @@ This is a **service the team requests**. It is never a routine approval gate: no
 ## Open questions
 
 1. Both maps' row label names only the vendor check result; the privacy impact check result travels in the same hand-back (bss4-054, pt4-041). The cartographer should widen the label in both maps to "the check results (vendor and privacy)".
-2. The Product Team names no event for its request for a search or for engagement help; each request arrives as a fact. Naming one is `pt-management`'s.
-3. The agreed terms and the signed contract that engagement support gives the team are not named on this row; no contract carries them back.
+2. *Decided 11 December 2026 (fifth open register, bss5-054):* the Product Team's request events are `partner-search-requested` and `partner-engagement-help-requested` (`pt-management`'s ids). They warn 'consumed, not emitted' until the Product Team's operations emit them.
+3. *Decided 11 December 2026 (fifth open register, bss5-054):* the row also carries the agreed terms and the signed partner contract back, as one notice `bss:event/recruiting-partner-engagement-support/partner-contract-signed`. The cartographer widens the row label in both maps. The same service for the Management Team's Membership & hiring (bss5-055 A) is a new row with no contract of its own yet.
 4. The event id `bss:event/recruiting-partner-search/partner-recommendation-approved` is a Proposal (pt4-041) until the contract is agreed.
 5. Whether a partner must hold a licence or registration to place candidates is outside law not in the RAG (US states and Canadian provinces not listed).

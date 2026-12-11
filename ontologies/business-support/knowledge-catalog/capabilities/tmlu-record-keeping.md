@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01, C-05)
   - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-05)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-20)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-17, R-07)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043)
 ---
 
@@ -95,7 +96,6 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Whether each revision of a TMLU restarts the 3-year period for the earlier version.
 - Who in the team may see the content of a member's TMLU.
 - What closing a record does, and whether the record of a member who transfers moves with the member.
 - How the team's records are produced for a case without exposing other members' records (journey gap).
@@ -129,7 +129,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 ## Open questions
 
 1. **No context-map row** carries the retention schedule or a legal hold from Records management & retention to the team's own Responsibilities & TMLUs, or a confirmation back. The original out to Governance has a row; the case notice from Employment & separation has a row and a contract, `mgmt:catalog/contract/employment-separation-to-bss-responsibilities-tmlus-case-start-notice` (Q-036; bss3-015); the TMLU procedures come in on Governance's contract for Responsibilities & TMLUs (Q-051 B; bss3-012).
-2. Settled in part: a record is kept 3 years after the member leaves or a new TMLU replaces it (The Board, P-20, fourth open register; "needs evidence"). Still open: whether each revision restarts the period for the earlier version.
+2. Settled in part: a record is kept 3 years after the member leaves or a new TMLU replaces it (The Board, P-20, fourth open register; "needs evidence"). Settled since: A revision starts the period for the version it replaces; the current version's period starts only when it is itself replaced or the member leaves, and a revision never restarts the period of versions already replaced (The Board, P-17, option A, fifth open register). Still open: state or provincial law, which is not checked (E-02 and E-03, parked).
 3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU content at all. (An AI agent proposing matches reads commitment facts only, never content: open register 2, bss2-060.)
 4. **What the TMLU procedures require of a record.** Not in a catalog.
 5. Settled; no longer open: a first TMLU is agreed by the team's consensus (steward survey, Team Management 5, 7 December 2026) and a renegotiation after a held review by the consensus of the member and the team (open register, bss-118) before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8; open register 2, tech2-017).

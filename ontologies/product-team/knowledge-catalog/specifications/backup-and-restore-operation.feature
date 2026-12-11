@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/backup-and-restore-operation
-# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-062); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles are candidates from the Product Team and Business Support graphs. No schedules, periods or recovery times are stated because none is recorded.
 # That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
 # Not specified because undecided: what the approved backup and recovery requirements say; how long backups are kept;
@@ -79,6 +79,14 @@ Feature: Backup and restore operation
     And any vendor holding them deletes them and confirms in writing
     And a disposal record is kept naming the class of record, the store, the date, the method, the legal-hold check and the role
     And the disposal record holds no record content
+
+  # Fifth open register, pt5-062 option A: a restore does not bring disposed records back.
+  Scenario: A restore does not bring back records disposed of after the backup was taken
+    Given records were disposed of after a backup was taken, and a disposal record was kept for each
+    And the Delivery engineer has approved a restore from that backup
+    When the restore is carried out
+    Then the records named in the disposal records made since that backup are disposed of again, by the same method
+    And only then is the restore recorded as having taken effect
 
   # Open register 2, pt2-047 (Board answer 7): agent logs are disposed of in Production AI agent oversight.
   Scenario: Agent-log entries are disposed of in AI agent oversight, not here

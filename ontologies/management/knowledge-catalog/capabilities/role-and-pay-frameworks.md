@@ -88,7 +88,7 @@ Other cases:
 
 ## Open questions
 
-1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4). The Board chose to decide later, once Durion has products and knows its people's states; meanwhile one rate applies everywhere in the US (third open register, P-41, 10 December 2026). The base pay of a successor CEO or CTO is set by the board at appointment on a proposal benchmarked to South Carolina, and the Corporate secretary records it (R-33; contract guarantee 13).
+1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4). The Board chose to decide later, once Durion has products and knows its people's states; meanwhile one rate applies everywhere in the US (third open register, P-41, 10 December 2026). The Board kept that choice: it returns when Durion knows which states its people work in and has its first operating budget (fifth open register, P-10, mgmt5-050, 11 December 2026). The base pay of a successor CEO or CTO is set by the board at appointment on a proposal benchmarked to South Carolina, and the Corporate secretary records it (R-33; contract guarantee 13).
 2. Which pay data sources the benchmark uses, and which inflation measure the yearly adjustment uses and when.
 3. Which corporate headquarters applies in each country or region outside the US; none is named.
 4. Partly closed (steward survey Human Resources 12): a team may request a role and the Management Team decides. What a team does while it waits is open.

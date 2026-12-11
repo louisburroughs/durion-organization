@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20, P-31, P-64, R-31, pt3-025)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-17)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-056, pt4-057)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-18)
 ---
 
 # The team decides its customers' service credits and refunds, within the team pricing limit; central billing issues them
@@ -36,6 +37,7 @@ Draft. Not agreed until a steward approves it.
 8. **Effect on profit participation** (draft, The Board, 10 December 2026; open register 3, P-20). A credit or refund is booked as a cost in the period the books record it (Finance 10; The Board, K-23, 10 December 2026, replacing the wording "lowers revenue"), so it lowers that period's profit and profit participation. A closed period is never reopened.
 9. **What "one month's fees" means** (draft, The Board, 11 December 2026; open register 4, P-17, option A). The customer's current recurring fee for one month, on the day of the request, after any agreed discount and before sales taxes. For a yearly plan it is one twelfth of the yearly fee for the current plan year. Only the fee for the product the credit or refund concerns counts. One-off fees (setup, migration, training) are left out. The dollar cap (point 10) still applies on top.
 10. **The dollar cap** (draft, The Board, 11 December 2026; open register 4, P-03, option A; the Management Team sets it, K-18). The same dollar figure that caps one purchase a team makes alone caps one customer's credits and refunds over 12 months (measured as in point 5). That figure is the lower of P-31's 10% of the team's yearly budget and half of P-39's board line (2.5% of the company's annual operating budget); P-31 and P-39 here are the third open register's policies, not the fourth register's P-39 on support measures. The Management Team reviews it with each yearly budget. Its dollar amount is not known until the first operating budget and the team's budget are approved, so it is not published yet.
+11. **A credit that concerns several products** (draft, The Board, 11 December 2026; open register 5, P-18, option A). A credit or refund that concerns several products is split by product, as the team states in its request, and each part is tested against that product's current monthly fee (point 9); the dollar cap (point 10) applies to the whole credit. No figure is given.
 
 ## Where it comes from
 
@@ -49,6 +51,7 @@ Draft. Not agreed until a steward approves it.
 - [The team sets its own prices and plans, within the team pricing limit](prices-and-plans-within-the-team-pricing-limit.md), point 4 ("One limit").
 - Points 5 to 8: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4 (P-20, P-31, P-64: The Board accepted the recommended option; the figures are agents' Proposals The Board accepted) and section 6 (R-31); pt3-025 (section 3).
 - Points 9 and 10: `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (P-17 and P-03, The Board accepted the recommended option A on 11 December 2026; the figures are agents' Proposals, not checked against a Durion number). Point 7's above-limit branch: open register 4, pt4-057 (`FINAL-SET.md`, section 1).
+- Point 11: `ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md` (P-18, The Board accepted the recommended option A on 11 December 2026; recommended by `bss-financial-advisory` and `pt-customer-experience`).
 
 ## Standing of this entry
 

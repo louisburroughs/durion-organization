@@ -23,6 +23,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
   - ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (mgmt4-056, row 1 option A)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-033)
+  - ontologies/management/domain-models/reviews/open-register-5/README.md (pt5-030)
+  - pt:catalog/contract/sre-to-enterprise-risk-recovery-results
 ---
 
 # Corporate continuity planning: capability contract
@@ -39,7 +42,7 @@ Promises the corporation that its own continuity plan for loss of people, fundin
 | The emergency access arrangements | Which critical accounts are held for emergency access (never the credentials) | Workplace technology & support (Shared Operations), on the row Workplace technology & support to Enterprise risk, "Emergency (break-glass) access arrangements for critical corporate accounts, for the continuity plan; facts only, never credentials" (fourth open register, mgmt4-056, row 2; to be drawn) | no | when the plan is prepared or revised |
 | The Management Team's own key-person dependency | Which responsibilities in the Management Team depend on one person, by role | The Management Team's one approved risk report for the cycle, assembled by `mgmt:capability/team-risk-reporting` in its Project management (residual key-person dependency, from key-person dependency management, journey stage 1), through the enterprise risk register (guarantee 8; The Board, second confirmation cycle, C-14) | no: responsibilities only (steward survey Risk & Compliance 7) | when the plan is prepared or revised |
 | Risk scenarios and supplier exposure | The risks the plan addresses, from the enterprise risk register | Enterprise risk officer (same subdomain) | no | always |
-| A Product Team's recovery results | Whether a product's recovery met the approved requirements | Product Teams, SRE (`pt:subdomain/sre`; `pt:journey/backup-and-recovery-assurance`, stage 8), on the row SRE to Enterprise risk, "Results of the team's recovery tests (restore and failover), for the continuity plan; never a gate on the team", in both teams' maps (fourth open register, mgmt4-056, row 3; to be drawn) | no | when reported |
+| A Product Team's recovery results | Whether a product's recovery met the approved requirements | Product Teams, SRE (`pt:subdomain/sre`; `pt:journey/backup-and-recovery-assurance`, stage 8), on the row SRE to Enterprise risk, "Results of the team's recovery tests (restore and failover), for the continuity plan; never a gate on the team", in both teams' maps (fourth open register, mgmt4-056, row 3); carried by `pt:catalog/contract/sre-to-enterprise-risk-recovery-results` as the event `pt:event/recovery-exercising/recovery-results-reported` (fifth open register, pt5-030) | no | when reported |
 | What exercises of the plan showed | Findings of an exercise | Continuity plan exercising (same subdomain) | no | when an exercise has been held |
 
 ## Outputs
@@ -110,7 +113,7 @@ Edges to other capabilities of *Exiting or replacing a critical vendor* (`mgmt:j
 
 1. Who approves the plan (entry, open question 1): the tool design names the Continuity and emergency coordinator as approver until it is set.
 2. What the plan must hold and how often it is reviewed (entry, open question 2).
-3. *Decided 11 December 2026 (fourth open register, mgmt4-056):* backup and recovery requirements (Standards, row 1, option A), emergency access (Workplace technology & support, row 2) and a Product Team's recovery results (SRE, row 3) each reach Enterprise risk on a row of its own (Inputs); the rows are drawn by the cartographer in the same apply. No cross-domain contract is written for them yet. Supplier risk arrives on the row Enterprise risk and Procurement (Shared Operations 5 and 8).
+3. *Decided 11 December 2026 (fourth open register, mgmt4-056):* backup and recovery requirements (Standards, row 1, option A), emergency access (Workplace technology & support, row 2) and a Product Team's recovery results (SRE, row 3) each reach Enterprise risk on a row of its own (Inputs); the rows are drawn by the cartographer in the same apply. *Decided 11 December 2026 (fifth open register):* rows 1 and 2 sit inside the Management Team and get no cross-domain contract; the capability contracts on each side cover them (mgmt5-033). Row 3 has its contract, `pt:catalog/contract/sre-to-enterprise-risk-recovery-results` (pt5-030). Supplier risk arrives on the row Enterprise risk and Procurement (Shared Operations 5 and 8).
 4. Whether and how the approved plan reaches the other teams and Brand & corporate communications (entry, open questions 4 and 5).
 5. What the continuity step adds to stage 2 of the supplier-exit journey: a revision of the plan for each vendor, or a check only (entry, open question 6).
 6. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* key-person facts and other continuity input name responsibilities only (guarantee 8). The refusal of an input that names a person has no error code yet (steward-survey knock-on notes).

@@ -88,7 +88,7 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     When records must be preserved under it
     Then Compliance holds the hold notice
     And Records management & retention is told only which records to preserve
-    And Accounting & financial reporting is not given the hold notice or told who is implicated
+    And Accounting & financial reporting is given nothing about the hold: not the hold notice, the hold request, the judgement or which records to preserve
 
   Scenario: Governance is told that an investigation of someone in Accounting & financial reporting is open
     Given an outside investigation of the Financial controller, or of anyone else in Accounting & financial reporting, has started

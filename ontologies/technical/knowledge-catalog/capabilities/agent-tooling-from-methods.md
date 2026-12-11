@@ -75,7 +75,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 - **The method itself is not changed here.** Methods are designed in Domain agent methods (`tech:journey/domain-agent-method-release`); the tooling follows them.
 - **The full innovation path.** Tooling built from a domain agent method or from another team's process follows the full innovation path from selection to Component adoption support; a failed validation returns it for change (decisions-steward-survey, AI & Agent Engineering 11). Cross-context validation checks, as one of its checks beyond the origin context, that the tooling still leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15).
 - **A failed validation or packaging withdraws the approval** (decisions-steward-survey, AI & Agent Engineering 8).
-- **Only synthetic data in a sandbox.** Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12).
+- **Only synthetic data in a sandbox.** Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12).
 - **Use beyond the origin** means use by at least one Product Team other than the origin team (P-77, third open register, 10 December 2026, draft).
 
 Not settled; each is an open question:
@@ -105,13 +105,13 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. A team that runs the tooling on its own ontology work may handle practitioner evidence; that stays with the team. Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are used for testing in a sandbox (P-78, third open register; AI & Agent Engineering 12; Open questions 3).
+None is needed to build the tooling. A team that runs the tooling on its own ontology work may handle practitioner evidence; that stays with the team. Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts are used for testing in a sandbox (P-78, third open register; AI & Agent Engineering 12; Open questions 3).
 
 ## Open questions
 
 1. **Which method, and when.** Decided: a method is selected once it is used beyond its origin (decisions-steward-survey, AI & Agent Engineering 11). Decided (P-77, third open register, tech3-060; draft): at least one Product Team other than the origin team. Decided (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable for the selection and approves it; the Agent tooling engineer contributes, preparing the selection and showing the use beyond the origin. Stage 1 names the Agent methods engineer and the Innovation disseminator; adding the Agent tooling engineer to stage 1 is a graph change listed in the fourth open register's apply notes.
 2. **Method revised after tooling is approved.** Whether approved tooling is re-checked, withdrawn or left as it is when its method changes is not recorded.
-3. **Test data.** Decided (P-78, third open register, tech3-061; draft): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data.
+3. **Test data.** Decided (P-78, third open register, tech3-061; draft): only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data.
 4. **Approver.** The graph's mode reason says "a role holder"; this entry takes the accountable role. Decided: this capability approves the build and the release, and a failed validation or packaging withdraws the approval; only tooling the team agrees is a shared component products embed is released through Component maintenance and release (decisions-steward-survey, AI & Agent Engineering 8). Whether the Agent tooling engineer also approves is not recorded.
 5. **Links the journey has and the context maps do not:** Tools-development sandboxes to Automation & agent tooling (stage 3), and Automation & agent tooling to Generalization & validation (stage 4) and to Packaging & dissemination (stage 5); all cross a domain boundary inside the Technical Team.
 6. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.

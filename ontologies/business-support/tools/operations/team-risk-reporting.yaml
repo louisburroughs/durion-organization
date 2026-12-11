@@ -75,7 +75,9 @@ operations:
       register, bss4-060). The draft reports nothing: nothing reaches the Management Team until it is
       approved.
     when_not_to_use: >-
-      Do not use it to report a security risk, or to name a member. Do not use it for a second report
+      Do not use it to report a security risk as a team risk (under P-32's heading "security and vendor
+      dependencies" the report carries only a summary line pointing to the Security policy & risk record,
+      fifth open register, bss5-058), or to name a member. Do not use it for a second report
       between quarters: a risk that cannot wait goes to Enterprise risk as a referral of a possible
       emergency (escalation-to-management-team/hand-over-emergency-referral). It assesses nothing for the
       enterprise, puts nothing into the enterprise risk taxonomy and changes neither plan nor budget.

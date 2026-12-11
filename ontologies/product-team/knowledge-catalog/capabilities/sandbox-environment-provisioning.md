@@ -13,6 +13,7 @@ sources:
   - pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-059, bss5-041)
 ---
 
 # Sandbox environment provisioning
@@ -57,6 +58,7 @@ Settled by the domain map or a recorded decision:
 - **Within the template and limits.** A sandbox is created only from the template, within the limits (graph mode reason). What the limits are is open.
 - **Synthetic or masked data only.** A sandbox receives synthetic or masked data only, and never usability session material; anything else needs an exception in Security policy & risk (decided 7 December 2026, Product Development 15; needs agreement from `bss-data-management-security`).
 - **A Technical Team validation run, at the team's choice.** A validation run from Generalization & validation may use one of the team's sandboxes when the team chooses to host it: the item in, the outcome back, with no gate on either side. The sandbox stays the team's and the rules above still apply (third open register, pt3-034 option B and tech3-034, 10 December 2026; contract guarantee 7).
+- **Product material leaves the team masked, through one hand-over.** Product material going to a Technical Team sandbox or for reverse engineering is handed over here, by one operation (`hand-over-product-material`, *Proposed* name) that masks its personal data inside the team's environment by the method Privacy & data protection approves, states the masking and hands it over; nothing unmasked leaves. The Site reliability engineer is accountable and masks; the Product engineer contributes (fifth open register, pt5-059, bss5-041, X16; R-06 and P-14, The Board, 11 December 2026; contract guarantee 8).
 
 Not settled; each is an open question:
 

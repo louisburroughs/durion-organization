@@ -59,7 +59,7 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: open
-        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count). Open register 4, P-17 (draft): one month's fees is the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; a yearly plan is one twelfth of the yearly fee for the current plan year; only the product concerned; one-off fees left out. Open register 4, P-03 (draft): the dollar cap is the same figure that caps one team purchase, the lower of 10% of the team's yearly budget and 2.5% of the company's annual operating budget; the Management Team sets it (K-18) and its dollar amount is not known until the budgets are approved. Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
+        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count). Open register 4, P-17 (draft): one month's fees is the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; a yearly plan is one twelfth of the yearly fee for the current plan year; only the product concerned; one-off fees left out. Open register 5, P-18 (draft): a credit that concerns several products is split by product, as the team states in its request, each part tested against that product's current monthly fee, with the dollar cap on the whole credit. Open register 4, P-03 (draft): the dollar cap is the same figure that caps one team purchase, the lower of 10% of the team's yearly budget and 2.5% of the company's annual operating budget; the Management Team sets it (K-18) and its dollar amount is not known until the budgets are approved. Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
       - fact: "The customer's discretionary credits and refunds in the last 12 months"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
@@ -194,7 +194,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this planned credit or refund goes to Governance as an above-limit request."
     open: true
-    open_note: "The request event id pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested is Proposed (open register 4, pt4-023) and Governance's tool design does not yet consume it. The draft limit (P-31, P-64, P-17; dollar-cap rule P-03) is not yet published in the service catalog. In pt:journey/service-credit-or-refund this is the branch above-limit-credit-or-refund at stage 4 (open register 4, pt4-057)."
+    open_note: "The request event id pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested is accepted (open register 5, pt5-053) and Governance's tool design consumes it (mgmt:operation/above-limit-price-decision). The draft limit (P-31, P-64, P-17; dollar-cap rule P-03) is not yet published in the service catalog. In pt:journey/service-credit-or-refund this is the branch above-limit-credit-or-refund at stage 4 (open register 4, pt4-057)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
@@ -280,7 +280,7 @@ events:
     cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
-  # Open register 4, pt4-023 and mgmt4-011: the above-limit request and Governance's answer. Request id Proposed.
+  # Open register 4, pt4-023 and mgmt4-011: the above-limit request and Governance's answer. Request id accepted (open register 5, pt5-053).
   - id: "pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested"
     direction: emits
     fact: "An above-limit credit or refund, for decision"

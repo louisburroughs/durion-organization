@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-03, P-28, P-29, P-33)
 ---
 
 # The team allocates its own profit participation, to marketing, bonuses and R&D
@@ -47,7 +48,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 ## Open questions
 
 1. Whether marketing, bonuses and R&D are the only uses, and whether the whole share must be allocated in the period it is calculated for (whether unallocated or unspent funds carry over is not decided).
-2. What the team allocates when the calculated profit participation is nil or a loss (domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of a product's positive period profit, taken before the team's share, set by The Board each year with the operating budget (first value at the first operating budget); funding for a product not yet profitable counts as a loss carried forward and is repaid from later profit before any participation is paid. What happens to a held share is still open.
+2. What the team allocates when the calculated profit participation is nil or a loss (domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of a product's positive period profit, taken before the team's share, set by the board of directors each year with the operating budget (first value at the first operating budget; P-03 of the fifth open register); funding for a product not yet profitable counts as a loss carried forward and is repaid from later profit before any participation is paid. Settled (fifth open register, P-28 option A, The Board, 11 December 2026; draft): a held share or bonus portion stays in the team's profit share and is carried into the team's next allocation, split by consensus as usual; it is not recalculated and does not change the next period's participation. The time limit after which it lapses back to the company is not set (for The Board to set). Needs evidence: deferred-pay rules (US federal and the states where members work; Canada differs). Costs behind that profit are the product's direct costs only (P-29 option A), and the other teams' shares are not charged to the product's P&L (P-33 option A); both draft.
 3. Whether this entry and `bonus-structure-within-corporate-rules` should be one entry: both rest on the same delegated-column sentence of the domain map.
 
 [^1]: `ontologies/product-team/domain-models/domain-map.md`, Finance, Profit participation allocation row: "Allocating the team's share of net subscription profits to marketing, bonuses or R&D"; "What the team decides, and what is reserved", delegated column: "Allocate its profit participation to marketing, bonuses and R&D".

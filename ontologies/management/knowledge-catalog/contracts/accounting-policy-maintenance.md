@@ -61,7 +61,7 @@ No input or output is a fact about a person.
 3. A published policy that the finance system does not yet apply comes with a statement of what the system must do to apply it, available to finance system configuration ("A policy states what the finance system must do to apply it").
 4. Publishing a policy changes nothing in the finance system's configuration, data or platform ("Maintaining a policy does not change the finance system"; domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?").
 5. No policy states an accounting standard as the one the books follow until that choice is decided: the request stops (entry, open question 1; no scenario).
-6. The cost allocation method is an accounting policy set here; Business Support advises on it and applies it ("The cost allocation method is set here and applied by Business Support"; Finance & Investor Relations 10).
+6. The cost allocation method is an accounting policy set here; Business Support advises on it and applies it ("The cost allocation method is set here and applied by Business Support"; Finance & Investor Relations 10). It is applied the same way to every team; `pt-finance` and `bss-financial-advisory` draft the options with this subdomain (fifth open register, X6). The method chosen is direct costs only; corporate costs are not allocated to products (The Board, P-29, fifth open register, 11 December 2026, draft).
 7. A material policy is set only after the Management Team's consensus and is passed to the outside auditor; an entry in the books requires a policy in force for its matter (Finance & Investor Relations 10).
 
 ## Error behaviour

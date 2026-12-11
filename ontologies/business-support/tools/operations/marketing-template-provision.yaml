@@ -251,7 +251,7 @@ operations:
     when_not_to_use: >-
       It retires no template: retirement is marked and approved at the review
       (approve-review-outcome). It never moves a template before its notice period has
-      ended, and it deletes nothing; how long the archive keeps a template is not decided.
+      ended, and it deletes nothing; how long the archive keeps a template is set by the retention schedule.
     inputs:
       - fact: "Approved review outcome"
         from: "bss:subdomain/marketing-methods-training"
@@ -264,7 +264,8 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [5]
-    errors: []
+    errors:
+      - "bss.not-ready.notice-period-not-ended"
     permission: "bss:permission/marketing-template-provision/withdraw-retired-template"
     callers:
       roles:
@@ -277,7 +278,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the notice period of an approved retirement has ended and the template moves to the archive."
     open: true
-    open_note: "Added in the fourth open register (bss4-035; P-02 sets the 90 days and the archive). The capability's mode asks for approval before effect, so the steward confirms the move; the retirement itself was approved at the review. How long the archive keeps a template is policy content not yet decided (C10, parked); if Records management & retention covers the archive, only this retention note changes (bss4-053)."
+    open_note: "Added in the fourth open register (bss4-035; P-02 sets the 90 days and the archive). The capability's mode asks for approval before effect, so the steward confirms the move; the retirement itself was approved at the review. Retention (fifth open register, bss5-036 A and P-15 A): Records management & retention's retention schedule covers the archive, and this subdomain keeps it; the archive keeps a template for one retention period for retired reference material, counted from the date it is withdrawn. The figure is not yet set. The steward's confirmation before effect stays (bss5-038). A move asked for before the notice period ends is refused with bss.not-ready.notice-period-not-ended (bss5-039)."
 
   - id: "bss:operation/marketing-template-provision/read-archived-template"
     purpose: "Read a retired marketing template from the archive, for reference only."
@@ -316,9 +317,9 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Added in the fourth open register (bss4-053). It returns the archived template marked 'archived: for reference, not for new work', with its retirement date and, where one exists, the template that replaced it. The not-found code is reused when the archive does not hold the template; no new code. How long the archive keeps a template is not decided (C10, parked)."
+    open_note: "Added in the fourth open register (bss4-053). It returns the archived template marked 'archived: for reference, not for new work', with its retirement date and, where one exists, the template that replaced it. The not-found code is reused when the archive does not hold the template; no new code. The archive keeps a template for one retention period from withdrawal, set by the retention schedule for reference material; the figure is not yet set (fifth open register, bss5-036 A, P-15 A)."
 
 open_questions:
-  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089). The notice period (90 days, then the archive) is set (third open register, P-02). withdraw-retired-template moves a retired template to the archive (fourth open register, bss4-035) and read-archived-template reads one for reference (bss4-053). How long the archive keeps a template is not decided (C10, parked)."
+  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089). The notice period (90 days, then the archive) is set (third open register, P-02). withdraw-retired-template moves a retired template to the archive (fourth open register, bss4-035) and read-archived-template reads one for reference (bss4-053). The archive keeps a template for one retention period from withdrawal, set by the retention schedule for reference material; the figure is not yet set (fifth open register, bss5-036 A, P-15 A)."
   - "No operation tells teams using a template that it changed or carries a superseded constraint: the route is not set out (contract open question 2)."
   - "No event is written: the rows 'marketing methods, training' carry templates (Marketing & Analytics Enablement 5), but the event needs the cross-domain contracts to list templates first."

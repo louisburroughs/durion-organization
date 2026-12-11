@@ -1524,6 +1524,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/escalation-to-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/escalation-to-management/withdraw-escalation
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/existing-product-artifact-supply
   label: Run drafting on the team's own artifacts
   description: Run the reverse engineering tooling on the team's own product artifacts for the Domain modeler to review.
@@ -2054,6 +2063,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
+- id: tech:access/member-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/member-selection/request-screening
+  - tech:permission/member-selection/request-training
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
 - id: tech:access/member-transfer-hand-over
   label: Hand a selected member's skills and development needs over to the receiving team
   description: Prepare the summary of a selected member's skills and remaining development needs, make the hand-over to the team that selected the member with the member taking part, and read what was handed over. Decides no transfer and changes no membership, role or pay.
@@ -2113,6 +2132,15 @@ access_capabilities:
   - tech:permission/membership-change-handling/hand-over-resignation
   - tech:permission/membership-change-handling/record-membership-change
   - tech:permission/membership-change-handling/read-membership-change
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
+- id: tech:access/membership-change-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/membership-change-handling/issue-member-count
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
@@ -2831,7 +2859,7 @@ access_capabilities:
   - tech:role/innovation-disseminator
 - id: tech:access/placed-person-admission
   label: Decide on a placed person and read the status
-  description: Record that the team has decided by consensus to admit a placed person, and hand the person on to onboarding and first TMLU agreement, or to decline the placed person with a team-level reason that compares no people. See whether the admission is awaiting the team's decision, admitted or declined. Never with no person present.
+  description: Record the team's consensus to admit or decline a person Talent acquisition has placed with it. Hand an admitted person on to onboarding and first TMLU agreement; give a decline back to Talent acquisition with a team-level reason that compares no people. See whether the admission is awaiting the team's decision, admitted or declined. Never with no person present.
   described: true
   permissions:
   - tech:permission/placed-person-admission/record-admission
@@ -3364,6 +3392,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/responsibility-cover-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/responsibility-cover-planning/record-emergency-access-use
+  basis: owned_by
+  roles:
+  - tech:role/tmlu-steward
 - id: tech:access/retaining-and-holding-tmlu-records
   label: Retaining and holding TMLU records
   description: 'Carrying out the retention schedule and any legal hold on the team''s TMLU records: recording a hold and disposing of a record when the schedule allows.'
@@ -3623,6 +3660,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
+- id: tech:access/semantic-model-registration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/semantic-model-registration/record-prefix-entry
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/semantic-registry-keeping
   label: Keeping the shared semantic model registry
   description: Registering models offered by the teams that built them, referring misdirected offers to the building team, and handing unclear entries for a check.

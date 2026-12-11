@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-032)
 ---
 
 # Build-or-buy evaluation: capability contract
@@ -118,7 +119,7 @@ No edge to Shared vendor selection or Billing service sourcing (same stage) is r
 - Specification: [`../specifications/build-or-buy-evaluation.feature`](../specifications/build-or-buy-evaluation.feature)
 - Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`../policies/one-standard-billing-service-for-every-product.md`](../policies/one-standard-billing-service-for-every-product.md)
 - Decisions: Technical domain map, purpose ("Demonstrate, don't police"); scope decision "Billing"; steward survey, Architecture & Standards 7, 8 and 13.
-- Cross-domain contracts it relies on: none. The row "sourced or built components" is inside the Architecture & Standards domain.
+- Cross-domain contracts it relies on: none. The row "sourced or built components" is inside the Architecture & Standards domain. The two-way row with Technology portability & migration methods (tech4-073 link 2) gets a contract, decided in the fifth open register (tech5-032 A, 11 December 2026): `technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`, owned by the sending side and not yet written; it does not set the method's timing (tech5-068, The Board's P-22).
 
 ## Open questions
 

@@ -131,6 +131,45 @@ operations:
     open: false
     open_note: "Contract open question 2 is settled (guarantee 16). Settled (third open register bss3-042; fourth open register bss4-042 and C1): this operation consumes bss:event/consensus-facilitation/help-ended under the cross-domain contract for the coaching row; the outcome of coaching is the Management Team's own statement, recorded by its Consensus facilitator, and Business Support only reports that help has ended."
 
+  - id: "mgmt:operation/own-deadlock-handling/request-steps-already-taken"
+    purpose: "Ask Business Support for the steps already taken on a deadlocked matter (its process history), for the referral to the CEO or the CTO."
+    kind: command
+    when_to_use: >-
+      Use it after coaching has failed and before request-executive-decision, when the referral needs the
+      steps already taken (fifth open register mgmt5-038, bss5-021).
+    when_not_to_use: >-
+      Never before coaching. Never ask for, or send, any content of the coaching: the request carries only the
+      matter's reference. It refers nothing and decides nothing.
+    inputs:
+      - fact: "The matter without consensus"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Only the matter's reference goes out on the request."
+      - fact: "The outcome of coaching"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "That coaching has not resolved the matter (contract precondition 3)."
+    outputs:
+      - fact: "The request for the steps already taken"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [5, 8]
+    errors:
+      - "mgmt.not-ready.deadlock-not-yet-coached"
+      - "mgmt.not-ready.coaching-outcome-not-known"
+      - "mgmt.not-permitted.coaching-content-in-referral"
+    permission: "mgmt:permission/own-deadlock-handling/request-steps-already-taken"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Operation and event named in mgmt-team-management's round-1 answer, consented as candidate wording (fifth open register mgmt5-038). Business Support adds the consumes entry on issue-steps-already-taken and the Exposed row of its deadlock-coaching cross-domain contract; until then the tool check may warn on the emits entry."
+
   - id: "mgmt:operation/own-deadlock-handling/request-executive-decision"
     purpose: "Refer a matter coaching has not resolved to the CEO or the CTO to decide, with the steps already taken."
     kind: command
@@ -212,20 +251,20 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1 is settled (no weight test, P-28). A team that still cannot reach consensus after direction goes to The Board (contract guarantee 17; hand-over-matter-to-board); open question 6 keeps only a hiring decision still without consensus after The Board's direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
+    open_note: "Contract open question 1 is settled (no weight test, P-28). A team that still cannot reach consensus after direction goes to the board of directors (contract guarantee 17; hand-over-matter-to-board); a hiring decision still without consensus after the board's direction stays with the team (fifth open register mgmt5-021; open question 6 closed). The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
 
   - id: "mgmt:operation/own-deadlock-handling/hand-over-matter-to-board"
-    purpose: "Record that a matter the Management Team still cannot agree on is referred to The Board: one of its own matters after the CEO's or the CTO's direction, or a team's escalated matter on which the Management Team could not reach consensus (K-07)."
+    purpose: "Record that a matter the Management Team still cannot agree on is referred to Durion's board of directors (the board): one of its own matters after the CEO's or the CTO's direction, or a team's escalated matter on which the Management Team could not reach consensus (K-07)."
     kind: command
     when_to_use: >-
       Use it when the CEO or the CTO has given direction on one of the Management Team's own matters and the team
       still cannot reach consensus on it (contract guarantee 17; D-02, 10 December 2026); or when the Management
-      Team cannot reach consensus on a team's escalated matter and refers it to The Board (E-0, K-07; fourth open
+      Team cannot reach consensus on a team's escalated matter and refers it to the board (E-0, K-07; fourth open
       register mgmt4-035 A). State whose matter it is.
     when_not_to_use: >-
       Never for a matter the CEO's or the CTO's answer settled, and never before coaching and the executive step on
       the Management Team's own matter. Never at a team's request: a team other than the Management Team never
-      sends a matter to The Board itself (The Board, E-0, 10 December 2026); only the Management Team refers a
+      sends a matter to the board itself (The Board, E-0, 10 December 2026); only the Management Team refers a
       team's matter, when it cannot agree on it. Never with any content of the coaching.
     inputs:
       - fact: "Whose matter"
@@ -242,7 +281,7 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
-        note: "The direction the CEO or the CTO gave, on the Management Team's own matter. On a team's escalated matter: that the Management Team could not reach consensus on it (from Escalated deadlock resolution, in Governance); whether the CEO or CTO step comes first on a team's matter is a point to confirm (contract open question 9)."
+        note: "The direction the CEO or the CTO gave, on the Management Team's own matter. On a team's escalated matter: that the Management Team could not reach consensus on it (from Escalated deadlock resolution, in Governance); on a team's matter there is no CEO or CTO step (contract open question 9, settled: fifth open register mgmt5-022)."
     outputs:
       - fact: "The referral"
         to: "open"
@@ -259,15 +298,15 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "E-3 (10 December 2026) says referrals to The Board are recorded on the Management side; The Board named the role on 10 December 2026 (K-07): the Management Team's Consensus facilitator, the caller listed. Both the Management Team's own matters and a team's escalated matter are referred here, with no new operation (fourth open register mgmt4-035 A). No context-map row names the receiving side of the referral (the board), so the output stays open."
+    open_note: "E-3 (10 December 2026) says referrals to the board of directors are recorded on the Management side; The Board named the role on 10 December 2026 (K-07): the Management Team's Consensus facilitator, the caller listed. Both the Management Team's own matters and a team's escalated matter are referred here, with no new operation (fourth open register mgmt4-035 A). No context-map row names the receiving side of the referral (the board), so the output stays open."
 
   - id: "mgmt:operation/own-deadlock-handling/record-board-answer"
-    purpose: "Record The Board's answer on a matter the Management Team referred to it: on its own matter, binding on the team or direction on a hiring decision; on a team's escalated matter, passed to Escalated deadlock resolution to return to the team."
+    purpose: "Record the board's answer on a matter the Management Team referred to it: on its own matter, binding on the team or direction on a hiring decision; on a team's escalated matter, passed to Escalated deadlock resolution to return to the team."
     kind: command
     when_to_use: >-
-      Use it when The Board has answered a matter referred with hand-over-matter-to-board. State whose matter it is.
+      Use it when the board of directors has answered a matter referred with hand-over-matter-to-board. State whose matter it is.
     when_not_to_use: >-
-      Never record The Board's answer on a hiring decision as the team's decision to open a vacancy or its
+      Never record the board's answer on a hiring decision as the team's decision to open a vacancy or its
       selection: there it is direction, and the team must still reach consensus (C-32, K-03). It is not the team's
       decision record. Never send a team's answer to the team directly: it goes back only through
       Escalated deadlock resolution's hand-over-outcome (fourth open register mgmt4-035 A).
@@ -277,7 +316,7 @@ operations:
         personal_data: false
         required: always
         note: "The Management Team's own matter, or a team's escalated matter (fourth open register mgmt4-035 A)."
-      - fact: "The Board's answer"
+      - fact: "The board's answer"
         from: "open"
         personal_data: true
         required: always
@@ -286,7 +325,7 @@ operations:
       - fact: "The outcome of the deadlock"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
-      - fact: "The Board's answer, given on the Management Team's referral"
+      - fact: "The board's answer, given on the Management Team's referral"
         to: "mgmt:subdomain/governance"
         personal_data: true
     preconditions: [1, 3]
@@ -300,11 +339,18 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: a hiring decision on the Management Team's own matter still without consensus after The Board's direction is not decided. The recording role is the Management Team's Consensus facilitator (K-07). The second output is only for a team's escalated matter: it is passed to mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team on the existing row that carries the Management Team's decision back; it binds the team on a decision that belongs to it, and on a hiring decision it is input (fourth open register mgmt4-035 A, bss4-059; K-03, K-04)."
+    open_note: "Contract open question 6 (hiring part) is settled (fifth open register mgmt5-021): a hiring decision still without consensus after the board's direction stays with the team, which keeps working towards consensus or withdraws the need; no vacancy is opened and nobody is handed over meanwhile. The recording role is the Management Team's Consensus facilitator (K-07). The second output is only for a team's escalated matter: it is passed to mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team on the existing row that carries the Management Team's decision back; it binds the team on a decision that belongs to it, and on a hiring decision it is input (fourth open register mgmt4-035 A, bss4-059; K-03, K-04)."
 
 # Consumes on the coaching row (third open register bss3-042; fourth open register bss4-042 and C1).
 # Neither event carries coaching content or an outcome, and neither is a precondition of the team's own decision.
 events:
+  - id: "mgmt:event/own-deadlock-handling/steps-already-taken-requested"
+    direction: emits
+    fact: "The request for the steps already taken"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching"
+    counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
+    operation: "mgmt:operation/own-deadlock-handling/request-steps-already-taken"
   - id: "bss:event/consensus-facilitation/help-ended"
     direction: consumes
     fact: "That the help has ended"
@@ -321,7 +367,7 @@ events:
     operation: "mgmt:operation/own-deadlock-handling/request-executive-decision"
 
 open_questions:
-  - "The coaching row's cross-domain contract exists (Business Support). The steps already taken reach the Management Team's Consensus facilitator under it once bss-coaching-advice adds the Exposed row and the second emits entry (fourth open register bss4-042, point 1); until then the tool check may warn on the second consumes entry. No operation here sends the request for the steps already taken; the request is an input fact on Business Support's issue-steps-already-taken."
+  - "The coaching row's cross-domain contract exists (Business Support). The steps already taken reach the Management Team's Consensus facilitator under it once bss-coaching-advice adds the Exposed row and the second emits entry (fourth open register bss4-042, point 1); until then the tool check may warn on the second consumes entry. The request for the steps already taken is sent by request-steps-already-taken (fifth open register mgmt5-038)."
   - "The referral's destination follows the matter's subject (Decisions from review, 7 December 2026; classification: open register mgmt-085), but no context-map row carries the referral; the output stays open."
   - "How a CEO or CTO outcome reaches the team's decision record is open in Team decision recording (mgmt.undecided.executive-outcome-recording)."
   - "Members' positions on a deadlocked matter are personal data; who beyond the consensus facilitator may read the record is not set."

@@ -43,7 +43,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061; confirmed K-21). A copy of a product's application only on the P-21 conditions; product material only with personal data masked first (C-05). No context-map row carries the rule (contract open question 1)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061; confirmed K-21). A copy of a product's application only on the P-21 conditions; product material only with personal data masked first (C-05). No context-map row carries the rule (contract open question 1)."
     outputs:
       - fact: "The isolated sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -62,7 +62,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78) except public data and Durion's own non-personal artifacts (contract open question 1). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
 
   - id: "tech:operation/non-production-isolation/record-isolation-breach"
     purpose: "Record that a tools-development sandbox was found to reach a production system or a Product Team's sandbox, or to hold customer or personal data Business Support's policy does not allow, so that the Sandbox steward knows of the breach and the roles that tested tools in it are told to test them again."
@@ -85,7 +85,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "When the finding is about data: anything other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is a breach (P-78, confirmed K-21), as is a copy of a product's application that misses a P-21 condition or product material with unmasked personal data (C-05)."
+        note: "When the finding is about data: anything other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts is a breach (P-78, confirmed K-21), as is a copy of a product's application that misses a P-21 condition or product material with unmasked personal data (C-05)."
     outputs:
       - fact: "A recorded isolation breach"
         to: "tech:role/sandbox-steward"
@@ -149,6 +149,6 @@ events: []
 open_questions:
   - "No event is defined: the isolated sandbox reaches Automation & agent tooling, and a breach would reach Business Support, with no context-map row and so no cross-domain contract."
   - "No operation records or changes the isolation rules: the graph says a role owns them, and no source says whether keeping them is part of this capability (contract open question 2)."
-  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78) except public data and Durion's own non-personal artifacts (contract open question 1)."
+  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1)."
   - "The capability is rule-driven; whether isolation is applied on provisioning with nobody calling it is not expressible here (contract open question 6)."
   - "No review of the personal-data flags by Data Management & Security has been done."

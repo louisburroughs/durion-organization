@@ -79,3 +79,10 @@ Feature: Team vendor exit planning
     When the plan is used in the product's wind-down
     Then no contract with the vendor is ended by the plan alone
     And no supplier is paid by the team
+
+  # Decision: pt3-032 (third open register); pt4-027 (fourth open register)
+  Scenario: Only an agreed exit plan reaches DevOps
+    Given the team has drafted an exit plan for a team vendor
+    When the plan has not been agreed by the team's consensus
+    Then it does not reach DevOps
+    And once the team agrees it, the plan reaches DevOps as the decision to leave the vendor, ending no contract and giving no notice

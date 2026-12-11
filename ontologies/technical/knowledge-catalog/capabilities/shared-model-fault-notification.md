@@ -19,9 +19,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-063)
 ---
 
-# Shared model fault notification
+# Shared model notification
 
-Passing a warning from the team that governs a registered model to every team recorded as having adopted it, when the model is found faulty or is withdrawn.
+Passes a notice from the team that governs a registered model to every team recorded as having adopted it: when the model is found faulty or is withdrawn, and before a new version is published. Labelled "Shared model notification" since 11 December 2026; the id `tech:capability/shared-model-fault-notification` stays (fifth open register, tech5-060 B, draft).
 
 ## Where it sits
 
@@ -102,7 +102,7 @@ None intended. The warning names the model, its governing team and the adopting 
 
 1. **What an adopting team must do.** Decided 7 December 2026 (Product Ontology 16): the team decides when to act and records the risk (Exceptions). The warning states no duty to act or deadline.
 2. **Registry statuses.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5). Decided (Product Ontology 16): faulty and withdrawn models stay findable with a warning. Still open: what the statuses are called, and whether a model the governing team calls *superseded* is warned about here.
-3. **Notices other than faults and withdrawals.** Decided 7 December 2026 (Product Ontology 16): every new version is notified too. This entry carries that notice (Exceptions); the graph description, which names only faults and withdrawals, is for the steward to widen (a label change, id unchanged). Changes that are neither a new version, a fault nor a withdrawal are not covered. Since the fourth open register (tech4-063) a proposed version is also notified before publication (Exceptions); the graph description, which does not name it, is for the steward to widen with the rest. The label may later become "Shared model notification" (a label change, id unchanged); not decided.
+3. **Notices other than faults and withdrawals.** Decided 7 December 2026 (Product Ontology 16): every new version is notified too. This entry carries that notice (Exceptions); the graph description, which names only faults and withdrawals, is for the steward to widen (a label change, id unchanged). Changes that are neither a new version, a fault nor a withdrawal are not covered. Since the fourth open register (tech4-063) a proposed version is also notified before publication (Exceptions); the graph description, which does not name it, is for the steward to widen with the rest. The label is "Shared model notification" and the description is widened to all three notices (fifth open register, tech5-060 B, 11 December 2026, draft; the id stays); the graph's label and description are for the steward to change.
 4. **Adopting teams that cannot be reached.** Who receives a warning for an adopting team whose product was handed over, retired or sold, or whose team was rebuilt, is not recorded.
 5. **The cross-domain contract.** Its Exposed and Required tables do not list the raising of a fault (from the governing team) or the warning (to each adopting team). Whether the row "shared model registry; originating team governs" carries them is taken here from the graph's relations; the contract should say so.
 6. **The adoption record.** The warning reaches only the teams Model adoption record shows. How a team's adoption reaches that record is open (cross-domain contract, open question 2); a team that uses a model without a recorded adoption is not warned.

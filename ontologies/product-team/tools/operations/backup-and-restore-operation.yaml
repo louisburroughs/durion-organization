@@ -115,6 +115,8 @@ operations:
       accepts that it overwrites production data.
     when_not_to_use: >-
       Never called by an AI agent. It approves no requirement and no disposal.
+      Records disposed of since the backup was taken are disposed of again
+      before the restore is recorded as taken effect (guarantee 9).
     inputs:
       - fact: "The approval"
         from: "pt:role/delivery-engineer"
@@ -126,7 +128,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 9]
     errors:
       - "pt.not-ready.restore-not-approved"
       - "pt.not-found.backup-not-found"

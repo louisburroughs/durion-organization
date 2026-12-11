@@ -41,9 +41,9 @@ Consensus decisions & escalation (Business Support Team, Team Management) owns w
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The Management Team's decision | The Management Team's decision on the matter, made by its own consensus; it binds the team on a decision that belongs to the team, once the team and facilitation have both failed (E-2, K-03). For a first TMLU, it cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (K-05). For the profit-share allocation, the Management Team decides only when the team and facilitation could not agree (K-06). Event id: Management's to name | depends on the matter | When the Management Team has decided |
-| The Board's answer | Where the Management Team could not agree and referred the matter to The Board on its own side (K-07), The Board's answer, on the same row; recorded by the team as "The Board's answer, given on the Management Team's referral" (fourth open register, bss4-059) | depends on the matter | When The Board has answered |
-| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register) | no | While the matter is with the Management Team |
+| The Management Team's decision | The Management Team's decision on the matter, made by its own consensus; it binds the team on a decision that belongs to the team, once the team and facilitation have both failed (E-2, K-03). For a first TMLU, it cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (K-05). For the profit-share allocation, the Management Team decides only when the team and facilitation could not agree (K-06). Event `mgmt:event/escalated-deadlock-resolution/management-decision-returned`, emitted by `hand-over-outcome`; it says whether the decision binds or, on a hiring decision, is input only (fifth open register, pt5-042, tech5-037) | depends on the matter | When the Management Team has decided |
+| The board's answer | Where the Management Team could not agree and referred the matter to the board of directors on its own side (K-07), the board's answer, on the same row; recorded by the team as "The board's answer, given on the Management Team's referral" (fourth open register, bss4-059). Event `mgmt:event/escalated-deadlock-resolution/board-answer-returned` (fifth open register, pt5-042; "board" means Durion's board of directors) | depends on the matter | When the board of directors has answered |
+| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register). Event `mgmt:event/escalated-deadlock-resolution/escalation-stalled`, from `mgmt:operation/escalated-deadlock-resolution/send-stall-notice` (fifth open register, mgmt5-006, pt5-042) | no | While the matter is with the Management Team |
 
 ## Permitted interactions
 
@@ -51,8 +51,8 @@ This is an **agreed message** from the team to the Management Team, on the team'
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Consensus decisions & escalation (Business Support Team); the Business Support consensus steward (`bss:role/bss-consensus-steward`) sends and records (E-3, K-02) | Escalate a matter after direct discussion and facilitation have failed, at any member's call (P-17); record the decision as the Management Team's, or The Board's answer as such, and apply it where it binds | Escalate before facilitation has been tried; escalate a reserved matter (it is referred, not escalated; Strategy & Governance 7); record the decision as the team's own consensus; send anything to The Board (E-0) |
-| Governance (Management Team); the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives the matter, checks that facilitation took place and records the decision (The Board, R-12, fourth open register) | Decide by the Management Team's consensus and return the decision; where it cannot agree, refer the matter to The Board on its own side and return The Board's answer on this row | Agree a member's TMLU in place of the member (K-05); decide a matter the team has not escalated |
+| Consensus decisions & escalation (Business Support Team); the Business Support consensus steward (`bss:role/bss-consensus-steward`) sends and records (E-3, K-02) | Escalate a matter after direct discussion and facilitation have failed, at any member's call (P-17); record the decision as the Management Team's, or the board's answer as such, and apply it where it binds | Escalate before facilitation has been tried; escalate a reserved matter (it is referred, not escalated; Strategy & Governance 7); record the decision as the team's own consensus; send anything to the board of directors (E-0) |
+| Governance (Management Team); the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives the matter, checks that facilitation took place and records the decision (The Board, R-12, fourth open register) | Decide by the Management Team's consensus and return the decision; where it cannot agree, refer the matter to the board of directors on its own side and return the board's answer on this row | Agree a member's TMLU in place of the member (K-05); decide a matter the team has not escalated |
 
 Business Support's facilitator (a Coaching & Advice member outside the debate) carries no message between the sides and does not send the matter (K-01, K-02). The Management Team learns the steps already taken from Consensus facilitation & escalation support, never the content of coaching; that is a separate link.
 
@@ -72,7 +72,7 @@ Business Support's facilitator (a Coaching & Advice member outside the debate) c
 | --- | --- | --- |
 | A matter is to be escalated and direct discussion and facilitation have not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | Nothing; nothing is escalated |
 | No member has called for escalation after facilitation failed | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
-| The decision, or The Board's answer, is to be recorded as the team's own consensus | `bss.declined.own-escalation-outcome-not-the-teams-decision` | It is recorded as the Management Team's decision or as The Board's answer |
+| The decision, or the board's answer, is to be recorded as the team's own consensus | `bss.declined.own-escalation-outcome-not-the-teams-decision` | It is recorded as the Management Team's decision or as the board's answer |
 | The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 3) |
 
 ## Links
@@ -84,8 +84,8 @@ Business Support's facilitator (a Coaching & Advice member outside the debate) c
 
 ## Open questions
 
-1. The event id for the decision and The Board's answer coming back is Management's to name; Governance adds the `consumes` entry for `bss:event/escalation-to-management-team/matter-escalated` on `mgmt:operation/escalated-deadlock-resolution/read-escalated-decision`.
+1. Settled; no longer open: the three events coming back are `management-decision-returned`, `board-answer-returned` and `escalation-stalled`, all from `mgmt:capability/escalated-deadlock-resolution`, consumed by `bss:operation/escalation-to-management-team/record-escalation-outcome` (fifth open register, pt5-042, mgmt5-006). Still open on Governance's side: it adds the `consumes` entry for `bss:event/escalation-to-management-team/matter-escalated` on `mgmt:operation/escalated-deadlock-resolution/read-escalated-decision`.
 2. What an escalated matter may hold, and how a matter resting on a member's TMLU is put without content that stays in the team (escalation contract, open question 7).
 3. What happens when the team reaches consensus after escalating is not recorded (escalation contract, open question 10).
-4. Whether the rows of the three teams should be one contract written once (as for hiring decisions).
+4. Settled; no longer open: one escalated-matters contract per team, with the same content items worded alike (fifth open register, tech5-035, option B).
 5. Whether precondition 4 of the escalation contract (a reserved matter is referred, not escalated) still limits anything now that a decision that belongs to the team binds (third open register apply, collision 3).

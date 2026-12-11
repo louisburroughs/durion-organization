@@ -50,7 +50,7 @@ operations:
     preconditions: [1]
     guarantees: [2, 6]
     errors:
-      - "pt.undecided.research-with-non-customers"
+      - "pt.not-permitted.discovery-research-outside-safeguards"
     permission: "pt:permission/customer-discovery-research/record-research-question"
     callers:
       roles:
@@ -98,7 +98,6 @@ operations:
       - "pt.not-permitted.discovery-research-outside-safeguards"
       - "bss.not-found.no-privacy-requirement-published"
       - "pt.undecided.research-participation-shortfall-or-withdrawal"
-      - "pt.undecided.research-with-non-customers"
     permission: "pt:permission/customer-discovery-research/record-discovery-findings"
     callers:
       roles:
@@ -107,6 +106,45 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "The safeguards and the keeping of session material are set as draft policy content (open register 3, P-57 and P-52; contract guarantees 7 and 8), with consent records kept as long as the material plus 12 months (open register 4, C-03) and use beyond the safeguards, or an approach to non-customers, only on the team's consensus (and, for a further use, the participant's fresh consent) (open register 4, P-42; guarantee 9). Open: whether findings may identify a customer or a person (the false flag on the output is Proposed), and whether anyone confirms the findings (contract open questions 4 and 6)."
+
+  # Open register 5, pt5-058 (Proposal): the capability that recorded the first consent records the new-use consent.
+  - id: "pt:operation/customer-discovery-research/record-new-use-consent"
+    purpose: "Record a discovery participant's fresh, separate consent to a new use of research material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants to use discovery research material for a purpose the safeguards applied to it
+      do not cover, once the participant has given fresh, separate consent for that use (P-42).
+    when_not_to_use: >-
+      It does not record the team's consensus: the Consensus facilitator records that, and this operation only
+      references it. Never for practitioner or usability participants: Knowledge acquisition & practitioner research
+      and Product design & UX record their own (open register 5, pt5-058).
+    inputs:
+      - fact: "A participant's fresh consent to a new use"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Separate from the first consent, and given for the stated new use only (P-42; contract guarantee 9)."
+      - fact: "The team's consensus on the new use"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Referenced, not recorded here: the Consensus facilitator's record of the team's consensus (P-42)."
+    outputs:
+      - fact: "The new-use consent record"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: []
+    guarantees: [8, 9]
+    errors:
+      - "pt.not-permitted.discovery-research-outside-safeguards"
+    permission: "pt:permission/customer-discovery-research/record-new-use-consent"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (open register 5, pt5-058): kept beside the first consent, for as long as the material it covers plus 12 months (C-03; contract guarantee 8). P-42 is draft and needs evidence (pt5-083). Open: the personal-data flag review by Data Management & Security."
 
   - id: "pt:operation/customer-discovery-research/read-discovery-findings"
     purpose: "Read the findings recorded on a customer problem or research question."
@@ -155,6 +193,6 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract exists for any hand-over of the findings, including the row to New product & ontology proposals (contract open question 2)."
   - "The Venture proposer is given no permission: the graph gives that role no edge to this capability; in a new product proposal the Customer insight steward supplies the findings to the opportunity assessment."
-  - "No operation recruits customers or records what a participant agreed to. The safeguards are now set as draft policy content (open register 3, P-57; contract guarantee 7); an operation for recording consent is not designed here. Open register 4, P-42 (guarantee 9) needs a record of the team's consensus for a non-customer approach or a further use, and of the participant's fresh consent; no operation records them yet (the Customer insight steward keeps the record)."
+  - "No operation recruits customers or records what a participant agreed to. The safeguards are now set as draft policy content (open register 3, P-57; contract guarantee 7); an operation for recording consent is not designed here. Open register 4, P-42 (guarantee 9) needs a record of the team's consensus for a non-customer approach or a further use, and of the participant's fresh consent; the participant's fresh consent is recorded by record-new-use-consent, which references the Consensus facilitator's record of the team's consensus (open register 5, pt5-058, Proposal)."
   - "The personal-data flags assume findings state problems by kind and name no person; this is a proposal and has not been reviewed by Data Management & Security."
-  - "No operation disposes of research material. The periods are now set as draft policy content (open register 3, P-52: recordings deleted 90 days after findings are written, masked notes and transcripts kept 2 years; consent records as long as the material plus 12 months, open register 4, C-03; contract guarantee 8); a disposal operation is not designed here."
+  - "No operation disposes of research material. The periods are now set as draft policy content (open register 3, P-52: recordings deleted 90 days after findings are written, masked notes and transcripts kept 2 years; consent records as long as the material plus 12 months, open register 4, C-03; contract guarantee 8). Material kept in the product research repository is disposed of by pt:operation/usability-testing/dispose-research-material (Product design & UX; open register 5, pt5-061), whose scope covers customer discovery material kept there, after a legal-hold check, with a content-free disposal record. If discovery material is kept outside the repository, this capability needs its own disposal operation (open: where it is kept is not decided)."

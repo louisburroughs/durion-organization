@@ -11,8 +11,8 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Not covered, because undecided: the route from CI/CD practices & pipeline tooling to a Product Team; how a team's
-# request comes in; whether a failing step stops a team's pipeline or release. See Open questions in
-# capabilities/pipeline-automation.md.
+# request comes in. See Open questions in capabilities/pipeline-automation.md.
+# A failed step is a result reported to the Product Team, which sets stop or continue (fifth open register, tech5-061).
 Feature: Pipeline automation
 
   Scenario: A release of the automation goes on only once the Agent tooling engineer approves it
@@ -44,3 +44,10 @@ Feature: Pipeline automation
     Given the Agent tooling engineer has approved a release of the automation
     When the approval is recorded
     Then no Product Team is required to adopt it
+
+  Scenario: A failed automation step is a result for the Product Team to act on
+    Given a Product Team runs approved automation in its own pipeline
+    When a step of the automation fails
+    Then the failure is reported to the Product Team as a result
+    And the Product Team sets whether the failure stops its own pipeline or release
+    And the Technical Team sets no default that binds and approves or blocks nothing

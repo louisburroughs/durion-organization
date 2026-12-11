@@ -30,11 +30,6 @@ operations:
         from: "mgmt:role/trade-compliance-officer"
         personal_data: false
         required: always
-      - fact: "A reserved sanctions or export-control matter a team referred"
-        from: "mgmt:subdomain/compliance"
-        personal_data: false
-        required: conditional
-        note: "Passed on inside Compliance from obligations-register-publication, which receives every reserved matter a team refers (fourth open register, bss4-049). Which operation here takes it up first is not named; it is listed here as the nearest fit."
     outputs:
       - fact: "The question as put to outside counsel"
         to: "external party: external legal counsel"
@@ -51,6 +46,40 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "How outside counsel is engaged for this work is not recorded (contract open question 4)."
+
+  - id: "mgmt:operation/trade-compliance-programme/record-referred-trade-matter"
+    purpose: "Record a reserved sanctions or export-control matter a team referred, passed on inside Compliance, for the Trade compliance officer."
+    kind: command
+    when_to_use: >-
+      Use it when record-reserved-matter-referral in obligations-register-publication passes on a
+      reserved matter that concerns sanctions or export control. The Trade compliance officer then
+      decides whether a question goes to outside counsel. An agent may help sort the matter in a
+      session the officer is driving.
+    when_not_to_use: >-
+      Do not use it to put a question to counsel; that is hand-over-counsel-question. Do not use it
+      to classify the team's product; the classification stays the team's own. It never carries a
+      fact about a person.
+    inputs:
+      - fact: "A reserved sanctions or export-control matter a team referred"
+        from: "mgmt:capability/obligations-register-publication"
+        personal_data: false
+        required: always
+        note: "Passed on inside Compliance from record-reserved-matter-referral (fourth open register, bss4-049; fifth open register, mgmt5-015 and mgmt5-016). It travels on no context-map row: both capabilities sit in Compliance."
+    outputs:
+      - fact: "The referred matter, held in Compliance for the Trade compliance officer"
+        to: "mgmt:role/trade-compliance-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 7]
+    errors: []
+    permission: "mgmt:permission/trade-compliance-programme/record-referred-trade-matter"
+    callers:
+      roles:
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (fifth open register, mgmt5-016, option B, consent). The referred matter stays off hand-over-counsel-question's input. No scenario covers the step yet."
 
   - id: "mgmt:operation/trade-compliance-programme/record-counsel-identification"
     purpose: "Record what outside counsel reports back on how a sanctions or export rule applies to the corporation."

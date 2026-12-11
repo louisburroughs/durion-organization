@@ -47,7 +47,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Its agreed content is not defined (contract open question 2); until then the interim method is stated in the view (survey decision, Financial Advisory 2)."
+        note: "Its content is decided (fifth open register, P-29 A): direct costs only, corporate costs not allocated to products. Until Accounting & financial reporting puts it in force as an accounting policy (X6), the interim method is stated in the view (survey decision, Financial Advisory 2). Lost card chargebacks and their fees, and services revenue, count in the product that made the sale (P-09 A)."
       - fact: "Reporting standards"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false

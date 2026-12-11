@@ -73,7 +73,7 @@ Feature: TMLU negotiation
     When the dispute is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
     And the Management Team's decision binds the team
-    And the team sends nothing to The Board itself
+    And the team sends nothing to the board of directors itself
     And no negotiated commitments stand as the member's TMLU meanwhile; a current TMLU stands
 
   Scenario: A placed person is not negotiated with before the team admits the person

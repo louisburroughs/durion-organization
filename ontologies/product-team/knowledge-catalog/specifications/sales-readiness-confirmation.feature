@@ -45,3 +45,10 @@ Feature: Sales readiness confirmation
     Given sales has recorded that it is not ready for a launch
     When the team decides by consensus whether to wait or to go without sales
     Then the launch waits, unless the team has decided to go without it
+
+  Scenario: Sales readiness is confirmed only when the sales minimum list is met
+    Given a launch that sells has been taken in
+    And the sales minimum list is: the billing hand-over is accepted, standard terms are available, the sales roles are briefed, and for new markets abroad the trade-screening route is in place
+    When an item on the list, or an item the team added for this launch, is not met
+    Then sales readiness is not confirmed
+    And nothing on the list makes another area a gate on the launch

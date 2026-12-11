@@ -17,8 +17,8 @@
 #          follows the common route (Technical, Team Management 2; Coaching & Advice 1), which since The Board's E-0 to E-3
 #          (10 December 2026) ends in a binding Management Team decision; the effect of a profit-rule change is
 #          explained before its effective date (Financial Advisory 11).
-# Not specified because undecided: uses of the share other than payments to members; a person who joined or left during
-#          the period; a member's personal stake; an allocation that does not add up to the share; the context-map row that
+# Not specified: a person who joined or left during the period (P-08 applies; the pro rata payment is Bonus payout's,
+#          bss5-052). Not specified because undecided: uses of the share other than payments to members; a member's personal stake; an allocation that does not add up to the share; the context-map row that
 #          carries the agreed allocation to Payroll & benefits. See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating among members the Business Support Team's agreed percentage of total company profits.
@@ -72,7 +72,7 @@ Feature: Profit-share allocation
     And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate
     And a matter still unresolved is sent by the Business Support consensus steward to the Management Team for a decision
     And the Management Team's decision binds the team and is recorded as the Management Team's, not as the team's consensus
-    And nothing is sent from the team to The Board
+    And nothing is sent from the team to the board of directors
 
   # Steward survey, Financial Advisory 11 (7 December 2026).
   Scenario: A profit-rule change is explained before it applies

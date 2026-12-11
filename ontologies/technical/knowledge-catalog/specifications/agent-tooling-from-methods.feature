@@ -14,7 +14,7 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Use beyond the origin means at least one Product Team other than the origin team (P-77, third open register);
-# test data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only (P-78).
+# test data is synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts only (P-78).
 # The Agent methods engineer approves the selection and the Agent tooling engineer prepares it (R-07, fourth open register).
 # Not covered, because undecided: what happens to approved tooling when its method is revised.
 # See Open questions in capabilities/agent-tooling-from-methods.md.
@@ -67,11 +67,11 @@ Feature: Agent tooling from methods
     When the Agent tooling engineer has prepared the selection and shown that use
     Then the method is selected for tooling only once the Agent methods engineer approves the selection
 
-  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) are used to test the tooling
+  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data that relates to no person, Durion's non-personal artifacts) are used to test the tooling
     Given tooling is being built from a selected method in a tools-development sandbox
     When customer or personal data is offered to test it
     Then the data does not go into the sandbox
-    And the tooling is tested only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts
+    And the tooling is tested only with synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts
 
   Scenario: Approved tooling follows the full innovation path
     Given the Agent methods engineer has approved the built tooling

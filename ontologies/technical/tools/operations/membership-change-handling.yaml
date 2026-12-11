@@ -193,6 +193,39 @@ operations:
     open: false
     open_note: ""
 
+  # Fourth open register bss4-056; fifth open register tech5-028 (W) and R-01 (The Board, 11 December 2026).
+  - id: "tech:operation/membership-change-handling/issue-member-count"
+    purpose: "Give the Technical Team's member count at the end of a reporting period, as a number only with no names, for the small-group rule in a usage report."
+    kind: command
+    when_to_use: >-
+      Use it when Business Support's Service usage & demand reporting needs to know, at the end of a reporting
+      period, whether the Technical Team has fewer than 5 members (P-15; bss4-056).
+    when_not_to_use: >-
+      It names no member and gives nothing about anyone's role, TMLU or employment. Only whether the team has
+      fewer than 5 members enters the report; the count is not copied into it. It is not a membership record.
+    inputs:
+      - fact: "Who the members of the Technical Team are"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Read only to count; no name leaves the team."
+    outputs:
+      - fact: "The team's member count: a number only, no names"
+        to: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        note: "Taken by the receiver as an input fact; no event is named for it (bss4-056)."
+    preconditions: []
+    guarantees: [9]
+    errors: []
+    permission: "tech:permission/membership-change-handling/issue-member-count"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: "Settled: bss4-056 (fourth open register) for every team; the Membership coordinator gives the count (R-01, fifth open register, The Board, 11 December 2026). Operation added by tech5-028."
+
 events:
   - id: "tech:event/membership-change-handling/team-members-resignation"
     direction: emits

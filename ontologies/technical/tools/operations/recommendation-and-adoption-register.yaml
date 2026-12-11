@@ -94,7 +94,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: false
         required: conditional
-        note: "For an adoption by the corporation, entered directly by the Workplace technology administrator, because a corporate adoption has no shipped-component record (R-28; fourth open register, tech4-048). Carried on the row Workplace technology & support to Reusable frameworks & components, 'Corporate adoption of a recommended item, recorded in the register (R-28)' (mgmt4-055)."
+        note: "For an adoption by the corporation, entered directly by the Workplace technology administrator, because a corporate adoption has no shipped-component record (R-28; fourth open register, tech4-048). Carried on the row Workplace technology & support to Reusable frameworks & components, 'Corporate adoption of a recommended item, recorded in the register (R-28)' (mgmt4-055), sent by mgmt:capability/workplace-technology-planning (fifth open register, mgmt5-040)."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
@@ -226,7 +226,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written. Two context-map rows now carry adoptions into the register (Product engineering, widened under pt4-061; Workplace technology & support, mgmt4-055), but no cross-domain contract is written for either; no row carries the register out to Business Support or the Management Team, or the retention rules and legal holds to it (contract open question 5). They are named as input facts only."
+  - "No event is written. Two context-map rows now carry adoptions into the register (Product engineering, widened under pt4-061; Workplace technology & support, mgmt4-055), but no cross-domain contract is written for either yet (decided in the fifth open register, tech5-033 A: mgmt5-080, then pt5-027); no row carries the register out to Business Support or the Management Team, or the retention rules and legal holds to it (contract open question 5). They are named as input facts only."
   - "The mode is deterministic ('a system can update from recommendation and adoption events'), yet every command is called by a role: which events would drive the register by rule alone is not recorded (contract open question 2)."
   - "No operation reconciles the register with products' shipped-component records: when and against what is not decided (contract open question 3)."
   - "No operation records a legal hold on the register: how a hold reaches the Technical Team is not recorded (contract open question 6)."

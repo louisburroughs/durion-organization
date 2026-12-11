@@ -32,6 +32,7 @@ Promises the Management Team's members that the team's reported spending is comp
 | The Management Team's own spend report | The team's expense and company-card spend for the period, against its budget | Payables (`mgmt:capability/team-spend-reporting`; graph relation). No context-map row | Open; flagged yes until decided (Team spend reporting contract) | always |
 | The team's actuals from the books | The team's recorded spending | Accounting & financial reporting (graph relation). No context-map row | Open; flagged yes until decided | Open: whether beside the report or only through it |
 | What counts as drift | The measure by which spending has departed from the budget | Open: not set | no | Open |
+| The team's usage report for the period | What the Management Team used of Business Support's services, counted per team and per service, as information and never as a charge; event `bss:event/team-usage-reporting/usage-report` | Service usage & demand reporting, Business Support Team, under `bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports`; read by the Management budget steward (R-09) | no | when issued (fifth open register bss5-024; bss4-015) |
 
 ## Outputs
 

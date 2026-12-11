@@ -115,3 +115,11 @@ Feature: Service credit and refund decisions
     When unused prepayments are to be refunded
     Then they are refunded by rule under the retirement decision and not decided here
     And a discretionary credit is still decided in Customer success & accounts until the team is gone, and by Product portfolio management after that
+
+  # Open register 5, P-18 (The Board, 11 December 2026; draft). The dollar cap applies to the whole credit,
+  # but its dollar amount is not known until the budgets are approved, so no scenario checks it.
+  Scenario: A credit that concerns several products is split by product
+    Given a credit or refund is considered that concerns more than one product
+    And the team states in its request how the credit is split by product
+    When it is measured against the team pricing limit
+    Then each part is tested against the current monthly fee of the product it concerns

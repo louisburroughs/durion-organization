@@ -72,7 +72,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- Who holds the Mentor role (a role question for the team's consensus; the definitions are set: P-30 to P-32).
+- Who holds the Mentor role (the team's consensus, on a proposal by the Talent pathway steward: R-08, fifth open register; the definitions are set: P-30 to P-32).
 - Mentor load and availability are not noted, or are out of date.
 - The shortfall could be closed without a hire (`tech:journey/mentor-capacity`, stage 3, "Team decision on how to close the shortfall"; `tech:journey/mentor-development`). The choice is the team's, not this capability's.
 
@@ -120,4 +120,4 @@ The retention schedule and legal holds reach the records each team keeps itself 
 6. **What happens to a raised shortfall that is closed** by a hire, a member prepared to mentor, or fewer people in development: whether it is withdrawn, and by which role, is not recorded.
 7. **Whether a hire may be made to close a shortfall when the comparison shows enough**, or the other way round. Not this capability's: the staffing need is the team's to state.
 8. **Mentor capacity and a placement by the Management Team.** `tech:journey/graduate-and-developing-employee-placement`, stage 2, records as a gap whether the team selects the people placed with it or accepts every placement; what a shortfall means for a placement is therefore open and not specified here.
-9. **Role question, parked:** who holds the Talent pathway steward and Mentor roles is a role question for the Management domain map's open questions.
+9. **Who holds the Talent pathway steward and Mentor roles.** *Closed (R-08, The Board, fifth open register, 11 December 2026):* the Talent pathway steward (`tech:role/talent-pathway-steward`) proposes a member to hold the Mentor role when mentor capacity needs one, and checks that the member is not a person in development; the team then reaches consensus on the holding. Contributing: the Capability assessor (evidence that the member is not in development) and the Consensus facilitator (convenes the consensus). *Closed (R-09, The Board, fifth open register, 11 December 2026):* holding the Talent pathway steward role is a responsibility given to a member in their TMLU after the team's consensus; the TMLU steward (`tech:role/tmlu-steward`) is accountable and the Consensus facilitator (`tech:role/consensus-facilitator`) convenes that consensus. Who may hold it (for example, whether the holder must be an experienced mentor) is policy content no source sets.

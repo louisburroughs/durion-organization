@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-015, mgmt5-016)
 ---
 
 # Trade-compliance programme: capability contract
@@ -35,7 +36,7 @@ Promises every Product Team a published programme and the guidance it needs to c
 | The obligations register | Published obligations with their required controls (Management glossary) | Compliance (`mgmt:capability/obligations-register-publication`) | no | Open: how the programme relates to it (entry, open question 6) |
 | Trade-compliance advice | Advice on which constraints apply and why (Business Support glossary) | Regulatory & compliance advisory (Business Support Team). Open: no context-map row carries it to Compliance | no | when the Trade compliance officer asks for it |
 | The product's classification | How a Product Team has classified its own product, naming the product and the programme version it was made under (steward survey, Business Support, Legal 15) | Product engineering (Product Team) (`pt:capability/product-trade-classification`), handed back by a team member | no | when a team hands one over |
-| A reserved sanctions or export-control matter a team referred | A sanctions or export-control matter a team referred to Compliance as reserved, passed on inside Compliance from `mgmt:capability/obligations-register-publication`, which receives every reserved matter (fourth open register, bss4-049; same subdomain, no new row) | Compliance (`mgmt:capability/obligations-register-publication`) | no | when a team refers one |
+| A reserved sanctions or export-control matter a team referred | A sanctions or export-control matter a team referred to Compliance as reserved, passed on inside Compliance from `mgmt:capability/obligations-register-publication`, which receives every reserved matter (fourth open register, bss4-049; same subdomain, no new row). It is taken in by its own recording step, not by the hand-over to counsel (fifth open register, mgmt5-016) | Compliance (`mgmt:capability/obligations-register-publication`) | no | when a team refers one |
 
 ## Outputs
 
@@ -60,6 +61,7 @@ Promises every Product Team a published programme and the guidance it needs to c
 4. Compliance classifies no product: a team that asks has the guidance and may ask Business Support for advice, and the classification stays its own (scenario "Compliance does not classify a team's product"; policy points 2 and 3).
 5. A classification a team member hands over is recorded in Compliance as given, without review, naming the product and the programme version it was made under, and is available to sanctions and export screening (scenarios "A team's classification is held in Compliance for screening" and "A classification is recorded as given"; `pt:journey/product-trade-classification`, outcome; steward survey, Business Support, Legal 15). A team member's question about classification enters advice at stage 1 of `bss:journey/trade-compliance-advice`, not here.
 6. Advice informs the programme and does not decide it (policy point 3; `bss:catalog/contract/trade-compliance-advice`, guarantee 5).
+7. A reserved sanctions or export-control matter a team referred is recorded in Compliance for the Trade compliance officer, who then decides whether a question goes to outside counsel; recording it approves or stops nothing the team does (fifth open register, mgmt5-016, consent; draft; no scenario yet).
 
 ## Error behaviour
 

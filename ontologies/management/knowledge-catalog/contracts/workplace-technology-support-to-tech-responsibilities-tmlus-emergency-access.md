@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041, mgmt3-110)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (W rows mgmt4-018, tech4-024)
   - mgmt:catalog/contract/break-glass-access-custody
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-008; W row mgmt5-071)
 ---
 
 # The Technical Team's request for emergency access: cross-domain contract
@@ -47,8 +48,9 @@ Source capability: the Technical operation that sends the request is work item t
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset |
+| That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
-No event carries the record back yet (open question 1).
+Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `tech-team-management`'s to name.
 
 ## Required
 
@@ -93,5 +95,5 @@ Kind of interface: a service to a team, as a customer; not an approval gate. The
 
 ## Open questions
 
-1. Neither the request event nor an event carrying the record of the use back is named: `tech-team-management` names the first with its sending operation (tech4-024); the team's consuming operation for the second is not named.
+1. Decided (fifth open register, mgmt5-008): `mgmt:event/break-glass-access-custody/emergency-access-used` carries the use back. Open: the request event (`tech-team-management`'s Proposal: `tech:event/responsibility-cover-planning/emergency-access-requested`, with no `events` entry on its side yet; mgmt5-071) and the team's consuming operation for the use.
 2. What makes an account critical, who names the authorised holder and what a reset consists of stay open (capability contract, open questions 3, 4 and 6).

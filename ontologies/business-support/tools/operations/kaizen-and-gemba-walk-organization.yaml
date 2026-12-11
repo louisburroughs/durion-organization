@@ -82,17 +82,23 @@ operations:
         personal_data: false
         required: always
         note: "Also from the Business Support Team's own Project management (no context-map row)."
+      - fact: "A checked anonymised pattern"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: conditional
+        note: "Optional input. From bss:capability/anonymised-pattern-sharing, when the Improvement walk host offers a pattern as a theme for the walk; carries the fact that the stage 4 check in Data protection impact checks was passed. Shown as a theme from Business Support's coaching practice, not a team's improvement (fifth open register, bss5-034, bss5-035)."
     outputs:
       - fact: "Walk plan"
         to: "bss:role/improvement-walk-host"
         personal_data: false
-    preconditions: [1, 2]
+    preconditions: [1, 2, 3]
     guarantees: [3, 5, 7, 8]
     errors:
       - "bss.not-ready.no-walk-due-or-improvement-offered"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
       - "bss.undecided.walk-form-for-remote-teams"
       - "bss.not-permitted.walk-material-withheld"
+      - "bss.not-permitted.pattern-not-checked-for-walk"
     permission: "bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan"
     callers:
       roles:

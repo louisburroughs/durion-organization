@@ -67,6 +67,14 @@ Feature: Pattern catalog curation
     When Pattern catalog curation considers the matching pattern
     Then it decides to revise or withdraw the pattern
 
+  # Guarantee 10 of the capability contract (fifth open register, tech5-024, 11 December 2026).
+  Scenario: A pattern withdrawn on notice leaves teams free to keep using it
+    Given a pattern has been withdrawn from the catalog on notice that its reference architecture is retired
+    When a team that uses the pattern carries on with its work
+    Then the pattern is no longer in the catalog and is not offered as a candidate for a standard
+    And nothing changes in any product
+    And no team is required to stop using it
+
   Scenario: A catalogued pattern binds no team and is not a standard
     Given a pattern is in the pattern catalog
     When a team considers it

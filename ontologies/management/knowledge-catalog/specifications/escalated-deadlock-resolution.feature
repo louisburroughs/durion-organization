@@ -20,7 +20,7 @@
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # Settled in the fourth open register (11 December 2026) and now covered: the stall notice (P-09); a team
-# that resolves the matter itself after escalating (pt4-038); the referral to The Board recorded in
+# that resolves the matter itself after escalating (pt4-038); the referral to the board (Durion's board of directors) recorded in
 # Own-deadlock handling by the Management Team's Consensus facilitator (K-07, mgmt4-035). A hiring decision
 # still without consensus after the Management Team's input is settled by K-04: no vacancy, nobody handed over.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
@@ -115,40 +115,40 @@ Feature: Escalated deadlock resolution
     And the team's Consensus facilitator records it as the Management Team's decision, apart from the team's own consensus
 
   # open-register-3/REVISIT.md (E-0)
-  Scenario: A team does not send a matter to The Board
+  Scenario: A team does not send a matter to the board
     Given the Management Team has returned its decision on a team's escalated matter
     And the team does not agree with it
-    When a member of the team asks for the matter to go to The Board
-    Then nothing is put to The Board from the team
+    When a member of the team asks for the matter to go to the board
+    Then nothing is put to the board from the team
     And the Management Team's decision stands
 
   # open-register-3/REVISIT.md (E-0, E-3)
-  Scenario: The Board weighs in only when the Management Team cannot agree
+  Scenario: The board weighs in only when the Management Team cannot agree
     Given a team has escalated a decision to the Management Team
     And the Management Team cannot reach consensus on the resolution
-    When the matter is referred to The Board
+    When the matter is referred to the board
     Then the Management Team's Consensus facilitator records the referral in own-deadlock handling, as a team's matter
-    And the matter goes to The Board with no CEO-or-CTO step
+    And the matter goes to the board with no CEO-or-CTO step
     And Governance puts the matter to the board through board reporting
-    And the status quo stands until The Board answers
+    And the status quo stands until the board answers
 
   # confirm-apply/BOARD-ANSWERS.md (C-02); open-register-3/REVISIT.md (E-2, E-3); open-register-4 (mgmt4-035, bss4-059)
-  Scenario: The Board's answer comes back through the Management Team and binds the team
-    Given the Management Team could not agree on a team's escalated matter that belongs to the team and referred it to The Board
-    And The Board has answered it
+  Scenario: The board's answer comes back through the Management Team and binds the team
+    Given the Management Team could not agree on a team's escalated matter that belongs to the team and referred it to the board
+    And the board has answered it
     When own-deadlock handling records the answer and passes it on
     Then the answer is returned to the team on the row that carries the Management Team's decision back
     And the answer binds the team
-    And the team's Consensus facilitator records it as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus
+    And the team's Consensus facilitator records it as "The board's answer, given on the Management Team's referral", apart from the team's own consensus
 
   # open-register-3/CONFIRMATIONS-3.md (K-03, K-04); open-register-4 (mgmt4-014: C-32's "direction" read as input)
-  Scenario: The Board's answer on a hiring decision is input, not a decision
-    Given the Management Team could not agree on a team's escalated hiring decision and referred it to The Board
-    And The Board has answered it
+  Scenario: The board's answer on a hiring decision is input, not a decision
+    Given the Management Team could not agree on a team's escalated hiring decision and referred it to the board
+    And the board has answered it
     When own-deadlock handling records the answer and passes it on
     Then the answer is returned to the team on the row that carried the matter out as input
     And the team must still reach consensus itself
-    And no vacancy is opened and nobody is handed over on The Board's answer alone
+    And no vacancy is opened and nobody is handed over on the board's answer alone
 
   Scenario: The outcome of an escalated hiring decision is input to the team
     Given a team has escalated a hiring decision after consensus facilitation
@@ -208,7 +208,7 @@ Feature: Escalated deadlock resolution
     Given Business Support and Shared services management disagree on a service agreement
     When the disagreement is raised
     Then a Coaching & Advice member with no part in the service helps the two sides agree
-    And if they still disagree, the CEO or the CTO gives direction, then The Board answers
+    And if they still disagree, the CEO or the CTO gives direction, then the board answers
     And the current agreement stays in force meanwhile
     And it is not decided as an escalated deadlock
 

@@ -15,13 +15,15 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043: the declaration
 #          arrives on the two-way row), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md
-#          (tech4-073 links 1 to 3; tech4-060 part 3: the last two scenarios)
+#          (tech4-073 links 1 to 3; tech4-060 part 3: the two scenarios before the last),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-22, tech5-068: the
+#          last scenario; The Board, 11 December 2026)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
 # decision.
-# Not covered, because undecided: whether "every team" includes Business Support and the Technical Team;
-# whether the method waits for the replacement vendor's selection. See Open questions in
+# Not covered, because undecided: whether "every team" includes Business Support and the Technical Team.
+# See Open questions in
 # capabilities/cross-team-migration-method.md.
 Feature: Cross-team migration method
 
@@ -85,3 +87,10 @@ Feature: Cross-team migration method
     Then the method goes to CI/CD practices & pipeline tooling so that the tooling is matched to it
     And the matched tooling, or notice that it cannot be ready, comes back
     And no tooling is supplied by Cross-team migration method itself
+
+  Scenario: The method does not wait for the replacement vendor
+    Given Shared services management has declared a mandatory change that needs a replacement vendor
+    And Component sourcing has not yet given its build-or-buy result
+    When the Portability method steward has decided the method and it has been tried
+    Then the method is supplied without waiting for the build-or-buy result
+    And the request for the replacement vendor is one of the method's steps

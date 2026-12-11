@@ -94,13 +94,13 @@ Edges within `pt:journey/production-environment-establishment` only.
 - Specification: [`../specifications/recovery-exercising.feature`](../specifications/recovery-exercising.feature)
 - Rules: none in the catalog.
 - Decisions: Product Team domain map, Decisions from review, "Who owns the product's AI agent in production?" (approved backup and recovery requirements).
-- Cross-domain contracts it relies on: none written. The row SRE to Enterprise risk (recovery results, mgmt4-056 row 3) is to be drawn by the cartographer and has no cross-domain contract or event id yet; the row "SRE | observability practices & tooling" has no cross-domain contract.
+- Cross-domain contracts it relies on: [`sre-to-enterprise-risk-recovery-results.md`](sre-to-enterprise-risk-recovery-results.md) (draft; its id and the event `pt:event/recovery-exercising/recovery-results-reported` are Proposals, fifth open register, pt5-030) on the row SRE to Enterprise risk (mgmt4-056 row 3); the row "SRE | observability practices & tooling" has no cross-domain contract.
 
 ## Open questions
 
 Question 4 was for the steward; the rest are parked.
 
-1. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, 11 December 2026): SRE sends them to Enterprise risk (`mgmt:capability/corporate-continuity-planning`) as a report, never a gate (guarantee 6). `pt.undecided.recovery-results-to-enterprise-risk` is no longer cited. Still open: the cross-domain contract and its event id, and whether stage 8 of the assurance journey uses this capability (a graph question for the steward).
+1. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, 11 December 2026): SRE sends them to Enterprise risk (`mgmt:capability/corporate-continuity-planning`) as a report, never a gate (guarantee 6). `pt.undecided.recovery-results-to-enterprise-risk` is no longer cited. The cross-domain contract and its event id are written as Proposals (fifth open register, pt5-030) until `mgmt-risk-compliance` agrees; stage 8 of the assurance journey uses this capability (pt5-047).
 2. **The approved requirements are not written.** Until they are, the team's own recorded targets are used (Product Development 6).
 3. **Whether a rehearsal may touch production** or runs in a copy or a non-production environment.
 4. **Whether a failed or missing first rehearsal stops the product going live.** Settled on 7 December 2026 (Product Development 6): yes; a go-live readiness check in SRE requires a passed recovery rehearsal and working monitoring. That check is the capability `pt:capability/go-live-readiness-check` (open register, pt-043; contract [`go-live-readiness-check.md`](go-live-readiness-check.md)).

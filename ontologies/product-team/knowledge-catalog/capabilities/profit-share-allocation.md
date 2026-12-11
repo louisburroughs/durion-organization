@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-28)
 ---
 
 # Profit share allocation
@@ -74,7 +75,7 @@ Agreeing the split pays nobody and commits no fund to a use.
 ## Exceptions
 
 - **No calculated profit participation.** There is nothing to split.
-- **The team does not reach consensus.** No split stands and nothing goes toward Bonus payout while consensus fails (Human Resources 13); the route is the common one of Consensus decision-making: Business Support's facilitation, then the Consensus facilitator sends the matter to the Management Team for a decision, which binds the team only when the team and facilitation have both failed to agree; an allocation the team agrees needs no outside approval (K-06, The Board, 10 December 2026); The Board weighs in only if the Management Team itself cannot agree, and the team never sends the matter to The Board (`pt.declined.consensus-not-reached`; escalation path E-0 to E-3, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, The Board, 10 December 2026, superseding the route to Governance).
+- **The team does not reach consensus.** No split stands and nothing goes toward Bonus payout while consensus fails (Human Resources 13); the route is the common one of Consensus decision-making: Business Support's facilitation, then the Consensus facilitator sends the matter to the Management Team for a decision, which binds the team only when the team and facilitation have both failed to agree; an allocation the team agrees needs no outside approval (K-06, The Board, 10 December 2026); the board of directors weighs in only if the Management Team itself cannot agree, and the team never sends the matter to the board (`pt.declined.consensus-not-reached`; escalation path E-0 to E-3, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, The Board, 10 December 2026, superseding the route to Governance).
 - **A vote is proposed.** It settles nothing ([`consensus-not-voting`](../invariants/consensus-not-voting.md)).
 - **Someone outside the team would allocate the share.** The allocation is the team's own ([`team-allocates-its-own-profit-participation`](../policies/team-allocates-its-own-profit-participation.md)).
 - **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). A stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2), and that member declares it and stands aside (Management other 18).
@@ -113,7 +114,7 @@ The journeys "Setting the bonus structure and sending bonuses for payout" and "C
 ## Open questions
 
 1. **Whether marketing, bonuses and R&D are the only uses**, and whether the whole share must be split in the period (carry-over of unallocated or unspent funds is not decided).
-2. **A nil share or a loss**: what, if anything, is allocated (domain map, open question 4).
+2. **A nil share or a loss**: what, if anything, is allocated (domain map, open question 4). Settled in part (fifth open register, P-28 option A, The Board, 11 December 2026; draft): a held portion stays in the team's share and is carried into the team's next allocation, split by consensus as usual; the time limit after which it lapses to the company is not set (contract guarantee 10).
 3. Settled (Finance 2): a stake every member shares is declared but does not stop the split; only a stake particular to one member counts, and that member declares it and stands aside (Management other 18).
 4. **Whether an agreed split can be changed** once funds have been committed. A correction to bonus allocations before payment that changes the split comes back to the team's consensus (Finance 4); after payment, or after marketing or R&D funds are committed, is not recorded.
 5. **No context-map row** carries the proposed split to Consensus decisions & escalation or the agreed split back; the graph shows the relation. The team decision record holds the split (Finance 4), so a message carrying it there is needed between the two domains.

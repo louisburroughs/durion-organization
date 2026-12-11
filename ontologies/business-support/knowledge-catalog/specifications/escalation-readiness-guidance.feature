@@ -45,7 +45,7 @@ Feature: Escalation readiness guidance
     When the team asks which resolution steps remain
     Then the guidance says the team's Consensus facilitator may send the matter to the Management Team for a decision
     And no test of how stuck the team is applies
-    And the guidance does not name The Board as a step the team may take
+    And the guidance does not name the board of directors as a step the team may take
 
   Scenario: Other earlier steps are information only
     Given a team cannot reach consensus on a matter

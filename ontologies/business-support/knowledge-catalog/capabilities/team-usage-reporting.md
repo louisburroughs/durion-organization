@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-056, bss4-057, bss4-058)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-16, R-01)
 ---
 
 # Team usage reporting
@@ -60,16 +61,15 @@ Settled by a recorded source:
 - **Named people.** A report counts usage per team and per service only, with no named individuals and so no personal data (same decision); the requester's name and the request as the team worded it are never copied into it (confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
 - **A small team's use of a confidential service.** No group under 5 is reported. For a team with fewer than 5 members, its use of a confidential service (coaching, conflict coaching) is counted only in one Business Support-wide total, never in its own report (P-15, The Board, 10 December 2026, with the people-risk threshold mgmt3-084).
 - **How the reports reach the Technical Team, the Management Team and the Business Support Team itself.** On their context-map rows (C-11), each with a cross-domain contract copied from the Product Team's, carrying the one event `bss:event/team-usage-reporting/usage-report` (bss3-045).
-- **Whether a team has fewer than 5 members.** Each team's own Membership & hiring gives its member count at the end of the reporting period, as a number only with no names; only yes or no ("fewer than 5") enters the report (bss4-056, fourth open register, 11 December 2026).
-- **Where the Business Support-wide total of confidential-service use goes.** It is published as one line with the period's usage reports, readable by every team that may read them, and used by the Service demand analyst for capacity. The line is published only when it covers two or more teams with fewer than 5 members; otherwise it is merged into the next period's line. Its counts come from service request counts only, never from coaching records (bss4-057, fourth open register, 11 December 2026).
+- **Whether a team has fewer than 5 members.** Each team's own Membership & hiring gives its member count at the end of the reporting period, as a number only with no names; only yes or no ("fewer than 5") enters the report (bss4-056, fourth open register, 11 December 2026). Each team's membership role gives the count: `pt:role/membership-coordinator`, `tech:role/membership-coordinator`, `mgmt:role/management-membership-steward`, `bss:role/bss-membership-coordinator`; the Service demand analyst receives it and uses it only for the small-group rule (R-01, fifth open register, The Board, 11 December 2026).
+- **Where the Business Support-wide total of confidential-service use goes.** It is published as one line with the period's usage reports, readable by every team that may read them, and used by the Service demand analyst for capacity. The line is published only when it covers two or more teams with fewer than 5 members; otherwise it is merged into the next period's line. Its counts come from service request counts only, never from coaching records (bss4-057, fourth open register, 11 December 2026). Merging sends no reason; a reason goes to Enterprise risk only when the line is withheld, that is, it still does not cover two or more teams with fewer than 5 members after a number of periods not yet set. The reason gives the periods and "withheld under P-15" only, never a count or a team (P-16, option A, fifth open register, The Board, 11 December 2026).
 - **Contract support's deal requests.** Contract support reports each deal request as a count only, one per team per period, never with deal terms, customer names, values or the request's wording; the request itself still goes straight to Contract support (bss4-058; bss3-047). The count reaches the report through the recorded service usage.
 
 Not settled; each is an open question:
 
 - A team used nothing in the reporting period: whether a report is still issued is not recorded.
 - The journey *Reporting service usage to teams* still has a gap at stage 2, "No capability covers making sure usage reports show no coaching or TMLU content".
-- Which role in each team gives the member count (a role question, `bss-team-management`).
-- Whether P-15's "reason sent to Enterprise risk" applies when the confidential-service line is merged (C15, parked in the Business Support domain map's open questions; contract open question 8).
+- The number of periods after which a merged confidential-service line is withheld (P-16 leaves the figure open), and the operation, event and context-map row that carry the reason to Enterprise risk (contract open question 8).
 
 ## Rules it depends on
 

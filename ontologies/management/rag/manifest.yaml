@@ -1137,3 +1137,30 @@ sources:
     licence: "US federal government work; linked only, not stored"
     reviewed: 2026-12-05
     notes: "Cited in research note mgmt:rag/research-note-benefit-programme-federal-frame."
+  - id: mgmt:rag/research-note-record-retention-legal-hold-sanctions
+    title: "Research note: record retention, legal hold and sanctions records (US federal, Canada federal)"
+    kind: research-note
+    path: sources/research-notes/record-retention-legal-hold-sanctions-federal.md
+    area: human-resources
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-11
+    notes: "Evidence from the fifth open register E-01 run (11 December 2026). Paraphrase of fetched pages; verify wording before relying on it. States not checked. Not policy."
+  - id: mgmt:rag/ecfr-31-501-601
+    title: "31 CFR 501.601, OFAC recordkeeping (eCFR)"
+    kind: regulation
+    url: "https://www.ecfr.gov/current/title-31/part-501/section-501.601"
+    area: risk-and-compliance
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-11
+    notes: "Cited in research note mgmt:rag/research-note-record-retention-legal-hold-sanctions."
+  - id: mgmt:rag/irs-how-long-should-i-keep-records
+    title: "How long should I keep records? (IRS)"
+    kind: other
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+    area: finance
+    owner: TBD
+    licence: "US federal government work; linked only, not stored"
+    reviewed: 2026-12-11
+    notes: "Cited in research note mgmt:rag/research-note-record-retention-legal-hold-sanctions."

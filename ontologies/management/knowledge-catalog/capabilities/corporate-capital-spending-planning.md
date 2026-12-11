@@ -70,7 +70,7 @@ Settled by a source:
 - **A larger item is not decided inside the team.** It goes to the board (domain map, Decisions from review, "Where does approval of the corporation's own capital spending sit?").
 - **A larger item the board has not approved is not approved.** The board's approval comes back as the board gave it, never as an approval it has not given ([Board reporting](board-reporting.md) contract, guarantees 3 and 4).
 - **Portfolio capital, retained funds, another team's funding.** Not planned here; taken to Capital planning (portfolio capital policy).
-- **No consensus on a routine item.** It is not a decision of the team; the route for the Management Team's own deadlocks applies ([Own-deadlock handling](own-deadlock-handling.md)): Business Support's coaching, then the CEO or the CTO, whose answer is direction, then The Board if there is still no consensus (third open register, E-1).
+- **No consensus on a routine item.** It is not a decision of the team; the route for the Management Team's own deadlocks applies ([Own-deadlock handling](own-deadlock-handling.md)): Business Support's coaching, then the CEO or the CTO, whose answer is direction, then the board of directors if there is still no consensus (third open register, E-1).
 - **Routine or larger.** An item is routine only if it is in the board-approved annual budget, is not a single commitment above 5% of the annual operating budget, and does not commit the corporation for longer than 12 months; anything else goes to the board (third open register, P-39, mgmt3-079).
 
 Not settled; each is an open question:

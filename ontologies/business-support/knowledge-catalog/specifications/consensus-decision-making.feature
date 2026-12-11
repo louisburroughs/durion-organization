@@ -28,7 +28,7 @@
 # Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): the same route holds for every other
 #          matter: facilitation, then the Management Team for a decision, which binds the team except on a hiring
 #          decision, where it is input and the matter goes back to the team. The consensus steward sends the matter and records the decision as the
-#          Management Team's. The team never sends a matter to The Board. This replaces Strategy & Governance 6,
+#          Management Team's. The team never sends a matter to the board of directors. This replaces Strategy & Governance 6,
 #          pt2-039, C-02 A and Q-086 option B (the board's answer recorded by the team) and C-32 as far as it concerns
 #          the board's answer binding a team. Further specified in escalation-to-management-team.feature.
 Feature: Consensus decision-making
@@ -108,4 +108,4 @@ Feature: Consensus decision-making
     When the Management Team's decision comes back
     Then the matter is settled for the team by the Management Team's decision
     And the Business Support consensus steward records it as the Management Team's decision, not as what the team decided
-    And nothing is sent from the team to The Board
+    And nothing is sent from the team to the board of directors

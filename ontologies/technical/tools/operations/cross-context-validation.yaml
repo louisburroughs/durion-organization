@@ -87,7 +87,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result is a true account of the trials, before it stands."
     open: true
-    open_note: "Contract open questions 1 and 2: the route the tooling takes here, and which record shows use beyond the origin team. Sandbox data is settled (P-78, confirmed K-21: public data and Durion's own non-personal artifacts allowed; P-21 conditions for a copy of a product's application; C-05 masking before hand-over). The row for a run in a Product Team's own sandbox is agreed (tech3-034). Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
+    open_note: "Contract open questions 1 and 2: the route the tooling takes here, and which record shows use beyond the origin team. Sandbox data is settled (P-78, confirmed K-21: public data that relates to no person and Durion's own non-personal artifacts allowed; P-21 conditions for a copy of a product's application; C-05 masking before hand-over). The row for a run in a Product Team's own sandbox is agreed (tech3-034). Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/cross-context-validation/approve-validation-result"
     purpose: "Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation."

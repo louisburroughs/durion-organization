@@ -214,12 +214,12 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: conditional
-        note: "After the use (two-way row). Its event id is not named until the row's cross-domain contract is written (mgmt4-018)."
+        note: "After the use (two-way row), as mgmt:event/break-glass-access-custody/emergency-access-used, taken in by record-emergency-access-use (fifth open register, mgmt5-008)."
     outputs:
       - fact: "The request to use emergency access"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
-        note: "Read by mgmt:operation/break-glass-access-custody/request-emergency-access-use. Proposed event id tech:event/responsibility-cover-planning/emergency-access-requested, on the pattern of pt4-039; no events entry until the cross-domain contract for the row exists (mgmt4-018, mgmt-shared-operations)."
+        note: "Read by mgmt:operation/break-glass-access-custody/request-emergency-access-use. Emitted as the Proposed event tech:event/responsibility-cover-planning/emergency-access-requested (pattern of pt4-039; mgmt5-071), on mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access."
     preconditions: [1]
     guarantees: [6, 7]
     errors:
@@ -236,10 +236,65 @@ operations:
       moment: before_effect
       what_is_approved: "That the team's consensus authorises the request (R-32), recorded by its Consensus facilitator, who is not the role that asks."
     open: true
-    open_note: "Added for tech4-024. Which role asks follows R-32 ('the team's responsibilities role'); tech:role/tmlu-steward is the candidate role of Responsibilities & TMLUs, as R-06 named the TMLU record role for Business Support and the Product Team. Open: the cross-domain contract and the events entries for the row (mgmt4-018)."
+    open_note: "Added for tech4-024. Which role asks follows R-32 ('the team's responsibilities role'); tech:role/tmlu-steward is the candidate role of Responsibilities & TMLUs, as R-06 named the TMLU record role for Business Support and the Product Team. The cross-domain contract exists (mgmt4-018) and Workplace technology & support holds the request through request-emergency-access-use (mgmt5-007). Open: the request event id is a Proposal (mgmt5-071), and Workplace technology & support's consumes entry follows it."
+
+  # Fifth open register, mgmt5-008 and mgmt5-071: the record of a use comes back. Operation named by
+  # tech-team-management (a Proposal), mirroring Business Support's and the Product Team's.
+  - id: "tech:operation/responsibility-cover-planning/record-emergency-access-use"
+    purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
+    kind: command
+    when_to_use: >-
+      Use it when Workplace technology & support sends back the record that emergency access the team asked
+      for was used (fifth open register, mgmt5-008).
+    when_not_to_use: >-
+      Never by an AI agent. It authorises nothing, recovers nothing, carries no credentials and never the
+      reason the holder was unavailable. It reallocates no responsibility. The full record of the use stays
+      in Workplace technology & support.
+    inputs:
+      - fact: "That emergency access was used: the account, the date of the use and that the account was handed to an authorised holder"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "As mgmt:event/break-glass-access-custody/emergency-access-used, on mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access (mgmt5-008)."
+    outputs:
+      - fact: "That emergency access was used for the team's critical account, kept with the team's records"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6, 7]
+    errors: []
+    permission: "tech:permission/responsibility-cover-planning/record-emergency-access-use"
+    callers:
+      roles:
+        - "tech:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/tmlu-steward"
+      moment: before_effect
+      what_is_approved: "That the record of the use is kept with the team's records; it approves nothing in the use itself."
+    open: true
+    open_note: "Proposal named by tech-team-management (fifth open register, mgmt5-008; the Management contract leaves the team's consuming operation to it). Caller by analogy with request-emergency-access (R-32), not named by a source. Which team record holds it is not recorded."
+
+events:
+  - id: "tech:event/responsibility-cover-planning/emergency-access-requested"
+    direction: emits
+    fact: "The request to use emergency access"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "tech:operation/responsibility-cover-planning/request-emergency-access"
+  - id: "mgmt:event/break-glass-access-custody/emergency-access-used"
+    direction: consumes
+    fact: "That emergency access was used: the account, the date of the use and that the account was handed to an authorised holder"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "tech:operation/responsibility-cover-planning/record-emergency-access-use"
 
 open_questions:
-  - "No event is written for the cover gap (inside the Team Management domain) or for the notice of a long absence. The break-glass request (request-emergency-access) waits for the cross-domain contract of the two-way row with Workplace technology & support (mgmt3-041; mgmt4-018) before its events entries are added."
+  - "No event is written for the cover gap (inside the Team Management domain) or for the notice of a long absence. The break-glass request goes out as the Proposed event emergency-access-requested and the use comes back as emergency-access-used (mgmt5-008, mgmt5-071)."
   - "No operation passes the list of critical accounts with a single holder to Workplace technology & support: what is passed is open (contract outputs; open question 1). The request to use emergency access is request-emergency-access."
   - "A cover gap is recorded and passed on in one act (Team Management 4), so record-cover-gap stays one operation with its approval in its own block."
   - "No operation records the hand-back of responsibilities on return from a long absence, or a revision of a TMLU: not in the contract (open question 7)."

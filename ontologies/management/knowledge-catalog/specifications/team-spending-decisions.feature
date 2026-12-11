@@ -7,7 +7,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges, candidates)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement, mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Fourth open register P-07 (mgmt4-067, The Board, 11 December 2026; draft): the short list of items that
-# need no collective decision. The 0.5% is a Proposal figure, not checked against anything.
+# need no collective decision. Fifth open register P-07 (mgmt5-047): the 0.5% is dropped; the dollar figure is set
+# when the first operating budget is approved. Fifth open register mgmt5-005 (X13): the team's own purchase is paid
+# through Team purchase payment (Payables), not bought in Procurement.
 # Not covered, because undecided: an item that does not fit the operating budget; a member's personal stake in an item; whether a confirmation of need
 # and budget is required before an order. See Open questions in capabilities/team-spending-decisions.md.
 Feature: Team spending decisions
@@ -19,13 +21,13 @@ Feature: Team spending decisions
     Given a member has stated something the Management Team needs to buy or pay for from its own budget
     When the team reaches consensus to spend on it
     Then the spending is decided from the Management Team's own operating budget
-    And what the team has decided to purchase is passed on to be bought for the corporation in Procurement
+    And what the team has decided to purchase is passed on to be paid through Team purchase payment as the team's own purchase
 
   Scenario: An item the team has not agreed is not decided
     Given a member has stated something the Management Team needs to buy or pay for from its own budget
     When the team does not reach consensus to spend on it
     Then no spending is decided
-    And nothing is passed on to be bought
+    And nothing is passed on to be paid
 
   Scenario: Corporate retained funds are not spent by a team spending decision
     Given a request to spend corporate retained funds

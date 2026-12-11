@@ -33,7 +33,7 @@ Promises every Product Team that a capacity planning practice and its tooling of
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A drafted capacity planning practice | A practice for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast, with its tooling, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
-| Load and usage metrics tooling | Tooling that gives a team its load and usage metrics for comparison with the forecast | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role), same subdomain | no | Open: whether offered here or in Monitoring tooling provision (entry, open question 3) |
+| Load and usage metrics tooling | Tooling that gives a team its load and usage metrics for comparison with the forecast | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role), same subdomain | no | when a practice needs it: a released version in Monitoring tooling provision (`tech:capability/monitoring-tooling-provision`), to which the practice points (fifth open register, tech5-062; tech4-061) |
 | The approval or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
 | That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); DevOps asks through SRE and the "pipeline tooling, CI checks" row (open register, tech-074) | no | when a team asks |
 
@@ -75,7 +75,6 @@ All `tech.` codes are new and proposed in this run's notes. The `pt.` codes exis
 | The capability is asked to forecast a product's load, plan its capacity, compute its comparison of actual use with the forecast, buy or change capacity, or run tooling in a product | `tech.declined.capacity-planning-is-provided-not-run` | Nothing is done in any product (guarantee 4) | Takes it to the Product Team that owns the product (Capacity and cost planning; Reliability monitoring) |
 | The capability is asked to require a team to use a practice, or to treat it as binding | `tech.declined.capacity-planning-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement comes only from a standard approved in Standards, proposed through Technical standards |
 | A practice is asked to agree, commit or change a team's budget | `tech.declined.capacity-practice-sets-no-budget` | No budget is changed (guarantee 6) | The team agrees its budget by consensus in Operating budget planning |
-| It is needed whether load and usage metrics tooling is offered here or in Monitoring tooling provision | `tech.undecided.capacity-usage-metrics-tooling-split` | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 3) |
 | It is needed what is checked before a practice is approved | `tech.undecided.capacity-planning-practice-checks-before-approval` | Nothing is approved on an assumed check | Stops and raises the open question (entry, open question 5) |
 | A practice would say which periods a capacity plan covers | `pt.undecided.capacity-plan-periods-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
 
@@ -107,7 +106,7 @@ Not reported: an edge with Reliability monitoring (`pt:capability/reliability-mo
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row (open register, tech-074). Still needs agreement from `pt-product-development`.
-2. The line with Monitoring tooling provision for load and usage metrics (entry, open question 3).
+2. *Closed* (fifth open register, tech5-062, 11 December 2026): the load and usage metrics tooling is offered in Monitoring tooling provision (tech4-061); a practice points to a released version there. `tech.undecided.capacity-usage-metrics-tooling-split` is no longer raised here (entry, open question 3).
 3. What prompts a practice, and what is checked before approval (entry, open questions 4 and 5).
 4. What a practice may say on the Product Team's undecided points (entry, open question 6). Where tracked cost comes from is no longer undecided: DevOps reads the providers' figures and reconciliation is Team budget & P&L's job (third open register, pt3-047, a Product Team decision); a practice may describe it and decides nothing. `pt.undecided.capacity-cost-tracking-source-undefined` is no longer cited here (fourth open register, W row pt4-021).
 5. Withdrawing a superseded practice (entry, open question 7).

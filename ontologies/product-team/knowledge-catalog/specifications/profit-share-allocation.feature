@@ -78,3 +78,18 @@ Feature: Profit share allocation
     When the Product Team seeks consensus on the split
     Then the member declares the stake and stands aside
     And the rest of the team decides the split
+
+  # Decision: pt4-049 (fourth open register); P-37 (third open register)
+  Scenario: No split for a wound-down product's last period before its participation is final
+    Given the product has been wound down
+    And the window for late supplier invoices for its last period has not ended
+    When the team is to agree the split for that period
+    Then no split is agreed
+    And the team waits until Period close has finalised the period
+
+  # Decision: P-28 option A (fifth open register, The Board, 11 December 2026)
+  Scenario: A held portion is carried into the team's next allocation
+    Given a portion of the team's profit share was held in a period
+    When the team splits its next profit share
+    Then the held portion is part of what the team splits by consensus
+    And the held portion is not recalculated and does not change that period's participation

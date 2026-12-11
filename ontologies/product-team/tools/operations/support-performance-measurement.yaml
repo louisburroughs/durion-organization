@@ -31,13 +31,13 @@ operations:
       Use it when a customer has answered the one optional satisfaction question asked after a request or complaint was resolved (open register 4, P-39).
     when_not_to_use: >-
       Do not use it to record the request or its resolution; that is Support request handling.
-      While the channel the question is asked through is undecided, it records nothing gathered through an assumed channel.
+      It records nothing gathered outside the case's own channel, by a reminder, or by phone call or text message (open register 5, pt5-056).
     inputs:
       - fact: "Customers' satisfaction responses"
         from: "external party: customers"
         personal_data: true
         required: conditional
-        note: "The answer to the one optional question after resolution (P-39). The channel is open (contract open question 2)."
+        note: "The answer to the one optional question, asked once per resolved case in the channel the case was handled in (P-39; open register 5, pt5-056, draft, needs evidence: pt5-089). Held only as monthly totals (guarantee 7)."
       - fact: "Customer support requests and their recorded resolutions"
         from: "pt:subdomain/customer-support"
         personal_data: true
@@ -48,10 +48,9 @@ operations:
         to: "pt:subdomain/customer-support"
         personal_data: true
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 7, 8]
     errors:
       - "pt.not-found.support-request-not-found"
-      - "pt.undecided.satisfaction-gathering-not-agreed"
     permission: "pt:permission/support-performance-measurement/record-satisfaction-response"
     callers:
       roles:
@@ -59,7 +58,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What is asked is settled (P-39: one optional question after resolution; no result ties an answer to a person). The channel is open, and the law on surveying customers is not checked (contract open question 2)."
+    open_note: "What is asked is settled (P-39) and the channel too (open register 5, pt5-056: the case's own channel, once, no reminder, monthly totals only); pt.undecided.satisfaction-gathering-not-agreed is no longer raised. The law on surveying customers is not checked (pt5-089; contract open question 2)."
 
   - id: "pt:operation/support-performance-measurement/record-results"
     purpose: "Compute the team's measures of support handling and satisfaction for a month from the support records, and record the results."
@@ -78,12 +77,12 @@ operations:
         from: "pt:role/support-specialist"
         personal_data: false
         required: always
-        note: "Open register 4, P-39 (draft): time to first response, time to resolution, the share resolved without escalation, the share reopened within 30 days, the number of complaints (reported apart), and the share of customers satisfied; or the list as the team changed it by consensus. The exact rule for each is open (contract open question 1)."
+        note: "Open register 4, P-39 (draft): time to first response, time to resolution, the share resolved without escalation, the share reopened within 30 days, the number of complaints (reported apart), and the share of customers satisfied; or the list as the team changed it by consensus. The rule for each: open register 5, P-27 (contract guarantee 6); the satisfaction answer scale and business or calendar hours are not yet set."
       - fact: "Customers' satisfaction responses"
         from: "pt:subdomain/customer-support"
         personal_data: true
         required: conditional
-        note: "When customers answered the optional question (P-39); the channel is open (contract open question 2)."
+        note: "When customers answered the optional question (P-39), in the case's own channel (open register 5, pt5-056)."
     outputs:
       - fact: "Support performance results"
         to: "pt:role/support-specialist"
@@ -108,7 +107,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The measures are set (open register 4, P-39); the exact rule for each is open (contract open question 1), and so is whether a complaint's remedy or referral names a customer (open question 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
+    open_note: "The measures are set (open register 4, P-39) and the rule for each (open register 5, P-27, draft; the answer scale and business or calendar hours not yet set); open is whether a complaint's remedy or referral names a customer (open question 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
 
   - id: "pt:operation/support-performance-measurement/list-results"
     purpose: "List the recorded support performance and satisfaction results, by measure or period."
@@ -186,6 +185,6 @@ operations:
     open_note: "Analysis from Business analytics has no context-map row (contract open question 4)."
 
 open_questions:
-  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; the exact rule for each is not recorded. pt.undecided.support-measures-undefined is no longer cited here and is for the steward to retire."
+  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; open register 5, P-27 sets the rule for each (draft). pt.undecided.support-measures-undefined is no longer cited here and is for the steward to retire."
   - "Proposing improvements follows the graph's secondary mode (ai-assisted); the validator checks the primary mode only."
   - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. Not reviewed by Data Management & Security."

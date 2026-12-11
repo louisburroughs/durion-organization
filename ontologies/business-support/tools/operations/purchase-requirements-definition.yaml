@@ -47,7 +47,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "Whether a need can name an outside provider who is one person is not recorded (contract open question 7); if it can, this flag changes."
+        note: "A vendor may be one person, a sole trader, recorded by trading name only, and privacy requirements apply to that vendor record (The Board, C-02, bss5-061). Whether that makes this flag true is open, for Privacy & data protection (contract open question 7)."
       - fact: "The published vendor security requirements"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false

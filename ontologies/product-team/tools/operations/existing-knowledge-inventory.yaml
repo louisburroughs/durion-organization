@@ -45,7 +45,7 @@ operations:
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
         required: conditional
-        note: "Only at the team's request, as labelled proposals the team reviews (Product Ontology 17); no row lands here."
+        note: "Only at the team's request, as labelled proposals the team reviews (Product Ontology 17), on the row 'Labelled draft proposals from a running product's code and stories, at the team's request'. Each draft states that personal data was masked, with its masking record id (C-05; fifth open register, pt5-060; contract guarantee 10)."
       - fact: "The proposed ontology, for a new venture"
         from: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
@@ -62,10 +62,11 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 3, 6, 7, 8]
+    guarantees: [1, 3, 6, 7, 8, 10]
     errors:
       - "pt.provider-unavailable.existing-artifact-not-readable"
       - "pt.undecided.existing-artifacts-source-link"
+      - "pt.not-ready.draft-proposal-masking-not-stated"
     permission: "pt:permission/existing-knowledge-inventory/propose-inventory"
     callers:
       roles:

@@ -80,3 +80,18 @@ Feature: Break-glass access custody
     When Enterprise risk prepares or revises the corporate continuity plan
     Then it is told which critical accounts are held for emergency access
     And no credential is passed
+
+  # Added by the fifth open register (mgmt5-008, mgmt5-009).
+  Scenario: The requesting team is told of a use, never the credentials
+    Given emergency access has been used for a team's registered critical account
+    When the use is recorded
+    Then the team's Responsibilities & TMLUs receives an emergency-access-used event with the account id, the date and the hand-over to an authorised holder
+    And no credential and no reason for the holder's absence is passed
+    And the full record of the use stays in Workplace technology & support
+
+  Scenario: The custodian of emergency access leaves
+    Given a person who holds the Workplace technology administrator role is leaving
+    When the leaver notice reaches Workplace technology & support with the person reference and the leaving date only
+    Then the stored emergency credentials of every critical account in custody are changed
+    And the remaining or new holder of the role is recorded as custodian
+    And if no other holder of the role remains, nothing is reassigned and the custodian is reported as not named

@@ -90,3 +90,12 @@ Feature: Kaizen and gemba walk organization
     When coaching content is put forward for the walk
     Then the team's side declines it
     And it does not reach the walk
+
+  # Fifth open register, bss5-034 (option C) and bss5-035: the stage 4 re-identification check
+  # of bss:journey/anonymised-pattern-sharing is held by Data protection impact checks.
+  Scenario: A pattern is shown at a walk only after the privacy check
+    Given the Improvement walk host offers an anonymised pattern from Business Support's coaching practice as a theme for a walk
+    When the pattern has not passed the re-identification check in Data protection impact checks
+    Then it is not put in the walk plan
+    And the host sends it to the check or leaves it out
+    And a pattern that has passed is shown as a theme from coaching practice, not as a team's improvement

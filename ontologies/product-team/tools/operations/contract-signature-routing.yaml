@@ -54,7 +54,7 @@ operations:
       - fact: "The team's own approval, for the one check"
         to: "bss:subdomain/contract-support"
         personal_data: false
-        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). No cross-domain contract or event names this hand-over yet."
+        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). Carried by the draft cross-domain contract pt:catalog/contract/sales-customer-contracts-to-contract-support-customer-contract-approval on the row 'contract drafts for deals' (fifth open register pt5-025); no event is defined."
       - fact: "The route"
         to: "pt:role/account-executive"
         personal_data: false

@@ -21,8 +21,9 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a team has asked what a signed customer or vendor contract requires and
-      the signed contract has been provided. The team's question is an input fact, not
-      something this operation approves.
+      the signed contract has been provided, or the Technical Team has asked what the
+      licence terms offered for an evaluation trial require, with those terms provided.
+      The team's question is an input fact, not something this operation approves.
     when_not_to_use: >-
       Do not use it to have a notice, termination or assignment prepared: that is contract
       ending and transfer support. Do not use it for a question about the financial effect
@@ -32,12 +33,22 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "From Customer success & accounts for a service credit or refund; from any other subdomain, open (no context-map row)."
+        note: "From Customer success & accounts for a service credit or refund; from the two Technical subdomains below for an evaluation trial's licence terms; from any other subdomain, open (no context-map row)."
+      - fact: "The team's question"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: conditional
+        note: "Unclear licence terms offered for an evaluation trial, with those terms provided (two-way row, tech4-046; fifth open register, bss5-042). The terms stand in for the signed contract. A needed change of terms is a separate request, not this question."
+      - fact: "The team's question"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "As above (two-way row, tech4-046; fifth open register, bss5-042)."
       - fact: "The signed contract and its history"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
-        note: "Or from Purchasing & outside services for a vendor contract. Open: no context-map row carries it."
+        note: "Or from Purchasing & outside services for a vendor contract. Open: no context-map row carries it. For an evaluation trial, the offered licence terms come with the Technical Team's question instead (bss5-042)."
       - fact: "The affected contracts"
         from: "open"
         personal_data: true
@@ -48,7 +59,7 @@ operations:
         to: "external party: third-party legal expert service"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 5, 6, 7, 8]
+    guarantees: [2, 5, 6, 7, 8, 10]
     errors:
       - "bss.not-ready.contract-question-not-stated"
       - "bss.not-ready.signed-contract-not-provided"
@@ -69,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the question, with the signed contract, goes to the third-party expert service."
     open: true
-    open_note: "No context-map row carries the contract in, or the question in from any subdomain but Customer success & accounts; what may go to the service when a contract names a person is open (contract open questions 1 and 3)."
+    open_note: "No context-map row carries the contract in, or the question in from any subdomain but Customer success & accounts and, for an evaluation trial's licence terms, the two Technical subdomains (tech4-046, bss5-042); what may go to the service when a contract names a person is open (contract open questions 1 and 3)."
 
   - id: "bss:operation/contract-obligation-advice/record-service-contract-reading"
     purpose: "Record the reading of the contract's obligations that the third-party expert service returns."
@@ -172,6 +183,12 @@ operations:
       - fact: "The approved written advice"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
+      - fact: "The approved written advice"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+      - fact: "The approved written advice"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
       - fact: "The record of the Contract counsel's approval"
         to: "bss:subdomain/contract-support"
         personal_data: false
@@ -195,7 +212,7 @@ operations:
       moment: before_effect
       what_is_approved: "The written advice, before it is given to the team."
     open: true
-    open_note: "The receiving subdomain is the one the only context-map row names (a service credit or refund); advice to any other subdomain has no row (contract open question 1)."
+    open_note: "The receiving subdomains are those the context-map rows name: Customer success & accounts (a service credit or refund) and, for an evaluation trial's licence terms, the two Technical subdomains on their two-way rows (tech4-046, bss5-042); advice to any other subdomain has no row (contract open question 1)."
 
   - id: "bss:operation/contract-obligation-advice/read-obligation-advice"
     purpose: "Read the approved written advice on what a signed contract obliges."
@@ -242,6 +259,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges"
     counterpart: "pt:subdomain/customer-success-accounts"
     operation: "bss:operation/contract-obligation-advice/approve-obligation-advice"
+  - id: "tech:event/practical-experimentation/unclear-licence-terms-referred"
+    direction: consumes
+    fact: "The team's question"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-unclear-licence-terms"
+    counterpart: "tech:subdomain/technology-research-experiments"
+    operation: "bss:operation/contract-obligation-advice/hand-over-contract-question"
 
 open_questions:
   - "No context-map row carries the signed contract or the list of affected contracts in, or the advice out to any subdomain but Customer success & accounts (contract open question 1); the one event is for that row only."

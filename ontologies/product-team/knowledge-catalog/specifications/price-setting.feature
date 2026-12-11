@@ -73,3 +73,16 @@ Feature: Price setting
     When the team decides its prices
     Then the decision is the team's
     And the advice is not an approval
+
+  Scenario: Pricing advice is never a gate
+    Given the Pricing steward is preparing a price proposal
+    And the team has not asked Business Support for pricing advice, or has asked and has no answer yet
+    When the team takes up the proposal
+    Then the proposal does not wait for a request or an answer
+    And an effect of a pricing option that comes back is labelled "effect of a pricing option" and is not passed on as revenue expectations
+
+  Scenario: A discount's value is capped by the one-purchase dollar figure
+    Given a discount within the team pricing limit and the agreed discount range is proposed
+    When its value is measured against the dollar figure that caps one purchase a team makes alone
+    Then a discount whose value is above that figure is not granted as the product's price
+    And while no first operating budget has set the figure, no dollar figure is applied and none is invented

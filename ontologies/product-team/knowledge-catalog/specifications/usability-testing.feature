@@ -9,7 +9,9 @@
 # rules: pt:catalog/policy/team-designs-its-own-product
 # Not covered, because undecided: who may take part and how they are recruited; which safeguards Research
 # privacy safeguards sets; a shortfall of participants or a withdrawal.
-# Retention periods are cited from P-52, P-12, K-20 and C-03 (draft policy, needs evidence; fourth open register pt4-065 option B).
+# Retention periods are cited from P-52, P-12, K-20 and C-03 (draft policy, needs evidence; fourth open register pt4-065 option B),
+# as Records management & retention's schedule entry "Research records" states them (fifth open register, pt5-064).
+# Disposal and new-use consent: fifth open register, pt5-061 (X17) and pt5-058.
 # See Open questions in capabilities/usability-testing.md.
 Feature: Usability testing
 
@@ -86,3 +88,19 @@ Feature: Usability testing
     When a sandbox or another development store is to receive it
     Then it is not placed there
     And any other use needs an exception in Security policy & risk
+
+  # Fifth open register, pt5-061 (X17, round 3); P-53's method from Backup and restore operation, guarantee 8.
+  Scenario: Research material is disposed of at the end of its period after a fresh hold check
+    Given session material in the product research repository, including customer discovery material kept there, has reached the end of its period in the schedule entry "Research records"
+    When the Product designer disposes of it
+    Then a legal-hold check is made against Records management & retention's holds before the disposal
+    And material a hold covers is kept
+    And the rest is disposed of, leaving a disposal record with no content
+
+  # Fifth open register, pt5-058; P-42 (draft, needs evidence).
+  Scenario: A new use of session material needs fresh consent and the team's consensus
+    Given the team wants to use session material for a purpose its safeguards do not cover
+    When the participant has given fresh, separate consent for that use
+    And the Consensus facilitator has recorded the team's consensus on it
+    Then the Product designer records the new-use consent with a reference to that consensus
+    And without both the material is not used

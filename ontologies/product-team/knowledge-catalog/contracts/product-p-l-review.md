@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-055)
   - ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C31)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-29, P-33)
 ---
 
 # Product P&L review: capability contract
@@ -121,5 +122,5 @@ Question 2 is for the steward; question 3 is settled; the rest are parked.
 4. **What a reading must contain, and for which period.** No report definitions, reporting standards or budget period are recorded.
 5. **What follows a reading found wrong at review**, when the team may already have used it.
 6. **Whether the P&L ever shows one person's pay.** Payroll costs are recorded in each team's books (Management context map). If the P&L shows them per person, the reading holds personal data. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-7. **Cost allocation and profit definitions** (Product Team domain map, open question 4). Settled for the reading (Financial Advisory 2): until a method is agreed the view is built on an interim method it states and is labelled provisional, and the reading carries both (guarantee 6). The content of the agreed method stays open.
+7. **Cost allocation and profit definitions** (Product Team domain map, open question 4). Settled for the reading (Financial Advisory 2): until a method is agreed the view is built on an interim method it states and is labelled provisional, and the reading carries both (guarantee 6). Method chosen (fifth open register, P-29 option A, The Board, 11 December 2026; draft): direct costs only. A product is charged its direct costs (what the team buys, its members' full cost, services it orders and is charged for by usage); corporate costs are not allocated to products. Accounting & financial reporting sets the method out as an accounting policy, applied the same way to every team (X6). In the answer's own words, the interim method and its "provisional" label stay until the method is adopted. The other teams' profit shares are not charged to the product's P&L (P-33 option A). Still open: when the method counts as adopted, so that the label is dropped.
 8. **No context-map row carries the Pricing steward's interpretation** of subscription revenue lines from Pricing & subscriptions into Team budget & P&L (the row between them carries "revenue expectations").

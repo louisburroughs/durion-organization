@@ -134,7 +134,9 @@ operations:
       materials version it changed for as long as that version is kept.
     when_not_to_use: >-
       Do not use it on feedback younger than 2 years, and never on a grouped summary kept with a
-      materials version. It revises no material and sets no keeping period of its own.
+      materials version. A piece a legal hold covers is skipped and declined with
+      bss.declined.records-under-legal-hold while the hold applies (fifth open register, bss5-053).
+      It revises no material and sets no keeping period of its own.
     inputs:
       - fact: "Feedback held on the materials"
         from: "bss:subdomain/people-practice-training-materials"
@@ -146,8 +148,8 @@ operations:
         to: "bss:role/people-practice-trainer"
         personal_data: false
     preconditions: [1]
-    guarantees: [6]
-    errors: []
+    guarantees: [6, 7]
+    errors: ["bss.declined.records-under-legal-hold"]
     permission: "bss:permission/people-practice-materials-feedback/dispose-expired-feedback"
     callers:
       roles:
@@ -155,7 +157,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "P-04 sets the period and deletion only. Whether a legal hold stops the deletion, and whether Records management & retention's schedule lists the period, are for bss-data-management-security (contract open question 3); no code is defined for a deletion stopped by a hold. Its permission waits for generate_tools.py."
+    open_note: "P-04 sets the period and deletion; a legal hold pauses it (fifth open register, bss5-053). Still open: whether Records management & retention's schedule lists the period (bss5-030, for bss-data-management-security)."
 
 events:
   - id: "tech:event/learning-effectiveness-review/materials-feedback-handed-over"

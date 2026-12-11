@@ -7,6 +7,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-16, C-30 item 4) and ROUND-3-OUTCOME.md (Q-052).
+# Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-026).
 
 capability: "mgmt:capability/mandatory-cross-team-change-coordination"
 contract: "mgmt:catalog/contract/mandatory-cross-team-change-coordination"
@@ -155,7 +156,8 @@ operations:
       with which teams make it and show it done.
     when_not_to_use: >-
       It makes, changes or judges no method or tooling, and binds no team to use the tooling. Do not use it
-      to pass the method or tooling on to the Product Teams: no agreed link carries them yet.
+      to pass the method or tooling on to the Product Teams: they reach the teams directly from the Technical
+      Team (fifth open register, mgmt5-026).
     inputs:
       - fact: "The method for the change"
         from: "tech:subdomain/technology-portability-migration-methods"
@@ -184,7 +186,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added in confirm-apply (point 23, 10 December 2026) so the Technical Team's two events have a consumer; draft name. How the method and tooling reach the Product Teams is open (contract open question 4). The Technical Team's report that it cannot be ready in time is recorded by record-readiness-notice."
+    open_note: "Added in confirm-apply (point 23, 10 December 2026) so the Technical Team's two events have a consumer; draft name. Decided (fifth open register, mgmt5-026): the method and the tooling go directly from the Technical Team to the Product Teams (the tooling on the widened row 'CI/CD practices & pipeline tooling ...; the tooling for a mandatory change, as help to meet it', tech4-073 link 1 A for the method); Shared services management passes neither on and keeps the declared change, the late-tooling notice and readiness tracking (record-readiness-notice). The Technical Team's report that it cannot be ready in time is recorded by record-readiness-notice."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-readiness-notice"
     purpose: "Record the Technical Team's notice that the method or tooling a declared mandatory change counts on cannot be ready by the fixed date."

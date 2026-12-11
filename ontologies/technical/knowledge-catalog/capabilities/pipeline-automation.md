@@ -58,12 +58,12 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **Built and tested only in tools-development sandboxes; run in no team's pipeline.** The Technical Team runs nothing in production; Product Teams run their own pipelines ([policy](../policies/tools-development-sandboxes-are-non-production.md); Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations").
 - **Hosting is CI/CD practices & pipeline tooling's.** The automation is handed over on the row "automation"; hosting it in pipeline tooling and packaging it as pipeline steps are not done here (graph relation; `tech:journey/pipeline-automation-request`, stage 3; Ontology check integration's contract, precondition 2).
 - **It binds no team.** Teams adopt it because it helps; only approved standards bind ("Demonstrate, don't police"; [one register](../policies/one-register-of-recommendations-and-adoptions.md)).
+- **A failed step is the team's to act on.** A failed step is a result reported to the Product Team, which sets whether a failure stops its own pipeline or release; the Technical Team sets no default that binds (fifth open register, tech5-061).
 
 Not settled; each is an open question:
 
 - How the automation reaches a Product Team after CI/CD practices & pipeline tooling (Open questions 1).
 - How a Product Team's request reaches this subdomain (Open questions 2).
-- Whether a failing automation step stops a team's pipeline or release (Open questions 4).
 
 ## Rules it depends on
 
@@ -93,6 +93,6 @@ None is needed to build the automation. When a Product Team runs it in its own p
 1. **Onward route.** The automation reaches a Product Team only through CI/CD practices & pipeline tooling; whether its row "pipeline tooling, CI checks" (to DevOps) carries it is CI/CD practices & pipeline tooling's to say. Needs agreement from `tech-delivery-practices-tooling`.
 2. **A team's request.** `tech:journey/pipeline-automation-request` starts with a Product Team's request, taken in by the Innovation disseminator and the team's Delivery engineer; no context-map row carries it into Automation & agent tooling.
 3. **Approver.** The mode reason says "a role holder approves each release"; this entry takes the accountable role.
-4. **Effect of a failing step.** Whether a failing automation step stops a team's pipeline or release is not recorded (for ontology checks it is settled: the team sets whether a failed check blocks its pipeline, Knowledge Engineering 2).
+4. **Effect of a failing step.** Settled: a failed automation step is a result reported to the Product Team; the team sets whether a failure stops its own pipeline or release. The step is built so the adopting team can set stop or continue; the Technical Team sets no default that binds (fifth open register, tech5-061, confirmed by The Board, 11 December 2026). This matches ontology checks (Knowledge Engineering 2).
 5. **Tool-catalog refresh.** The graph names the tool-catalog refresh as one of the pipeline automations, but the context map carries it on its own row from MCP tool generation to CI/CD practices & pipeline tooling ("tool-catalog refresh"). Which row and capability hold it is not recorded.
 6. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

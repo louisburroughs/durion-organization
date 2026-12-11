@@ -170,6 +170,47 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/new-venture-authorization/record-venture-envelope"
+    purpose: "Record the funding record of an authorized Product Team venture (its amount, time box and milestones) and send a copy to Accounting & financial reporting."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has authorized a Product Team venture and its envelope has been
+      set within the portfolio funding envelope at the investment decision (C-08, P-36).
+    when_not_to_use: >-
+      Never for the Business Support, Technical or Management Teams, which work from their operating
+      budgets (mgmt5-004). Never when the envelope would go beyond the portfolio envelope or its
+      conditions: that goes back to Capital planning first. It is not a budget line (pt5-040).
+    inputs:
+      - fact: "The record of the venture decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+      - fact: "The portfolio funding envelope"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The venture envelope"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "The venture envelope set at authorization (amount, time box, milestones)"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [7, 12, 13]
+    errors:
+      - "mgmt.not-ready.venture-decision-not-made"
+      - "mgmt.declined.venture-not-authorized"
+      - "mgmt.not-ready.venture-envelope-beyond-portfolio-envelope"
+    permission: "mgmt:permission/new-venture-authorization/record-venture-envelope"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Settled (fifth open register, 11 December 2026): the venture envelope is a separate funding record that Product portfolio management sets and owns; Accounting & financial reporting keeps the copy it receives on the widened row and tracks spending against it; the first operating budget cites it by venture (mgmt5-001 (a), pt5-040). Open: no source names this operation or its caller; the name and the Portfolio steward as caller follow record-venture-decision and are to be confirmed."
+
 events:
   - id: "pt:event/new-venture-proposal/venture-proposal-submitted"
     direction: consumes
@@ -185,6 +226,14 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions"
     counterpart: "pt:subdomain/new-product-ontology-proposals"
     operation: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
+
+  - id: "mgmt:event/new-venture-authorization/venture-envelope-set"
+    direction: emits
+    fact: "The venture envelope set at authorization (amount, time box, milestones)"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/new-venture-authorization/record-venture-envelope"
 
 open_questions:
   - "Whose decision the authorization is (the Management Team's consensus, the CEO or the CTO, or the board) is open; the record operation assumes the team's consensus."

@@ -114,7 +114,7 @@ operations:
       Use it in stage 5 of the pre-release check to find recurring customer questions the approved catalog did not answer.
     when_not_to_use: >-
       It does not make a question a competency question; approving one sits in Bundle indexing and competency testing.
-      It does not pass a suspected catalog error. That travels on the same row, widened (open register 4, pt4-062), but no operation here is designed to send one yet.
+      It does not pass a suspected catalog error; issue-suspected-catalog-error sends one on the same row, widened (open register 4, pt4-062; open register 5, pt5-055).
     inputs:
       - fact: "Recurring questions not answered from the approved catalog"
         from: "pt:subdomain/customer-support"
@@ -139,6 +139,54 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "The questions go to Catalog stewardship & change control as gaps for the pre-release report (steward survey, Product Ontology 11), on the row 'Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors' (widened, open register 4, pt4-062); no cross-domain contract or event is written for it. Whether a question may carry a customer's details is open (contract open question 2)."
+
+  # Open register 5, pt5-055 (option B): a pushed suspected catalog error, received by
+  # pt:operation/rule-correctness-review/request-rule-review as a signal (its guarantee 9, P-61).
+  # Settled name report-suspected-catalog-error; written with the verb issue because the tool check
+  # accepts no verb report (Proposal, to be confirmed).
+  - id: "pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error"
+    purpose: "Send a suspected catalog error seen in recurring support questions or complaints, de-identified, to Catalog stewardship & change control, so that the approved entry it concerns is selected for a rule correctness review."
+    kind: command
+    when_to_use: >-
+      Use it when recurring questions or complaints suggest that an entry of the approved catalog is wrong (Correcting a wrong catalog entry, stage 1).
+    when_not_to_use: >-
+      Never for a question the catalog does not answer; that is a gap, listed by list-unanswered-questions.
+      It changes no catalog entry and judges nothing: the review is opened by the Catalog steward in Rule correctness review.
+      Never send a customer's or a customer contact's details: names, contacts and account ids are removed first (P-67).
+    inputs:
+      - fact: "Support issue patterns"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "The patterns that point at the entry; held in Customer support."
+      - fact: "The approved catalog entry suspected wrong"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "The entry cited, as published in the approved catalog."
+    outputs:
+      - fact: "Suspected catalog errors"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        note: "The entry cited, the question and the answer given, de-identified (P-67, third open register, 10 December 2026). Received by pt:operation/rule-correctness-review/request-rule-review as a signal (its guarantee 9). On row 134, widened (open register 4, pt4-062); no cross-domain contract is written for the row."
+    preconditions: [1]
+    guarantees: [4, 6]
+    errors:
+      - "pt.not-found.support-issue-pattern-not-found"
+      - "pt.not-ready.rule-review-evidence-not-de-identified"
+    permission: "pt:permission/support-issue-pattern-capture/issue-suspected-catalog-error"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "Whoever reviews recorded patterns in Customer feedback & discovery (no role is recorded; contract open question 3)"
+      moment: after_effect
+      what_is_approved: "That the suspected catalog error sent was de-identified and cited an approved entry."
+    open: true
+    open_note: "Proposal (open register 5, pt5-055, option B). The settled name is report-suspected-catalog-error; the verb issue is used because the tool check accepts no verb report. No cross-domain contract or event is written for row 134."
 
 open_questions:
   - "The mode's rule puts a review after the effect on recording; the graph's mode reason names no reviewing role, so the Customer insight steward is a Proposed reviewer."

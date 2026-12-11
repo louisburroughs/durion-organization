@@ -201,7 +201,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: what happens to a held bonus portion. Settled (fourth open register, P-08): a part period is counted in calendar days, and the unpaid rest stays in the team's share. Settled (Finance 1 and 4): allocations follow by rule and are kept in Profit participation allocation's own record."
+    open_note: "Contract open question 4: what happens to a held bonus portion. Settled (fourth open register, P-08): a part period is counted in calendar days, and the unpaid rest stays in the team's share. Settled (fifth open register, P-28 option A): a held portion is carried into the team's next allocation in Profit participation allocation (contract guarantee 14); the lapse time limit is not set. Settled (Finance 1 and 4): allocations follow by rule and are kept in Profit participation allocation's own record."
 
   - id: "pt:operation/bonus-structure-design/hand-over-bonus-allocations"
     purpose: "Sends the bonus allocations, a correction or revision of them, or \"nothing allocated\", to Payroll & benefits to be paid."

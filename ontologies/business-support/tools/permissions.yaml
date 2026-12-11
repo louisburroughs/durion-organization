@@ -504,8 +504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Preparing, for a team that has asked, guidance on how its planned buying fits within its budget and the published outside-buying limits, as proposed guidance not yet given to the team. It sets, changes or waives no limit.
+  described: true
 - id: bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: command
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirming proposed budget and limit guidance, so that it is given to the team as guidance; never approving the team's purchase.
+  described: true
 - id: bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: query
@@ -806,6 +806,16 @@ permissions:
   ai_agent: with_person
   description: Read an approved draft contract, which may name a counterparty or signatory.
   described: true
+- id: bss:permission/contract-drafting/notify-deal-request-count
+  capability: bss:capability/contract-drafting
+  kind: event
+  operations:
+  - bss:operation/contract-drafting/notify-deal-request-count
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
   capability: bss:capability/contract-ending-and-transfer-support
   kind: command
@@ -1334,8 +1344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a person on Governance's list of signatories signed a final contract that Signature routing found within the delegated limit; only a person signs, never an AI agent.
+  described: true
 - id: bss:permission/delegated-contract-signing/hand-over-to-another-signatory
   capability: bss:capability/delegated-contract-signing
   kind: command
@@ -1344,8 +1354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass a contract within the limit to another listed holder of the signing role when the listed person is unavailable; it decides nothing about the contract.
+  described: true
 - id: bss:permission/delegated-contract-signing/decline-within-limit-signature
   capability: bss:capability/delegated-contract-signing
   kind: command
@@ -1354,8 +1364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return a contract within the limit, unsigned and with the reason, to the team that asked, when a listed signer declines it or no listed holder can sign.
+  described: true
 - id: bss:permission/delegated-contract-signing/hand-over-signed-contract
   capability: bss:capability/delegated-contract-signing
   kind: command
@@ -1364,8 +1374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Hand the contract signed within the limit to the team that asked; the signed original stays where the signatory files it.
+  described: true
 - id: bss:permission/delegated-contract-signing/read-signing-record
   capability: bss:capability/delegated-contract-signing
   kind: query
@@ -1374,8 +1384,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Read the record that a contract was signed within the limit, and by which listed signer; changes nothing.
+  described: true
 - id: bss:permission/delegated-limits-publication/publish-limits
   capability: bss:capability/delegated-limits-publication
   kind: command
@@ -1614,7 +1624,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record what the Management Team returned on an escalated issue so the team can take it up; on a hiring decision this is direction, never the team's decision.
+  description: Lets the holder record what the Management Team returned on an escalated issue so the team can take it up; on a hiring decision this is input, never the team's decision.
   described: true
 - id: bss:permission/escalation-to-management-team/read-escalation
   capability: bss:capability/escalation-to-management-team
@@ -2074,8 +2084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read Durion's one IP record for Product portfolio management, which owns the IP and approves assignments; changes nothing.
+  described: true
 - id: bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -2844,8 +2854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder ask Candidate screening support for preliminary screening of candidates for the team's own open vacancy; screening never decides and is never a condition of the selection.
+  described: true
 - id: bss:permission/member-selection/request-training
   capability: bss:capability/member-selection
   kind: command
@@ -2854,8 +2864,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder ask People-practice training & materials for hiring and interviewing training before the team interviews; the request carries nothing about candidates.
+  described: true
 - id: bss:permission/member-selection/list-candidates
   capability: bss:capability/member-selection
   kind: query
@@ -3604,8 +3614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Issue a team's profit participation to that team, only after Accounting & financial reporting has confirmed the approved figure against the books; approved by a Profit participation calculator who did not calculate it.
+  described: true
 - id: bss:permission/profit-participation-calculation/hand-over-rules-dispute
   capability: bss:capability/profit-participation-calculation
   kind: command
@@ -3614,8 +3624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass a team's dispute of an issued figure to Accounting & financial reporting when it turns on the profit participation rules, after it has been taken up first in Product economics & profit participation.
+  described: true
 - id: bss:permission/profit-participation-calculation/read-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: query
@@ -3804,8 +3814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Giving a team a corrected quote comparison, with a notice, when a comparison already handed over was found wrong, even after the team has ordered; the team's choice and order stay its own.
+  described: true
 - id: bss:permission/quote-comparison/list-quote-comparisons
   capability: bss:capability/quote-comparison
   kind: query
@@ -3816,6 +3826,16 @@ permissions:
   ai_agent: with_person
   description: See the quote comparisons handed to teams, to sample them afterwards or to keep the comparison template up to date.
   described: true
+- id: bss:permission/quote-comparison/publish-quote-comparison-template
+  capability: bss:capability/quote-comparison
+  kind: command
+  operations:
+  - bss:operation/quote-comparison/publish-quote-comparison-template
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/records-disposal/check-disposal-allowed
   capability: bss:capability/records-disposal
   kind: query
@@ -4074,8 +4094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Warning a team, before its notice date passes, that the renewal and exit advice it asked for is not ready; the decision and any notice stay the team's.
+  described: true
 - id: bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice
   capability: bss:capability/renewal-and-exit-advice
   kind: query
@@ -4116,6 +4136,26 @@ permissions:
   ai_agent: unattended
   description: Read the published reporting standards and common metric definitions; drafts are not shown.
   described: true
+- id: bss:permission/reporting-standards-definition/withdraw-retired-standard
+  capability: bss:capability/reporting-standards-definition
+  kind: command
+  operations:
+  - bss:operation/reporting-standards-definition/withdraw-retired-standard
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/reporting-standards-definition/read-archived-standard
+  capability: bss:capability/reporting-standards-definition
+  kind: query
+  operations:
+  - bss:operation/reporting-standards-definition/read-archived-standard
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/resignation-receipt/record-resignation
   capability: bss:capability/resignation-receipt
   kind: command
@@ -4181,6 +4221,16 @@ permissions:
   kind: command
   operations:
   - bss:operation/responsibility-allocation/request-emergency-access
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder ask Workplace technology & support to use break-glass access to a registered critical account whose holder is absent or has left; the request authorises nothing and carries no credentials.
+  described: true
+- id: bss:permission/responsibility-allocation/record-emergency-access-use
+  capability: bss:capability/responsibility-allocation
+  kind: command
+  operations:
+  - bss:operation/responsibility-allocation/record-emergency-access-use
   personal_data: true
   approval: false
   ai_agent: none
@@ -5194,8 +5244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder take in the risk insight Enterprise risk shares back on the team's reported risks; the insight is not an instruction and approves nothing.
+  described: true
 - id: bss:permission/team-usage-reporting/issue-usage-report
   capability: bss:capability/team-usage-reporting
   kind: command
@@ -5364,8 +5414,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record that a transferred member's first TMLU is not yet agreed, so the transfer is reported with the TMLU marked pending; it carries no content of the TMLU.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/check-procedures-received
   capability: bss:capability/tmlu-procedure-guidance
   kind: query
@@ -5454,8 +5504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder give Work-to-commitment matching a member's capacity, availability and the names of the responsibilities the member holds or covers, never the content of the TMLU.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-delivered-work-evidence
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -5464,8 +5514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record, with the team's own TMLU records, evidence of work a member has delivered, for the member's TMLU review; it judges nothing.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-tmlu-record-closed
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -5484,8 +5534,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder hand the original of a member's TMLU to Governance once a termination case concerning that member has started, and record the hand-over.
+  described: true
 - id: bss:permission/tmlu-record-keeping/record-legal-hold
   capability: bss:capability/tmlu-record-keeping
   kind: command

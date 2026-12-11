@@ -10,8 +10,9 @@
 #          pt:catalog/contract/customer-off-boarding (guarantee 7)
 # rules: pt:catalog/invariant/consensus-not-voting
 # decisions: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-024);
-#            ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
-# Not covered, because undecided: what "aggregated" means for feedback evidence on an improvement; feedback straight from customers; whether feedback may name a person;
+#            ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024);
+#            ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-26)
+# Not covered, because undecided: the two minimums for aggregated feedback evidence (open register 5, P-26: not yet set); feedback straight from customers; whether feedback may name a person;
 # how long feedback is kept; a customer who asks that what it said not be used; feedback that reveals a
 # support matter; whether a role reviews the consolidated feedback afterwards.
 # See Open questions in capabilities/feedback-collection-and-consolidation.md.
@@ -54,3 +55,11 @@ Feature: Feedback collection and consolidation
     Then the evidence goes to Improvement outcome review only, aggregated and anonymised
     And it names no person unless the privacy check has been done for that use
     And it is not given as a stated need or a decision
+
+  # Open register 5, P-26 (option A; draft, needs evidence). The two minimums are not yet set.
+  Scenario: A figure below either minimum is left out of the feedback evidence
+    Given feedback evidence on an improvement under review is being issued
+    And one figure in it draws on fewer customers, or fewer people, than the minimum set for aggregated feedback
+    When the Customer insight steward issues the evidence
+    Then that figure is left out
+    And every figure issued draws on at least the minimum number of customers and at least the minimum number of people

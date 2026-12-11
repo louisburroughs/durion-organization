@@ -74,6 +74,6 @@ Feature: Service catalog publication
     Given the Management Team's agreement owner does not accept a change or withdrawal of a listed service
     And a Coaching & Advice member with no part in the service has helped the two sides and they still disagree
     When the disagreement goes on
-    Then the matter takes the Management Team's own route: the CEO or the CTO, whose answer is direction, then The Board
+    Then the matter takes the Management Team's own route: the CEO or the CTO, whose answer is direction, then the board of directors
     And the Management Team does not decide it as a decision that belongs to one team, because it is itself a party
     And the current agreement stays in force and the listing stays as last published until the matter ends

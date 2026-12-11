@@ -6,6 +6,7 @@ id: "mgmt:tools/operations/corporate-purchasing"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-005, mgmt5-017).
 
 capability: "mgmt:capability/corporate-purchasing"
 contract: "mgmt:catalog/contract/corporate-purchasing"
@@ -32,6 +33,11 @@ operations:
         personal_data: false
         required: always
         note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8), Finance & Investor Relations (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5) and other domains have none (contract open question 1). Never a fact about a person."
+      - fact: "The engagement of the outside employee relations investigator"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: conditional
+        note: "From stage 2 of mgmt:journey/management-member-complaint-investigation, when every holder of mgmt:role/employee-relations-investigator is the subject of the complaint or named in it (R-02; fifth open register, mgmt5-017). Never the complaint, its subject or the findings; the findings go to the deciding role only. On the new row 'Employment & separation | Procurement', for the cartographer to draw."
       - fact: "The chosen supplier"
         from: "mgmt:subdomain/procurement"
         personal_data: false

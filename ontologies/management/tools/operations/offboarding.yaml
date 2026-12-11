@@ -125,6 +125,7 @@ operations:
       - fact: "The leaver signal"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
+        note: "The person reference and the leaving date only, never the reason. Where the leaver holds the Workplace technology administrator role, it starts break-glass-access-custody's reassign-emergency-access-custody (fifth open register, mgmt5-009). No event id yet."
       - fact: "The leaver signal, to Governance"
         to: "mgmt:subdomain/governance"
         personal_data: true
@@ -311,7 +312,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: false
         required: conditional
-        note: "The device id and the overdue flag only, sent by workplace-asset-register's request-overdue-device-decision when a device has stayed 'still pending' for more than 30 calendar days after it was recorded as not returned (The Board, P-05, mgmt4-065, fourth open register; the device stays locked remotely). This operation is the consumer named by Human Resources; the event id is Shared Operations' to name, so no events entry yet."
+        note: "The device id and the overdue flag only, sent by workplace-asset-register's request-overdue-device-decision when a device has stayed 'still pending' for more than 30 calendar days after it was recorded as not returned (The Board, P-05, mgmt4-065, fourth open register; the device stays locked remotely). It repeats at the same interval, at most 30 calendar days, until this operation records a decision or the device is returned (fifth open register, mgmt5-034; The Board, P-11, 11 December 2026). This operation is the consumer named by Human Resources; the event id is Shared Operations' to name, so no events entry yet."
     outputs:
       - fact: "The decision on what follows with the person"
         to: "mgmt:subdomain/employment-separation"

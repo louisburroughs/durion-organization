@@ -11,7 +11,7 @@ context_map_link:
   carries: Hiring decisions escalated when consensus is still not reached after facilitation
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-021, tech4-030, pt4-037)]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-021, tech4-030, pt4-037), ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-35), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-035, tech5-036, tech5-038)]
 ---
 
 # Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract
@@ -33,14 +33,14 @@ Consensus decisions & escalation (Technical Team, Team Management) owns what is 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The escalated hiring decision | That the Technical Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is. What else it holds is Open (open question 2) | Open: a selection concerns candidates, whose records are held in the team's Membership & hiring | Once the team's members judge that consensus has failed and Business Support's consensus facilitation has been tried |
+| The escalated hiring decision | That the Technical Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is, set out in P-35's six items, in order (tech5-036; `escalation-to-management` guarantee 15) | Only the personal data the matter needs (P-35 item 6): a candidate only by applicant reference, a member only at that member's request | Once the team's members judge that consensus has failed and Business Support's consensus facilitation has been tried |
 | That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached | no | With the escalated hiring decision |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The outcome of the escalation | The Management Team's input to the team on the hiring decision (K-03), or The Board's answer on the Management Team's referral, which is input too (bss4-059). It comes back on the two-way row, under `consensus-decisions-escalation-to-governance-escalated-matters` | Open | Before the team returns to its own consensus on the matter |
+| The outcome of the escalation | The Management Team's input to the team on the hiring decision (K-03), or the board of directors' answer on the Management Team's referral, which is input too (bss4-059). It comes back on the two-way row, under `consensus-decisions-escalation-to-governance-escalated-matters` | Open | Before the team returns to its own consensus on the matter |
 
 ## Permitted interactions
 
@@ -69,7 +69,7 @@ The Management Team learns which earlier steps have been taken from Business Sup
 | A hiring decision is to be escalated and consensus facilitation has not been tried | `tech.not-ready.consensus-facilitation-not-tried` | Nothing; nothing is escalated |
 | The team's members have not judged that consensus has failed | `tech.not-ready.failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
 | The outcome is to be used as the team's decision | `tech.declined.escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
-| The team reaches consensus after escalating | `tech.withdrawn.escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 4) |
+| A decision arrives after the team withdrew the escalation because it reached consensus itself | `tech.withdrawn.escalated-issue-resolved-in-team` | Nothing; Governance has the withdrawal (`escalation-withdrawn`, tech5-038), and the decision is not recorded |
 
 ## Links
 
@@ -81,8 +81,8 @@ The Management Team learns which earlier steps have been taken from Business Sup
 ## Open questions
 
 1. *Closed (fourth open register, tech4-021):* the row for any matter is two-way in both maps and the outcome comes back under `consensus-decisions-escalation-to-governance-escalated-matters`.
-2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
+2. *Closed (tech5-036, fifth open register, 11 December 2026):* an escalated hiring decision holds P-35's six items as written; a candidate crosses only by applicant reference.
 3. *Closed (R-20; R-12, 11 December 2026):* the Management Team's Consensus facilitator receives the escalation and records the decision; the CEO is accountable for the process; the outcome stays the Management Team's. The team's Consensus facilitator sends the matter and records the decision (E-3; R-55).
-4. What happens when the team reaches consensus after escalating. *Settled (K-04):* when the team still cannot reach consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. The earlier answer (open register tech-066: the team sends the matter to The Board) is superseded by E-0.
-5. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once. The other rows have no contract yet.
+4. What happens when the team reaches consensus after escalating. *Settled (K-04):* when the team still cannot reach consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. The earlier answer (open register tech-066: the team sends the matter to the board of directors) is superseded by E-0. *Settled (tech5-038):* when the team reaches consensus itself, the Consensus facilitator withdraws the escalation (`withdraw-escalation`).
+5. *Closed (tech5-035, fifth open register):* one escalated-matters contract per team, with the same content items worded alike.
 6. *Closed (tech4-021):* matters that are not hiring decisions cross on the same two-way row under their own contract, `consensus-decisions-escalation-to-governance-escalated-matters`.

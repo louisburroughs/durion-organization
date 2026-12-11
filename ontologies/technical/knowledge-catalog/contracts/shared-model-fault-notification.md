@@ -23,7 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-063)
 ---
 
-# Shared model fault notification: capability contract
+# Shared model notification: capability contract
 
 Promises a team that governs a registered model, once it has found the model faulty or withdrawn it, that every team recorded as having adopted the model is warned; and promises each adopting team that the warning asks no approval, changes nothing in its ontology and leaves its response to it. Since the fourth open register (tech4-063, 11 December 2026) it also carries the governing team's notice of a proposed version to the same adopters before the version is published (pt3-043.9). The grouping of inputs and outputs is *Proposed*.
 
@@ -110,4 +110,4 @@ Outside this journey and not reported as an edge here: precondition 3 holds only
 4. Who receives a warning for an adopting team that can no longer be reached (entry, open question 4).
 5. The cross-domain contract does not list the raising or the warning (entry, open question 5). It lists the notice of a proposed version since the fourth open register (tech4-063).
 6. Guarantees 1 and 5 rest on candidate journeys, the candidate mode and the draft context maps, not on a recorded decision.
-7. The label may later become "Shared model notification" (a label change; the id stays). Not decided; for the steward (`tech-knowledge-engineering`'s round-1 note on tech4-063).
+7. Settled 11 December 2026 (fifth open register, tech5-060 B, draft): the label is "Shared model notification"; the id stays. Description: "Passes a notice from the team that governs a registered model to every team recorded as having adopted it: when the model is found faulty or is withdrawn, and before a new version is published." The graph's label and description are for the steward to change.

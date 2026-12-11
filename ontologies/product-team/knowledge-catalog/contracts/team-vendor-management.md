@@ -29,6 +29,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-030, R-34, R-37, P-06)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-040, pt4-053, pt4-054)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-32)
 ---
 
 # Team vendor management: capability contract
@@ -81,7 +82,7 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 10. A renewal decision is recorded only as R-37 sets it: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit stands only on the team's consensus, never on the coordinator alone, a vote or a tie-breaker. Renewal advice is a conditional input and never a precondition of the decision or of an order (pt3-030). Recording the decision signs nothing, gives no notice and pays nothing; an exit then follows Team vendor exit planning (same scenarios, and "Renewal advice is an input, never a precondition").
 
-11. A renegotiated contract, or a signed amendment, that changes the price, the term, the scope or the terms is measured against the outside-buying and delegated signature limits again, as if it were a new contract, on its new total value and its new term (P-31; P-31, R-31, P-11, P-13 and R-37 here are the third open register's numbers). It passes signature routing again, measured as it will stand after the change; above either limit it takes the above-limit route (R-31: the CEO decides; the Corporate secretary records the exception and returns it to the team); the P-11 results are on record again before signature (P-13's re-check rule). An amendment that changes none of these (for example a new contact address) is not re-measured, and nor is a renewal on unchanged terms (R-37). (Fourth open register, pt4-054, consent, 11 December 2026; draft; if the steward treats this as policy content it stands as the Proposal, with "no re-check" as the alternative). No scenario yet.
+11. A renegotiated contract, or a signed amendment, that changes the price, the term, the scope or the terms is measured against the outside-buying and delegated signature limits again, as if it were a new contract, on its new total value and its new term (P-31; P-31, R-31, P-11, P-13 and R-37 here are the third open register's numbers). It passes signature routing again, measured as it will stand after the change; above either limit it takes the above-limit route (R-31: the CEO decides; the Corporate secretary records the exception and returns it to the team); the P-11 results are on record again before signature (P-13's re-check rule). An amendment that changes none of these (for example a new contact address) is not re-measured, and nor is a renewal on unchanged terms (R-37). (Fourth open register, pt4-054, consent, 11 December 2026; confirmed as the rule by The Board, fifth open register, P-32 option A, 11 December 2026; draft). Scenario "A renegotiated vendor contract is measured against the limits again".
 
 It promises nothing about a vendor's performance or about when a review is due (question 4).
 

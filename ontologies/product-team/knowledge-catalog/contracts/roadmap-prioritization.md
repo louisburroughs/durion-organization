@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-050)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-069)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-052)
 ---
 
 # Roadmap prioritization: capability contract
@@ -50,6 +51,7 @@ Portfolio decisions, funding and capacity from the Management Team reach the sub
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The prioritization proposal | A proposed order of improvements within the existing scope, with what informed it | The team, for its consensus decision (Consensus decisions & escalation). Open: the row "team decisions" carries the decision back; no row carries the proposal there (open question 6) | no |
+| A request for compliant alternatives (optional, conditional) | The team's plan and what blocks it, sent when the team asks Legal for compliant paths for a change | Regulatory compliance advisory, Business Support Team (`bss:capability/compliant-path-design`, input "The team's plan and what blocks it"), over the existing two-way row between Product roadmap & improvement and Regulatory compliance advisory; no event id is named (open) | no |
 | The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement (kept there; `pt:capability/roadmap-item-handoff`, same subdomain, takes its items on to planning) | no |
 | The agreed roadmap, for the forecast | The same fact, the roadmap input to the draft budget (Finance 6) | Revenue and cost forecasting, Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`); the draft budget takes it only through the forecast. The context-map row is not yet written (open question 1) | no |
 
@@ -135,5 +137,5 @@ Parked:
 5. **Portfolio decisions, funding and capacity** from the Management Team: whether they are an input to this capability and whether they bind the order. With it, whether a strategic theme binds the roadmap (Management Team's contract, open question 3). Needs agreement from `mgmt-strategy-governance`.
 6. **No context-map row carries the prioritization proposal** from Product roadmap & improvement to Consensus decisions & escalation; the row between them runs the other way ("team decisions").
 7. **Whether a stated need or a usage insight can identify a customer or a person.** If so, the personal-data columns above change.
-8. *Settled (third open register, E-0 to E-3, `open-register-3/REVISIT.md`, 10 December 2026; P-17, bss3-064):* when the team still cannot reach consensus on the roadmap, Business Support's consensus facilitation comes first, then the Consensus facilitator sends the matter to the Management Team, whose decision binds the team once the team and facilitation have both failed (K-03) (the roadmap is not a hiring decision); the team never sends it to The Board itself. No deadlock test: any member may escalate once facilitation was tried and brought no consensus.
+8. *Settled (third open register, E-0 to E-3, `open-register-3/REVISIT.md`, 10 December 2026; P-17, bss3-064):* when the team still cannot reach consensus on the roadmap, Business Support's consensus facilitation comes first, then the Consensus facilitator sends the matter to the Management Team, whose decision binds the team once the team and facilitation have both failed (K-03) (the roadmap is not a hiring decision); the team never sends it to the board of directors itself. No deadlock test: any member may escalate once facilitation was tried and brought no consensus.
 9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. *Partly settled (Management 7):* only by a new consensus decision; retention is still open. With it: *settled (open register, pt-053):* the Product engineering capability that assesses an imposed change is the candidate `pt:capability/imposed-change-assessment`; *settled (open register 2, pt2-050):* its report reaches Product roadmap & improvement on the existing row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" (Product Team context map; Product Evolution 3), and no new row is drawn.

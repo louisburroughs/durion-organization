@@ -194,9 +194,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  # Event and contract ids are Proposals (fifth open register, pt5-030, W) until mgmt-risk-compliance agrees and consumes it.
+  - id: "pt:event/recovery-exercising/recovery-results-reported"
+    direction: emits
+    fact: "The team's recovery results, as a report"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-recovery-results"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/recovery-exercising/approve-recovery-result"
 
 open_questions:
-  - "No event is written: the row SRE to Enterprise risk (mgmt4-056 row 3) is settled, but no cross-domain contract or event id is named on either side yet (contract open question 1)."
+  - "The event and its cross-domain contract on the row SRE to Enterprise risk (mgmt4-056 row 3) are Proposals (pt5-030); Enterprise risk has not yet added the consumes entry (contract open question 1)."
   - "Whether a rehearsal may touch production is open (contract open question 3); until it is decided, a rehearsal must not overwrite production data."
   - "Recovery from loss of service has no operation; no scenario covers it (contract open question 5)."

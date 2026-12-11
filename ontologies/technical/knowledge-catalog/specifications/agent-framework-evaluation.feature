@@ -23,11 +23,11 @@ Feature: Agent framework evaluation
     Then the Agent tooling engineer judges whether it allows evaluation use without anyone signing for Durion
     And where the terms are unclear they go to Contract counsel in Contract support and no trial starts until the answer is back
 
-  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) go into a trial
+  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data that relates to no person, Durion's non-personal artifacts) go into a trial
     Given a candidate agent framework is being trialled in a tools-development sandbox
     When customer or personal data is offered for the trial
     Then the data does not go into the sandbox
-    And the trial uses only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts
+    And the trial uses only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts
 
   Scenario: A candidate is trialled in a tools-development sandbox and judged by the Agent tooling engineer
     Given a candidate agent framework has been brought forward for evaluation

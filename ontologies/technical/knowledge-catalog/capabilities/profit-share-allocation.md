@@ -19,6 +19,7 @@ sources:
   - mgmt:catalog/contract/bonus-payout
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-044, mgmt4-009, bss4-044)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-12)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-23)
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
@@ -115,5 +116,5 @@ Law on pay is not stated here. The Management catalog holds two external constra
 8. *Closed (second confirmation cycle, Q-054; fourth open register, bss4-044):* the calculated share reaches the team on the mirror row, under Business Support's cross-domain contract, on `bss:event/profit-participation-calculation/profit-participation-issued`, which Business Support now emits with this subdomain as counterpart.
 9. **Outside evidence is missing** on whether any pay-equity or non-discrimination requirement bears on how a team shares profit among its members (US federal and the states involved, which are not listed; then Canada). Nothing is stated until a source is in the RAG.
 10. **Who in the team may see each member's allocation**, and how long the record is kept, are not recorded (the retention schedule reaches the records each team keeps itself; no period is set for this record).
-11. **The percentage and the period** are not recorded (the Management policy's open questions): how often the cycle runs is not known. *Narrowed (P-12, The Board, 11 December 2026):* the Technical share uses the same base as the Management Team's, company-wide distributable profit measured once before any team's participation is deducted; for the Management Team's share P-12 also says it is paid once a year after the year-end close and the outside audit, and whether that timing applies to the Technical share is not stated. No percentage is proposed until the first audited yearly accounts.
+11. **The percentage and the period** are not recorded (the Management policy's open questions): how often the cycle runs is not known. *Narrowed (P-12, The Board, 11 December 2026):* the Technical share uses the same base as the Management Team's, company-wide distributable profit measured once before any team's participation is deducted; *Settled in part (P-23, option A, fifth open register, 11 December 2026; draft):* the Technical share is paid once a year after the year-end close and the outside audit, as P-12 says for the Management Team's share. Still open: the percentage, set when the first audited yearly accounts are known.
 12. **Role question, parked:** who holds the Team budget steward role, and whether a member who holds it may prepare a proposal that includes the member's own share, is for the Management domain map's open questions.

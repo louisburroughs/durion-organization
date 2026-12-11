@@ -60,7 +60,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The row Membership & hiring to Candidate screening support for the team's own hiring is drawn (bss3-028). Proposed event id mgmt:event/member-selection/screening-requested (mgmt4-043); no cross-domain contract carries the row yet (W row bss4-014), so no events entry."
+    open_note: "The row Membership & hiring to Candidate screening support for the team's own hiring is drawn (bss3-028). Event mgmt:event/member-selection/screening-requested (mgmt4-043), under bss:catalog/contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates (fifth open register mgmt5-085)."
 
   - id: "mgmt:operation/member-selection/request-training"
     purpose: "Ask Business Support's People-practice training & materials for hiring and interviewing training for members of the Management Team."
@@ -91,11 +91,25 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The row Membership & hiring to People-practice training & materials for the team's own hiring is drawn (bss3-028). Proposed event id mgmt:event/member-selection/training-requested (mgmt4-043); no cross-domain contract carries the row yet (W row bss4-014), so no events entry."
+    open_note: "The row Membership & hiring to People-practice training & materials for the team's own hiring is drawn (bss3-028). Event mgmt:event/member-selection/training-requested (mgmt4-043), under bss:catalog/contract/people-practice-training-materials-to-mgmt-membership-hiring-training (fifth open register mgmt5-085)."
 
-events: []
+events:
+  - id: "mgmt:event/member-selection/screening-requested"
+    direction: emits
+    fact: "Screening request"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates"
+    counterpart: "bss:subdomain/candidate-screening-support"
+    operation: "mgmt:operation/member-selection/request-screening"
+  - id: "mgmt:event/member-selection/training-requested"
+    direction: emits
+    fact: "Request for training"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/people-practice-training-materials-to-mgmt-membership-hiring-training"
+    counterpart: "bss:subdomain/people-practice-training-materials"
+    operation: "mgmt:operation/member-selection/request-training"
 
 open_questions:
-  - "No event is written: the two cross-domain contracts for the rows to Candidate screening support and to People-practice training & materials are Business Support's to write (W row bss4-014). When they exist, add two emits entries: mgmt:event/member-selection/screening-requested and mgmt:event/member-selection/training-requested (mgmt4-043)."
+  - "Both emits entries are written (fifth open register mgmt5-085), under Business Support's two cross-domain contracts for the Management Team. Which Management event tells Candidate screening support that the hiring has ended is not named (that contract, open question 2)."
   - "The slot's contract governs the selection itself; this design holds no operation for listing candidates or recording the selection, which stay with the slot's files."
   - "The Technical Team's transfer hand-over reaches this capability as a candidate (K-26); the receiving role is the Management Team membership steward (The Board, R-03, 11 December 2026). No operation here receives it; the hand-over is read in new-member-onboarding after selection and consent (tech4-069)."

@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-056)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-01)
 ---
 
 # Membership change handling: capability contract
@@ -45,6 +47,7 @@ Promises the Technical Team that a member's resignation received in the team is 
 | --- | --- | --- | --- |
 | The resignation, passed on for the employment side | That a Technical Team member has resigned | Employment & separation, Management Team (Employment and separation officer; context maps, "A team member's resignation, passed on for the employment side") | yes; held in Membership & hiring, and in Employment & separation once passed on |
 | The adjusted membership | That the member is no longer, or will no longer be, a member of the Technical Team | Membership & hiring | yes; held in Membership & hiring |
+| The team's member count | How many members the Technical Team has at the end of a reporting period: a number only, no names. Only whether the team has fewer than 5 members enters a usage report, and the count is not copied into it (bss4-056) | Service usage & demand reporting, Business Support Team (Service demand analyst), for the small-group rule only (P-15) | no |
 | Notice that a member is leaving | That the member's responsibilities need reallocating | Responsibilities & TMLUs (TMLU steward; graph, "Reallocation of a departing member's responsibilities") | yes |
 | The adjusted membership, for reporting | That the member has left the team's membership after a selection | Advancement & transfer pathways (`tech:journey/membership-adjustment-after-transfer`, "Hands to": advancement and transfer reporting). No context-map row inside the team (open question 1) | yes |
 
@@ -67,6 +70,7 @@ Nothing is passed from here to the Management Team for a move between teams: eve
 6. The capability changes nothing of the member's role, pay, profit-share eligibility, employment record or access ("A member selected by another team leaves the Technical Team's membership"; `mgmt:journey/employee-transfer-between-teams`, stages 2 to 5, which sit in the Management Team and Business Support).
 7. No resignation is passed on and no membership is adjusted with no person present: a person holding the Membership coordinator role does it, with or without AI help (entry, How it is done; graph mode AI-assisted, a candidate; no scenario).
 8. The membership is adjusted for a move only when the member has agreed to it; a move withdrawn before it takes effect leaves the member a member of the Technical Team (Human Resources 10: the member must agree, and a move may be withdrawn before it takes effect).
+9. The team's member count is given as a number only, with no names, by the Membership coordinator (R-01, The Board, 11 December 2026); only whether the team has fewer than 5 members enters a usage report (bss4-056, fourth open register). No scenario yet.
 
 ## Error behaviour
 

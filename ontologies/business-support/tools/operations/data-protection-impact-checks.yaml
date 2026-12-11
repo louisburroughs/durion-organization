@@ -33,7 +33,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the team that asks; no context-map row carries it (contract open question 1)."
+        note: "From the team that asks; no context-map row carries it (contract open question 1). For a coaching pattern before it leaves Business Support (stage 4 of bss:journey/anonymised-pattern-sharing), the request comes from Team & individual coaching with the pattern already stripped by the coach, never a note, a theme or anything said (fifth open register, bss5-034 C)."
       - fact: "The description of the plan"
         from: "open"
         personal_data: false

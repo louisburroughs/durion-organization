@@ -204,21 +204,20 @@ operations:
     open_note: "No approval from the TMLU steward is needed for a hold (Coaching & Advice 12). How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
 
   - id: "tech:operation/tmlu-record-keeping/dispose-tmlu-record"
-    purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
+    purpose: "Dispose of a TMLU record 3 years after the member left or a new TMLU replaced it, with the TMLU steward's approval, when no legal hold covers it."
     kind: command
     when_to_use: >-
-      Use it when the period the retention schedule sets for a TMLU record has passed and no legal hold
-      covers the record.
+      Use it when 3 years have passed since the member left the team or a new TMLU replaced the record
+      (P-24, draft), the TMLU steward approves, and no legal hold covers the record.
     when_not_to_use: >-
-      Never while a legal hold applies, before the period has passed, or while the schedule sets no period
-      for TMLU records: the record is kept. Closing the record of a member who leaves is a different
+      Never while a legal hold applies or before the period has passed: the record is kept. Closing the record of a member who leaves is a different
       operation.
     inputs:
       - fact: "How long a TMLU record is kept and when it is disposed of"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No period is recorded, and no context-map row carries the schedule to the Technical Team (contract open questions 1 and 2)."
+        note: "3 years after the member leaves or a new TMLU replaces it (The Board, P-24, option A, fifth open register; draft, marked needs evidence). No context-map row carries the schedule to the Technical Team (contract open question 1)."
       - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -234,7 +233,6 @@ operations:
       - "tech.not-found.tmlu-record-not-found"
       - "tech.declined.tmlu-records-under-legal-hold"
       - "tech.not-ready.tmlu-retention-period-not-passed"
-      - "tech.undecided.tmlu-record-retention-period"
     permission: "tech:permission/tmlu-record-keeping/dispose-tmlu-record"
     callers:
       roles:
@@ -242,7 +240,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The retention schedule sets no period for TMLU records, so every call stops on tech.undecided.tmlu-record-retention-period until one is set (contract open question 2). Confirmation of a disposal to Records management & retention is open (open question 7)."
+    open_note: "Settled as draft (The Board, P-24, option A, fifth open register, 11 December 2026): 3 years after the member leaves or a new TMLU replaces it, with the TMLU steward's approval, unless a legal hold applies; the marked copy follows (P-44); tech.undecided.tmlu-record-retention-period is no longer raised. The TMLU steward is the only caller, so the call is the approval; no separate approval block. Marked needs evidence (no state law checked). Confirmation of a disposal to Records management & retention is open (open question 7)."
 
   # Proposal (open register 2, confirmation 2, 10 December 2026; confirm-apply notes of tech-team-management).
   # Kept as a draft Proposal by The Board's answer C-05 (second confirmation cycle, 10 December 2026).

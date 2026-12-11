@@ -81,3 +81,12 @@ Feature: Non-payment service stop
     When an exception for one customer is asked for
     Then service is stopped as it is for every customer
     And the Product Team neither stops nor resumes the service nor tells the customer
+
+  # Rests on The Board's P-08 (fifth open register, 11 December 2026, draft; mgmt5-048).
+  # The 90 days is The Board's figure, with no outside source; state law is not checked (E-03 parked).
+  Scenario: The stop notice and the reminders each carry a fixed list of facts
+    Given a customer's service is stopped for non-payment
+    When the stop notice is sent
+    Then it says that service is stopped, why, the amount overdue, how to pay, that service resumes on payment, and how to dispute the stop
+    And on the 30th and 60th days a reminder says the service is still stopped, the amount overdue, how to pay, and the date the subscription ends, 90 days after the stop
+    And each notice is sent in-app and by email

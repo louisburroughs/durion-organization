@@ -46,6 +46,11 @@ operations:
         personal_data: false
         required: open
         note: "Open: schedule and period, and whether the period must be closed (contract open question 2)."
+      - fact: "The team's usage report for the period, as information and never as a charge"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: conditional
+        note: "As bss:event/team-usage-reporting/usage-report, on bss:catalog/contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports (bss3-045; consumer confirmed by analogy with the Management Team's, bss4-015, bss5-024). Used only to set what the team used beside its spend; it changes no budget."
     outputs:
       - fact: "The budget position"
         to: "tech:subdomain/team-budget-profit-share-allocation"
@@ -189,9 +194,18 @@ operations:
     open: true
     open_note: "Contract precondition 3 and open question 1: a variance is not defined, so when a proposal is due cannot be stated."
 
-events: []
+events:
+  # Fifth open register, bss5-024 (from bss4-015): the usage report is consumed here, as the Management
+  # Team's budget-spend-tracking consumes its own.
+  - id: "bss:event/team-usage-reporting/usage-report"
+    direction: consumes
+    fact: "The team's usage report for the period, as information and never as a charge"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports"
+    counterpart: "bss:subdomain/service-usage-demand-reporting"
+    operation: "tech:operation/budget-tracking/record-spend-against-budget"
 
 open_questions:
-  - "No event is written: the spend report crosses from Payables on a context-map row that has no cross-domain contract yet; Payables is the side that exposes it."
+  - "No event is written for the spend report: it crosses from Payables on a context-map row that has no cross-domain contract yet; Payables is the side that exposes it. The usage report is consumed (bss5-024)."
   - "The variance and the proposed adjustment stay inside Team Management (Team budget & profit-share allocation to Project management and Consensus decisions & escalation), where subdomains may share a model."
   - "The secondary mode (AI-led and human-approved) covers the adjustment of plans; the approval it speaks of is the members' consensus, held in Consensus decision-making, so no approval block is put on the proposal here."

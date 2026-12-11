@@ -24,7 +24,7 @@ Feature: Credit and refund advice
     Given product results for the team's product are available from Product economics & profit participation
     And the team <position> a service credit or refund to a customer
     When the team asks the Business Support Team for advice on its financial effect
-    Then the Customer success partner receives advice on what the service credit or refund does to the team's revenue and product P&L
+    Then the Customer success partner receives advice on what the service credit or refund does to the team's costs, product P&L and profit participation
     And the decision on the service credit or refund stays with the team
 
     Examples:
@@ -65,7 +65,7 @@ Feature: Credit and refund advice
   Scenario: Without product results, partial advice still goes out
     Given the team's product has no product results yet
     When the team asks for advice on the financial effect of a service credit or refund
-    Then the Customer success partner receives partial advice on the effect the credit or refund itself has on the team's revenue and budget
+    Then the Customer success partner receives partial advice on the effect the credit or refund itself has on the team's costs and budget
     And the advice names the missing inputs
     And the decision on the service credit or refund stays with the team
 

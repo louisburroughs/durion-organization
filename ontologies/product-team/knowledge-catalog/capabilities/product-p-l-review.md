@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-095)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-29, P-33)
 ---
 
 # Product P&L review
@@ -76,7 +77,7 @@ From the journeys that use the capability (candidates):
 - **The period is not closed, or Business Support has not yet reported and explained the product P&L for it.** No reading is made for that period.
 - **The team wants to read its books directly.** No context-map row carries the books from Accounting & financial reporting to a Product Team, and the Management Team's contract gives nothing on an unrecorded link (`mgmt.undecided.team-books-readers`). The reading rests on what Business Support reports and explains.
 - **The team disagrees with a figure.** Not an error of this capability (open register 2, Q-095, second confirmation cycle, 10 December 2026). The figure stays as reported; the team raises the dispute with Product economics & profit participation, which takes up a dispute of any figure of an explained P&L first (Financial Advisory 9, wide reading); a dispute about the rules goes on to Accounting & financial reporting, where a wrong figure in the books is corrected.
-- **The team asks how a shared cost reached its product.** Until a cost allocation method is agreed, the P&L view is built on an interim method it states and is labelled provisional (Financial Advisory 2); the reading carries the method and the label and never presents a provisional figure as final. The content of the agreed method is still open (Product Team domain map, open question 4).
+- **The team asks how a shared cost reached its product.** Until a cost allocation method is agreed, the P&L view is built on an interim method it states and is labelled provisional (Financial Advisory 2); the reading carries the method and the label and never presents a provisional figure as final. The method chosen is direct costs only, with corporate costs not allocated to products (P-29 option A; open question 7).
 - **The review after the reading finds it wrong.** Not recorded what follows (open question 5).
 
 ## Rules it depends on
@@ -125,5 +126,5 @@ Other teams' journeys (from their graphs):
 4. **What a reading must contain, and for which period.** No report definitions or reporting standards are recorded (Business Support's open questions on the P&L view), and the budget period is not recorded.
 5. **What follows when the review after the reading finds it wrong.** The mode lets AI make the reading unprompted, reviewed afterwards; nothing says what happens to a wrong reading the team may already have used.
 6. **Whether the P&L ever shows one person's pay** (payroll costs are recorded in each team's books). If so, the reading would hold personal data. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-7. **Cost allocation and profit definitions** are not defined (Product Team domain map, open question 4). Meanwhile the view is built on a stated interim method, labelled provisional (Financial Advisory 2).
+7. **Cost allocation and profit definitions** (Product Team domain map, open question 4). Meanwhile the view is built on a stated interim method, labelled provisional (Financial Advisory 2). Method chosen (fifth open register, P-29 option A, The Board, 11 December 2026; draft): direct costs only. A product is charged its direct costs (what the team buys, its members' full cost, services it orders and is charged for by usage); corporate costs are not allocated to products. Accounting & financial reporting sets the method out as an accounting policy, applied the same way to every team (X6). In the answer's own words, the interim method and its "provisional" label stay until the method is adopted. The other teams' profit shares are not charged to the product's P&L (P-33 option A).
 8. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

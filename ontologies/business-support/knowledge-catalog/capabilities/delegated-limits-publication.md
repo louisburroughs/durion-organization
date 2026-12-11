@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, P-17; C25)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-02, P-05)
 ---
 
 # Delegated limits publication
@@ -97,7 +98,7 @@ A limit is a fact about delegated authority, not about a person. No source has a
 
 ## Open questions
 
-1. **The limits have no values.** Until they do, nothing can be published as a limit and no contract can be checked against one. Whether a limit is one figure, or differs by team, by kind of contract or by counterparty, is not recorded either. The fourth open register (11 December 2026) settled how the upper dollar cap is formed (P-03, mgmt4-063, a rule set and reviewed by the Management Team, K-18) and how "one month's fees" is measured for credits and refunds (P-17); they reach this capability with the limit as set and are published as set (contract open question 5). No figure exists yet. Parked (C25): the P-31 row should name the Management Team as the body that sets the cap before the cap is published here.
+1. **The limits have no values.** Until they do, nothing can be published as a limit and no contract can be checked against one. Whether a limit is one figure, or differs by team, by kind of contract or by counterparty, is not recorded either. The fourth open register (11 December 2026) settled how the upper dollar cap is formed (P-03, mgmt4-063, a rule set and reviewed by the Management Team, K-18) and how "one month's fees" is measured for credits and refunds (P-17); they reach this capability with the limit as set and are published as set (contract open question 5). No figure exists yet. The fifth open register (The Board, 11 December 2026) chose nothing more now (P-05, option A): the limits stay in relative form, and the dollar cap is set at the first operating budget (P-02, option A). Parked (C25): the P-31 row should name the Management Team as the body that sets the cap before the cap is published here.
 2. **No context-map row carries the published limits to the Product Team's Pricing & subscriptions or Customer success & accounts.** The row to Contract support (Legal domain), where the graph has them applied, exists and needs no new row (open register bss-016); the Product Team's Sales & customer contracts calls Signature routing for the limit check (Service Management 7). The only row to a Product Team from this subdomain lands in Purchasing & outside services. Between domains "only agreed messages cross".
 3. **Two routes to a Product Team.** The Management context map sends limits to Product Teams directly ("Product Teams | Governance | Pricing, spending, outside-buying and signature limits out ..."; Product Team map: "Consensus decisions & escalation | limits, contract signature, escalations") as well as to Business Support for publication. Which a team relies on, and what happens if they differ, is not recorded. Needs agreement from `mgmt-strategy-governance`.
 4. **A "spending" limit** is named in that Management row and nowhere else. Whether it is a fourth limit to publish is not recorded.

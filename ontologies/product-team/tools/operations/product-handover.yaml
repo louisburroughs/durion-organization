@@ -180,7 +180,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "When the receivers are an existing Product Team (a transfer, or a split where the product goes to another team); recorded by the receiving team's Consensus facilitator. Not for cover or the formed members of a rebuild (precondition 4, pt4-044)."
+        note: "When the receivers are an existing Product Team (a transfer, or a split where the product goes to another team); recorded by the receiving team's Consensus facilitator. Not for cover or the formed members of a rebuild (precondition 4, pt4-044). An input fact, no context-map row; a precondition of stage 1, Planning of the handover, of pt:journey/product-transfer (fifth open register pt5-046)."
       - fact: "The receiving members' on-call duty and production access"
         from: "bss:subdomain/identity-access-management"
         personal_data: true

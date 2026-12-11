@@ -5537,7 +5537,6 @@ nodes:
           roles: ["tech:role/ontology-methodologist", "pt:role/domain-modeler", "pt:role/catalog-steward"]
         - name: "Setup of the bundle, its prefix and its stewards"
           roles: ["pt:role/catalog-steward", "pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
-          gap: "Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
         - name: "Inventory of the proposal and the proposers' findings"
           roles: ["pt:role/practitioner-researcher", "pt:role/venture-proposer", "pt:role/domain-modeler"]
         - name: "Gathering of first evidence"

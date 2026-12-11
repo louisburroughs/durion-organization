@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-33)
+  - tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-059)
 ---
 
 # Semantic model registration: capability contract
@@ -39,6 +41,7 @@ Promises the team that built a model, and every team that may reuse it, that a m
 | The model's version | Which version of the model is offered | Domain modeling & context mapping. Open: the versioning convention is not approved (open question 4); the line between a minor version and a patch is P-33 | no | open |
 | The registration criteria | What makes a model registrable | Open: not defined (gap, `tech:journey/shared-model-registration`, stage 3; open question 2) | no | open |
 | The modeling method | The method shared models are built and registered with | Ontology engineering methods (context-map row "modeling method", same domain) | no | always |
+| A new prefix entry | The prefix a Product Team has chosen for its ontology and checked itself against the registry, with the team that records it | Catalog stewardship & change control, Product Team (`pt:capability/ontology-bundle-setup`, output "The new prefix entry"; row "The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing"; cross-domain contract `tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry`) | no | for a prefix entry |
 
 ## Outputs
 
@@ -46,6 +49,7 @@ Promises the team that built a model, and every team that may reuse it, that a m
 | --- | --- | --- | --- |
 | The registry entry | A registered model with its governing team and scope of meaning (and version, once a convention exists) | Shared semantic model registry (held there); readable by Product Teams through the cross-domain contract "shared model registry; originating team governs"; read by Registry and data catalog alignment (same subdomain) | no |
 | A referral to the building team | That a model put forward by a team that did not build it was not registered under that team, and which team to ask | The team that put it forward | no |
+| The prefix entry | The prefix, listed with the team that recorded it, so later prefix checks find it | Shared semantic model registry (held there); read by Product Teams for their own prefix check (operation `read-registry-entry`) | no |
 
 ## Preconditions
 
@@ -64,6 +68,7 @@ Promises the team that built a model, and every team that may reuse it, that a m
 6. Registration makes or changes no entry in Business Support's data catalog (scenario "Registration is not the data asset's catalog entry"). Keeping the two in step is Registry and data catalog alignment.
 7. The registry owns models and lists a business data asset only by reference to the data catalog, which owns it; registration records no data asset of its own (scenario "Registration is not the data asset's catalog entry"; decided 7 December 2026, Data Management & Security 17).
 8. A faulty or withdrawn model's entry stays in the registry, findable, with a warning; it is never removed (scenario "A faulty or withdrawn model stays findable with a warning"; decided 7 December 2026, Product Ontology 16).
+9. A prefix entry is recorded by rule, as the team gives it, with the team that recorded it, so later prefix checks find it. The registry approves, declines or checks nothing about the prefix; whether it is already listed is the team's own check, and the Product Team keeps the prefix's meaning (scenario "A prefix entry is listed and nothing about it is approved"; fifth open register, tech5-059 A, 11 December 2026, draft; pt3-045; pt4-064).
 
 ## Error behaviour
 
@@ -78,7 +83,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | An entry's status (faulty, superseded, withdrawn) is to be recorded | `tech.undecided.registered-model-status-not-defined` (existing) | No status is recorded on an assumption | Stop and raise the open question (open question 4) |
 | A business data asset reaches stage 4 with no model offered, or a team that is not a Product Team puts a model forward | `tech.undecided.registration-without-a-model-offer` (new) | Nothing is registered on an assumption | Stop and raise the open question (open questions 1 and 5) |
 | An entry's description is unclear and no rule says when a person checks it | `tech.undecided.unclear-registry-entry-check-not-defined` (new) | The entry is not handed to a person on an assumed rule | Stop and raise the open question (open question 3) |
-| Registration is asked to change, correct or withdraw a model, change a team's ontology, enter the model in the recommendation and adoption register, or make a data catalog entry | `tech.declined.outside-semantic-model-registration` (new) | Nothing of that is done (guarantees 3, 5, 6) | Asks the governing team, Reusable frameworks & components or Data catalog maintenance (Business Support), as the case may be |
+| Registration is asked to change, correct or withdraw a model, change a team's ontology, enter the model in the recommendation and adoption register, or make a data catalog entry; or to approve, decline or check a prefix | `tech.declined.outside-semantic-model-registration` (new; widened by tech5-059) | Nothing of that is done (guarantees 3, 5, 6, 9) | Asks the governing team, Reusable frameworks & components or Data catalog maintenance (Business Support), as the case may be |
 | A registry entry asked for does not exist | `tech.not-found.registered-model-not-found` (existing) | Nothing is changed | Checks which model is meant |
 
 ## Rules enforced
@@ -105,7 +110,7 @@ The edge `tech:capability/registry-and-data-catalog-alignment` requires this cap
 - Specification: [`../specifications/semantic-model-registration.feature`](../specifications/semantic-model-registration.feature)
 - Rules: [`shared-semantic-models-are-governed-by-the-team-that-built-them`](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md), [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, Decisions from review, "Who governs shared semantic models?" and "How many registers ...?"
-- Cross-domain contracts it relies on: [`shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md`](shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md) (the registry entries it exposes; the model offered it requires).
+- Cross-domain contracts it relies on: [`shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md`](shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md) (the registry entries it exposes; the model offered it requires); [`shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry.md`](shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry.md) (the prefix entry it receives and lists; tech5-059).
 
 ## Open questions
 

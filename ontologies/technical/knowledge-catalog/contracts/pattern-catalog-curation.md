@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-010)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-028)
+  - ontologies/management/domain-models/reviews/open-register-5/README.md (tech5-024)
 ---
 
 # Pattern catalog curation: capability contract
@@ -67,7 +68,7 @@ Promises Architecture & Standards, and every team that reads the pattern catalog
 7. Until the ontology measure is defined, a portability pattern is catalogued only marked "ontology check missing", and none is catalogued as preserving an ontology ("A portability pattern is catalogued marked ontology check missing"; Experimentation & Innovation 10).
 8. A packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use ("A packaged innovation reaches a standard proposal only through the catalog"; Experimentation & Innovation 7).
 9. On notice from Reference architecture publication that a reference architecture is retired, this capability decides whether to revise or withdraw the matching pattern ("A retired reference architecture's pattern is revised or withdrawn on notice"; tech-049, 9 December 2026). The Reference architect decides, with the Observability tooling engineer and the Component maintainer contributing (The Board, R-50, third open register, 10 December 2026). A revision is described and confirmed like any pattern (guarantee 2); a withdrawal is made by `withdraw-catalog-pattern` (fourth open register, tech4-028).
-10. A pattern withdrawn on notice is no longer in the catalog and is not offered as a candidate for a standard; nothing changes in any product, and no team is required to stop using it (same scenario; guarantee 5). No scenario states the last part.
+10. A pattern withdrawn on notice is no longer in the catalog and is not offered as a candidate for a standard; nothing changes in any product, and no team is required to stop using it (same scenario; guarantee 5; "A pattern withdrawn on notice leaves teams free to keep using it", fifth open register, tech5-024).
 
 Not promised, because nothing recorded supports it: that a pattern is catalogued as preserving an ontology (entry, open question 2); that the catalog reaches the Product Teams (entry, open question 4); that anything goes back to Technology portability & migration methods (entry, open question 7).
 

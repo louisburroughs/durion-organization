@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-obligation-advice]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)", "ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-042)"]
 ---
 
 # Contract obligation advice
@@ -36,6 +36,8 @@ Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Read
 In `bss:journey/contract-ending-on-product-retirement-or-sale` it is used at stage 3, "Analysis of notice, termination and assignment terms", once the customer and vendor contracts the portfolio decision affects have been listed (stage 2), and only when a team, or Contract support for its own preparation, asks (Legal 6).
 
 It also starts when a Product Team asks for advice on a customer contract's renewal (Legal 8; `bss:journey/contract-renewal-renegotiation-termination`, stage 2). Renewal and exit advice for vendors stays in Vendor management advice.
+
+It also starts when the Technical Team (Automation & agent tooling, or Technology research & experiments) asks what the licence terms offered for an evaluation trial require, with those terms provided; the answer goes back on the same two-way row. A change of terms the team then wants is a separate request, not negotiation support (fifth open register, bss5-042, 11 December 2026; tech4-046; contract, guarantee 10).
 
 ## Ends when
 

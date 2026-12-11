@@ -63,3 +63,10 @@ Feature: Workplace asset register
     Then the register flags the device as overdue
     And Employment & separation is asked again for a decision, with the device id and the overdue flag only
     And the device stays locked remotely
+
+  # Added by the fifth open register (The Board, P-11; mgmt5-034, mgmt5-051). Figure not checked against law.
+  Scenario: The overdue request repeats until a decision is recorded or the device is returned
+    Given a device has been flagged overdue and Employment & separation asked again for a decision
+    When a further 30 calendar days pass with no decision recorded and the device not returned
+    Then Employment & separation is asked again, with the device id and the overdue flag only
+    And the requests stop once a decision is recorded or the device is returned

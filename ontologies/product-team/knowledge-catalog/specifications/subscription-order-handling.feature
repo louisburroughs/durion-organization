@@ -107,3 +107,18 @@ Feature: Subscription order handling
     Given a customer is being off-boarded
     When Customer success & accounts carries out the off-boarding
     Then the customer's subscription is ended
+
+  Scenario: A subscription stopped for non-payment is recorded as ended, not ended here
+    Given Revenue collection & billing operations has stopped a subscription for non-payment
+    And central billing has ended it after the set period and sent "The end of a long-stopped subscription" to Customer success & accounts
+    When the off-boarding carries billing's end date to order handling
+    Then order handling records the end on billing's end date
+    And it does not end the subscription again, sets no period and ends no stopped subscription itself
+
+  Scenario: A subscription ended by a product's retirement respects the notice and refund minimums
+    Given a product is being retired
+    And the retirement sets a subscription's end date
+    When order handling ends the subscription
+    Then the end date gives customers at least the notice P-35 sets before billing ends
+    And a customer contract or a law that asks for more wins
+    And order handling sets neither minimum and gives no refund

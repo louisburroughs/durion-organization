@@ -35,7 +35,12 @@ operations:
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: true
         required: always
-        note: "An input fact from the team, not a request for approval, sent from Profit participation allocation's own record; it may be 'nothing allocated', or a correction before payment (Product Team Finance 4). Only the Product Team's row exists; no context-map row carries the other teams' allocations. No cross-domain contract carries it yet."
+        note: "An input fact from the team, not a request for approval, sent from Profit participation allocation's own record; it may be 'nothing allocated', or a correction before payment (Product Team Finance 4). The Product Team's cross-domain contract carries it; the Technical Team's comes on the input below."
+      - fact: "The Technical Team's bonus allocations, with their stated basis"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+        required: conditional
+        note: "On the Technical Team's cross-domain contract tech:catalog/contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations, event tech:event/profit-share-allocation/bonus-allocations-agreed (row A10, tech3-040; fifth open register, mgmt5-072)."
       - fact: "That the allocations are the team's recorded consensus decision, or the Management Team's binding decision recorded by the team's Consensus facilitator"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -166,6 +171,13 @@ events:
     cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations"
     counterpart: "pt:subdomain/profit-participation-allocation"
     operation: "mgmt:operation/bonus-payout/record-bonus-allocations"
+  - id: "tech:event/profit-share-allocation/bonus-allocations-agreed"
+    direction: consumes
+    fact: "The Technical Team's allocation for a period, for payout: the person, the amount and the allocating team, with its stated basis"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations"
+    counterpart: "tech:subdomain/team-budget-profit-share-allocation"
+    operation: "mgmt:operation/bonus-payout/record-bonus-allocations"
 
 open_questions:
   - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) is carried by the Product Team's cross-domain contract pt:catalog/contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations; record-bonus-allocations consumes its event under the Product Team's own id (second open register, Confirmation 23, 10 December 2026). For the other teams the row is drawn (Technical line 290, Management line 450; also Business Support and the Management Team's own Team budget & profit-share allocation); no cross-domain contract or event yet (third open register, conflict A10 and tech3-040). The Technical Team's event is to be tech:event/profit-share-allocation/bonus-allocations-agreed; this entry is removed once the contracts and events exist."
@@ -173,5 +185,5 @@ open_questions:
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
   - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13). The row is drawn (Technical line 290, Management line 450); no cross-domain contract or event yet, so only the Product Team's source is named (third open register, conflict A10)."
   - "An allocation already in a pay run is never edited: a revision is a new record naming the one it corrects, agreed by the team's consensus; an increase is paid in the next run; a decrease is recorded as 'difference not recovered', and a paid bonus is never recovered until the recovery rule is set (contract guarantee 9; pt3-049; P-47). Every corporate bonus counts toward the overtime rate of hourly staff (contract guarantee 10; P-59). No operation records a revision separately: record-bonus-allocations takes it as a new allocation record (settled, fourth open register, mgmt4-046: no new operation, no new code)."
-  - "The Technical Team's cross-domain contract for its bonus allocations (row A10, tech3-040) is still not written, so no events entry consumes tech:event/profit-share-allocation/bonus-allocations-agreed (fourth open register, W row mgmt4-009: tech-team-management writes the contract, then this file adds the events entry)."
+  - "Closed (fifth open register, mgmt5-072 and mgmt5-085): the Technical Team's cross-domain contract for its bonus allocations (row A10, tech3-040) is written, and record-bonus-allocations consumes tech:event/profit-share-allocation/bonus-allocations-agreed. The Business Support and Management Teams' allocations still have no event consumed here."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

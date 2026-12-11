@@ -93,7 +93,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. When a Product Team runs it on its own agent, the agent's actions may touch customer or member data; that stays in the team's product, never here. Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are used to test the tooling in a sandbox; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12).
+None is needed to build the tooling. When a Product Team runs it on its own agent, the agent's actions may touch customer or member data; that stays in the team's product, never here. Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts are used to test the tooling in a sandbox; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12).
 
 ## Open questions
 

@@ -29,11 +29,6 @@ operations:
         personal_data: false
         required: always
         note: "It may have reached Compliance from regulators, from Business Support's Regulatory & compliance advisory, which watches the law and passes changes on (steward survey, Business Support, Legal 14), or from Enterprise risk."
-      - fact: "A reserved matter a team refers"
-        from: "open"
-        personal_data: false
-        required: conditional
-        note: "This capability receives every reserved matter a team refers itself after Business Support's compliant-path design names it reserved (stage 6 of bss:journey/compliant-path-design; referred, not escalated, Q-046). A sanctions or export-control matter is passed on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049). Which team subdomain sends it, and on which context-map row, is not named."
       - fact: "Where the corporation's people and customers are"
         from: "open"
         personal_data: false
@@ -62,6 +57,47 @@ operations:
       what_is_approved: "That the question goes to outside counsel."
     open: true
     open_note: "There is one outside counsel relationship (steward survey, Business Support, Legal 17 and People Enablement 17), but who instructs it for this work is not stated (entry, open question 6), and the places an obligation may depend on are not listed (open question 4)."
+
+  - id: "mgmt:operation/obligations-register-publication/record-reserved-matter-referral"
+    purpose: "Record in Compliance a reserved matter a team refers itself, and pass a sanctions or export-control matter on to the trade-compliance programme."
+    kind: command
+    when_to_use: >-
+      Use it when a team refers a matter that Business Support's compliant-path design named
+      reserved (stage 6 of bss:journey/compliant-path-design; referred, not escalated, Q-046).
+      Every such matter is taken in here, in one place.
+    when_not_to_use: >-
+      Do not use it to ask outside counsel anything; that is hand-over-identification-request.
+      Do not use it to approve or stop the team's work; receiving a matter does neither. It never
+      carries a fact about a person.
+    inputs:
+      - fact: "A reserved matter a team refers, with the constraint and the team's context"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "On the team-level row of the Management context map 'Any team (the subdomain that refers, named in the message) to Compliance: a reserved matter the team refers itself after Business Support's compliant-path design named it reserved (Q-046; referred, not escalated)', into the Management Team (fifth open register, mgmt5-015). The referring subdomain is named in the message, so no single graph node is the source."
+    outputs:
+      - fact: "The reserved matter, recorded in Compliance"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "A sanctions or export-control matter, passed on inside Compliance"
+        to: "mgmt:capability/trade-compliance-programme"
+        personal_data: false
+    preconditions: []
+    guarantees: [5, 6, 11]
+    errors: []
+    permission: "mgmt:permission/obligations-register-publication/record-reserved-matter-referral"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That the matter is recorded as the team referred it and, if it is a sanctions or export-control matter, passed on to the trade-compliance programme."
+    open: true
+    open_note: "Proposal (fifth open register, mgmt5-015, consent; caller the Compliance officer). What Compliance does with a recorded matter that is not a new or changed obligation is not decided (contract open question 8). No scenario covers the step yet."
 
   - id: "mgmt:operation/obligations-register-publication/record-counsel-identification"
     purpose: "Record what outside counsel reports back: whether and how the obligation binds the corporation."

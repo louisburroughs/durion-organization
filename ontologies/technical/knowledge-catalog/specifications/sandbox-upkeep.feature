@@ -15,8 +15,11 @@
 #          10 December 2026; P-71 needs evidence),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-23, P-24, tech4-067;
 #          The Board, 11 December 2026; the 10% is a Proposal figure; P-24 needs evidence for any period)
-# Not covered, because undecided: the amount of the sandbox line (set when the team agrees its operating
-# budget); periods for the record kinds P-24 adds; how the notice that a sandbox is no longer needed
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-19: the team sets
+#          the line's amount by consensus at its first operating budget; P-20: nothing of P-24's added kinds
+#          is disposed of until the research on spending records returns; The Board, 11 December 2026)
+# Not covered, because undecided: the amount of the sandbox line (set at the team's first operating
+# budget); one period for each record kind P-24 adds (The Board sets them once tech5-077 returns); how the notice that a sandbox is no longer needed
 # arrives; whether retirement waits for migration help to end.
 # See Open questions in capabilities/sandbox-upkeep.md.
 Feature: Sandbox upkeep

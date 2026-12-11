@@ -55,3 +55,20 @@ Feature: Reporting standards definition
     When Business Support is asked to produce the team's report or figures
     Then Business Support declines
     And the report and its figures stay the team's own work
+
+  # Fifth open register (bss5-037, Proposal): the archive operations of a retired standard.
+  Scenario: A retired reporting standard goes to the archive after its notice period
+    Given a published reporting standard was marked to retire at an approved review
+    And 90 days have passed since the retirement was approved
+    And the analytics methods steward has confirmed the move
+    When a team looks for the standard among the published standards
+    Then the standard is not presented as a published standard
+    And the standard is in the archive
+
+  Scenario: An archived reporting standard can be read for reference
+    Given a retired reporting standard is in the archive
+    When a team or Product economics & profit participation asks to read the archived standard
+    Then it can read it without a request or an approval
+    And it is marked "archived: for reference, not for new work"
+    And it shows its retirement date and, where one exists, the standard that replaced it
+    And it is not presented as a published standard for new reporting

@@ -60,7 +60,7 @@ Settled by a catalog rule, the graph or the guidelines:
 Decided 7 December 2026 (steward survey):
 
 - An existing artifact holding personal data (for example old research notes or interview transcripts) is listed by kind only and passed to Research privacy safeguards (Product Ontology 4; needs agreement from `tech-knowledge-engineering`).
-- At the team's request, the Technical Team may produce drafts from the running product's code and stories, as labelled proposals the team reviews; screen and endpoint stories become evidence, and conflicts with code are listed as gaps for the steward (Product Ontology 17; needs agreement from `tech-knowledge-engineering`).
+- At the team's request, the Technical Team may produce drafts from the running product's code and stories, as labelled proposals the team reviews; screen and endpoint stories become evidence, and conflicts with code are listed as gaps for the steward (Product Ontology 17; needs agreement from `tech-knowledge-engineering`). Each draft states that personal data was masked, with its masking record id; a draft without the statement is not taken in (C-05; fifth open register, pt5-060, Proposal; contract guarantee 10).
 - The product's ontology bundle is recorded as Durion IP by notice after the inventory, and the notice is updated when its origin changes (Product Ontology 15; the recording is Business Support's Intellectual property support; needs agreement from `bss-legal`).
 
 Not settled (open questions):

@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: mgmt:subdomain/talent-acquisition
   to: bss:subdomain/people-practice-training-materials
-  carries: "Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams."
+  carries: "Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the team that hires."
   maps:
     - ontologies/management/domain-models/context-map.md
     - ontologies/business-support/domain-models/context-map.md
@@ -31,7 +31,7 @@ Promises Business Support's People Enablement the Management Team's role and pay
 
 The two maps word the link differently, and differ in direction and in what comes back; both are quoted and neither is chosen.
 
-- Management context map, "Other Durion teams" (`ontologies/management/domain-models/context-map.md`): Business Support Team | Talent acquisition | "Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the Product Teams." | Two-way.
+- Management context map, "Other Durion teams" (`ontologies/management/domain-models/context-map.md`): Business Support Team | Talent acquisition | "Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the team that hires." | Two-way.
 - Business Support context map, section 4, Management Team (`ontologies/business-support/domain-models/context-map.md`): People-practice training & materials | "role & pay frameworks" | Into Business Support.
 
 ## Owner

@@ -64,3 +64,13 @@ Feature: Sandbox environment provisioning
     And the sandbox stays the team's, and no customer or production personal data is placed in it without an exception
     When the team chooses not to host it
     Then no validation run uses the team's sandbox
+
+  # Fifth open register, pt5-059, bss5-041, X16; R-06 and P-14 (The Board, 11 December 2026); P-21 (fourth open register).
+  Scenario: Product material is masked inside the team's environment before it is handed over
+    Given the Product engineer has picked code, configuration and schema to go to a Technical Team sandbox or for reverse engineering
+    And the owning team has agreed, and no secret, key or production address is left in it
+    When the Site reliability engineer hands it over
+    Then its personal data is masked inside the team's environment by the approved masking method version
+    And the material goes with a statement "personal data masked: yes", the method and its version, the date, the confirming role and the masking record id
+    And a hand-over record is kept with no content
+    And nothing unmasked leaves the team

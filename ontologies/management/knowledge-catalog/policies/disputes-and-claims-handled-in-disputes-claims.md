@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061; R-01, mgmt4-073)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-01, mgmt5-041)
 ---
 
 # Disputes and claims of the corporation are handled in Disputes & claims
@@ -25,7 +26,7 @@ Disputes and litigation are an activity for the corporation and sit in the Manag
 4. **Chargebacks.** A card chargeback is handled as routine in Revenue collection & billing operations and is taken over in Disputes & claims only if it becomes a legal claim, which is when the third-party billing provider hands the issue back to Durion.[^4]
 5. **Legal hold.** Disputes & claims may request a legal hold directly from Business Support's Records management & retention.[^5]
 6. **Legal judgement comes from outside counsel.** Where the substance of the work is legal advice or legal judgement, outside legal counsel provides it, and a Management role instructs them and approves or works with the result.[^6]
-7. **Who decides to pursue, settle, withdraw or agree a penalty.** The Disputes and claims lead decides up to 1% of the annual operating budget per matter. A matter above 5% of that budget is material and the board decides it, as does a matter that admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between. The dollar figures are fixed when the first operating budget is approved. Where a claim is insured, the lead also needs the insurer's consent if the policy requires it. The figures are Proposals The Board accepted and are not checked against a Durion number.[^7]
+7. **Who decides to pursue, settle, withdraw or agree a penalty.** The Disputes and claims lead decides up to 1% of the annual operating budget per matter. A matter above 5% of that budget is material and the board decides it, as does a matter that admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between. The dollar figures are worked out again at each yearly operating-budget approval, from that budget, and recorded in this policy; the first are worked out when the first operating budget is approved (fifth open register, P-01, mgmt5-041). Where a claim is insured, the lead also needs the insurer's consent if the policy requires it. The figures are Proposals The Board accepted and are not checked against a Durion number.[^7]
 8. **A legal hold on finance records.** Before Disputes & claims requests a hold on finance records, it asks the Compliance officer whether Accounting & financial reporting may be implicated; the Compliance officer records the judgement in the hold request.[^8]
 
 This entry states where the work sits and, in points 7 and 8, who decides. It does not state who pays a settlement or judgment, or anything the law requires (see Open questions).
@@ -44,7 +45,7 @@ This entry states where the work sits and, in points 7 and 8, who decides. It do
 
 ## Open questions
 
-- *Settled (third open register, P-24; fourth open register, P-01):* who decides to settle and when the board is involved (point 7). Still open: the dollar values, fixed at the first operating budget.
+- *Settled (third open register, P-24; fourth open register, P-01):* who decides to settle and when the board is involved (point 7). *Decided 11 December 2026 (fifth open register, P-01, mgmt5-041):* the dollar values are recalculated at each yearly budget approval. Still open: the values themselves, set at the first operating budget.
 - No capability names paying a settlement or judgment (gap in the same journey, stage 8).
 - How much control an insurer takes over a defence depends on the policy; nothing is recorded (gap in `mgmt:journey/insurance-claim`, stage 3).
 - The point at which a vendor issue becomes a claim is not defined, unlike a chargeback (gap in `mgmt:journey/vendor-performance-issue`, stage 4).
@@ -58,5 +59,5 @@ This entry states where the work sits and, in points 7 and 8, who decides. It do
 [^4]: Same decision and "When does a card chargeback become a legal claim?"; context map, section 1, Revenue collection & billing operations to Disputes & claims, "Chargebacks the billing provider hands back".
 [^5]: Domain map, Decisions from review, "Who may request a legal hold?"; context map, section 3, Business Support Team, Disputes & claims, "Legal hold requests".
 [^6]: Domain map, Decisions from review, "Does the Management Team get its legal advice in-house or from an outside expert service?"; context map, section 3, External legal counsel, Disputes & claims, "Instructions on disputes and litigation; advice and representation back".
-[^7]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md` (P-24, mgmt3-068; R-18, mgmt3-095); `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (P-01, mgmt4-061), 11 December 2026.
+[^7]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md` (P-24, mgmt3-068; R-18, mgmt3-095); `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (P-01, mgmt4-061), 11 December 2026; `ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md` (P-01, mgmt5-041), 11 December 2026.
 [^8]: `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (R-01, mgmt4-073), 11 December 2026.

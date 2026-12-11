@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22, P-40)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-041)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-044, pt5-066, bss5-058, X2; mgmt5-035)
 ---
 
 # Team risk reporting: capability contract
@@ -46,7 +47,7 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 | The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendors, including exit planning (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; open point 2). In `pt:journey/team-vendor-exit` it is stage 5, "Input to the team's risk report", which no longer uses `mgmt:capability/supplier-risk-and-exit-planning` (open register 2, pt2-005) | Purchasing & outside services; Team purchasing coordinator | no | when the team has vendors |
 | The residual key-person dependency and continuity input | Where the product rests on a single holder, as aggregates with no personal data (`pt:capability/key-dependency-tracking`; Risk & Compliance 5; pt-030) | Product succession & continuity (Product Evolution), by a row to Project management | Open: may point to one member in a small team; never reported as a named member | when there is one |
 | A reporting cycle | That a reporting cycle for enterprise risk has opened: one report each quarter, sent within 15 working days of quarter end (P-32; P-40, The Board, 11 December 2026). An input fact, not a request to approve | Enterprise risk (Management Team), on the two-way row Project management to Enterprise risk (Product Team context map, "The team's one approved risk report per cycle ...; risk insight back") | no | always |
-| Risk insight back | Enterprise risk's insight on the reported risks, event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`; no personal data (fourth open register, mgmt4-041) | Enterprise risk, on the same row | no | when Enterprise risk issues it |
+| Risk insight back | Enterprise risk's insight on the reported risks, event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`; no personal data (fourth open register, mgmt4-041). Taken in by `pt:operation/team-risk-reporting/record-risk-insight` (fifth open register, pt5-066 and mgmt5-035) | Enterprise risk, on the same row | no | when Enterprise risk issues it |
 | The team's agreement | That the team has agreed the report by consensus (`pt:capability/consensus-decision-making`) | Consensus decisions & escalation | no | always |
 
 ## Outputs
@@ -56,6 +57,7 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 | A drafted team risk report, awaiting the team's agreement | The risks found for the cycle, from the inputs; it reports nothing | The team (Work coordinator puts it to the team) | no |
 | The team risk report | The one agreed report for the cycle, in the team's own terms, saying it comes from the Product Team, or saying "no risk" | Enterprise risk (Management Team), taken up in `mgmt:capability/enterprise-risk-register` | no |
 | That nothing was sent | That no agreed report exists | Whoever asked | no |
+| The risk insight, as received | Enterprise risk's insight, kept for the team's next report and its own treatment of risks; not an instruction (pt5-066) | Project management (Work coordinator) | no |
 
 ## Preconditions
 
@@ -75,6 +77,9 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 8. Reporting decides nothing about a risk and changes no budget, plan or TMLU ("Reporting decides nothing and changes no budget, plan or TMLU"; same contract, guarantee 7).
 9. A team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams. The team states each in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm; key-person risk is reported in aggregate only; a security risk goes through Security policy & risk, not here (P-22, The Board, 11 December 2026, asked as bss4-076 and applied here as the one shared definition). No scenario.
 10. One report is sent each quarter, within 15 working days of quarter end; the team's consensus on it is recorded by the Consensus facilitator and the Work coordinator sends it (P-40, The Board, 11 December 2026; P-32; R-26, R-34). No scenario.
+11. "Security" has one meaning in the report. A security risk is assessed through Security policy & risk (guarantee 9 stands). P-32's heading "security and vendor dependencies" holds a summary line that points to that record, with no vulnerability or assessment detail; it is not a rated team-risk entry under P-22 (fifth open register, bss5-058 and X2, option A, settled by consent, 11 December 2026). No scenario.
+12. The Product Team sends only the quarterly report. A new risk found between quarters goes into the next report under "changes since the last report"; if it cannot wait, it goes as an emergency referral by its own route (guarantee 5). There is no separate report between quarters (fifth open register, pt5-044, option B, settled by consent, 11 December 2026). No scenario.
+13. Risk insight from Enterprise risk is recorded as received, for the team's own use. It approves nothing and changes no budget, plan or TMLU; what the team does with it is the team's own decision (fifth open register, pt5-066, option A). No scenario.
 
 ## Error behaviour
 
@@ -125,10 +130,10 @@ Edges proposed in the notes file for the knowledge steward.
 ## Open questions
 
 1. Set by The Board (P-32, third open register, 10 December 2026; Enterprise risk's policy content, draft, from mgmt3-076): the report is quarterly, due within 15 working days of quarter end, and holds top risks, AI-agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments. A reminder comes on the due date; after 10 more working days the register marks "not reported". It is never a gate on work. `pt.undecided.team-risk-reporting-cycle-not-defined` can retire once Enterprise risk writes P-32 into its policy entry (P-40, The Board, 11 December 2026, confirms this; for the steward); no Management policy entry states P-32 yet. The reminder and "not reported" marking are the register's, not this capability's.
-2. Settled (P-22, The Board, 11 December 2026): what a team risk is (guarantee 9). Applied here as "one shared definition"; it was asked as bss4-076, so the Product Team's use of it is for `mgmt-risk-compliance` to confirm. P-22 sends a security risk through Security policy & risk, while P-32's headings include "security"; how the two fit is not stated. The enterprise risk taxonomy is still not defined.
+2. Settled (P-22, The Board, 11 December 2026): what a team risk is (guarantee 9). Applied here as "one shared definition"; it was asked as bss4-076, so the Product Team's use of it is for `mgmt-risk-compliance` to confirm. How P-22's security route and P-32's "security" heading fit is settled by guarantee 11 (fifth open register, bss5-058, X2). The enterprise risk taxonomy is still not defined.
 3. Settled (R-34, The Board's choice; R-26, 10 December 2026): the Consensus facilitator records the team's consensus on the report, and the Work coordinator sends it (SRE contributes for AI-agent risk). No new role.
 4. Closed (pt-029): delivery risk and AI-agent risk join the periodic report; what the report holds stays Enterprise risk's policy content (mgmt-103). Closed (open register 2, pt2-017 and pt2-036): delivery risk comes from `pt:capability/release-planning-and-rollback` by a new row DevOps to Project management, and both inputs reach this capability by `precedes` edges.
-5. Settled in part (fourth open register, mgmt4-041): risk insight comes back as `mgmt:event/risk-insight-sharing/risk-insight-issued` on the existing two-way row. Still open: no cross-domain contract for the Product Team's row, so no operation here consumes the event, and which operation takes it in is not named.
+5. Settled (fourth open register, mgmt4-041; fifth open register, pt5-066 and mgmt5-035): risk insight comes back as `mgmt:event/risk-insight-sharing/risk-insight-issued` on the existing two-way row, and `pt:operation/team-risk-reporting/record-risk-insight` takes it in; the Work coordinator is accountable (guarantee 13). Still open: no cross-domain contract for the Product Team's row, so the tool design writes no `consumes` entry yet (mgmt5-035: the entry follows once the row has a contract).
 6. Closed (pt-030): Key dependency tracking `precedes` this capability.
 7. Realization (pt-038): see the tool design; a proposal, not a decision.
-8. A new risk between quarters. For Business Support, bss4-060 settles that there is no separate report between quarters (the risk goes into the next quarterly report under "changes since the last report", or, if it cannot wait, as an emergency referral). Whether the same holds for a Product Team is not stated; P-40 option B (an out-of-cycle report) was not chosen.
+8. Settled (fifth open register, pt5-044, option B, 11 December 2026): a new risk between quarters goes into the next quarterly report under "changes since the last report", or, if it cannot wait, as an emergency referral (guarantee 12), as for Business Support (bss4-060).

@@ -104,5 +104,5 @@ For the steward:
 
 Parked:
 
-3. What the calculation reads for the company-wide base (corporate costs not allocated to a product) has no context-map row and no named source subdomain.
+3. *Decided 11 December 2026 (fifth open register, bss5-051):* the company-wide base is worked out in Product economics & profit participation; Accounting & financial reporting supplies the closed books' total costs and the costs allocated to products on the existing row, widened to "team and corporate books & actuals" (the widening is the cartographer's).
 4. Whether the figure can name a member; the profit participation statement is not defined (capability contract, open questions 5 and 6).

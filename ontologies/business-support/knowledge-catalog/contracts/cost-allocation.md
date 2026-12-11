@@ -105,7 +105,7 @@ Outside this journey, the Product P&L reporting contract's precondition 3 names 
 For the steward (the answer would change a stage or a specification outcome):
 
 1. *Decided 7 December 2026 (Financial Advisory 1):* the method does not apply to a planned cost; the yearly adjustment is costed in Pricing, budgeting & expense advisory. How the adjustment then reaches each team's budget and P&L stays open (entry, open question 2).
-2. The cost allocation method: not defined (entry, open question 3). *Decided 7 December 2026 (Management, Finance & Investor Relations 10):* it is an accounting policy set in Accounting & financial reporting, which Business Support advises on and applies; a material policy needs the Management Team's consensus. Until it is set, the interim method applies (Financial Advisory 2).
+2. The cost allocation method: not defined (entry, open question 3). *Decided 7 December 2026 (Management, Finance & Investor Relations 10):* it is an accounting policy set in Accounting & financial reporting, which Business Support advises on and applies; a material policy needs the Management Team's consensus. Until it is set, the interim method applies (Financial Advisory 2). *Decided 11 December 2026 (fifth open register, P-29 A):* the method is **direct costs only**: a product is charged its direct costs (what the team buys, its members' full cost, services it orders and is charged for by usage), and corporate costs are not allocated to products, matching P-12's base. Accounting & financial reporting sets it out as an accounting policy and applies it the same way to every team (X6); until it is in force there, the interim method and its "provisional" label stay.
 
 Parked:
 
