@@ -31,3 +31,7 @@ The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) P
 | K-18 | P-31's upper dollar cap against Strategy & Governance 1 | The Board's own answer: "The management team sets the cap." The upper dollar cap on delegated limits is set by the Management Team, not The Board; the limits stay outside the reserved matters. This replaces P-31's "The Board sets an upper dollar cap". |
 | K-19 | P-35 and P-36 on retirement | (a) Minimums: a customer contract or a law that asks for more wins (recommended). |
 | K-20 | P-12 against P-52 | (a) P-52 governs recordings (90 days) and masked notes (2 years); P-12's 12 months governs other raw material (recommended). |
+| K-21 | P-78 against A6, sandbox data | (a) Both lists: synthetic data, the team's own test accounts, public data and Durion's own non-personal artifacts; never customer or personal data (recommended). |
+| K-22 | P-80 against tech-064 | (a) A finding renewed before it lapses counts as current, so the 12-month wait can pass (recommended). |
+| K-23 | P-20 against Finance 10 | (b) Keep Finance 10: a credit or refund is booked as a cost; P-20 and P-49 change to match (The Board's own choice). |
+| K-24 | P-27 against P-40 | (a) P-40 governs the meeting, P-27 the record; both apply in every team (recommended). |
