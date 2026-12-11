@@ -15,8 +15,10 @@
 # Decided 10 December 2026 (open register 2, tech2-049): in a pilot the team hosts, it recruits here after the
 # safeguards and consent are recorded; a withdrawal is recorded in Research privacy safeguards and nothing more is
 # recorded from the practitioner. Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
-# Decided 10 December 2026 (third open register, P-60; draft, needs evidence): written or electronic consent with a
+# Decided 10 December 2026 (third open register, P-60; draft): written or electronic consent with a
 # separate yes for recording and for an AI agent; incentive none by default, else a small fixed thank-you, the same for all.
+# Evidence: pt:rag/research-note-research-participants-consent-and-payments, findings 2 and 4; the form, the separate yes
+# for an AI agent and the incentive rule still need evidence.
 # Not covered, because undecided: which US state or Canadian law applies; too few participants in a round that is not a pilot; records already made when a practitioner
 # withdraws.
 # See Open questions in capabilities/practitioner-interviews-and-observation.md.
@@ -101,7 +103,8 @@ Feature: Practitioner interviews and observation
     Then the round moves to the new version
     And the team is told
 
-  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content, needs evidence)
+  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content). Evidence: pt:rag/research-note-research-participants-consent-and-payments,
+  # findings 2 and 4; the form and the separate yes for an AI agent still need evidence
   Scenario: A session needs written consent, with a separate yes for recording and for an AI agent
     Given a practitioner has been recruited for a round of research
     When a session is to be held

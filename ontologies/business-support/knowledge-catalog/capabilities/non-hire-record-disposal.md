@@ -53,7 +53,7 @@ No rule entry of People Enablement's own. The rules belong to the Data Managemen
 - "Who may request a legal hold?" (domain map, Decisions from review)
 - "Retention follows privacy rules" (context map, section 1, Privacy & data protection → Records management & retention)
 
-And one policy answer from The Board (third open register, P-18, 10 December 2026; draft, marked "needs evidence"): records of candidates not hired are kept **2 years** from the start, which is when the hiring ended and never before the decision not to hire, then disposed of, unless a legal hold applies.
+And one policy answer from The Board (third open register, P-18, 10 December 2026; draft): records of candidates not hired are kept **2 years** from the start, which is when the hiring ended and never before the decision not to hire, then disposed of, unless a legal hold applies. The 2 years meets the US federal minimum of 1 year (`bss:rag/research-note-selection-and-applicant-records`, findings 15 to 17; `bss:rag/research-note-hiring-and-eligibility-record-keeping`, findings 1 and 2). Still marked "needs evidence" for state rules (none checked, E-03 parked) and for any upper limit, which no note read again confirms.
 
 ## Used by
 
@@ -76,13 +76,14 @@ And one policy answer from The Board (third open register, P-18, 10 December 202
 Outside evidence gathered on 4 December 2026 (how-to step 17), at US federal and Canadian federal level only. Evidence is not policy: nothing below is a rule for Durion until a catalog entry states it.
 
 - [`bss:rag/research-note-selection-and-applicant-records`](../../../business-support/rag/sources/research-notes/selection-and-applicant-records.md): research note on selection of candidates and applicant records, with its sources listed in the Business Support RAG manifest.
+- [`bss:rag/research-note-hiring-and-eligibility-record-keeping`](../../../business-support/rag/sources/research-notes/hiring-and-eligibility-record-keeping.md): research note on hiring, eligibility and background-check record keeping (evidence pass, 11 December 2026), US federal, California and Canada federal.
 - [`mgmt:rag/research-note-background-checks`](../../../management/rag/sources/research-notes/background-checks.md): research note on background checks on a person to be hired, with its sources listed in the Management RAG manifest.
 
 Still missing: the US states and Canadian provinces involved, so no state, provincial or local rule is covered.
 
 ## Open questions
 
-1. *Set 10 December 2026 (third open register, P-18):* 2 years from the end of the hiring, unless a legal hold applies. Still open: whether law sets a different minimum or maximum (evidence item bss3-089). US federal rules can be checked; the states involved are not listed (E-01 parked), so no state rule is checked; Canada after. No source is in the RAG yet (E-05 adds a note once its sources' licence is known).
+1. *Set 10 December 2026 (third open register, P-18):* 2 years from the end of the hiring, unless a legal hold applies. US federal: the 2 years meets the 1-year minimum, and no federal maximum was found (`bss:rag/research-note-selection-and-applicant-records`, findings 15 to 17; `bss:rag/research-note-hiring-and-eligibility-record-keeping`, findings 1 and 2). Still open: whether a state law sets a different minimum or maximum (evidence item bss3-089; the states involved are not listed, E-03 parked), and whether California or Canada set an upper limit (the note carries those findings and did not read them again).
 2. Which system holds applicant records is not decided, so "evidenced disposal" has no defined form.
 3. What counts as a non-hire record (applications, screening notes, the team's interview notes, a recruiting partner's shortlist), and whether a recruiting partner must also dispose of its copies, is not stated.
 4. Whether a candidate may ask for earlier deletion, or for a copy, is a privacy question for Privacy & data protection and depends on the jurisdiction.

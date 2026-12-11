@@ -2492,7 +2492,7 @@ nodes:
           roles: ["bss:role/people-practice-trainer"]
         - name: "Check for re-identification risk before a pattern leaves Business Support"
           roles: ["bss:role/privacy-officer", "bss:role/self-management-coach"]
-          gap: "Required before Organizational well-being (Management steward survey, Human Resources 17) and, before a kaizen or gemba walk with other teams, which receives only a pattern that has passed the check (bss5-035). The check is held by bss:capability/data-protection-impact-checks (fifth open register, bss5-034, option C); the coach hands over the pattern already stripped. P-16 needs evidence (bss5-075; bss4-080). Fourth open register, bss4-063."
+          gap: "Required before Organizational well-being (Management steward survey, Human Resources 17) and, before a kaizen or gemba walk with other teams, which receives only a pattern that has passed the check (bss5-035). The check is held by bss:capability/data-protection-impact-checks (fifth open register, bss5-034, option C); the coach hands over the pattern already stripped. A check before the pattern leaves is supported (bss:rag/research-note-de-identification-standards, findings 1 to 3). P-16 still needs evidence for the coach's judgement inside Business Support and for US law: the federal test is from a search summary only, California's rule was not read again, and other states are not covered (E-03) (bss5-075; bss4-080). Fourth open register, bss4-063."
         - name: "Use in kaizen and gemba walks"
           roles: ["bss:role/improvement-walk-host"]
   - id: bss:journey/security-incident-response

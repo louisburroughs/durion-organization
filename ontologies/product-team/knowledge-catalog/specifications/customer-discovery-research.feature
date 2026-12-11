@@ -10,8 +10,8 @@
 #          ontologies/product-team/domain-models/domain-map.md (Product Evolution, "The Management Team decides whether to authorize a new venture");
 #          bss:catalog/policy/privacy-requirements-published-once-for-every-team (points 2 and 4)
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9);
-#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52, P-57: draft policy content,
-#            needs evidence);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52: draft policy content,
+#            needs evidence; P-57: draft, needs evidence only in part, see the scenario comment);
 #            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-42, C-03: draft, needs evidence)
 # Not specified because undecided: how findings cross to Product design & UX or Knowledge acquisition & practitioner
 #          research (no context-map row); whether findings may identify a customer or a person; what happens when too few
@@ -54,7 +54,9 @@ Feature: Customer discovery research
     Then the research is done in Customer feedback & discovery under the Research privacy safeguards, widened to cover it
     And Marketing, not this capability, studies the new market
 
-  # Open register 3, P-57 (The Board, 10 December 2026; draft, needs evidence).
+  # Open register 3, P-57 (The Board, 10 December 2026; draft). Voluntary taking part, withdrawal and the points explained first
+  # are supported in part by pt:rag/research-note-research-participants-consent-and-payments (findings 2 and 4);
+  # still needs evidence: state law, Canadian privacy law, and consent rules for non-customers (pt5-083).
   Scenario: Discovery research follows the safeguards
     Given a discovery study is to be held with customers
     When a participant is approached

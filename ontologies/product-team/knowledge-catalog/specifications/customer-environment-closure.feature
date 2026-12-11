@@ -66,7 +66,7 @@ Feature: Customer environment closure
     Then the customer's own user accounts in the product are closed in Customer environment closure
     And Identity & access management is asked only to remove Durion people's access to the customer's environment
 
-  # Fourth open register pt4-059 option A; P-53 (draft, needs evidence); contract guarantee 7.
+  # Fourth open register pt4-059 option A; P-53 (draft; partly supported by pt:rag/research-note-retention-and-disposal-of-product-and-customer-records, finding 2; needs evidence on backups expiring normally and on proof of disposal); contract guarantee 7.
   Scenario: A closure confirms deletion from production and the backup expiry date
     Given the Delivery engineer has approved a departing customer's closure
     And no legal hold or retention rule keeps the customer's data

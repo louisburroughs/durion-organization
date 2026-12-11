@@ -119,7 +119,8 @@ Feature: Signature routing
     Then nobody is bound by it
     And the contract binds only when a person who may sign it has signed
 
-  # The Board, third open register, P-11 (bss3-058), 10 December 2026; draft, marked "needs evidence".
+  # The Board, third open register, P-11 (bss3-058), 10 December 2026; draft. Screening rests on mgmt:rag/research-note-sanctions-reporting-dealing-and-compliance-programmes (finding 4) and bss:rag/research-note-vendor-contracts-sanctions-screening-and-processor-terms (finding 1);
+  # still marked "needs evidence" for the security check, the privacy check and the obligations-register result.
   Scenario: A team's own vendor contract within its limits needs four results on record
     Given a Product Team's own vendor contract, within the team's limits
     When the contract is put forward for signature routing

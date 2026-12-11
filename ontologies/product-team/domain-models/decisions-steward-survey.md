@@ -759,3 +759,11 @@ On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../..
 - **Points that concern this team:** L-01, L-06, L-07, L-12, L-14, L-18, L-20, L-24, L-25, L-32, L-33, L-37, L-38.
 - **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
 - **L-53, the "provisional" label (P-29).** No, the label stays until in force. The method (direct costs only) is decided. The "provisional" label stays until Accounting & financial reporting issues it as accounting policy. `bss.not-ready.cost-allocation-method-not-in-force` stays.
+
+### Evidence review (11 December 2026)
+
+Result from `mgmt-team-management` (`management/domain-models/reviews/open-register-5/evidence-review/mgmt-team-management.md`). The recorded answers above are unchanged.
+
+| Flag | Result | Note cited |
+|---|---|---|
+| P-27 (mgmt3-071) | Keep | No new note covers whether a member counts in consent on their own TMLU. |

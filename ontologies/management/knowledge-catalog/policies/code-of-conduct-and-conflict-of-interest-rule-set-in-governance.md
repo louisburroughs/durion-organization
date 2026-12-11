@@ -41,7 +41,7 @@ Draft. Not agreed until the steward approves it.
 
 ## Open questions
 
-- The content of the code of conduct is not recorded in a catalog or in the RAG. The conflict-of-interest rule's content is items 4 to 10. Item 10 is marked "needs evidence": no law on conflicts of interest is in the RAG (United States: Delaware for the entity, which may now be researched on delcode.delaware.gov; Canada differs).
+- The content of the code of conduct is not recorded in a catalog or in the RAG. The conflict-of-interest rule's content is items 4 to 10. Item 10 is marked "needs evidence": no law on conflicts of interest is in the RAG, and the fifth evidence pass added none (reviewed 11 December 2026) (United States: Delaware for the entity, which may now be researched on delcode.delaware.gov; Canada differs).
 - *Settled* (Strategy & Governance 1 and 3): a change to the code or the rule is drafted where it is set and agreed by the Management Team's consensus; neither is in the board's reserved set.
 - The conflict-of-interest rule is recorded "for consensus decisions". Whether it also covers decisions that are not consensus decisions (an approval by one role holder, a board member's seat) is not recorded.
 - No context-map row carries the rule to the Management Team's own Consensus decisions & escalation.

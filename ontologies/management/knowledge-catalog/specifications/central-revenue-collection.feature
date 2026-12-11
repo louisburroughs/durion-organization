@@ -9,8 +9,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
 # Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
-# Not covered: the 12-month wait at a wind-down and what follows (P-38, third open register, draft,
-# "needs evidence"; no operation returns or escheats money yet). Not covered, because undecided: how
+# Not covered: the 12-month wait at a wind-down and what follows (P-38, third open register, draft;
+# the 12 months "needs evidence"; which state may claim: mgmt:rag/research-note-unclaimed-property-which-state-may-claim;
+# no operation returns or escheats money yet). Not covered, because undecided: how
 # long a receipt waits in suspense outside a wind-down; how refunds, service
 # credits, chargebacks and sales tax enter what is attributed; how revenue passes from the billing
 # service to the finance system; what cash receipts contain and when they are supplied.

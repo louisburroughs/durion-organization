@@ -20,8 +20,9 @@
 # (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner.
 # Sources: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014);
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
-# Decided 10 December 2026 (third open register, P-60; draft, needs evidence): consent is written or electronic, with
-# a separate yes for recording and for an AI agent taking part.
+# Decided 10 December 2026 (third open register, P-60; draft): consent is written or electronic, with
+# a separate yes for recording and for an AI agent taking part. Evidence: pt:rag/research-note-research-participants-consent-and-payments,
+# findings 2 and 4; the form and the separate yes for an AI agent still need evidence.
 # Decided as draft (third open register, P-12, P-52 and K-20; fourth open register, pt4-065 and The Board's C-03,
 # 11 December 2026; needs evidence): the periods the restricted research store applies, cited, not set here.
 # Decided as draft (fourth open register, P-42, 11 December 2026): no use beyond the safeguards without fresh,
@@ -112,7 +113,8 @@ Feature: Research privacy safeguards
     Then the withdrawal is recorded as part of the safeguards
     And nothing more is recorded from that practitioner
 
-  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content, needs evidence)
+  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content). Evidence: pt:rag/research-note-research-participants-consent-and-payments,
+  # findings 2 and 4; the form and the separate yes for an AI agent still need evidence
   Scenario: Consent is written, with a separate yes for recording and for an AI agent
     Given a practitioner is to take part in a session
     When the practitioner's consent is recorded as part of the safeguards
