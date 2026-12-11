@@ -5043,7 +5043,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Record the end of a subscription stopped for non-payment and still unpaid 90 days after the stop, and pass it to the Product Team for off-boarding. Off-boards no customer.
+  described: true
   described: false
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
@@ -5283,7 +5284,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
+  description: Hand a securities regulator's inquiry about an offering filing to Compliance, which leads every government inquiry. Answers nothing to the regulator.
+  described: true
   described: false
 - id: mgmt:permission/operating-procedure-documentation/read-operating-rule
   capability: mgmt:capability/operating-procedure-documentation
@@ -5973,7 +5975,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
+  description: Hand a regulator's inquiry about a periodic disclosure to Compliance, which leads every government inquiry. Answers nothing to the regulator.
+  described: true
   described: false
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
@@ -8163,7 +8166,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: Record in the Management Team's decision record a decision that reached the team from elsewhere, once a member has approved the entry. Decides nothing.
+  description: Enter in the Management Team's decision record a binding decision received from outside the team, with a stable id and marked as received, once the consensus facilitator approves the entry. Decides nothing.
   described: true
 - id: mgmt:permission/team-decision-recording/record-decision-correction
   capability: mgmt:capability/team-decision-recording
@@ -8173,7 +8176,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: Record a correction to an entry in the Management Team's decision record, keeping the original entry, once a member has approved it. Changes no decision.
+  description: Correct a wrongly recorded entry in the Management Team's decision record, keeping its stable id, once the consensus facilitator approves it. Never changes a decision.
   described: true
 - id: mgmt:permission/team-decision-recording/propose-decision-reopening
   capability: mgmt:capability/team-decision-recording

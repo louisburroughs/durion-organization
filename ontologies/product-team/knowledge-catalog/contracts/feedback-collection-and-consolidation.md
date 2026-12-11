@@ -48,6 +48,7 @@ Not an output: the body of feedback for the roadmap. Consolidated feedback reach
 ## Preconditions
 
 1. An item of feedback has reached Customer feedback & discovery from a source the context map or a recorded hand-over carries: Customer support, Customer success & accounts, or Customer off-boarding (scenarios "Questions, complaints and signals from support and accounts become one body of feedback" and "The reasons a departing customer gives join the body of feedback").
+2. For feedback evidence on an improvement: the improvement is under review in Improvement outcome review (Product roadmap & improvement) (scenario "Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024).
 
 ## Guarantees
 
@@ -56,6 +57,7 @@ Not an output: the body of feedback for the roadmap. Consolidated feedback reach
 3. The reasons a departing customer gives, once Customer off-boarding has passed them on, are part of the body of feedback and available to Customer need synthesis ("The reasons a departing customer gives join the body of feedback"; `pt:catalog/contract/customer-off-boarding`, guarantee 7).
 4. Consolidation does not wait for a person to approve each item ("Feedback is consolidated without waiting for a person"; rests on the candidate mode). Whether a role reviews afterwards is Open (open question 1).
 5. The body of feedback is never given as a stated need or as a decision on the roadmap; stating needs is Customer need synthesis and the roadmap is the team's consensus ("Consolidated feedback is not a stated need and decides nothing on the roadmap"; `pt:catalog/invariant/consensus-not-voting`).
+6. Feedback evidence on an improvement goes only to Improvement outcome review, only for the one improvement under review, aggregated and anonymised; it names no person unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use, and it is evidence, not a stated need or a decision ("Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024, the Q-140 fallback; open register 4, pt4-024).
 
 It promises nothing about how long feedback is kept, whether it may name a person, or what is done with a support matter it reveals (open questions 3 to 5).
 

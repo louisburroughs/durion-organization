@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/disclosure-policy
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-051)
 ---
 
 # Outbound disclosure compliance check

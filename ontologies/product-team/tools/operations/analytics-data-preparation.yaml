@@ -72,7 +72,7 @@ operations:
         from: "pt:subdomain/business-analytics"
         personal_data: true
         required: always
-        note: "Billing and revenue data for the team's own product come from Revenue collection & billing operations on their own row, read-only and not as booked revenue (third open register pt3-048); its contract and event are not written yet. Open: sources in the team's other domains have no context-map row (contract open question 4)."
+        note: "Billing and revenue data for the team's own product come from Revenue collection & billing operations on their own row, read-only and not as booked revenue (third open register pt3-048); its contract and event are not written yet (fourth open register pt4-028, sending side mgmt-finance-investor-relations). No payment card data passes on that row: only a provider's reference token, the last four digits and the card type, and only where a report needs it (P-19, draft). Open: sources in the team's other domains have no context-map row (contract open question 4)."
       - fact: "The analytics method and data-use guidance"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
