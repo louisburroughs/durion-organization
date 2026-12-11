@@ -7086,7 +7086,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
+  description: Record Tax & statutory filings' decision on a sales tax difference found in what the billing provider handled, before anything is corrected.
+  described: true
   described: false
 - id: mgmt:permission/sanctions-and-export-screening/record-party-screening
   capability: mgmt:capability/sanctions-and-export-screening
@@ -8136,7 +8137,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
+  description: Register a team's agreed budget once in the books, so that Payables and the spend reports read it from there. Changes no budget.
+  described: true
   described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
   capability: mgmt:capability/team-and-consolidated-bookkeeping
@@ -8186,7 +8188,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: Put to the Management Team a proposal to reopen a recorded decision; the decision stands until the team decides again by consensus. Never an AI agent.
+  description: Reopen a recorded decision once the Management Team has reached consensus to reopen it; the matter goes back to the team's consensus. Never an AI agent.
   described: true
 - id: mgmt:permission/team-decision-recording/read-team-decision
   capability: mgmt:capability/team-decision-recording

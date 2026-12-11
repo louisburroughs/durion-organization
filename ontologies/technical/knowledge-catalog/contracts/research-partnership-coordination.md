@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11; Talent Development 11)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-052; P-14; R-10; R-11; tech4-019)
+  - tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement
+  - tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement
 ---
 
 # Research partnership coordination: capability contract

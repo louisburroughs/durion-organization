@@ -284,9 +284,19 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-pt-responsibilities-tmlus-case-start-notice"
     counterpart: "mgmt:subdomain/employment-separation"
     operation: "pt:operation/tmlu-record-keeping/hand-over-tmlu-original"
+  # Fourth open register, pt4-029 (11 December 2026): the original out to Governance. Proposed event id,
+  # named by the emitter on the pattern of tech4-022; mgmt-human-resources to agree, mgmt-strategy-governance
+  # to add the consumes entry on record-original-custody.
+  - id: "pt:event/tmlu-record-keeping/tmlu-original-handed-over"
+    direction: emits
+    fact: "The member's original TMLU record, with the fact and date of the hand-over, for a termination case"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/tmlu-record-keeping/hand-over-tmlu-original"
 
 open_questions:
-  - "No event is written for the original or for Records management & retention: no cross-domain contract links Responsibilities & TMLUs with them or with Governance (contract open question 1). The case-start notice from Employment & separation is the one consumed event (third open register, pt3-013, 10 December 2026)."
+  - "No event is written for Records management & retention: no cross-domain contract links Responsibilities & TMLUs with it (contract open question 1). The case-start notice from Employment & separation is consumed (pt3-013), and the original goes to Governance as pt:event/tmlu-record-keeping/tmlu-original-handed-over (pt4-029, fourth open register; Proposed id)."
   - "Settled (second-register confirmation 2): hand-over-tmlu-original passes the original to Governance only when a termination case starts; pt.undecided.original-tmlu-custody is no longer raised."
   - "No operation closes or moves the record of a member who leaves, is removed or transfers (contract open question 6)."
   - "No operation produces records for a case (pt:journey/tmlu-record-retention, stage 3): how that is done without exposing other members' records is not recorded."
