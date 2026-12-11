@@ -92,8 +92,7 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Opportunity management | triggers | Service request intake (`bss:capability/service-request-intake`) | The journey starts when a Product Team asks for a contract for a deal; for a customer contract that request comes from an opportunity reaching the contract stage (journey trigger and "Comes from") |
-| Opportunity management | precedes | Contract drafting (`bss:capability/contract-drafting`) | Stage 1 before stage 4. Not `requires`: drafting is also asked for by Procurement and for purchases |
+| Opportunity management | precedes | Contract drafting (`bss:capability/contract-drafting`) | Stage 1 before stage 4. Not `requires`: drafting is also asked for by Procurement and for purchases. The contract request for a deal goes straight to Contract support (bss3-047); this edge carries the hand-off on its own (fourth open register, pt4-046) |
 | Opportunity management | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 5. Not `requires`: a renewal or expansion is negotiated with no new opportunity |
 
 ## Links
@@ -108,6 +107,6 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`.
 
 1. Settled (second open register, Q-134): a new-customer opportunity is won when the customer contract is signed and recorded in the register (guarantee 7).
 2. The rules for AI qualification and self-service opportunities (entry, open question 2). The secondary mode (AI-autonomous) has no scenario.
-3. Settled (third open register bss3-047, consent of `bss-legal`, `bss-service-management` and `pt-go-to-market`, 10 December 2026): a contract request for a deal goes straight to Contract support on the drawn row "contract drafts for deals", where `contract-drafting.yaml` consumes it; it does not go through Service request intake, and `service-request-intake.yaml` does not consume the event. Still open: whether the `triggers` edge to Service request intake in Related capabilities stays (the decision does not name it); for the steward with `bss-service-management`.
+3. Settled (third open register bss3-047, consent of `bss-legal`, `bss-service-management` and `pt-go-to-market`, 10 December 2026): a contract request for a deal goes straight to Contract support on the drawn row "contract drafts for deals", where `contract-drafting.yaml` consumes it; it does not go through Service request intake, and `service-request-intake.yaml` does not consume the event. Settled (fourth open register, pt4-046, consent of `bss-legal`, `bss-service-management` and `pt-go-to-market`, 11 December 2026): the `triggers` edge to Service request intake is removed; the `precedes` edge to Contract drafting stays, and so does `outside-service-contracting` `triggers` Service request intake (bss3-047 covers deal requests only).
 4. No row carries the won opportunity to the contract register or the lost one anywhere; both sit in Sales & customer contracts, which needs none.
 5. Personal data of prospects (entry, open question 4).

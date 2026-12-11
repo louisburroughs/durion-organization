@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-037, mgmt4-038)
 ---
 
 # Corporate purchasing
@@ -79,6 +80,8 @@ Settled by a recorded decision:
 - A licence a joiner needs is missing. Joiner and leaver setup starts a corporate purchase and waits for it (Shared Operations 13).
 - The supplier's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned. The purchase returns to selection (Shared Operations 6).
 - When AI works with no person present, a person confirms each payment or other effect that reaches outside; otherwise AI acts within the limits of the approved offering (Shared Operations 15).
+- The team limit for outside buying (P-31) is asked about. It does not apply: the team limits of P-31 do not apply to purchases for the corporation, and P-39 sets when such a purchase goes to the board. A purchase for the corporation is one charged to the corporate lines of the board-approved annual budget. A purchase the Management Team makes as a team, for its own working needs and from its own team budget, is bound by P-31 as for every team (P-05) (fourth open register, mgmt4-037, draft).
+- The Corporate buyer's approval of the order stays beside the recorded capital decision: the capital decision allows the spending; the approval accepts the order and the supplier (fourth open register, mgmt4-038, draft).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -89,7 +92,6 @@ Not settled; each is an open question:
 - The purchase needs a contract and a signature first, and the delegated signature limits are not defined.
 - The supplier does not confirm the order or cannot deliver.
 - The need is withdrawn after the order is placed.
-- The purchase would exceed a limit for outside buying: the limits are not yet defined.
 
 ## Rules it depends on
 
@@ -97,7 +99,7 @@ Not settled; each is an open question:
 - [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md), point 3 (Management Team, draft): devices and software are bought through Procurement.
 - [Portfolio capital is planned apart from the corporation's own capital spending](../policies/portfolio-capital-apart-from-corporate-own-spending.md) (Management Team, draft): where the money for a corporate purchase is planned and approved.
 - "Personal data stays inside this domain" (Management context map, section 2, Human Resources). Recorded there, with no catalog entry: a need that comes from Human Resources reaches Procurement without facts about any person.
-- The limits for outside buying and delegated contract signature (Governance; Management glossary, "Delegated limits"). Not yet defined, so no rule can be linked.
+- The limits for outside buying and delegated contract signature (Governance; Management glossary, "Delegated limits"). P-31's team limit does not apply to a purchase for the corporation (mgmt4-037); the signature limit has no catalog entry, so no rule can be linked.
 
 ## Used by
 
@@ -116,11 +118,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Shared Operations 9 now requires a recorded capital decision before buying (Team budget & profit-share allocation for routine spending, the board through Board reporting for larger items). Where the line between routine and larger spending falls is decided (open register 3, P-39). Whether the Corporate buyer's approval of the order remains a second approval is not decided.
+1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Shared Operations 9 now requires a recorded capital decision before buying (Team budget & profit-share allocation for routine spending, the board through Board reporting for larger items). Where the line between routine and larger spending falls is decided (open register 3, P-39). Decided (fourth open register, mgmt4-038): the Corporate buyer's approval of the order remains beside the capital decision; the capital decision allows the spending, and this approval accepts the order and the supplier.
 2. Decided (Human Resources 18): the outplacement provider is chosen in Organizational well-being and engaged in advance, its contract held here; in the collective separation journey, stage 7 uses the arrangement already in place. Whether stage 7 still needs an order for each separation is not recorded.
 3. Outplacement support (`mgmt:capability/outplacement-support`) is a candidate third-party capability in which "a role holder approves the arrangement for each departure". How that approval and the approval of the order relate is not recorded: they sit in two domains and have two candidate owners.
 4. No context-map row carries a need from Employment & separation (or any other Human Resources subdomain) to Procurement. Only two rows leave Procurement inside the team (to Payables, to Workplace technology & support) and none enters it from another Management domain.
-5. Whether the team limit for outside buying (open register 3, P-31) binds the corporation's own purchases, and what happens above it. P-31 sets it for Product Teams; no decision applies it here.
+5. Decided (fourth open register, mgmt4-037; closes conflict C22): P-31's team limit does not bind the corporation's own purchases; P-39 governs them. A purchase the Management Team makes as a team is bound by P-31 (P-05). Where such a team purchase is placed (here or in the Management Team's own team spending) is not recorded.
 6. Decided (Shared Operations 6): the vendor checks, sanctions screening among them, run during the vendor assessment and are conditions of signature; they are made in vendor sourcing and selection, not before every order. The law behind the screening is not in the RAG (US federal first, then Canada).
 7. What follows when the supplier does not confirm or deliver, or when the need is withdrawn after the order is placed: no rule is recorded.
 8. Decided (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables. How the requester's confirmation reaches Payables is decided (9 December 2026, mgmt-074): one row to Payables, "Confirmation of receipt before an invoice is payable", from each Management subdomain that raises a corporate purchase (Workplace technology & support, Organizational well-being, Disputes & claims and Governance; a subdomain that later raises purchases is added to the row). The cross-domain contract with Payables is `mgmt-finance-investor-relations`'s side as well. Also decided (9 December 2026): the engagement of outside counsel for a financing, which Capital planning instructs through `mgmt:capability/financing-counsel-instruction` (mgmt-056), and of the outside investigator of a fraud that implicates the Financial controller, which Compliance instructs through `mgmt:capability/controller-fraud-outside-investigation` (mgmt-065), run here, on Procurement's Suppliers row.

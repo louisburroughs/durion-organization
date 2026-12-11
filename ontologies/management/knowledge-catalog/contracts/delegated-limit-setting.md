@@ -19,11 +19,12 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03)
 ---
 
 # Delegated limit setting: capability contract
 
-Promises every team that a delegated limit in force is one the Management Team decided, and never a draft; promises Business Support that the limit it publishes reaches it as it was set; and promises a team that setting a limit approves nothing the team decides within it. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources. The limits have draft values set by The Board as policy content (open register 3, P-31, with the measures P-62 to P-64; see the entry); none is in force until decided and published, and the upper dollar cap has no figure.
+Promises every team that a delegated limit in force is one the Management Team decided, and never a draft; promises Business Support that the limit it publishes reaches it as it was set; and promises a team that setting a limit approves nothing the team decides within it. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources. The limits have draft values set by The Board as policy content (open register 3, P-31, with the measures P-62 to P-64; see the entry); none is in force until decided and published, and the upper dollar cap has no figure. The Management Team sets the cap (K-18); its rule is set (The Board, P-03, 11 December 2026): the lower of P-31's 10% of the team's yearly budget and half of P-39's board line (2.5% of the company's annual operating budget), the same figure capping one discount's value and one customer's credits and refunds over 12 months (P-64), reviewed with each yearly budget; the dollar figure follows at the first operating budget.
 
 ## Inputs
 

@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-042)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-034)
 ---
 
 # Portability pattern capture: capability contract
@@ -63,6 +65,7 @@ Promises Reference architectures & patterns that a portability pattern reaches i
 
 4. A pattern is offered to Reference architectures & patterns for the pattern catalog only once generalized beyond one team and used in at least one product; until then it stays with this subdomain ("A pattern from one team's transfer is not offered for the catalog until generalized and used"; steward survey decision, Experimentation & Innovation 10).
 5. A pattern whose transfer records were not checked by the decided ontology measure (a product's catalog and graph before the transfer) is offered only marked "ontology check missing" ("A pattern is marked when its ontology check is missing"; steward survey decisions, Experimentation & Innovation 9 and 10).
+6. Where a pattern's transfers were checked against a product's catalog and graph, any loss the check found (something covered before and uncovered after, a new inconsistency, a scenario that passed before and now fails) is listed with the pattern as a gap, and the pattern is not shown as preserving the ontology; nothing is blocked, and the Portability method steward may still approve it with its gaps ("A loss in a pattern's transfers is listed as a gap and blocks nothing"; The Board, P-83, tech3-066, 10 December 2026; fourth open register, tech4-034).
 
 Not promised, because nothing recorded supports it: that a pattern drawn from trials on a sample application preserves the ontology (it is marked "ontology check missing"); that lessons are captured at a closure of the change (entry, open question 3).
 

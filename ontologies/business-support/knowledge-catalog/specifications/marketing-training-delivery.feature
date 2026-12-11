@@ -6,7 +6,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 # The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
 # policy content The Board set in the third open register; they are draft until the apply is confirmed.
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -76,6 +77,20 @@ Feature: Marketing training delivery
     When a team looks for the training
     Then the offer is not presented as approved training
     And the offer is in the archive
+
+  Scenario: An archived training offer can be read for reference
+    Given a retired marketing training offer is in the archive
+    When a team asks to read the archived offer
+    Then the team can read it without a request or an approval
+    And it is marked "archived: for reference, not for new work"
+    And it shows its retirement date and, where one exists, the offer that replaced it
+    And it is not presented as approved training to take
+
+  Scenario: The marketing methods steward sets the training offer's review date
+    Given a marketing training offer is published
+    When the marketing methods steward records its review date, one year from publication
+    Then the marketing and analytics trainer contributes the delivery evidence for the review
+    And the steward brings the date forward when usage reports show no use for six months
 
   Scenario: Business Support trains and does not produce the team's marketing
     Given a team's members have received marketing training

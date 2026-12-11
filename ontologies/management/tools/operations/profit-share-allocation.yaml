@@ -72,7 +72,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "No context-map row carries the share to this subdomain (contract open question 1)."
+        note: "Calculated in Profit participation calculation, approved by a different person (R-01), confirmed by Accounting & financial reporting, and issued on bss:event/profit-participation-calculation/profit-participation-issued (fourth open register bss4-047). A percentage of company-wide distributable profit, paid yearly after the year-end close and the outside audit (P-12; contract guarantee 12)."
       - fact: "That the team has reached consensus on how the share is used"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -91,7 +91,7 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 6, 7, 9, 10, 11]
+    guarantees: [2, 3, 5, 6, 7, 9, 10, 11, 12]
     errors:
       - "mgmt.not-ready.management-profit-share-not-calculated"
       - "mgmt.undecided.management-profit-share-not-set"
@@ -184,10 +184,18 @@ operations:
     open: true
     open_note: "Contract open questions 3 and 5: Bonus payout's one route takes the Management Team's bonuses (steward survey decision, Human Resources 13) on the context-map row 'Team budget & profit-share allocation -> Payroll & benefits: Bonus allocations', so mgmt.undecided.profit-share-allocation-route-to-payroll is no longer raised (second open register, Confirmation 16); no cross-domain contract or event carries it yet; uses other than payments to members have no named path."
 
-events: []
+# The Management Team's own share arrives on Business Support's event (fourth open register bss4-047, bss4-044 A).
+events:
+  - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    direction: consumes
+    fact: "The Management Team's own share of company-wide distributable profit for the period"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-participation"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "mgmt:operation/profit-share-allocation/record-allocation-decision"
 
 open_questions:
-  - "No event is written: the context-map row from Team budget & profit-share allocation to Payroll & benefits (Bonus allocations, Human Resources 13) has no cross-domain contract yet, and the row with the board names capital spending only."
+  - "No event is written for the bonuses: the context-map row from Team budget & profit-share allocation to Payroll & benefits (Bonus allocations, Human Resources 13) has no cross-domain contract yet, and the row with the board names capital spending only."
   - "Whether the board's decision is recorded here or only in Governance's board reporting and corporate records is not stated; record-board-decision is the smallest record this capability needs to uphold 'no approval, no payout'."
   - "The members' own decision must come from the members, but the graph has no role id for a team member as such; callers are the candidate roles only."
   - "Modelling of options with the help of AI (the secondary mode) is left without an operation: it changes nothing, and a human-only capability allows no AI caller."

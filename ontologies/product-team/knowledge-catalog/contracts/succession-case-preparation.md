@@ -52,7 +52,7 @@ Promises the team that its succession case is the members' own account of the te
 1. For a succession case to stand: the members have set out the team's situation and the options themselves (specification, scenario "A succession case sets out the team's situation and its options"; rests on the capability's candidate mode).
 2. For a succession case to stand: the Continuity steward has recorded it (scenarios "A succession case sets out the team's situation and its options" and "A drafted text alone is not the team's succession case").
 3. For the case to go to the Management Team: a succession case stands (scenario "A drafted text alone is not the team's succession case"). Open: on which agreed message it goes (open question 1).
-4. For the case to go to the Management Team: the team has agreed it by consensus, recorded in Consensus decisions & escalation (third open register pt3-040, 10 December 2026; Product Evolution 1). Where the team has lost most of its people, the remaining members agree it; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team (Product Evolution 11). No scenario yet.
+4. For the case to go to the Management Team: the team has agreed it by consensus, recorded in Consensus decisions & escalation (third open register pt3-040, 10 December 2026; Product Evolution 1). Where the team has lost most of its people, the remaining members agree it; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team (Product Evolution 11). Scenario "The case goes to the Management Team only on the team's consensus" (fourth open register pt4-032).
 
 ## Guarantees
 
@@ -62,7 +62,7 @@ Promises the team that its succession case is the members' own account of the te
 4. The case declares no team failing (the same scenario).
 5. Where the team can no longer run its product, the case says so and says that cover or a rebuild is needed; the team arranges no cover and begins no rebuild (scenario "A team that can no longer run its product says so in its case").
 6. The case does not show computed indicators as a health judgement (capability entry, Exceptions; `pt:catalog/contract/product-health-assessment`, guarantee 2; no scenario).
-7. Members who cannot agree the case take the common route for a failed consensus: Business Support's consensus facilitation, then the Management Team's decision, which binds the team once the team and facilitation have both failed (K-03) (the matter is not a hiring decision). The team never sends the case or the disagreement to The Board itself (third open register pt3-040; escalation path E-0 to E-3, `open-register-3/REVISIT.md`; no scenario).
+7. Members who cannot agree the case take the common route for a failed consensus: Business Support's consensus facilitation, then the Management Team's decision, which binds the team once the team and facilitation have both failed (K-03) (the matter is not a hiring decision). The team never sends the case or the disagreement to The Board itself (third open register pt3-040; escalation path E-0 to E-3, `open-register-3/REVISIT.md`; scenario "Members who cannot agree the case take the common route", fourth open register pt4-032).
 
 It promises nothing about what a case must hold, how or how fast it reaches the Management Team, what it says about named members, or what the Management Team decides (open questions 1 to 5).
 

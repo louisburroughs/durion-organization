@@ -11,7 +11,7 @@ context_map_link:
   carries: proposals ⇄ venture, succession & failure decisions
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/new-product-ontology-proposals, mgmt:subdomain/product-portfolio-management]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/new-venture-proposal, pt:catalog/specification/new-venture-proposal, pt:catalog/invariant/consensus-not-voting]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/new-venture-proposal, pt:catalog/specification/new-venture-proposal, pt:catalog/invariant/consensus-not-voting, ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-36; C-08)]
 ---
 
 # New product & ontology proposals to Product portfolio management, proposals: cross-domain contract
@@ -40,7 +40,7 @@ New product & ontology proposals (Product Team, Product Evolution) owns the mean
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The venture decision | Authorized, or declined with reasons (outcome of `mgmt:journey/new-venture-to-running-team`) | no | To end the proposal. Open: by when (open question 3) |
-| What a proposal is decided against | The incubation criteria | no | Open: not defined (Product Team domain map, open question 5) |
+| The venture's incubation criteria, with an authorization | The envelope, time box and milestones Product portfolio management sets for the venture when it authorizes it, within the portfolio envelope Capital planning sets; the standing default review applies unless the authorization says otherwise (fourth open register P-36 and C-08, The Board, 11 December 2026; draft) | no | With an authorizing venture decision |
 
 ## Permitted interactions
 

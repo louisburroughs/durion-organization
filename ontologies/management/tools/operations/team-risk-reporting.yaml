@@ -12,6 +12,7 @@
 # coordinator, with the responsibilities steward and the consensus facilitator contributing (The Board's
 # role answer R-30, mgmt3-107, 10 December 2026); the approver is the team's consensus, stated in words.
 # Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30)
+# Source: ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, mgmt4-042, P-22)
 
 id: "mgmt:tools/operations/team-risk-reporting"
 status: draft
@@ -29,7 +30,7 @@ realization_note: "Not reviewed by the Technical Team's Component sourcing. The 
 
 operations:
   - id: "mgmt:operation/team-risk-reporting/list-team-risk-inputs"
-    purpose: "List the risk inputs the Management Team holds for the cycle: the residual key-person dependency and continuity input, and any risks to its own work or budget."
+    purpose: "List the risk inputs the Management Team holds for the cycle under P-32's headings: top risks (a budget risk among them, when there is one), AI agent risk, delivery risk, security and vendor dependencies, the residual key-person dependency in aggregate, and changes and treatments since the last report."
     kind: query
     when_to_use: >-
       Use it before assembling the report, to see what the team's other capabilities already hold
@@ -42,25 +43,39 @@ operations:
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: conditional
-        note: "From key-person-dependency-management, by responsibility. May point to one member in a small team; the output carries aggregates only (Risk & Compliance 5 and 7)."
-      - fact: "Risks to the team's own work"
+        note: "From key-person-dependency-management, by responsibility. May point to one member in a small team; the output carries aggregates only (Risk & Compliance 5 and 7). P-32 item 5."
+      - fact: "Top risks"
         from: "mgmt:subdomain/project-management"
         personal_data: false
-        required: open
-        note: "Proposed, mirroring the other teams; no decision lists it (contract open question 4)."
-      - fact: "Risks to the team's own operating budget"
-        from: "mgmt:subdomain/team-budget"
+        required: conditional
+        note: "P-32 item 1, when there is one. A risk to the team's own operating budget is reported here, from Team budget & profit-share allocation (budget steward); it is not a separate input (fourth open register, mgmt4-042)."
+      - fact: "Delivery risk"
+        from: "mgmt:subdomain/project-management"
         personal_data: false
-        required: open
-        note: "Proposed, mirroring the other teams; no decision names it (contract open question 4)."
+        required: conditional
+        note: "P-32 item 3, when there is one; formerly 'Risks to the team's own work' (mgmt4-042)."
+      - fact: "AI agent risk"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 item 2, when there is one (mgmt4-042)."
+      - fact: "Security and vendor dependencies"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 item 4, when there is one (mgmt4-042). A security risk itself goes through Security policy & risk (P-22)."
+      - fact: "Changes since the last report, and treatments"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 items 6 and 7, when there is one, from the team's previous report (mgmt4-042)."
     outputs:
       - fact: "The inputs for the cycle, as aggregates"
         to: "mgmt:role/management-work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [4, 5, 8]
+    guarantees: [4, 5, 8, 11]
     errors:
-      - "mgmt.undecided.team-risk-not-defined"
       - "mgmt.not-permitted.fact-identifies-a-person"
     permission: "mgmt:permission/team-risk-reporting/list-team-risk-inputs"
     callers:
@@ -70,8 +85,8 @@ operations:
         - "mgmt:role/management-budget-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What a team risk is, and whether the work and budget inputs belong in the report, are open (contract open questions 2 and 4)."
+    open: false
+    open_note: "Settled: the inputs follow P-32's list (fourth open register mgmt4-042; contract open question 4) and a team risk is defined (P-22; contract guarantee 11); mgmt.undecided.team-risk-not-defined is no longer raised."
 
   - id: "mgmt:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft the Management Team's one risk report for the cycle from its inputs, saying no risk when there is none, for the team to agree."
@@ -89,16 +104,31 @@ operations:
         personal_data: true
         required: conditional
         note: "Aggregates only in the draft; a group too small to hide a person is merged or withheld, with the reason given."
-      - fact: "Risks to the team's own work"
+      - fact: "Top risks"
         from: "mgmt:subdomain/project-management"
         personal_data: false
-        required: open
-        note: "Proposed (contract open question 4)."
-      - fact: "Risks to the team's own operating budget"
-        from: "mgmt:subdomain/team-budget"
+        required: conditional
+        note: "P-32 item 1, when there is one; a budget risk is reported here (mgmt4-042)."
+      - fact: "Delivery risk"
+        from: "mgmt:subdomain/project-management"
         personal_data: false
-        required: open
-        note: "Proposed (contract open question 4)."
+        required: conditional
+        note: "P-32 item 3, when there is one (mgmt4-042)."
+      - fact: "AI agent risk"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 item 2, when there is one (mgmt4-042)."
+      - fact: "Security and vendor dependencies"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 item 4, when there is one (mgmt4-042)."
+      - fact: "Changes since the last report, and treatments"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "P-32 items 6 and 7, when there is one (mgmt4-042)."
       - fact: "That a reporting cycle for enterprise risk has opened"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -109,11 +139,10 @@ operations:
         to: "mgmt:role/management-work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4, 5, 8, 9, 10]
+    guarantees: [1, 2, 4, 5, 8, 9, 10, 11]
     errors:
       - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.declined.event-risk-not-carried-in-team-risk-report"
-      - "mgmt.undecided.team-risk-not-defined"
     permission: "mgmt:permission/team-risk-reporting/propose-team-risk-report"
     callers:
       roles:
@@ -126,7 +155,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before anything in it is sent to Enterprise risk."
     open: true
-    open_note: "The cycle and the report's content are set (P-32; contract guarantee 9) and mgmt.undecided.team-risk-reporting-cycle-not-defined is no longer raised; a group under 5 is merged or withheld (P-15; guarantee 10). What a team risk is stays open (contract open question 2). The accountable role is the work coordinator (R-30), not yet in the graph."
+    open_note: "The cycle and the report's content are set (P-32; contract guarantee 9) and mgmt.undecided.team-risk-reporting-cycle-not-defined is no longer raised; a group under 5 is merged or withheld (P-15; guarantee 10). What a team risk is is set (P-22; guarantee 11), so mgmt.undecided.team-risk-not-defined is no longer raised. The accountable role is the work coordinator (R-30), not yet in the graph."
 
   - id: "mgmt:operation/team-risk-reporting/record-team-agreement"
     purpose: "Record that the Management Team has agreed the drafted report by consensus, so that it may be sent."
@@ -194,7 +223,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 6, 7]
+    guarantees: [1, 2, 6, 7, 12]
     errors:
       - "mgmt.not-ready.team-risk-report-not-agreed"
       - "mgmt.not-found.team-risk-report-not-found"
@@ -250,7 +279,8 @@ events: []
 
 open_questions:
   - "No event is written: the row Project management to Enterprise risk (Q-083) runs between two domains of the Management Team and no cross-domain contract carries it; record-risk-report in enterprise-risk-register takes the report as an input fact."
-  - "No operation takes in risk insight coming back from Enterprise risk (the two-way half of the row; contract open question 5)."
+  - "Risk insight comes back as mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register mgmt4-041). No cross-domain contract carries the Management row, so no consumes entry is written and no consuming operation is named yet (contract open question 5)."
+  - "A second report in a quarter is declined with mgmt.declined.team-risk-report-already-received; the first report stands, a correction goes as a note on it, and a new risk waits for the next report or goes as a referral of a possible emergency (mgmt4-040 B; contract guarantee 12)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "The accountable role is the work coordinator (R-30, mgmt3-107); the graph has no owned_by edge for it yet. The approvals name the team's consensus in words, with no role id."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true."

@@ -29,6 +29,11 @@ operations:
         personal_data: false
         required: always
         note: "It may have reached Compliance from regulators, from Business Support's Regulatory & compliance advisory, which watches the law and passes changes on (steward survey, Business Support, Legal 14), or from Enterprise risk."
+      - fact: "A reserved matter a team refers"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "This capability receives every reserved matter a team refers itself after Business Support's compliant-path design names it reserved (stage 6 of bss:journey/compliant-path-design; referred, not escalated, Q-046). A sanctions or export-control matter is passed on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049). Which team subdomain sends it, and on which context-map row, is not named."
       - fact: "Where the corporation's people and customers are"
         from: "open"
         personal_data: false

@@ -114,10 +114,12 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the Conflict coach's help with a request has ended, whether or not the
-      people settled.
+      people settled. It emits bss:event/disagreement-mediation/help-ended to the asking
+      team's Consensus decisions & escalation (fourth open register, bss4-041).
     when_not_to_use: >-
       Do not use it to say whether the people settled, what was said, or anything about a
-      commitment or a removal. It escalates nothing.
+      commitment or a removal. It escalates nothing, and the team's own decision never
+      waits for it (P-17).
     inputs:
       - fact: "Request for conflict coaching"
         from: "pt:subdomain/consensus-decisions-escalation"
@@ -177,12 +179,22 @@ operations:
     open: false
     open_note: ""
 
-events: []
+# One event, with its own id apart from consensus facilitation's (fourth open register, bss4-041).
+# It carries only the request reference and the fact that help has ended: never what was said,
+# whether the people settled, or a person's name; never a precondition of the team's own decision
+# (P-17). The Product Team adds its consumes in record-help-request-closed (pt-management).
+events:
+  - id: "bss:event/disagreement-mediation/help-ended"
+    direction: emits
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/disagreement-mediation/record-help-ended"
 
 open_questions:
   - "A request reaches Conflict coaching & advice through Service request intake (steward survey, Coaching & Advice 4); the service-catalog context-map row still names Team & individual coaching as the destination (contract open question 1)."
   - "What intake, service usage and usage reports may record of a request that by itself shows named people are in a disagreement is not decided (contract open question 5)."
   - "What may be kept of an engagement beyond that it took place and that help has ended is not decided; no operation stores anything said or any outcome (contract open question 4)."
-  - "No event is defined: the cross-domain contract announces nothing about an engagement across the boundary."
   - "Whether the people coached may themselves read the status is not designed: a person in a disagreement has no role in a graph."
   - "Callers in the Technical, Management and Business Support Teams are not defined; no context-map row carries conflict coaching to them (contract open question 8)."

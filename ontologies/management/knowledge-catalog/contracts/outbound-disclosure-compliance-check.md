@@ -19,6 +19,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-051)
 ---
 
 # Outbound disclosure compliance check: capability contract
@@ -88,6 +89,8 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 | Outbound disclosure compliance check | parallel_with | Disclosure policy (`mgmt:capability/disclosure-policy`) | The two halves of one gate, both in stage 3; no source makes one wait for the other in this journey. (`mgmt:journey/outbound-disclosure-check` lists the policy check at stage 2 and this check at stage 3; that is another journey) |
 | Investor pitching (`mgmt:capability/investor-pitching`) | requires | Outbound disclosure compliance check | Stage 3 ends with "materials cleared for release", and anything leaving the company passes the gate in Governance and Compliance (policy, point 2). Whether the pitch contract states it as a precondition is for that contract; reported here from this side only |
 | Outbound disclosure compliance check | precedes | Due diligence support (`mgmt:capability/due-diligence-support`) | Order only: stage 3 before stage 4. Whether the stage 3 clearance covers what is released in due diligence is not stated, so no `requires` |
+
+*Decided 11 December 2026 (fourth open register, mgmt4-051, option A):* the journey also uses this capability at stage 6 (offering filings), with the edge note "at stage 6 the check covers what is filed and anything changed since the stage 3 check" (guarantee 8; policy `disclosure-gate-for-what-leaves-the-company`, points 2 and 3). `mgmt:capability/disclosure-policy` is not added at stage 6: it is a rule the check applies, not a step (`mgmt-strategy-governance`). No typed edge to the stage 6 capabilities is claimed here.
 
 ## Links
 

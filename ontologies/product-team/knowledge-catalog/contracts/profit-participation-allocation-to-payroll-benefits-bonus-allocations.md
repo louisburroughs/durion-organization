@@ -11,7 +11,7 @@ context_map_link:
   carries: bonus allocations
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/profit-participation-allocation, mgmt:subdomain/payroll-benefits]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/bonus-structure-design, pt:catalog/specification/bonus-structure-design, pt:catalog/policy/bonus-structure-within-corporate-rules, "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)", "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)"]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/bonus-structure-design, pt:catalog/specification/bonus-structure-design, pt:catalog/policy/bonus-structure-within-corporate-rules, "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)", "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-08)"]
 ---
 
 # Profit participation allocation to Payroll & benefits, bonus allocations: cross-domain contract
@@ -71,8 +71,9 @@ This is an **agreed message**: the team sends what it has decided, and the Manag
 | The team has no standing structure or has not agreed the bonus portion, or its consensus on either fails | `pt.not-ready.bonus-structure-not-agreed`; `pt.not-ready.bonus-portion-not-agreed` | Nothing: nothing is sent, and nothing is paid while consensus fails (Human Resources 13) |
 | Allocations arrive without a recorded consensus decision | Management's code (proposed by `mgmt-human-resources`: mgmt.not-ready.bonus-allocation-decision-not-recorded) | Payroll pays nothing on them; the team sends the decision's id or reaches consensus first |
 | A correction would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | Nothing: the correction is not sent; the allocations already sent stand |
-| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` | Leavers are covered pro rata (P-58, K-15); nothing for the part-period count until the open question is answered |
 | An allocation fails Payroll & benefits' check of facts, or cannot be paid | Open: the code belongs to `mgmt:catalog/contract/bonus-payout` (expected id) | Payroll returns only the failing item, with reasons; the team corrects it (Finance 3) |
+
+An allocation for a person whose membership changed within the period raises no code: leavers are covered pro rata (P-58, K-15), counted in calendar days (fourth open register, P-08, The Board, 11 December 2026; `bonus-structure-design` guarantee 13). `pt.undecided.bonus-coverage-on-membership-change` is no longer raised here.
 
 ## Links
 

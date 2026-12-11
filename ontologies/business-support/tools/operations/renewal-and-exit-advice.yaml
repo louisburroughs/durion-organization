@@ -63,7 +63,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: open
-        note: "Signed off in Security policy & risk by Vendor security requirements; Vendor management advice only explains it (second confirmation cycle, Q-100 option (a)). Whether a re-check must come first is open (contract open question 5)."
+        note: "Signed off in Security policy & risk by Vendor security requirements; Vendor management advice only explains it (second confirmation cycle, Q-100 option (a)). No re-check is a precondition of the advice; when a renewal needs one is P-13's (fourth open register bss4-022; contract open question 5)."
       - fact: "Contract obligation advice"
         from: "open"
         personal_data: false
@@ -91,7 +91,6 @@ operations:
       - "bss.declined.renewal-advice-gives-no-contract-reading"
       - "bss.not-permitted.renewal-terms-and-notice-handled-elsewhere"
       - "bss.undecided.renewal-advice-facts-handover"
-      - "bss.undecided.vendor-check-required"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/renewal-and-exit-advice/propose-renewal-and-exit-advice"
     callers:
@@ -107,7 +106,7 @@ operations:
       moment: before_effect
       what_is_approved: "The advice, before it is given to the team that asked; never the team's decision."
     open: true
-    open_note: "Contract open questions 2, 5 and 6: what the advice is prepared from, whether a security re-check comes first, and whether it waits for contract obligation advice. Customer contracts are settled (Legal 8): pointed to Contract support (guarantee 11)."
+    open_note: "Contract open questions 2 and 6: what the advice is prepared from, and whether it waits for contract obligation advice. Settled: customer contracts are pointed to Contract support (Legal 8; guarantee 11); no security re-check comes first (bss4-022; contract open question 5)."
 
   - id: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
     purpose: "Approve prepared advice so that it is given to the team that asked."
@@ -193,7 +192,9 @@ operations:
       Use it when the team has stated the notice date of a vendor relationship and the Vendor
       relationship advisor has not yet approved the advice: 30 days before the notice date, and
       again 7 days before if the advice is still not ready (contract guarantee 7; Procurement
-      Advisory 3; The Board, third open register P-06, bss3-054).
+      Advisory 3; The Board, third open register P-06, bss3-054). Where the notice date the team
+      states is already fewer than 30 days away, the first warning goes at once; where it is 7
+      days away or less, a single warning goes at once (fourth open register bss4-040).
     when_not_to_use: >-
       It carries no advice, prepared or unapproved, and never releases unapproved advice. It
       does not decide, give notice or extend a notice date: whether to renew, renegotiate or
@@ -204,7 +205,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "The warning goes 30 days before this date and again 7 days before if the advice is still not ready (P-06). Whether the first warning goes at once for a date fewer than 30 days away is not recorded (contract open question 11)."
+        note: "The warning goes 30 days before this date and again 7 days before if the advice is still not ready (P-06). For a date stated fewer than 30 days away the first warning goes at once, and for one 7 days away or less a single warning goes at once (bss4-040; contract open question 11)."
       - fact: "That the advice has not been approved by the Vendor relationship advisor"
         from: "bss:subdomain/vendor-management"
         personal_data: false
@@ -230,7 +231,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the warning that the advice is not ready was sent rightly, reviewed after it is sent; never the advice or the team's decision."
     open: true
-    open_note: "Decided (second open register bss2-052): this operation is the deterministic part (the capability's secondary mode) and has no approval before effect; the Vendor relationship advisor reviews it after it is sent. The approval before release of the advice itself (propose-, approve-, decline-renewal-and-exit-advice) is unchanged. Timing settled: 30 days before the notice date, then 7 days before if still not ready (P-06, third open register, 10 December 2026). Open only for a notice date stated fewer than 30 days ahead (contract open question 11)."
+    open_note: "Decided (second open register bss2-052): this operation is the deterministic part (the capability's secondary mode) and has no approval before effect; the Vendor relationship advisor reviews it after it is sent. The approval before release of the advice itself (propose-, approve-, decline-renewal-and-exit-advice) is unchanged. Timing settled: 30 days before the notice date, then 7 days before if still not ready (P-06, third open register, 10 December 2026); at once for a notice date stated fewer than 30 days ahead, a single warning if 7 days or less (fourth open register bss4-040). Open only as the capability's other operations are."
 
   - id: "bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice"
     purpose: "Read the approved advice on a vendor relationship that came up for decision."
@@ -280,6 +281,6 @@ open_questions:
   - "No operation passes the advice or the team's decision to Contract support: no context-map row joins Vendor management advice and Contract support (contract open question 4)."
   - "No operation covers a customer contract: advice on a customer renewal sits in Contract support, by widening contract obligation advice (contract guarantee 11; steward survey, Legal 8)."
   - "No operation records the team's decision: it is the team's, held in its own vendor record. The Team purchasing coordinator renews on unchanged terms within budget and limit; renegotiation, exit and the exit plan are the team's consensus (R-37, pt3-077); the Product Team records it (record-vendor-renewal-decision, pt-finance's). This advice is a conditional input, never a precondition of an order (pt3-030)."
-  - "No operation asks for or depends on a security re-check: whether one must come first is open (contract open question 5). When a renewal needs a re-check is now policy content held in Security policy & risk (P-13, bss3-060); this advice never makes the team's decision wait on it."
+  - "No operation asks for or depends on a security re-check: none is a precondition of the advice (fourth open register bss4-022; contract open question 5). When a renewal needs a re-check is policy content held in Security policy & risk (P-13, bss3-060); this advice never makes the team's decision wait on it."
   - "The warning that the advice is not ready before the notice date is the operation issue-advice-not-ready-warning (contract guarantee 7; Procurement Advisory 3; open register bss-091). It is the capability's deterministic secondary mode, reviewed after it is sent (second open register bss2-052); it carries no unapproved advice."
   - "Other journeys use this capability; those uses are outside this design."

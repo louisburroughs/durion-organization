@@ -113,7 +113,7 @@ Outside this journey: IP ownership and assignment approval comes before the clos
 - Specification: [`../specifications/product-sale-and-spin-off.feature`](../specifications/product-sale-and-spin-off.feature)
 - Rules: [`../policies/product-level-and-company-level-moves.md`](../policies/product-level-and-company-level-moves.md), [`../policies/ip-assignment-reserved-to-the-management-team.md`](../policies/ip-assignment-reserved-to-the-management-team.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
 - Decisions: Management domain map, Decisions from review: "Who owns restructuring, mergers, acquisitions and exit?", "Who keeps the corporation's own records and the list of who may bind it ...?", "Who owns employment termination?"
-- Cross-domain contracts it relies on: none. No context-map row carries the signal to Employment & separation, the proceeds to Capital planning, the transfer of the product to the Product Team, or the support of Business Support's Contract support and Intellectual property support for a sale, so none could be written.
+- Cross-domain contracts it relies on: [`product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms`](product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms.md) (fourth open register, pt4-066: the signed terms that bind the hand-over and the approved IP assignment, to the Product Team). No context-map row carries the signal to Employment & separation, the proceeds to Capital planning, or the support of Business Support's Contract support and Intellectual property support for a sale, so none could be written.
 
 ## Open questions
 

@@ -66,7 +66,6 @@ operations:
     errors:
       - "pt.not-ready.new-product-idea-not-taken-up"
       - "pt.declined.idea-within-existing-product-scope"
-      - "pt.undecided.incubation-criteria-undefined"
     permission: "pt:permission/opportunity-assessment/propose-opportunity-assessment"
     callers:
       roles:
@@ -81,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
     open: true
-    open_note: "Contract open questions 2 and 3: what an assessment must contain beyond evidence of customer needs (incubation criteria), and whether customer evidence may identify anyone. Other origins are settled (Product Evolution 7)."
+    open_note: "Contract open questions 2 and 3: what an assessment must contain beyond evidence of customer needs, and whether customer evidence may identify anyone. Other origins are settled (Product Evolution 7). Incubation criteria are set per venture at authorization, not here (fourth open register P-36, C-08)."
 
   - id: "pt:operation/opportunity-assessment/approve-opportunity-assessment"
     purpose: "Approve the assembled case so that it can support a venture proposal."

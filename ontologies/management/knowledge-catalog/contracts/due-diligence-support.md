@@ -105,7 +105,7 @@ No edge is reported to Disclosure policy (`mgmt:capability/disclosure-policy`, s
 - Specification: [`../specifications/due-diligence-support.feature`](../specifications/due-diligence-support.feature)
 - Rules: [`../policies/product-level-and-company-level-moves.md`](../policies/product-level-and-company-level-moves.md)
 - Decisions: Management domain map, Decisions from review, "Is investor relations its own domain?"; "Who owns restructuring, mergers, acquisitions and exit?"
-- Cross-domain contracts it relies on: none written. Prospective investors are an external party, not a domain. The row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write, as the owner of what is exposed.
+- Cross-domain contracts it relies on: [`new-investor-relations-to-strategy-due-diligence-findings-and-answers`](new-investor-relations-to-strategy-due-diligence-findings-and-answers.md) (row 167 with Strategy, both directions; fourth open register, mgmt4-007). Prospective investors are an external party, not a domain. The row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write, as the owner of what is exposed.
 
 ## Open questions
 

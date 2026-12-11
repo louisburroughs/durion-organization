@@ -9,12 +9,12 @@
 #          ontologies/product-team/domain-models/journey-map.md (Releasing a product version to production, stage 1),
 #          pt:catalog/contract/release-planning-and-rollback
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# The Pipeline tooling engineer as the role that accepts a practice is Proposed (accountable role; graph mode reason
-#          "needs a person's judgement").
+# The Pipeline tooling engineer accepts or declines a practice; the Reliability practice engineer contributes its
+#          deployment-risk judgement and roll-back criteria as a required input before acceptance (The Board, R-09,
+#          fourth open register, tech4-087).
 # Open register (9 December 2026): tech-075 (lessons from release incidents come in directly), tech-033 (Delivery
 #          Practices & Tooling 4: tooling released directly, Semantic Versioning, second approver).
-# Not covered, because undecided: whether the Reliability practice engineer must agree before a practice is offered;
-#          how a team agrees a higher-risk release; withdrawing a superseded practice. Settled since: a
+# Not covered, because undecided: how a team agrees a higher-risk release; withdrawing a superseded practice. Settled since: a
 #          practice reaches DevOps on the row "pipeline tooling, CI checks", widened to "... and release
 #          practice" (open register 2, Q-126); scenario added by the third open register, tech3-012.
 # See Open questions in capabilities/release-and-roll-back-practice.md.
@@ -22,7 +22,7 @@ Feature: Release and roll-back practice
   Defining and demonstrating practices and pipeline tooling for planning a release,
   judging its deployment risk and rolling it back.
 
-  # Graph mode reason ("needs a person's judgement"); accepting role Proposed.
+  # Graph mode reason ("needs a person's judgement"); accepting role decided by The Board, R-09.
   Scenario: A release and roll-back practice is offered only once the Pipeline tooling engineer has accepted it
     Given a release and roll-back practice has been drafted, with AI help
     And the Pipeline tooling engineer has not accepted it
@@ -35,6 +35,16 @@ Feature: Release and roll-back practice
     When the Pipeline tooling engineer declines it
     Then no Product Team is offered it
     And the practices already offered are unchanged
+
+  # The Board, R-09 (fourth open register, tech4-087): contract precondition 2 and guarantee 1.
+  Scenario: The Reliability practice engineer's judgement is a required input before acceptance
+    Given a release and roll-back practice has been drafted
+    And the Reliability practice engineer has not yet given its deployment-risk judgement and roll-back criteria
+    When the Pipeline tooling engineer is asked to accept the practice
+    Then the practice is not accepted and no Product Team is offered it
+    When the Reliability practice engineer gives its deployment-risk judgement and roll-back criteria
+    Then the Pipeline tooling engineer may accept or decline the practice
+    And the Reliability practice engineer does not itself accept or decline it
 
   # tech:catalog/policy/tools-development-sandboxes-are-non-production, point 1; scope decision "Production operations".
   Scenario: Roll-back tooling is built and tested only in a tools-development sandbox

@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-046 codes 52 and 56)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-020, pt4-024)
 ---
 
 # Feedback loop closure: capability contract
@@ -32,7 +33,7 @@ Promises customers who gave feedback that they are told what became of it, what 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement; Roadmap steward (graph: "source of the roadmap outcome reported back to customers"; `pt:catalog/contract/roadmap-prioritization`, guarantee 1). Open: no context-map row carries it here (open question 2) | no | always |
+| The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement; Roadmap steward (graph: "source of the roadmap outcome reported back to customers"; `pt:catalog/contract/roadmap-prioritization`, guarantee 1), on the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" (open register 3, pt3-046 code 56) | no | always |
 | The feedback and stated needs the round considered | What customers raised, and the needs stated from it | Customer feedback & discovery (Feedback collection and consolidation; Customer need synthesis; same subdomain) | Open: as in those contracts | always |
 | Who gave the feedback | The customers, and their contacts, who raised it | Customer feedback & discovery, from the sources of the body of feedback (Customer support; Customer success & accounts) | yes; customer contacts; held where the feedback was recorded | always |
 | The approval of a reply | Approved or declined | Customer insight steward | no | before a reply is given |
@@ -67,7 +68,7 @@ It promises nothing about a customer who has left (open question 6), or about wh
 
 ## Error behaviour
 
-`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised here: the row is drawn (open register 4, pt4-020). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -77,7 +78,6 @@ It promises nothing about a customer who has left (open question 6), or about wh
 | A reply is to be given and the Customer insight steward has not approved it | `pt.not-ready.feedback-reply-not-approved` | It is not given (guarantee 2) | Has the Customer insight steward approve or decline it |
 | The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
 | A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
-| The roadmap outcome is to be taken from Product roadmap & improvement and no agreed message carries it | `pt.undecided.roadmap-outcome-handover-not-agreed` | Open: nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
 | A reply is for a customer who has left, and no rule says whether or what (narrowed, open register 3, pt3-046 code 52; the other cases are settled by guarantees 8 to 10) | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open question 6) |
 
 ## Rules enforced
@@ -104,12 +104,12 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 - Specification: [`../specifications/feedback-loop-closure.feature`](../specifications/feedback-loop-closure.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
 - Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none. The roadmap outcome would cross from Product roadmap & improvement (Product Evolution) into Customer Experience, and no context-map row carries it; Product roadmap & improvement would own that link.
+- Cross-domain contracts it relies on: none written. The roadmap outcome crosses from Product roadmap & improvement (Product Evolution) into Customer Experience on the row drawn by open register 3 (pt3-046 code 56); Product roadmap & improvement owns that link and no cross-domain contract is written for it yet.
 
 ## Open questions
 
 1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
-2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
+2. Settled: the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" is drawn (open register 3, pt3-046 code 56), so `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised here and is for the steward to retire (open register 4, pt4-020). Still open: no cross-domain contract or event carries the row (`pt-product-evolution` owns it).
 3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
 4. Settled (open register 3, pt3-046 code 52): feedback the round did not consider is acknowledged as received and kept for a later round; no date is promised unless the item is agreed and handed to planning (guarantees 8 and 9). What is said of an item held but not scheduled follows the same two rules.
 5. Whether one reply goes per customer, per item of feedback or per round.

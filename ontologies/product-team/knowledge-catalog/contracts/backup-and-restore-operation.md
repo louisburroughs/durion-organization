@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (P-53; pt4-059)
 ---
 
 # Backup and restore operation: capability contract
@@ -64,8 +65,9 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 5. It sets no backup and recovery requirement, holds no break-glass access and reports nothing to Enterprise risk itself; the report after a non-breach data loss is SRE's (capability entry, Exceptions; no scenario).
 6. Product records held in production are disposed of here, to the schedule and only after a fresh check for legal holds; nothing is disposed of on an assumed period; a closed customer's data is not disposed of here but in Customer environment closure (scenarios "Product records held in production are disposed of here to the schedule after a fresh hold check", "A hold found by the fresh check keeps the records", "Nothing is disposed of on an assumed period", "A closed customer's data is not disposed of here"; open register, bss-039).
 7. Entries in the AI agent's action trail are not disposed of here: they are disposed of in `pt:capability/production-ai-agent-oversight` (SRE) at the end of their retention period; this capability covers trail entries only as part of a backup it disposes of (scenario "Agent-log entries are disposed of in AI agent oversight, not here"; open register 2, pt2-047, Board answer 7).
+8. **P-53's disposal method, stated once for every disposal of product records** (the team's own records past their period, a retired product's, and a closed customer's, which Customer environment closure cites from here). Records are deleted from production. Backups expire on their normal schedule, with key destruction where it is allowed. A vendor holding the records deletes them and confirms in writing. A disposal record with no record content is kept: the class of record, the store, the date, the method, the legal-hold check and the role. The legal-hold check is made against Records management & retention's holds at the time of disposal, and the record names that check. Periods follow the retention schedule; `bss:capability/records-disposal` remains where the rule comes from, not where the deletion is done (scenario "Disposal follows P-53's method and leaves a content-free record"; P-53, draft, needs evidence; fourth open register, pt4-059 option A, with `bss-data-management-security`'s condition).
 
-It promises nothing about what the requirements say, how often backups run, how long they are kept, how fast a restore completes, how deletion of a customer's data reaches backups, or what happens while the provider holding them is unavailable.
+It promises nothing about what the requirements say, how often backups run, how long they are kept or how fast a restore completes, or what happens while the provider holding them is unavailable.
 
 ## Error behaviour
 
@@ -83,7 +85,6 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | Product records held in production are to be disposed of and the published period has not passed (precondition 5) | `pt.not-ready.product-records-retention-period-not-passed` (existing) | The records are kept | Wait |
 | Product records held in production are to be disposed of and a hold found by the fresh check covers them (precondition 5) | `pt.declined.product-records-under-legal-hold` (existing) | The records are kept while the hold applies | Wait for Records management & retention to lift the hold |
 | Product records held in production are to be disposed of and no period is published for their kind | `pt.undecided.product-records-retention-period` (existing) | Nothing is disposed of | Stop and raise the open question with Records management & retention |
-| It must be said how deletion of a departing customer's data reaches backups | `pt.undecided.deletion-from-backups` (existing) | Open | Stop and raise the open question |
 | The cloud or technology provider holding the backups is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No backup or restore is recorded as done | Try again; a failing product is handled as a product incident |
 | It must be said who approves a restore when SRE leads recovery in an incident | `pt.undecided.restore-approver-in-incident` | Open; no restore takes effect without an approval | Stop and raise the open question (open question 4) |
 
@@ -92,6 +93,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 4 and guarantee 4 (the team, as holder, keeps and disposes of its backups to the schedule and suspends disposal under a hold).
 - `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`: guarantee 5 (no break-glass access here).
 - Preconditions 2 and 3 and guarantee 2 rest on the Decisions from review row on meeting the approved requirements and on the candidate mode in the graph.
+- Guarantee 8 states P-53 (Product Team `decisions-steward-survey.md`, P-53, draft policy, needs evidence), placed here by pt4-059 option A (fourth open register, 11 December 2026). No catalog policy entry holds P-53 yet.
 
 ## Related capabilities
 
@@ -115,9 +117,9 @@ Edges within `pt:journey/production-environment-establishment` only. The edge to
 Question 1 is for the steward; the rest are parked.
 
 1. **The approved backup and recovery requirements are not written**, and whether a product may go live before they are approved is not recorded. Would change the outcome of stage 4 and precondition 2.
-2. **Deletion from backups** when a customer's data is to be deleted.
+2. **Deletion from backups** when a customer's data is to be deleted. Settled (fourth open register, pt4-059 option A): P-53's method is stated once here (guarantee 8); backups expire on their schedule. `pt.undecided.deletion-from-backups` is no longer cited. Not stated by any source: whether a restore from a backup taken before a disposal may bring disposed records back while the backup has not yet expired.
 3. **No retention period for backups.**
 4. **Who approves a restore** when SRE leads recovery in an incident or a customer data loss.
 5. **No context-map rows** to DevOps for the requirements and the retention schedule.
 6. **Guarantee 5 has no scenario.**
-7. **Disposal of other product records** (open register, bss-039): evidence of disposal to Records management & retention, the approved disposal method and how the schedule and hold notices reach DevOps are not recorded; outside law on deleting customer data (US federal and the states involved; Canada) is not in the RAG.
+7. **Disposal of other product records** (open register, bss-039): the disposal method is now P-53's (guarantee 8); whether the disposal record goes to Records management & retention as evidence, and how the schedule and hold notices reach DevOps, are not recorded; outside law on deleting customer data (US federal and the states involved; Canada) is not in the RAG.

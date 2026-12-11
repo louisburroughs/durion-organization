@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-30, P-35)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-043, pt4-048; README W row mgmt4-004)
 ---
 
 # Billing service configuration: capability contract
@@ -76,7 +77,7 @@ The data in the billing service (customers' identities and payment records) is n
 8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
 10. The cap on an unattended first fee is held in this configuration: it is the highest first-period price in the approved offering, with no fixed dollar figure, and a person decides any first fee above it; it is an exception threshold, not a second pricing limit (point 3; The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft, replacing the optional cap).
-11. When a product is wound down, customers are given notice 60 days before billing ends ("Customers are given 60 days' notice before billing ends at a wind-down"; The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); no operation sends it yet.
+11. When a product is wound down, customers are given notice 60 days before billing ends ("Customers are given 60 days' notice before billing ends at a wind-down"; The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); `issue-wind-down-notice` in the tool design sends it (fourth open register, mgmt4-004). The 60 days are a minimum: a customer contract or a law that asks for more wins (K-19). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C).
 
 ## Error behaviour
 
@@ -96,6 +97,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The billing provider has not confirmed that an approved change is in effect | `mgmt.provider-unavailable.billing-service-change-not-confirmed` (*new*) | The change is not treated as in effect | Asks the provider again; Open |
 | A change in effect is found to be wrong, or existing subscribers would be charged differently by it | `mgmt.undecided.billing-change-effect-on-existing-subscribers` (*new*) | Nothing is corrected or migrated by assumption | Stops and raises the open question (entry, open question 5; journey gap, stage 7) |
 | It is asked what looking after the billing data requires (correction, retention, disposal) | `mgmt.undecided.billing-data-care-not-defined` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
+| Billing for a wound-down product would end fewer than 60 days after its customers were given notice | `mgmt.not-permitted.billing-end-before-wind-down-notice-period` (*new*, proposed in the fourth open register apply notes) | Billing does not end before 60 days after the notice (guarantee 11) | Product portfolio management is told; the end of billing waits until 60 days after the notice |
 
 ## Rules enforced
 

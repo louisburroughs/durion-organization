@@ -10,9 +10,10 @@
 #          pt:catalog/contract/support-request-handling
 # rules: pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
-# Not covered, because undecided: which measures and rules; how satisfaction is gathered and whether a
-# response may name a person; support data to and analysis
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5);
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-39)
+# Not covered, because undecided: the exact rule for each measure; the channel the satisfaction question
+# is asked through; support data to and analysis
 # from Business analytics; measurement against promised service levels; how long results are kept.
 # See Open questions in capabilities/support-performance-measurement.md.
 Feature: Support performance measurement
@@ -48,3 +49,18 @@ Feature: Support performance measurement
     Then complaints are reported apart from ordinary support requests
     And each complaint's report includes the remedy chosen or the dispute referral
     And the complaints are available to Customer feedback & discovery to be turned into needs
+
+  # Open register 4, P-39 (The Board, 11 December 2026; draft): the measures.
+  Scenario: Support is measured monthly by five handling measures and one satisfaction measure
+    Given customer support requests and their recorded resolutions for a month are held in Customer support
+    And the team has not changed P-39's list of measures by consensus
+    When support performance is measured for the month
+    Then time to first response, time to resolution, the share resolved without escalation and the share reopened within 30 days are computed
+    And the number of complaints is computed and reported apart
+    And the share of customers satisfied is computed from the answers to the one optional question asked after resolution
+
+  Scenario: Results are totals and name no customer contact
+    Given support performance has been measured for a month
+    When the results are recorded or passed to Customer feedback & discovery
+    Then each result is a total for the period
+    And no result names a customer contact or ties a satisfaction answer to a person

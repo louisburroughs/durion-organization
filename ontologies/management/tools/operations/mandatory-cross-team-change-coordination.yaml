@@ -90,6 +90,10 @@ operations:
       - fact: "The start of the Technical Team's method"
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
+      - fact: "The declared mandatory change and its fixed date"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        note: "The declared change that starts the tooling, on the tooling row widened to two-way (fourth open register, tech4-060 part 2): the declared change out, the tooling for it back."
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 7, 11]
     errors:
@@ -201,7 +205,7 @@ operations:
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
         required: conditional
-        note: "When the tooling cannot be ready (tech-078)."
+        note: "When the tooling cannot be ready (tech-078): what tooling is late, for which declared change, by how much, as an output fact of tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice (fourth open register, tech4-059; no event ids)."
     outputs:
       - fact: "The Technical Team cannot be ready in time"
         to: "mgmt:role/shared-services-agreement-owner"
@@ -219,7 +223,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-16, 10 December 2026); draft name. No cross-domain contract realizes the Technical Team's row, so the notice is an input fact and no event is consumed."
+    open_note: "Added by the second confirmation cycle (The Board, C-16, 10 December 2026); draft name. For tooling, the late notice is realized by the Technical Team's cross-domain contract tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice (fourth open register, tech4-059), which carries facts and no event ids, so no event is consumed. For a late method no contract realizes the row yet."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-what-gives-way"
     purpose: "Record what the Management Team decided gives way when the Technical Team cannot be ready: a moved fixed date, a narrowed scope, or teams proceeding with their own method or proof."
@@ -255,7 +259,7 @@ operations:
       - fact: "What gives way"
         to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
-        note: "When the notice was about the tooling, on the two-way late-notice row, which brings what gives way back (third open register, mgmt3-040 B)."
+        note: "When the notice was about the tooling, on the two-way late-notice row, which brings what gives way back (third open register, mgmt3-040 B); an input fact of the late-notice contract (tech4-059), no event."
     preconditions: [4, 5]
     guarantees: [2, 3, 4, 10, 12]
     errors:

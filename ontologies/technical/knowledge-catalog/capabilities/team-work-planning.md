@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-031)
 ---
 
 # Team work planning
@@ -74,7 +76,7 @@ Settled by the Technical decisions from the steward survey (7 December 2026):
 - **The cycle's plan needs the whole team's consensus**; priorities the affected members agreed in a clash feed the plan directly (Team Management 1).
 - **Replanning requires reallocation** after a member leaves or responsibilities change (Team Management 6).
 - **Unmatched work** returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning (Team Management 5).
-- **Something the plan counts on cannot be met in time.** The team replans; a remaining gap is reported to Team risk reporting. For the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way (Team Management 14).
+- **Something the plan counts on cannot be met in time.** The team replans; a remaining gap is reported to Team risk reporting. For the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way (Team Management 14); the notice is sent by CI/CD practices & pipeline tooling for tooling, or Technology portability & migration methods for a method, which planning tells at once (open register 3, mgmt3-040 option B; open register 4, tech4-031).
 - **Scouted work and the research agenda.** The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; if consensus on a new agenda fails, the previous agenda stands while the matter goes to Business Support's consensus facilitation, then to the Management Team, whose decision binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Experimentation & Innovation 12, as changed by The Board's escalation answers E-0 and E-2, 10 December 2026). The size of the share is policy content, not recorded.
 
 Settled by the open register (confirmed 9 December 2026):
@@ -115,7 +117,7 @@ The work plan may name which member carries which planned work, and the notice t
 
 1. **How does a plan become the team's plan?** `tech:journey/team-work-planning-cycle` has a stage "Team agreement of the plan" (Consensus facilitator) and an outcome "An agreed team work plan"; the graph's mode reason calls choosing and ordering "the team's judgement". `tech:journey/membership-adjustment-after-transfer` replans at stage 5 with no agreement stage. *Closed (Team Management 1; open register tech-065):* the cycle's plan needs the team's consensus; a replanning within the cycle needs the agreement of the members whose commitments change, not whole-team consensus; a dispute over a replanning goes to whole-team consensus.
 2. **What a planning period is**, and how often the plan is made, is not recorded.
-3. *Closed (Team Management 14):* Shared services management is told at once and decides what gives way; a remaining gap in other work goes to Team risk reporting.
+3. *Closed (Team Management 14):* Shared services management is told at once and decides what gives way; a remaining gap in other work goes to Team risk reporting. The sender is CI/CD practices & pipeline tooling or Technology portability & migration methods (tech4-031).
 4. **Where mentor capacity is replanned.** Decided (Team Management 6): stage 5 of the membership-adjustment journey adds Mentor capacity monitoring; the graph change is for pass 2.
 5. **No context-map row** carries the technical priorities, the declaration of a mandatory change and its date, or the method and tooling work into Project management. The Management Team's row "technical priorities" arrives in Technology research & experiments; the Product Team's context map has a row for mandatory changes into its Project management, the Technical Team's has none.
 6. **What the plan holds about members.** Whether the plan names members, and what an AI agent may read to draft it, are not recorded.

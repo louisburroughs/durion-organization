@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Backup and recovery requirements approval: capability contract
@@ -39,7 +40,7 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted assessment | AI's assessment of the proposal for completeness and cost, with the check against security policies and obligations and the Product Teams' comments the proposal records | Technical standards approval (`mgmt:capability/technical-standards-approval`, same subdomain), for the Management Team's decision (Shared Operations 1) | no |
-| The approved requirements, for a check | The approved requirements that apply, for checking the corporate continuity plan or a product's backups against them | Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`); Product Teams. Open: no row to Enterprise risk, and the Product Team rows end in Product engineering (entry, open questions 6 and 7) | no |
+| The approved requirements, for a check | The approved requirements that apply, for checking the corporate continuity plan or a product's backups against them | Enterprise risk (`mgmt:capability/corporate-continuity-planning`; Continuity and emergency coordinator, `mgmt:role/continuity-and-emergency-coordinator`), on a new row Standards to Enterprise risk, "Approved backup and recovery requirements, for the corporate continuity plan" (fourth open register, mgmt4-056, row 1, option A); Product Teams. Open: the Product Team rows end in Product engineering (entry, open question 6) | no |
 
 ## Preconditions
 
@@ -71,7 +72,6 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | Standards is asked to run, restore or rehearse a product's backups | `mgmt.not-permitted.product-backup-run-outside-the-team` (new) | Nothing is done to the product (guarantee 5) | Take it to the Product Team that owns the product |
 | A revision names requirements that are not approved and published | `mgmt.not-found.standard-not-published` (existing) | Nothing is decided | Check which requirements are meant |
 | A check is asked against approved backup and recovery requirements and none is approved | `mgmt.not-found.no-approved-backup-recovery-requirements` (new) | Nothing is reported as met or not met | Raise the gap; none is approved yet |
-| Approved requirements are to reach Enterprise risk for the continuity plan, and no context-map row carries them | `mgmt.undecided.continuity-input-link-not-agreed` (existing) | They are not passed on an assumed link | Stop and raise the open question (entry, open question 7) |
 | Approved requirements are to reach a Product Team's SRE or DevOps, and the rows end in Product engineering | `mgmt.undecided.requirements-route-to-product-reliability` (new) | They are not passed on an assumed link | Stop and raise the open question (entry, open question 6) |
 | The decision is to go back to the Technical Team and no context-map row carries it | `mgmt.undecided.requirements-decision-route-to-technical-team` (new) | Open | Stop and raise the open question (entry, open question 5) |
 | It is needed whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (existing) | Nothing is decided on an assumed rule | Stop and raise the open question |
@@ -107,5 +107,5 @@ Promises the Technical Team, Technical standards approval and every Product Team
 4. Decided (Shared Operations 1): Management Team consensus with the CTO's agreement.
 5. No context-map row carries the decision back to the Technical Team (entry, open question 5).
 6. Where approved requirements land in a Product Team (entry, open question 6).
-7. No context-map row from Standards to Enterprise risk (entry, open question 7).
+7. Decided (fourth open register, mgmt4-056, row 1, option A): a separate row Standards to Enterprise risk carries the approved backup and recovery requirements for the corporate continuity plan, from this capability to `mgmt:capability/corporate-continuity-planning`; the existing row for the risk of an accepted exception or an open shortfall is not widened. `mgmt.undecided.continuity-input-link-not-agreed` is no longer raised here. No cross-domain contract is written for the new row yet.
 8. Decided (third open register, tech3-046, 10 December 2026): a returned proposal may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions.

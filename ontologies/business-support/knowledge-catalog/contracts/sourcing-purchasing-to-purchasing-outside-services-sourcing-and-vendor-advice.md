@@ -25,6 +25,9 @@ sources:
   - bss:catalog/contract/budget-and-limit-guidance
   - bss:catalog/policy/procurement-advice-is-advisory
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-052)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-020)
+  - ontologies/management/domain-models/decisions-steward-survey.md (D-07, R-31)
 ---
 
 # Sourcing & purchasing advice to Purchasing & outside services, sourcing and vendor advice: cross-domain contract
@@ -36,7 +39,7 @@ Promises a Product Team that asks for it advice on what to buy and how, handed o
 - Business Support context map, section 4, Product Teams: "Sourcing & purchasing advice | sourcing and vendor advice | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
 - Product Team context map, Business Support Team: "Purchasing & outside services | sourcing and vendor advice | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps agree. Both show one direction, out to the team; neither shows the team's request or what it hands over to get the advice (Open question 1).
+The two maps agree. Both show one direction, out to the team. The team's request now travels the other way, so the row becomes two-way (fourth open register pt4-052; the cartographer redraws it in both maps; Open question 1).
 
 ## Owner
 
@@ -46,7 +49,7 @@ Sourcing & purchasing advice (Business Support Team, Procurement Advisory) owns 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Budget and limit guidance | How the team's planned buying fits within its budget and within the published outside-buying limits; when it does not fit the budget, a pointer to Financial Advisory's alternatives | no | When the team has asked and stated its planned buying (capability contract, preconditions 1 and 2) |
+| Budget and limit guidance | How the team's planned buying fits within its budget and within the published outside-buying limits; when it does not fit the budget, a pointer to Financial Advisory's alternatives; when it is above a limit, a pointer to the Management Team's Above-limit purchase decision (D-07, R-31) | no | When the team has asked and stated its planned buying (capability contract, preconditions 1 and 2) |
 | Sourcing options, quote comparison and other sourcing advice | Open: their capabilities have no catalog entry yet | Open | Open |
 | Vendor advice | Open: the row names it, and it sits in Vendor management advice, a different subdomain from the one on this row; supplier-risk guidance and the checklist cross on the row "Vendor management advice" instead (Open question 2) | Open | Open |
 
@@ -54,9 +57,9 @@ Sourcing & purchasing advice (Business Support Team, Procurement Advisory) owns 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| A request for the advice | That the team wants it | no | Only when the team wants the advice; nothing requires a team to ask |
+| A request for the advice | That the team wants it. For budget and limit guidance it is sent by `pt:operation/product-purchasing/request-budget-and-limit-guidance` as `pt:event/product-purchasing/budget-and-limit-guidance-request`, consumed on `bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits` (pt4-052) | no | Only when the team wants the advice; nothing requires a team to ask, and the request is never a precondition of the team's own purchase-fit check |
 | The team's planned buying | What the team plans to buy from outside and what it expects it to cost | no. Whether a planned purchase can name an outside provider who is one person is not recorded (Open question 4) | For budget and limit guidance |
-| The team's budget | Open: it is recorded as arriving from Pricing, budgeting & expense advisory over the row "team budgets"; meanwhile the team states it itself | no (subject to that contract's open question 4) | Open |
+| The team's budget | Only the budget line and amount the team chooses to share with its request; nothing of it passes automatically from Pricing, budgeting & expense advisory (third open register bss3-034) | no (subject to that contract's open question 4) | When the team shares it; otherwise the budget part is "not given, values missing" |
 
 ## Permitted interactions
 
@@ -85,7 +88,6 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 | --- | --- | --- |
 | The team asks without stating what it plans to buy | `bss.not-ready.planned-buying-not-stated` | States the planned buying, then asks again |
 | The guidance depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` | Raises the open question |
-| The planned buying is above a published outside-buying limit | `bss.undecided.purchase-above-outside-buying-limit` | Raises the open question; no route is recorded |
 
 ## Links
 
@@ -96,7 +98,7 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 
 ## Open questions
 
-1. Both maps show the link as one-way, out to the team. The team's request and its planned buying travel the other way; whether the row should be two-way, as the financial advice row is, is not recorded.
+1. Settled (fourth open register pt4-052, by consent): the team's request and its planned buying travel the other way on `pt:operation/product-purchasing/request-budget-and-limit-guidance`, optional and never a precondition of `check-purchase-fit`; the row becomes two-way in both maps (cartographer). Planned buying above a limit is no longer an error here: the guidance points to the route (D-07, R-31; bss4-020).
 2. The row carries "vendor advice" but names only Sourcing & purchasing advice on the Business Support side. Vendor management advice has one row of its own to a Product Team, "Vendor management advice", for supplier-risk guidance and the checklist only (open register bss-022), realized by [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051); this row is left as it is. Which subdomain owns the rest of the "vendor advice" part of this contract is not recorded.
 3. In *Setting the team's operating budget* the guidance serves the budget, which is drafted in Team budget & P&L; this row lands in Purchasing & outside services. Whether the guidance reaches the budget only through the team's own link "spend within budget", or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
 4. Whether a planned purchase can name an individual; if so, what is required is personal data.

@@ -14,8 +14,7 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2 and 14);
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-062, pt-075, pt-076, tech-079);
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044, pt2-054, pt2-055)
-# Not specified because undecided: whether the recording of intellectual property must come
-#          first; what a write-up must contain and whether it may hold customer information or name a person;
+# Not specified because undecided: what a write-up must contain and whether it may hold customer information or name a person;
 #          whether the Technical Team may decline an innovation at intake. See Open questions in
 #          capabilities/innovation-sharing.md.
 Feature: Innovation sharing
@@ -103,3 +102,12 @@ Feature: Innovation sharing
     When the innovation is handed to the Technical Team
     Then no intellectual property has been assigned by the sharing
     And assigning intellectual property remains reserved to the Management Team
+
+  # Third open register P-65 (pt3-069). Added by the fourth open register (pt4-032). The law behind it is not in the RAG (pt4-096).
+  Scenario: Sharing inside Durion does not wait for the IP to be recorded, and nothing leaves Durion first
+    Given the Innovation liaison has approved the write-up of an innovation
+    And the innovation has not yet been recorded as Durion intellectual property
+    When the innovation is handed to the Technical Team
+    Then the hand-over goes ahead while the recording runs alongside it
+    And Innovation sharing discloses nothing outside Durion
+    And any disclosure outside Durion waits until the recording is done

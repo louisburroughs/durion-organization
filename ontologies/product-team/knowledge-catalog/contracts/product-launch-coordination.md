@@ -11,6 +11,7 @@ sources:
   - pt:catalog/capability/product-launch-coordination
   - pt:catalog/specification/product-launch-coordination
   - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/policy/launch-ready-means-minimum-lists-met
   - pt:catalog/contract/roadmap-item-handoff
   - pt:catalog/contract/product-positioning
   - pt:catalog/contract/marketing-materials-production
@@ -37,7 +38,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| What is released and when | A confirmed roadmap item scheduling a new product or major release for customers | Product roadmap & improvement; Roadmap steward (`pt:capability/roadmap-item-handoff`). Open: no context-map row to Marketing (open question 4) | no | always |
+| What is released and when | A confirmed roadmap item scheduling a new product or major release for customers | Product roadmap & improvement; Roadmap steward (`pt:capability/roadmap-item-handoff`), on the two-way row "Product roadmap & improvement / Marketing: what is released and when; the launch review back" (third open register pt3-048; fourth open register pt4-020) | no | always |
 | The team's positioning | The positioning the team agreed | Marketing (`pt:capability/product-positioning`, same subdomain) | no | before readiness is confirmed |
 | Approved marketing material for the release | Material the Product marketer approved | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | before readiness is confirmed |
 | The plans and prices for the release | Plans and prices the team agreed, and their setup in billing | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/billing-service-configuration`; same domain, shared kernel) | no | before readiness is confirmed; the billing setup is a condition of sales readiness for a launch that sells, not of the launch itself (open register pt-109) |
@@ -55,7 +56,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 | The request to prepare for the launch | What the release is and when, for support and education to prepare | Customer support; Customer onboarding & education, on the rows "Launch readiness request; the area's explicit confirmation back" (Go-to-Market 10); Sales & customer contracts (same domain) | no |
 | The launch readiness | Each area's confirmation, and whether every area has confirmed | Marketing; the team | no |
 | The launch decision, recorded | That the team decided by consensus to go, to wait, or to go without an area that was not ready | Marketing (`pt:capability/campaign-management`, `pt:capability/lead-generation`, stage 5) | no |
-| The launch review | What the launch did, recorded afterwards (stage 6) | Marketing. Open: whether and how it reaches Product roadmap & improvement (open question 4) | no |
+| The launch review | What the launch did, recorded afterwards (stage 6) | Marketing; Product roadmap & improvement, on the same two-way row ("the launch review back"; pt3-048, pt4-020). No cross-domain contract or event is written yet (open question 4) | no |
 
 ## Preconditions
 
@@ -77,7 +78,7 @@ Promises the team, and those who sell, support and educate customers on a releas
 
 8. For a launch that sells, readiness is not recorded as confirmed until sales readiness has been confirmed, and sales readiness is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans ("Sales readiness is not confirmed before the billing hand-over is accepted", `pt:catalog/specification/sales-readiness-confirmation`; open register pt-109). Support readiness is confirmed in Customer Experience, through `pt:journey/release-education-readiness`.
 
-9. Each area's confirmation means its minimum list is met (sales: billing hand-over accepted, standard terms available, sales roles briefed, trade-screening route in place for new markets abroad; support: help content published, support briefed, known issues listed, escalation route named); the team may add items for a launch. Launch coordination tracks the lists and confirms no item for another area (third open register P-51, pt3-056; policy content set by The Board, 10 December 2026, draft). No scenario yet.
+9. Each area's confirmation means its minimum list is met, as the policy [`launch-ready-means-minimum-lists-met`](../policies/launch-ready-means-minimum-lists-met.md) sets the lists (P-51); the team may add items for a launch. Launch coordination tracks the lists and confirms no item for another area (third open register P-51, pt3-056; fourth open register pt4-047). No scenario yet.
 
 It promises nothing about the order of market launch and deployment (open question 5).
 
@@ -99,7 +100,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A launch is looked for and none is recorded | `pt.not-found.launch-not-found` (*new*) | Nothing is returned | Check which release is meant |
 | Launch coordination is asked to deploy or roll back the release | `pt.not-permitted.deployment-sits-in-devops` | Nothing is deployed or rolled back (guarantee 5) | Pass it to Release deployment or Release planning and rollback |
 | The market launch is to go ahead, or to go without an area that is not ready, and the team's consensus is not recorded | `pt.not-ready.launch-decision-not-agreed` | No launch goes ahead; the launch waits (guarantee 6) | Take the launch to the team's consensus (Consensus decision-making) |
-| What is released and when, or the launch review, is to cross between Marketing and Product roadmap & improvement, and no context-map row carries it (the readiness request and confirmation have their rows) | `pt.undecided.launch-handover-not-agreed` (*new*) | Nothing passes on an unrecorded link | Stop and raise the open question (open question 4) |
 | It must be said whether the market launch may come before the release is deployed | `pt.undecided.launch-before-deployment` (*new*) | No market launch is decided on an assumed order | Stop and raise the open question (open question 5) |
 | Launch messages are to leave the company and it is not known whether they pass the disclosure gate | `pt.undecided.product-marketing-disclosure-gate` | Nothing is released as having passed the gate | Stop and raise the open question (open question 6) |
 
@@ -109,6 +109,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 - Guarantee 3 rests on the graph's mode and mode reason (candidate), not on a catalog rule.
 - Guarantee 5 rests on `pt:catalog/contract/release-deployment` and `pt:catalog/contract/release-planning-and-rollback`.
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: only the undecided row; whether it covers launch messages is open.
+- `pt:catalog/policy/launch-ready-means-minimum-lists-met`: guarantee 9 (P-51's two minimum lists; fourth open register pt4-047).
 
 ## Related capabilities
 
@@ -132,16 +133,16 @@ Edges within `pt:journey/product-launch` only.
 
 - Capability entry: [`../capabilities/product-launch-coordination.md`](../capabilities/product-launch-coordination.md)
 - Specification: [`../specifications/product-launch-coordination.feature`](../specifications/product-launch-coordination.feature)
-- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`disclosure-gate-for-what-leaves-the-company`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`../policies/launch-ready-means-minimum-lists-met.md`](../policies/launch-ready-means-minimum-lists-met.md); [`disclosure-gate-for-what-leaves-the-company`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md)
 - Decisions: none recorded for this capability. Product Team domain map, authority table ("the marketing approach and product pricing within limits").
-- Cross-domain contracts it relies on: none written. The rows "Marketing / Customer support" and "Marketing / Customer onboarding & education" (launch readiness request and confirmation back, Go-to-Market 10) and "Consensus decisions & escalation / Marketing" (the team's recorded consensus on a launch) exist in the context map; no row carries a hand-over between Marketing and Product roadmap & improvement. The row "Business analytics / Marketing / insights" is inside Go-to-Market.
+- Cross-domain contracts it relies on: none written. The rows "Marketing / Customer support" and "Marketing / Customer onboarding & education" (launch readiness request and confirmation back, Go-to-Market 10) and "Consensus decisions & escalation / Marketing" (the team's recorded consensus on a launch) exist in the context map, and so does the two-way row "Product roadmap & improvement / Marketing" (what is released and when; the launch review back; pt3-048), which has no cross-domain contract yet. The row "Business analytics / Marketing / insights" is inside Go-to-Market.
 
 ## Open questions
 
 1. Settled (Go-to-Market 10): the team decides go or no-go by consensus.
 2. Settled (Go-to-Market 10; open register pt-109): each area confirms its own readiness explicitly, and the team decides to wait or go without an area that is not ready. The billing setup is a condition of sales readiness for a launch that sells (the hand-over of agreed prices and plans must be accepted by Revenue collection & billing operations); sales readiness is confirmed by `pt:capability/sales-readiness-confirmation` and support readiness by `pt:capability/support-launch-readiness-confirmation` (Customer Experience, through `pt:journey/release-education-readiness`).
 3. Settled (Go-to-Market 10): this capability runs the launch review on stage 6; the journey's stage 6 is to use it (graph change).
-4. Settled in part: the readiness request and confirmation have their rows (Marketing and Customer support, Marketing and Customer onboarding & education; Go-to-Market 10). Still no context-map rows for what is released and when (Product roadmap & improvement to Marketing) or the launch review (Marketing to Product roadmap & improvement); `pt.undecided.launch-handover-not-agreed` stays for these two (open register 2, confirmation 16: kept as doubtful). Needs agreement from `pt-product-evolution`.
+4. Settled (third open register pt3-048; fourth open register pt4-020, 11 December 2026): the readiness request and confirmation have their rows (Go-to-Market 10), and what is released and when, with the launch review back, travels on the two-way row "Product roadmap & improvement / Marketing". `pt.undecided.launch-handover-not-agreed` is no longer cited here. Still open: no cross-domain contract or event for that row (both ends are in the Product Team, in two domains). Needs agreement from `pt-product-evolution`.
 5. Whether the market launch may come before the release is deployed. Needs agreement from `pt-product-development`.
 6. Whether launch messages that leave the company pass Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 7. Which advertising rules govern claims made at a launch (US federal, then the states involved, then Canada); the RAG holds no source.

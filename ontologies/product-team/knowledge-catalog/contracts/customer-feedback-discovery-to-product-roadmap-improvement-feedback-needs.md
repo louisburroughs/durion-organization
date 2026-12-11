@@ -21,6 +21,8 @@ sources:
   - pt:catalog/contract/customer-discovery-research
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-024)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
 ---
 
 # Customer feedback & discovery to Product roadmap & improvement, feedback and needs: cross-domain contract
@@ -44,7 +46,9 @@ Customer feedback & discovery (Product Team, Customer Experience) owns the meani
 | --- | --- | --- | --- |
 | Stated needs | Customer needs stated from the feedback, for the roadmap to act on | Open: whether a stated need can identify a customer or a person is not recorded (glossary, *Stated need*) | Open: once stated in Customer need synthesis (`pt:capability/customer-need-synthesis`); whether a person confirms each first rests on the candidate mode (its contract) |
 
-Not exposed: the body of feedback. Consolidated feedback crosses only through stated needs; it stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026).
+| Feedback evidence on a delivered improvement | What the body of feedback holds about one improvement under review, aggregated and anonymised; the Q-140 fallback (open register 3, pt3-024). Sent by `pt:operation/feedback-collection-and-consolidation/issue-improvement-feedback-evidence` as the event `pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued` (*Proposed* id and operation; open register 4, pt4-024), for Improvement outcome review only | no: it names no person unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use | When an improvement is under review and the Customer insight steward issues it |
+
+Not exposed: the body of feedback itself. Consolidated feedback crosses only through stated needs, and through the fallback above for one improvement under review; it stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026; open register 3, pt3-024).
 
 ## Required
 
@@ -58,8 +62,8 @@ An **agreed message** between two domains of one team (Customer–supplier).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Customer feedback & discovery (Customer insight steward) | Make the stated needs available for the roadmap, and carry them to the team's roadmap discussions (role description) | Pass the body of feedback across on its own (Q-140); present feedback or a need as a roadmap decision; order the roadmap (the role has no authority over roadmap decisions) |
-| Product roadmap & improvement (Roadmap steward) | Use the stated needs as evidence when the roadmap is prioritized | Treat a need as the team's decision; the roadmap is decided by the team's consensus (`pt:catalog/invariant/consensus-not-voting`) |
+| Customer feedback & discovery (Customer insight steward) | Make the stated needs available for the roadmap, and carry them to the team's roadmap discussions (role description); issue aggregated, anonymised feedback evidence on one improvement under review (pt3-024) | Pass the body of feedback across on its own (Q-140); name a person in the feedback evidence without the privacy check; present feedback or a need as a roadmap decision; order the roadmap (the role has no authority over roadmap decisions) |
+| Product roadmap & improvement (Roadmap steward) | Use the stated needs as evidence when the roadmap is prioritized; use the feedback evidence in Improvement outcome review | Treat a need or the feedback evidence as the team's decision; the roadmap is decided by the team's consensus (`pt:catalog/invariant/consensus-not-voting`) |
 
 ## Shared meaning
 
@@ -85,7 +89,7 @@ An **agreed message** between two domains of one team (Customer–supplier).
 
 ## Open questions
 
-1. Whether anything flows back: the roadmap outcome that Feedback loop closure reports to customers has no row from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
+1. What flows back: the roadmap outcome that Feedback loop closure reports to customers travels on its own row, "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome" (open register 3, pt3-046 code 56), not on this one. No cross-domain contract is written for that row (`pt-product-evolution` owns it).
 2. Whether stated needs may name a customer or a person; no privacy requirement is published to either subdomain.
 3. Whether needs are pushed as they are stated or read when the roadmap is prioritized.
-4. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses only through stated needs; Product roadmap & improvement adds no consumer for the body of feedback, and the event `pt:event/feedback-collection-and-consolidation/feedback-consolidated` is dropped. Fallback both sides can live with, not applied: a `consumes` on Improvement outcome review only (evidence on a delivered improvement), naming no person unless a privacy check has been done (condition of `bss-data-management-security`). The journeys that put the Roadmap steward beside the gathering of feedback (*Agreeing the product roadmap*, stage 2; *Reviewing whether an improvement achieved its aim*, stage 3) are listed for the Product Team steward.
+4. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses only through stated needs; Product roadmap & improvement adds no consumer for the body of feedback, and the event `pt:event/feedback-collection-and-consolidation/feedback-consolidated` is dropped. Fallback both sides can live with, accepted as an optional addition (open register 3, pt3-024) and now written on this side (open register 4, pt4-024): the feedback evidence row in Exposed, consumed by Improvement outcome review only, naming no person unless a privacy check has been done (condition of `bss-data-management-security`). `pt-product-evolution` still has to add the `consumes` entry in `improvement-outcome-review.yaml`. The journeys that put the Roadmap steward beside the gathering of feedback (*Agreeing the product roadmap*, stage 2; *Reviewing whether an improvement achieved its aim*, stage 3) are listed for the Product Team steward.

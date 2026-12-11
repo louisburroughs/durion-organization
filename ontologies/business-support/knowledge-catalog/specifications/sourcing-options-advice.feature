@@ -9,11 +9,12 @@
 #          "team budgets" and "sourcing and vendor advice"),
 #          bss:catalog/contract/recruiting-partner-search (guarantee 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-07: no separate limit for a model provider account)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-07: no separate limit for a model provider account),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-16: "used across teams" is Procurement's list of shared vendors)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement become
-# known, what counts as "used across teams", a team that is not a Product Team, a route that depends on an
+# No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement and
+# its list of shared vendors become known, a team that is not a Product Team, a route that depends on an
 # outside-buying limit (no limit has a value), when a person joins for an unusual or large purchase, or the review
 # after the advice is handed over: each is an open question in the capability entry.
 Feature: Sourcing options advice
@@ -58,6 +59,19 @@ Feature: Sourcing options advice
     When sourcing options are set out for the team
     Then the options state that the team buys the account and holds it within its limits
     And the limit stated is the team's outside-buying limit, with no separate limit for model provider accounts
+
+  Scenario: A provider on Procurement's list of shared vendors is pointed to Procurement
+    Given the need is an AI model provider account
+    And the provider is on the Management Team Procurement's published list of shared vendors
+    When sourcing options are set out for the team
+    Then the options state that the provider is used across teams and that Procurement buys it and holds the contract
+    And the advice decides nothing and adds no provider to the list
+
+  Scenario: A provider not on the list stays the team's own account
+    Given the need is an AI model provider account
+    And the provider is not on the Management Team Procurement's published list of shared vendors
+    When sourcing options are set out for the team
+    Then the options state that the team buys the account and holds it within its outside-buying limit
 
   Scenario: Advice after a vendor incident draws on a summary, not the incident record
     Given the team's vendor has had a security or data incident

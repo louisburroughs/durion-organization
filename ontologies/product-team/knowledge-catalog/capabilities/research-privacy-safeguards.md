@@ -78,7 +78,8 @@ Not settled (open questions):
 
 - In what form a practitioner's consent is obtained, and under which law (gap in `pt:journey/practitioner-research-round`, stage 3). *Decided* 10 December 2026 for the form (third open register, P-60, draft, needs evidence): written or electronic, with a separate yes for recording and for an AI agent taking part. Under which law stays open.
 - Which US state privacy law applies, which depends on where practitioners are (same gap); whether Canadian law applies.
-- How long research records are kept: no retention period is written anywhere in the repository.
+- How long research records are kept: *decided as draft* (third open register, P-12, P-52, K-20; fourth open register, pt4-065 and The Board's C-03, 11 December 2026; needs evidence): session recordings and masked notes follow P-52, other raw material P-12, and a consent record is kept as long as the material plus 12 months (contract guarantee 4). A record kind neither covers stays open.
+- Use of research material beyond the safeguards: *decided as draft* (fourth open register, P-42, 11 December 2026): only with the participant's fresh, separate consent and the team's consensus, recorded by the Consensus facilitator (contract guarantee 15).
 - What happens to records already made when a practitioner withdraws (Business Support's privacy policy; policy content), and a practitioner who asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).
 
 ## Rules it depends on
@@ -102,9 +103,9 @@ Not settled (open questions):
 
 ## Open questions
 
-1. *Where* consent is recorded is decided (here, before the method choice; Product Ontology 5). *In what form* it is obtained is still open: guide 4 proposes informed consent; it is not ratified, and no law on it is in the RAG.
+1. *Where* consent is recorded is decided (here, before the method choice; Product Ontology 5). *In what form* it is obtained was decided as draft by P-60 (third open register, 10 December 2026; contract guarantee 14). Still open: the law behind it; guide 4 is not ratified, and no law on it is in the RAG.
 2. Which jurisdictions' privacy law applies to practitioner research: the US states where practitioners are, and whether Canada applies, are not recorded. No source on US federal or state, or Canadian, law for research interviews or recordings is in the RAG.
-3. No retention period is set for research records (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1), so no disposal can be carried out on a period.
+3. *Decided as draft (fourth open register, pt4-065; The Board, C-03, 11 December 2026):* the restricted research store applies P-52 to session recordings and masked notes, P-12 to other raw material, and keeps a consent record as long as the material plus 12 months (P-52 follows P-12); cited, not set here (contract guarantee 4). Still open: a record kind neither covers (`pt.undecided.research-records-retention-period`, narrowed), and the evidence behind the periods.
 4. Settled (Knowledge Engineering 1): the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy. Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold from Records management & retention to Knowledge acquisition & practitioner research; the graph has the relation ("the retention and legal-hold rules the team carries out for the research records it holds").
 6. The privacy requirements row lands in Knowledge acquisition & practitioner research only, while `bss:journey/privacy-requirements-lifecycle`, stage 5, also names the Product engineer (Business Support cross-domain contract, open question 1).

@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-08, tech4-086)
 ---
 
 # Model provider watch: capability contract
@@ -40,7 +41,7 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The model change notice | Which model is affected and what the provider announced | Product engineering (Product Team), by the context-map row "Notice when an AI model provider changes a model or ends support"; Product engineering passes it to Purchasing & outside services and SRE inside the team (Product Team, Finance other 18) | no |
+| The model change notice | Which model is affected and what the provider announced | Product engineering (Product Team), by the context-map row "Notice when an AI model provider changes a model or ends support"; Product engineering passes it to Purchasing & outside services and SRE inside the team (Product Team, Finance other 18). Received by task (R-08, The Board, fourth open register, 11 December 2026, tech4-086; draft): a model change or end of support that affects a product's model integration by the Product engineer (`pt:role/product-engineer`); a provider exit that touches the team's vendor account by the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with the Site reliability engineer (`pt:role/site-reliability-engineer`) contributing. The sender stays the Model provider watcher | no |
 | The record of announcements and notices | What was detected and which teams were told | Model provider watcher, for the review afterwards | no |
 | That no team is known to depend on the model | That nobody was told, and why | Model provider watcher | no |
 | Migration guidance | Open: whether it is part of the notice (entry, open question 4) | Open | no |
@@ -58,7 +59,7 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 4. The watch reports no Product Team's agent risk and replaces no team's own report to Enterprise risk ("A notice does not replace the Product Team's own report of its agents' risk").
 5. A notice says only what the provider announced; nothing is told on a dependency that is assumed and not known (specification, first scenario; no scenario of its own).
 6. The teams to tell are read from the products' shipped-component records, not from the one register of recommendations and adoptions ("The teams to tell are read from the products' shipped-component records"; Architecture & Standards 9; Finance other 18).
-7. The notice goes to Product engineering; passing it to Purchasing & outside services and SRE is the Product Team's own, inside the team ("The notice goes to Product engineering, which passes it on inside the team"; Finance other 18).
+7. The notice goes to Product engineering; passing it to Purchasing & outside services and SRE is the Product Team's own, inside the team ("The notice goes to Product engineering, which passes it on inside the team"; Finance other 18). The receiving role is set by task: the Product engineer for a model change or end of support affecting the product's model integration; the Team purchasing coordinator, with the Site reliability engineer contributing, for a provider exit touching the team's vendor account (R-08, fourth open register, tech4-086; draft; "The notice reaches the receiving role by task"). Both hold (L4-26, The Board, 11 December 2026): the notice is addressed to Product engineering; the team's purchasing coordinator acts on the vendor account.
 
 ## Error behaviour
 
@@ -104,7 +105,7 @@ No edge to the capabilities of stages 3 to 6 is reported: no source shows the no
 ## Open questions
 
 1. Decided: each Product Team records the AI models it depends on with the components it ships, and the watch reads those records; the register does not keep them (Architecture & Standards 9; Finance other 18). Open: the context-map row that carries the records to the watch (entry, open question 1).
-2. Decided: the notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18; entry, open question 2).
+2. Decided: the notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18; entry, open question 2). Decided (R-08, fourth open register, tech4-086): the receiving role by task, as in guarantee 7.
 3. The limits of unattended notice; the third input is open (entry, open question 3).
 4. How soon a team is told and whether migration guidance is part of the notice; the fourth output is open (entry, open question 4).
 5. What the review afterwards covers and what follows a missed or false alert (entry, open question 5).

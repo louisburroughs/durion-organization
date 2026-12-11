@@ -26,12 +26,13 @@ operations:
     purpose: "Record which published domain agent method is to be turned into tooling."
     kind: command
     when_to_use: >-
-      Use it in stage 1, when teams using a published method ask for tooling to run it. An AI agent
-      may prepare the selection; it stands only once the Agent methods engineer has approved it.
+      Use it in stage 1, when teams using a published method ask for tooling to run it. The Agent
+      tooling engineer, or an AI agent working with that person, prepares the selection and shows that
+      the method is used by at least one Product Team other than the origin team; the selection stands
+      only once the Agent methods engineer, the accountable role, has approved it (R-07).
     when_not_to_use: >-
       Do not select an unpublished method, or a method used only by the team it came from
-      (decisions-steward-survey, AI & Agent Engineering 11). Where the number of teams is needed and
-      not recorded, stop and raise the question. Selecting commits no team to anything.
+      (decisions-steward-survey, AI & Agent Engineering 11; P-77). Selecting commits no team to anything.
     inputs:
       - fact: "The published domain agent method"
         from: "tech:subdomain/domain-agent-methods"
@@ -51,12 +52,12 @@ operations:
     errors:
       - "tech.not-ready.domain-agent-method-not-published"
       - "tech.not-ready.method-not-used-beyond-origin"
-      - "tech.undecided.method-tooling-selection-not-defined"
       - "tech.declined.outside-agent-tooling-from-methods"
     permission: "tech:permission/agent-tooling-from-methods/record-method-selection"
     callers:
       roles:
         - "tech:role/agent-methods-engineer"
+        - "tech:role/agent-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
     approval:
@@ -65,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "Which published method is to be turned into tooling."
     open: true
-    open_note: "Contract open question 1: the deciding role is not recorded. Settled: a method is selected once used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register)."
+    open_note: "Contract open question 5: no context-map row carries teams' asks into Automation & agent tooling. Settled: a method is selected once used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register); the Agent methods engineer is accountable and approves, the Agent tooling engineer prepares the selection and shows use beyond the origin (R-07, The Board, fourth open register, tech4-085)."
 
   - id: "tech:operation/agent-tooling-from-methods/propose-method-tooling"
     purpose: "Build tooling from the selected method in a tools-development sandbox and put it forward for approval."

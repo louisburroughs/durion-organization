@@ -188,7 +188,9 @@ operations:
       says a backup's period has passed.
     when_not_to_use: >-
       Never for a backup a legal hold covers, and never while the schedule sets
-      no period. It does not delete one customer's data from backups.
+      no period. It does not delete one customer's data from backups: under
+      P-53's method (contract guarantee 8) backups are not edited, they expire
+      on their normal schedule, with key destruction where it is allowed.
     inputs:
       - fact: "The retention schedule and legal holds"
         from: "bss:subdomain/records-management-retention"
@@ -200,11 +202,10 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [4]
-    guarantees: [4]
+    guarantees: [4, 8]
     errors:
       - "pt.declined.backup-under-legal-hold"
       - "pt.undecided.backup-retention-period"
-      - "pt.undecided.deletion-from-backups"
     permission: "pt:permission/backup-and-restore-operation/dispose-backup"
     callers:
       roles:
@@ -212,7 +213,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: no retention period for backups, and how a customer's deletion reaches them."
+    open_note: "Contract open question 3: no retention period for backups. How a customer's deletion reaches backups is settled by P-53's method (guarantee 8; fourth open register, pt4-059 option A)."
 
   - id: "pt:operation/backup-and-restore-operation/dispose-product-held-records"
     purpose: "Dispose of product records held in production whose published period has passed, after a fresh check that no legal hold covers them."
@@ -241,8 +242,8 @@ operations:
       - fact: "The approved disposal method"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
-        required: open
-        note: "Whether a holder must use it is not recorded."
+        required: always
+        note: "P-53's method (contract guarantee 8): deletion from production; backups expire on their schedule, with key destruction where allowed; vendors delete and confirm in writing. bss:capability/records-disposal is where the rule comes from, not where the deletion is done (fourth open register, pt4-059)."
     outputs:
       - fact: "Product records disposed of"
         to: "pt:subdomain/devops"
@@ -250,8 +251,11 @@ operations:
       - fact: "Evidence of disposal"
         to: "bss:subdomain/records-management-retention"
         personal_data: false
+      - fact: "A disposal record: class of record, store, date, method, the legal-hold check against Records management & retention's holds, and role; no record content"
+        to: "pt:subdomain/devops"
+        personal_data: false
     preconditions: [5]
-    guarantees: [6]
+    guarantees: [6, 8]
     errors:
       - "pt.not-ready.product-records-retention-period-not-passed"
       - "pt.declined.product-records-under-legal-hold"
@@ -268,7 +272,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the records named by kind are disposed of."
     open: true
-    open_note: "Contract open question 7: evidence of disposal, the approved disposal method, how the schedule and holds reach DevOps; no period is published. The approver role is a Proposal."
+    open_note: "Contract open question 7: whether the evidence of disposal goes to Records management & retention, and how the schedule and holds reach DevOps; no period is published. The method is P-53's (guarantee 8). The approver role is a Proposal."
 
   - id: "pt:operation/backup-and-restore-operation/read-backups"
     purpose: "Read which backups exist, whether each ran, which a hold covers, and the restores drafted or made."

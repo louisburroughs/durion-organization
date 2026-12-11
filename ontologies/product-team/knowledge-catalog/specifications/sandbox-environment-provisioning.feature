@@ -54,3 +54,13 @@ Feature: Sandbox environment provisioning
     Given data that is neither synthetic nor masked is to be placed in a sandbox
     When Security policy & risk has not granted an exception for it
     Then it is not placed in the sandbox
+
+  # Third open register pt3-034 option B and tech3-034 (Q-126); contract guarantee 7.
+  Scenario: A Technical Team validation run may use a team sandbox when the team chooses to host it
+    Given Generalization & validation in the Technical Team asks to run a validation in one of the team's sandboxes
+    When the team chooses to host it
+    Then the item comes in and the outcome goes back on the two-way row between Generalization & validation and SRE
+    And neither side's agreement is a gate on the other
+    And the sandbox stays the team's, and no customer or production personal data is placed in it without an exception
+    When the team chooses not to host it
+    Then no validation run uses the team's sandbox

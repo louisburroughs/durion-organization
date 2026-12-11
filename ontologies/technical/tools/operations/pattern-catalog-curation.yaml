@@ -29,7 +29,9 @@ operations:
     kind: command
     when_to_use: >-
       Use it when an approved portability pattern has arrived with its transfer records, or when a
-      catalogued pattern is to be refreshed. The description is a proposal only.
+      catalogued pattern is to be refreshed, including a revision the Reference architect chose on
+      notice that a reference architecture is retired (contract guarantee 9). The description is a
+      proposal only.
     when_not_to_use: >-
       Do not use it for a portability pattern the Portability method steward has not approved, or for
       another pattern while no source of evidence is recorded. Nothing enters the catalog until the
@@ -198,6 +200,56 @@ operations:
     open: true
     open_note: "Contract open question 4: whether Product Teams read the catalog."
 
+  - id: "tech:operation/pattern-catalog-curation/withdraw-catalog-pattern"
+    purpose: "Withdraw from the pattern catalog the pattern that matches a reference architecture withdrawn as retired, when the Reference architect chooses withdrawal over revision."
+    kind: command
+    when_to_use: >-
+      Use it on notice from Reference architecture publication that a reference architecture is
+      retired and withdrawn, once the Reference architect has decided that the matching pattern is to
+      be withdrawn, not revised (contract guarantee 9; tech-049; R-50). A revision goes through
+      propose-catalog-pattern and approve-catalog-pattern instead.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes nothing in any product and requires no team to stop
+      using the pattern. It withdraws no reference architecture itself, and it is not used to retire
+      a pattern for any other reason (contract open question 5).
+    inputs:
+      - fact: "That a reference architecture is withdrawn"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+        note: "From withdraw-reference-architecture in Reference architecture publication, same subdomain, so no event."
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+        note: "Here: withdraw. The Reference architect decides between revising and withdrawing; the Observability tooling engineer (tech:role/observability-tooling-engineer) and the Component maintainer (tech:role/component-maintainer) contribute (The Board, R-50, third open register)."
+    outputs:
+      - fact: "That a catalogued pattern is withdrawn"
+        to: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+      - fact: "That a catalogued pattern is withdrawn"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+        note: "So that a withdrawn pattern is not taken forward as a candidate for a standard; inside Architecture & Standards, so no event."
+    preconditions: [6]
+    guarantees: [9, 10]
+    errors:
+      - "tech.not-found.reference-architecture-not-found"
+      - "tech.not-found.catalog-pattern-not-found"
+    permission: "tech:permission/pattern-catalog-curation/withdraw-catalog-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the pattern matching the retired reference architecture is withdrawn from the catalog, rather than revised."
+    open: true
+    open_note: "Added by the fourth open register (tech4-028) for contract guarantee 9. Whether a pattern can be withdrawn for a reason other than the retirement of a reference architecture is open (contract open question 5)."
+
 events:
   - id: "tech:event/portability-pattern-capture/portability-pattern-approved"
     direction: consumes
@@ -209,6 +261,6 @@ events:
 
 open_questions:
   - "No event is emitted: the row 'proven patterns' is inside Architecture & Standards. The incoming approved portability pattern is consumed by propose-catalog-pattern, mirroring the event Portability pattern capture emits (open register 2, confirmations point 23)."
-  - "No operation retires a pattern from the catalog: retirement is not recorded (contract open question 5)."
+  - "withdraw-catalog-pattern withdraws a pattern only on notice that its reference architecture is retired (tech4-028). No operation retires a pattern for any other reason: that is not recorded (contract open question 5)."
   - "No operation tells Technology portability & migration methods which patterns were catalogued (contract open question 7)."
   - "Other journeys use this capability; those uses are outside this design."

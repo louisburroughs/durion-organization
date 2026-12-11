@@ -25,6 +25,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 8 and 16)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-063)
+  - pt:catalog/contract/backup-and-restore-operation
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-18)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-060)
 ---
 
 # Customer environment and data migration: capability contract
@@ -60,13 +63,15 @@ Promises Customer onboarding & education that, on a stated setup, a new customer
 1. On a stated setup, the customer's environment is set up and its data migrated into it, and the approved result is handed back to Customer onboarding for the customer's acceptance ("A new customer's environment is set up, its data migrated and the result handed back for acceptance").
 2. Nothing is handed back before the Delivery engineer has approved the result, and a declined result does not stand ("A migration result is not handed back until the Delivery engineer has approved it").
 3. It leads no setup, records no acceptance by the customer and builds no integration ("The setup is led, and accepted by the customer, in Customer onboarding and not here").
-4. It grants no access to the environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`).
+4. It grants no Durion person access to the environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`). The customer's own user accounts are the exception (guarantee 9).
 5. It sets up no billing for the customer, buys nothing from a provider and signs or ends no contract with a vendor (capability entry, Where it sits and Exceptions; `pt:journey/customer-environment-setup`, stage 5 is Billing integration operation; no scenario).
 6. When the customer does not accept the setup, the setup returns here with a defect list; the defects are corrected and the result, approved again by the Delivery engineer, is handed back for acceptance. A second refusal goes to Customer success & accounts for a remedy and is not handled here (scenario "A setup the customer does not accept returns with a defect list"; Customer Experience 1).
 7. It recovers, returns or moves no data held with a leaving vendor: that is Vendor data recovery, in DevOps (`pt:capability/vendor-data-recovery`; Product Development 11; open register 2, pt2-051; no scenario).
-8. A migration that fails part-way, or whose result the Delivery engineer declines, is rolled back and nothing goes live; the next step with the customer stays in Customer onboarding & education (third open register, pt3-047 `failed-migration-or-unaccepted-setup`, narrowed, 10 December 2026, with `pt-customer-experience` and `bss-data-management-security` consenting in round 3; *draft*, no scenario yet).
+8. A migration that fails part-way, or whose result the Delivery engineer declines, is rolled back and nothing goes live; the next step with the customer stays in Customer onboarding & education (third open register, pt3-047 `failed-migration-or-unaccepted-setup`, narrowed, 10 December 2026, with `pt-customer-experience` and `bss-data-management-security` consenting in round 3; *draft*; scenario "A failed or declined migration is rolled back and nothing goes live").
+9. The customer's own user accounts at setup are created here, in DevOps, under Business Support's security policy. Identity & access management covers only Durion people's access to the customer's environment. This mirrors the closure, where the customer's own accounts are closed in DevOps (scenario "The customer's own user accounts are created here at setup"; fourth open register, pt4-060, 11 December 2026, with `bss-data-management-security`'s agreement on the scope of Identity & access management).
+10. An environment whose migration failed or was declined, and any customer data copied into it, is disposed of 30 days after the failure or decline is recorded, by P-53's disposal method (as Backup and restore operation states it) and after a fresh legal-hold check. If the customer asks in writing to retry, it may be kept until the retry, for no more than 90 days in all (scenarios "An unaccepted environment is disposed of 30 days after the failure or decline" and "A written request to retry keeps the environment for no more than 90 days in all"; P-18 option A, The Board, 11 December 2026; draft policy, needs evidence).
 
-It promises nothing about how long a migration takes, how long an unaccepted environment is kept, or how migrated data is classified (open questions 2 and 5).
+It promises nothing about how long a migration takes, or how migrated data is classified (open question 2).
 
 ## Error behaviour
 
@@ -79,17 +84,19 @@ It promises nothing about how long a migration takes, how long an unaccepted env
 | The Delivery engineer declines the migration result | `pt.declined.migration-result-not-accepted` | The result does not stand; nothing is handed back; the migration is rolled back and nothing goes live (guarantee 8) | Has the migration done again, or leaves the next step with the customer to Customer onboarding & education |
 | A customer's environment or migration result is looked for and none exists | `pt.not-found.customer-environment-not-found` | Nothing is changed | Checks whether a setup was stated |
 | The capability is asked to lead the setup, record the customer's acceptance, build an integration or set up billing | `pt.not-permitted.customer-setup-step-done-where-it-sits` | None of it is done here (guarantees 3 and 5) | Takes it to where it sits: Customer onboarding & education, Product engineering, or Billing integration operation in DevOps |
-| The capability is asked to grant access to the environment | `pt.not-permitted.production-access-granted-in-identity-access-management` | No access is changed here (guarantee 4) | Passes an access request to Identity & access management (Business Support Team) |
+| The capability is asked to grant a Durion person access to the environment | `pt.not-permitted.production-access-granted-in-identity-access-management` | No Durion person's access is changed here (guarantee 4) | Passes an access request to Identity & access management (Business Support Team) |
 | The cloud or technology provider the environment runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No environment or migration is recorded as complete | Tries again; a failing product is handled as a product incident |
 | It must be said how migrated customer data is classified or what privacy requires of it | `pt.undecided.migrated-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
-| It must be said whether the customer's users' access falls under Identity & access management | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (open question 3) |
-| A migration has failed or been declined and been rolled back (guarantee 8), and it must be said how long the unaccepted environment is kept | `pt.undecided.failed-migration-or-unaccepted-setup` (narrowed to the retention half, third open register pt3-047) | The migration is rolled back and nothing goes live; the environment is not removed on an assumed period | Stops and raises the open question (open question 5; retention content, P) |
+| An unaccepted environment is to be disposed of before 30 days have passed since the failure or decline was recorded, or while a retry the customer asked for in writing is pending within 90 days in all (guarantee 10) | `pt.not-ready.unaccepted-environment-period-not-passed` (new, proposed) | The environment and its data are kept | Waits for the period to pass |
+| An unaccepted environment is to be disposed of and a legal hold found by the fresh check covers it (guarantee 10) | `pt.declined.customer-data-under-legal-hold` (existing) | The environment and its data are kept while the hold applies | Waits for Records management & retention to lift the hold |
 | The capability is called at a vendor exit, to recover, return or move data held with a leaving vendor | `pt.not-permitted.vendor-exit-data-recovered-in-vendor-data-recovery` (new, proposed) | Nothing is moved, returned or deleted under this contract (guarantee 7) | Takes it to Vendor data recovery in DevOps |
 
 ## Rules enforced
 
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 4.
-- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches migrated customer data; it shows in no precondition or guarantee yet (open question 2).
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches migrated customer data; guarantee 10 (the fresh legal-hold check before an unaccepted environment is disposed of).
+- Guarantee 10 states P-18 (The Board, 11 December 2026, option A; draft policy, needs evidence) and cites P-53 through `pt:catalog/contract/backup-and-restore-operation`, guarantee 8. No catalog policy entry holds P-18 yet.
+- Guarantee 9 rests on pt4-060 (fourth open register) and Business Support's security policy, which the team accepts as it is.
 - Precondition 2 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule. Guarantee 3 rests on a domain-map decision for which no policy entry exists.
 
 ## Related capabilities
@@ -108,14 +115,13 @@ In the graph, `pt:capability/customer-integration-building` also `requires` this
 
 ## Open questions
 
-Question 1 is settled; the rest are parked.
+Questions 1, 3 and 5 are settled; the rest are parked.
 
 1. **What the capability does at a vendor exit.** *Settled* (Product Development 11; open register, bss-037 and pt-046; open register 2, pt2-051 and confirmation 16): nothing. Recovering the team's data from a leaving vendor and transferring it to where the team keeps it is Vendor data recovery (DevOps), which stage 4 of `pt:journey/team-vendor-exit` uses in place of this capability (guarantee 7). `pt.undecided.data-migration-at-vendor-exit` is retired.
 2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
-3. **Customer user accounts:** Identity & access management or the Product Team alone.
+3. **Customer user accounts.** Settled (fourth open register, pt4-060): created here at setup, under Business Support's security policy; Identity & access management covers Durion people's access only (guarantee 9). `pt.undecided.customer-access-on-environment-setup` is no longer cited here.
 4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.
-5. **A failed or partial migration.** A customer that does not accept is settled (guarantee 6; Customer Experience 1). A failed or declined migration is settled (third open register, pt3-047, 10 December 2026): it is rolled back, nothing goes live, and the next step with the customer stays in Customer onboarding & education (guarantee 8). Still open: how long an unaccepted environment is kept. That is retention content (P); no figure has been decided, and the narrowed code stays until it is.
-3a. **Customer user accounts at setup.** For closure it is settled that the customer's own user accounts are DevOps work and that Identity & access management covers Durion's people only (third open register, pt3-047 `customer-access-closure-scope`). Whether that settles open question 3 for setup too (`pt.undecided.customer-access-on-environment-setup`) is not stated; it is listed for the steward.
+5. **A failed or partial migration.** A customer that does not accept is settled (guarantee 6; Customer Experience 1). A failed or declined migration is settled (third open register, pt3-047, 10 December 2026): it is rolled back, nothing goes live, and the next step with the customer stays in Customer onboarding & education (guarantee 8). How long an unaccepted environment is kept is settled by P-18 (The Board, 11 December 2026, option A): 30 days, or until a retry the customer asks for in writing, no more than 90 days in all (guarantee 10). `pt.undecided.failed-migration-or-unaccepted-setup` is no longer cited here.
 6. **What the setup request must hold, and which side owns what the context-map row carries.**
 7. **The line with Production infrastructure operation**, which also provides a customer's environment.
 8. **Guarantee 5 has no scenario.**

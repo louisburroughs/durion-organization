@@ -14,11 +14,15 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039, pt4-040)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
+  - mgmt:catalog/contract/break-glass-access-custody
 ---
 
 # Responsibility allocation: capability contract
 
-Promises the team's members that each responsibility considered is held by a member who agreed to take it, and that every gap, overlap and responsibility held by one member only is surfaced to where it is dealt with. It sits in **Responsibilities & TMLUs** (Product Team, Management domain). In `pt:journey/member-hiring` (stage 1) it is where a gap in membership first becomes visible. The grouping of inputs and outputs below is *Proposed*; the facts come from the cited sources.
+Promises the team's members that each responsibility considered is held by a member who agreed to take it, and that every gap, overlap and responsibility held by one member only is surfaced to where it is dealt with. It sits in **Responsibilities & TMLUs** (Product Team, Management domain). In `pt:journey/member-hiring` (stage 1) it is where a gap in membership first becomes visible. It is also where the team asks for emergency ("break-glass") access to a registered critical account whose holder is unavailable; the team's consensus authorises the request and the Management Team's Workplace technology & support carries it out (fourth open register, pt4-039 and pt4-040; The Board, R-06 and R-32). The grouping of inputs and outputs below is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -27,6 +31,10 @@ Promises the team's members that each responsibility considered is held by a mem
 | The team's responsibilities, set out | The responsibilities the team has to cover | The team's members (specification, scenario 1) | no | always |
 | The members available to hold them | Who is in the team and what each already holds | Responsibilities & TMLUs; new members arrive from Membership & hiring (context map, "new members") | yes; held in the team's own records, in Responsibilities & TMLUs | always |
 | Each member's agreement to take a responsibility | Agreement given or not given | The member concerned | yes; held in the team's own records | always |
+| The registered critical account | Which critical account, registered with Workplace technology & support for emergency access, the request concerns (never its credentials) | Responsibilities & TMLUs; Product succession & continuity contributes by saying whether the account is a tracked key dependency (`pt:role/continuity-steward`, R-06) | no | for an emergency access request |
+| That the account's holder is unavailable | That the member who holds the account under the allocation is absent or has left, and the cover plan needs the account | Responsibilities & TMLUs (the allocation) | yes | for an emergency access request |
+| The team's authorisation | The team's consensus that the request is made, recorded in Team decision record by the Consensus facilitator (R-32; R-06) | Consensus decisions & escalation | no | before the use is approved |
+| The record of the use | That emergency access was used and the account handed to an authorised holder, and that the access was reset | Workplace technology & support, Management Team (two-way row, mgmt3-041; `mgmt:capability/break-glass-access-custody`) | yes | after the use |
 
 ## Outputs
 
@@ -35,11 +43,13 @@ Promises the team's members that each responsibility considered is held by a mem
 | Who does what | Which member holds which responsibility | Project management (context map, "who does what") | yes; the team's own record |
 | A gap or an overlap | A responsibility no present member takes, or one held twice | Consensus decisions & escalation (context map, "commitments & gaps") | no for a gap; yes for an overlap |
 | A responsibility held by one member only | A single-holder responsibility | Product succession & continuity, key dependency tracking (capability entry) | yes; the team's own record |
+| A request for emergency access | The registered critical account and that its holder is unavailable; event `pt:event/responsibility-allocation/emergency-access-requested` (id confirmed by `mgmt-shared-operations`, pt4-039) | Workplace technology & support, Management Team, on the two-way row from Responsibilities & TMLUs (mgmt3-041; pt4-040), read by `mgmt:operation/break-glass-access-custody/request-emergency-access-use` | yes |
 
 ## Preconditions
 
 1. The team allocates its own responsibilities: domain map, "What the team decides, and what is reserved" ("Allocate responsibilities"); specification, Background.
 2. The team's responsibilities have been set out (specification, "Every responsibility is held by a member who agreed to take it"). Which capability sets them out is Open.
+3. For an emergency access request: the account is registered as a critical account with Workplace technology & support, and the member who holds it under the allocation is absent or has left and the cover plan needs it (R-06; `mgmt:catalog/contract/break-glass-access-custody`).
 
 ## Guarantees
 
@@ -49,6 +59,7 @@ Promises the team's members that each responsibility considered is held by a mem
 4. A responsibility held by one member only is surfaced for key dependency tracking (scenario "A responsibility held by one member only is surfaced").
 5. An overlap is surfaced to the team (scenario "An overlap is surfaced to the team").
 6. It never changes a member's TMLU (capability entry, Exceptions; no scenario, see Open questions).
+7. A request for emergency access to a registered critical account is made by the TMLU steward (`pt:role/tmlu-steward`), never by an AI agent, and is never authorised by the person who asks: the team's consensus authorises it, recorded by the Consensus facilitator, who then approves the use in Workplace technology & support (two-person rule; The Board, R-06 and R-32; pt4-039). The request recovers nothing itself; a Workplace technology & support role carries out the use (K-13). No scenario.
 
 ## Error behaviour
 
@@ -78,7 +89,7 @@ A gap that no present member takes is not an error: it is an output (guarantee 2
 - Specification: [`../specifications/responsibility-allocation.feature`](../specifications/responsibility-allocation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: Product Team domain map, "What the team decides, and what is reserved" ("Allocate responsibilities"); Decisions from review, rows on resignation and long absence (other journeys).
-- Cross-domain contracts it relies on: none in this journey; all its links are inside the Product Team.
+- Cross-domain contracts it relies on: none in this journey; all its links are inside the Product Team. For the emergency access request, the cross-domain contract for the two-way row with Workplace technology & support (mgmt3-041) is not yet written (fourth open register, mgmt4-018, `mgmt-shared-operations`); until it is, the request's event has no `events` entry in the tool design.
 
 ## Open questions
 
@@ -88,3 +99,4 @@ A gap that no present member takes is not an error: it is an output (guarantee 2
 4. Which capability sets the team's responsibilities out (precondition 2) is not named in any source.
 5. Guarantee 6 has no scenario in the specification.
 6. What AI may read to surface gaps unprompted (the candidate secondary mode) is undecided; TMLUs are confidential to the team.
+7. Settled (fourth open register, pt4-039 and pt4-040; The Board, R-06, 11 December 2026): the break-glass request starts in Responsibilities & TMLUs, here, made by the TMLU steward. Open: whether a member who has resigned and is still at work counts as unavailable (`mgmt.undecided.emergency-access-for-a-departing-holder`, Management's), and guarantee 7 has no scenario.

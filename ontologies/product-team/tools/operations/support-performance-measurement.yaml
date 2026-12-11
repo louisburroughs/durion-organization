@@ -28,16 +28,16 @@ operations:
     purpose: "Record a customer's satisfaction with the handling and resolution of a support request or complaint."
     kind: command
     when_to_use: >-
-      Use it when a customer has said how satisfied it was with the handling and resolution of a request or complaint.
+      Use it when a customer has answered the one optional satisfaction question asked after a request or complaint was resolved (open register 4, P-39).
     when_not_to_use: >-
       Do not use it to record the request or its resolution; that is Support request handling.
-      While how satisfaction is gathered, and whether a response may name a person, are undecided, it records nothing on an assumed rule.
+      While the channel the question is asked through is undecided, it records nothing gathered through an assumed channel.
     inputs:
       - fact: "Customers' satisfaction responses"
         from: "external party: customers"
         personal_data: true
-        required: open
-        note: "How satisfaction is gathered is open (contract open question 2)."
+        required: conditional
+        note: "The answer to the one optional question after resolution (P-39). The channel is open (contract open question 2)."
       - fact: "Customer support requests and their recorded resolutions"
         from: "pt:subdomain/customer-support"
         personal_data: true
@@ -59,16 +59,16 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How satisfaction is gathered, through which channel, and whether a response may be tied to a customer contact are open (contract open question 2)."
+    open_note: "What is asked is settled (P-39: one optional question after resolution; no result ties an answer to a person). The channel is open, and the law on surveying customers is not checked (contract open question 2)."
 
   - id: "pt:operation/support-performance-measurement/record-results"
-    purpose: "Compute the team's measures of support handling and satisfaction for a period from the support records, and record the results."
+    purpose: "Compute the team's measures of support handling and satisfaction for a month from the support records, and record the results."
     kind: command
     when_to_use: >-
-      Use it after complaints and support requests have been closed, at a review of the support service, or when the team gathers customer signals for its customer experience.
+      Use it each month, and after complaints and support requests have been closed, at a review of the support service, or when the team gathers customer signals for its customer experience.
     when_not_to_use: >-
-      It sets no measure and changes no support practice.
-      It computes nothing while no measures or rules are recorded, and passes nothing to Business analytics.
+      It sets no measure and changes no support practice; the list of measures changes only by the team's consensus.
+      It passes nothing to Business analytics, and no result names a customer contact.
     inputs:
       - fact: "Customer support requests and their recorded resolutions"
         from: "pt:subdomain/customer-support"
@@ -77,28 +77,28 @@ operations:
       - fact: "The measures of support handling and satisfaction"
         from: "pt:role/support-specialist"
         personal_data: false
-        required: open
-        note: "No measure or rule is recorded (contract open question 1)."
+        required: always
+        note: "Open register 4, P-39 (draft): time to first response, time to resolution, the share resolved without escalation, the share reopened within 30 days, the number of complaints (reported apart), and the share of customers satisfied; or the list as the team changed it by consensus. The exact rule for each is open (contract open question 1)."
       - fact: "Customers' satisfaction responses"
         from: "pt:subdomain/customer-support"
         personal_data: true
-        required: open
-        note: "Contract open question 2."
+        required: conditional
+        note: "When customers answered the optional question (P-39); the channel is open (contract open question 2)."
     outputs:
       - fact: "Support performance results"
         to: "pt:role/support-specialist"
         personal_data: false
       - fact: "Satisfaction results"
         to: "pt:subdomain/customer-feedback-discovery"
-        personal_data: true
+        personal_data: false
+        note: "A total; never names a customer contact (P-39)."
       - fact: "Complaint results"
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.support-records-not-available"
-      - "pt.undecided.support-measures-undefined"
       - "pt.undecided.customer-feedback-personal-data"
       - "pt.undecided.support-data-to-business-analytics-handover-not-agreed"
     permission: "pt:permission/support-performance-measurement/record-results"
@@ -108,7 +108,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The measures and their rules, and whether a satisfaction result may name a person, are open (contract open questions 1 and 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
+    open_note: "The measures are set (open register 4, P-39); the exact rule for each is open (contract open question 1), and so is whether a complaint's remedy or referral names a customer (open question 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
 
   - id: "pt:operation/support-performance-measurement/list-results"
     purpose: "List the recorded support performance and satisfaction results, by measure or period."
@@ -130,9 +130,9 @@ operations:
         personal_data: false
       - fact: "Satisfaction results"
         to: "pt:role/customer-insight-steward"
-        personal_data: true
+        personal_data: false
     preconditions: []
-    guarantees: [2, 3]
+    guarantees: [2, 3, 7]
     errors:
       - "pt.not-found.support-performance-results-not-found"
       - "pt.declined.support-measures-are-not-a-decision"
@@ -144,8 +144,8 @@ operations:
         - "pt:role/customer-insight-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether a satisfaction result may name a person is open (contract open question 2)."
+    open: false
+    open_note: "Settled by open register 4, P-39: results are totals and never name a customer contact."
 
   - id: "pt:operation/support-performance-measurement/propose-improvement"
     purpose: "Propose, from the results, what in support should improve, for the team to agree."
@@ -186,6 +186,6 @@ operations:
     open_note: "Analysis from Business analytics has no context-map row (contract open question 4)."
 
 open_questions:
-  - "Measures are computed by rules (deterministic), but no measure or rule is recorded; record-results cannot run until the team sets them."
+  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; the exact rule for each is not recorded. pt.undecided.support-measures-undefined is no longer cited here and is for the steward to retire."
   - "Proposing improvements follows the graph's secondary mode (ai-assisted); the validator checks the primary mode only."
-  - "The personal-data flags on satisfaction responses and results are set to true because a response may be tied to a customer contact; not reviewed by Data Management & Security."
+  - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. Not reviewed by Data Management & Security."

@@ -9,6 +9,8 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039, pt4-040)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
 ---
 
 # Responsibility allocation
@@ -53,6 +55,7 @@ In the hiring journey it ends when a gap that present members cannot cover has b
 - **Members do not agree who takes a responsibility.** It is a collective matter and goes to Consensus decision-making ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)).
 - **A member's long absence or departure.** Reallocation and cover planning sit in the same subdomain (domain map, Decisions from review, rows on resignation and long absence) and use this capability from other journeys.
 - **A change that alters a member's commitments.** The member's TMLU is negotiated and reviewed in separate candidate capabilities (TMLU negotiation, TMLU review); this capability does not change a TMLU.
+- **A critical account whose holder is unavailable.** The emergency ("break-glass") access request starts here: the TMLU steward asks, the team's consensus authorises it (recorded by the Consensus facilitator), the Continuity steward says whether the account is a tracked key dependency, and Workplace technology & support in the Management Team carries out the use (fourth open register, pt4-039 and pt4-040; The Board, R-06 and R-32, K-13). The request never authorises itself.
 
 ## Rules it depends on
 

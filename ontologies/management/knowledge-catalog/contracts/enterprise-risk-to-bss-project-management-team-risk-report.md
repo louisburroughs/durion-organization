@@ -27,6 +27,7 @@ sources:
   - mgmt:catalog/contract/enterprise-risk-register
   - mgmt:catalog/contract/risk-insight-sharing
   - bss:catalog/contract/team-risk-reporting
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, bss4-060, bss4-061)
 ---
 
 # Business Support Team risk report: cross-domain contract
@@ -51,7 +52,8 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the rec
 | --- | --- | --- | --- |
 | A reminder that the report is due | That the team's report for the quarter has not arrived by its due date (`mgmt:operation/enterprise-risk-register/record-team-report-overdue`) | no | On the due date, 15 working days after quarter end, when no report has arrived (P-32) |
 | The mark "not reported" | That the team has not reported for the quarter, 10 working days after the due date; not "no risk" | no | Held in the register; readable by the team (P-32) |
-| Risk insight | What the enterprise risk picture shows that concerns the team: risks reaching it from elsewhere (`mgmt:capability/risk-insight-sharing`) | no | When there is insight that concerns the team. "Risk insight back" travels on the team-report rows only (mgmt3-051) |
+| Risk insight | What the enterprise risk picture shows that concerns the team: risks reaching it from elsewhere (`mgmt:capability/risk-insight-sharing`) | no | When there is insight that concerns the team. "Risk insight back" travels on the team-report rows only (mgmt3-051). Sent as the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `mgmt:operation/risk-insight-sharing/issue-risk-insight`; the consuming operation is Business Support's to name in `team-risk-reporting.yaml` (fourth open register, mgmt4-041, bss4-061) |
+| A second report for the same quarter declined | That the team's report for the quarter is already recorded, so a second periodic report is declined and the first stands; a correction is a note on the first report (fourth open register, mgmt4-040, bss4-060) | no | When a second periodic report for the same quarter arrives |
 
 ## Required
 
@@ -82,6 +84,7 @@ Kind of interface: a service with a published constraint (the report's cycle and
 | --- | --- | --- |
 | The report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (existing) | Sends the aggregate |
 | The report does not say it comes from the Business Support Team | `mgmt.not-ready.risk-report-source-not-stated` (existing) | States the source and sends again |
+| A second periodic report arrives for a quarter already reported | `mgmt.declined.team-risk-report-already-received` (existing) | Sends a correction as a note on the first report; puts a new risk in the next quarterly report, or, if it cannot wait, sends an emergency referral (bss4-060) |
 
 ## Links
 
@@ -95,5 +98,5 @@ Kind of interface: a service with a published constraint (the report's cycle and
 ## Open questions
 
 1. The event id for the report (Proposals). Until it is named, `enterprise-risk-register.yaml` does not list it among the consumed events.
-2. Whether the risk insight goes as an event on this row; `risk-insight-sharing.yaml` emits none to a team today.
+2. *Decided 11 December 2026 (fourth open register, mgmt4-041; bss4-061):* the risk insight goes as the event `mgmt:event/risk-insight-sharing/risk-insight-issued` on this row's back direction. Still open: the consuming operation on the Business Support side (`bss-team-management`).
 3. Whether a service-level risk is reported in this report or from Service Management (Business Support `team-risk-reporting`, open question 7; for `bss-team-management` and `bss-service-management`).

@@ -51,3 +51,13 @@ Feature: Responsibility cover planning
     Then each of the absent member's responsibilities has a cover arrangement or a recorded cover gap
     And the Work coordinator can adjust the team's planned work to the cover
     And the leave itself is administered in the Management Team, not by the Technical Team
+
+  # Fourth open register, tech4-024 (11 December 2026); R-32; Technical context map, row of mgmt3-041.
+  Scenario: Emergency access to a critical account is asked for, authorised by the team's consensus
+    Given a member who holds a critical account is absent or has left
+    And the cover plan needs the account
+    When the team's responsibilities role asks Workplace technology & support to use emergency access
+    Then the request goes only once the team's consensus, recorded by its Consensus facilitator, authorises it
+    And the role that asks does not authorise its own request
+    And the request carries no credentials and no reason for the absence
+    And the record of the use comes back to the team

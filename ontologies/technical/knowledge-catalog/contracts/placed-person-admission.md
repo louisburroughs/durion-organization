@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-070)
   - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-068)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-29)
 ---
 
 # Placed person admission: capability contract
@@ -56,8 +58,8 @@ Promises the Technical Team that the outcome of its consensus on a placed person
 4. A decline starts no onboarding and no development plan, and the person is not marked unfit.
 5. An admission is handed on to graduate intake or onboarding and to first TMLU agreement, as today.
 6. A further ask for the same person into the same team is a new admission consensus, not an appeal.
-7. The capability limits the asking, not the person. There is no waiting period before a further ask: the ask must state what changed, and a new readiness finding or assessment counts as a change (The Board, P-73, 10 December 2026; draft).
-8. A decline record is kept 2 years from the decline, or until 1 year after employment ends if later, then disposed of (The Board, P-74, 10 December 2026; draft; evidence still needed). No scenario yet.
+7. The capability limits the asking, not the person. There is no waiting period before a further ask: the ask must state what changed, and a new assessment counts as a change (The Board, P-73, 10 December 2026; draft). For a person declined at placement, a readiness finding cannot exist, because a readiness review is made only on a Technical Team member (readiness review, precondition 3). The change a further ask states is a new assessment of the person made outside the Technical Team, or any other change measured against what the decline record says would have to change (fourth open register, tech4-068).
+8. A decline record is kept 2 years from the decline, or until 1 year after employment ends if later, then disposed of (The Board, P-74, 10 December 2026; draft; evidence still needed). A legal hold overrides this: the record is kept, unchanged, until the hold is lifted, then disposed of at the later of the hold's end and the P-74 date (The Board, P-29, fourth open register; draft; the agent flags that it needs evidence). No scenario yet for the period; a scenario for the hold is in the specification.
 
 ## Error behaviour
 
@@ -68,6 +70,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | An admission or a decline is to be recorded and no placement has been made | `tech.not-ready.placement-not-received` | Nothing is recorded | Wait for Talent acquisition's placement |
 | An admission or a decline is to be recorded and the team has not decided by consensus | `tech.not-ready.admission-consensus-not-reached` | Nothing is recorded and nobody is handed on | Reach the decision through Consensus decision-making first |
 | A decline is to be recorded without a team-level reason, or with a comparison of people | `tech.not-ready.decline-reason-not-team-level` | The decline is not recorded | State a team-level reason that compares no people |
+| A decline record is to be disposed of while a legal hold covers it | `tech.declined.decline-record-under-legal-hold` (Proposed, fourth open register; P-29) | The record is kept, unchanged (guarantee 8) | Wait until Records management & retention lifts the hold |
+| A decline record is to be disposed of before its keeping period has passed | `tech.not-ready.decline-record-retention-period-not-passed` (Proposed, fourth open register; P-74) | The record is kept (guarantee 8) | Dispose of it at the later of 2 years from the decline and 1 year after employment ends, or the hold's end |
 
 ## Rules enforced
 

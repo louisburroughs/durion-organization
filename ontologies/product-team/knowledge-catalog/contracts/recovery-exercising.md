@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Recovery exercising: capability contract
@@ -40,7 +41,8 @@ Promises the Product Team, and the parts of Durion that rely on its product's re
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A recorded recovery result | Whether the rehearsal met the approved requirements (or, until they are approved, the team's recorded targets), and any shortfall | SRE and the team; the Delivery engineer for a shortfall (same domain); the go-live readiness check in SRE (Product Development 6). Enterprise risk, Management Team: Open, no context-map row (open question 1) | no |
+| A recorded recovery result | Whether the rehearsal met the approved requirements (or, until they are approved, the team's recorded targets), and any shortfall | SRE and the team; the Delivery engineer for a shortfall (same domain); the go-live readiness check in SRE (Product Development 6) | no |
+| The team's recovery results, as a report | The results of the team's recovery tests, for the corporate continuity plan: whether the product's rehearsed recovery met the approved backup and recovery requirements | Enterprise risk, Management Team (`mgmt:capability/corporate-continuity-planning`), on the row "SRE to Enterprise risk" (fourth open register, mgmt4-056 row 3; stage 8 of `pt:journey/backup-and-recovery-assurance`). A report, never a gate | no |
 
 ## Preconditions
 
@@ -55,8 +57,9 @@ Promises the Product Team, and the parts of Durion that rely on its product's re
 3. The rehearsal is the Product Team's; the Technical Team supplies practice and tooling and runs none (scenario "The Technical Team supplies the practice and the team runs the rehearsal").
 4. It sets no requirement, restores no production data on its own authority and corrects no shortfall itself (capability entry, Exceptions; `pt:catalog/contract/backup-and-restore-operation`, guarantee 2; no scenario).
 5. A product does not serve its first customers until a rehearsal of its recovery has been recorded as met; the recorded result is what the go-live readiness check in SRE reads (scenario "A product does not serve its first customers without a passed recovery rehearsal"; Product Development 6).
+6. The results of the team's recovery tests go to Enterprise risk (Management Team) for the corporate continuity plan, as a report and never a gate: nothing the team does waits on Enterprise risk (scenario "Recovery results are reported to Enterprise risk and are never a gate"; fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and `pt-product-development`).
 
-It promises nothing about whether a rehearsal touches production, how often recovery is rehearsed, or how results reach Enterprise risk.
+It promises nothing about whether a rehearsal touches production or how often recovery is rehearsed.
 
 ## Error behaviour
 
@@ -71,7 +74,6 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | A recorded result is looked for and none exists | `pt.not-found.recovery-result-not-found` | Nothing is changed | Have recovery rehearsed |
 | It must be said whether a rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` | Open; no production data is overwritten without the Delivery engineer's approval (Backup and restore operation, guarantee 2) | Stop and raise the open question (open question 3) |
 | A product is to serve its first customers and no recovery rehearsal is recorded as met (guarantee 5) | `pt.not-ready.go-live-recovery-rehearsal-not-passed` | The product does not serve its first customers | Rehearse recovery and correct any shortfall |
-| A result is to be passed to Enterprise risk | `pt.undecided.recovery-results-to-enterprise-risk` | Open; the result stays recorded in SRE | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -92,13 +94,13 @@ Edges within `pt:journey/production-environment-establishment` only.
 - Specification: [`../specifications/recovery-exercising.feature`](../specifications/recovery-exercising.feature)
 - Rules: none in the catalog.
 - Decisions: Product Team domain map, Decisions from review, "Who owns the product's AI agent in production?" (approved backup and recovery requirements).
-- Cross-domain contracts it relies on: none. No context-map row carries recovery results from SRE to Enterprise risk; the row "SRE | observability practices & tooling" has no cross-domain contract.
+- Cross-domain contracts it relies on: none written. The row SRE to Enterprise risk (recovery results, mgmt4-056 row 3) is to be drawn by the cartographer and has no cross-domain contract or event id yet; the row "SRE | observability practices & tooling" has no cross-domain contract.
 
 ## Open questions
 
 Question 4 was for the steward; the rest are parked.
 
-1. **Recovery results to Enterprise risk**: no context-map row, and stage 8 of the assurance journey uses no capability.
+1. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, 11 December 2026): SRE sends them to Enterprise risk (`mgmt:capability/corporate-continuity-planning`) as a report, never a gate (guarantee 6). `pt.undecided.recovery-results-to-enterprise-risk` is no longer cited. Still open: the cross-domain contract and its event id, and whether stage 8 of the assurance journey uses this capability (a graph question for the steward).
 2. **The approved requirements are not written.** Until they are, the team's own recorded targets are used (Product Development 6).
 3. **Whether a rehearsal may touch production** or runs in a copy or a non-production environment.
 4. **Whether a failed or missing first rehearsal stops the product going live.** Settled on 7 December 2026 (Product Development 6): yes; a go-live readiness check in SRE requires a passed recovery rehearsal and working monitoring. That check is the capability `pt:capability/go-live-readiness-check` (open register, pt-043; contract [`go-live-readiness-check.md`](go-live-readiness-check.md)).

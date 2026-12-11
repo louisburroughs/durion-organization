@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 ---
 
 # Marketing training delivery
@@ -73,6 +74,8 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Corporate brand rules** (Marketing & Analytics Enablement 9): training teaches them as advice unless approved as a standard. Needs agreement from `mgmt-strategy-governance`.
 - **Review** (Marketing & Analytics Enablement 5): the training offer is reviewed by this capability at the library's scheduled review.
 - **Review point, notice period and who marks** (third open register, P-02, P-03 and R-04; draft): the offer is reviewed once a year from its publication, and earlier if usage reports show no use for six months; a retired offer stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive; the Marketing methods steward proposes and approves the keep, revise or retire mark, and the Marketing and analytics trainer supplies the delivery evidence.
+- **Who sets the review date** (fourth open register, R-04, bss4-077; draft): the Marketing methods steward records the offer's yearly review date at publication and brings it forward when usage reports show six months without use; the Marketing and analytics trainer contributes the delivery evidence.
+- **The archive** (fourth open register, bss4-035 and bss4-053; draft): when the notice period ends, the retired offer is moved to the archive; an archived offer can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the offer that replaced it. How long the archive keeps it is not decided (parked, fourth open register, C10).
 
 Resting on the graph's mode (candidate):
 
@@ -119,3 +122,4 @@ Not settled; each is an open question:
 8. Market and competitor research methods serve the Management Team's Strategy, with a new context-map row to Strategy (decided, Marketing & Analytics Enablement 12). Whether that row also carries training in those methods is not stated.
 9. No Business Support capability reviews whether the training was useful (gap in `bss:journey/marketing-training-cycle`, stage 4).
 10. How a team using a changed template is reached with refresher training is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4).
+11. How long the archive keeps a retired training offer is not decided (policy content, possibly under Records management & retention; fourth open register, C10, parked in the Business Support domain map's open questions).

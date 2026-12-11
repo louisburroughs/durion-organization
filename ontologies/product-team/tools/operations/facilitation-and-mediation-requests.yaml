@@ -154,7 +154,8 @@ operations:
     when_to_use: >-
       Use it when Business Support reports that the consensus facilitation, coaching, advice or check of remaining steps the team asked for has ended
       (Business Support steward survey, Coaching & Advice 4). For consensus facilitation the report is the event
-      bss:event/consensus-facilitation/help-ended (bss3-042, third open register).
+      bss:event/consensus-facilitation/help-ended (bss3-042, third open register); for conflict coaching and
+      advice it is bss:event/disagreement-mediation/help-ended (bss4-041, fourth open register).
     when_not_to_use: >-
       It does not record that the matter is decided or the disagreement settled, and it carries nothing that was said in the help.
       Do not use it for a request the team withdraws: that is withdraw-help-request.
@@ -198,8 +199,18 @@ events:
     cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation"
     counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
     operation: "pt:operation/facilitation-and-mediation-requests/record-help-request-closed"
+  # Fourth open register, bss4-041 (FINAL-SET section 1, 11 December 2026): conflict coaching gets its own
+  # help-ended event; this second consumes entry sits beside the first, in the same closing operation.
+  # Help ended is never a precondition of the team's decision (P-17).
+  - id: "bss:event/disagreement-mediation/help-ended"
+    direction: consumes
+    fact: "Business Support's report that the help asked for has ended; never anything said"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching"
+    counterpart: "bss:subdomain/mediation-conflict-resolution"
+    operation: "pt:operation/facilitation-and-mediation-requests/record-help-request-closed"
 
 open_questions:
-  - "No emitted event is written for the request itself: the Business Support contract for the consensus-facilitation row carries the request as a required fact and names no request event id. The 'conflict coaching' row has no contract of its own yet; it is the Business Support Team's to write (it owns the service exposed). Settled (bss3-042): help-ended is consumed by record-help-request-closed."
+  - "No emitted event is written for the request itself: the Business Support contract for the consensus-facilitation row carries the request as a required fact and names no request event id. Settled (bss3-042): consensus facilitation's help-ended is consumed by record-help-request-closed. Settled (bss4-041, fourth open register): the conflict coaching row has its contract (bss:catalog/contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching) and its own help-ended event, consumed by the same operation. Checked (pt4-036): record-help-request-closed is the closing operation and consumes both events."
   - "A request passes through Business Support's Service request intake as a catalog service (Coaching & Advice 4); the outputs still name the Coaching & Advice subdomains as destination, as the row does. Whether an output should be addressed to the intake subdomain instead is for bss-coaching-advice to say with its cross-domain contract."
   - "Contract open question 4: whether requests for individual and team coaching are made here is not recorded; no operation is designed for them."

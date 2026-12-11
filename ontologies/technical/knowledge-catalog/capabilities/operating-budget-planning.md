@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management other 17)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-067)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-23)
 ---
 
 # Operating budget planning
@@ -62,6 +64,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
   - stage 2 (`budget`), with it: `bss:capability/budget-planning-advice`;
   - stage 3 (`open`), after it: [Consensus decision-making](consensus-decision-making.md) and Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common). The slot's rule that the vacancy can be opened only on a result of "fits" binds these fillers as it is written there.
 - **The agreed budget in the Management Team's books.** Each team's agreed budget is written to the books the Management Team keeps, so spend is reported against it; the Technical Team still owns its budget and changes it by consensus (Technical decisions from the steward survey, Talent Development other 16 and Team Management other 17). Where it is written in the books sits with the Management Team (`mgmt-finance-investor-relations`); no context-map row from this subdomain carries the agreed budget there yet.
+- **The sandbox line.** The monthly spending cap on the team's tools-development sandboxes is a line of the Technical Team's operating budget, agreed by consensus with the budget (fourth open register, tech4-067). *Draft (The Board, P-23):* AI may spend up to 10% of that line in the monthly operating budget on unattended upkeep; once that is used, further upkeep waits for a person. The size of the line itself is not given by any answer (tech4-067 points to "P-76's" figure; open question 7). What the sandboxes are and what is spent on them is `tech-experimentation-innovation`'s.
 - **A change to a profit rule or the team pricing limit.** Business Support's Financial Advisory tells every affected team the effect before the effective date, on a modelled figure that states the date (Business Support decisions from the steward survey, Financial Advisory 11). The team weighs it in its own budget; nothing in it changes the team's budget without the team's consensus.
 
 ## Recorded differences
@@ -85,3 +88,4 @@ None, as in the slot: what is costed is a planned position, never a person.
 4. **Graph wording still to be brought into line** (the graph is not edited here): Hiring within corporate procedures is related to this subdomain as "confirmation of budget for the hire", which the decision of 5 December 2026 removed (see that capability's entry, open question 4).
 5. **The mode binds nothing in the slot.** The slot has no mode. Whether drafting the check of a planned hire by AI needs a team-level tool design is not decided, and none is written; whatever is designed may not put an approval on the check.
 6. **Role question, parked:** who holds the Team budget steward role is for the Management domain map's open questions.
+7. **The size of the sandbox line.** tech4-067 says the figure is "P-76's (tech4-075)"; The Board's answer to tech4-075 is P-23, which sets the unattended-upkeep share (10% of the line), not the line's size. No figure is given here; the team sets the line by consensus with its budget.

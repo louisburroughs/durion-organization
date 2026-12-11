@@ -44,7 +44,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "When the decision is above it. Value set by The Board in P-31 (draft) until Governance writes it into the limit; with no value a check stops on mgmt.undecided.credit-or-refund-above-pricing-limit (narrowed, mgmt3-047)."
+        note: "When the decision is above it. Value set by The Board in P-31 (draft) until Governance writes it into the limit; 'one month's fees' is defined by P-17 and the dollar cap that applies on top by P-03 (fourth open register, 11 December 2026; the dollar figure is set at the first operating budget). With no value a check stops on mgmt.undecided.credit-or-refund-above-pricing-limit (narrowed, mgmt3-047), which retires once the Management Team sets the dollar cap (K-18; P-31; C30, pt4-056)."
       - fact: "The recorded above-limit exception"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: false

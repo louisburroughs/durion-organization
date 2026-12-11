@@ -12,14 +12,14 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-06: warnings 30 and 7 days before the notice date)
-# No scenario covers a notice date stated fewer than 30 days ahead: no rule says whether the first warning goes at once.
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-06: warnings 30 and 7 days before the notice date),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-040: a notice date stated fewer than 30 days ahead is warned at once),
+#          ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-022: no security re-check is a precondition of the advice)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
 # A customer contract is covered only as far as Legal 8 settles it (pointed to Contract support).
-# No scenario covers what the advice is prepared from and how it arrives, whether a security
-# re-check must come before a renewal, a team that is not a Product Team, the order of this advice and contract
+# No scenario covers what the advice is prepared from and how it arrives, a team that is not a Product Team, the order of this advice and contract
 # obligation advice, or what follows a refused approval: each is an open question in the capability entry.
 Feature: Renewal and exit advice
   Advice on whether and how to renew, renegotiate or end a vendor relationship that comes up for decision.
@@ -76,6 +76,14 @@ Feature: Renewal and exit advice
     And the advice has still not been approved by the Vendor relationship advisor
     When it is 7 days before the notice date
     Then the team is warned again that the renewal and exit advice is not ready
+    And no unapproved advice is released to the team
+
+  Scenario: A notice date stated fewer than 30 days ahead is warned at once
+    Given the advice has not been approved by the Vendor relationship advisor
+    When the team states a notice date that is already fewer than 30 days away
+    Then the team is warned at once that the renewal and exit advice is not ready
+    And a second warning goes 7 days before the notice date if the advice is still not ready
+    And where the notice date is 7 days away or less, a single warning goes at once and no second one follows
     And no unapproved advice is released to the team
 
   Scenario: Advice after a vendor incident draws on a summary, not the incident record

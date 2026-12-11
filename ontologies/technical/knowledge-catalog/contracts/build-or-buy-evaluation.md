@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073)
 ---
 
 # Build-or-buy evaluation: capability contract
@@ -36,6 +37,7 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The component need | Which technical component is needed and what it must do | Component sourcing (build or buy); from a Product Team or Business Support, by service request (Procurement Advisory 4) | no | always |
+| A request for a replacement vendor or component that a mandatory change needs | Which vendor or component a mandatory change replaces, and what the replacement must do | Technology portability & migration methods (Experimentation & Innovation), on the new two-way row with Component sourcing (build or buy) (fourth open register, tech4-073 link 2). Vendor checks and the contract stay with Procurement, on the existing Component sourcing row to Shared operations | no | when a mandatory change needs a replacement |
 | Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
 | Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
 | Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
@@ -50,6 +52,7 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | --- | --- | --- | --- |
 | The build-or-buy outcome | Whether the component is to be sourced or built, with the options compared | Component sourcing (build or buy) | no |
 | The outcome, for the destination of the component | That a sourced or built component is to come | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
+| The build-or-buy result for a mandatory change | Whether the replacement is to be sourced or built, with the options compared | Technology portability & migration methods, back on the same two-way row (tech4-073 link 2) | no |
 | That no outcome stands | That nothing is decided, or that the request was not one this capability takes | Whoever asked | no |
 | A withdrawn outcome | That an outcome no longer stands, so pending intake stops and a review of components already in starts (steward survey, Architecture & Standards 8) | Reusable frameworks & components (Component intake; Component maintainer) | no |
 | A changed recommendation | A recommendation the Sourcing analyst approved after a watch finding (steward survey, Architecture & Standards 13) | Component sourcing (build or buy); Reusable frameworks & components | no |

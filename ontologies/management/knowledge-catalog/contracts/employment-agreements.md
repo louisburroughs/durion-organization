@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-045)
 ---
 
 # Employment agreements: capability contract
@@ -30,6 +31,7 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | A change to an employee's role, pay or other agreed terms | Which terms changed for an employee | Open: the source of each change is outside this journey (Management journey map) | yes | when an existing agreement is updated |
 | The person's acceptance | That the person has signed | The selected person | yes | for a new hire |
 | Signature for the corporation | Open: who signs is not decided; the signing-authority list sits with Governance (Management journey, stage 4 gap) | Open | no | for a new hire |
+| Any employment agreement or eligibility record already started for the person, to be closed "withdrawn, not used" | A fact about the person's withdrawal, from `record-withdrawal` | New-hire intake (Talent acquisition) | yes | when the selected person withdraws (guarantee 7) |
 
 ## Outputs
 
@@ -52,13 +54,14 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 4. The agreement stays in force when a team removes the member; only the Management Team can decide to terminate the employment ("The employment agreement continues when a team removes a member").
 5. A TMLU supplements the agreement and does not replace it ("The TMLU supplements the employment agreement and does not replace it"; rests on the operating model only, a working draft).
 6. When an employee moves to a different published role, the agreement is updated to carry the new role and its published rate ("The agreement is kept current when the employee's role changes").
+7. When the selected person withdraws before employment starts, any draft or proposed employment agreement for the person is closed "withdrawn, not used", and any eligibility record started for the person in Employment eligibility verification is marked the same way. A closed record is kept in the restricted store, never used for another hire, and disposed of on the P-43 schedule when its retention period ends and the legal-hold check clears; it is never deleted at once. This mirrors guarantee 13 of the [new-hire intake contract](new-hire-intake.md) and is carried out by `close-withdrawn-hire-records` (fourth open register, mgmt4-045 (b), settled by consent; P-43, US federal only, state and Canadian law not checked).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The hire is not approved yet, or has been declined | `mgmt.not-ready.hire-not-approved` | No agreement is prepared (guarantees 2 and 3) | Waits for the approval at intake; for a declined hire, see the intake contract |
-| The selected person does not accept the agreement | `mgmt.withdrawn.selected-person-withdrew` | Open: the handling is not recorded | Open (entry, Exceptions) |
+| The selected person does not accept the agreement, or withdraws before employment starts | `mgmt.withdrawn.selected-person-withdrew` | Any agreement or eligibility record already started is closed "withdrawn, not used" and kept on the P-43 schedule (guarantee 7; mgmt4-045) | New-hire intake tells the handing-over team only that the person withdrew (new-hire intake contract, guarantee 12) |
 | Nobody is named to sign for the corporation | `mgmt.undecided.signing-authority-not-named` | No agreement is in force | Stops and raises the open question with Governance |
 | Employment eligibility is not verified | `mgmt.declined.published-condition-not-met` (raised by intake) | No agreement is prepared: eligibility is verified before the hire approval and the agreement, and the conditional offer lapses (open register mgmt-094, mgmt-095) | Waits for the hiring journey to return to selection |
 

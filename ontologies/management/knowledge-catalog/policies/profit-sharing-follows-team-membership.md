@@ -30,7 +30,7 @@ Draft. Not agreed until the steward approves it. *Proposed:* the title and the g
 ## Open questions
 
 - How profit share is apportioned in the year a member moves from a team that shares in corporate profits to a Product Team, or the reverse, is not decided in the profit participation rules (gap in `mgmt:journey/employee-transfer-between-teams`, stage 3). This entry says which profits a member of a team shares in; it says nothing about a period in which the person was a member of two teams in turn.
-- Whether "membership" for this purpose starts and ends on a date, with a period, or with a payout is not recorded (see also the Product Team's `pt.undecided.bonus-coverage-on-membership-change`).
+- Settled (The Board, P-08, fourth open register, 11 December 2026; mgmt4-068): a person who leaves mid-period gets a part of their team's bonus, counted in calendar days: the days the person was both employed and a member of the team in the period, divided by the days in the period, from the later of the period's first day and the day they joined the team to the earlier of its last day and their last day of employment or membership. Draft; the Product Team code `pt.undecided.bonus-coverage-on-membership-change` is no longer needed for the part period (the Product Team steward retires it).
 - Point 4 rests on the Business Support and Technical domain maps (Team budget & profit-share allocation rows) and on the operating model, which is evidence and not policy; no "Decisions from review" row states it.
 - The percentages, and the definition of the profit they apply to, are not recorded.
 

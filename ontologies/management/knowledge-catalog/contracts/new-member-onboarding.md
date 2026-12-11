@@ -9,6 +9,7 @@ capability: mgmt:capability/new-member-onboarding
 graph_nodes: [mgmt:capability/new-member-onboarding]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-069)
   - mgmt:catalog/capability/new-member-onboarding
   - mgmt:catalog/specification/new-member-onboarding
   - mgmt:catalog/invariant/only-management-ends-employment
@@ -30,6 +31,7 @@ Promises a newly employed Management Team member that the team brings them into 
 | The team's planned work | The team's work items and members' commitments | Project management; Management Team work coordinator | no | always |
 | That the joiner's devices and accounts are set up | A fact about the joiner's set-up | Workplace technology & support (Joiner and leaver setup) | yes | Open: whether onboarding waits for it |
 | Onboarding training and materials | How to onboard a new member | People-practice training & materials, Business Support Team | no | when the team chooses to use them |
+| The hand-over from the Technical Team | The member's skills and remaining development needs, with the member taking part; read by `read-onboarding-context` (fourth open register tech4-069). Proposed event `tech:event/member-transfer-handover/hand-over-made-to-receiving-team`; no cross-domain contract yet (C51, parked) | Advancement & transfer pathways, Technical Team (`tech:capability/member-transfer-handover`) | yes | only for a Technical Team member moving into the Management Team, after the team's consensus selection and the member's consent (K-26, C-29) |
 
 ## Outputs
 

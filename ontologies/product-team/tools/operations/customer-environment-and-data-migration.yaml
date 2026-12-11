@@ -4,9 +4,10 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: no operation here leads a setup, records a customer's
-# acceptance, builds an integration, grants access or moves data at a
-# vendor exit (Vendor data recovery does; Product Development 11, pt2-051,
-# contract guarantee 7).
+# acceptance, builds an integration, grants a Durion person access or moves
+# data at a vendor exit (Vendor data recovery does; Product Development 11,
+# pt2-051, contract guarantee 7). The customer's own user accounts are
+# created here at setup (fourth open register, pt4-060, guarantee 9).
 #
 # Sources (added): ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 23)
 
@@ -69,8 +70,11 @@ operations:
       - fact: "The customer's environment"
         to: "pt:subdomain/devops"
         personal_data: false
+      - fact: "The customer's own user accounts, created at setup under Business Support's security policy"
+        to: "pt:subdomain/devops"
+        personal_data: true
     preconditions: [1]
-    guarantees: [2, 3, 4, 5, 6, 7, 8]
+    guarantees: [2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "pt.not-ready.customer-setup-not-stated"
       - "pt.not-permitted.customer-setup-step-done-where-it-sits"
@@ -78,8 +82,6 @@ operations:
       - "pt.not-permitted.vendor-exit-data-recovered-in-vendor-data-recovery"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.undecided.migrated-customer-data-handling-rules"
-      - "pt.undecided.customer-access-on-environment-setup"
-      - "pt.undecided.failed-migration-or-unaccepted-setup"
     permission: "pt:permission/customer-environment-and-data-migration/propose-migration-result"
     callers:
       roles:
@@ -93,7 +95,7 @@ operations:
       moment: before_effect
       what_is_approved: "The environment and the migrated data, before they are handed back for the customer's acceptance."
     open: true
-    open_note: "Contract open questions 2, 3 and 5: the data handling rules, customer user accounts, and how long an unaccepted environment is kept. A failed migration is rolled back and nothing goes live (guarantee 8; third open register pt3-047). A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
+    open_note: "Contract open question 2: the data handling rules. Customer user accounts at setup are created here (guarantee 9; fourth open register pt4-060). A failed migration is rolled back and nothing goes live (guarantee 8; third open register pt3-047); an unaccepted environment is disposed of under P-18 (guarantee 10, dispose-unaccepted-environment). A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
 
   - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
     purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."
@@ -148,8 +150,9 @@ operations:
       Use it when the accountable role does not accept the result.
     when_not_to_use: >-
       Never called by an AI agent. The declined migration is rolled back and
-      nothing goes live (contract guarantee 8); how long the unaccepted
-      environment is kept is undecided, so it removes no environment.
+      nothing goes live (contract guarantee 8). It removes no environment:
+      the unaccepted environment is disposed of later, under P-18, by
+      dispose-unaccepted-environment (contract guarantee 10).
     inputs:
       - fact: "The migration result"
         from: "pt:subdomain/devops"
@@ -170,7 +173,6 @@ operations:
     errors:
       - "pt.declined.migration-result-not-accepted"
       - "pt.not-found.customer-environment-not-found"
-      - "pt.undecided.failed-migration-or-unaccepted-setup"
     permission: "pt:permission/customer-environment-and-data-migration/decline-migration-result"
     callers:
       roles:
@@ -182,8 +184,62 @@ operations:
       approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "That the result is declined and does not stand."
-    open: true
-    open_note: "Contract open question 5: how long the unaccepted environment is kept (retention content, P). The rollback is settled (guarantee 8; third open register pt3-047)."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-environment-and-data-migration/dispose-unaccepted-environment"
+    purpose: "Dispose of an environment whose migration failed or was declined, and any customer data copied into it, once P-18's period has passed and a fresh legal-hold check shows no hold."
+    kind: command
+    when_to_use: >-
+      Use it 30 days after the failure or decline is recorded; or, where the
+      customer asked in writing to retry, at the retry's end and never later
+      than 90 days in all (P-18, contract guarantee 10). Make the legal-hold
+      check at the time of disposal. Disposal follows P-53's method as Backup
+      and restore operation states it.
+    when_not_to_use: >-
+      Never before the period has passed and never while a legal hold covers
+      the environment or its data. It does not dispose of an accepted
+      customer's environment or of a closed customer's data (Customer
+      environment closure).
+    inputs:
+      - fact: "That the migration failed or was declined, and when that was recorded"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The customer's written request to retry"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: conditional
+        note: "When the customer asks to retry; keeps the environment until the retry, no more than 90 days in all (P-18)."
+      - fact: "The retention schedule and legal holds"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "A fresh legal-hold check at the time of disposal (P-18). No context-map row carries it to DevOps yet."
+    outputs:
+      - fact: "An unaccepted environment disposed of, with a content-free disposal record (P-53)"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [10]
+    errors:
+      - "pt.not-ready.unaccepted-environment-period-not-passed"
+      - "pt.declined.customer-data-under-legal-hold"
+      - "pt.not-found.customer-environment-not-found"
+    permission: "pt:permission/customer-environment-and-data-migration/dispose-unaccepted-environment"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the unaccepted environment and the customer data copied into it are disposed of."
+    open: false
+    open_note: "P-18 is draft policy and needs evidence. The code pt.not-ready.unaccepted-environment-period-not-passed is proposed (fourth open register apply notes, pt-product-development); the approver role is a Proposal."
 
   - id: "pt:operation/customer-environment-and-data-migration/read-customer-environment-setup"
     purpose: "Read whether a customer's environment is in place, how far its migration has come and whether the result is approved."

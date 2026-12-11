@@ -61,7 +61,7 @@ operations:
         from: "bss:role/contract-counsel"
         personal_data: false
         required: conditional
-        note: "Only where the Agent tooling engineer finds the terms unclear (R-52). No context-map row from Automation & agent tooling to Business Support Legal is named for it (see the notes, Context-map links implied)."
+        note: "Only where the Agent tooling engineer finds the terms unclear (R-52). Contract counsel only, in bss:subdomain/contract-support; Open-source licence advice stays for adoption or shipping. Carried on the agreed two-way row Automation & agent tooling to Contract support, 'unclear licence terms for an evaluation trial; Contract counsel's answer back' (fourth open register, tech4-046); no cross-domain contract or event yet."
     outputs:
       - fact: "The trial results"
         to: "tech:role/agent-tooling-engineer"

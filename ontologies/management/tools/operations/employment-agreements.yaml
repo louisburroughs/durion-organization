@@ -166,7 +166,50 @@ operations:
       moment: before_effect
       what_is_approved: "That the person has signed and the agreement is in force."
     open: true
-    open_note: "The handling when the person does not accept is open (contract error behaviour)."
+    open_note: "When the person does not accept, the records already started are closed by close-withdrawn-hire-records (contract guarantee 7; mgmt4-045)."
+
+  - id: "mgmt:operation/employment-agreements/record-withdrawn-hire-closure"
+    purpose: "Close the agreement and eligibility records already started for a selected person who withdrew, as 'withdrawn, not used'."
+    kind: command
+    when_to_use: >-
+      Use it when new-hire intake records that the selected person withdrew or declined before
+      employment started (record-withdrawal). It closes any draft or proposed employment agreement
+      for the person as "withdrawn, not used", and marks any eligibility record started in
+      employment eligibility verification the same way (contract guarantee 7; fourth open register,
+      mgmt4-045 (b)).
+    when_not_to_use: >-
+      Do not use it to delete a record: a closed record is kept in the restricted store and
+      disposed of on the P-43 schedule once its retention period ends and the legal-hold check
+      clears. Do not use it to end an agreement in force (that is termination), or for a person
+      who has not withdrawn. It tells the hiring team nothing: intake does that (new-hire intake,
+      guarantee 12).
+    inputs:
+      - fact: "Any employment agreement or eligibility record already started for the person, closed 'withdrawn, not used'"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: "The fact output of mgmt:operation/new-hire-intake/record-withdrawal; passes inside Human Resources (one domain), so no cross-domain contract or event."
+    outputs:
+      - fact: "The agreement and eligibility records for the person, closed 'withdrawn, not used'"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "mgmt.withdrawn.selected-person-withdrew"
+    permission: "mgmt:permission/employment-agreements/record-withdrawn-hire-closure"
+    callers:
+      roles:
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/employment-and-separation-officer"
+      moment: before_effect
+      what_is_approved: "That the records named are the person's and are closed 'withdrawn, not used'."
+    open: true
+    open_note: "Retention periods are US federal only (P-43); whether Form I-9 retention applies to a person who withdrew before starting, and state and Canadian provincial law, are not checked (evidence row mgmt4-077, parked under E-02)."
 
 open_questions:
   - "Settled (open register mgmt-094, mgmt-095): eligibility is verified before the hire approval and the agreement, so no signed agreement exists when eligibility is not verified; no operation to undo or suspend an agreement is designed, and mgmt.undecided.eligibility-unverified-after-agreement is retired once nothing cites it."

@@ -9,11 +9,12 @@
 #          granting a new employee's access sits, 4 December 2026),
 #          mgmt:catalog/contract/offboarding (guarantee 3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14 and other 18),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-042, P-45)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-042, P-45),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-05, mgmt4-065)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: the leaver side only (journey mgmt:journey/voluntary-separation). Registration on purchase, issue to a
 # joiner, loss, disposal, planning and the books are not covered.
-# Not covered, because undecided: how long a device may stay "still pending"; which other states an asset may be in; who reports a
+# Not covered, because undecided: which other states an asset may be in; who reports a
 # recovery in this journey; how long a past holder stays recorded; who is told the register is up to date;
 # a resignation withdrawn after recovery has started.
 # See Open questions in capabilities/workplace-asset-register.md.
@@ -54,3 +55,11 @@ Feature: Workplace asset register
     When Employment & separation's decision comes back as the device id and its asset status
     Then the register shows the device as written off, recovered or still pending, as the status says
     And the register records no reason, no deduction and no fact about the person
+
+  Scenario: A device still pending after 30 days is flagged overdue and the decision is asked for again
+    Given a departing employee's device was recorded as not returned
+    And the register has shown it as still pending for 30 calendar days
+    When no written off or recovered status has come back
+    Then the register flags the device as overdue
+    And Employment & separation is asked again for a decision, with the device id and the overdue flag only
+    And the device stays locked remotely

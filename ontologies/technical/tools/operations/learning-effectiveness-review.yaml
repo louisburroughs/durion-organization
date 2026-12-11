@@ -274,7 +274,111 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months. No operation yet writes the unnamed summary or deletes the raw feedback. The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
+    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months; each piece is recorded with the day it was collected, from which its 12 months run (P-27, fourth open register). The summary and the deletion are written by write-feedback-summary and delete-raw-feedback (tech4-036). The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
+
+  - id: "tech:operation/learning-effectiveness-review/record-feedback-summary"
+    purpose: "Write, after the review of the team's talent practices, a summary of the collected member feedback that names no member."
+    kind: command
+    when_to_use: >-
+      Use it once the review of the team's talent practices (`tech:journey/talent-practice-review`) has
+      used the collected member feedback. An AI agent may draft the summary in a session a person is driving.
+    when_not_to_use: >-
+      Never write a member's name, or anything from which a member is named, into the summary. It does not
+      delete the raw feedback (delete-raw-feedback does that), records no progress finding and hands nothing
+      to Business Support (hand-over-materials-feedback does that, aggregated).
+    inputs:
+      - fact: "The collected member feedback"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The unnamed summary of member feedback"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [7, 9]
+    errors:
+      - "tech.not-permitted.feedback-summary-names-member"
+      - "tech.not-permitted.coaching-content-not-used"
+    permission: "tech:permission/learning-effectiveness-review/record-feedback-summary"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (tech-talent-development, fourth open register, tech4-036). P-72 says the summary is written after the review and names nobody; how small a group may be before a summary could identify a member is not stated."
+
+  - id: "tech:operation/learning-effectiveness-review/record-feedback-legal-hold"
+    purpose: "Record that a legal hold placed through Records management & retention covers raw member feedback, or has been lifted."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers raw member
+      feedback it keeps, or that the hold is lifted, so that deletion is paused or goes ahead again (P-28).
+    when_not_to_use: >-
+      The team places no hold of its own and lifts none by itself. It shows the feedback to nobody beyond the
+      Talent pathway steward and the Capability assessor, and produces nothing for whoever placed the hold.
+    inputs:
+      - fact: "That a legal hold covers member feedback, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+        note: "No context-map row carries a hold to Talent Development (contract open question 10). Whether a hold names whose feedback it covers is not stated."
+    outputs:
+      - fact: "That a legal hold covers member feedback, or no longer does"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+    preconditions: []
+    guarantees: [9, 10]
+    errors:
+      - "tech.declined.outside-learning-effectiveness-review"
+    permission: "tech:permission/learning-effectiveness-review/record-feedback-legal-hold"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (tech4-036), on the pattern of tmlu-record-keeping's record-legal-hold. How a hold reaches the team is not described (contract open question 10)."
+
+  - id: "tech:operation/learning-effectiveness-review/dispose-raw-feedback"
+    purpose: "Delete a piece of raw member feedback 12 months after it was collected, unless a legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when 12 months have passed since a piece of raw member feedback was collected (P-72, P-27), or,
+      for feedback a legal hold covered, once the hold is lifted if that is later (P-28).
+    when_not_to_use: >-
+      Never while a legal hold covers the feedback, and never before its 12 months have passed: the
+      feedback is kept. It deletes no progress finding, no development plan and no unnamed summary.
+    inputs:
+      - fact: "The collected member feedback"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+        note: "Each piece with the day it was collected; its deletion date is 12 months later (P-27)."
+      - fact: "That a legal hold covers member feedback, or no longer does"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+        note: "As recorded by record-feedback-legal-hold."
+    outputs:
+      - fact: "That raw feedback has been deleted"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [9, 10]
+    errors:
+      - "tech.declined.member-feedback-under-legal-hold"
+      - "tech.not-ready.member-feedback-retention-period-not-passed"
+    permission: "tech:permission/learning-effectiveness-review/dispose-raw-feedback"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (tech4-036). P-27 and P-28 are draft and marked as needing evidence (E-05 waits for its licence check; state law parked, E-02). Whether deletion may later run unattended by rule is not decided; until then a person holding the Talent pathway steward role calls it."
 
   - id: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
     purpose: "Hand the part of the collected member feedback that is about Business Support's people-practice materials and training to People-practice training & materials, aggregated, with no member names."
@@ -323,5 +427,5 @@ open_questions:
   - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model. The Business Support side does not yet name a consumed event."
   - "The review across members (talent practice review and other journeys) has no operation."
   - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
-  - "Member feedback on talent practices (P-72, third open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; raw feedback deleted within 12 months. Operations to write the summary and to dispose of the raw feedback (with the legal-hold check) are not designed; P-72 is marked as needing evidence."
+  - "Member feedback on talent practices (P-72, third open register; P-27 and P-28, fourth open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; each piece of raw feedback deleted 12 months after it was collected; a legal hold pauses deletion. write-feedback-summary, record-feedback-legal-hold and delete-raw-feedback are Proposals (tech4-036); all three rules are marked as needing evidence. No event: the hold comes from Records management & retention with no context-map row (contract open question 10)."
   - "No review of the personal-data flags by Data Management & Security has been done."

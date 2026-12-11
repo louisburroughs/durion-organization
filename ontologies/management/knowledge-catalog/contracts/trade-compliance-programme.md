@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
 ---
 
 # Trade-compliance programme: capability contract
@@ -34,6 +35,7 @@ Promises every Product Team a published programme and the guidance it needs to c
 | The obligations register | Published obligations with their required controls (Management glossary) | Compliance (`mgmt:capability/obligations-register-publication`) | no | Open: how the programme relates to it (entry, open question 6) |
 | Trade-compliance advice | Advice on which constraints apply and why (Business Support glossary) | Regulatory & compliance advisory (Business Support Team). Open: no context-map row carries it to Compliance | no | when the Trade compliance officer asks for it |
 | The product's classification | How a Product Team has classified its own product, naming the product and the programme version it was made under (steward survey, Business Support, Legal 15) | Product engineering (Product Team) (`pt:capability/product-trade-classification`), handed back by a team member | no | when a team hands one over |
+| A reserved sanctions or export-control matter a team referred | A sanctions or export-control matter a team referred to Compliance as reserved, passed on inside Compliance from `mgmt:capability/obligations-register-publication`, which receives every reserved matter (fourth open register, bss4-049; same subdomain, no new row) | Compliance (`mgmt:capability/obligations-register-publication`) | no | when a team refers one |
 
 ## Outputs
 

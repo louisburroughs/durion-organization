@@ -24,11 +24,14 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
 ---
 
 # Complaint intake: capability contract
 
-Promises an employee, a former employee, an applicant or a contractor who raises a conduct or wage complaint about someone who is not a Management Team member that a person receives it, that it is recorded in Employment & separation and passed on for investigation, and that they are handed over for protection and support. It promises that intake investigates and decides nothing and passes nothing about the people concerned outside Human Resources. It does not say what a complaint holds or who passes it to investigation: neither is decided. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises an employee, a former employee, an applicant or a contractor who raises a conduct or wage complaint about someone who is not a Management Team member that a person receives it, that it is recorded in Employment & separation and passed on for investigation, and that they are handed over for protection and support. It promises that intake investigates and decides nothing and passes nothing about the people concerned outside Human Resources. It does not say what a complaint holds: that is not decided. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+**C-level executive**, in this contract, means one of the C-level executives (to start, the CEO and the CTO), so the route still works if the board adds a C-level role. A C-suite title held as a team member (decision of 6 December 2026) follows the Management Team member route (fourth open register, mgmt4-049, settled by consent; R-21).
 
 ## Inputs
 
@@ -67,9 +70,10 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 8. Nothing about the person who raised the complaint or the person it is about leaves Human Resources on this contract; only complaint trends in aggregate reach people-risk reporting (scenario "Nothing about the people concerned leaves Human Resources"; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2; glossary, "Complaint trends").
 9. Protection starts once, at intake: the person who raised a recorded complaint is handed to Organizational well-being when it is received, whoever they are among those who may complain (steward survey Human Resources 5; "Intake accepts complaints from employees and from people outside the workforce").
 10. A peer disagreement is offered conflict coaching and is not passed on for investigation ("A peer disagreement is offered conflict coaching"; steward survey Human Resources 5).
-11. A complaint or concern about the whole Management Team is received here; one about someone working in Governance, including a disputed personal stake of someone working in Governance, is received from the Management Team and handled as a report about Governance (guarantee 6); a C-level subject goes to the board ("A complaint about the whole Management Team is received here"; Team Management 8 and 9).
+11. A complaint or concern about the whole Management Team is received here; one about someone working in Governance, including a disputed personal stake of someone working in Governance, is received from the Management Team and handled as a report about Governance (guarantee 6); a subject who is one of the C-level executives (to start, the CEO and the CTO) goes to the board ("A complaint about the whole Management Team is received here"; Team Management 8 and 9; mgmt4-049).
 12. A complaint that surfaces in Business Support's conflict coaching reaches intake only when the person brings it, except where law puts the employer on notice; intake asks coaching for nothing ("A complaint raised in coaching is brought by the person"; Product Team Management 14).
 13. The Employee relations investigator (`mgmt:role/employee-relations-investigator`) takes a complaint from intake to investigation; a holder of the role who is named in the complaint never takes it (third open register, R-25, mgmt3-102, The Board, 10 December 2026).
+14. When every holder of the role that receives the complaint is named in it, the complaint concerns Management Team members and is not recorded here: the Corporate secretary (`mgmt:role/corporate-secretary`) receives it through `mgmt:capability/management-member-complaint-intake` in Governance. Its investigation then follows complaint investigation's guarantee 9 (an outside investigator engaged through Procurement), and the CEO and the CTO decide the outcome jointly, or the board where either is named (fourth open register, R-02, The Board, 11 December 2026; needs agreement from `mgmt-strategy-governance` for the Governance side).
 
 ## Error behaviour
 
@@ -84,7 +88,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | The complaint record is asked for from outside Human Resources | `mgmt.not-permitted.complaint-record-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 8) | Asks for complaint trends in aggregate |
 | A complaint is asked for and none is recorded | `mgmt.not-found.complaint-not-recorded` | Nothing is returned | Checks which complaint is meant |
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
-| The person who would receive the complaint is named in it | `mgmt.undecided.intake-recipient-named-in-complaint` | That person does not record it on this contract (guarantee 13); a holder of the role who is not named takes it | Stops and raises the open question only when no holder of the role is free of the complaint (entry, open question 4) |
+| Every holder of the role that would receive the complaint is named in it | `mgmt.not-permitted.management-member-complaint-in-complaint-intake` (existing; replaces `mgmt.undecided.intake-recipient-named-in-complaint`, fourth open register, R-02) | It is not recorded here (guarantee 14); where only some holders are named, a holder who is not named takes it (guarantee 13) | Brings it to the Corporate secretary in Governance (management member complaint intake) |
 | Who says whether the matter is a complaint or a peer disagreement must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing about it is passed to Business Support; the person may still be offered conflict coaching (guarantee 10) | Stops and raises the open question (entry, open question 5) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.complaint-withdrawn` | The record stays; nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 6) |
 
@@ -116,7 +120,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 
 1. What a complaint holds and in what form (entry, open question 1).
 2. *Settled (third open register, R-25):* the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint (guarantee 13).
-3. A person at intake named in the complaint is settled in part (guarantee 13); who takes the complaint when every holder of the role is named in it is not. A withdrawn complaint is open (entry, open questions 4 and 6). Who may complain is settled (steward survey Human Resources 5).
+3. A person at intake named in the complaint is settled (guarantee 13; and, when every holder of the role is named, guarantee 14, fourth open register, R-02). A withdrawn complaint is open (entry, open questions 4 and 6). Who may complain is settled (steward survey Human Resources 5).
 4. Complaint or peer disagreement: a disagreement is offered coaching (guarantee 10), but who says a matter is one is not recorded, and no context-map row links Employment & separation with Conflict coaching & advice (entry, open question 5).
 5. Where intake learns whether the person complained about is a Management Team member (Inputs).
 6. How long the record is kept (entry, open question 7).

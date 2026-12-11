@@ -52,7 +52,6 @@ operations:
     guarantees: [5, 6]
     errors:
       - "tech.not-found.no-team-risk-to-report"
-      - "tech.undecided.team-risk-not-defined"
     permission: "tech:permission/team-risk-reporting/list-team-risks"
     callers:
       roles:
@@ -61,7 +60,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What a team risk is, and how it is described, is open (contract open question 2)."
+    open_note: "Draft (The Board, P-22, fourth open register): a team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams; the team states it in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm. tech.undecided.team-risk-not-defined is no longer raised (listed for retirement in the fourth register's notes)."
 
   - id: "tech:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft a report of the risks to the Technical Team's own work, commitments and budget, for the Work coordinator to approve."
@@ -88,15 +87,20 @@ operations:
         personal_data: false
         required: always
       - fact: "What a team risk is, and how it is described"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: nothing is defined (contract open question 2)."
-      - fact: "A reporting point"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 3)."
+        required: always
+        note: "Draft definition (The Board, P-22, fourth open register), shared by every team: something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams; stated in the team's own words under P-32's headings, rated low, medium or high for likelihood and for harm. Where the policy entry is kept is not named (contract open question 2)."
+      - fact: "A reporting point"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Draft (P-32, open register 3; P-40, fourth open register): one report each quarter, sent within 15 working days of quarter end."
+      - fact: "Insight from Enterprise risk that concerns the team's reported risks"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "As recorded by record-risk-insight, when there is any; for the team's own use."
     outputs:
       - fact: "A drafted team risk report, awaiting approval"
         to: "tech:role/work-coordinator"
@@ -107,8 +111,6 @@ operations:
       - "tech.not-found.no-team-risk-to-report"
       - "tech.declined.technical-risk-not-reported-as-team-risk"
       - "tech.not-permitted.member-named-in-team-risk-report"
-      - "tech.undecided.team-risk-not-defined"
-      - "tech.undecided.team-risk-reporting-point-not-defined"
       - "tech.undecided.team-risk-scope-not-defined"
     permission: "tech:permission/team-risk-reporting/propose-team-risk-report"
     callers:
@@ -123,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before anything in it reaches the Management Team."
     open: true
-    open_note: "What a team risk is, when reporting happens and which risks from other journeys are reported here are open (contract open questions 2, 3 and 5)."
+    open_note: "What a team risk is (P-22) and when reporting happens (quarterly, within 15 working days of quarter end; P-32, P-40) are drafts from The Board's answers, so tech.undecided.team-risk-not-defined and tech.undecided.team-risk-reporting-point-not-defined are no longer raised here (fourth open register). Which risks from other journeys are reported here is still open (contract open question 5)."
 
   - id: "tech:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Approve a drafted report, so that the team's risks in it are reported to the Management Team, in Enterprise risk."
@@ -167,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted report is reported to the Management Team as it stands."
     open: true
-    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written."
+    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written; the Consensus facilitator records that consensus and the Work coordinator sends the report (P-40; R-26, R-34)."
 
   - id: "tech:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read an approved report of the risks to the Technical Team's own work, commitments and budget."
@@ -204,11 +206,48 @@ operations:
     open: true
     open_note: "The Enterprise risk officer is a caller on the graph edge, the Management domain map and the context-map row for the report (open register tech-068); no cross-domain contract is written yet (contract open question 1)."
 
+  - id: "tech:operation/team-risk-reporting/record-risk-insight"
+    purpose: "Take in the risk insight Enterprise risk shares back on the Technical Team's reported risks, for the team's own use."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk shares insight that concerns the risks the Technical Team reported
+      (fourth open register, mgmt4-041).
+    when_not_to_use: >-
+      It approves nothing and changes neither the work plan, a TMLU nor the operating budget: insight
+      is not an instruction, and what the team does with it is the team's own decision. It sends
+      nothing back.
+    inputs:
+      - fact: "Insight from Enterprise risk that concerns the team's reported risks"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "As mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041). No events entry is written: no cross-domain contract carries the Technical team-report row yet (contract open question 1), and the Technical context-map row is written 'Out to the team', not two-way with risk insight back (contract open question 7)."
+    outputs:
+      - fact: "The risk insight, as received, kept for the team's next report and its own treatment of risks"
+        to: "tech:subdomain/project-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 6]
+    errors: []
+    permission: "tech:permission/team-risk-reporting/record-risk-insight"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
+    open: true
+    open_note: "Operation named by tech-team-management (a Proposal), because mgmt4-041 asks each team's team-risk-reporting tool design to name its consuming operation; it mirrors Business Support's record-risk-insight. Its events entry waits on the Technical team-report contract."
+
 events: []
 
 open_questions:
-  - "No event is emitted: the context-map row for the report now exists (open register tech-068), but no cross-domain contract is written for it yet (contract open question 1)."
-  - "No operation takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6) or an agreed treatment from the Management Team; no context-map row carries either to Project management (contract open question 7)."
+  - "No event is emitted or consumed: the context-map row for the report exists (open register tech-068), but no cross-domain contract is written for it yet (contract open question 1). When it is, the report gets an emits entry and record-risk-insight consumes mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041)."
+  - "record-risk-insight takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6; mgmt4-041). No operation takes in an agreed treatment from the Management Team; the Technical context-map row is not yet two-way (contract open question 7)."
   - "tech:journey/sandbox-isolation-breach (stage 3), tech:journey/mandatory-change-work-planning (stage 4) and tech:journey/budget-tracking-and-adjustment (stage 4) use this capability and were not examined; the propose operation stops on tech.undecided.team-risk-scope-not-defined where their risk is put forward (contract open question 5)."
   - "Whether the Team budget steward approves the financial part of a report is open (contract open question 8); the role is a caller, not an approver."
   - "No review of the personal-data flags by Data Management & Security has been done."

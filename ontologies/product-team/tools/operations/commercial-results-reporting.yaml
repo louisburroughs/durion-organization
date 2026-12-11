@@ -43,7 +43,7 @@ operations:
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
         required: conditional
-        note: "For the team's own product only, as collected by the billing service, read-only; not the booked revenue. On the row Revenue collection & billing operations to Business analytics (third open register pt3-048, round 3). Customer personal data only as Business Support's privacy policy allows; flagged until that policy is applied. No cross-domain contract or event is written yet, so nothing is consumed here."
+        note: "For the team's own product only, as collected by the billing service, read-only; not the booked revenue. On the row Revenue collection & billing operations to Business analytics (third open register pt3-048, round 3). Customer personal data only as Business Support's privacy policy allows; flagged true until that policy is applied (fourth open register pt4-028: flag reviewed and kept). No payment card data passes on this row: card numbers, security codes and other card authentication data stay with the billing provider; only a provider's reference token, the last four digits and the card type may pass, and only where a report needs it (fourth open register P-19, draft). No cross-domain contract or event is written yet (pt4-028: the sending side, mgmt-finance-investor-relations, names the event and writes the contract), so nothing is consumed here."
       - fact: "The team's agreed sales targets and marketing goals"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false

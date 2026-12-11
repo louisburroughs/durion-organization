@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-017, mgmt3-028, mgmt3-044)
   - mgmt:catalog/contract/accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee
   - mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry
+  - mgmt:catalog/contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
 ---
 
 # Financial fraud investigation: capability contract
@@ -112,7 +113,7 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 - Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
 - Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, Decisions from review, "Who owns employee expenses, company cards and financial fraud?"
-- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee`](accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee.md) and [`accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry`](accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry.md) (third open register, mgmt3-017, 10 December 2026; this domain owns the exposed side). The row to Disputes & claims (Risk & Compliance 15) is decided and drawn; its cross-domain contract is still to be written.
+- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee`](accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee.md) and [`accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry`](accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry.md) (third open register, mgmt3-017, 10 December 2026; this domain owns the exposed side). The row to Disputes & claims (Risk & Compliance 15) is carried by [`accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss`](accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss.md) (fourth open register, mgmt4-006, 11 December 2026).
 
 ## Open questions
 

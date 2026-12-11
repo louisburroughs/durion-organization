@@ -25,6 +25,7 @@ digraph G {
   x_mcp_tool_generation__reusable_frameworks_components [label="MCP tool generation\n(AI & Agent Engineering)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_packaging_dissemination__reusable_frameworks_components [label="Packaging &\ndissemination\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_automation_agent_tooling__component_sourcing_build_or_buy [label="Automation & agent\ntooling\n(AI & Agent Engineering)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_technology_portability_migration_methods__component_sourcing_build_or_buy [label="Technology portability\n& migration methods\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_technology_research_experiments__component_sourcing_build_or_buy [label="Technology research &\nexperiments\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_reference_architectures_patterns -> s_technical_standards [label="proven patterns", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   s_architecture_decision_practice_adrs -> s_technical_standards [label="decisions", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
@@ -50,9 +51,9 @@ digraph G {
   m7 [label="standards checks", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_technical_standards -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
   m7 -> x_ci_cd_practices_pipeline_tooling__technical_standards [color="#2b4c78", penwidth=1.8, dir=forward];
-  m8 [label="drafted backup and recovery\nrequirements, for submission", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_reliability_observability_practices__technical_standards -> m8 [color="#2b4c78", penwidth=1.8, dir=none];
-  m8 -> s_technical_standards [color="#2b4c78", penwidth=1.8, dir=forward];
+  m8 [label="drafted backup and recovery\nrequirements, for submission;\nthe check definitions of the\napproved requirements back,\nsent by Standards check\ndefinition", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_technical_standards -> m8 [color="#2b4c78", penwidth=1.8, dir=back];
+  m8 -> x_reliability_observability_practices__technical_standards [color="#2b4c78", penwidth=1.8, dir=forward];
   m9 [label="drafted product ontology\nguideline proposals, for\nsubmission", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_ontology_engineering_methods__technical_standards -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
   m9 -> s_technical_standards [color="#2b4c78", penwidth=1.8, dir=forward];
@@ -68,9 +69,12 @@ digraph G {
   m13 [label="candidates for the vendor,\nlicence and security checks;\nchecks and licence clearance\nback", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_component_sourcing_build_or_buy -> m13 [color="#2b4c78", penwidth=1.8, dir=back];
   m13 -> x_automation_agent_tooling__component_sourcing_build_or_buy [color="#2b4c78", penwidth=1.8, dir=forward];
-  m14 [label="findings from an experiment on\na candidate to buy or build", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_technology_research_experiments__component_sourcing_build_or_buy -> m14 [color="#2b4c78", penwidth=1.8, dir=none];
-  m14 -> s_component_sourcing_build_or_buy [color="#2b4c78", penwidth=1.8, dir=forward];
+  m14 [label="a request for a replacement\nvendor or component that a\nmandatory change needs; the\nbuild-or-buy result back", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_component_sourcing_build_or_buy -> m14 [color="#2b4c78", penwidth=1.8, dir=back];
+  m14 -> x_technology_portability_migration_methods__component_sourcing_build_or_buy [color="#2b4c78", penwidth=1.8, dir=forward];
+  m15 [label="findings from an experiment on\na candidate to buy or build", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_technology_research_experiments__component_sourcing_build_or_buy -> m15 [color="#2b4c78", penwidth=1.8, dir=none];
+  m15 -> s_component_sourcing_build_or_buy [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Technical Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

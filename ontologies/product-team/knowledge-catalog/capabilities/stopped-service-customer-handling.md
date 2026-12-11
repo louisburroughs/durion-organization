@@ -55,11 +55,11 @@ Settled by the sources:
 - The customer disputes the stop or the charge. A person, the Support specialist, takes the case (graph mode reason, "disputes escalate to a person"), and a dispute of the stop is sent to Revenue collection & billing operations, which decides it (steward survey, Finance & Investor Relations 6).
 - Service has been resumed. The customer who asks is told so from the status; the team resumed nothing.
 - The customer has paid and service is not yet resumed. The status shows "paid, resumption pending" and the customer is told so; a resumption still pending after a set time is an incident for Revenue collection & billing operations (Finance & Investor Relations 6).
-- A subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded (Finance & Investor Relations 6); no end date is told to the customer while the period is not published to the team. The period is set as draft: 90 days after the stop, with reminders at 30 and 60 days (open register 3, P-34, The Board, 10 December 2026; needs evidence).
+- A subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded (Finance & Investor Relations 6). The period is set as draft: 90 days after the stop, with reminders at 30 and 60 days (open register 3, P-34, The Board, 10 December 2026; needs evidence), and the customer is told that rule (open register 4, pt4-022); no exact end date is told that billing has not shown the team.
 
 Not settled; each is an open question:
 
-- Whether customer success acts on a stopped account, and how the 90-day period (P-34, draft) is published to the team (open question 5).
+- Whether customer success acts on a stopped account (open question 5).
 - Whether a service credit or refund, decided in Customer success & accounts, may be asked for on a stopped account (open question 6).
 
 ## Rules it depends on
@@ -89,6 +89,6 @@ Jurisdiction: what a customer must be told when a paid service is stopped for no
 2. The steps a customer takes to restore service (how to pay an overdue fee, update a card on file or top up a prepayment); billing holds them and none is published to the team.
 3. No context-map row carries the customer's plan and subscription state from Pricing & subscriptions (Go-to-Market) to Customer support, though the graph relates them.
 4. Settled (steward survey, Finance & Investor Relations 6): a dispute of the stop goes to Revenue collection & billing operations. No context-map row carries it yet.
-5. Whether customer success acts on a stopped account (gap in `pt:journey/stopped-service-enquiry`, stage 3). Partly settled (Finance & Investor Relations 6): a stopped subscription ends after a set period and passes to customer off-boarding; the period is set as draft at 90 days (open register 3, P-34) and is not yet published to the team.
+5. Whether customer success acts on a stopped account (gap in `pt:journey/stopped-service-enquiry`, stage 3). Partly settled (Finance & Investor Relations 6): a stopped subscription ends after a set period and passes to customer off-boarding; the period is set as draft at 90 days (open register 3, P-34), and the customer is told that rule (open register 4, pt4-022; `pt.undecided.off-boarding-after-non-payment` retires).
 6. Whether a service credit or refund may be considered for a stopped account; the domain map places that decision in Customer success & accounts but says nothing of stopped accounts.
 7. What is kept of the enquiry and answer, and for how long (as in `pt:catalog/contract/support-request-handling`, open question 6).

@@ -38,9 +38,9 @@ digraph G {
   m5 [label="advice on training provider\nperformance, renewal and exit,\non request", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_vendor_management__people_practice_training_materials -> m5 [color="#2b4c78", penwidth=1.8, dir=none];
   m5 -> s_people_practice_training_materials [color="#2b4c78", penwidth=1.8, dir=forward];
-  m6 [label="a request for training from\nthe team itself", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_membership_hiring__people_practice_training_materials -> m6 [color="#2b4c78", penwidth=1.8, dir=none];
-  m6 -> s_people_practice_training_materials [color="#2b4c78", penwidth=1.8, dir=forward];
+  m6 [label="a request for training from\nthe team itself; the training\nand materials back", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_people_practice_training_materials -> m6 [color="#2b4c78", penwidth=1.8, dir=back];
+  m6 -> x_membership_hiring__people_practice_training_materials [color="#2b4c78", penwidth=1.8, dir=forward];
   m7 [label="the Business Support Team's\nagreed budget, from which\noutside programmes are bought", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_team_budget_profit_share_allocation__people_practice_training_materials -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
   m7 -> s_people_practice_training_materials [color="#2b4c78", penwidth=1.8, dir=forward];

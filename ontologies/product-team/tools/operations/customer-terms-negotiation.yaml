@@ -97,8 +97,11 @@ operations:
       - fact: "The agreed commercial terms"
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: true
+      - fact: "The team's own approval of the contract, on record"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "pt.not-ready.prices-and-plans-not-set"
       - "pt.not-ready.no-terms-to-negotiate"
@@ -114,7 +117,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus, `pt.not-ready.term-outside-agreed-range-not-agreed`, is defined in errors.md. Settled (third open register P-63): a negotiated discount counts as price against the team pricing limit; a non-price term against the signature limit (contract guarantee 8). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
+    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus, `pt.not-ready.term-outside-agreed-range-not-agreed`, is defined in errors.md. Settled (third open register P-63): a negotiated discount counts as price against the team pricing limit; a non-price term against the signature limit (contract guarantee 8). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15). Settled (fourth open register P-41, C-01 and P-03, The Board, 11 December 2026; draft): a customer contract is approved here by its terms, not its value (contract guarantee 9), and the approval is recorded so Signature routing finds it on record; a non-price term is no longer measured against a value-based signature limit (K-17); one discount's value is also capped by P-03's dollar figure, not set until the first operating budget (guarantee 10). How the approval record reaches Business Support's Signature routing (inside the contract request, or read) is bss-legal's side and not named in the source."
 
   - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
     purpose: "Record that a negotiation ended without agreed terms."

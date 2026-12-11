@@ -13,11 +13,14 @@
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
 # The Board's escalation answers, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/REVISIT.md, E-0 to E-3):
 #          after Business Support's consensus facilitation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
-#          where it is direction and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
+#          where it is input (K-03) and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
 #          facilitator sends the matter and records the decision (R-55). They supersede tech-066 and Q-086/Q-087 (the team sending
 #          a matter to The Board) and the outcome being direction on every matter (Team Management 3 as worded).
 # No separate criteria for a persistent deadlock: any member may escalate once facilitation has failed
 #          (Management Strategy & Governance 7; second confirmation cycle, Q-045).
+# Fourth open register, 11 December 2026 (ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md):
+#          tech4-045 (the team's facilitation request record, closed by help ended), bss4-059 and C54 (The Board's answer
+#          on the Management Team's referral, recorded apart), P-09 (notice that a matter has stalled), R-12.
 # See Open questions in capabilities/escalation-to-management.md.
 Feature: Escalation to Management
   Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution.
@@ -56,7 +59,7 @@ Feature: Escalation to Management
     Given the team's spending exceeds its operating budget and the team cannot cover it by consensus
     When the overspend is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
-    And the Management Team's decision binds the team
+    And the Management Team's decision binds the team once the team and facilitation have both failed
 
   Scenario: The Management Team's decision on a decision that belongs to the team binds the team
     Given a decision that belongs to the Technical Team, and is not a hiring decision, has been escalated after the team and Business Support's facilitation both failed to reach consensus
@@ -90,3 +93,38 @@ Feature: Escalation to Management
     Then the previous agenda stands meanwhile
     And Business Support's consensus facilitation advises first
     And then the Management Team decides, and its decision binds the team
+
+  Scenario: Help ended closes the team's facilitation request even when facilitation succeeds
+    Given the team asked Business Support for consensus facilitation and recorded the request with its reference
+    And the team reached consensus with that help
+    When Business Support's notice that help has ended arrives
+    Then the Consensus facilitator closes the team's record of the request
+    And nothing is escalated
+    And the record holds no outcome and nothing said in facilitation
+
+  Scenario: Help ended for a request the team has no record of closes nothing
+    Given the team has no record of a facilitation request with a given reference
+    When a notice that help has ended arrives for that reference
+    Then nothing is closed
+    And the Consensus facilitator checks the reference with Business Support
+
+  Scenario: Help ended is never a precondition of the team's own decision
+    Given the team asked for consensus facilitation on a matter
+    And no notice that help has ended has arrived
+    When the team's members reach consensus on the matter
+    Then the team's decision stands
+
+  Scenario: The Board's answer on the Management Team's referral is recorded apart
+    Given a matter of the Technical Team that belongs to the team has been escalated to the Management Team
+    And the Management Team could not agree and referred the matter to The Board
+    When The Board's answer comes back to the team
+    Then the Consensus facilitator records it as "The Board's answer, given on the Management Team's referral"
+    And it is kept apart from the team's own consensus
+    And it binds the team, except on a hiring decision, where it is input and the matter goes back to the team
+
+  Scenario: A notice that a matter has stalled is not a decision
+    Given a matter of the Technical Team has been escalated to the Management Team
+    And the Management Team has not decided it within 10 working days
+    When the notice that the matter has stalled reaches the team
+    Then the Consensus facilitator records that the matter has stalled and at which step
+    And the matter stays undecided in the team

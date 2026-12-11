@@ -78,7 +78,6 @@ All `tech.` codes are new and proposed in this run's notes. The `pt.` codes exis
 | It is needed whether load and usage metrics tooling is offered here or in Monitoring tooling provision | `tech.undecided.capacity-usage-metrics-tooling-split` | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 3) |
 | It is needed what is checked before a practice is approved | `tech.undecided.capacity-planning-practice-checks-before-approval` | Nothing is approved on an assumed check | Stops and raises the open question (entry, open question 5) |
 | A practice would say which periods a capacity plan covers | `pt.undecided.capacity-plan-periods-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
-| A practice would say where the tracked cost of capacity comes from | `pt.undecided.capacity-cost-tracking-source-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -110,5 +109,5 @@ Not reported: an edge with Reliability monitoring (`pt:capability/reliability-mo
 1. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row (open register, tech-074). Still needs agreement from `pt-product-development`.
 2. The line with Monitoring tooling provision for load and usage metrics (entry, open question 3).
 3. What prompts a practice, and what is checked before approval (entry, open questions 4 and 5).
-4. What a practice may say on the Product Team's undecided points (entry, open question 6).
+4. What a practice may say on the Product Team's undecided points (entry, open question 6). Where tracked cost comes from is no longer undecided: DevOps reads the providers' figures and reconciliation is Team budget & P&L's job (third open register, pt3-047, a Product Team decision); a practice may describe it and decides nothing. `pt.undecided.capacity-cost-tracking-source-undefined` is no longer cited here (fourth open register, W row pt4-021).
 5. Withdrawing a superseded practice (entry, open question 7).

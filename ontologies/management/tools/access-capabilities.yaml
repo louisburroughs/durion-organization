@@ -214,6 +214,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/billing-operations
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-operations/hand-over-billing-and-revenue-data
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/billing-provider-day-to-day-work
   label: Day-to-day work with the billing provider
   description: Take matters in the billing provider's handling of card payments and sales tax up with the provider and keep their outcomes.
@@ -245,6 +254,15 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
   - pt:role/pricing-steward
+- id: mgmt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-service-configuration/issue-wind-down-notice
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/board-change-administration
   label: Board change administration
   description: 'Carries a change to the board''s membership from nomination to the register of directors: takes up nominations, has the papers prepared, and approves or declines them.'
@@ -391,6 +409,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/break-glass-access-custody/request-emergency-access-use
   - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
+  - mgmt:permission/break-glass-access-custody/list-held-critical-accounts
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -427,9 +446,9 @@ access_capabilities:
   roles:
   - mgmt:role/portfolio-steward
 - id: mgmt:access/calculated-allocation-confirmation
-  label: TODO
-  description: TODO
-  described: false
+  label: Confirming calculated profit participation allocations
+  description: Check a profit participation allocation Business Support calculated against the books, and confirm it or return it.
+  described: true
   permissions:
   - mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books
   - mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation
@@ -461,9 +480,9 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
   - mgmt:role/portfolio-steward
 - id: mgmt:access/capital-allocation
-  label: TODO
-  description: TODO
-  described: false
+  label: Giving Capital planning's part on a funding request
+  description: Tell Product portfolio management whether, and how much, the funding envelopes allow for a team's funding request. Decides nothing.
+  described: true
   permissions:
   - mgmt:permission/capital-allocation/hand-over-funding-request-part
   basis: owned_by
@@ -522,6 +541,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/central-revenue-collection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/central-revenue-collection/record-suspense-money-return
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/certification-evidence-contribution
   label: Contribute evidence to a certification audit
   description: Help gather the evidence for a certification audit from the workplace systems, the asset register and technical knowledge, and see the certifications' status.
@@ -919,9 +947,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/controller-fraud-outside-investigation
-  label: TODO
-  description: TODO
-  described: false
+  label: Run an outside investigation of fraud implicating Accounting
+  description: Ask for an outside investigator to be engaged, instruct the investigator, record and hand over what was found, and read where the investigation stands. Confidential; no AI agent.
+  described: true
   permissions:
   - mgmt:permission/controller-fraud-outside-investigation/hand-over-engagement-request
   - mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction
@@ -1215,10 +1243,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/corporate-vendor-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-vendor-issues-and-exit
+  label: Handling issues with and exits from corporate vendors
+  description: Record issues raised with a vendor of the corporation, prepare and record a decided exit, and hand the contract facts to Disputes & claims when an issue becomes a claim.
+  described: true
   permissions:
   - mgmt:permission/corporate-vendor-management/record-vendor-escalation
   - mgmt:permission/corporate-vendor-management/propose-vendor-exit
@@ -1399,6 +1427,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/dependent-vendor-return
+  label: Returning a vendor every product depends on
+  description: Record, for approval, that a vendor every product depends on goes back to the Technical Team because a check failed or it will not sign on acceptable terms.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/deputy-cover-for-replanning
   label: Seeing deputy cover to replan an absent member's work
   description: Seeing which deputy holds which responsibility of an absent or unavailable member, so that member's work can be replanned.
@@ -1420,16 +1457,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/device-provisioning-and-lifecycle
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
-  - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/disclosure-policy-application
   label: Applying the disclosure policy to one's own material
   description: Reading the policy and checking one's own outside material against it before bringing it to the gate.
@@ -1487,9 +1514,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/dispute-settlement-and-resolution
-  label: TODO
-  description: TODO
-  described: false
+  label: Pass on settlement matters that Disputes & claims does not decide alone
+  description: Hand a settlement above the delegated limit to Governance for the CEO or the board, and ask a Product Team to decide a service credit a settlement would include.
+  described: true
   permissions:
   - mgmt:permission/dispute-settlement-and-resolution/hand-over-above-limit-settlement
   - mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision
@@ -1497,9 +1524,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/due-diligence-support
-  label: TODO
-  description: TODO
-  described: false
+  label: Financial diligence on a counterparty
+  description: Hand Strategy the approved financial findings of diligence on the counterparty to a company-level transaction or product sale.
+  described: true
   permissions:
   - mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
   basis: owned_by
@@ -1553,9 +1580,9 @@ access_capabilities:
   roles:
   - mgmt:role/continuity-and-emergency-coordinator
 - id: mgmt:access/emergency-declaration-and-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Join referrals to an emergency, close it and review its decisions
+  description: Record a further referral against an open emergency, record that an emergency is closed, and record the later review of the binding decisions taken during it.
+  described: true
   permissions:
   - mgmt:permission/emergency-declaration-and-coordination/record-joined-referral
   - mgmt:permission/emergency-declaration-and-coordination/record-emergency-closure
@@ -1619,6 +1646,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/employment-agreements
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/employment-agreements/record-withdrawn-hire-closure
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/employment-close-out
   label: Closing out a leaver's employment
   description: Record a departure, pass on the ending of pay and benefits, give the leaver signal for equipment and accounts, and prepare, approve or decline the close-out of the employment.
@@ -1656,9 +1692,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/enterprise-risk-register
-  label: TODO
-  description: TODO
-  described: false
+  label: Follow up a team's late risk report
+  description: Remind a team whose quarterly risk report is late and mark it "not reported" for the quarter when the report still does not arrive.
+  described: true
   permissions:
   - mgmt:permission/enterprise-risk-register/record-team-report-overdue
   basis: owned_by
@@ -1879,9 +1915,9 @@ access_capabilities:
   roles:
   - mgmt:role/billing-operations-specialist
 - id: mgmt:access/finance-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Testing, reversing and preserving in the finance system
+  description: Record the test of a configuration change, reverse a change in effect, and preserve the records Compliance names under a legal hold where Accounting is not implicated.
+  described: true
   permissions:
   - mgmt:permission/finance-system-configuration/record-configuration-change-test
   - mgmt:permission/finance-system-configuration/withdraw-configuration-change
@@ -1912,9 +1948,9 @@ access_capabilities:
   - mgmt:role/management-budget-steward
   - mgmt:role/payables-specialist
 - id: mgmt:access/financial-fraud-controls
-  label: TODO
-  description: TODO
-  described: false
+  label: Releasing a held transaction
+  description: Release a payment, claim or card spend a fraud control has held, by a role other than the one that requested it. For people only.
+  described: true
   permissions:
   - mgmt:permission/financial-fraud-controls/issue-held-transaction-release
   basis: owned_by
@@ -1953,9 +1989,9 @@ access_capabilities:
   - mgmt:role/investor-relations-officer
   - mgmt:role/treasurer
 - id: mgmt:access/financing-counsel-instruction
-  label: TODO
-  description: TODO
-  described: false
+  label: Instructing financing counsel
+  description: Compare firms and instruct outside financing counsel for a financing, and hand a financing that has become a dispute to Disputes & claims.
+  described: true
   permissions:
   - mgmt:permission/financing-counsel-instruction/propose-financing-counsel-instruction
   - mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
@@ -2130,9 +2166,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/government-inquiry-response
-  label: TODO
-  description: TODO
-  described: false
+  label: Ask for holds and counsel during a government inquiry
+  description: Ask Records management & retention to widen or release the holds Compliance requested for an inquiry, and ask Disputes & claims to instruct outside counsel for it.
+  described: true
   permissions:
   - mgmt:permission/government-inquiry-response/request-legal-hold-widening
   - mgmt:permission/government-inquiry-response/request-legal-hold-release
@@ -2386,9 +2422,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/insurance-programme-management
-  label: TODO
-  description: TODO
-  described: false
+  label: Pass on an insurer's condition of employment
+  description: Pass Talent acquisition a condition of employment an insurer requires, with its source, to be published with the other conditions.
+  described: true
   permissions:
   - mgmt:permission/insurance-programme-management/hand-over-condition-required
   basis: owned_by
@@ -2568,10 +2604,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/joiner-and-leaver-setup
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/joiner-licence-and-leaver-access
+  label: Completing a joiner's licences and closing a leaver's access
+  description: Start the purchase of a licence a joiner lacks, ask for a leaver's access to be revoked, and close the leaver's accounts after the legal hold check.
+  described: true
   permissions:
   - mgmt:permission/joiner-and-leaver-setup/request-missing-licence
   - mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
@@ -2631,6 +2667,25 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/leaver-device-recovery
+  label: Recovering a leaver's device
+  description: Record that a leaver's device came back, or that it did not and Employment & separation is told; nothing is wiped until the legal hold check clears.
+  described: true
+  permissions:
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/leaver-licence-release
+  label: Releasing a leaver's licence
+  description: Record that a leaver's licence is released once the legal hold check has cleared.
+  described: true
+  permissions:
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-release
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/leaver-pay-and-benefits-hand-over
   label: Starting a leaver's final pay and benefits
   description: Pass a decided termination, or the ending of a leaving person's pay and benefits, to Payroll & benefits for settlement.
@@ -3008,6 +3063,17 @@ access_capabilities:
   - mgmt:role/standards-steward
   - mgmt:role/enterprise-risk-officer
   - pt:role/work-coordinator
+- id: mgmt:access/mandatory-change-readiness
+  label: Following the readiness of a mandatory change
+  description: Record the method and tooling the Technical Team supplies for a declared mandatory change, its notice when they cannot be ready, and what the Management Team decided gives way.
+  described: true
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-readiness-notice
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-what-gives-way
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/mandatory-change-technical-judgement
   label: Advise on a mandatory change's scope
   description: Help prepare a mandatory change with technical judgement on its scope and feasibility, and follow its progress.
@@ -3018,17 +3084,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
-- id: mgmt:access/mandatory-cross-team-change-coordination
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
-  - mgmt:permission/mandatory-cross-team-change-coordination/record-readiness-notice
-  - mgmt:permission/mandatory-cross-team-change-coordination/record-what-gives-way
-  basis: owned_by
-  roles:
-  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/market-intelligence-interpretation
   label: Interpreting market intelligence
   description: Record and read market intelligence on technology trends and on signals for the products and new ventures; the Portfolio steward also records key-account input.
@@ -3094,10 +3149,20 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/member-tmlu-record-keeping
+- id: mgmt:access/member-selection
   label: TODO
   description: TODO
   described: false
+  permissions:
+  - mgmt:permission/member-selection/request-screening
+  - mgmt:permission/member-selection/request-training
+  basis: owned_by
+  roles:
+  - mgmt:role/management-membership-steward
+- id: mgmt:access/member-tmlu-record-keeping
+  label: Keeping the Management Team members' TMLU records
+  description: Recording, checking and reading the TMLUs Management Team members agreed by consensus, closing a record, recording a legal hold on it, disposing of a record when its time is up, and handing over an original for a termination case.
+  described: true
   permissions:
   - mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
   - mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
@@ -3147,11 +3212,20 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/non-payment-service-stop
+  label: Ending a long-stopped subscription
+  description: Record the end of a subscription still unpaid 90 days after a stop for non-payment and pass it to the Product Team for off-boarding.
+  described: true
+  permissions:
+  - mgmt:permission/non-payment-service-stop/record-subscription-end
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
+- id: mgmt:access/non-payment-service-stop
   label: TODO
   description: TODO
   described: false
   permissions:
-  - mgmt:permission/non-payment-service-stop/record-subscription-end
+  - mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder
   basis: owned_by
   roles:
   - mgmt:role/billing-operations-specialist
@@ -3192,9 +3266,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/obligations-register-publication
-  label: TODO
-  description: TODO
-  described: false
+  label: Give the register entry for a legally required condition
+  description: Give Talent acquisition the obligations-register entry of a condition of employment the law requires, so the published condition cites it.
+  described: true
   permissions:
   - mgmt:permission/obligations-register-publication/read-required-condition-entry
   basis: owned_by
@@ -3225,9 +3299,9 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
 - id: mgmt:access/offering-filings
-  label: TODO
-  description: TODO
-  described: false
+  label: Passing on a regulator's inquiry about an offering filing
+  description: Pass a securities regulator's inquiry about an offering filing to Compliance, unanswered.
+  described: true
   permissions:
   - mgmt:permission/offering-filings/hand-over-regulator-inquiry
   basis: owned_by
@@ -3374,9 +3448,9 @@ access_capabilities:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
 - id: mgmt:access/own-deadlock-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking the Management Team's own deadlock to The Board
+  description: Handing a matter the Management Team still cannot agree on to The Board, with each member's position and whose matter it is, and recording The Board's answer.
+  described: true
   permissions:
   - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
   - mgmt:permission/own-deadlock-handling/record-board-answer
@@ -3656,9 +3730,9 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
 - id: mgmt:access/periodic-regulatory-disclosure
-  label: TODO
-  description: TODO
-  described: false
+  label: Passing on a regulator's inquiry about a periodic disclosure
+  description: Pass a regulator's inquiry about a periodic disclosure to Compliance, unanswered.
+  described: true
   permissions:
   - mgmt:permission/periodic-regulatory-disclosure/hand-over-regulator-inquiry
   basis: owned_by
@@ -3916,6 +3990,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/realigned-agreement-checking
+  label: Checking a realigned service agreement
+  description: Check, as a follow-up, an agreement realigned to a changed service standard and name any method it makes binding that Standards has not approved.
+  described: true
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-realigned-agreement
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/regulator-history-keeping
   label: Keeping the regulator history
   description: Records dealings with regulators, reads the history and reviews what was recorded.
@@ -3970,15 +4053,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/renewal-and-licence-tracking
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/renewal-and-licence-tracking/record-licence-release
-  basis: owned_by
-  roles:
-  - mgmt:role/corporate-buyer
 - id: mgmt:access/report-to-investors
   label: Report to investors and shareholders
   description: Draft reports to investors and shareholders, approve or decline them, deliver what was approved and read what was delivered.
@@ -4166,9 +4240,9 @@ access_capabilities:
   roles:
   - mgmt:role/billing-operations-specialist
 - id: mgmt:access/sales-tax-oversight
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording the decision on a sales tax difference
+  description: Record Tax & statutory filings' decision on a flagged sales tax difference, before the books or the billing configuration are corrected.
+  described: true
   permissions:
   - mgmt:permission/sales-tax-oversight/record-sales-tax-difference-decision
   basis: owned_by
@@ -4206,18 +4280,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/service-agreement-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/service-agreement-management/propose-service-agreement
-  - mgmt:permission/service-agreement-management/record-service-agreement
-  - mgmt:permission/service-agreement-management/record-agreement-renewal
-  - mgmt:permission/service-agreement-management/record-agreement-realignment
-  basis: owned_by
-  roles:
-  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-agreement-reading
   label: Read the service agreements for Business Support services
   description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
@@ -4229,6 +4291,18 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/service-request-coordinator
   - bss:role/service-demand-analyst
+- id: mgmt:access/service-agreement-recording
+  label: Drafting and recording shared-service agreements
+  description: Draft a first service agreement, record it once both parties agree, and record its renewals and the realignments a changed service standard makes.
+  described: true
+  permissions:
+  - mgmt:permission/service-agreement-management/propose-service-agreement
+  - mgmt:permission/service-agreement-management/record-service-agreement
+  - mgmt:permission/service-agreement-management/record-agreement-renewal
+  - mgmt:permission/service-agreement-management/record-agreement-realignment
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-performance-reviewing
   label: Reviewing shared-service performance
   description: Compare a shared service's reported measures with its agreement, draft the review, approve or decline it, and read the approved result to agree and follow up improvements.
@@ -4239,15 +4313,6 @@ access_capabilities:
   - mgmt:permission/service-performance-review/approve-review
   - mgmt:permission/service-performance-review/decline-review
   - mgmt:permission/service-performance-review/read-review-result
-  basis: owned_by
-  roles:
-  - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/service-standards-alignment
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/service-standards-alignment/check-realigned-agreement
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
@@ -4310,6 +4375,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
+  - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-listing
   - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
   - mgmt:permission/shared-vendor-contract-ownership/hand-over-contract-facts
   basis: owned_by
@@ -4420,15 +4486,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/standards-proposer
-- id: mgmt:access/standards-exception-and-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
-  basis: owned_by
-  roles:
-  - mgmt:role/standards-steward
 - id: mgmt:access/standards-exception-deciding
   label: Decide exceptions and shortfalls
   description: Receive exception requests and shortfall reports, prepare assessments and grant or refuse exceptions.
@@ -4440,6 +4497,15 @@ access_capabilities:
   - mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
   - mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
   - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/standards-exception-lapse-review
+  label: Reviewing a standards exception at its lapse
+  description: Record whether a granted exception to a standard ends, is renewed or becomes a change to the standard when it lapses.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
@@ -4597,15 +4663,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
-- id: mgmt:access/supplier-risk-and-exit-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
-  basis: owned_by
-  roles:
-  - mgmt:role/corporate-buyer
 - id: mgmt:access/supplier-risk-and-exit-preparation
   label: Assess supplier risk and prepare exits
   description: Prepare, accept or decline the assessment of the risk of losing a vendor Durion depends on and the plan for leaving or replacing it.
@@ -4666,6 +4723,15 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/support-effect-approval
+  label: Approving a support resolution that cannot be undone
+  description: Confirm, as a person, a support resolution's effect that cannot be undone or reaches outside the corporation before it takes effect.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-support-agent
 - id: mgmt:access/take-cash-receipts-into-the-cash-plan
   label: Take cash receipts into the cash plan
   description: Read the revenue collected and have the cash receipts supplied for the cash forecast.
@@ -4761,18 +4827,18 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-and-consolidated-bookkeeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Registering a team's agreed budget
+  description: Register a team's agreed operating budget once in its books, as a fact the team owns, for Payables and spend reports to read.
+  described: true
   permissions:
   - mgmt:permission/team-and-consolidated-bookkeeping/record-agreed-budget
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-decision-recording
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording the Management Team's own decisions
+  description: Recording a decision the Management Team reached, recording a correction to it, and proposing that a recorded decision be reopened.
+  described: true
   permissions:
   - mgmt:permission/team-decision-recording/record-received-decision
   - mgmt:permission/team-decision-recording/record-decision-correction
@@ -4885,9 +4951,9 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
 - id: mgmt:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Reporting the Management Team's own risks
+  description: Gathering the inputs for the team's risk report, proposing the report, recording the team's agreement to it, handing it over to Enterprise risk and reading it afterwards.
+  described: true
   permissions:
   - mgmt:permission/team-risk-reporting/list-team-risk-inputs
   - mgmt:permission/team-risk-reporting/propose-team-risk-report
@@ -5155,9 +5221,9 @@ access_capabilities:
   roles:
   - mgmt:role/corporate-secretary
 - id: mgmt:access/treasury-controls-administration
-  label: TODO
-  description: TODO
-  described: false
+  label: Releasing a payment run
+  description: Release a planned payment run to the bank. For people only; the releaser holds no payables or scheduling duty (R-13).
+  described: true
   permissions:
   - mgmt:permission/treasury-controls-administration/issue-payment-run-release
   basis: owned_by
@@ -5373,6 +5439,7 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/workplace-asset-register/record-device-asset-status
+  - mgmt:permission/workplace-asset-register/request-overdue-device-decision
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -5460,12 +5527,3 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
-- id: mgmt:access/workplace-user-support
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-support-agent

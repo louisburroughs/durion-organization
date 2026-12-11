@@ -7,7 +7,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 # Roles named here are candidate roles from the graph; none is agreed.
 # The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
 # policy content The Board set in the third open register; they are draft until the apply is confirmed.
@@ -48,6 +49,20 @@ Feature: Marketing template provision
     When a team looks for the template
     Then the template is not presented as a shared template
     And the template is in the archive
+
+  Scenario: An archived template can be read for reference
+    Given a retired marketing template is in the archive
+    When a team asks to read the archived template
+    Then the team can read it without a request or an approval
+    And it is marked "archived: for reference, not for new work"
+    And it shows its retirement date and, where one exists, the template that replaced it
+    And it is not presented as a shared template for new work
+
+  Scenario: The marketing methods steward sets a template's review date
+    Given the marketing methods steward approves a marketing template for publication
+    When the template is published
+    Then the steward records its review date, one year from publication
+    And the steward brings the date forward when usage reports show no use for six months
 
   Scenario: A template whose built-in rule has changed is flagged, not withdrawn
     Given a published template carries a constraint that has changed

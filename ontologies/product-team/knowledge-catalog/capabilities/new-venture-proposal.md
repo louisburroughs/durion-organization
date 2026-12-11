@@ -61,7 +61,7 @@ Not settled; each is an open question:
 - [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): the decision to propose is a collective decision.
 - Product Team domain map, Product Evolution: "Proposing a new ontology or application. The Management Team decides whether to authorize a new venture." and the reserved column ("Replace the product mandate with an entirely new product"). No catalog entry states this rule yet; the decision it reserves sits in Product portfolio management.
 - Product Team context map, design rule 4: "Reserved decisions are explicit. The Management Team decides on ventures".
-- Product Team domain map, open question 5: incubation criteria for new products are not defined.
+- Incubation criteria for new products are set per venture: Product portfolio management sets the envelope, time box and milestones when it authorizes the venture, within the portfolio envelope Capital planning sets, with a standing default review (fourth open register P-36 and C-08, The Board, 11 December 2026; draft). A proposal is not judged against them here.
 
 ## Used by
 
@@ -80,7 +80,7 @@ Not settled; each is an open question:
 
 1. The Management journey's trigger says "a Product Team, the Technical Team or the Management Team submits a new product or ontology proposal". This capability is a Product Team's; how a proposal from the Technical Team or the Management Team is prepared, and whether it uses the four stage 1 capabilities, is not recorded.
 2. Whether every part (opportunity assessment, proposed ontology, business model outline) must be present for a proposal to be submitted. The journey places them before submission; no decision makes them conditions.
-3. What a proposal must contain and what the Management Team decides it against: the incubation criteria are open (domain map, open question 5).
+3. What a proposal must contain and what the Management Team decides it against. *Settled for incubation criteria (fourth open register P-36, C-08):* set per venture at authorization, no company-wide figures.
 4. Withdrawal, resubmission after a decline, and what the team may do while the decision is pending.
 5. Whether the proposal is recorded in the team decision record, and whether the decision received is.
 6. Whether the proposal names people (for example members willing to join the venture). *Proposed:* it names none; whether members of the proposing team may join is undecided (gap in `pt:journey/authorized-venture-handover`).

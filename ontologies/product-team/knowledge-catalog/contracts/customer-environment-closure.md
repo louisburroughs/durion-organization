@@ -25,6 +25,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
+  - pt:catalog/contract/backup-and-restore-operation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (P-53; pt4-059)
 ---
 
 # Customer environment closure: capability contract
@@ -51,6 +53,7 @@ Promises Customer success & accounts that, on its call, a departing customer's e
 | The closed environment | That the customer's environment and access in the product are closed | DevOps | no |
 | A request to remove access | That access to the customer's environment is to be revoked | Identity & access management, Business Support Team (context map, "access requests"; `pt:journey/customer-environment-closure`, stage 4), for Durion people's access only; the customer's own user accounts are closed here (third open register, pt3-047; open question 5) | yes: whose access; held in Identity & access management |
 | Confirmation of the closure | That the environment is closed and the data returned, kept or deleted, and which | Customer success & accounts (`pt:catalog/contract/customer-off-boarding`, input "That a step has been done where it sits"); in a retirement, the Retirement coordinator. Open: no context-map row | Open, as the closure call |
+| The closure's disposal confirmation | That deletion from production is done, and the date the backups holding the customer's data expire (guarantee 7; pt4-059 option A) | Product retirement execution (Product Evolution), in a retirement (`pt:catalog/contract/product-retirement-execution`, input of the same name); kept in DevOps otherwise | no |
 
 ## Preconditions
 
@@ -66,9 +69,10 @@ Promises Customer success & accounts that, on its call, a departing customer's e
 3. Data a legal hold or the retention schedule keeps is kept, and the closure is not confirmed as having deleted it ("Customer data under a legal hold or kept by the retention schedule is not deleted").
 4. No closure is prepared without a closure call; it ends no subscription, stops no billing and deals with the customer on nothing but the return of its data ("No environment is closed without a call from Customer success"; off-boarding rule, statement 2).
 5. In a retirement each customer's closure is called for, approved by the Delivery engineer, carried out and confirmed per customer in the same way (Customer Experience 9), and the product itself is not switched off here; it decides no retirement ("In a retirement each customer's environment is closed and the product is not switched off here"). Each closure's confirmation, or its record as an exception, is what the product's switch-off waits for (Product Development 12; `pt:catalog/contract/production-infrastructure-operation`, precondition 4).
-6. The customer's own user accounts in the product are closed here, in DevOps, as part of the approved closure; Identity & access management is asked only to remove Durion people's access, since it covers Durion's people only (third open register, pt3-047 `customer-access-closure-scope`, retired, 10 December 2026, with `bss-data-management-security`'s consent; *draft*, no scenario yet).
+6. The customer's own user accounts in the product are closed here, in DevOps, as part of the approved closure; Identity & access management is asked only to remove Durion people's access, since it covers Durion's people only (scenario "The customer's own user accounts are closed here and Identity & access management removes only Durion people's access"; third open register, pt3-047 `customer-access-closure-scope`, retired, 10 December 2026, with `bss-data-management-security`'s consent; *draft*).
+7. Deletion follows P-53's disposal method as Backup and restore operation states it (`pt:catalog/contract/backup-and-restore-operation`, guarantee 8); this contract cites it and does not restate it. For each closed customer the closure keeps its own confirmation, that deletion from production is done and the date the backups holding the customer's data expire, and that confirmation is the record of disposal Product retirement execution cites in a retirement (scenario "A closure confirms deletion from production and the backup expiry date"; fourth open register, pt4-059 option A, 11 December 2026; P-53 is draft policy and needs evidence).
 
-It promises nothing about what is returned, in what form or by when, how deletion reaches backups, or what evidence of deletion is kept (open questions 3 and 4).
+It promises nothing about what is returned, in what form or by when (open question 4).
 
 ## Error behaviour
 
@@ -88,7 +92,7 @@ It promises nothing about what is returned, in what form or by when, how deletio
 | The customer withdraws its cancellation after a closure is called for | `pt.withdrawn.closure-call-withdrawn` | Nothing further is closed, returned or deleted. Open: what happens to a step already done (open question 7) | Open |
 | A call, the data rules or a confirmation is to cross to or from DevOps and no agreed message carries it | `pt.undecided.off-boarding-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 1) |
 | It must be said what is returned, in what form or by when, or what evidence of deletion is kept | `pt.undecided.customer-data-return-terms` | Nothing is returned or deleted on an assumed term | Stops and raises the open question (open question 4) |
-| It must be said how deletion reaches backups | `pt.undecided.deletion-from-backups` | No backup is altered on an assumed rule; the closure is not confirmed as having deleted data from backups | Stops and raises the open question (open question 3) |
+
 ## Rules enforced
 
 - `pt:catalog/policy/team-carries-out-customer-off-boarding`: precondition 1 and guarantees 1 and 4 (DevOps closes the environment; Customer success & accounts carries out the off-boarding; Pricing & subscriptions ends the subscription).
@@ -96,6 +100,7 @@ It promises nothing about what is returned, in what form or by when, how deletio
 - `mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`: precondition 4 and guarantee 5.
 - `bss:catalog/policy/access-follows-access-policy`: the output "A request to remove access".
 - Precondition 3 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
+- Guarantee 7 cites P-53 (Product Team `decisions-steward-survey.md`, draft policy) through `pt:catalog/contract/backup-and-restore-operation`, guarantee 8 (pt4-059 option A).
 
 ## Related capabilities
 
@@ -108,7 +113,7 @@ Edges within `pt:journey/product-retirement` only. Report only; proposed, not in
 | `bss:capability/contract-ending-and-transfer-support` | precedes | `pt:capability/customer-environment-closure` | Stage 3 before stage 4. Mere order |
 | `pt:capability/customer-environment-closure` | precedes | `pt:capability/production-infrastructure-operation` | Stage 4 before stage 7: customers' environments are closed before the product is switched off. No longer mere order: the switch-off requires every closure confirmed or recorded as an exception (Product Development 12); proposed to become `requires` from Production infrastructure operation, not yet in the graph |
 
-Not reported: an edge with `bss:capability/records-disposal` (stage 6). It is on stage 5 of `pt:journey/customer-environment-closure` beside this capability, and how the two divide deletion is open (open question 3). Nor a `requires` on `mgmt:capability/product-succession-and-retirement` (precondition 4): that capability's decision reaches this one only through Product retirement execution.
+Not reported: an edge with `bss:capability/records-disposal` (stage 6). It is on stage 5 of `pt:journey/customer-environment-closure` beside this capability as the source of the rule, not of the deletion (pt4-059, `bss-data-management-security`'s condition). Nor an edge with `pt:capability/backup-and-restore-operation` on that stage: guarantee 7 cites its guarantee 8 and no source names an edge type. Nor a `requires` on `mgmt:capability/product-succession-and-retirement` (precondition 4): that capability's decision reaches this one only through Product retirement execution.
 
 ## Links
 
@@ -124,8 +129,8 @@ Question 2 is settled; the rest are parked.
 
 1. **No context-map row reaches DevOps for off-boarding:** the closure call, the confirmation, the data rules and the tools.
 2. **Who calls for closure in a retirement, and whether the Delivery engineer approves each closure or the set.** Settled (Customer Experience 9): one off-boarding case per customer in Customer success & accounts calls for each closure, and each is approved per customer.
-3. **How deletion reaches backups**, and how deletion divides between this capability, Backup and restore operation and Records disposal (Business Support Team).
-4. **What is returned, in what form and by when; what evidence of deletion is kept.** No law is stated.
+3. **How deletion reaches backups.** Settled (fourth open register, pt4-059 option A, 11 December 2026): P-53's method is stated once in Backup and restore operation (its guarantee 8); this capability cites it and keeps its own confirmation (guarantee 7); Records disposal is where the rule comes from. `pt.undecided.deletion-from-backups` is no longer cited here.
+4. **What is returned, in what form and by when.** No law is stated. The evidence of deletion is now P-53's disposal record (guarantee 7).
 5. **Customer user accounts.** Settled (third open register, pt3-047, 10 December 2026): closed here, in DevOps; Identity & access management covers Durion's people only (guarantee 6). `pt.undecided.customer-access-closure-scope` is retired.
 6. **One approval or one for each irreversible step.**
 7. **A withdrawn cancellation after a closure has begun; a customer that does not take its data.**

@@ -202,6 +202,50 @@ operations:
     open: true
     open_note: "Whether a Product Team role (the Pricing steward, the Delivery engineer) may read the configuration of its own product's plans depends on the split (contract open question 1); none is a caller."
 
+  - id: "mgmt:operation/billing-service-configuration/issue-wind-down-notice"
+    purpose: "Give a wound-down product's customers notice, at least 60 days before billing ends, of the date billing ends."
+    kind: command
+    when_to_use: >-
+      Use it once the end date of a product being retired, sold or spun off is known and its plans
+      are to be withdrawn, at least 60 days before billing for it ends (P-35, draft).
+    when_not_to_use: >-
+      It decides no retirement and sets no end date: Product portfolio management does. It
+      refunds nothing (unused prepayments are refunded in Refund and credit issuance, P-36). It
+      never lets billing end fewer than 60 days after the notice; a customer contract or a law
+      that asks for more notice wins (K-19).
+    inputs:
+      - fact: "The end date of billing for a product being wound down"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Through the retirement decision, as Period close also takes the end date. No context-map row names this fact to Revenue collection & billing operations; the widened row for the withdrawal of a retired product's plans (pt4-043) carries the configuration from the Product Team."
+      - fact: "The current configuration"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "Which customers are on the product's plans."
+    outputs:
+      - fact: "The notice to the customer that billing ends"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: []
+    guarantees: [11]
+    errors:
+      - "mgmt.not-permitted.billing-end-before-wind-down-notice-period"
+    permission: "mgmt:permission/billing-service-configuration/issue-wind-down-notice"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "not named yet: no source names who approves a wind-down notice before it is sent (open point, fourth open register apply)"
+      moment: before_effect
+      what_is_approved: "The wind-down notice, before it is sent to the customer."
+    open: true
+    open_note: "Added in the fourth open register apply (W row mgmt4-004) for the accepted P-35 (third open register, draft, needs evidence). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C). The notice's content and channel are not defined; the error code is proposed in the apply notes and not yet in errors.md. Whether a state's law asks for more notice is not checked (E-02 parked). Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
+
 events:
   - id: "tech:event/billing-service-sourcing/standard-billing-service-sourced"
     direction: consumes

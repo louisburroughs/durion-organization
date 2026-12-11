@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/anonymised-pattern-sharing]
-sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, mgmt:catalog/capability/retention-risk-review, mgmt:catalog/contract/retention-risk-review, mgmt:catalog/policy/people-risk-reported-in-aggregate-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-16)]
+sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, mgmt:catalog/capability/retention-risk-review, mgmt:catalog/contract/retention-risk-review, mgmt:catalog/policy/people-risk-reported-in-aggregate-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-16), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-063)]
 ---
 
 # Anonymised pattern sharing
@@ -69,7 +69,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/engagement-and-retention-review`, stage 3, "Use of anonymised coaching patterns". This entry, its specification and its contract were written for this use.
-- `bss:journey/anonymised-pattern-sharing` (home journey), stages 1 and 3. Listed from the graph; covered where its sources are clear.
+- `bss:journey/anonymised-pattern-sharing` (home journey), stages 1 and 3. Listed from the graph; covered where its sources are clear. The fourth open register (bss4-063, option (b)) moves the check for re-identification risk from stage 2 to a new stage 4, scoped to patterns that leave Business Support, before the kaizen and gemba walks (stage 5); once the graph follows, this capability is used at stages 1 and 2 (distillation; exchange between the two kinds of coaching). Treating a pattern shown in a walk with other teams as leaving Business Support is *Proposed*. Which capability holds the check stays open (contract open question 3).
 
 ## Specification
 

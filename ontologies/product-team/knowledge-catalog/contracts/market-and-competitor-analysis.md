@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-36, C-08)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
@@ -56,7 +57,7 @@ Promises whoever drafts positioning or sets prices and plans that a market study
 5. A market study records the method and version used; for a new product with no history it states market evidence and baselines, recorded as starting values without judgement; a retired method does not stop a study in progress, which is marked as done with a retired method ("A market study records its method and version"; steward survey, Go-to-Market 8).
 6. Marketing studies the market of a new product idea; the opportunity assessment uses an approved study where one exists, and the study is not a condition of the assessment ("A market study for a new product idea is used where it exists"; steward survey, Product Evolution 9).
 
-It promises nothing about how recent a study is, about which sources were used, or about whether a new product idea meets incubation criteria, none of which is defined.
+It promises nothing about how recent a study is or about which sources were used, neither of which is defined. It does not judge whether a new product idea meets incubation criteria: there are no company-wide criteria, and Product portfolio management sets each venture's envelope, time box and milestones when it authorizes it (P-36, The Board, fourth open register; C-08).
 
 ## Error behaviour
 

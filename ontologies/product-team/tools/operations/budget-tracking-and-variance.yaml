@@ -51,7 +51,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: open
-        note: "Usage is never a basis for charging; what the report adds is open (contract open question 5). Read by the Team finance steward for its own team only (R-09); no group under 5 is reported (P-15)."
+        note: "Usage is never a basis for charging; what the report adds is open (contract open question 5). Read by the Team finance steward for its own team only (R-09; the Team finance steward is the Product Team's budget steward, fourth open register, R-14); no group under 5 is reported (P-15)."
       - fact: "The tracked capacity cost: what running the product cost in cloud and technology capacity, from the providers' own figures"
         from: "pt:subdomain/devops"
         personal_data: false

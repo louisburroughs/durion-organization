@@ -221,6 +221,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: always
+        note: "Includes a stale permission entry flagged by the Technical Team's tool catalog refresh, named as a finding; blocking only under an approved standard or an adopted check (fourth open register, tech4-062; contract guarantee 8)."
       - fact: "Recurring questions the approved catalog does not answer"
         from: "pt:subdomain/customer-support"
         personal_data: false

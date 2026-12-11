@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-19, bss4-073)
 ---
 
 # Standard billing integration: capability contract
@@ -65,8 +66,9 @@ Customers' billing and payment data are neither an input nor an output: the Tech
 6. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario; `pt:catalog/contract/billing-integration-operation`, guarantee 4).
 7. No integration is provided to a billing service other than the one standard billing service ("No integration is provided to a billing service other than the one standard billing service"; same policy, point 1).
 8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval in `tech:capability/component-maintenance-and-release`; this capability builds and changes the integration and has no approval of its own, and its approve operation is removed (tech-048, 9 December 2026). This capability publishes no release and emits no release event: the publish operation and its event are folded into Component maintenance and release, which emits `tech:event/component-maintenance-and-release/billing-integration-released` for a release of the integration, so a Product Team gets one event for one release (Q-122, confirmed 10 December 2026; that contract's guarantee 14).
+9. The integration is built so that payment card data stays with the billing provider: card numbers, security codes and other card authentication data are not passed into any Durion store, report, log or AI-agent context. Only the provider's reference token, the last four digits and the card type may pass on, and only where a report needs it. This follows The Board's answer P-19 (option A, fourth open register, bss4-073, 11 December 2026). That answer is rule text for Business Support's privacy requirements and security policy, which own it; it is cited here, not set, and is draft. No scenario states it yet.
 
-It promises nothing about what was checked before approval, about when a Product Team takes a release, or about what data the integration handles once a product runs it (open questions 1, 2 and 4).
+It promises nothing about what was checked before approval, about when a Product Team takes a release, or about what billing data other than card data the integration handles once a product runs it (open questions 1, 2 and 4).
 
 ## Error behaviour
 
@@ -83,7 +85,7 @@ The first two codes exist in the team's `errors.md` or are proposed by Billing s
 | A change is to be released and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 1) |
 | It is needed whether, or by when, a Product Team must take a release, or how teams are told | `tech.undecided.billing-integration-release-uptake` | The release stays available; no product is changed (guarantee 6) | Stops and raises the open question (entry, open question 2) |
 | It is needed whether work on the integration may start before the provider's contract is signed | `tech.undecided.integration-before-contract-signed` | Nothing is released on an assumption | Stops and raises the open question (entry, open question 3) |
-| It is needed what billing and payment data the integration handles, or which security and privacy policy it must meet | `tech.undecided.billing-integration-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 4) |
+| It is needed what billing and payment data the integration handles, other than payment card data (settled by P-19, guarantee 9), or which security and privacy policy it must meet | `tech.undecided.billing-integration-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -118,7 +120,7 @@ No edge to Billing provider management or Company software administration (same 
 1. What is checked before a change is approved (entry, open question 1).
 2. Uptake of a release: whether and by when a team must take it, and how teams are told (entry, open question 2). Guarantee 6 says only that a release changes no product by itself.
 3. Whether the provider's contract must be signed before work on the integration starts (entry, open question 3): precondition 1 asks only for the selection.
-4. What billing and payment data the integration handles and which policy applies (entry, open question 4).
+4. What billing and payment data the integration handles and which policy applies (entry, open question 4). Payment card data is settled by The Board's answer P-19 (guarantee 9); other billing data, and the Business Support policy entry that will carry P-19's text, are still open.
 5. The billing requirements reach Reusable frameworks & components on no context-map row; the row to Product Teams ends in Product engineering while the capability that runs the integration sits in DevOps (entry, open question 5).
 6. What follows a faulty release (entry, open question 6).
 7. No law is stated. Card-data and sales-tax rules that bear on an integration (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

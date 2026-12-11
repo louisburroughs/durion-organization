@@ -69,7 +69,8 @@ operations:
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "pt.not-ready.catalog-version-not-recorded"
       - "pt.not-permitted.publishing-changes-no-meaning"
-      - "pt.undecided.publication-outside-the-team"
+      - "pt.not-ready.publication-not-decided-by-team"
+      - "pt.not-permitted.catalog-licensing-reserved"
     permission: "pt:permission/approved-knowledge-publishing/publish-approved-catalog"
     callers:
       roles:
@@ -175,7 +176,7 @@ events:
 
 open_questions:
   - "No operation makes the published language available to a receiving team or successors, by design: in a product transfer the capability does nothing of its own; the bundle passes by Product handover and the version history on the row to Product succession & continuity (third open register, pt3-043.3, 10 December 2026; contract guarantee 7)."
-  - "No operation publishes catalog content outside the team: who makes an explicit publication decision is not recorded (contract open question 2)."
+  - "No operation publishes catalog content outside the team. Decided (third open register, pt3-045 open question 7; fourth open register, pt4-063): a publication outside the team is the team's consensus decision on row 130, and licensing stays reserved outside the team; publish-approved-catalog stops with pt.not-ready.publication-not-decided-by-team or pt.not-permitted.catalog-licensing-reserved (both proposed, for the steward) (contract guarantee 5, open question 2)."
   - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 4)."
   - "The three events have no consuming side yet: the receiving capabilities have no tool design."
   - "Decided 7 December 2026 (Product Evolution 16): the version is recorded at approval, before publishing, and the change is in force from release (contract precondition 2, guarantee 6)."

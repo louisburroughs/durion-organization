@@ -240,8 +240,10 @@ operations:
       approver_role: "tech:role/observability-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the finding is sent once to Security operations & incident response (third open register, tech3-035)."
-    open: true
-    open_note: "Added by the third open register (tech3-035); draft name. No cross-domain contract or event realizes the Q-085 finding row, so the finding is an output fact. Whether the graph shows a relates_to edge to Security operations & incident response, as tech3-028 does for Monitoring tooling provision, is not decided."
+    open: false
+    open_note: ""
+    # Open note cleared by the fourth open register, tech4-057: the graph draws tech:capability/agent-action-observability
+    # relates_to bss:subdomain/security-operations-incident-response, as tech3-028 does for Monitoring tooling provision.
 
 events:
   - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
@@ -258,3 +260,4 @@ open_questions:
   - "No operation supports legal holds or retention: no row brings the rules here, and the holder carries them out (contract open question 8)."
   - "No operation withdraws superseded tooling: no capability covers retiring monitoring tooling."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
+  - "hand-over-security-relevant-finding sends its finding as an output fact on the Q-085 finding row: no cross-domain contract or event of this capability realizes the row. The graph edge to Security operations & incident response is drawn by the fourth open register (tech4-057), with props.role 'destination of a security-relevant finding about recommended observability tooling built on the agent action trail, once, for vulnerability tracking'."

@@ -34,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; assessment of technology partners and alliances); Portfolio steward (`mgmt:role/portfolio-steward`; fit of a partnership with the product portfolio).
-- In `tech:journey/research-partnership`, stage 2, the Chief technology officer takes part on the Technical Team's behalf; the Technology researcher (`tech:role/technology-researcher`) brings the research partnership in stage 1.
+- In `tech:journey/research-partnership`, stage 2, the Chief technology officer takes part, puts the request to the Management Team and records its answer (The Board, R-11, 11 December 2026); the CEO stays accountable for the capability as a whole; the Technology researcher (`tech:role/technology-researcher`) brings the research partnership in stage 1.
 
 ## How it is done
 
@@ -90,7 +90,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Settled (Strategy & Governance 1): the decision to pursue or decline a partnership is the Management Team's consensus; the graph's accountable role is still a candidate.
-2. Settled in part (Talent Development 11): a research partnership needs the Management Team's agreement and a research agreement before anything is shared. Whether it counts as a strategic partnership is not stated.
+2. Settled (Talent Development 11; Q-084; mgmt4-052 and R-11, fourth open register, 11 December 2026): a research partnership needs the Management Team's agreement and a research agreement before anything is shared. It comes here as the Technical Team's "Request for the Management Team's agreement to a research partnership" from Research partnership coordination, naming the partner organisation only; the Chief technology officer (`mgmt:role/chief-technology-officer`) puts it to the Management Team and records the answer, which goes back on the same two-way row.
 3. Settled in part (Strategy & Governance 2): a partner reaches Strategy only through the domain that owns the relationship (an investor through Existing investor relations, a key account through its Product Team); the context-map rows are not yet written. No context-map row carries a potential partner from a Product Team, the Business Support or Technical Team, or Existing investor relations into Strategy, or a partner from Strategy to Compliance (screening), Enterprise risk or Business Support's Contract support. Reported as hand-overs with no row.
 4. What "blocked" in screening means for the plan, and whether negotiation may start while a match awaits Compliance's decision (also open in the screening entry).
 5. Whether a partnership agreement is a contract "above a team's delegated limit" (no team limit applies to a corporate contract; open in the above-limit signature entry, question 5), and whether the board approves a partnership.

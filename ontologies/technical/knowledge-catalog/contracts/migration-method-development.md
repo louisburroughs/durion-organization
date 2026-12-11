@@ -26,6 +26,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126, J5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-30 item 4)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-034)
 ---
 
 # Migration method development: capability contract
@@ -63,6 +65,7 @@ Promises the Technical Team, and the capabilities of its subdomain that try, sup
 4. Developing a method does no work of a change in any product, runs nothing in production, sets no date, selects no vendor and supplies no tooling ("Developing a migration method does no work in a product and runs nothing in production"; Technical domain map, Decisions from review; Management policy, points 2 and 3; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 5. A method developed here is not a recommendation and requires nothing of any team on this capability's authority ("A migration method developed here asks nothing of any team by itself"; Technical domain map, purpose; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
 6. The method of a declared mandatory change is not drafted or supplied here ("The method of a declared mandatory change is not drafted here"): Cross-team migration method drafts and supplies it (`tech:journey/mandatory-change-method-supply` stage 3; its `propose-migration-method` operation). This capability keeps portability needs that are not tied to a declared change; the trial before supply runs through Technology transfer experiments in both cases (Experimentation & Innovation 8; Q-126, confirmed by The Board on 10 December 2026, C-30 item 4).
+7. A method is recorded as preserving the ontology only when, against a product's catalog and graph, nothing covered before is uncovered after, no new inconsistency is found and every scenario that passed before still passes; any loss is listed with the method as a gap, and nothing is blocked: the method stays recorded and may still be tried, offered or improved ("A loss found against a product's catalog is listed as a gap and blocks nothing"; The Board, P-83, tech3-066, 10 December 2026; fourth open register, tech4-034).
 
 Not promised, because nothing recorded supports it: that a method preserves the ontology when it has been tried only on a sample application, which has no product catalog and graph to measure against (it is marked "ontology check missing"; Experimentation & Innovation 9, open register tech-053).
 

@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
 ---
 
 # Claim pursuit: capability contract
@@ -81,7 +83,7 @@ Codes are *new* unless marked; new ones are proposed in this run's notes and are
 | Something is to be agreed with the other party as part of pursuing the claim | `mgmt.declined.settlement-not-agreed-in-claim-pursuit` | Nothing is agreed (guarantee 5) | Takes it to dispute settlement and resolution |
 | Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (existing) | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
 | A supplier failure is raised for pursuit and whether it has become a claim is not defined (the hand-over once it is one is decided, C-19) | `mgmt.undecided.vendor-issue-to-claim-handover` (existing; meaning narrowed by the third open register, mgmt3-044) | Nothing is pursued on an assumed point | Stops and raises the open question; the matter goes to intake to be confirmed as a claim |
-| The figure for the delegated limit or for the board's material figure is needed and has no value, or the CEO's decision on it is not yet on Governance's list (who decides is decided: the Disputes and claims lead inside the limit, the CEO in between, the board for a material matter; third open register, P-24 and R-18) | `mgmt.undecided.claim-pursuit-decision-authority` (meaning narrowed, see apply-3 notes) | Nothing is pursued on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
+| The dollar value of the delegated limit (1% of the annual operating budget per matter) or of the material line (5%) is needed and has no value because the first operating budget is not yet approved, or the CEO's decision on it is not yet on Governance's list (who decides is decided: the Disputes and claims lead inside the limit, the CEO in between, the board for a material matter; third open register, P-24 and R-18; the shares, fourth open register, P-01) | `mgmt.undecided.claim-pursuit-decision-authority` (meaning narrowed again, see apply-4 notes) | Nothing is pursued on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
 | It must be known whether outside counsel is needed for this pursuit | `mgmt.undecided.counsel-need-for-claim-pursuit` | Nothing is assumed about counsel | Stops and raises the open question (entry, open question 2) |
 | What must be done by when depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
 

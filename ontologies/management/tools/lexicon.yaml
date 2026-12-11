@@ -1718,6 +1718,7 @@ entries:
   - mgmt:operation/employment-agreements/propose-agreement-update
   - mgmt:operation/employment-agreements/approve-employment-agreement
   - mgmt:operation/employment-agreements/record-agreement-acceptance
+  - mgmt:operation/employment-agreements/record-withdrawn-hire-closure
   documents: []
   related: []
 - key: mgmt:term/employment-eligibility-verification
@@ -3569,6 +3570,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-participation
   - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []

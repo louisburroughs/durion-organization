@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 18)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-22, mgmt3-066)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-02, mgmt4-062)
 ---
 
 # Risk assessment and treatment: capability contract
@@ -32,7 +34,7 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The risk | A risk in the enterprise risk register, in the enterprise risk taxonomy | Enterprise risk (`mgmt:capability/enterprise-risk-register`) | no; people risk in aggregate only | always |
-| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Drafted in `mgmt:capability/risk-appetite-setting` and approved by the board; it arrives, with each revision, over the Management context-map row Governance to Enterprise risk, and Enterprise risk applies it and does not originate it (second open register, mgmt2-037). Its form: per category, six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22); which six categories is open | Governance | no | to measure against the appetite |
+| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Drafted in `mgmt:capability/risk-appetite-setting` and approved by the board; it arrives, with each revision, over the Management context-map row Governance to Enterprise risk, and Enterprise risk applies it and does not originate it (second open register, mgmt2-037). Its form: per category, six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062; draft): delivery and product; financial (cash, capital, revenue concentration and fraud); technology and AI; security and privacy; legal and compliance; people and continuity (key-person risk in aggregate, well-being, the continuity plan). Each category's sentence, level and tolerances are not yet set | Governance | no | to measure against the appetite |
 | Control status | The state of the controls that bear on the risk | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | The owner's agreement to a treatment | That the owning domain or team agrees how the risk is to be treated | The owning domain or team: Product portfolio management, Capital planning, Security policy & risk (Business Support Team) and others (graph edges). Open: how it arrives (entry, open question 5) | no | before a treatment is recorded as agreed |
 | Progress of the treatment | That the treatment is under way or done | The owning domain or team. Open: how it arrives | no | for follow-up |

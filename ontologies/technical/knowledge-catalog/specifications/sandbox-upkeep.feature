@@ -12,10 +12,12 @@
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76; The Board,
-#          10 December 2026; P-71 needs evidence)
-# Not covered, because undecided: the figure of the monthly spending cap; periods for kinds of record other
-# than write-ups and agent logs; how the notice that a sandbox is no longer needed arrives; whether
-# retirement waits for migration help to end.
+#          10 December 2026; P-71 needs evidence),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-23, P-24, tech4-067;
+#          The Board, 11 December 2026; the 10% is a Proposal figure; P-24 needs evidence for any period)
+# Not covered, because undecided: the amount of the sandbox line (set when the team agrees its operating
+# budget); periods for the record kinds P-24 adds; how the notice that a sandbox is no longer needed
+# arrives; whether retirement waits for migration help to end.
 # See Open questions in capabilities/sandbox-upkeep.md.
 Feature: Sandbox upkeep
 
@@ -60,10 +62,17 @@ Feature: Sandbox upkeep
     And the sandbox is reported as retired only once the records have moved
 
   Scenario: Unattended upkeep stays inside the limits The Board set
-    Given a monthly spending cap for sandbox upkeep is set
+    Given a sandbox line is agreed in the Technical Team's operating budget
+    And the month's cap for unattended upkeep is 10% of that line
     When upkeep with no person present applies a security patch or minor update, rebuilds a sandbox from its recorded definition, or retires a sandbox idle for 30 days with nothing linked to it
     Then the action is done within the cap
     And a person reviews it afterwards
+
+  Scenario: Unattended upkeep stops when the month's cap is used
+    Given unattended upkeep has already spent 10% of the month's sandbox line
+    When upkeep that costs money is to run with no person present in the same month
+    Then nothing that costs money is done unattended
+    And the upkeep waits for a person
 
   Scenario: Anything else is not done with no person present
     Given a sandbox needs a major version change, a new outside service or a data import, or is to be retired while still in use
@@ -71,10 +80,10 @@ Feature: Sandbox upkeep
     Then nothing is done unattended
     And a person does it or decides not to
 
-  Scenario: Nothing is done unattended while no spending cap is set
-    Given no figure is set for the monthly spending cap
-    When upkeep is to update or retire a sandbox with no person present
-    Then nothing is updated or retired with no person present
+  Scenario: Nothing that costs money is done unattended while no sandbox line is agreed
+    Given no sandbox line is agreed in the Technical Team's operating budget
+    When upkeep that costs money is to update or retire a sandbox with no person present
+    Then nothing that costs money is updated or retired with no person present
 
   Scenario: Records of a retired sandbox are kept read-only for the set periods
     Given a retired sandbox's write-ups and agent logs have moved to the record store in Tools-development sandboxes
@@ -82,3 +91,16 @@ Feature: Sandbox upkeep
     And nobody can change the records
     And write-ups are kept while their item is in the register plus one year, and agent logs for 90 days
     And a record under a legal hold is kept while the hold applies, whatever its period
+
+  Scenario: The other records of a retired sandbox move to the record store
+    Given a tools-development sandbox to be retired holds its recorded definition and change history, upkeep and isolation records with the person's later review, access and read logs, and spending records
+    When the sandbox is retired
+    Then those records move to the record store in Tools-development sandboxes
+    And none of them is disposed of while no period is set for its kind
+
+  Scenario: Synthetic test data and build outputs are deleted when a sandbox is retired
+    Given a tools-development sandbox to be retired holds synthetic test data and build outputs
+    And no legal hold covers them
+    When the sandbox is retired
+    Then the synthetic test data and build outputs are deleted
+    And they are not moved to the record store

@@ -11,6 +11,8 @@
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028, pt-029, pt-030, pt-031, pt-038)
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
 # Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32; R-26; R-34)
+# Source: ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22: what a team risk is;
+#   P-40: the cycle as P-32 says) and FINAL-SET.md (mgmt4-041: the risk insight event), 11 December 2026.
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD
@@ -66,9 +68,8 @@ operations:
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [3, 4, 5, 7]
-    errors:
-      - "pt.undecided.team-risk-not-defined"
+    guarantees: [3, 4, 5, 7, 9]
+    errors: []
     permission: "pt:permission/team-risk-reporting/list-team-risk-inputs"
     callers:
       roles:
@@ -77,8 +78,8 @@ operations:
         - "pt:role/team-purchasing-coordinator"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What a team risk is, is open (contract open question 2)."
+    open: false
+    open_note: "Settled (P-22, The Board, 11 December 2026): what a team risk is (contract guarantee 9); pt.undecided.team-risk-not-defined is no longer raised."
 
   - id: "pt:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft the team's one risk report for the cycle from its inputs, saying no risk when there is none, for the team to agree."
@@ -119,17 +120,16 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. No context-map row carries it back yet."
+        note: "An input fact, not a request to approve. One report each quarter, within 15 working days of quarter end (P-32; P-40). Carried on the two-way row Project management to Enterprise risk."
     outputs:
-      - fact: "A drafted team risk report, awaiting the team's agreement"
+      - fact: "A drafted team risk report, awaiting the team's agreement: each risk in the team's own words under P-32's headings, rated low, medium or high for likelihood and for harm (P-22)"
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5, 7]
+    guarantees: [1, 2, 5, 7, 9, 10]
     errors:
       - "pt.not-permitted.member-named-in-team-risk-report"
       - "pt.declined.event-risk-not-carried-in-team-risk-report"
-      - "pt.undecided.team-risk-not-defined"
       - "pt.undecided.team-risk-reporting-cycle-not-defined"
     permission: "pt:permission/team-risk-reporting/propose-team-risk-report"
     callers:
@@ -143,7 +143,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before it is put to the team for consensus."
     open: true
-    open_note: "What a team risk is, is open (contract open question 2). The cycle and the report's content are set by P-32 (quarterly; within 15 working days of quarter end; third open register), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it."
+    open_note: "Settled (P-22, 11 December 2026): what a team risk is. The cycle and the report's content are set by P-32 and confirmed by P-40 (quarterly; within 15 working days of quarter end), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it (P-40)."
 
   - id: "pt:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Record that the team has agreed the drafted report by consensus, so that it may be sent."
@@ -208,7 +208,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 6, 7, 8]
+    guarantees: [1, 2, 6, 7, 8, 10]
     errors:
       - "pt.not-ready.team-risk-report-not-agreed"
       - "pt.not-found.team-risk-report-not-found"
@@ -225,7 +225,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the agreed report is sent to Enterprise risk."
     open: true
-    open_note: "The context-map row to Enterprise risk is implied by Risk & Compliance 5 and L3 and drawn in stage 2; the operation stays open until both maps show it."
+    open_note: "The row Project management to Enterprise risk is drawn two-way in the Product Team map (L3); no cross-domain contract for it is written, so no event is emitted (contract, Links)."
 
   - id: "pt:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read the team's agreed risk report for a cycle."
@@ -265,8 +265,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the report until the context-map row from Project management to Enterprise risk is drawn."
+  - "No event is written: no cross-domain contract carries the report on the row Project management to Enterprise risk (Business Support's matching row has mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report; the Product Team's counterpart is Enterprise risk's to write)."
   - "Delivery risk and AI-agent risk arrive as input facts on the rows DevOps to Project management and SRE to Project management (open register 2, pt2-017, pt2-036), not as consumed events: this design names no cross-domain contract for either row, and an event keeps its own route."
-  - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 5)."
+  - "No operation takes in risk insight coming back from Enterprise risk. The event is named (mgmt:event/risk-insight-sharing/risk-insight-issued, mgmt4-041) and the row is two-way, but no cross-domain contract exists for the Product Team's row and no source names the consuming operation (contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."

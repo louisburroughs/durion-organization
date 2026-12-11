@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-047, pt3-025, P-31, P-64, R-31)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, P-17, pt4-056, C30)
 ---
 
 # Refund and credit issuance: capability contract
@@ -75,7 +76,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The capability is asked to decide, change or refuse a credit or refund | `mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team` (*new*) | Nothing is decided here (guarantee 4) | Takes it to the Product Team's Customer success & accounts |
 | A separate limit for credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 5) | Uses the team pricing limit |
 | The decided credit or refund is above the team pricing limit and no recorded exception approving it comes with it | `pt.not-ready.above-limit-item-not-decided` (raised on both sides; third open register, mgmt3-047) | Nothing is issued (guarantee 8) | The team asks Governance for a decision (`request-above-limit-credit-or-refund`), then passes the credit or refund on again with the recorded exception |
-| A check against the team pricing limit is asked for and the limit has no value | `mgmt.undecided.credit-or-refund-above-pricing-limit` (narrowed to "the limit has no value", mgmt3-047, until mgmt3-075) | Nothing is treated as within or outside a limit by assumption | Stops and raises the open question (entry, open question 1) |
+| A check against the team pricing limit is asked for and the limit has no value | `mgmt.undecided.credit-or-refund-above-pricing-limit` (narrowed to "the limit has no value", mgmt3-047, until mgmt3-075; retires once the Management Team sets the dollar cap (K-18; P-31), with the Product Team and Business Support codes and no replacement: fourth open register, C30, pt4-056. The rule for the cap is set (fourth register P-03, P-17); its dollar figure waits for the first operating budget) | Nothing is treated as within or outside a limit by assumption | Stops and raises the open question (entry, open question 1) |
 | A final refund of an unused prepayment is to be issued and the retirement decision has not been received, or a discretionary credit at a wind-down has no decision from Customer success & accounts or Product portfolio management | `mgmt.not-ready.retirement-decision-not-received` | Nothing is issued (guarantee 6) | Waits for the retirement decision, or takes the credit to the subdomain that decides it |
 | The billing provider has not confirmed the credit or refund | `mgmt.provider-unavailable.credit-or-refund-not-confirmed` (*new*) | It is not treated as issued and nothing is passed on for recording | Asks the provider again; Open (entry, open question 4) |
 | A refund fails or is returned | `mgmt.undecided.refund-failed-or-returned` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 4) |

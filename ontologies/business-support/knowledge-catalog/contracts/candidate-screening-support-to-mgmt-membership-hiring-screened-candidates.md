@@ -1,0 +1,81 @@
+---
+id: bss:catalog/contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/candidate-screening-support
+  to: mgmt:subdomain/membership-hiring
+  carries: a screening request for a Management Team hire, from the Management Team's Membership & hiring; the screened candidates back
+  maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [bss:subdomain/candidate-screening-support, mgmt:subdomain/membership-hiring]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/contract/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates, mgmt:catalog/contract/common-member-selection, ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-043), ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-014)]
+---
+
+# Candidate screening support to Membership & hiring (Management Team), screened candidates: cross-domain contract
+
+Promises the Management Team, when it asks for it, a preliminary screening of the candidates for its own open vacancy, handed back for the team to decide. It is the same service a Product Team gets, on the Management Team's own row (third open register, bss3-028). Written in the fourth open register (bss4-014).
+
+## Context-map link realized
+
+- Business Support context map, Management Team: "Candidate screening support | A screening request for a Management Team hire, from the Management Team's Membership & hiring; the screened candidates back (open register 3, bss3-028) | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
+- Management context map, Business Support Team: "Membership & hiring | A screening request for a Management Team hire, to Candidate screening support; the screened candidates back (open register 3, bss3-028) | Two-way" (`ontologies/management/domain-models/context-map.md`).
+
+The two maps agree.
+
+## Owner
+
+Candidate screening support (Business Support Team, People Enablement) owns the meaning of "screened candidates". Membership & hiring (Management Team) is its customer and owns its request and its selection. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Screened candidates, with the reasons each passed | The result of filtering the candidates for the team's own vacancy. Event `bss:event/preliminary-candidate-screening/screened-candidates`, emitted by `approve-screening-result` (one `events` entry per contract, as bss4-044 A) | yes; held in Candidate screening support, and by the team once handed back | When the filtering is done and approved, after a request |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Management Team's own event `mgmt:event/member-selection/screening-requested`, from `mgmt:operation/member-selection/request-screening` (fourth open register, mgmt4-043) |
+| Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2) |
+| End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Management Team's end event is not named (open question 2) |
+
+## Permitted interactions
+
+This is a **service the team requests**. Business Support approves nothing about the request, and screening is never a condition of the selection (`bss:catalog/policy/screening-is-advisory`; `mgmt:catalog/contract/common-member-selection`, precondition 3 and guarantee 2).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Membership & hiring (Management Team) | Ask for screening, or not; use the result as it sees fit; make the hiring decision by consensus | Hand the hiring decision to Business Support |
+| Candidate screening support | Filter candidates and hand the result back | Select or reject a candidate on the team's behalf; make screening a condition of hiring; carry out a background check or a reference check |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Screened candidates | Business Support | |
+| Preliminary screening | Business Support | It never includes a background check |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The team has no open vacancy | `bss.not-ready.role-not-open` | Opens the vacancy, then asks again |
+| The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
+| The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
+| The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection |
+| No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
+
+## Links
+
+- Capability contract: [`preliminary-candidate-screening.md`](preliminary-candidate-screening.md). Management side: `ontologies/management/tools/operations/member-selection.yaml` (mgmt4-043), written by `mgmt-team-management`.
+- The Product Team's version: [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md).
+- Rule: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md).
+
+## Open questions
+
+1. The request event id is the one the fourth open register agreed for mgmt4-043; the `consumes` entry here warns "consumed, not emitted" until `mgmt-team-management` writes `member-selection.yaml`.
+2. Which Management Team event tells Candidate screening support that its hiring has ended is not named.

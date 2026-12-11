@@ -31,7 +31,8 @@ operations:
       Use it when a method gap is named, for example from what a team found running the tooling. An
       AI agent may draft the revision; it is used only once the Ontology methodologist approves it.
     when_not_to_use: >-
-      It changes no team's drafts or ontology. A revision may not loosen the personal-data rule:
+      It changes no team's drafts or ontology. A revision may not loosen the personal-data rules:
+      personal data is masked before artifacts are used (C-05, Business Support's privacy policy),
       artifacts are read only inside the team's environment and drafts carry no values (P-69 A).
     inputs:
       - fact: "A drafted method revision"
@@ -144,9 +145,10 @@ operations:
       artifact it came from; none enters the team's working drafts until the Domain modeler accepts it.
     when_not_to_use: >-
       It approves no meaning, puts nothing in the catalog as accepted, marks no artifact's currency
-      and changes nothing in the product's ontology or code. It reads artifacts only inside the
-      Product Team's own environment and copies no value into a draft; suspected personal data is
-      listed to the team as "found, not copied" (P-69 A). The Technical Team runs it on a team's code,
+      and changes nothing in the product's ontology or code. It drafts nothing from artifacts whose
+      personal data is not recorded as masked (C-05). It reads artifacts only inside the
+      Product Team's own environment and copies no value into a draft; anything that still looks
+      like personal data is listed to the team as "found, not copied" (P-69 A). The Technical Team runs it on a team's code,
       stories, decision records and business-rule documents only at the team's request, producing
       labelled proposals the team reviews (Product Ontology 17; Q-126, second confirmation cycle).
     inputs:
@@ -154,7 +156,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "They may hold personal data; read only inside the Product Team's environment, no value copied (contract precondition 3, guarantee 8; P-69 A)."
+        note: "They may hold personal data; it is masked before use (C-05), they are read only inside the Product Team's environment and no value is copied (contract precondition 3, guarantee 8; P-69 A)."
       - fact: "The stage being drafted"
         from: "pt:role/domain-modeler"
         personal_data: false
@@ -176,6 +178,7 @@ operations:
       - "tech.not-ready.reverse-engineering-method-not-approved"
       - "tech.not-found.product-artifacts-not-found"
       - "tech.provider-unavailable.product-artifacts-not-readable"
+      - "tech.not-ready.product-artifacts-not-masked"
       - "tech.declined.outside-reverse-engineer-existing-product"
     permission: "tech:permission/reverse-engineer-existing-product/propose-ontology-drafts"
     callers:
@@ -191,8 +194,8 @@ operations:
       approver_role: "pt:role/domain-modeler"
       moment: before_effect
       what_is_approved: "Which drafts enter the team's own working drafts; not their meaning."
-    open: false
-    open_note: "Contract open question 2 set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
+    open: true
+    open_note: "Contract open question 2: masking before use added 11 December 2026 (fourth open register, C-05, a rule of Business Support's privacy policy); the masking method, who masks and how the masking is recorded are not defined, so the not-masked check rests on a Proposed record. Set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
     purpose: "Accept or decline ontology drafts into the team's own working drafts."

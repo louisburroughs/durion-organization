@@ -59,7 +59,7 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: open
-        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count); The Management Team sets the upper dollar cap at the first operating budget (K-18). Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
+        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count). Open register 4, P-17 (draft): one month's fees is the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; a yearly plan is one twelfth of the yearly fee for the current plan year; only the product concerned; one-off fees left out. Open register 4, P-03 (draft): the dollar cap is the same figure that caps one team purchase, the lower of 10% of the team's yearly budget and 2.5% of the company's annual operating budget; the Management Team sets it (K-18) and its dollar amount is not known until the budgets are approved. Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
       - fact: "The customer's discretionary credits and refunds in the last 12 months"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
@@ -70,7 +70,7 @@ operations:
         to: "pt:role/customer-success-partner"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 3, 5, 6, 7, 12]
+    guarantees: [2, 3, 5, 6, 7, 12, 13]
     errors:
       - "pt.not-ready.no-credit-or-refund-case"
       - "pt.not-found.customer-contract-not-in-register"
@@ -117,7 +117,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "Only for a credit or refund above the team pricing limit: Governance's recorded exception (or decline) from Above-limit price decision, before anything is passed on (open register pt-022; open register 2, Q-093). Open register 3, pt3-025 and mgmt3-047: it arrives as the one event mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed here; the CEO decides and the Corporate secretary records the exception and returns it to the team (R-31). No event entry is written below until a cross-domain contract carries the row (contract open question 3)."
+        note: "Only for a credit or refund above the team pricing limit: Governance's recorded exception (or decline) from Above-limit price decision, before anything is passed on (open register pt-022; open register 2, Q-093). Open register 3, pt3-025 and mgmt3-047: it arrives as the one event mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed here; the CEO decides and the Corporate secretary records the exception and returns it to the team (R-31). Carried by pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund (open register 4, pt4-023, mgmt4-011); the consumes entry is below."
     outputs:
       - fact: "The decided credit or refund"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -194,7 +194,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this planned credit or refund goes to Governance as an above-limit request."
     open: true
-    open_note: "No cross-domain contract carries the row Customer success & accounts to Governance (contract open question 3), so no event is written for the request or the answer. The draft limit (P-31, P-64) is not yet published in the service catalog."
+    open_note: "The request event id pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested is Proposed (open register 4, pt4-023) and Governance's tool design does not yet consume it. The draft limit (P-31, P-64, P-17; dollar-cap rule P-03) is not yet published in the service catalog. In pt:journey/service-credit-or-refund this is the branch above-limit-credit-or-refund at stage 4 (open register 4, pt4-057)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
@@ -280,6 +280,21 @@ events:
     cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+  # Open register 4, pt4-023 and mgmt4-011: the above-limit request and Governance's answer. Request id Proposed.
+  - id: "pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested"
+    direction: emits
+    fact: "An above-limit credit or refund, for decision"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund"
+  - id: "mgmt:event/above-limit-price-decision/price-exception-decided"
+    direction: consumes
+    fact: "Governance's answer on an above-limit credit or refund"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
   - id: "bss:event/contract-obligation-advice/approved-obligation-advice"
     direction: consumes
     fact: "Advice on what the contract obliges"
@@ -297,10 +312,10 @@ events:
 
 open_questions:
   - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
-  - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees, with an upper dollar cap the Management Team sets at the first operating budget (K-18); P-64: the 12-month total for the customer, contractual credits excluded). Until they are published in the service catalog no operation can check a credit or refund against them (contract open question 1)."
+  - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees; P-64: the 12-month total for the customer, contractual credits excluded), a draft meaning of one month's fees (open register 4, P-17) and a draft rule for the dollar cap (open register 4, P-03; the Management Team sets it, K-18). Until they are published in the service catalog, and the cap has a dollar amount, no operation can check a credit or refund against them (contract open question 1). pt.undecided.credit-or-refund-against-pricing-limit retires then (open register 4, pt4-056)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
-  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; Governance answers with one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open: no cross-domain contract carries the row, so neither event is written here yet; Governance must also add the emits entry."
+  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; Governance answers with one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open register 4 (pt4-023, mgmt4-011): the cross-domain contract is written and both events are entered above; Governance must still add the matching consumes and emits entries in above-limit-price-decision.yaml."
   - "The personal-data flags have not been reviewed by Data Management & Security."

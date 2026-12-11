@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the library's scheduled review, propose marks to keep, to revise or to retire each published analytics method, from usage and satisfaction evidence; no mark stands until the Analytics methods steward approves it.
+  described: true
 - id: bss:permission/analytics-method-library/approve-review-outcome
   capability: bss:capability/analytics-method-library
   kind: command
@@ -204,8 +204,28 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review marks for the analytics method library; a person only, never an AI agent.
+  described: true
+- id: bss:permission/analytics-method-library/withdraw-retired-method
+  capability: bss:capability/analytics-method-library
+  kind: command
+  operations:
+  - bss:operation/analytics-method-library/withdraw-retired-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired analytics method to the archive once its 90-day notice period has ended, after the Analytics methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/analytics-method-library/read-archived-method
+  capability: bss:capability/analytics-method-library
+  kind: query
+  operations:
+  - bss:operation/analytics-method-library/read-archived-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired analytics method from the archive, marked for reference and not for new work; open to the teams that use the methods, with no request or approval.
+  described: true
 - id: bss:permission/analytics-training-delivery/propose-review-outcome
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -214,8 +234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the scheduled review, propose a mark to keep, to revise or to retire the analytics training offer, from usage evidence and the trainer's delivery evidence; no mark stands until the Analytics methods steward approves it.
+  described: true
 - id: bss:permission/analytics-training-delivery/approve-review-outcome
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -224,8 +244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review mark for the analytics training offer; a person only, never an AI agent.
+  described: true
 - id: bss:permission/analytics-training-delivery/propose-training-release
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -265,6 +285,26 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Record that approved analytics training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
+  described: true
+- id: bss:permission/analytics-training-delivery/withdraw-retired-training-offer
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/withdraw-retired-training-offer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired analytics training offer to the archive once its 90-day notice period has ended, after the Analytics methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/analytics-training-delivery/read-archived-training-offer
+  capability: bss:capability/analytics-training-delivery
+  kind: query
+  operations:
+  - bss:operation/analytics-training-delivery/read-archived-training-offer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired analytics training offer from the archive, marked for reference and not as training to take; open to the teams that take the training, with no request or approval.
   described: true
 - id: bss:permission/anonymised-pattern-sharing/propose-pattern-wording
   capability: bss:capability/anonymised-pattern-sharing
@@ -414,8 +454,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Privacy officer approve a prepared breach notice and send a notice to an authority; no AI agent holds it.
+  described: true
 - id: bss:permission/breach-notification/notify-breach-decision-to-team
   capability: bss:capability/breach-notification
   kind: event
@@ -424,8 +464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer pass a decision that a product's customers are to be told to that team's Customer success & accounts, which tells them; it tells no customer itself.
+  described: true
 - id: bss:permission/breach-notification/record-notice-delivery
   capability: bss:capability/breach-notification
   kind: command
@@ -434,8 +474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer record in the breach record, per customer, that the team reported a notice delivered or a failed delivery; it delivers nothing.
+  described: true
 - id: bss:permission/breach-notification/read-notification-decision
   capability: bss:capability/breach-notification
   kind: query
@@ -674,8 +714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator offer a newly formed team facilitation of its first consensus decisions; the offer is not a request, starts nothing, needs no answer and waits for no first TMLU.
+  described: true
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -1014,7 +1054,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: Lets the holder give a Product Team advice on what a service credit or refund it is considering or has promised does to its revenue and product P&L; it decides and issues nothing.
+  description: Lets the holder give a Product Team advice on what a service credit or refund it is considering or has promised does to its costs, product P&L and profit participation; it decides and issues nothing.
   described: true
 - id: bss:permission/credit-and-refund-advice/read-financial-effect-advice
   capability: bss:capability/credit-and-refund-advice
@@ -1094,8 +1134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Data steward approve, before it takes effect, a catalog change that settles a disagreement between records or changes an asset's owner, classification or meaning; no AI agent holds it.
+  described: true
 - id: bss:permission/data-catalog-maintenance/record-personal-data-marking
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -1594,8 +1634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare advice for a team that asked on how a planned or recurring expense affects its product economics and budget; nothing reaches the team until a person approves it.
+  described: true
 - id: bss:permission/expense-advice/approve-expense-advice
   capability: bss:capability/expense-advice
   kind: command
@@ -1604,8 +1644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person accept proposed expense advice so that it is given to the team as advice; it never approves or refuses the team's expense, and an AI agent cannot hold it.
+  described: true
 - id: bss:permission/expense-advice/hand-over-team-budget
   capability: bss:capability/expense-advice
   kind: command
@@ -1814,8 +1854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Mark the current hiring and interviewing materials 'under revision' because an obligation they rest on changed, for a person to approve; the release stays available.
+  described: true
 - id: bss:permission/hiring-under-corporate-procedures/check-hire-readiness
   capability: bss:capability/hiring-under-corporate-procedures
   kind: query
@@ -1874,8 +1914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder suspend an AI agent's identity once triage confirms a security incident involving it, and lift the suspension once the Security incident responder agrees to the agent's restoration.
+  described: true
 - id: bss:permission/identity-lifecycle-management/check-identity
   capability: bss:capability/identity-lifecycle-management
   kind: query
@@ -2544,7 +2584,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: At the library's scheduled review, propose marks to keep or to revise each published marketing method, from usage and satisfaction evidence; no mark stands until approved.
+  description: At the library's scheduled review, propose marks to keep, to revise or to retire each published marketing method, from usage and satisfaction evidence; no mark stands until approved.
   described: true
 - id: bss:permission/marketing-method-library/approve-review-outcome
   capability: bss:capability/marketing-method-library
@@ -2555,6 +2595,26 @@ permissions:
   approval: true
   ai_agent: none
   description: Approve or decline the proposed review marks for the marketing method library; a person only, never an AI agent.
+  described: true
+- id: bss:permission/marketing-method-library/withdraw-retired-method
+  capability: bss:capability/marketing-method-library
+  kind: command
+  operations:
+  - bss:operation/marketing-method-library/withdraw-retired-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired marketing method to the archive once its 90-day notice period has ended, after the Marketing methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/marketing-method-library/read-archived-method
+  capability: bss:capability/marketing-method-library
+  kind: query
+  operations:
+  - bss:operation/marketing-method-library/read-archived-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired marketing method from the archive, marked for reference and not for new work; open to every team that runs its own marketing, with no request or approval.
   described: true
 - id: bss:permission/marketing-template-provision/propose-template-release
   capability: bss:capability/marketing-template-provision
@@ -2594,8 +2654,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the scheduled review, propose marks to keep, to revise or to retire each published marketing template, from usage and satisfaction evidence; no mark stands until the Marketing methods steward approves it.
+  described: true
 - id: bss:permission/marketing-template-provision/approve-review-outcome
   capability: bss:capability/marketing-template-provision
   kind: command
@@ -2604,8 +2664,28 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review marks for the marketing templates; a person only, never an AI agent.
+  described: true
+- id: bss:permission/marketing-template-provision/withdraw-retired-template
+  capability: bss:capability/marketing-template-provision
+  kind: command
+  operations:
+  - bss:operation/marketing-template-provision/withdraw-retired-template
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired marketing template to the archive once its 90-day notice period has ended, after the Marketing methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/marketing-template-provision/read-archived-template
+  capability: bss:capability/marketing-template-provision
+  kind: query
+  operations:
+  - bss:operation/marketing-template-provision/read-archived-template
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired marketing template from the archive, marked for reference and not for new work; open to the teams that adapt the templates, with no request or approval.
+  described: true
 - id: bss:permission/marketing-training-delivery/propose-training-release
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -2654,8 +2734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the scheduled review, propose a mark to keep, to revise or to retire the marketing training offer, from usage evidence and the trainer's delivery evidence; no mark stands until the Marketing methods steward approves it.
+  described: true
 - id: bss:permission/marketing-training-delivery/approve-review-outcome
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -2664,8 +2744,28 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review mark for the marketing training offer; a person only, never an AI agent.
+  described: true
+- id: bss:permission/marketing-training-delivery/withdraw-retired-training-offer
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/withdraw-retired-training-offer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired marketing training offer to the archive once its 90-day notice period has ended, after the Marketing methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/marketing-training-delivery/read-archived-training-offer
+  capability: bss:capability/marketing-training-delivery
+  kind: query
+  operations:
+  - bss:operation/marketing-training-delivery/read-archived-training-offer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired marketing training offer from the archive, marked for reference and not as training to take; open to the teams that take the training, with no request or approval.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -2924,8 +3024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Mark the current onboarding and feedback materials 'under revision' because an obligation they rest on changed, for a person to approve; the release stays available.
+  described: true
 - id: bss:permission/open-source-licence-advice/hand-over-licence-question
   capability: bss:capability/open-source-licence-advice
   kind: command
@@ -3074,8 +3174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a team's or a screener's feedback on the people-practice materials and screening guides, or the Technical Team's aggregated report; names no member.
+  described: true
 - id: bss:permission/people-practice-materials-feedback/record-training-gap
   capability: bss:capability/people-practice-materials-feedback
   kind: command
@@ -3084,8 +3184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the training gap the feedback shows, as the people-practice trainer states it; searches for, judges and buys nothing.
+  described: true
 - id: bss:permission/people-practice-materials-feedback/read-materials-feedback
   capability: bss:capability/people-practice-materials-feedback
   kind: query
@@ -3094,8 +3194,18 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the feedback held on the people-practice materials and any stated training gap, for the quarterly review, alignment or revision; shows no individual's name.
+  described: true
+- id: bss:permission/people-practice-materials-feedback/dispose-expired-feedback
+  capability: bss:capability/people-practice-materials-feedback
+  kind: command
+  operations:
+  - bss:operation/people-practice-materials-feedback/dispose-expired-feedback
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Delete each piece of feedback on the people-practice materials once it has been kept 2 years, keeping its grouped summary with the materials version it changed.
+  described: true
 - id: bss:permission/personal-data-inventory/record-inventory-entry
   capability: bss:capability/personal-data-inventory
   kind: command
@@ -3174,8 +3284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security risk architect record an owning team's written, time-limited acceptance of a security risk, only within the risk appetite and where the policy allows an exception.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
   capability: bss:capability/policy-non-conformance-handling
   kind: command
@@ -3184,8 +3294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security risk architect hand a team's unfollowed path to consensus facilitation with the steps already taken; it imposes nothing on the team.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/read-non-conformance
   capability: bss:capability/policy-non-conformance-handling
   kind: query
@@ -3444,8 +3554,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare an explanation of a team's numbers (what drove its results, how its profit participation was derived, what a rule or limit change does to them); nothing reaches the team until a person approves it.
+  described: true
 - id: bss:permission/product-results-explanation/approve-results-explanation
   capability: bss:capability/product-results-explanation
   kind: command
@@ -3454,8 +3564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person accept a proposed explanation so that it is given to the team; it changes no figure and no rule, and an AI agent cannot hold it.
+  described: true
 - id: bss:permission/product-results-explanation/list-product-results-explanations
   capability: bss:capability/product-results-explanation
   kind: query
@@ -3634,8 +3744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team ask TMLU facilitation to hold the review dates the team gives and remind it when a member's TMLU review falls due; it sets no interval, opens no review and holds no TMLU.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: event
@@ -3844,8 +3954,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask for the privacy impact and vendor security checks to be repeated for an engaged recruiting partner after a requirement changed; ends no engagement.
+  described: true
 - id: bss:permission/recruiting-partner-performance-review/record-partner-results
   capability: bss:capability/recruiting-partner-performance-review
   kind: command
@@ -4066,6 +4176,16 @@ permissions:
   ai_agent: none
   description: Record that a member no longer carries a responsibility, so that it shows as not allocated.
   described: true
+- id: bss:permission/responsibility-allocation/request-emergency-access
+  capability: bss:capability/responsibility-allocation
+  kind: command
+  operations:
+  - bss:operation/responsibility-allocation/request-emergency-access
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/responsibility-cover-planning/list-single-member-dependencies
   capability: bss:capability/responsibility-cover-planning
   kind: query
@@ -5066,6 +5186,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved report of the Business Support Team's own delivery and budget risks; drafts are never shown.
   described: true
+- id: bss:permission/team-risk-reporting/record-risk-insight
+  capability: bss:capability/team-risk-reporting
+  kind: command
+  operations:
+  - bss:operation/team-risk-reporting/record-risk-insight
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/team-usage-reporting/issue-usage-report
   capability: bss:capability/team-usage-reporting
   kind: command
@@ -5274,8 +5404,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator, with AI help in preparing, help the team that asked apply the Management Team's TMLU procedures to an unusual case; it changes or waives no procedure and approves no TMLU.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/read-procedure-explanation
   capability: bss:capability/tmlu-procedure-guidance
   kind: query
@@ -5474,8 +5604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Collect the results of an outside training provider whose programme was adopted and bought, for a person to approve; names no participant.
+  described: true
 - id: bss:permission/training-provider-review/record-provider-performance-summary
   capability: bss:capability/training-provider-review
   kind: command
@@ -5484,8 +5614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Summarise a training provider's results within the set measures and keep the summary current, for a person to approve; renews, ends and buys nothing.
+  described: true
 - id: bss:permission/training-provider-review/read-provider-performance-summary
   capability: bss:capability/training-provider-review
   kind: query
@@ -5494,8 +5624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the performance summary held for one training provider, or learn that no results are held.
+  described: true
 - id: bss:permission/training-provider-review/list-provider-performance-summaries
   capability: bss:capability/training-provider-review
   kind: query
@@ -5504,8 +5634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: List the training-provider performance summaries held, for the trainer's periodic review.
+  described: true
 - id: bss:permission/unresolved-issue-handover/hand-over-unresolved-issue
   capability: bss:capability/unresolved-issue-handover
   kind: command

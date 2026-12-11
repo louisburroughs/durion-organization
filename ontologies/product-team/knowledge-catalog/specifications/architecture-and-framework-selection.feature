@@ -71,6 +71,14 @@ Feature: Architecture and framework selection
     And the team does not decide the exception itself
     And the departure is not recorded as the product's choice while Standards has not decided
 
+  # Fourth open register pt4-070 (with tech-architecture-standards' consent); row Product engineering | technical standards (tech3-032).
+  Scenario: A request for a standard, a revision or a retirement goes to Technical standards as advice
+    Given the team sees the need for a new technical standard, or for one to be revised or retired
+    When the Product engineer or the Team governance liaison states the need and the team's reasons
+    Then the request is passed to Technical standards in the Technical Team
+    And no approval or consensus record was needed first
+    And the request decides nothing and is not a request for an exception
+
   # Outcome of pt:journey/standards-exception (candidate).
   Scenario: Standards' decision on an exception is applied in the product
     Given Standards has decided on the team's request after the Technical Team's advice

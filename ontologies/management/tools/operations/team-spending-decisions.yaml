@@ -77,11 +77,11 @@ operations:
         personal_data: false
         required: always
         note: "What must be shown of the remaining room is open (contract Inputs)."
-      - fact: "Limits within which an item needs no collective decision"
-        from: "open"
+      - fact: "Whether the item is on the short list"
+        from: "mgmt:role/management-budget-steward"
         personal_data: false
-        required: open
-        note: "None is set (contract open question 1)."
+        required: always
+        note: "The short list of contract guarantee 8 (fourth open register P-07, mgmt4-067): in an agreed line of the board-approved operating budget; a renewal on unchanged or cheaper terms, an expense under the corporation's published rules, or a single item at or below 0.5% of the annual operating budget (Proposal figure, not checked); no declared personal stake; no money committed for over 12 months."
     outputs:
       - fact: "Options and their cost, binding nobody"
         to: "mgmt:role/management-budget-steward"
@@ -90,13 +90,12 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "mgmt.not-ready.operating-budget-missing"
       - "mgmt.not-ready.spending-need-not-stated"
       - "mgmt.not-permitted.spending-outside-team-operating-budget"
       - "mgmt.not-permitted.other-team-funding-not-a-team-spending-decision"
-      - "mgmt.undecided.team-spending-limits-not-set"
       - "mgmt.undecided.spending-beyond-operating-budget"
     permission: "mgmt:permission/team-spending-decisions/propose-spending-case"
     callers:
@@ -105,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: which items are routine and within which limits, and what follows when an item does not fit the budget."
+    open_note: "Contract open question 1 is settled (P-07; guarantee 8), so mgmt.undecided.team-spending-limits-not-set is no longer raised. Still open, open question 2: what follows when an item does not fit the budget."
 
   - id: "mgmt:operation/team-spending-decisions/record-spending-decision"
     purpose: "Record what the Management Team has decided on a spending item and, where it decided to buy, pass the need for the purchase on to Procurement."
@@ -121,11 +120,16 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "When the item is a collective decision; which items are is open (contract open question 1)."
+        note: "For every item not on the short list of contract guarantee 8 (P-07). An item on the list is recorded by the budget steward without a collective decision."
       - fact: "What the Management Team needs to buy or pay for from its own budget, and its expected cost"
         from: "mgmt:role/management-budget-steward"
         personal_data: false
         required: always
+      - fact: "Whether the item is on the short list"
+        from: "mgmt:role/management-budget-steward"
+        personal_data: false
+        required: always
+        note: "Contract guarantee 8 (P-07)."
     outputs:
       - fact: "That the team has decided to spend, or not, on the item from its operating budget"
         to: "mgmt:subdomain/team-budget"
@@ -134,14 +138,13 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 7]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9]
     errors:
       - "mgmt.not-ready.operating-budget-missing"
       - "mgmt.declined.consensus-not-reached"
       - "mgmt.not-ready.spending-decision-not-made"
       - "mgmt.not-permitted.spending-outside-team-operating-budget"
       - "mgmt.not-permitted.other-team-funding-not-a-team-spending-decision"
-      - "mgmt.undecided.team-spending-limits-not-set"
       - "mgmt.undecided.spending-beyond-operating-budget"
     permission: "mgmt:permission/team-spending-decisions/record-spending-decision"
     callers:
@@ -158,5 +161,5 @@ events: []
 open_questions:
   - "No event is written for the hand-over to Procurement: no context-map row or cross-domain contract links Team budget & profit-share allocation with Procurement."
   - "A Product Team's request for funding beyond its budget (pt:journey/budget-revision, stage 4) has no operation here: by the contract it is not this capability's. If it were ever received here it would be an input fact, never a command with an approval, which would read as a gate."
-  - "The secondary mode (deterministic) would apply to routine items within set limits; no limit is set, so no rule-following operation is designed."
+  - "The secondary mode (deterministic) would apply to items on the short list (P-07, contract guarantee 8). No separate rule-following operation is designed; record-spending-decision records them, and no error code yet says that an item treated as on the list is not."
   - "Whether every spending decision is also written to the Management Team's decision record is not stated."

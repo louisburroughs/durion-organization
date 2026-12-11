@@ -25,6 +25,7 @@ sources:
   - bss:catalog/contract/compliant-path-design
   - bss:catalog/policy/legal-advice-from-third-party-expert-service
   - ontologies/business-support/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-069)
 ---
 
 # Compliant-path design (Product Teams): cross-domain contract
@@ -48,7 +49,7 @@ The two rows agree. Neither map gives a "why"; the Business Support map's design
 
 Regulatory & compliance advisory subdomain, Legal domain, Business Support Team. It owns the meaning of what is exposed: compliant alternatives, on the third-party expert service's judgement. The Product Team is its customer and owns its plan and its choice. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `bss:capability/compliant-path-design`. On the Product Team's side the graph records no receiving capability on this row; `pt:journey/compliant-path-redesign` uses the capability at stage 3.
+Source capability: `bss:capability/compliant-path-design`. On the Product Team's side the graph records no receiving capability on this row; `pt:journey/compliant-path-redesign` uses the capability at stage 3. The receiving operation is `pt:operation/roadmap-prioritization/record-prioritization-proposal`, which consumes `bss:event/compliant-path-design/compliant-alternatives-given` as a conditional input ("when the team asked; advice, never a gate"); the team records its own choice of path in `record-agreed-roadmap`, and Legal never chooses it (fourth open register, pt4-069, 11 December 2026).
 
 ## Exposed
 
@@ -92,7 +93,7 @@ Kind of interface: a service the team requests (context map, design principle 2)
 
 ## Links
 
-- Capability contracts on each side: Business Support: [`compliant-path-design`](compliant-path-design.md). Product Team: none recorded on this row.
+- Capability contracts on each side: Business Support: [`compliant-path-design`](compliant-path-design.md). Product Team: the roadmap prioritization operation `record-prioritization-proposal` consumes the alternatives (pt4-069); no Product Team capability contract is named on this row.
 - Specifications: [`../specifications/compliant-path-design.feature`](../specifications/compliant-path-design.feature)
 - Rules: [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md)
 - Decisions: Business Support domain map, Decisions from review, "Is legal advice given in-house or by an outside expert service?"

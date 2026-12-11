@@ -34,7 +34,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Its form is per category: six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22); which six categories is open."
+        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Its form is per category: six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062): delivery and product; financial; technology and AI; security and privacy; legal and compliance; people and continuity. Each category's sentence, level and tolerances are not yet set."
       - fact: "Control status"
         from: "mgmt:subdomain/compliance"
         personal_data: false

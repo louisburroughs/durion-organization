@@ -51,7 +51,7 @@ Membership & hiring (Technical Team, Team Management) owns what is exposed: the 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The placement | That Talent acquisition placed the person with the Technical Team (`mgmt:capability/technical-team-placement`) | yes | Before a decline can be recorded (`tech.not-ready.placement-not-received`) |
-| A further ask that states what has changed | For the same person into the same team, what has changed against the record | yes | Before a further ask is made; a precondition on Talent acquisition's side (L2) |
+| A further ask that states what has changed | For the same person into the same team, what has changed against the record. It is never a readiness finding: a readiness review is made only on a Technical Team member, so the change is a new assessment made outside the Technical Team, or any other change measured against what the decline record says would have to change (fourth open register, tech4-068) | yes | Before a further ask is made; a precondition on Talent acquisition's side (L2) |
 
 ## Permitted interactions
 
@@ -86,8 +86,8 @@ An **agreed message** from the team to the Management Team. It is not an approva
 
 ## Open questions
 
-1. How long decline records are kept (Records management & retention, with Data Management & Security); P row tech-083.
-2. Any limit or waiting period before a further ask: the Technical Team's policy content (P row tech-082), not set.
+1. *Settled as draft (The Board, P-74, 10 December 2026; P-29, fourth open register):* a decline record is kept 2 years from the decline, or until 1 year after employment ends if later; a legal hold overrides disposal, keeping the record unchanged until the hold is lifted, then disposed of at the later of the hold's end and that date. Evidence still needed.
+2. *Settled as draft (The Board, P-73, 10 December 2026):* no waiting period; a further ask states what changed (row above; tech4-068).
 3. Where the record is kept: the tool design proposes a team register Durion builds (open register tech-070 confirms build); not decided.
 4. Whether this contract and the Management capability contract should be one document; the Management side may carry the crossing instead, with a cross-reference here.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

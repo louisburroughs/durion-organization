@@ -85,7 +85,7 @@ Whether Capital planning may return a case, ask for a change or ask for more tha
 | --- | --- | --- |
 | A case is asked for and none exists for that product or Product Team | `mgmt.not-found.investment-case-not-found` | Capital planning asks Product portfolio management to have one prepared; whether a product can be funded with no case is open |
 | A case exists only as a draft | `mgmt.not-ready.investment-case-not-approved` | Capital planning waits for the approved case and does not allocate on the draft |
-| A case does not fit its funding envelope | `mgmt.undecided.investment-case-outside-funding-envelope` | Stop and raise the open question |
+| The venture envelope a case needs would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` (*Proposed*) | Take it back to Capital planning before the investment decision (The Board, C-08, 11 December 2026) |
 
 ## Links
 

@@ -154,10 +154,10 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 5, 9]
+    guarantees: [4, 5, 9, 10]
     errors:
       - "mgmt.not-found.exit-feedback-not-recorded"
-      - "mgmt.undecided.exit-feedback-aggregation"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.not-permitted.individual-exit-feedback-requested"
     permission: "mgmt:permission/exit-feedback-collection/hand-over-aggregate-signal"
     callers:
@@ -171,7 +171,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was passed on was aggregate and pointed to no one person."
     open: true
-    open_note: "How feedback is made aggregate, and what happens when few people leave, are open (entry open question 6)."
+    open_note: "No aggregate covers fewer than 5 people: feedback is merged across periods or teams until a group reaches 5, else withheld with the reason sent to Enterprise risk (contract guarantee 10; P-15; fourth open register, mgmt4-047). Other levels of aggregation stay open (entry open question 6)."
 
   - id: "mgmt:operation/exit-feedback-collection/read-exit-feedback"
     purpose: "Read the reasons people gave for leaving, for retention work."

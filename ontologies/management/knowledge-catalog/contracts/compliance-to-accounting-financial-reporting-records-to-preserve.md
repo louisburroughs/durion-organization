@@ -1,6 +1,6 @@
 ---
 id: mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve
-status: draft
+status: retired
 steward: TBD
 version: 0.1.0
 supersedes:
@@ -23,9 +23,12 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-016; R-27, mgmt3-104; section 9, point 4)
   - mgmt:catalog/contract/controller-fraud-outside-investigation
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-01, mgmt4-073; C-06)
 ---
 
 # Records to preserve under a legal hold: cross-domain contract
+
+> **Retired (fourth open register, C-06, 11 December 2026).** When the Records manager places a legal hold on finance records, the records-to-preserve contract goes to Records management & retention, not Accounting & financial reporting. The only route that used this contract is the outside investigation of fraud implicating someone in Accounting & financial reporting, where implication cannot be ruled out (R-01), so the Records manager places the hold. It is replaced by [`compliance-to-records-management-retention-records-to-preserve`](compliance-to-records-management-retention-records-to-preserve.md). The id is kept. The text below is kept as it stood, for the record.
 
 When an outside investigation of fraud implicating someone in Accounting & financial reporting starts, Compliance tells Accounting & financial reporting which records in the finance system it must preserve under the legal hold Compliance has requested. It tells nothing else: not the hold notice, which Compliance keeps, and not who is implicated. Written by `mgmt-risk-compliance` for the third open register (mgmt3-016); the row and its content were decided earlier (The Board's confirmations of 10 December 2026, point 5; Q-028 and C-06).
 

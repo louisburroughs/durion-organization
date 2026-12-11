@@ -10,7 +10,9 @@
 #          cross-team change, stage 9 and outcome),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9 and 10),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053, tech-054),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041, tech2-042)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041, tech2-042),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066; last
+#          scenario, added for the fourth open register, tech4-034)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The first two scenarios rest on the graph's candidate mode (AI-led and human-approved) and its reason,
 # not on a recorded decision.
@@ -69,3 +71,11 @@ Feature: Portability pattern capture
     When the pattern is drafted
     Then the result of the check run in Ontology consistency checking and Ontology coverage measurement is read
     And Portability pattern capture runs no ontology check of its own
+
+  Scenario: A loss in a pattern's transfers is listed as a gap and blocks nothing
+    Given a pattern draws on a transfer of an application that has a product catalog
+    And the check found something covered before that is uncovered after, a new inconsistency, or a scenario that passed before and now fails
+    When the pattern is drafted and put to the Portability method steward
+    Then each loss is listed as a gap with the pattern
+    And the pattern is not shown as preserving the ontology
+    And nothing is blocked: the steward may still approve the pattern with its gaps

@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-044)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
+  - bss:catalog/contract/compliant-path-design
 ---
 
 # Obligations register publication: capability contract
@@ -34,6 +36,7 @@ Promises every domain that the legal and regulatory obligations binding the corp
 | --- | --- | --- | --- | --- |
 | A new or changed law, regulation or binding obligation | That something may bind the corporation, and where it comes from | Compliance (regulators' notices; Regulator relationship management); Regulatory & compliance advisory (Business Support, "Legal obligations"), which watches the law and passes each change to Compliance (steward survey, Business Support, Legal 14). Privacy & data protection reads the register and is not a source of changes in the law (same decision) | no | always |
 | An obligation or control a risk treatment creates | A requirement and the risk it answers | Enterprise risk ("Obligations; control status", both ways) | no | when a risk treatment creates one |
+| A reserved matter a team refers | A constraint that only the Management Team's Compliance can settle, which Business Support's compliant-path design has named reserved and the team refers itself (referred, not escalated; Q-046). Every such matter comes here; a sanctions or export-control matter is passed on inside Compliance to `mgmt:capability/trade-compliance-programme` (fourth open register, bss4-049; guarantee 11) | The referring team. Open: which context-map row carries it is not named | no | when a team refers one |
 | Sanctions and export-control obligations | Obligations of the trade-compliance programme | Compliance (Trade compliance officer, contributing role) | no | when the programme has one for the register |
 | Outside counsel's identification | Which obligations bind the corporation (regulatory advice) | External legal counsel (external party; through Compliance's anti-corruption layer) | no | always (graph mode reason, candidate) |
 | The required controls | The controls that meet an obligation. Open: who defines them and their owners (entry, open question 7) | Compliance | no | always |
@@ -81,6 +84,7 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 9. Compliance declares a mandatory change that comes from a legal obligation and fixes its date; it does not publish to the teams or track delivery, which Shared services management does, with requests for a later date ("Compliance declares a legal change and Shared services management carries it to the teams"; conflicts outcome, conflict 13).
 
 10. The register is the single source of any condition of employment that the law requires; the legal text is held only in the register entry, and the published condition cites that entry without restating it. A condition Durion sets itself is not in the register ("A condition of employment required by law is held once, in the register"; open register, mgmt-089).
+11. Every reserved matter a team refers to Compliance is received here, in one place; a sanctions or export-control matter is passed on inside Compliance to the trade-compliance programme. Receiving a matter approves or stops nothing the team does ("A reserved matter a team refers is received in one place"; fourth open register, bss4-049; draft).
 
 ## Error behaviour
 
@@ -127,4 +131,5 @@ No edge is reported to Hiring procedures or Role and pay frameworks: in this jou
 3. What the approval covers (entry, open question 9), and who defines the required controls (entry, open question 7).
 4. Outputs to Organizational well-being and Enterprise risk have a context-map row and no `relates_to` edge from this capability in the graph; the outputs follow the context map.
 5. The existing code `mgmt.not-ready.payroll-rules-not-published-for-work-location` (payroll tax withholding) is the payroll-side view of `mgmt.not-found.obligation-not-in-register`; they are not merged here.
+8. *Decided 11 December 2026 (fourth open register, bss4-049):* this capability receives every reserved matter a team refers (Inputs; guarantee 11), closing conflict C9. Still open: which context-map row carries a team's referral, and what this capability does with a matter that is not a new or changed obligation (it is taken in by `hand-over-identification-request` in the tool design; no decision names the step).
 6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed. The tool design gives Talent acquisition the entry to cite through the query `read-required-condition-entry` (second open register, mgmt2-044).

@@ -740,7 +740,7 @@ nodes:
   - id: mgmt:capability/escalated-deadlock-resolution
     type: Capability
     label: "Escalated deadlock resolution"
-    description: "Resolves decisions escalated by a team that could not reach consensus."
+    description: "Decides, as the Management Team, a matter that belongs to a team and that the team and Business Support's facilitation could not settle; binding, except on a hiring decision, where it is input (E-0 to E-3, K-03)."
     props:
       status: candidate
       basis: map
@@ -1324,7 +1324,7 @@ nodes:
   - id: mgmt:capability/capital-allocation
     type: Capability
     label: "Capital allocation"
-    description: "Allocates capital across the product portfolio and sets the funding envelope for each product and team, leaving the corporation's own capital spending to the Management Team's own budget."
+    description: "Allocates capital across the product portfolio and sets the funding envelope for the whole portfolio (the capital available for ventures and any conditions on its use); each venture's envelope is set within it in Product portfolio management. The corporation's own capital spending is left to the Management Team's own budget."
     props:
       status: candidate
       basis: map
@@ -2607,7 +2607,7 @@ nodes:
   - id: mgmt:role/employee-relations-investigator
     type: Actor
     label: "Employee relations investigator"
-    description: "Responsibility for receiving conduct and wage complaints, investigating them and deciding outcomes short of termination, including reports about Governance and complaints about non-C-level Management Team members."
+    description: "Responsibility for receiving conduct and wage complaints, investigating them and deciding outcomes short of termination, including reports about Governance and complaints about Management Team members other than the C-level executives (to start, the CEO and the CTO)."
     props:
       status: candidate
       basis: proposal
@@ -5497,7 +5497,7 @@ nodes:
         - name: "Conflict coaching"
           roles: ["bss:role/mediator", "pt:role/consensus-facilitator"]
         - name: "Preparation and escalation to the Management Team"
-          roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
+          roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward", "bss:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "mgmt:role/chief-executive-officer", "mgmt:role/governance-rules-steward"]
         - name: "Consultation on the steps already taken"
           roles: ["bss:role/consensus-facilitator", "bss:role/mediator", "mgmt:role/management-consensus-facilitator"]
           gap: "The record must carry steps taken only, never coaching content."
@@ -14684,7 +14684,7 @@ nodes:
     type: Document
     label: "Records to preserve under a legal hold: cross-domain contract"
     props:
-      status: draft
+      status: retired
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve"]
@@ -14768,6 +14768,86 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"]
+  - id: mgmt:role/outside-employee-relations-investigator
+    type: Actor
+    label: "Outside employee relations investigator"
+    description: "Responsibility, held by an outside firm engaged through Procurement, for investigating a complaint about Management Team members when every holder of the Employee relations investigator role is the subject of the complaint or is named in it. It reports only to the deciding role (R-02, fourth open register, 11 December 2026)."
+    props:
+      status: candidate
+      basis: proposal
+  - id: mgmt:contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
+    type: Document
+    label: "A fraud finding that caused a loss, to Disputes & claims: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss"]
+  - id: mgmt:contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers
+    type: Document
+    label: "Due diligence findings and answers between New investor relations and Strategy: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers"]
+  - id: mgmt:contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data
+    type: Document
+    label: "Billing and revenue data to Business analytics: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data"]
+  - id: mgmt:contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
+    type: Document
+    label: "Talent acquisition to the Management Team's Membership & hiring, hire outcomes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes"]
+  - id: mgmt:contract/compliance-to-records-management-retention-records-to-preserve
+    type: Document
+    label: "Records to preserve under a legal hold on finance records, to Records management & retention: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-records-management-retention-records-to-preserve"]
+  - id: mgmt:contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms
+    type: Document
+    label: "Terms of a product's sale or spin-off to Product succession & continuity: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms"]
+  - id: mgmt:contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access
+    type: Document
+    label: "Emergency (break-glass) access request from the Product Team to Workplace technology & support: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access"]
+  - id: mgmt:contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
+    type: Document
+    label: "Emergency (break-glass) access request from the Business Support Team to Workplace technology & support: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access"]
+  - id: mgmt:contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access
+    type: Document
+    label: "Emergency (break-glass) access request from the Technical Team to Workplace technology & support: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access"]
+
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -19436,7 +19516,7 @@ edges:
     to: mgmt:capability/strategic-partnership-planning
     type: relates_to
     props:
-      role: "Assessment of technology partners and alliances"
+      role: "Assessment of technology partners and alliances; puts a research partnership to the Management Team and records its answer (R-11, fourth open register, 11 December 2026)"
   - from: mgmt:role/portfolio-steward
     to: mgmt:capability/strategic-partnership-planning
     type: relates_to
@@ -37664,12 +37744,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-19)"
       role: "the outside firm instructed; engaged through Corporate purchasing"
-  - from: bss:role/records-manager
-    to: mgmt:capability/finance-system-configuration
-    type: relates_to
-    props:
-      basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-27)"
-      role: "places a legal hold on finance records where Accounting may be implicated"
   - from: mgmt:role/financial-controller
     to: mgmt:capability/finance-system-configuration
     type: relates_to
@@ -37840,9 +37914,6 @@ edges:
   - from: mgmt:subdomain/compliance
     to: mgmt:contract/compliance-to-accounting-financial-reporting-records-to-preserve
     type: documented_by
-  - from: mgmt:subdomain/accounting-financial-reporting
-    to: mgmt:contract/compliance-to-accounting-financial-reporting-records-to-preserve
-    type: documented_by
   - from: mgmt:capability/controller-fraud-outside-investigation
     to: mgmt:contract/compliance-to-accounting-financial-reporting-records-to-preserve
     type: documented_by
@@ -37957,3 +38028,178 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-026, option A)"
       stage: 1
+  - from: mgmt:role/outside-employee-relations-investigator
+    to: mgmt:domain/human-resources
+    type: relates_to
+    props:
+      home: true
+      role: "Investigation of a complaint about Management Team members when every holder of the Employee relations investigator role is the subject or is named; engaged through Procurement; reports only to the deciding role (R-02)"
+      subdomains: [mgmt:subdomain/employment-separation]
+  - from: mgmt:role/outside-employee-relations-investigator
+    to: mgmt:domain/strategy-governance
+    type: relates_to
+    props:
+      role: "Takes on a complaint about Management Team members received in Governance when every holder of the Employee relations investigator role is named (R-02)"
+  - from: mgmt:role/outside-employee-relations-investigator
+    to: mgmt:capability/complaint-investigation
+    type: relates_to
+    props:
+      role: "Investigates when every holder of the Employee relations investigator role is the subject or is named (R-02)"
+      basis: "ontologies/management/domain-models/reviews/open-register-4/apply-4/BOARD-ANSWERS.md (R-02)"
+  - from: mgmt:role/outside-employee-relations-investigator
+    to: mgmt:capability/governance-report-handling
+    type: relates_to
+    props:
+      role: "Investigates when every holder of the Employee relations investigator role is the subject or is named (R-02)"
+      basis: "ontologies/management/domain-models/reviews/open-register-4/apply-4/BOARD-ANSWERS.md (R-02)"
+  - from: mgmt:role/outside-employee-relations-investigator
+    to: mgmt:capability/management-member-complaint-intake
+    type: relates_to
+    props:
+      role: "Investigates when every holder of the Employee relations investigator role is the subject or is named (R-02)"
+      basis: "ontologies/management/domain-models/reviews/open-register-4/apply-4/BOARD-ANSWERS.md (R-02)"
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-051 A)"
+      note: "At stage 6 the check covers what is filed and anything changed since the stage 3 check."
+      stage: 6
+  - from: mgmt:role/compliance-officer
+    to: mgmt:capability/finance-system-configuration
+    type: relates_to
+    props:
+      basis: "R-01, fourth open register, 11 December 2026"
+      role: "Judges in the hold request whether Accounting may be implicated"
+  - from: mgmt:role/compliance-officer
+    to: bss:capability/legal-hold-requests
+    type: relates_to
+    props:
+      basis: "R-01, fourth open register, 11 December 2026"
+      role: "Judges whether Accounting may be implicated in a hold on finance records"
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:capability/team-hiring-within-procedures
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-4/apply-4/mgmt-human-resources.md (mgmt4-054)"
+      note: "Carries approval, a decline on a published condition or the selected person's withdrawal."
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
+    type: documented_by
+  - from: mgmt:subdomain/disputes-claims
+    to: mgmt:contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
+    type: documented_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
+    type: documented_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
+    type: documented_by
+  - from: mgmt:subdomain/new-investor-relations
+    to: mgmt:contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers
+    type: documented_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers
+    type: documented_by
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data
+    type: documented_by
+  - from: pt:subdomain/business-analytics
+    to: mgmt:contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data
+    type: documented_by
+  - from: mgmt:capability/billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data
+    type: documented_by
+  - from: mgmt:subdomain/talent-acquisition
+    to: mgmt:contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
+    type: documented_by
+  - from: mgmt:subdomain/membership-hiring
+    to: mgmt:contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
+    type: documented_by
+  - from: mgmt:capability/new-hire-intake
+    to: mgmt:contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
+    type: documented_by
+  - from: mgmt:capability/team-hiring-within-procedures
+    to: mgmt:contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-records-management-retention-records-to-preserve
+    type: documented_by
+  - from: bss:subdomain/records-management-retention
+    to: mgmt:contract/compliance-to-records-management-retention-records-to-preserve
+    type: documented_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:contract/compliance-to-records-management-retention-records-to-preserve
+    type: documented_by
+  - from: bss:capability/legal-hold-handling
+    to: mgmt:contract/compliance-to-records-management-retention-records-to-preserve
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms
+    type: documented_by
+  - from: pt:subdomain/product-succession-continuity
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms
+    type: documented_by
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms
+    type: documented_by
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms
+    type: documented_by
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: mgmt:contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: bss:subdomain/responsibilities-tmlus
+    to: mgmt:contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: tech:subdomain/responsibilities-tmlus
+    to: mgmt:contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access
+    type: documented_by
+  - from: mgmt:subdomain/team-budget
+    to: bss:contract/product-economics-profit-participation-to-team-budget-profit-participation
+    type: documented_by
+  - from: mgmt:subdomain/membership-hiring
+    to: bss:contract/candidate-screening-support-to-mgmt-membership-hiring-screened-candidates
+    type: documented_by
+  - from: mgmt:subdomain/membership-hiring
+    to: bss:contract/people-practice-training-materials-to-mgmt-membership-hiring-training
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: bss:contract/consensus-decisions-escalation-to-governance-escalated-matters
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: tech:contract/consensus-decisions-escalation-to-governance-escalated-matters
+    type: documented_by
+  - from: mgmt:subdomain/payroll-benefits
+    to: tech:contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: tech:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: documented_by
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by

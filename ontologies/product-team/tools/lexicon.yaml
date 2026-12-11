@@ -3298,6 +3298,7 @@ entries:
   - pt:operation/responsibility-allocation/check-allocation-coverage
   - pt:operation/responsibility-allocation/record-allocation
   - pt:operation/responsibility-allocation/hand-over-allocation-finding
+  - pt:operation/responsibility-allocation/request-emergency-access
   documents: []
   related: []
 - key: pt:term/restoration-steps

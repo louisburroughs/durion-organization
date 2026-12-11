@@ -394,8 +394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a security-relevant finding about offered agent observability tooling, once, to Business Support's Security operations & incident response for vulnerability tracking, after the Observability tooling engineer approves it; never run-time agent activity and never personal data.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -1584,8 +1584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Stop the pending intake of a candidate component whose build-or-buy outcome was withdrawn, and send a component already in the set for review without removing it.
+  described: true
 - id: tech:permission/component-intake/check-component-intake
   capability: tech:capability/component-intake
   kind: query
@@ -1735,6 +1735,16 @@ permissions:
   approval: false
   ai_agent: unattended
   description: Run the released compatibility check in the team's own pipeline on two versions of the team's contract and see the findings; nothing is changed.
+  described: true
+- id: tech:permission/contract-compatibility-checking/issue-fault-warning
+  capability: tech:capability/contract-compatibility-checking
+  kind: command
+  operations:
+  - tech:operation/contract-compatibility-checking/issue-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Warn the adopters of a version of the contract compatibility check that it is faulty, using the one register of recommendations and adoptions.
   described: true
 - id: tech:permission/contract-compatibility-checking/list-compatibility-check-releases
   capability: tech:capability/contract-compatibility-checking
@@ -2024,8 +2034,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the Design system steward's check of a drafted design system change for design quality and consistency, before its release is approved.
+  described: true
 - id: tech:permission/design-system-maintenance/decline-design-system-change
   capability: tech:capability/design-system-maintenance
   kind: command
@@ -2206,6 +2216,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder draft, with or without an AI agent's help, the referral of an issue the Technical Team has not resolved by consensus, including the steps already taken; the draft stays in the team.
   described: true
+- id: tech:permission/escalation-to-management/record-facilitation-request
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-facilitation-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record that the team, or a member, asked Business Support for consensus facilitation on a matter, with the Service request intake reference.
+  described: true
+- id: tech:permission/escalation-to-management/record-facilitation-request-closed
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-facilitation-request-closed
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Close the team's record of a facilitation request when Business Support's notice that help has ended arrives.
+  described: true
 - id: tech:permission/escalation-to-management/hand-over-escalation
   capability: tech:capability/escalation-to-management
   kind: command
@@ -2214,7 +2244,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Lets the holder take an unresolved issue to the Management Team for resolution once the team's members have judged that consensus has failed; no AI agent may do this.
+  description: Lets the holder take an unresolved issue to the Management Team for a decision once the team's members have judged that consensus has failed; no AI agent may do this.
   described: true
 - id: tech:permission/escalation-to-management/record-escalation-outcome
   capability: tech:capability/escalation-to-management
@@ -2224,7 +2254,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
+  description: Lets the holder record what the Management Team returned on an escalated issue, which is a decision, or input on a hiring decision (the team must still reach consensus); it never records a team decision in the team's place.
   described: true
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
@@ -2816,6 +2846,36 @@ permissions:
   ai_agent: with_person
   description: Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices.
   described: true
+- id: tech:permission/learning-effectiveness-review/record-feedback-summary
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/record-feedback-summary
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Write, after the review of the team's talent practices, a summary of the collected member feedback that names no member.
+  described: true
+- id: tech:permission/learning-effectiveness-review/record-feedback-legal-hold
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/record-feedback-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a legal hold placed through Records management & retention covers raw member feedback, or has been lifted.
+  described: true
+- id: tech:permission/learning-effectiveness-review/dispose-raw-feedback
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/dispose-raw-feedback
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Delete a piece of raw member feedback 12 months after it was collected, unless a legal hold covers it.
+  described: true
 - id: tech:permission/learning-effectiveness-review/hand-over-materials-feedback
   capability: tech:capability/learning-effectiveness-review
   kind: command
@@ -2824,8 +2884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand Business Support the part of members' feedback that is about its people-practice materials and training, aggregated, with no member names.
+  described: true
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
   capability: tech:capability/licence-clearance-record-keeping
   kind: command
@@ -3644,8 +3704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Withdraw the observability pattern of a reference architecture withdrawn as retired, and tell Reliability & observability practices.
+  described: true
 - id: tech:permission/observability-pattern-design/read-observability-pattern
   capability: tech:capability/observability-pattern-design
   kind: query
@@ -3976,6 +4036,16 @@ permissions:
   ai_agent: unattended
   description: Run the OpenAPI generation in a Product Team's own pipeline to produce that product's OpenAPI document from its API source.
   described: true
+- id: tech:permission/openapi-specification-generation/issue-fault-warning
+  capability: tech:capability/openapi-specification-generation
+  kind: command
+  operations:
+  - tech:operation/openapi-specification-generation/issue-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Warn the adopters of a version of the OpenAPI generation tooling that it is faulty, using the one register of recommendations and adoptions.
+  described: true
 - id: tech:permission/openapi-specification-generation/list-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: query
@@ -4025,6 +4095,16 @@ permissions:
   approval: false
   ai_agent: with_person
   description: See the patterns in the pattern catalog and what each draws on.
+  described: true
+- id: tech:permission/pattern-catalog-curation/withdraw-catalog-pattern
+  capability: tech:capability/pattern-catalog-curation
+  kind: command
+  operations:
+  - tech:operation/pattern-catalog-curation/withdraw-catalog-pattern
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Withdraw from the pattern catalog the pattern that matches a reference architecture withdrawn as retired, when the Reference architect chooses withdrawal over revision.
   described: true
 - id: tech:permission/permissions-file-tooling/publish-permissions-file-tooling
   capability: tech:capability/permissions-file-tooling
@@ -4225,6 +4305,26 @@ permissions:
   approval: false
   ai_agent: none
   description: Record that the team has decided by consensus to decline a placed person, with a team-level reason that compares no people, and give the decline to Talent acquisition as an uncompleted placement.
+  described: true
+- id: tech:permission/placed-person-admission/record-decline-record-legal-hold
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-decline-record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that a legal hold is applied to, or lifted from, a decline record the team keeps.
+  described: true
+- id: tech:permission/placed-person-admission/dispose-decline-record
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/dispose-decline-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Dispose of a decline record when its keeping period has passed and no legal hold covers it.
   described: true
 - id: tech:permission/placed-person-admission/read-admission-status
   capability: tech:capability/placed-person-admission
@@ -4484,8 +4584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand the origin team the findings of an experiment on the innovation it shared, on the row to Local innovation.
+  described: true
 - id: tech:permission/product-team-innovation-intake/hand-over-meaning-query
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -4494,8 +4594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand the origin team the Innovation generalizer's question about what its innovation means, before a draft generalization is approved.
+  described: true
 - id: tech:permission/product-team-innovation-intake/record-origin-team-advice
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -4504,8 +4604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the origin team's answer to a meaning query as advice, for Innovation generalization.
+  described: true
 - id: tech:permission/product-team-innovation-intake/read-received-innovation
   capability: tech:capability/product-team-innovation-intake
   kind: query
@@ -4774,8 +4874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw a retired reference architecture from publication, tell its adopting teams, and start the revision or withdrawal of its patterns.
+  described: true
 - id: tech:permission/reference-architecture-publication/list-reference-architectures
   capability: tech:capability/reference-architecture-publication
   kind: query
@@ -5056,6 +5156,26 @@ permissions:
   ai_agent: none
   description: Lets a person record the results of completed joint research with a partner so that promising results can go on to generalization and validation. It publishes nothing. No AI agent may use it.
   described: true
+- id: tech:permission/research-partnership-coordination/request-partnership-agreement
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/request-partnership-agreement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Ask Strategy for the Management Team's agreement to a recorded research partnership, and record the answer when it comes back.
+  described: true
+- id: tech:permission/research-partnership-coordination/request-research-agreement
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/request-research-agreement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Ask Contract support for a research agreement with the named partner of a recorded partnership, and record the signed agreement, or that none was made, when it comes back.
+  described: true
 - id: tech:permission/research-partnership-coordination/list-research-partnerships
   capability: tech:capability/research-partnership-coordination
   kind: query
@@ -5135,6 +5255,16 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
+  described: true
+- id: tech:permission/responsibility-cover-planning/request-emergency-access
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/request-emergency-access
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Ask Workplace technology & support to use emergency (break-glass) access to a critical account whose holder is unavailable.
   described: true
 - id: tech:permission/reuse-readiness-assessment/check-validation-evidence
   capability: tech:capability/reuse-readiness-assessment
@@ -5506,6 +5636,16 @@ permissions:
   ai_agent: unattended
   description: Send the governing team's warning that a registered shared model is faulty or withdrawn to every team recorded as having adopted it, and record what was sent.
   described: true
+- id: tech:permission/shared-model-fault-notification/issue-proposed-version-notice
+  capability: tech:capability/shared-model-fault-notification
+  kind: command
+  operations:
+  - tech:operation/shared-model-fault-notification/issue-proposed-version-notice
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Before a governing team publishes a new version of a registered model, send that team's notice of the proposed version to every team recorded as having adopted it, and record what was sent.
+  described: true
 - id: tech:permission/shared-model-fault-notification/list-fault-warnings
   capability: tech:capability/shared-model-fault-notification
   kind: query
@@ -5684,8 +5824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a team's request for a standard, a revision or a retirement, with its reasons, in the one intake in Technical standards; the request binds nobody.
+  described: true
 - id: tech:permission/standards-proposal-drafting/propose-standard-draft
   capability: tech:capability/standards-proposal-drafting
   kind: command
@@ -5935,6 +6075,16 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Read an approved report of the Technical Team's own risks; never a draft.
+  described: true
+- id: tech:permission/team-risk-reporting/record-risk-insight
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/record-risk-insight
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Take in the risk insight Enterprise risk shares back on the Technical Team's reported risks, for the team's own use.
   described: true
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
@@ -6284,8 +6434,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Hand the original of a member's TMLU over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over.
+  described: true
 - id: tech:permission/tmlu-review/check-commitment-evidence
   capability: tech:capability/tmlu-review
   kind: query

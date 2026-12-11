@@ -17,8 +17,10 @@
 # recorded decision. The sixth and seventh scenarios rest on AI & Agent Engineering 9, extended to every
 # technology trial (Q-118; The Board, C-10, 10 December 2026). The eighth rests on The Board's R-52 and the
 # ninth on P-78 (open register 3, BOARD-ANSWERS.md and FINAL-SET.md, 10 December 2026).
-# Not covered, because undecided: what a given licence permits (evidence); whether public data and Durion's
-# own non-personal artifacts may enter the sandbox (point to confirm); a reply to an origin team. See Open
+# Public data and Durion's own non-personal artifacts were confirmed by The Board (K-21); the data scenarios
+# for them, for a copy of a product's application (P-21) and for masking (C-05) are in
+# sandbox-provisioning.feature (open register 4, tech4-033).
+# Not covered, because undecided: what a given licence permits (evidence); a reply to an origin team. See Open
 # questions in capabilities/practical-experimentation.md.
 Feature: Practical experimentation
 

@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-05, mgmt4-065)
 ---
 
 # Workplace asset register
@@ -57,7 +58,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question.
 
-- A device is not returned. Decided (The Board, C-20, 10 December 2026): Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears; device provisioning and lifecycle records the device as not returned. What the register shows for it is not set.
+- A device is not returned. Decided (The Board, C-20, 10 December 2026): Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears; device provisioning and lifecycle records the device as not returned. What the register shows for it is set since (mgmt3-042; P-05, fourth open register: still pending for at most 30 calendar days, then flagged overdue and asked again; open question 1).
 - The departing employee holds something the register does not show, or the register shows something the person does not hold.
 - The departure does not go ahead after recovery has started (a resignation is withdrawn).
 
@@ -82,7 +83,7 @@ Not settled; each is an open question.
 
 ## Open questions
 
-1. **A device that is not returned.** Who decides and when a remote wipe may follow are decided (The Board, C-20, 10 December 2026: Employment & separation decides; remote lock at once, remote wipe only after the legal hold check clears). Decided since (third open register, 10 December 2026): a device counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and two reminders went unanswered (The Board, P-45); the register shows it as still pending, then with the asset status Employment & separation's decision gives (written off, recovered or still pending), as the device id and status only (mgmt3-042; contract guarantee 8). Still open: how long a device may stay still pending. Whether Offboarding's close-out waits for equipment is open there too (Offboarding contract, open question 4).
+1. **A device that is not returned.** Who decides and when a remote wipe may follow are decided (The Board, C-20, 10 December 2026: Employment & separation decides; remote lock at once, remote wipe only after the legal hold check clears). Decided since (third open register, 10 December 2026): a device counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and two reminders went unanswered (The Board, P-45); the register shows it as still pending, then with the asset status Employment & separation's decision gives (written off, recovered or still pending), as the device id and status only (mgmt3-042; contract guarantee 8). Decided since (fourth open register, 11 December 2026, The Board, P-05, draft): a device may stay still pending for at most 30 calendar days after it was recorded as not returned; after that the register flags it as overdue and Employment & separation is asked again for a decision; the device stays locked remotely the whole time (contract guarantee 9; the figure is internal and not checked against any law). Whether Offboarding's close-out waits for equipment is open there too (Offboarding contract, open question 4).
 2. **What the register holds and which states an asset may be in.** The graph says "what exists, who holds it and what state it is in"; the journeys name recovered, wiped, reassigned, lost and disposed of, and licences released. No list of states is recorded.
 3. **Who reports a recovery to the register in this journey.** Stage 6 lists Joiner and leaver setup, whose specification and contract now cover the leaver side (accounts closed only after the legal hold check clears, Shared Operations 14). *Recovering technology from a leaver* places the recovery itself in Device provisioning and lifecycle and the release of licences in Renewal and licence tracking (Procurement), neither of which is listed in stage 6 of this journey.
 4. **The leaver signal.** When it is given and which facts about the person it carries are not decided, and no context-map row carries it from Employment & separation to Workplace technology & support (Offboarding contract, open question 2).

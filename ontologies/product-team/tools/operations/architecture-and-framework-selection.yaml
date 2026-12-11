@@ -101,6 +101,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the choice departs from an approved standard."
+      - fact: "Links to the Domain Decision Records the choice rests on"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: conditional
+        note: "Optional: only when the choice rests on a business rule; from the Model decision record, on the row 'Links between Domain Decision Records and ADRs, both ways' (Product Ontology 3; pt3-033, R3-W7; fourth open register, pt4-034)."
     outputs:
       - fact: "The recorded architecture decision"
         to: "pt:subdomain/product-engineering"
@@ -164,6 +169,41 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Contract open question 5: no cross-domain contract carries the exception row; how the request is handed over is not written."
+
+  - id: "pt:operation/architecture-and-framework-selection/request-standard-change"
+    purpose: "Pass a team's request for a new standard, a revision or a retirement, with the need and the team's reasons, to the Technical Team's Technical standards intake."
+    kind: command
+    when_to_use: >-
+      Use it when the team sees the need for a new technical standard, or for
+      an existing one to be revised or retired. A request is advice into an
+      intake, not a decision, so no approval or consensus record is needed
+      first.
+    when_not_to_use: >-
+      Do not use it to ask for an exception to an approved standard: that is
+      request-standards-exception, to Standards in the Management Team. It
+      decides nothing and changes no standard.
+    inputs:
+      - fact: "The need and the team's reasons"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A team's request for a standard, a revision or a retirement"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: []
+    guarantees: [10]
+    errors: []
+    permission: "pt:permission/architecture-and-framework-selection/request-standard-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: "No event: the Technical receiving side takes the request as an input fact and consumes no event (fourth open register, pt4-070)."
 
   - id: "pt:operation/architecture-and-framework-selection/record-exception-decision"
     purpose: "Record Standards' decision on the team's request for an exception, and apply it to the product's recorded choice."
@@ -286,3 +326,4 @@ events:
 open_questions:
   - "No event is written: no cross-domain contract carries the row 'Requests for an exception to an approved standard; the decision back'; its meaning is Standards', so it is the Management Team's to write."
   - "The hand-over of a chosen hosting or provider to Purchasing & outside services has no context-map row yet (Product Development 16)."
+  - "request-standard-change sends on the two-way row Product engineering | Technical standards (tech3-032); it emits no event (fourth open register, pt4-070). No cross-domain contract for that row is written here."

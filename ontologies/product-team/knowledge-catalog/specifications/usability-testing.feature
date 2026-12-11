@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 # rules: pt:catalog/policy/team-designs-its-own-product
 # Not covered, because undecided: who may take part and how they are recruited; which safeguards Research
-# privacy safeguards sets and the retention period; a shortfall of participants or a withdrawal.
+# privacy safeguards sets; a shortfall of participants or a withdrawal.
+# Retention periods are cited from P-52, P-12, K-20 and C-03 (draft policy, needs evidence; fourth open register pt4-065 option B).
 # See Open questions in capabilities/usability-testing.md.
 Feature: Usability testing
 
@@ -64,6 +65,20 @@ Feature: Usability testing
     Given usability session material holds personal data
     When a shared, central or Technical Team store is to receive it
     Then it is not placed there
+
+  # P-52 and P-12 (K-20); fourth open register pt4-065 option B. Draft policy, needs evidence.
+  Scenario: Session recordings and masked notes are kept for P-52's periods, other raw material for P-12's
+    Given a usability study's findings have been written
+    And no legal hold covers its session material
+    Then its recordings are deleted 90 days after the findings were written
+    And its masked notes and transcripts are kept for 2 years
+    And its other raw session material is deleted 12 months after the study ends
+
+  # C-03 (The Board, 11 December 2026): P-12 governs consent records; P-52 follows it.
+  Scenario: A consent record is kept 12 months longer than the material it covers
+    Given a participant's consent covers session material kept in the product research repository
+    When that material is deleted at the end of its period
+    Then the participant's consent record is kept for 12 months more
 
   # Product Team decisions-steward-survey.md, Product Development 15.
   Scenario: Session material never goes into a sandbox

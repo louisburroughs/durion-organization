@@ -6,8 +6,9 @@
 #          allocation; Capital planning; Procurement; Consensus decisions & escalation),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges, candidates)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement, mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
-# Not covered, because undecided: which items are routine and need no collective decision; an item that
-# does not fit the operating budget; a member's personal stake in an item; whether a confirmation of need
+# Fourth open register P-07 (mgmt4-067, The Board, 11 December 2026; draft): the short list of items that
+# need no collective decision. The 0.5% is a Proposal figure, not checked against anything.
+# Not covered, because undecided: an item that does not fit the operating budget; a member's personal stake in an item; whether a confirmation of need
 # and budget is required before an order. See Open questions in capabilities/team-spending-decisions.md.
 Feature: Team spending decisions
 
@@ -42,3 +43,17 @@ Feature: Team spending decisions
     Given a case for a spending item has been prepared with the help of AI
     When the case is put to the team
     Then the choice of what to spend on remains the team's
+
+  Scenario: An item on the short list needs no collective decision
+    Given an item in a line of the board-approved operating budget the team already agreed
+    And the item is a renewal of an agreed commitment on unchanged or cheaper terms
+    And no member has declared a personal stake in it
+    And it commits no money for over 12 months
+    When the budget steward records it
+    Then it is decided without the team's consensus
+
+  Scenario: An item off the short list goes to the team's consensus
+    Given an item that would commit money for more than 12 months
+    When it is put forward as needing no collective decision
+    Then it is not decided without the team's consensus
+    And it is taken to the team's consensus decision

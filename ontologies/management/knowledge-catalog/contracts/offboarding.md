@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-05, mgmt4-065; mgmt4-010)
 ---
 
 # Offboarding: capability contract
@@ -41,6 +42,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | The employment record | That a record is open for the person | Employee record keeping (Employment & separation); held there | yes | always |
 | That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
 | That a leaver's device is not returned | A fact about the device and the person, so that Employment & separation decides any step with the person (guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a leaver's device is not returned: 10 business days after the last working day, if a prepaid return kit was sent and at least two reminders went unanswered; the device is locked remotely at once (third open register, P-45, mgmt3-086, The Board, 10 December 2026; set in Workplace technology & support) |
+| The renewed request for a decision on an overdue device | The device id and the overdue flag only (guarantee 14) | Workplace technology & support (workplace asset register, `request-overdue-device-decision`) | no | when a device has stayed "still pending" for more than 30 calendar days after it was recorded as not returned (The Board, P-05, mgmt4-065) |
 
 ## Outputs
 
@@ -75,7 +77,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 11. Access is revoked when the departure takes effect; neither an unfinished handover nor the hold check delays it. A handover still open then continues from preserved records and break-glass custody. No account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account first goes into break-glass custody in Workplace technology & support (Shared Operations 14; conflict 2). Offboarding asks for these; it carries out none of them (guarantee 3).
 12. The leaver signal also goes to Governance, so that the person's signing authority is removed at once (Strategy & Governance 8).
 13. The member's team is told of every departure by Employment & separation, the fact only; the team sends no leaver signal. In a termination the team is told when the member is told, never before (Product Team Management 15).
-14. When a leaver's device is not returned, Employment & separation decides what follows with the person. A remote lock may follow at once; a remote wipe only after the legal hold check clears. Both are carried out in Workplace technology & support, never here (Board answer C-20, second confirmation cycle, 10 December 2026; Shared Operations 14). The decision goes back to Workplace technology & support as one fact carrying only the device id and its asset status (written off, recovered or still pending), never a reason, a deduction or a fact about the person (third open register, mgmt3-042 option B).
+14. When a leaver's device is not returned, Employment & separation decides what follows with the person. A remote lock may follow at once; a remote wipe only after the legal hold check clears. Both are carried out in Workplace technology & support, never here (Board answer C-20, second confirmation cycle, 10 December 2026; Shared Operations 14). The decision goes back to Workplace technology & support as one fact carrying only the device id and its asset status (written off, recovered or still pending), never a reason, a deduction or a fact about the person (third open register, mgmt3-042 option B), as `mgmt:event/offboarding/device-asset-status-decided` on the cross-domain contract [workplace-technology-support-to-employment-separation-device-not-returned](workplace-technology-support-to-employment-separation-device-not-returned.md) (fourth open register, mgmt4-010). A device may stay "still pending" for at most 30 calendar days after it was recorded as not returned; after that Workplace technology & support flags it as overdue and asks Employment & separation again, and the device stays locked remotely; Employment & separation then decides recovered or written off (The Board, P-05, mgmt4-065, 11 December 2026; the write-off in the books is Finance & Investor Relations'; US state wage-deduction law not checked).
 
 ## Error behaviour
 

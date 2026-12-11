@@ -76,13 +76,14 @@ operations:
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]
     errors:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
       - "mgmt.undecided.risk-register-review-not-defined"
       - "mgmt.undecided.financial-exposure-content-not-defined"
+      - "mgmt.declined.team-risk-report-already-received"
     permission: "mgmt:permission/enterprise-risk-register/record-risk-report"
     callers:
       roles:
@@ -106,7 +107,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was recorded stands as the reported risk in the right place in the taxonomy."
     open: true
-    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). No error code exists for a second report of the same quarter (contract open question 7); a group of fewer than 5 arrives merged or withheld with its reason (P-15)."
+    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). A second periodic report from the same team for the same quarter is declined with mgmt.declined.team-risk-report-already-received and the first report stands; a correction is recorded as a note on that report; a new risk goes in the next quarterly report under 'changes since the last report', or, if it cannot wait, comes as a referral of a possible emergency (fourth open register, mgmt4-040 B, bss4-060; contract guarantee 14). A team risk is recorded against the shared definition (fourth open register, P-22; guarantee 15). A group of fewer than 5 arrives merged or withheld with its reason (P-15)."
 
   - id: "mgmt:operation/enterprise-risk-register/record-team-report-overdue"
     purpose: "Remind a team whose quarterly risk report has not arrived by its due date, and mark the team 'not reported' for the quarter when 10 more working days pass with no report."

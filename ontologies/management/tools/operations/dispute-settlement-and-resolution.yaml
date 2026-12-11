@@ -43,7 +43,7 @@ operations:
         from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Within delegated limits, decided in Disputes & claims by the Disputes and claims lead (the relabelled coordinator, third open register R-18); above a limit the CEO decides (through Governance); a material matter, the board (steward survey Risk & Compliance 13). Material means above the board's material figure, admitting wrongdoing publicly, a criminal or regulator action, restricting a product, or involving a founder or a board member (third open register, P-24). The figures are not set."
+        note: "Within delegated limits, decided in Disputes & claims by the Disputes and claims lead (the relabelled coordinator, third open register R-18); above a limit the CEO decides (through Governance); a material matter, the board (steward survey Risk & Compliance 13). Material means above the board's material figure, admitting wrongdoing publicly, a criminal or regulator action, restricting a product, or involving a founder or a board member (third open register, P-24). The lead's limit is 1% and the material line 5% of the annual operating budget per matter; the dollar figures are fixed when the first operating budget is approved; an insured claim also needs the insurer's consent where the policy requires it (fourth open register, P-01)."
       - fact: "The insurer's position"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false

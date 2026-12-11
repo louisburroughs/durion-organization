@@ -22,6 +22,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08, bss3-055)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-15, bss4-069)
+  - ontologies/management/domain-models/reviews/open-register-4/CHOICES.md (P-15, option A)
 ---
 
 # Quote comparison: capability contract
@@ -36,7 +38,7 @@ Promises a team that asks for it a comparison, on a like-for-like basis built on
 | The vendors' quotes | The quotes the team obtained from vendors for the purchase (graph: "source of the quotes") | Purchasing & outside services (Product Team); the Team purchasing coordinator | Open: whether a quote may name a vendor's contact, or a vendor who is one person, is not recorded (Open question 6) | always |
 | The purchase requirements | What the purchase must provide, as the team settled them; the basis of the comparison (decisions-steward-survey.md, Procurement Advisory 1) | Purchasing & outside services (Product Team); drafted with Purchase requirements definition (`bss:capability/purchase-requirements-definition`, same subdomain) where the team asked for that help | no | always |
 | The short fixed set of elements | The eight elements every quote is compared on (Procurement Advisory 1; The Board, third open register P-08, bss3-055): total cost over the term; pricing basis and currency; fit to each requirement; term and notice; start date; service level; payment terms; quote validity | Sourcing & purchasing advice | no | always |
-| The quote-comparison template | The standing template the comparison is laid out to (graph, Procurement guidance curator's contribution). Not written; not a precondition (Procurement Advisory 1) | Sourcing & purchasing advice | no | conditional: used when published |
+| The quote-comparison template | The standing template the comparison is laid out to: one fixed table, one column per quote and one row per element, published by the Procurement guidance curator (The Board, fourth open register P-15, bss4-069; guarantee 10). Not yet written; not a precondition (Procurement Advisory 1) | Sourcing & purchasing advice; the Procurement guidance curator | no | conditional: used when published |
 
 ## Outputs
 
@@ -64,6 +66,7 @@ Promises a team that asks for it a comparison, on a like-for-like basis built on
 7. A quote that cannot be put on the same basis as the others, or leaves out what the others state, is shown as it is with its gaps flagged, and the team is advised to query the vendor; it is not left out and no figure is assumed for it. Scenario: "A quote that does not fit is shown as it is, with its gaps flagged". Procurement Advisory 1.
 8. The comparison does not show the quotes against the team's budget or the outside-buying limits; that guidance is its own stage after the comparison (Budget and limit guidance). Scenario: "The comparison does not weigh the quotes against the budget or the limits". Procurement Advisory 2.
 9. A comparison found wrong after it was handed over is corrected and the team is notified, even after the team has ordered; the team's choice and order stay its own. Scenario: "A comparison found wrong is corrected and the team is told, even after it has ordered". Procurement Advisory 3.
+10. The comparison is laid out as one fixed table: one column per quote and one row per element, the quote-comparison template the Procurement guidance curator publishes (The Board, fourth open register P-15, bss4-069, 11 December 2026, option A of `CHOICES.md`). The rows are: total cost over the term, with one-off costs, recurring costs and the total on separate lines; pricing basis and currency, with amounts never converted unless the team asks; fit, one sub-row per team requirement, marked met, partly met or not met; term, renewal and notice; start or delivery date; service level and support; payment terms; how long the quote is valid. Taxes, fees and assumptions go on their own line exactly as each quote states them, "not stated" where a quote is silent, and are never worked out by Business Support. A missing element shows as "gap" (guarantee 6). The table ranks nothing and recommends no supplier (guarantee 3). Scenario: "The comparison is one fixed table that ranks nothing". Internal practice; not checked against outside evidence (the agent's flag). Which US states' sales taxes, or Canada's GST/HST and provincial taxes, a quote carries is not worked out here (taxes are shown as stated).
 
 ## Error behaviour
 
@@ -87,6 +90,7 @@ No longer errors (decisions-steward-survey.md, Procurement Advisory 1 to 3): no 
 ## Rules enforced
 
 - `bss:catalog/policy/procurement-advice-is-advisory`: precondition 1, guarantees 2, 3 and 4, and the declined errors.
+- The Board's policy answers P-08 (third open register) and P-15 (fourth open register): guarantees 6 and 10. No policy entry holds them yet; they are stated in the guarantees.
 - Purchase requirements definition contract (the request to vendors is sent only by the team): guarantee 5. Not a catalog rule.
 
 ## Related capabilities
@@ -113,9 +117,9 @@ No edge is reported to the Technical Team's capabilities of stage 3: whether quo
 
 ## Open questions
 
-Questions 2, 4 and the second half of 8 were settled by the steward survey (decisions-steward-survey.md, Procurement Advisory 1 to 3), and question 1 by The Board (third open register P-08); the rest are parked.
+Questions 2, 4 and the second half of 8 were settled by the steward survey (decisions-steward-survey.md, Procurement Advisory 1 to 3), and question 1 by The Board (third open register P-08; fourth open register P-15); the rest are parked.
 
-1. Settled: the short fixed set is eight elements (guarantee 6; P-08, bss3-055). The quote-comparison template that lays them out is not written (entry, open question 1).
+1. Settled: the short fixed set is eight elements (guarantee 6; P-08, bss3-055), laid out as one fixed table that the Procurement guidance curator publishes as the template (guarantee 10; P-15, bss4-069). The template itself is not yet written (entry, open question 1).
 2. Settled: a quote that does not fit is shown as it is, with its gaps flagged and advice to query the vendor (guarantee 7).
 3. The team's request and quotes travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
 4. Settled: the comparison does not show budget and limits; that guidance is its own stage after the comparison (guarantee 8).

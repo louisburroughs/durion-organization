@@ -87,13 +87,15 @@ operations:
       is the approve operation. It never approves or refuses a purchase,
       never places an order, pays or chooses a vendor, and never sets, changes or waives a
       limit. It does not work out the alternatives; that is Funding and phasing options.
-      Where the buying is above a limit, state that and stop: no route is recorded.
+      Where the buying is above a limit, state that and point the team to the Management
+      Team's Above-limit purchase decision (D-07; the CEO decides, the Corporate secretary
+      records and returns it, R-31); never send the purchase there for the team.
     inputs:
       - fact: "Request for guidance: that a team asks for budget and limit guidance"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "Asking is the team's choice. An input fact, not a command the team must have approved. In this journey the stage names the Team finance steward (contract open question 3)."
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved; it arrives as pt:event/product-purchasing/budget-and-limit-guidance-request (pt4-052). In this journey the stage names the Team finance steward (contract open question 3)."
       - fact: "Planned buying: what the team plans to buy from outside and what it expects it to cost"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
@@ -110,14 +112,13 @@ operations:
         required: conditional
         note: "They have no values yet; the limits part is then 'not given, values missing' and the journey goes on (contract guarantee 6; Procurement Advisory 2)."
     outputs:
-      - fact: "Proposed guidance: how the planned buying fits within the team's budget and the published limits, each limit stated as published, with a pointer to alternatives when it does not fit the budget, or that the guidance on the limits, the budget or both is not given because the values are missing; awaiting approval"
+      - fact: "Proposed guidance: how the planned buying fits within the team's budget and the published limits, each limit stated as published, with a pointer to alternatives when it does not fit the budget and a pointer to the above-limit route when it is above a limit, or that the guidance on the limits, the budget or both is not given because the values are missing; awaiting approval"
         to: "bss:role/sourcing-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.purchase-above-outside-buying-limit"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance"
     callers:
@@ -131,7 +132,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed guidance, before any of it is given to the team; never the team's purchase, order, budget or decision."
     open: true
-    open_note: "Contract open questions 2 and 3 (question 1 is settled: the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2; the review comes before the team receives the guidance, Finance other 16, open register bss-054): what follows above a limit, and who gives the guidance in this stage and where it arrives."
+    open_note: "Contract open question 3: who gives the guidance in this stage and where it arrives. Settled: question 1 (the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2; the review comes before the team receives the guidance, Finance other 16, open register bss-054) and question 2 (above a limit the guidance points to the above-limit route, D-07 and R-31; fourth open register bss4-020)."
 
   - id: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
     purpose: "A person confirms the proposed guidance, and with that it is given to the team as guidance."
@@ -163,11 +164,14 @@ operations:
       - fact: "Pointer to alternatives: that funding, phasing or cost alternatives are available from Financial Advisory, when the buying does not fit the budget"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
+      - fact: "Above a limit, with the route: that the planned buying is above a published outside-buying limit, and that the team may send it to the Management Team's Above-limit purchase decision (D-07, R-31)"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
       - fact: "Record of the guidance (open: whether, where and for how long it is recorded is not decided)"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors: []
     permission: "bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance"
     callers:
@@ -219,6 +223,13 @@ operations:
     open_note: "What the review afterwards covers, and what follows when it finds guidance wrong, is not recorded (contract open question 4); the record it reads is open (8)."
 
 events:
+  - id: "pt:event/product-purchasing/budget-and-limit-guidance-request"
+    direction: consumes
+    fact: "That a team asks for budget and limit guidance, with its planned buying (what and expected cost) and, only if the team chooses, the budget line and amount it shares"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits"
   - id: "bss:event/budget-and-limit-guidance/budget-and-limit-guidance"
     direction: emits
     fact: "Guidance on how the team's planned buying fits within its budget and the published outside-buying limits and, when it does not fit the budget, a pointer to alternatives"
@@ -228,10 +239,10 @@ events:
     operation: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the planned buying arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team (cross-domain contract, open question 1)."
+  - "The team makes the request with pt:operation/product-purchasing/request-budget-and-limit-guidance (Purchasing & outside services), which emits pt:event/product-purchasing/budget-and-limit-guidance-request; it is consumed on check-fit-within-budget-and-limits (fourth open register pt4-052, 11 December 2026). Asking stays optional and is never a precondition of the team's check-purchase-fit. The event id is pt-finance's round-1 wording; confirm it against pt-finance's tool design. The context-map row 'sourcing and vendor advice' becomes two-way (cartographer)."
   - "Settled (open register bss-054; Product Team decision Finance other 16): a person reviews the guidance before it reaches the team. The propose operation prepares it and the approve operation gives it, both with approval before the effect. The review is of the guidance only, never of the team's purchase, so it is not a gate on the team's buying. What follows when the review finds guidance wrong stays open (contract open question 4)."
   - "The outside-buying limits have no values, so the guidance on limits is recorded as 'not given, values missing' until they do (Procurement Advisory 2)."
-  - "No operation covers planned buying above a limit beyond stating it: no source says what follows (contract open question 2)."
+  - "No operation sends planned buying above a limit to the Management Team: the guidance only points to the route (Above-limit purchase decision, D-07; the CEO decides and the Corporate secretary records, R-31); the team sends it itself (contract guarantee 10; fourth open register bss4-020)."
   - "No hand-over operation or event to Funding and phasing options: no context-map row carries a referral from Sourcing & purchasing advice to Pricing, budgeting & expense advisory, and asking for alternatives is the team's choice."
   - "No operation corrects guidance that the review finds wrong, and none keeps the plain-language guide: the first is not recorded and the second is the Procurement guidance curator's contribution, with no contract line behind it."
   - "Other journeys use this capability (purchase advice, over-limit purchase advice, limit changes, price setting, the Technical Team's budget cycle); those uses are outside this design."

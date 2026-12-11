@@ -54,6 +54,7 @@ Settled by the domain map and the context map:
 - Enterprise risk, or anyone outside Human Resources, asks this capability for a fact about one person: nothing about a person is returned.
 
 - A group is so small that an aggregate could show one person: a group of fewer than 5 people is not reported; it is merged with another group or withheld, and the reason is given to Enterprise risk (Q-044; third open register, P-15, The Board, 10 December 2026).
+- The Management Team has fewer than 5 members: no exception from P-15. Its people-risk figures are merged first into the corporate group (with the Business Support and Technical Teams), then into a company-wide total; if still under 5, withheld, with the reason given to Enterprise risk. Role facts and key-person dependency on the CEO and the CTO may still be reported at role level, never saying why a holder is absent or may leave (fourth open register, mgmt4-048, settled by consent; contract guarantee 9).
 
 Not settled; each is an open question:
 

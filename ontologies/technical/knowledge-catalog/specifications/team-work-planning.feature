@@ -89,7 +89,8 @@ Feature: Team work planning
     Given Shared services management has declared a cross-team change mandatory and stated its fixed date
     And the method or tooling work the Technical Team supplies cannot be ready in time
     When this is found
-    Then Shared services management is told at once
+    Then the subdomain that supplies the late work is told at once: CI/CD practices & pipeline tooling for tooling, Technology portability & migration methods for a method
+    And that subdomain tells Shared services management at once
     And Shared services management decides what gives way
     And the Technical Team does not decide it
 

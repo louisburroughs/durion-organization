@@ -107,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Route settled (Finance & Investor Relations 5) and pending resumption settled (6). The set time before an incident is 4 hours after the payment is confirmed (The Board, P-33, third open register, draft, needs evidence); no context-map row yet carries the resumption to DevOps."
+    open_note: "Route settled (Finance & Investor Relations 5) and pending resumption settled (6). The set time before an incident is 4 hours after the payment is confirmed (The Board, P-33, third open register, draft, needs evidence). Fourth open register, pt4-058 (b): the product's billing integration holds the guarantee to apply at once and report back; Revenue collection & billing operations counts the 4 hours and raises the incident; the Product Team's Incident response carries no P-33 wording. No context-map row yet carries the resumption to DevOps."
 
   - id: "mgmt:operation/non-payment-service-stop/issue-customer-notice"
     purpose: "Tell the customer, mostly in-app, that service has stopped or resumed for non-payment."
@@ -177,11 +177,12 @@ operations:
     purpose: "Record that a subscription stopped for non-payment past the set period has ended, and pass it to the Product Team for off-boarding."
     kind: command
     when_to_use: >-
-      Use it when a subscription has stayed stopped for non-payment for 90 days, after the
-      reminders at 30 and 60 days (Finance & Investor Relations 6; P-34, draft).
+      Use it when a subscription has stayed stopped for non-payment, still unpaid, for 90 days,
+      after the reminders at 30 and 60 days (Finance & Investor Relations 6; P-34, draft).
     when_not_to_use: >-
       It off-boards no customer: Customer success & accounts in the Product Team does that. It
-      never ends a subscription before the 90 days have passed.
+      never ends a subscription before the 90 days have passed, and never one whose overdue fee
+      was paid in the meantime (that one is resumed).
     inputs:
       - fact: "The stopped-service status"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -202,7 +203,42 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 6). The period is 90 days after the stop, with in-app and email reminders at 30 and 60 days (The Board, P-34, third open register, draft, needs evidence); no operation sends the reminders yet. No context-map row yet carries the end to Customer success & accounts."
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 6). The period is 90 days after the stop, with in-app and email reminders at 30 and 60 days (The Board, P-34, third open register, draft, needs evidence), sent by issue-stopped-subscription-reminder (fourth open register, mgmt4-004). The Product Team's record-subscription-end cites P-34 by reference (pt4-048, option C). No context-map row yet carries the end to Customer success & accounts."
+
+  - id: "mgmt:operation/non-payment-service-stop/issue-stopped-subscription-reminder"
+    purpose: "Remind the customer, in-app and by email, 30 and 60 days after a stop for non-payment, that the subscription is still stopped and ends 90 days after the stop unless the overdue fee is paid."
+    kind: command
+    when_to_use: >-
+      Use it on the 30th and on the 60th day after a stop for non-payment, for a subscription
+      that is still stopped and still unpaid (P-34, draft).
+    when_not_to_use: >-
+      It is not the notice of the stop or the resumption (issue-customer-notice), and not a
+      payment reminder during failed payment follow-up. It sends nothing once the fee is paid,
+      it ends no subscription and it decides nothing. While the reminder's content is not
+      defined, it stops.
+    inputs:
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "With the date of the stop, so the 30th and 60th days can be counted."
+    outputs:
+      - fact: "The reminder to the customer"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.stopped-service-status-not-found"
+      - "mgmt.undecided.non-payment-notice-not-defined"
+    permission: "mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added in the fourth open register apply (W row mgmt4-004) for the accepted P-34 (third open register, draft, needs evidence): reminders in-app and by email at 30 and 60 days. The content of the reminder, like that of the stop notice, is open (contract open question 4). Whether a state's law asks for more notice is not checked (E-02 parked). Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
 
 events:
   - id: "mgmt:event/non-payment-service-stop/service-stopped"

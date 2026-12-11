@@ -57,7 +57,7 @@ operations:
         from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Within delegated limits, decided in Disputes & claims by the Disputes and claims lead (third open register, R-18); above a limit the CEO (through Governance); a material matter, the board, by the five tests of P-24 (third open register) (steward survey Risk & Compliance 13). The figures are not set."
+        note: "Within delegated limits, decided in Disputes & claims by the Disputes and claims lead (third open register, R-18); above a limit the CEO (through Governance); a material matter, the board, by the five tests of P-24 (third open register) (steward survey Risk & Compliance 13). The lead's limit is 1% and the material line 5% of the annual operating budget per matter (fourth open register, P-01); the dollar figures are fixed when the first operating budget is approved."
     outputs:
       - fact: "The pursuit decision"
         to: "mgmt:subdomain/disputes-claims"

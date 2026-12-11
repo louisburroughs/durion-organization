@@ -9,7 +9,9 @@
 #          Agreeing the product roadmap, stage 2),
 #          pt:catalog/contract/customer-off-boarding (guarantee 7)
 # rules: pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: feedback straight from customers; whether feedback may name a person;
+# decisions: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-024);
+#            ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
+# Not covered, because undecided: what "aggregated" means for feedback evidence on an improvement; feedback straight from customers; whether feedback may name a person;
 # how long feedback is kept; a customer who asks that what it said not be used; feedback that reveals a
 # support matter; whether a role reviews the consolidated feedback afterwards.
 # See Open questions in capabilities/feedback-collection-and-consolidation.md.
@@ -43,3 +45,12 @@ Feature: Feedback collection and consolidation
     When it is asked for as a stated need or as a decision on the roadmap
     Then it is not given as either
     And it is taken to Customer need synthesis to be stated as a need, or to the team's consensus for the roadmap
+
+  # Open register 3, pt3-024 (the Q-140 fallback, accepted as an optional addition); written for open register 4, pt4-024.
+  Scenario: Feedback evidence on an improvement under review is aggregated and names no person
+    Given an improvement is under review in Improvement outcome review
+    And the body of feedback holds feedback about that improvement
+    When the Customer insight steward issues feedback evidence on it
+    Then the evidence goes to Improvement outcome review only, aggregated and anonymised
+    And it names no person unless the privacy check has been done for that use
+    And it is not given as a stated need or a decision

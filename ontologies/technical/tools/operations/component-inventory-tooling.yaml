@@ -93,7 +93,8 @@ operations:
       - "tech.not-ready.component-inventory-manifest-not-readable"
       - "tech.declined.register-is-not-the-shipped-component-record"
       - "tech.declined.inventory-is-the-teams-own-record"
-      - "pt.undecided.shipped-component-inventory-handover-not-agreed"
+    # pt.undecided.shipped-component-inventory-handover-not-agreed no longer cited: both rows are drawn
+    # (third open register, pt3-047; fourth open register, W row pt4-021).
     permission: "tech:permission/component-inventory-tooling/list-shipped-components"
     callers:
       roles:
@@ -147,5 +148,5 @@ events:
 
 open_questions:
   - "The cross-domain contract for the row 'pipeline tooling, CI checks' lists only the dependency watch tooling in its Exposed table; the inventory tooling should be added (its open question 1)."
-  - "No operation passes component records to Business Support's Security operations & incident response or to the register in Reusable frameworks & components: no context-map row (contract open question 3)."
+  - "No operation passes component records to Business Support's Security operations & incident response or to the register in Reusable frameworks & components: the records leave from the Product Team's Product engineering, on two drawn rows that are the Product Team's (third open register, pt3-047; contract open question 3, closed)."
   - "Other journeys use this capability; those uses are outside this design."

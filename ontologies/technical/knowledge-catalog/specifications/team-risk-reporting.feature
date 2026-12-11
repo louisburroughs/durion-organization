@@ -11,8 +11,11 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
-# Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
-# what a team risk is and how it is described; when reporting happens;
+# Fourth open register: what a team risk is (P-22) and when reporting happens (quarterly, within
+# 15 working days of quarter end; P-32, P-40) are drafts from The Board's answers; risk insight back
+# is mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041).
+# Not covered, because undecided: a cross-domain contract for the report;
+# a new risk between quarters;
 # (the team agrees the report by consensus first: decided, open register tech-068); a breached
 # sandbox isolation; a dependency on a single member; one report or
 # two with Technical risk reporting; what comes back from the Management Team.
@@ -71,3 +74,19 @@ Feature: Team risk reporting
     Then one approved report is given to the Management Team, in Enterprise risk
     And it says "no risk"
     And a report that finds risk carries the team's residual key-person dependency and continuity input, naming no member
+
+  # Draft: The Board, P-22 and P-40 (fourth open register); P-32 (open register 3)
+  Scenario: Each risk is stated in the team's own words and rated, and the report is sent within 15 working days of quarter end
+    Given a quarter has ended
+    And the team has found something that may or may not happen and would harm its ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams
+    When the team risk report is drafted
+    Then the risk is stated in the team's own words under P-32's headings
+    And it is rated low, medium or high for likelihood and for harm
+    And once the team has agreed the report by consensus, recorded by the Consensus facilitator, the Work coordinator sends it within 15 working days of quarter end
+
+  # Fourth open register, mgmt4-041
+  Scenario: Risk insight from Enterprise risk is taken in, not obeyed
+    Given Enterprise risk shares insight that concerns the risks the Technical Team reported
+    When the insight is received
+    Then it is kept in Project management for the team's next report and its own treatment of risks
+    And the team's work plan, its members' TMLUs and its operating budget are unchanged by it

@@ -36,7 +36,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the requesting team, with its reasons. An input fact, not a request to approve. From another team it travels on the existing standards rows with the Product Team (Product engineering), Business Support (security policies row) and the Management Team (Standards), widened to two-way (third open register, tech3-032); a request channel, never an approval gate."
+        note: "From the requesting team, with its reasons. An input fact, not a request to approve. From another team it travels on the existing standards rows with the Product Team (Product engineering), Business Support (security policies row) and the Management Team (Standards), widened to two-way (third open register, tech3-032); a request channel, never an approval gate. From a Product Team it is sent by pt:operation/architecture-and-framework-selection/request-standard-change (Product engineering), a command kept apart from request-standards-exception; nothing has to be approved before it is sent, and it is taken here as an input fact, with no event consumed (fourth open register, pt4-070). 'from' stays open because the request also comes from Business Support and the Management Team."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false

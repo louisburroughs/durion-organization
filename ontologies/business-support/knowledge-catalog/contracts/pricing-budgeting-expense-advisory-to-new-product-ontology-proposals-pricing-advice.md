@@ -28,6 +28,7 @@ sources:
   - pt:catalog/capability/product-business-model-outline
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-032, P-31)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-048, bss4-064, pt4-051)
 ---
 
 # Pricing, budgeting & expense advisory to New product & ontology proposals, pricing advice for a proposed product: cross-domain contract
@@ -43,7 +44,7 @@ Not this link: advice on an existing product's prices travels to Pricing & subsc
 
 ## Owner
 
-Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice. New product & ontology proposals (Product Team, Product Evolution), where the candidate role Venture proposer sits, is its customer and owns the proposal. Whether the proposal becomes a venture is the Management Team's decision. The id of the request event is the Product Team's to name (bss3-032).
+Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice. New product & ontology proposals (Product Team, Product Evolution), where the candidate role Venture proposer sits, is its customer and owns the proposal. Whether the proposal becomes a venture is the Management Team's decision. The request event id was named by the Product Team (fourth open register, pt4-051).
 
 ## Exposed
 
@@ -55,7 +56,7 @@ Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for pricing advice | That those proposing the product ask; asking is their choice | no | To start. Event id: the Product Team's to name (bss3-032) |
+| Request for pricing advice | That those proposing the product ask; asking is their choice | no | To start. On `pt:event/product-business-model-outline/proposed-product-pricing-advice-requested`, emitted by `pt:operation/product-business-model-outline/propose-business-model-outline`; consumed by `bss:operation/pricing-advice/propose-pricing-options` (fourth open register, pt4-051 a) |
 | The pricing question | What is to be priced in the proposed business model. Whether the business model outline is what is handed over is Open (capability entry, open question 6) | no | With the request |
 
 ## Permitted interactions
@@ -73,7 +74,8 @@ Kind of interface: a **service on request**. It is never an approval gate on the
 | --- | --- | --- |
 | Team pricing limit | Business Support | Applied as it would apply to the proposed product (Financial Advisory 10). Values decided by The Board (P-31); not yet published |
 | Advice (as opposed to approval) | Business Support | Governs the whole link |
-| Pricing option | none | In no glossary; what it contains is Open (capability entry, open question 9) |
+| Pricing option | Business Support | `bss:term/pricing-option`; what an option contains is Open (capability entry, open question 9) |
+| Pricing question | Business Support | `bss:term/pricing-question`; the Required input of this contract |
 
 ## Error behaviour
 
@@ -93,7 +95,7 @@ Codes are raised by the capability contract ([`pricing-advice.md`](pricing-advic
 
 ## Open questions
 
-1. The id of the request event, and the consuming operation on the Product Team side: the Product Team's to name (bss3-032).
+1. *Decided 11 December 2026 (fourth open register, pt4-051 a):* the request event is `pt:event/product-business-model-outline/proposed-product-pricing-advice-requested`. Still the Product Team's to name: the operation that consumes `proposed-product-pricing-options-given` on its side.
 2. Where the cost estimates come from (capability entry, open question 3).
-3. Whether `bss.undecided.pricing-advice-for-proposed-product` retires now that the row and this contract exist (capability contract, open question 12).
+3. *Decided 11 December 2026 (fourth open register, bss4-048 B):* `bss.undecided.pricing-advice-for-proposed-product` retires with no replacement.
 4. The Product Team mirror row's wording was not checked here (cartographer).

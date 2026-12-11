@@ -52,7 +52,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "To start a trial before the vendor and licence checks: the licence allows evaluation use without anyone signing for Durion, or licence clearance has been given (precondition 6; Q-118, C-10). The trial owner judges it: the Agent tooling engineer for an agent framework, otherwise the Technology researcher; unclear terms go to Contract counsel (bss:role/contract-counsel) and the trial waits (The Board, R-52, tech3-075). Licence clearance itself stays in Component sourcing."
+        note: "To start a trial before the vendor and licence checks: the licence allows evaluation use without anyone signing for Durion, or licence clearance has been given (precondition 6; Q-118, C-10). The trial owner judges it: the Agent tooling engineer for an agent framework, otherwise the Technology researcher; unclear terms go to Contract counsel (bss:role/contract-counsel) and the trial waits (The Board, R-52, tech3-075), on the two-way row Technology research & experiments to Contract support (fourth open register, tech4-046). Licence clearance itself stays in Component sourcing; Open-source licence advice stays for adoption or shipping."
       - fact: "The vendor and licence assessment"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
@@ -62,7 +62,7 @@ operations:
         from: "tech:role/technology-researcher"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061). Whether public data and Durion's own non-personal artifacts are also allowed is a point to confirm (contract open question 2)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061; public data and non-personal artifacts confirmed by K-21). A copy of a product's application only on the P-21 conditions; product material only with personal data masked first (C-05)."
       - fact: "The researcher's agreement to host a learning member"
         from: "tech:role/technology-researcher"
         personal_data: false
@@ -90,7 +90,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Sandbox data is decided (P-78): synthetic data and the team's own test accounts only; public data and Durion's non-personal artifacts are a point to confirm (contract open question 2). The trial owner judges the licence (R-52); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
+    open_note: "Sandbox data is decided (P-78, K-21, P-21, C-05; contract open question 2). The trial owner judges the licence (R-52); unclear terms go to Contract counsel on the two-way row of tech4-046 (to be drawn; no event id yet); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
 
   - id: "tech:operation/practical-experimentation/record-experiment-findings"
     purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."

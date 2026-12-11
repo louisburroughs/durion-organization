@@ -15,6 +15,8 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - pt:catalog/policy/domain-agents-propose-stewards-decide
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 28)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-84, tech3-067)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-26)
 ---
 
 # Ambiguity criteria writing
@@ -55,7 +57,7 @@ In `tech:journey/domain-agent-method-release`, stage 2 ("Alignment with the know
 
 Not settled; each is an open question:
 
-- Which kinds of ambiguity the criteria must catch beyond the three named (open question 1).
+- Which kinds of ambiguity the criteria must catch beyond the six set by P-84 (open question 1).
 - Whether a revision of the criteria re-checks questions raised under an earlier version (open question 2).
 
 ## Rules it depends on
@@ -82,6 +84,6 @@ None. The criteria describe kinds of ambiguity in terms and rules, not people.
 
 ## Open questions
 
-1. **What the criteria cover.** The three kinds named (a term with two meanings, two rules that contradict, two maps that disagree) are from `tech:catalog/capability/ambiguity-detection`; whether others are needed is not recorded.
+1. **What the criteria cover.** The three kinds named (a term with two meanings, two rules that contradict, two maps that disagree) are from `tech:catalog/capability/ambiguity-detection`. Since then the method's kinds have been set: at least six (a term with two meanings, an undefined term, a rule without an actor, condition or limit, a contradiction, "where" written as "who", and an unnamed jurisdiction; P-84, third open register, 10 December 2026, draft), and every seeded case of three of them (a contradiction, a rule without an actor, condition or limit, and an unnamed jurisdiction) must be found in the missed-ambiguity test (P-26, The Board, fourth open register, 11 December 2026, tech4-078, draft; written in `tech:catalog/contract/ambiguity-detection`, guarantee 8). The criteria written here therefore need to cover at least those six kinds. `tech-knowledge-engineering` was named to agree P-26 and has no objection. Whether the criteria name kinds beyond the six, and whether "two maps that disagree" is one of them or a case of a contradiction, is not recorded.
 2. **Revision.** Whether open questions raised under an earlier version of the criteria are re-checked when the criteria change is not recorded (`ambiguity-detection`, open question 5).
 3. **Role question, parked:** who holds the Ontology methodologist and Agent methods engineer roles belongs in the Management domain map's open questions.

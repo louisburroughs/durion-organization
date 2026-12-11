@@ -22,9 +22,16 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
 # Decided 10 December 2026 (third open register, P-60; draft, needs evidence): consent is written or electronic, with
 # a separate yes for recording and for an AI agent taking part.
+# Decided as draft (third open register, P-12, P-52 and K-20; fourth open register, pt4-065 and The Board's C-03,
+# 11 December 2026; needs evidence): the periods the restricted research store applies, cited, not set here.
+# Decided as draft (fourth open register, P-42, 11 December 2026): no use beyond the safeguards without fresh,
+# separate consent and the team's consensus.
+# Sources: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-12, P-52);
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-20);
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-03, P-42)
 # Not covered, because undecided: which US state
-# (or Canadian) law applies; how long research records are kept; what happens to records already made when a
-# practitioner withdraws (Business Support's privacy policy).
+# (or Canadian) law applies; the period for a record kind neither P-12 nor P-52 covers; what happens to records
+# already made when a practitioner withdraws (Business Support's privacy policy).
 # See Open questions in capabilities/research-privacy-safeguards.md.
 Feature: Research privacy safeguards
 
@@ -112,3 +119,22 @@ Feature: Research privacy safeguards
     Then it is recorded only in written or electronic form, before the session
     And it states what the research is for, what is recorded, who may see it, how long it is kept and that it can be withdrawn
     And a separate yes is recorded for recording the session and for an AI agent taking part
+
+  # Basis: third open register, P-12, P-52 and K-20; fourth open register, pt4-065 and C-03 (draft, needs evidence)
+  Scenario: The restricted research store applies the periods of the retention schedule
+    Given research records are held in the restricted research store
+    And no legal hold covers them
+    When their periods are applied
+    Then a session recording is disposed of 90 days after its findings are written
+    And masked notes and transcripts are kept 2 years
+    And other raw material is disposed of 12 months after the study ends
+    And a consent record is kept as long as the material it covers plus 12 months
+    And the team sets none of these periods itself
+
+  # Basis: fourth open register, P-42 (The Board, 11 December 2026; draft)
+  Scenario: Research material is not used beyond the safeguards without fresh consent and the team's consensus
+    Given research material is held under the safeguards applied to it
+    And the participant has not given fresh, separate consent for a new use
+    When someone asks to use the material for that new use
+    Then the material is not used for it
+    And the use waits for the participant's fresh consent and the team's consensus, recorded by the Consensus facilitator

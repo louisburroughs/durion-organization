@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-01, mgmt4-073)
 ---
 
 # Lawsuit and claim intake: capability contract
@@ -42,6 +43,7 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 | A first legal reading of the claim | What the claim is in law, as first read | Regulatory & compliance advisory (Business Support; `bss:capability/dispute-case-support`; context-map row "Legal advice and case support on disputes and litigation") | no | beside intake; intake does not wait for it (steward survey Risk & Compliance 15) |
 | The confirmation of the claim record | That the accountable role holder has confirmed, or not accepted, the prepared record | Disputes and claims coordinator | no | before a claim is recorded |
 | The confirmation of the legal hold request | That the accountable role holder has confirmed the prepared request | Disputes and claims coordinator | no | before a hold is requested |
+| The Compliance officer's judgement on implication | Whether Accounting & financial reporting may be implicated, which Disputes & claims asks for before the hold is requested and which is recorded in the hold request; if it cannot be ruled out the Records manager places the hold, otherwise the Financial controller approves and places it (fourth open register, R-01, mgmt4-073; R-27) | Compliance officer (Compliance; same domain) | no | for a hold on finance records |
 
 ## Outputs
 

@@ -15,7 +15,9 @@
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Covers a configuration change needed for funding envelopes to be held in the books
 # (mgmt:journey/portfolio-capital-allocation, stage 6), and preserving the records Compliance names
-# under a legal hold on the outside fraud investigation (the Financial controller, or the Records manager where Accounting may be implicated: R-27, 10 December 2026).
+# under a legal hold on the outside fraud investigation (the Financial controller, or the Records manager where Accounting may be implicated: R-27, 10 December 2026;
+# the Compliance officer judges it, R-01, and where the Records manager places the hold the instruction goes to
+# Records management & retention, C-06: fourth open register, 11 December 2026).
 # Not covered, because undecided: what is configured for an envelope (its content is not defined);
 # what a change does while it waits for platform work; notice to teams; how a test is run and recorded.
 # See Open questions in capabilities/finance-system-configuration.md.
@@ -89,3 +91,11 @@ Feature: Finance system configuration
     When the instruction would carry the hold notice or say who is implicated
     Then only which records to preserve is taken in
     And the hold notice stays with Compliance
+
+  Scenario: Preservation is not taken in here where Accounting may be implicated
+    Given Compliance has requested a legal hold on finance records
+    And the hold request does not record the Compliance officer's judgement that Accounting is not implicated
+    When the instruction on what to preserve is sent to Accounting & financial reporting
+    Then nothing is taken in or preserved there
+    And the Records manager places the hold
+    And the instruction goes to Records management & retention instead

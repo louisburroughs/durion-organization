@@ -101,7 +101,7 @@ This entry was written for the first journey; the others are listed from the gra
 3. The "set limits" within which AI gathers and summarises: what may be asked, what may be kept, and what a person reviews afterwards. Not recorded; the capability's mode rests on them.
 4. A person may decline (steward survey Human Resources 4); whether a person is asked again is open.
 5. Which departures it covers: a termination, a collective separation and a death are not in any journey that uses it.
-6. How feedback is made aggregate, and what happens when few people leave. The same gap is recorded for engagement signals ("How they are measured while individual data stays inside the domain is not decided").
+6. How feedback is made aggregate. *Settled in part* (fourth open register, mgmt4-047 (a), settled by consent): P-15 applies, so no aggregate covers fewer than 5 people; feedback is merged across periods or teams until a group reaches 5, else withheld with the reason sent to Enterprise risk (contract guarantee 10; code `mgmt.not-permitted.fact-identifies-a-person`). Other levels of aggregation stay open, as for engagement signals.
 7. Partly closed (steward survey Human Resources 4): teams receive aggregates only. No context-map row carries the aggregate from Talent retention to a team; the Technical Team's journey (`tech:journey/departure-during-development`, stage 3) must work from aggregates.
 8. What "retention work" is as a destination: the graph's Retention risk review and Pay and reward decisions are both in Talent retention; neither names exit feedback as an input in a catalog entry.
 9. What happens when the feedback holds a complaint: whether and how it passes to employee relations in Employment & separation, and whether the person is told.

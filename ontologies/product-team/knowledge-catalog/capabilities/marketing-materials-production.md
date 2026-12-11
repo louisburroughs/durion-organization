@@ -94,4 +94,4 @@ Not settled; each is an open question:
 4. How material in circulation is kept track of, so that everything affected by a change of meaning can be found and corrected (gap in `pt:journey/catalog-change-to-market-material`, stage 2).
 5. Whether the agreed positioning is a condition of producing material, or only an input when there is one.
 6. Whether material may name or show a person (a customer reference, a testimonial, an image), and on what consent; no source.
-7. Where describing the product with the published language ends and publishing catalog content outside the team begins (`pt.undecided.publication-outside-the-team`, from the cross-domain contract).
+7. Where describing the product with the published language ends and publishing catalog content outside the team begins (`pt.undecided.publication-outside-the-team`, narrowed to that boundary by the fourth open register, pt4-063; a publication of catalog content itself is the team's consensus decision on row 130).

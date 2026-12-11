@@ -209,7 +209,7 @@ events:
     operation: "tech:operation/model-provider-watch/issue-model-change-notice"
 
 open_questions:
-  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; decided that Product engineering passes the notice to them inside the team (Finance other 18), so no operation here serves those roles."
+  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; decided that Product engineering passes the notice to them inside the team (Finance other 18), so no operation here serves those roles. The receiver is set by task (R-08, fourth open register, tech4-086): the Product engineer for a model change or end of support affecting the model integration; the Team purchasing coordinator, with the Site reliability engineer contributing, for a provider exit touching the team's vendor account."
   - "No operation records which products depend on which model: each Product Team records it with the components it ships, and the watch only reads it (Architecture & Standards 9; Finance other 18)."
   - "No operation corrects a notice found false at the review: what follows is not recorded (contract open question 5)."
   - "The secondary mode (deterministic) has no operation of its own: which part of the watch is plain code is not recorded."

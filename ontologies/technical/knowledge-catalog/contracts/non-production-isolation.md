@@ -31,7 +31,7 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 | --- | --- | --- | --- | --- |
 | The provisioned sandbox, for isolation and upkeep | That a sandbox exists and is to be kept separate | Tools-development sandboxes (Sandbox provisioning), inside the subdomain | no | always |
 | The isolation rules | The access and network rules that keep a sandbox separate. Open: what they hold (entry, open question 2) | Sandbox steward (`tech:role/sandbox-steward`) | no | always |
-| The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; sandbox policy, point 4). Point to confirm: public data and Durion's own non-personal artifacts | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 1) | no | when data is to be placed in a sandbox, or a sandbox's data is checked |
+| The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; sandbox policy, point 4), confirmed by The Board (K-21). A copy of a product's own application enters only on the four conditions of P-21, and product material only with its personal data masked first (C-05; The Board, fourth open register) | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 1) | no | when data is to be placed in a sandbox, or a sandbox's data is checked |
 | A finding that a sandbox reaches production | That a sandbox reaches a production system or a Product Team's sandbox, or holds data it may not hold. Open: how it is found (entry, open question 5) | Sandbox steward | no | when there is one |
 
 ## Outputs
@@ -58,7 +58,7 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 6. A sandbox found holding customer or personal data, or any data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (P-78), is recorded as a breach in the same way, and no such data is placed in a sandbox on request ("A sandbox found holding data it may not hold is recorded as a breach"; steward survey decision, AI & Agent Engineering 12).
 7. When a breach is recorded, the roles that tested tools in the sandbox are told that those tools must be tested again; the retest itself is done where the tools are built ("Tools tested in a breached sandbox are to be tested again"; same decision).
 
-Not promised, because nothing recorded supports it: whether public data and Durion's own non-personal artifacts may enter a sandbox (entry, open question 1; point to confirm); that work stops while a breach is open (entry, open question 3); that a breach is reported to Business Support, or how (entry, open question 4); how quickly a breach is found or recorded. Moving records still to be kept before a sandbox is retired is Sandbox upkeep's (`tech:catalog/contract/sandbox-upkeep`, guarantee 7).
+Not promised, because nothing recorded supports it: that work stops while a breach is open (entry, open question 3); that a breach is reported to Business Support, or how (entry, open question 4); how quickly a breach is found or recorded. Moving records still to be kept before a sandbox is retired is Sandbox upkeep's (`tech:catalog/contract/sandbox-upkeep`, guarantee 7).
 
 ## Error behaviour
 
@@ -96,7 +96,7 @@ Edges to other capabilities of `tech:journey/off-boarding-automation-release` on
 
 ## Open questions
 
-1. Which data may enter a sandbox (entry, open question 1): *decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; customer data may not be used to test the off-boarding tools. Point to confirm: public data and Durion's own non-personal artifacts.
+1. Which data may enter a sandbox (entry, open question 1): *decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; customer data may not be used to test the off-boarding tools. Confirmed by The Board (K-21); the conditions for a copy of a product's application (P-21) and masking before hand-over (C-05) were added in the fourth open register. Still open: no context-map row carries the rule to this subdomain.
 2. What the isolation rules hold and where they are kept (entry, open question 2): precondition 2 cannot be traced to a capability.
 3. Whether work stops while a breach is open (entry, open question 3).
 4. How a breach reaches Business Support (entry, open question 4).

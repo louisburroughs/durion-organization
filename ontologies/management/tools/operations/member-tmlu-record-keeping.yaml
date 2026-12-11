@@ -281,7 +281,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who covers the governance role when its holder is the member concerned: R-41 (pt3-081) names the Corporate secretary; its reading for a Management Team member is to be confirmed. The copy is kept as long as its record (P-44, mgmt3-085). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
+    open_note: "Who covers the governance role when its holder is the member concerned: R-41 (pt3-081) names the Corporate secretary, or another member the team names by consensus if one person holds both roles; settled for every team (fourth open register tech4-043 (a)). The copy is kept as long as its record (P-44, mgmt3-085). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
 
 events:
   - id: "mgmt:event/termination-decision/case-start-notified"

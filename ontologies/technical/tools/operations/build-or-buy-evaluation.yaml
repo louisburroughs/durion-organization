@@ -36,6 +36,11 @@ operations:
         personal_data: false
         required: always
         note: "A need from a Product Team or Business Support arrives by service request (Procurement Advisory 4)."
+      - fact: "A request for a replacement vendor or component that a mandatory change needs"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "When a mandatory change needs a replacement; on the two-way row Technology portability & migration methods and Component sourcing (build or buy) (fourth open register, tech4-073 link 2). An input fact; no event. Vendor checks and the contract stay with Procurement."
       - fact: "Estimate of the build and upkeep effort"
         from: "tech:role/component-maintainer"
         personal_data: false
@@ -105,6 +110,9 @@ operations:
         personal_data: false
       - fact: "A changed recommendation"
         to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+      - fact: "The build-or-buy result for a mandatory change"
+        to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 8, 9, 11, 12]
@@ -199,5 +207,5 @@ operations:
 open_questions:
   - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the answer, and no operation takes a service request (contract open question 4)."
   - "No operation buys or hands a purchase to anyone: a component used across teams is bought in Procurement (Procurement Advisory 4; contract guarantee 9)."
-  - "No events: the only hand-over is inside the Architecture & Standards domain."
+  - "No events. Most hand-overs are inside the Architecture & Standards domain; the request for a replacement and the result back cross to Technology portability & migration methods on the tech4-073 link 2 row as input and output facts, and no cross-domain contract is written for that row yet."
   - "No review of the personal-data flags by Data Management & Security has been done."

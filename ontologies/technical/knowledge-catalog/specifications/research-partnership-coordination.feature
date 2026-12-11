@@ -11,11 +11,12 @@
 #          "Contract signature"),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11;
-#          Talent Development 11)
+#          Talent Development 11; Q-084: Strategy agrees, a research agreement goes to Contract support),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-052: the request's
+#          wording; R-10, R-11; P-14: what a research agreement settles; tech4-019: the two contracts)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
-# Not covered, because undecided: which Management subdomain agrees to a partnership; what the research
-# agreement settles (ownership of results, intellectual property, data sharing, signature authority); a partner's
-# people in the Technical Team's sandboxes; publication of shared results; closing, renewing and a
+# Not covered, because undecided: a partner's people in the Technical Team's sandboxes; who on Durion's side
+# decides publication of shared results (the agreement's terms cover it, P-14 point 5); closing, renewing and a
 # partner's withdrawal. See Open questions in capabilities/research-partnership-coordination.md.
 # The fourth scenario rests on the graph's candidate mode (human-only), not on a recorded decision.
 Feature: Research partnership coordination
@@ -61,3 +62,17 @@ Feature: Research partnership coordination
     When something is to be shared with the research partner
     Then nothing is shared with the research partner
     And the Management Team's agreement and the research agreement are asked for first
+
+  Scenario: The Management Team's agreement and a research agreement are asked for before anything is shared
+    Given a research partnership with a named partner organisation is recorded
+    When the Technology researcher asks for the Management Team's agreement
+    Then Strategy receives a request that names the partner as an organisation only, with the research question, why a partner is needed, what would be shared and that nothing runs in production
+    And the request names no person at the partner
+    And when the Technology researcher asks Contract support for a research agreement, Contract counsel receives the research question, the partner and what would be shared
+    And neither request is itself an agreement
+
+  Scenario: A refusal by the Management Team stops the sharing
+    Given the Technology researcher has asked for the Management Team's agreement to a research partnership
+    When the Management Team refuses it with its reason
+    Then nothing is shared with the research partner
+    And the refusal and its reason are recorded with the partnership

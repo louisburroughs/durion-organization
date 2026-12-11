@@ -107,6 +107,10 @@ operations:
       - fact: "The record of the approval"
         to: "bss:subdomain/privacy-data-protection"
         personal_data: false
+      - fact: "The approved result for a recruiting partner: the partner, passed or not passed, and the date"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        note: "Emitted as bss:event/data-protection-impact-checks/privacy-check-result-approved when the check concerned a recruiting partner (fourth open register, bss4-054). It never carries the assessment's detail. If the partner is a sole trader, the event names the firm's trading name only, so personal_data stays false."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
@@ -170,8 +174,18 @@ operations:
     open: true
     open_note: "The Vendor security liaison, the Recruiting partner liaison and the Team purchasing coordinator are listed for the recruiting-partner journey although no context-map row carries a result to them (contract open question 1)."
 
+events:
+  # Fourth open register, bss4-054: read-only by Recruiting partner sourcing, citing this capability contract (as bss4-055 does for the vendor check); no second contract.
+  - id: "bss:event/data-protection-impact-checks/privacy-check-result-approved"
+    direction: emits
+    fact: "That a privacy impact check on a recruiting partner has been approved: the partner (for a sole trader, the firm's trading name only), the result (passed or not passed) and the date"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/data-protection-impact-checks"
+    counterpart: "bss:subdomain/recruiting-partner-sourcing"
+    operation: "bss:operation/data-protection-impact-checks/approve-privacy-check-result"
+
 open_questions:
-  - "No context-map row and no cross-domain contract carries a request, a description or a result between Privacy & data protection and a Product Team, Recruiting partner sourcing or Vendor management advice (contract open question 1), so no event is defined and the asking team is 'open'."
+  - "No context-map row and no cross-domain contract carries a request, a description or a result between Privacy & data protection and a Product Team or Vendor management advice (contract open question 1), so the asking team is 'open'. For Recruiting partner sourcing the result is the event privacy-check-result-approved (fourth open register, bss4-054), read on the existing row."
   - "When a check is required rather than optional is open (contract open question 2); no check operation that a purchase or a signature could depend on is designed."
   - "What follows when no compliant path is found is open (contract open question 3); no exception, decline or withdraw operation is designed."
   - "The description of a plan is marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."

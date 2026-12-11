@@ -6,8 +6,8 @@
 # Roles are candidates from the graphs. No time limits or report contents are stated because none is recorded.
 # Not specified because undecided: what the report contains and when it is sent;
 #          whether and how affected customers must be told; who approves a restore when SRE leads recovery.
-# Settled, no scenario yet: a security cause found during handling moves the case to Incident response with Security operations;
-#          a first report already sent stands (third open register pt3-047; contract guarantee 7).
+# Settled: a security cause found during handling moves the case to Incident response with Security operations;
+#          a first report already sent stands (third open register pt3-047; contract guarantee 7; last scenario).
 Feature: Customer data loss handling
   Handling customer data that is lost or corrupted inside the product without a
   security breach: establishing what was affected, recovering it, and reporting
@@ -50,3 +50,12 @@ Feature: Customer data loss handling
     When the Site reliability engineer has not accepted them
     Then no findings are recorded as established
     And no report goes to Enterprise risk
+
+  # Third open register pt3-047 (data-loss-security-cause-handling); contract guarantee 7.
+  Scenario: A security cause found during handling moves the case to Incident response
+    Given customer data loss is being handled as a loss without a breach
+    And a first report of the actions taken has already gone to Enterprise risk
+    When a security cause is found
+    Then the case moves to Incident response, handled with Security operations
+    And Customer data loss handling takes no further step on it
+    And the first report already sent stands

@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory other 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory other 16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, mgmt3-025)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-048)
 ---
 
 # Aggregate people-risk reporting: capability contract
@@ -62,6 +63,7 @@ Promises Enterprise risk that what it receives as people risk is an aggregate re
 6. Reporting decides nothing about the risk: its translation, recording, assessment and treatment sit in Enterprise risk (entry, "Where it sits"; enterprise risk register contract, guarantees 2 and 7).
 7. The contributing subdomains supply their people-risk trends as aggregates only, and compiling a report reads no individual records (Procurement Advisory other 12; Risk & Compliance 7). Readiness findings stay in the Technical Team's own record; only aggregate reports reach the Management Team (Financial Advisory other 16).
 8. A group too small to hide a person is merged with another group or withheld, and the reason is given to Enterprise risk. A group of fewer than 5 people is too small: no group under 5 is reported (third open register, P-15, mgmt3-084 with bss3-062, The Board, 10 December 2026; the same figure as Business Support's usage reports); people risk enters the register only through the approved report. Named health and safety and control-test evidence that law requires is kept and inspected inside Human Resources and never sent to Risk & Compliance (Risk & Compliance 7).
+9. The Management Team has no exception from P-15. While it has fewer than 5 members, its people-risk figures (absence, leave, engagement and intent to leave) are never reported for that team alone: they are merged first into the corporate group (with the Business Support and Technical Teams, the other teams in corporate profit sharing), then into a company-wide total; if still under 5, they are withheld, with the reason sent to Enterprise risk. Role facts ("role X has one holder", "no cover is planned for role Y") and key-person dependency on the CEO and the CTO are not people-risk figures: they may still be reported, as role-level risk, and never say why a holder is absent or may leave (fourth open register, mgmt4-048, settled by consent; the merge steps are `mgmt-human-resources`' short form, which `mgmt-risk-compliance`, `mgmt-strategy-governance` and `mgmt-team-management` can live with).
 
 ## Error behaviour
 
@@ -73,7 +75,7 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | A report is to be passed on, or is asked for, and the Well-being and safety coordinator has not approved it | `mgmt.not-ready.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it (guarantee 2) | Waits for the approval |
 | The Well-being and safety coordinator does not approve a compiled report | `mgmt.declined.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it; the reason is recorded. Open: on which grounds beyond a person being identifiable (entry, Exceptions) | Has the report compiled again without what was objected to |
 | No people-risk signal is available in aggregate for the report | `mgmt.not-ready.people-risk-signals-not-available` | No report is compiled; the absence is not a finding that there is no people risk | Asks the contributing roles for their trends |
-| The group is so small that an aggregate could show one person | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.people-risk-aggregation-level`, second confirmation cycle, Q-044, 10 December 2026) | No aggregate for that group is put into a report as it stands: the group is merged with another or withheld, and the reason is given to Enterprise risk (guarantee 8; Risk & Compliance 7) | Merges or withholds the group. A group of fewer than 5 people is too small (guarantee 8; P-15) |
+| The group is so small that an aggregate could show one person | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.people-risk-aggregation-level`, second confirmation cycle, Q-044, 10 December 2026) | No aggregate for that group is put into a report as it stands: the group is merged with another or withheld, and the reason is given to Enterprise risk (guarantee 8; Risk & Compliance 7) | Merges or withholds the group. A group of fewer than 5 people is too small (guarantee 8; P-15); for the Management Team while it is under 5, merges into the corporate group, then a company-wide total, else withholds (guarantee 9; mgmt4-048) |
 | It must be known which signals a report contains, how often it is made, or whether a signal cannot wait | `mgmt.undecided.people-risk-report-content-and-timing` | Nothing is assumed; a report is compiled from the signals supplied | Stops and raises the open question (entry, open questions 2 and 6) |
 | A team's own people-risk signal is offered to this capability, or a Technical Team outcome report is | `mgmt.not-permitted.people-risk-signal-outside-its-route` (new; second open register, Confirmation 16) | Nothing is taken in here | Sends it by its own route: a team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle, from its Team Management (Risk & Compliance 5 and 7); a Technical Team outcome report goes to advancement outcome intake in Talent retention and reaches this capability only inside Talent retention's aggregate trends (Human Resources 9; Talent Development 5) |
 | A people-risk report is asked for and none is held for what is asked | `mgmt.not-found.people-risk-report-not-found` | Nothing is returned; the absence is not a finding that there is no people risk | Checks what is asked for |
@@ -82,7 +84,7 @@ Failures after the hand-over (the risk taxonomy is not defined, for example) are
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 3, 4, 5, 7 and 8.
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 3, 4, 5, 7, 8 and 9.
 - Graph mode (AI-led and human-approved; candidate): precondition 3 and guarantee 2.
 - Management context map, section 2, "All domains → Risk & Compliance: ACL in Risk & Compliance" (no catalog entry of its own): guarantees 4 and 6.
 

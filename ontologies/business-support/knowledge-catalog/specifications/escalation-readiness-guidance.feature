@@ -61,11 +61,11 @@ Feature: Escalation readiness guidance
     Then the guidance uses only the steps the team says it has taken
     And nothing Coaching & Advice holds about the engagement is told to the team
 
-  Scenario: Governance expects direct discussion and Business Support does not verify it
+  Scenario: The Management Team expects direct discussion and Business Support does not verify it
     Given a team cannot reach consensus on a matter
     And the team asks which resolution steps remain
     When the guidance names direct discussion
-    Then it says that Governance expects direct discussion and that Business Support does not verify it
+    Then it says that the Management Team expects direct discussion and that Business Support does not verify it
     And no escalation is blocked for want of direct discussion
     And consensus facilitation is the only step named as required
 

@@ -12,14 +12,16 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8;
 #          Architecture & Standards 14),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043: the declaration
+#          arrives on the two-way row), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md
+#          (tech4-073 links 1 to 3; tech4-060 part 3: the last two scenarios)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
 # decision.
 # Not covered, because undecided: whether "every team" includes Business Support and the Technical Team;
-# how the declaration reaches the Technical Team and how the method reaches the teams; whether the method
-# waits for the replacement vendor's selection; how method and tooling are matched. See Open questions in
+# whether the method waits for the replacement vendor's selection. See Open questions in
 # capabilities/cross-team-migration-method.md.
 Feature: Cross-team migration method
 
@@ -70,3 +72,16 @@ Feature: Cross-team migration method
     When the method cannot be ready by the fixed date
     Then Shared services management is told that the method is late
     And no untried or undecided method is supplied in its place
+
+  Scenario: The method reaches the Product Teams as help to meet the change
+    Given the Portability method steward has decided the method for a declared mandatory change and it has been tried
+    When the method is supplied
+    Then it is offered to the Product Teams that must make the change through Technology transfer support, as help to meet it
+    And no Product Team needs the Technical Team's approval to make the change
+
+  Scenario: The method goes to CI/CD practices & pipeline tooling to match the tooling
+    Given the Portability method steward has decided the method for a declared mandatory change
+    When the change needs tooling
+    Then the method goes to CI/CD practices & pipeline tooling so that the tooling is matched to it
+    And the matched tooling, or notice that it cannot be ready, comes back
+    And no tooling is supplied by Cross-team migration method itself

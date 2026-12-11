@@ -221,8 +221,17 @@ operations:
         - "mgmt:role/standards-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether the realignment reaches this operation as an event or the check is started by hand is not recorded (contract open question 6)."
+    open: false
+    open_note: "Decided (fourth open register, mgmt4-039): the realignment reaches this operation as the event mgmt:event/service-agreement-management/agreement-realigned (Proposed id), which carries the agreement id, its version and the service standard that caused it. The realignment never waits on the check (mgmt3-036)."
+
+events:
+  - id: "mgmt:event/service-agreement-management/agreement-realigned"
+    direction: consumes
+    fact: "The realigned service agreement: the agreement id, its version and the service standard that caused the realignment"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/service-agreement-management"
+    counterpart: "mgmt:subdomain/shared-services-management"
+    operation: "mgmt:operation/service-standards-alignment/check-realigned-agreement"
 
 open_questions:
   - "Written first for bss:journey/new-service-introduction. Re-alignment when a service standard changes is recorded at once in service-agreement-management (record-agreement-realignment; The Board, C-22) and checked afterwards by check-realigned-agreement (open register 3, mgmt3-036). A standard's retirement and the check before a fixed-term renewal (C-21) have no operation here."

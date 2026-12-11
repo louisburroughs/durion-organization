@@ -77,10 +77,25 @@ operations:
       who will carry out the use never asks on their own behalf.
     inputs:
       - fact: "The request to use emergency access"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "From a Product Team, through pt:role/tmlu-steward, as pt:event/responsibility-allocation/emergency-access-requested from pt:operation/responsibility-allocation/request-emergency-access (fourth open register, pt4-039), under mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access."
+      - fact: "The request to use emergency access"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "From the Business Support Team, through bss:role/bss-tmlu-record-keeper when a member who holds a critical account is absent or has left and the cover plan needs it (The Board, R-06, fourth open register), under mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access. The sending operation and its event are bss-team-management's to name."
+      - fact: "The request to use emergency access"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "From the Technical Team, through tech:role/tmlu-steward, under mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access. The sending operation and its event are tech-team-management's (tech4-024)."
+      - fact: "The request to use emergency access"
         from: "open"
         personal_data: true
-        required: always
-        note: "From the team that depends on the account, through its responsibilities role, on the two-way row from its Responsibilities & TMLUs to Workplace technology & support (mgmt3-041; the Management Team's own accounts need no row); for a corporate system, the owning function's role (The Board, R-32, third open register)."
+        required: conditional
+        note: "From the Management Team's own responsibilities role for its own accounts (no row needed), or for a corporate system from the owning function's role, named in words (The Board, R-32, third open register)."
       - fact: "That the holder is unavailable"
         from: "open"
         personal_data: true
@@ -107,7 +122,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who asks is decided (The Board, R-32, mgmt3-110): the team's responsibilities role, or for a corporate system the owning function's role (named in words: no role id is recorded for each corporate system's owning function). The request travels on one two-way row per team, from its Responsibilities & TMLUs (mgmt3-041; rows for the cartographer). No cross-domain contract or event is written for those rows yet."
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who asks is decided (The Board, R-32, mgmt3-110): the team's responsibilities role, or for a corporate system the owning function's role (named in words: no role id is recorded for each corporate system's owning function). The request travels on one two-way row per team, from its Responsibilities & TMLUs (mgmt3-041). The three cross-domain contracts are written (fourth open register, mgmt4-018); only the Product Team's request event is named (pt4-039), so only it is consumed here. The Business Support and Technical request events, and any event carrying the record of the use back, are not named."
 
   - id: "mgmt:operation/break-glass-access-custody/approve-emergency-access-use"
     purpose: "Authorise a requested use of emergency access, by a holder of a role different from the requester's, before anything is recovered."
@@ -260,10 +275,49 @@ operations:
     open: false
     open_note: ""
 
-events: []
+  - id: "mgmt:operation/break-glass-access-custody/list-held-critical-accounts"
+    purpose: "List which critical accounts have emergency access held, for Enterprise risk's corporate continuity planning; never the credentials."
+    kind: query
+    when_to_use: >-
+      Use it when Enterprise risk needs, for the corporate continuity plan, to know which critical accounts
+      are held for emergency access (fourth open register, mgmt4-056, row 2).
+    when_not_to_use: >-
+      It changes nothing and gives no access. It never shows a credential, and it is not a gate on any plan.
+    inputs:
+      - fact: "The registration of a critical account"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "The registrations held here."
+    outputs:
+      - fact: "Which critical accounts are held for emergency access"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        note: "The accounts only, never the credentials (mgmt4-056). Proposal (mgmt-shared-operations): no person is named; for bss-data-management-security's review of the flag."
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+    permission: "mgmt:permission/break-glass-access-custody/list-held-critical-accounts"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the fourth open register (mgmt4-056, row 2: Workplace technology & support to Enterprise risk, which critical accounts are held for emergency access, never the credentials). No cross-domain contract or event is written for the row; corporate-continuity-planning (mgmt-risk-compliance) names the input. Whether the list goes on a cycle or on request is not recorded."
+
+events:
+  - id: "pt:event/responsibility-allocation/emergency-access-requested"
+    direction: consumes
+    fact: "The request to use emergency access"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access"
+    counterpart: "pt:subdomain/responsibilities-tmlus"
+    operation: "mgmt:operation/break-glass-access-custody/request-emergency-access-use"
 
 open_questions:
   - "Two-person rule (The Board, C-17, 10 December 2026): request-emergency-access-use and approve-emergency-access-use come before record-emergency-access-use; the approver holds a role different from the requester's, and the administrator who carries out the use never authorises their own request. Roles (The Board, R-32, third open register): the team's responsibilities role or the owning function requests; the team's consensus (recorded by its facilitator) or the owning function authorises; the Workplace technology administrator carries out and records the use (K-13: not Business Support's Access administrator)."
-  - "No event is defined: mgmt3-041 decides one two-way row per team (Product Team, Business Support and Technical Team Responsibilities & TMLUs to Workplace technology & support: the request, with authorisation by a holder of a different role; the record of the use back), but no cross-domain contract is written for them yet. The hand-over with Identity & access management and the access policy have no row."
+  - "mgmt3-041 decides one two-way row per team (Product Team, Business Support and Technical Team Responsibilities & TMLUs to Workplace technology & support: the request, with authorisation by a holder of a different role; the record of the use back). The three cross-domain contracts are written (fourth open register, mgmt4-018). Only the Product Team's request event is named and consumed (pt4-039); the Business Support and Technical request events wait for their teams' sending operations, and no event carries the record of the use back. The hand-over with Identity & access management and the access policy have no row."
   - "The graph's secondary mode (deterministic) covers storage and logging only; no separate operation is designed for it."
   - "The mode is human-only, so no AI agent may call any operation, the query included."

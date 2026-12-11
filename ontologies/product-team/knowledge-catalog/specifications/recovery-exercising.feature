@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/capability/backup-and-restore-operation; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
 # Roles are candidates from the Product Team graph. No frequencies, recovery times or thresholds are stated because none is recorded.
 # That an AI agent may run a scripted rehearsal and a role confirms the result rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: whether a rehearsal may touch production; how results reach Enterprise risk; how often recovery is rehearsed; recovery from loss of service.
+# Not specified because undecided: whether a rehearsal may touch production; how often recovery is rehearsed; recovery from loss of service.
+# Results to Enterprise risk: settled by the fourth open register, mgmt4-056 row 3 (a report, never a gate).
 Feature: Recovery exercising
   Rehearsing the product's recovery from backup and from loss of service, and
   recording whether it met the approved requirements.
@@ -50,3 +51,10 @@ Feature: Recovery exercising
     When the product's recovery is rehearsed
     Then the rehearsal is run by the Product Team
     And the Technical Team runs no rehearsal of the product
+
+  # Fourth open register mgmt4-056 row 3: SRE to Enterprise risk, a report and never a gate.
+  Scenario: Recovery results are reported to Enterprise risk and are never a gate
+    Given a rehearsal's result has been recorded as met or as a shortfall
+    When the team's recovery results are passed on for the corporate continuity plan
+    Then they go to Enterprise risk in the Management Team as a report
+    And nothing the team does waits on Enterprise risk

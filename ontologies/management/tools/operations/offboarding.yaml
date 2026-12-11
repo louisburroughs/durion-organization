@@ -306,7 +306,12 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned, once the device counts as not returned (10 business days after the last working day, with a return kit sent and two reminders unanswered; P-45). The event id and cross-domain contract are mgmt-shared-operations' to write (mgmt3-018)."
+        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned (event mgmt:event/device-provisioning-and-lifecycle/device-not-returned), once the device counts as not returned (10 business days after the last working day, with a return kit sent and two reminders unanswered; P-45), under the cross-domain contract workplace-technology-support-to-employment-separation-device-not-returned."
+      - fact: "The renewed request for a decision on an overdue device"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: conditional
+        note: "The device id and the overdue flag only, sent by workplace-asset-register's request-overdue-device-decision when a device has stayed 'still pending' for more than 30 calendar days after it was recorded as not returned (The Board, P-05, mgmt4-065, fourth open register; the device stays locked remotely). This operation is the consumer named by Human Resources; the event id is Shared Operations' to name, so no events entry yet."
     outputs:
       - fact: "The decision on what follows with the person"
         to: "mgmt:subdomain/employment-separation"
@@ -314,7 +319,7 @@ operations:
       - fact: "The device id and its asset status (written off, recovered or still pending)"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: false
-        note: "One event carrying only the device id and its status: no reason, no deduction, no fact about the person (third open register, mgmt3-042 option B; the C-20 row becomes two-way). Proposed event id mgmt:event/offboarding/device-not-returned-decided; no events entry until the cross-domain contract for the two-way row exists."
+        note: "One event carrying only the device id and its status: no reason, no deduction, no fact about the person (third open register, mgmt3-042 option B). Event id mgmt:event/offboarding/device-asset-status-decided, confirmed by Human Resources (fourth open register, W row mgmt4-010), under the cross-domain contract workplace-technology-support-to-employment-separation-device-not-returned. A device may stay 'still pending' for at most 30 calendar days (P-05)."
     preconditions: []
     guarantees: [14]
     errors: []
@@ -330,7 +335,7 @@ operations:
       moment: before_effect
       what_is_approved: "What follows with the person for the device not returned."
     open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is set (P-45). The row Workplace technology & support and Employment & separation is two-way (mgmt3-042), but no cross-domain contract carries it yet (mgmt3-018, mgmt-shared-operations), so no event is consumed or emitted. Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is set (P-45); how long it may stay 'still pending' is set (P-05: 30 calendar days, then Workplace technology & support flags it overdue and asks again). The two-way row has its cross-domain contract (workplace-technology-support-to-employment-separation-device-not-returned); the events entries below consume device-not-returned and emit device-asset-status-decided (fourth open register, mgmt4-010). The renewed request has no event id yet. US state wage-deduction law on an unreturned device is not checked (mgmt4-077, parked under E-02). Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
@@ -382,4 +387,4 @@ open_questions:
   - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
   - "issue-departure-notice-to-team tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open)."
   - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."
-  - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); record-device-not-returned-decision (D-05) records the decision and sends back only the device id and its asset status (mgmt3-042 option B). The event ids and the cross-domain contract for the two-way row are to be written by mgmt-shared-operations (mgmt3-018); until then no events entry is written here."
+  - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); record-device-not-returned-decision (D-05) records the decision and sends back only the device id and its asset status (mgmt3-042 option B) as mgmt:event/offboarding/device-asset-status-decided (fourth open register, mgmt4-010). A device may stay 'still pending' for at most 30 calendar days; then Workplace technology & support asks again (P-05); the renewed request is consumed by the same operation once Shared Operations names its event."

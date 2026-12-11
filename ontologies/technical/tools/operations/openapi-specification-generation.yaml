@@ -120,6 +120,41 @@ operations:
     open: true
     open_note: "Contract open question 3: what generation does when an operation's documentation is incomplete."
 
+  - id: "tech:operation/openapi-specification-generation/issue-fault-warning"
+    purpose: "Warn the adopters of a version of the OpenAPI generation tooling that it is faulty, using the one register of recommendations and adoptions."
+    kind: command
+    when_to_use: >-
+      Use it when a fault is found in a released version of the OpenAPI generation tooling. The warning
+      says what is affected and what teams can do; a corrected release follows through
+      publish-openapi-generation-tooling.
+    when_not_to_use: >-
+      Not for a packaged innovation (that goes through Adopter fault notification) and not for a fault in
+      tooling supplied by another subdomain. It repairs nothing in any team's pipeline and requires no
+      team to move; DevOps reads the warning as advice and decides whether to roll back or keep the version.
+    inputs:
+      - fact: "An offered version of the tooling"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A warning of a fault in delivery tooling"
+        to: "pt:subdomain/devops"
+        personal_data: false
+        # On the row "pipeline tooling, CI checks and release practice"; adopters from the one register (fourth open register, tech4-056).
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "tech.not-found.api-contract-tooling-version-not-found"
+      - "tech.declined.outside-api-contract-tooling"
+    permission: "tech:permission/openapi-specification-generation/issue-fault-warning"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
   - id: "tech:operation/openapi-specification-generation/list-openapi-generation-tooling"
     purpose: "List the released OpenAPI generation tooling and what each release generates, or that none is released yet."
     kind: query
@@ -165,5 +200,6 @@ events:
 open_questions:
   - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet."
   - "The issue operation is a command because it writes the team's own document; it needs no approval in deterministic mode, and the team's Contract and tool curator reviews the API documentation in the Product Team's own capability."
-  - "No operation withdraws a faulty release or warns teams using it; no capability for it is recorded."
+  - "A fault in a released version is warned about by the API contract steward through issue-fault-warning, at stage 3 of tech:journey/delivery-tooling-fault-response (third open register, R-45; fourth open register, tech4-055 and tech4-056). No approval step: the capability is deterministic and the steward's own call is the act. No operation withdraws a release."
+  - "The permission of issue-fault-warning is to be assembled by scripts/generate_tools.py."
   - "Other journeys use this capability (generator release, catalog refresh set-up, standards revision, contract release cycle); only their shared needs are designed here."

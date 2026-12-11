@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-044, P-10)
 ---
 
 # Operating budget planning
@@ -75,8 +76,9 @@ Other Management Team capabilities it meets. The graph holds no typed edge from 
 
 Where the slot leaves a point to the team:
 
-- **A consensus on the budget that the team cannot reach.** The slot records that "what 'escalation' means for the Management Team's own budget is not recorded". The Management domain map does record the route for the Management Team's own deadlocks in general (Decisions from review, "How are the Management Team's own deadlocks resolved?": Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain and the weight of the matter), and the context map carries it ("Coaching through the Management Team's own deadlocks", Business Support Team with Consensus decisions & escalation). Whether a budget deadlock is "weighty enough", and whether it is the CEO's or the CTO's, is not set.
-- **How the team is funded** (slot entry, Differences, 7). Not recorded for the Management Team's operating budget. The domain map records only that the corporation's own capital spending is planned in this subdomain, with larger items going to the board, and that the team's profit share is allocated with the board's approval; neither is the operating budget.
+- **A consensus on the budget that the team cannot reach.** The slot records that "what 'escalation' means for the Management Team's own budget is not recorded". The Management domain map does record the route for the Management Team's own deadlocks in general (Decisions from review, "How are the Management Team's own deadlocks resolved?": Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain and the weight of the matter), and the context map carries it ("Coaching through the Management Team's own deadlocks", Business Support Team with Consensus decisions & escalation). There is no weight test: every matter coaching did not resolve may go to the CEO or the CTO; weight decides only who answers (third open register P-28; fourth open register P-10). A budget is finance, so the answer is direction to the team (Own-deadlock handling, guarantees 10 and 13).
+- **How the team is funded** (slot entry, Differences, 7). Not recorded for the Management Team's operating budget. The domain map records only that the corporation's own capital spending is planned in this subdomain, with larger items going to the board, and that the team's profit share is allocated with the board's approval.
+- **The budget P-39 draws its line on** (fourth open register mgmt4-044 (a), with `mgmt-finance-investor-relations`' addition). The budget set here, once the team has agreed it by consensus, goes to the board for approval each year; the approved budget is the "board-approved annual budget" of P-39 and the "annual operating budget" whose 5% is the line for a single commitment. It includes the corporation's own capital spending (the 5% is taken of its total); it excludes funding envelopes, corporate retained funds and other teams' budgets. Once approved, it is registered once in Accounting & financial reporting. Whether the capital plan of `corporate-capital-spending-planning` counts as "in the budget" is Finance & Investor Relations' to word (policy `portfolio-capital-apart-from-corporate-own-spending` point 5).
 
 ## Recorded differences
 

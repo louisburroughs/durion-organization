@@ -28,6 +28,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-031)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-25)
 ---
 
 # Team work planning: capability contract
@@ -56,7 +59,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 | The planned work, for matching | The work to set against members' commitments | Project management (`tech:capability/commitment-matching`) | no |
 | The workload view from the planned work | What the planned work asks of the team | Membership & hiring (Membership coordinator; graph, the Work coordinator's contribution to Staffing needs planning, "Workload view from the team's planned work") | Open (open question 5) |
 | A gap that replanning does not close | Work the plan counts on that cannot be met in time even after replanning | Project management (`tech:capability/team-risk-reporting`; Team Management 14) | no |
-| Notice that method or tooling for a mandatory change cannot be ready in time | That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date | Shared services management, Management Team, at once; it decides what gives way (Team Management 14); Technical context map, Management Team, row "Notice that a method or tooling for a mandatory change cannot be ready by the fixed date" | no |
+| That the plan cannot show method or tooling for a mandatory change ready in time | That the team's method or tooling work for a declared mandatory change cannot be planned to be ready by the fixed date | The subdomain that sends the notice to Shared services management: CI/CD practices & pipeline tooling for tooling, Technology portability & migration methods for a method (open register 3, mgmt3-040 option B; open register 4, tech4-031). Project management does not send the notice itself | no |
 | Unmatched work still uncovered after replanning | Work no commitment covers that replanning did not cover | The team; then Membership & hiring (`tech:capability/staffing-needs-planning`) (Team Management 5) | no |
 
 ## Preconditions
@@ -75,10 +78,10 @@ Promises the Technical Team's members that the team's work plan covers the team'
 5. No work to run a mandatory cross-team change in a team, or to track it, is planned in the Technical Team ("The team plans no work to run or track a mandatory cross-team change"; Technical domain map, Decisions from review).
 6. What an AI agent drafts or checks does not change the team's work plan until a person holding the Work coordinator role takes it up ("What an AI agent drafts is not the team's work plan").
 7. It never matches work to a commitment, allocates a responsibility or changes a TMLU (capability entry, Exceptions; no scenario, see open question 7).
-8. When something the plan counts on cannot be met in time, the team replans; a gap that remains is reported to Team risk reporting. When it is the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way; the team does not decide it ("Something the plan counts on cannot be met in time"; "Method or tooling for a mandatory change cannot be ready in time"; Team Management 14).
+8. When something the plan counts on cannot be met in time, the team replans; a gap that remains is reported to Team risk reporting. When it is the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way; the team does not decide it ("Something the plan counts on cannot be met in time"; "Method or tooling for a mandatory change cannot be ready in time"; Team Management 14). The notice starts in CI/CD practices & pipeline tooling for tooling, and in Technology portability & migration methods for a method, on their own rows with Shared services management, and what gives way comes back the same way; Team work planning tells that subdomain at once and does not send the notice itself (open register 3, mgmt3-040 option B, C-16; open register 4, tech4-031).
 9. Unmatched work returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning ("Unmatched work is replanned, then goes to the team and to Staffing needs planning"; Team Management 5).
 10. Priorities the affected members agreed in a clash between domains are taken into the plan directly, without a further consensus decision (Team Management 1; no scenario).
-11. The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; when consensus on a new research agenda fails, the plan goes on from the previous agenda, which stands while the matter takes the escalation route (Experimentation & Innovation 12). The size of the share is policy content, not recorded.
+11. The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; when consensus on a new research agenda fails, the plan goes on from the previous agenda, which stands while the matter takes the escalation route (Experimentation & Innovation 12). *Draft (The Board, P-25, open register 4):* in each agenda cycle, scouted work may use up to 20% of the person-days the agreed research agenda plans for research, counted from this work plan; when that is used up, the "scouted work share used up" state applies. The policy entry is not yet written (open question 9).
 
 ## Error behaviour
 
@@ -95,7 +98,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | A replanning within the cycle is to stand and a member whose commitment changes has not agreed | `tech.not-ready.allocation-not-agreed` (open register 2, tech2-034; open register tech-065; the former code `tech.undecided.work-plan-agreement-not-defined` is no longer used here) | The plan is unchanged | Reach the agreement of the members whose commitments change (Responsibility allocation); a dispute goes to the team's consensus |
 | Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | `tech.not-ready.responsibilities-not-reallocated` (open register 2, tech2-034) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
 
-Method or tooling work for a mandatory change that cannot be planned to be ready by its fixed date raises no code: the plan is recorded without showing it ready in time, and the output "Notice that method or tooling for a mandatory change cannot be ready in time" goes to Shared services management at once, which decides what gives way (guarantee 8; Team Management 14). `tech.undecided.fixed-date-cannot-be-met` is no longer used here (open register 2, confirmation 16).
+Method or tooling work for a mandatory change that cannot be planned to be ready by its fixed date raises no code: the plan is recorded without showing it ready in time, and the output "That the plan cannot show method or tooling for a mandatory change ready in time" goes at once to the subdomain that sends the notice to Shared services management, which decides what gives way (guarantee 8; Team Management 14; tech4-031). `tech.undecided.fixed-date-cannot-be-met` is no longer used here (open register 2, confirmation 16).
 
 ## Rules enforced
 
@@ -138,3 +141,5 @@ Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `t
 6. Where the plan is recorded, and for how long; what a planning period is.
 7. Guarantee 7 has no scenario in the specification.
 8. What happens to planned work that no remaining member can carry after a member leaves: the workload view goes to Staffing needs planning; nothing else is recorded.
+9. P-25 (The Board, open register 4) sets the scouted-work share at up to 20% of planned research person-days, counted from this plan. Which catalog holds the policy entry (Experimentation & Innovation's research agenda or this capability) is not named; `tech-experimentation-innovation` owns the "scouted work share used up" state.
+10. *Settled (open register 4, tech4-031):* the late notice for a mandatory change is sent by CI/CD practices & pipeline tooling (tooling) or Technology portability & migration methods (method), not by Project management. No context-map row inside the Technical Team carries the hand-off from Project management to either subdomain; both sit in other domains, so only an agreed message may cross (listed for the steward).

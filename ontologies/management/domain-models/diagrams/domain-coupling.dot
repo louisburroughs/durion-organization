@@ -7,6 +7,7 @@ digraph G {
   HR [label="Human Resources", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   RC [label="Risk & Compliance", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   SO [label="Shared Operations", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  TM [label="Team Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   EXT [label="Investors and regulators", style="rounded,dashed", color="#727986", fontcolor="#121213"];
   TEAMS [label="Business Support and\nTechnical Teams", style="rounded,filled", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213"];
   SG -> FI [label="customer-supplier\nACL in Finance", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
@@ -15,6 +16,12 @@ digraph G {
   SG -> RC [label="ACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   FI -> RC [label="ACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   HR -> RC [label="aggregates only\nACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  SG -> TM [label="conformist:\npublished procedures and limits", color="#727986", fontcolor="#727986", penwidth=2.4];
+  TM -> SG [label="published language:\nescalated matter, decision back", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, constraint=false];
+  TM -> HR [label="customer-supplier\nACL in HR", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  TM -> FI [label="customer-supplier\nACL in Finance", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  TM -> RC [label="ACL in Risk", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  HR -> SO [label="published language\nACL in Shared Operations", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   FI -> EXT [label="ACL: disclosure gate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
   SO -> TEAMS [label="open host\nACL at team boundary", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   RC -> SG [label="open host:\npublished obligations", color="#a06a1a", fontcolor="#a06a1a", style=dashed, penwidth=2.4, constraint=false];

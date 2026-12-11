@@ -20,6 +20,7 @@ sources:
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-055, tech4-056)
 ---
 
 # OpenAPI specification generation: capability contract
@@ -42,6 +43,7 @@ Promises MCP tool generation a release of the OpenAPI generation tooling that sa
 | --- | --- | --- | --- |
 | A release of the OpenAPI generation tooling | The tooling, with what it generates from and what the generated document holds | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: only on the row "pipeline tooling, CI checks", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline; no row runs from API documentation & contract tooling to a Product Team (guarantee 6) | no |
 | The OpenAPI document | The product's `OpenAPI.yaml`, generated from its API source | The Product Team running it (Contract and tool curator, Product engineer); it stays with the team and feeds its API documentation and MCP catalog generation | no |
+| A warning of a fault in delivery tooling | That a released version of the generation tooling is faulty, what is affected and what teams can do; sent to the adopters named in the one register of recommendations and adoptions | DevOps (`pt:subdomain/devops`), on the row "pipeline tooling, CI checks and release practice"; DevOps reads it as advice and decides whether to roll back or keep the version (fourth open register, tech4-056) | no |
 
 ## Preconditions
 
@@ -57,6 +59,7 @@ Promises MCP tool generation a release of the OpenAPI generation tooling that sa
 4. The same release gives the same document on an unchanged API source (scenario "The same API source gives the same OpenAPI document"). Rests on the graph's candidate mode.
 5. The Technical Team approves or blocks nothing in a team's documentation or release, and the team stays accountable for its API documentation (scenario "The Technical Team does not run generation for a team or approve its documentation"; Technical context map, design principle 2).
 6. A release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (label widened to "pipeline tooling, CI checks and release practice"; CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`); DevOps takes it into the team's pipeline, the generated document stays with the team, and no row is drawn from API documentation & contract tooling to a Product Team (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026; scenario "A release reaches a Product Team only through its DevOps on the pipeline tooling row", added by the third open register, tech3-012).
+7. When a fault is found in a released version of the tooling, the API contract steward warns the adopters named in the one register of recommendations and adoptions, through DevOps; the warning is advice: DevOps decides whether to roll back or keep the version, and the Technical Team repairs nothing in any team's pipeline and requires no team to move (third open register, R-45; fourth open register, tech4-056, Proposal agreed by consent; scenario "Adopters named in the register are warned of a faulty release of the generation tooling").
 
 Not promised, because nothing recorded supports it: that generation stops on incomplete documentation (entry, open question 3); that the document is tied to a catalog version (entry, open question 7); generation for another technology (entry, open question 4).
 
@@ -71,6 +74,7 @@ All codes are new and reported in the run's notes.
 | A team runs the generation and no API source is given | `tech.not-found.api-source-not-found` | No document is generated | States which API source is meant |
 | An operation's documentation is incomplete and it is to be decided whether generation stops | `tech.undecided.generation-on-incomplete-documentation` | A document is not given as complete; nothing is rejected on an unratified rule | Stops and raises the open question (entry, open question 3) |
 | Generation is asked for a technology the tooling does not cover | `tech.undecided.generation-for-other-technologies` | Nothing is generated or validated on an assumption | Stops and raises the open question (entry, open question 4) |
+| A fault warning is to be issued for a version of the tooling that is not found among the released versions | `tech.not-found.api-contract-tooling-version-not-found` (fourth open register, tech4-056) | No warning is sent | States which released version is faulty |
 | The Technical Team is asked to run a team's generation or pipeline, edit a team's API source or documentation, approve or block a release, or require a team to adopt the tooling | `tech.declined.outside-api-contract-tooling` | Nothing of it is done (guarantees 2 and 5) | The team runs its own pipeline and decides its own documentation and release |
 
 ## Rules enforced
@@ -103,3 +107,4 @@ Edges within `pt:journey/existing-product-ontology-build` only. Report only; pro
 3. Incomplete documentation (entry, open question 3), and the line with Documentation and permissions checks.
 4. Other technologies, the OpenAPI version and the MCP generators' requirements (entry, open questions 4 to 6).
 5. Guarantee 4 rests on the graph's candidate mode.
+6. *Closed* (fourth open register, tech4-055 and tech4-056, 11 December 2026): warning adopters of a faulty release is guarantee 7, through `issue-fault-warning`, at stage 3 of `tech:journey/delivery-tooling-fault-response` (R-45 is the decision; no separate stage confirmation). No row carries a security-relevant fault in API contract tooling to Security operations & incident response; none is proposed.

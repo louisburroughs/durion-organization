@@ -9,9 +9,12 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-72, R-48)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-72, R-48),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-27: 12 months from
+#          collection; P-28: a legal hold pauses deletion; both draft and marked as needing evidence)
 # rules: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall,
-#        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+#        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: what counts as showing the planned growth and
 # when a check is due; what is recorded of confidential conversations; a member who disagrees with a finding;
 # the review across members.
@@ -66,6 +69,31 @@ Feature: Learning effectiveness review
     And it is kept apart from members' progress records
     And after the review it is summarised without names
     And the raw feedback is deleted within 12 months
+
+  Scenario: Each piece of raw feedback is deleted 12 months after it was collected
+    Given a piece of raw member feedback was collected on a known day
+    And no legal hold covers it
+    When 12 months have passed since that day
+    Then that piece of raw feedback is deleted
+    And only the fact and date of the deletion are kept, not the feedback
+
+  Scenario: Raw feedback is not deleted before its date
+    Given a piece of raw member feedback was collected less than 12 months ago
+    When its deletion is asked for
+    Then the feedback is kept until its own deletion date
+
+  Scenario: A legal hold pauses the deletion of raw feedback
+    Given Records management and retention has placed a legal hold that covers a piece of raw member feedback
+    When its 12 months have passed
+    Then the feedback is not deleted
+    And it stays readable only by the Talent pathway steward and the Capability assessor
+    And it is deleted once the hold is lifted, or at the end of its 12 months if that is later
+
+  Scenario: The summary of member feedback names nobody
+    Given the review of the team's talent practices has used the collected member feedback
+    When the summary is written
+    Then the summary names no member
+    And a summary that would name a member is not written
 
   Scenario: What a member says in Business Support coaching is not used in the review
     Given a member has had coaching from Business Support

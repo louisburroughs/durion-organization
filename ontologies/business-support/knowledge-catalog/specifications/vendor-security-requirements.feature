@@ -74,3 +74,24 @@ Feature: Vendor security requirements
     Then the result goes back to Purchasing & outside services before the team chooses the vendor
     And the result is advice, not an approval of the purchase
     And the team's contract request does not wait on the result as a precondition
+
+  # Contract guarantee 13 (P-13, The Board, 10 December 2026; fourth open register, bss4-033).
+  Scenario: A vendor that receives no personal or restricted data is checked by a self-declaration
+    Given a team is buying from a vendor that will receive no personal data and no restricted data
+    When the vendor is checked
+    Then the check is the vendor's self-declaration only
+    And the self-declaration is recorded with the purchase
+
+  Scenario: A renewal is re-checked only when something has changed
+    Given a vendor was checked when it was first bought
+    When the purchase comes up for renewal
+    Then the vendor is checked again only if what it receives or reaches has changed, 24 months have passed since its check, or an incident has occurred
+    And otherwise the renewal goes ahead on the earlier check
+
+  # Contract guarantee 14 (R-11, The Board, 10 December 2026; fourth open register, bss4-033).
+  Scenario: The Security risk architect signs off each check, with the Privacy officer where personal data is involved
+    Given a vendor's evidence has been assessed against the published requirements
+    And the vendor will handle personal data
+    When the result is signed off
+    Then the Security risk architect signs it off
+    And the Privacy officer has contributed to the result before it is signed off

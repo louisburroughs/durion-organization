@@ -10,12 +10,14 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5 and 6),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-46, mgmt3-087; mgmt3-036)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-46, mgmt3-087; mgmt3-036),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-036, mgmt4-039; P-06, mgmt4-066)
 # Written for bss:journey/service-change-or-retirement; first agreements (Q-111), renewal on a fixed term (C-21)
 # and realignment at once on a changed service standard (C-22) were added on 10 December 2026; the term of
-# 12 months is policy content The Board set (P-46). Not covered, because undecided: a check against service
-# standards for a change the providing team proposes; open requests; what follows if the service performance
-# review is not made by the end of the term.
+# 12 months is policy content The Board set (P-46). The fourth open register (11 December 2026) reworded the
+# disagreement route (mgmt4-036 A), added the realignment event (mgmt4-039) and the short extension after a
+# missed review (P-06). Not covered, because undecided: a check against service standards for a change the
+# providing team proposes; open requests.
 # See Open questions in capabilities/service-agreement-management.md.
 Feature: Service agreement management
 
@@ -64,12 +66,13 @@ Feature: Service agreement management
     Then a change to the service agreement is put forward
     And the agreement in force stays as it was until the providing team has decided the change and both sides have agreed it
 
-  Scenario: A disagreement keeps the current agreement and goes to escalation
+  Scenario: A disagreement keeps the current agreement and goes to facilitation, then the Management Team's own route
     Given Business Support has decided a change or withdrawal of one of its services
     And the Shared services agreement owner does not accept it
     When the agreement is to be changed or withdrawn
     Then the current agreement stays in force
-    And the disagreement goes to escalation (Governance), which returns the matter to the two sides
+    And a Coaching & Advice member with no part in the service helps the two sides agree
+    And if they still disagree, the matter follows the Management Team's own route: the CEO or the CTO, then The Board
 
   Scenario: Nothing that moves a responsibility is withdrawn before the steward decides
     Given a decided withdrawal or change would move a responsibility a decision from review assigned
@@ -105,3 +108,18 @@ Feature: Service agreement management
     When the change is made known to Shared services management
     Then the service agreement changes at once, not at its next renewal
     And no Technical Team method or tooling is made binding on a team unless it is itself an approved standard
+
+  Scenario: A realignment is passed to the follow-up check as an event
+    Given a service agreement has been realigned to a changed service standard
+    When the realignment is recorded
+    Then an agreement-realigned event carries the agreement, its version and the service standard that caused it
+    And Service standards alignment checks the realigned agreement afterwards
+    And the realignment does not wait for that check
+
+  Scenario: A missed review gives a short extension, not a lapse
+    Given a service agreement reaches the end of its fixed term
+    And the service performance review for the term has not been held
+    When the term ends
+    Then the agreement carries on unchanged for up to 3 months
+    And the missed review is recorded on the agreement
+    And once the review is held in that time, the agreement renews for 12 months from the end of the original term

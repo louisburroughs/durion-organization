@@ -101,7 +101,7 @@ operations:
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: true
         required: conditional
-        note: "After hand-over. From new-hire intake's events mgmt:event/new-hire-intake/hire-approved, hire-declined-on-condition and selected-person-withdrew (third open register mgmt3-057, option (a)). No events entry is written here until Human Resources' cross-domain contract names the Management Team's own Membership & hiring as receiver."
+        note: "After hand-over. From new-hire intake's events mgmt:event/new-hire-intake/hire-approved, hire-declined-on-condition and selected-person-withdrew (third open register mgmt3-057, option (a)), under mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes (fourth open register mgmt4-054)."
     outputs:
       - fact: "The selected person's identity and the published role the person was selected for"
         to: "mgmt:subdomain/talent-acquisition"
@@ -121,14 +121,36 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row or cross-domain contract carries this hand-over to Talent acquisition (contract open question 1). The outcome at intake (approval, decline, withdrawal) is consumed here (mgmt3-057), but the cross-domain contract naming this receiver is not yet written; what the team does when the hire is declined or the person withdraws is open (open question 5)."
+    open_note: "No context-map row or cross-domain contract carries this hand-over to Talent acquisition (contract open question 1). The outcome at intake (approval, decline, withdrawal) is consumed here (mgmt3-057) under the hire-outcomes contract (mgmt4-054); what the team does when the hire is declined or the person withdraws is open (open question 5)."
 
-events: []
+# The outcome at intake, from Human Resources (fourth open register mgmt4-054; third open register mgmt3-057).
+events:
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: consumes
+    fact: "That the hire was approved against the published conditions of employment"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/team-hiring-within-procedures/hand-over-selected-member"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: consumes
+    fact: "That the hire was declined, and the published condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/team-hiring-within-procedures/hand-over-selected-member"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: consumes
+    fact: "That the selected person withdrew (the fact only, no reason)"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/team-hiring-within-procedures/hand-over-selected-member"
 
 open_questions:
   - "Settled; no longer open: no budget confirmation is a condition of the hand-over (decision of 5 December 2026). The operation record-budget-fit, its permission and the budget inputs were removed. The access capability mgmt:access/own-team-hire-budget-confirmation is marked described and is kept by the generator while one of its permissions exists; it is to be removed from access-capabilities.yaml."
   - "No event is defined: the hand-over crosses from Team Management to Human Resources with no context-map row and no cross-domain contract; the existing contract covers Product Teams only."
-  - "The selection itself is recorded in Member selection (mgmt:capability/member-selection, human-only), which has no tool design yet; this design reads it as an input fact."
+  - "The selection itself is recorded in Member selection (mgmt:capability/member-selection, human-only), whose own tool design holds only the screening and training requests (mgmt4-043); this design reads the selection as an input fact."
   - "Whether the offer for a Management Team hire is made in Talent acquisition (decision of 4 December 2026) or by a member (graph mode reason) is to be confirmed; no offer operation is written here."
   - "Settled (steward survey decision, Team Management 14, as corrected by Board answer 1, open register mgmt2-011): a C-level role no longer stops the hand-over, and a founder is not hired; the board appoints a successor CEO or CTO and the team's hiring journey assists (contract guarantee 5). Confirmed 10 December 2026 (second open register, Confirmation 1): the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints (Governance); the appointee joins through the usual new-hire intake. Settled (second confirmation cycle, Q-018 and Q-019, 10 December 2026): Board reporting passes the appointee to intake, not this design; the team's budget check is information in its view to the board, not a gate, and the team opens no vacancy on its own consensus for that role. mgmt.undecided.own-hire-c-level-role is no longer used and is to be retired (Confirmation 16)."
   - "How the conflict-of-interest rule applies when the Management Team approves its own hire at intake has no rule; mgmt.undecided.own-hire-conflict-of-interest is listed where it can surface."

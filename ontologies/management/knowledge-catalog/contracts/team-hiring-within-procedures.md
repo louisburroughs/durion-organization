@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, R-33)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-054)
 ---
 
 # Team hiring within procedures: capability contract
@@ -97,7 +98,7 @@ Edges to Member selection and Consensus decision-making belong to `mgmt:journey/
 - Rules: [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md), [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Management domain map, Decisions from review: "How do the Management, Business Support and Technical Teams run themselves?"; "Does new-hire intake approve the hire a team has selected?"; "Who makes the offer to the person a team has selected" (4 December 2026); "Who sets the C-level roles?"; "Is a budget confirmation a condition of opening a vacancy or of handing a selected hire over?" and "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?" (5 December 2026); "How are the Management Team's own deadlocks resolved?"
 - Common version: [`common-hiring-within-corporate-procedures`](common-hiring-within-corporate-procedures.md), the slot this capability fills.
-- Cross-domain contracts it relies on: none exists. [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md) covers Product Teams only.
+- Cross-domain contracts it relies on: [`talent-acquisition-to-mgmt-membership-hiring-hire-outcomes`](talent-acquisition-to-mgmt-membership-hiring-hire-outcomes.md) (the outcome at intake; fourth open register mgmt4-054; `hand-over-selected-member` consumes its three events). No contract carries the hand-over itself to Talent acquisition; [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md) covers Product Teams only.
 
 ## Open questions
 

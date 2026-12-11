@@ -9,10 +9,12 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7),
 #          open-register-3/FINAL-SET.md (P-81: a mentor within 4 weeks; no mentor guides more than 3;
-#          persists if missed at two quarterly checks in a row; draft policy content)
+#          persists if missed at two quarterly checks in a row; draft policy content),
+#          open-register-4/BOARD-ANSWERS.md (P-30: when the 4 weeks start; P-31: experienced mentor;
+#          P-32: person in development; draft policy content)
 # rules: none in a catalog (see the entry, Rules it depends on)
-# Not covered, because undecided: who counts as an experienced mentor and as a person in development;
-# when the 4 weeks start; mentor load and availability that are missing or out of date; when the comparison is made; what closes or withdraws a raised shortfall; what a
+# Not covered, because undecided: when noted mentor load and availability are out of date; when the
+# comparison is made between quarterly checks; what closes or withdraws a raised shortfall; what a
 # shortfall means for a placement by the Management Team.
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring
@@ -61,6 +63,28 @@ Feature: Mentor capacity monitoring
       | situation                                                            |
       | a developing member has had no mentor for more than 4 weeks          |
       | a mentor is guiding more than 3 developing members                   |
+
+  Scenario Outline: The 4 weeks run from the day a person starts needing a mentor
+    Given <person> has an agreed development plan that is not closed
+    And the person has needed a mentor since <day>
+    When 4 weeks have passed since that day and the person has no mentor
+    Then the comparison shows a mentor shortfall
+
+    Examples:
+      | person                                                       | day                                                           |
+      | a placed person or graduate after admission                  | the start of onboarding after admission                        |
+      | a member working toward advancement or transfer              | the day a mentoring pairing ended with no replacement          |
+      | a directly hired member of another team                      | the day a request for a mentor for that member was received    |
+
+  Scenario: Only experienced mentors are counted
+    Given a Technical Team member mentors a person in development
+    When the member does not hold the Mentor role by the team's consensus, or has an open development plan of their own
+    Then the member is not counted as an experienced mentor in the comparison
+
+  Scenario: People whose development plan is closed are not counted as in development
+    Given a member's development plan has been closed
+    When mentor capacity is compared with the people in development
+    Then the member is not counted as a person in development
 
   Scenario: A persistent shortfall is stated and passed on for reporting
     Given a mentor shortfall has been raised at a quarterly check

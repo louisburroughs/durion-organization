@@ -36,12 +36,12 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries it to CI/CD practices & pipeline tooling (contract open question 4; tech.undecided.mandatory-change-tooling-route, narrowed to this inward half by open register 2, Q-126)."
+        note: "The declared change that starts the tooling, on the tooling row widened to two-way (fourth open register, tech4-060 part 2; cross-domain contract tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change). An input fact; no event id is named."
       - fact: "The method for the change"
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
         required: conditional
-        note: "When a method is supplied for the change. Open: no context-map row carries it (contract open question 4)."
+        note: "When a method is supplied for the change. On the Technical-internal row, both ways: 'the method for a mandatory change, to match the tooling to it; the matched tooling back, or notice that it cannot be ready' (fourth open register, tech4-060 part 3 and tech4-073 link 3)."
       - fact: "The integration to the new vendor's service"
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
@@ -51,7 +51,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: conditional
-        note: "When the tooling was late: the Management Team's consensus decision (moved date, narrowed scope, or teams proceed with their own method or proof; C-16), back on the two-way late-notice row that starts in CI/CD practices & pipeline tooling (third open register, mgmt3-040 option B, A1, tech3-016). An input fact: no cross-domain contract or event realizes the row yet."
+        note: "When the tooling was late: the Management Team's consensus decision (moved date, narrowed scope, or teams proceed with their own method or proof; C-16), back on the two-way late-notice row that starts in CI/CD practices & pipeline tooling (third open register, mgmt3-040 option B, A1, tech3-016). An input fact under tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice; no event (fourth open register, tech4-059)."
     outputs:
       - fact: "The drafted tooling, awaiting approval"
         to: "tech:role/pipeline-tooling-engineer"
@@ -61,7 +61,6 @@ operations:
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
-      - "tech.undecided.mandatory-change-tooling-route"
     permission: "tech:permission/mandatory-change-tooling/propose-change-tooling"
     callers:
       roles:
@@ -73,8 +72,10 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "The drafted tooling, before any team or Shared services management receives it, by a Pipeline tooling engineer other than its builder."
-    open: true
-    open_note: "How the declaration and the method arrive is open (contract open question 4). The tooling includes a check whose result is accepted evidence (decision, Delivery Practices & Tooling 6)."
+    open: false
+    open_note: ""
+    # How the declaration and the method arrive is settled (fourth open register, tech4-060 and tech4-073; contract open
+    # question 4 closed). The tooling includes a check whose result is accepted evidence (decision, Delivery Practices & Tooling 6).
 
   - id: "tech:operation/mandatory-change-tooling/approve-change-tooling"
     purpose: "Approve drafted tooling, so that it may be made available for the declared change."
@@ -234,6 +235,8 @@ operations:
         - "tech:role/pipeline-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
+    # The notice is the output fact of tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice:
+    # which tooling is late, for which declared change, by how much; no event (fourth open register, tech4-059).
     approval:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
@@ -369,7 +372,7 @@ open_questions:
   - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is query-tooling-check-result (open register tech-031); its permission and the permission of issue-late-tooling-notice are to be assembled by scripts/generate_tools.py."
   - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
-  - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."
+  - "The declared change and the method are taken in by propose-change-tooling as input facts, on the tooling row widened to two-way and on the Technical-internal method row (fourth open register, tech4-060 and tech4-073); no event is consumed, because neither row's contract names one."
   - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."
-  - "What gives way when the tooling is late (C-16; mgmt-shared-operations' record-what-gives-way) comes back to CI/CD practices & pipeline tooling on the two-way late-notice row (third open register, mgmt3-040 option B, A1, tech3-016) and is taken in by propose-change-tooling as an input fact; no event is consumed until a cross-domain contract realizes that row."
+  - "What gives way when the tooling is late (C-16; mgmt-shared-operations' record-what-gives-way) comes back to CI/CD practices & pipeline tooling on the two-way late-notice row (third open register, mgmt3-040 option B, A1, tech3-016) and is taken in by propose-change-tooling as an input fact. The row's cross-domain contract (fourth open register, tech4-059) names no event ids, so none is consumed or emitted."
   - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

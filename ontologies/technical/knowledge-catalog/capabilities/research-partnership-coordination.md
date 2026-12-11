@@ -16,6 +16,7 @@ sources:
   - tech:catalog/capability/graduate-intake
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-052; P-14; R-10; R-11; tech4-019)
 ---
 
 # Research partnership coordination
@@ -36,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`).
 - **Contributing:** none recorded in the graph.
-- **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher.
+- **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher. Stage 2 (the Management Team's agreement): the Chief technology officer (`mgmt:role/chief-technology-officer`) puts the request to the Management Team and records its answer (The Board, R-11, 11 December 2026). Stage 3 (the research agreement): Contract counsel (`bss:role/contract-counsel`) accountable, with the Technology researcher contributing the research question, the partner and what would be shared (The Board, R-10, 11 December 2026; graph change listed in the run notes).
 - **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher, in the graph today. The capability leaves that stage unless a recorded research partnership exists (steward survey decision, Experimentation & Innovation 11; graph change proposed in the survey knock-on notes).
 
 ## How it is done
@@ -63,12 +64,11 @@ Settled by a domain map or a catalog rule:
 - **What a partner brings is translated at the edge.** A partner's own vocabulary and model do not enter Durion's reusable assets as they are (Technical context map, section 3 and design principle 3).
 - **A university graduates are hired from is not, as such, a research partner.** It is a separate kind of party, handled in Talent Development (steward survey decision, Experimentation & Innovation 11; needs agreement from `tech-talent-development`). Feedback to it about graduates is not this capability's: the existing code `tech.declined.not-a-research-partner` applies, unless a recorded research partnership with that university exists. Even then, nothing about a named graduate is taken in or told here.
 
-- **Nothing is shared before the partnership is agreed.** A research partnership needs the Management Team's agreement and a research agreement before anything is shared with the partner (steward survey decision, Talent Development 11); Strategy agrees by Management Team consensus (Q-084); until both exist, sharing stops with `tech.not-ready.research-partnership-not-agreed`.
+- **Nothing is shared before the partnership is agreed.** A research partnership needs the Management Team's agreement and a research agreement before anything is shared with the partner (steward survey decision, Talent Development 11); Strategy agrees by Management Team consensus (Q-084); until both exist, sharing stops with `tech.not-ready.research-partnership-not-agreed`. The Technology researcher asks for both: the request to Strategy names the partner as an organisation only, with the research question, why a partner is needed, what would be shared and that nothing runs in production (mgmt4-052); the request to Contract support gives Contract counsel the research question, the partner and what would be shared (R-10).
+- **What a research agreement settles.** The Board's P-14 (bss4-068, 11 December 2026): parties and scope; background IP (each side keeps what it brings); results (who owns what each side creates, any licence to the other side; Durion's share recorded by Intellectual property support, any assignment approved by the Management Team); data sharing (no customer or personal data unless the privacy check is on record); publication and Durion's review time; confidentiality; term, ending, return or deletion of shared data; governing law. Contract support writes the agreement; this capability relies on it.
 
 Not settled; each is an open question:
-- What the research agreement settles: ownership of results and intellectual property, data sharing and signature authority are not defined (Open questions 3).
-- Which Management subdomain agrees to a partnership, and on which context-map row (Open questions 2).
-- Shared results are to be published (Open questions 5).
+- Who on Durion's side decides that shared results are published, within the agreement's terms (Open questions 5).
 - A partner withdraws before the joint research is completed (Open questions 6).
 - The other party is not a university or a member of the research community: a vendor or an open-source community connects through other rows of the context map ("tools to evaluate", "components, licences"). What makes a party part of "the research community" is not defined (Open questions 7).
 
@@ -93,7 +93,7 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Contract
 
-[`../contracts/research-partnership-coordination.md`](../contracts/research-partnership-coordination.md) (draft). No cross-domain contract was written for the external-party row "research partnerships": everything the row carries is open (Open questions 3 and 8).
+[`../contracts/research-partnership-coordination.md`](../contracts/research-partnership-coordination.md) (draft). Cross-domain contracts for the two Q-084 rows (fourth open register, tech4-019): [`../contracts/technology-research-experiments-to-strategy-research-partnership-agreement.md`](../contracts/technology-research-experiments-to-strategy-research-partnership-agreement.md) and [`../contracts/technology-research-experiments-to-contract-support-research-agreement.md`](../contracts/technology-research-experiments-to-contract-support-research-agreement.md) (draft). No cross-domain contract was written for the external-party row "research partnerships": everything the row carries is open (Open questions 4 and 8).
 
 ## Personal data
 
@@ -104,10 +104,10 @@ No law is stated here. Which rules bear on what an employer may tell a universit
 ## Open questions
 
 1. **Feedback to a university about graduates. Settled** (Experimentation & Innovation 11): a university that graduates are hired from is a separate kind of party, handled in Talent Development, and this capability leaves stage 4 of `tech:journey/graduate-intake` unless a recorded research partnership exists. Whether feedback is given at all, and what may be shared without personal data, is now Talent Development's question. Needs agreement from `tech-talent-development`.
-2. **Strategic partnership. Decided** (Talent Development 11; Q-084, confirmed by The Board on 10 December 2026): a research partnership needs the Management Team's agreement before anything is shared; Strategy agrees it by Management Team consensus (Strategy & Governance 1; not in the board's reserved set), recorded in `mgmt:capability/strategic-partnership-planning`, whose scope ends at the point a partnership is agreed; this capability runs the partnership after that, so there is no conflict with the Management domain map's "running a strategic partner is out of scope for now". The two-way row Technology research & experiments to the Management Team is to be drawn by the cartographer; the stage 2 gap of `tech:journey/research-partnership` can then close.
-3. **The research agreement. Decided in part** (Q-084): a research agreement with a named partner is a partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team; any IP assignment goes to Product portfolio management on the existing IP row (Legal 16). The two-way row to Contract support is to be drawn by the cartographer. Still open: what the agreement must settle (ownership of results, intellectual property, data sharing; gap, `tech:journey/research-partnership`, stage 3), policy content and evidence for `bss-legal` (US state law, state unknown; provincial law for a Canadian partner).
+2. **Strategic partnership. Decided** (Talent Development 11; Q-084, confirmed by The Board on 10 December 2026): a research partnership needs the Management Team's agreement before anything is shared; Strategy agrees it by Management Team consensus (Strategy & Governance 1; not in the board's reserved set), recorded in `mgmt:capability/strategic-partnership-planning`, whose scope ends at the point a partnership is agreed; this capability runs the partnership after that, so there is no conflict with the Management domain map's "running a strategic partner is out of scope for now". The two-way row is drawn in both maps and its cross-domain contract is written (tech4-019), with the request agreed in mgmt4-052 (events `tech:event/research-partnership-coordination/partnership-agreement-requested` out and `mgmt:event/strategic-partnership-planning/research-partnership-decided` back). *Decided* (R-11): the Chief technology officer puts the request to the Management Team and records its answer.
+3. **The research agreement. Decided** (Q-084): a research agreement with a named partner is a partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team; any IP assignment goes to Product portfolio management on the existing IP row (Legal 16). The two-way row is drawn and its cross-domain contract written (tech4-019). *Decided* (The Board, P-14, 11 December 2026): what the agreement must settle (Exceptions); the stage 3 gap of `tech:journey/research-partnership` can close. *Decided* (R-10): the Technology researcher contributes at stage 3. Still not checked: which US state's or Canadian province's law governs a given agreement (point 8; E-02 parks the list of states).
 4. **Joint experiments in the sandboxes.** Whether a partner's people may work in the Technical Team's sandboxes, and on what terms, is not settled (sandbox policy, "Not settled by this rule"); access for a person and the data rules for a sandbox are open in Sandbox provisioning too.
-5. **Publication of shared results** and their review are not covered (gap, `tech:journey/research-partnership`, stage 5).
+5. **Publication of shared results** and their review: each research agreement now settles publication and Durion's review time (P-14, point 5). Who on Durion's side decides to publish, within those terms, is not covered (gap, `tech:journey/research-partnership`, stage 5).
 6. **Closing, renewing and a partner's withdrawal.** The journey's outcome says "closed or renewed"; nothing says who decides, or what happens to work in hand when a partner withdraws.
 7. **What "the research community" includes,** and where a body that is both a vendor and a research body connects.
 8. **What a partnership record holds,** where it is kept and for how long (the retention schedule reaches it; its periods are not stated here).

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073)
 ---
 
 # Build-or-buy evaluation
@@ -35,6 +36,8 @@ The graph relates the capability to:
 
 - **Reusable frameworks & components**, in the same domain ("destination of the sourced or built component"); context-map row "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components".
 - Business Support's **Sourcing & purchasing** ("sourcing and purchasing advice"). No context-map row runs between Component sourcing and Sourcing & purchasing (Open questions 5).
+
+**Technology portability & migration methods** (Experimentation & Innovation) asks here for a replacement vendor or component that a mandatory change needs, and gets the build-or-buy result back, on a new two-way row between the two subdomains (fourth open register, tech4-073 link 2, 11 December 2026). The graph already relates `tech:capability/cross-team-migration-method` to this subdomain ("selection of the replacement vendor or component"). Vendor checks and the contract stay with Procurement.
 
 ## Roles
 

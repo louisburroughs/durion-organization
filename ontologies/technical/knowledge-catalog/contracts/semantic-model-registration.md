@@ -23,6 +23,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-33)
 ---
 
 # Semantic model registration: capability contract
@@ -35,7 +36,7 @@ Promises the team that built a model, and every team that may reuse it, that a m
 | --- | --- | --- | --- | --- |
 | A model offered for registration | A model the offering team built, with the team named as its governing team and its scope of meaning | Domain modeling & context mapping, Product Team (`pt:capability/shared-model-registration`, output "A model offered for registration"; row "shared model registry; originating team governs") | no | always |
 | The Domain modeler's approval of the offer | That the offering team approved the offer | Domain modeler (`pt:role/domain-modeler`), as recorded by Shared model registration (`pt:catalog/contract/shared-model-registration`, guarantee 5) | no | always |
-| The model's version | Which version of the model is offered | Domain modeling & context mapping. Open: no versioning convention (open question 4) | no | open |
+| The model's version | Which version of the model is offered | Domain modeling & context mapping. Open: the versioning convention is not approved (open question 4); the line between a minor version and a patch is P-33 | no | open |
 | The registration criteria | What makes a model registrable | Open: not defined (gap, `tech:journey/shared-model-registration`, stage 3; open question 2) | no | open |
 | The modeling method | The method shared models are built and registered with | Ontology engineering methods (context-map row "modeling method", same domain) | no | always |
 
@@ -111,6 +112,6 @@ The edge `tech:capability/registry-and-data-catalog-alignment` requires this cap
 1. **What stage 4 registers.** The asset itself is listed only by reference (guarantee 7); whether the knowledge it carries is registered when no model was offered at stage 1 is open (entry, open question 1).
 2. **Registration criteria** are not defined (gap, `tech:journey/shared-model-registration`, stage 3).
 3. **When a person checks an unclear entry** (secondary mode) is not recorded.
-4. **Versioning convention and entry statuses** are not defined (gaps, `tech:journey/shared-model-version-update`, stage 2; `tech:journey/shared-model-fault-or-withdrawal`, stage 5); only that faulty and withdrawn models stay findable with a warning is decided (guarantee 8).
+4. **Versioning convention and entry statuses** are not defined (gaps, `tech:journey/shared-model-version-update`, stage 2; `tech:journey/shared-model-fault-or-withdrawal`, stage 5); only that faulty and withdrawn models stay findable with a warning is decided (guarantee 8). Set on 11 December 2026 (The Board, P-33, fourth open register, tech4-082; policy content, draft): a minor version adds meaning that existing adopters can ignore (a new concept, relationship or optional property); a patch changes no meaning at all (wording, a typo, an example, a source, formatting). The three-part convention itself and the statuses stay *Proposed* until Standards approves them (pt3-043.10 and .11; the tech4-027 submission), so `tech.undecided.registered-model-versioning-not-defined` stays until then.
 5. **Offers from teams that are not Product Teams**, or a model the Technical Team spots, have no context-map row carrying them.
 6. The Product Team side mirrors this through `pt:catalog/contract/shared-model-registration`; that the offer reaches this capability only through the row "shared model registry; originating team governs" needs agreement from `pt-product-ontology`.

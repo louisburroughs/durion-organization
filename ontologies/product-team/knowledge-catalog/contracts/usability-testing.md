@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (P-12; P-52; K-20; C-03; pt4-065)
 ---
 
 # Usability testing: capability contract
@@ -34,7 +35,7 @@ Promises the Product designer that usability findings rest on sessions with user
 | The prototype or test build | A buildable version for sessions | Product engineer (graph contributing role) | no | when the design needs one |
 | What participants said and were observed doing | Session material, with the participant's consent | External party: the product's users. Open: no external-party row (open question 3). Kept in the product research repository held by Product design & UX, with restricted access and retention under Records management & retention's schedule, never in a sandbox or a shared, central or Technical Team store (Product Development 15; conflict 24). It is not the restricted research store, which holds practitioner-research personal data in Knowledge acquisition & practitioner research; each store has one named holder (open register 2, bss2-014) | yes | always |
 | Customer needs and signals | What is known of customers' needs | Customer feedback & discovery (graph relation). Open: no context-map row (open question 2) | no | open |
-| The privacy safeguards for sessions | What may be recorded and kept, and for how long | Research privacy safeguards (`pt:capability/research-privacy-safeguards`, Knowledge acquisition & practitioner research) under Business Support's privacy policy (Product Development 15; needs agreement from `bss-data-management-security`). The safeguards' content and the retention period are not recorded (open question 4) | no | always |
+| The privacy safeguards for sessions | What may be recorded and kept, and for how long | Research privacy safeguards (`pt:capability/research-privacy-safeguards`, Knowledge acquisition & practitioner research) under Business Support's privacy policy (Product Development 15; needs agreement from `bss-data-management-security`). The retention periods are cited in guarantee 6 (P-52, P-12, C-03); the safeguards' detailed content is not recorded here (open question 4) | no | always |
 | Whether the design changes a user workflow | Whether testing before build is required | User experience design (Product Development 14) | no | always |
 
 ## Outputs
@@ -55,6 +56,7 @@ Promises the Product designer that usability findings rest on sessions with user
 3. Findings change no design by themselves; a design changes only through user experience design (scenario "Usability findings are design input and change no design by themselves").
 4. A design that changes a user workflow is usability-tested before it is built; for any other design, testing before build is the team's choice (scenarios "A design that changes a user workflow is usability-tested before build" and "Testing a design that changes no user workflow is the team's choice"; Product Development 14).
 5. Session material is kept only in the Product Team's product research repository, held by Product design & UX, with restricted access and the participant's consent, only aggregates leaving it, under Research privacy safeguards; its retention is set under Records management & retention's schedule (Data Management & Security's rule). It never goes into a sandbox, another development store, or a shared, central or Technical Team store, and any other use needs an exception in Security policy & risk (scenarios "Session material is kept in the product research repository under its safeguards", "Only aggregates leave the product research repository", "Session material is never kept in a shared, central or Technical Team store" and "Session material never goes into a sandbox"; Product Development 15; conflict 24).
+6. Session material in the product research repository is kept for the periods the policies set, cited here and not set here: recordings are deleted 90 days after the findings are written, and masked notes and transcripts are kept 2 years (P-52); other raw session material is deleted 12 months after the study ends (P-12; K-20). A consent record is kept 12 months longer than the material it covers (P-12; P-52 follows it, C-03). All periods are draft policy and need evidence; a legal hold placed through Records management & retention still keeps the material (scenarios "Session recordings and masked notes are kept for P-52's periods, other raw material for P-12's" and "A consent record is kept 12 months longer than the material it covers"; fourth open register, pt4-065 option B and C-03, 11 December 2026).
 
 ## Error behaviour
 
@@ -72,6 +74,7 @@ Promises the Product designer that usability findings rest on sessions with user
 
 - `pt:catalog/policy/team-designs-its-own-product`: guarantee 3 (the design stays the team's, in Product design & UX).
 - Precondition 2 and guarantee 2 rest on the graph's candidate mode, not on a catalog rule.
+- Guarantee 6 cites P-52, P-12, K-20 and C-03 (Product Team `decisions-steward-survey.md`; draft policy, needs evidence). No catalog policy entry holds them yet.
 
 ## Related capabilities
 
@@ -96,5 +99,5 @@ Not yet in the graph (Product Development 15): Usability testing `requires` Rese
 1. Settled on 7 December 2026 (Product Development 14): any change to a user workflow is tested before build; otherwise at the team's choice.
 2. No context-map row between Customer feedback & discovery and Product design & UX, although the graph relates them.
 3. No external-party row connects the product's users to Product design & UX.
-4. Where session material is kept, and the safeguards that apply to it, are settled (Product Development 15; conflict 24: the product research repository held by Product design & UX, with consent, restricted access, only aggregates leaving it, retention set under Records management & retention's schedule; guarantee 5). `pt.undecided.usability-session-privacy-safeguards` is retired (open register 2, confirmation 16). The retention period itself is set in that schedule and the safeguards' detailed content in Research privacy safeguards, neither of them here; the law depends on the participants' states (and provinces), which are not listed.
+4. Where session material is kept, and the safeguards that apply to it, are settled (Product Development 15; conflict 24: the product research repository held by Product design & UX, with consent, restricted access, only aggregates leaving it, retention set under Records management & retention's schedule; guarantee 5). `pt.undecided.usability-session-privacy-safeguards` is retired (open register 2, confirmation 16). The retention periods are now cited in guarantee 6 (P-52 for recordings and masked notes, P-12 for other raw material, K-20; consent records as long as the material plus 12 months, C-03; fourth open register, pt4-065 option B); they are set in the policies and the schedule, not here. The safeguards' detailed content stays in Research privacy safeguards. The law depends on the participants' states (and provinces), which are not listed (E-02: parked). No operation yet disposes of session material.
 5. Who may take part and how they are recruited.

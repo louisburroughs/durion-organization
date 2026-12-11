@@ -128,7 +128,44 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Added by the third open register (mgmt3-042, 10 December 2026); draft name. The status event is emitted by mgmt-human-resources' record-device-not-returned-decision; its id here is a Proposal until that agent names it. How long a device may stay still pending is open. The new code asset-status-carries-personal-detail is to be defined in errors.md (apply-3 notes)."
+    open_note: "Added by the third open register (mgmt3-042, 10 December 2026); draft name. The status event is emitted by mgmt-human-resources' record-device-not-returned-decision; its id here is a Proposal until that agent names it. A device may stay still pending for at most 30 calendar days (The Board, P-05, fourth open register); after that request-overdue-device-decision flags it. The new code asset-status-carries-personal-detail is to be defined in errors.md (apply-3 notes)."
+
+  - id: "mgmt:operation/workplace-asset-register/request-overdue-device-decision"
+    purpose: "Flag a device that has stayed still pending for more than 30 calendar days as overdue, and ask Employment & separation again for a decision."
+    kind: command
+    when_to_use: >-
+      Use it when 30 calendar days have passed since a leaver's device was recorded as not returned and
+      no asset status other than still pending has come back (The Board, P-05, mgmt4-065, fourth open register).
+    when_not_to_use: >-
+      Do not use it before the 30 days have passed, or once written off or recovered has come back. It
+      decides nothing with the person, carries no reason or fact about the person, and unlocks or wipes nothing:
+      the device stays locked remotely the whole time.
+    inputs:
+      - fact: "The register entry of a device shown as still pending, with the date it was recorded as not returned"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The register brought up to date"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        note: "The device flagged as overdue."
+      - fact: "The renewed request for a decision on an overdue device"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        note: "The device id and the overdue flag only, on the two-way C-20 row."
+    preconditions: [2]
+    guarantees: [5, 8, 9]
+    errors:
+      - "mgmt.not-found.asset-not-in-register"
+    permission: "mgmt:permission/workplace-asset-register/request-overdue-device-decision"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the fourth open register (P-05, mgmt4-065); draft name. The 30 days are an internal figure, not checked against any law. No event carries the renewed request yet: Employment & separation's consuming operation is not named, so the event id is left to mgmt-human-resources (apply-4 notes). Whether the request repeats after a second wait is not recorded."
 
   - id: "mgmt:operation/workplace-asset-register/record-software-released"
     purpose: "Record that company software is no longer held by a departing employee."

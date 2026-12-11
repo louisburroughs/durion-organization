@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
 ---
 
 # Dispute settlement and resolution
@@ -53,11 +54,12 @@ Settled by the sources:
 - The legal judgement in a settlement comes from outside counsel; a Management role works with it ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 6).
 - The dispute is ended in Disputes & claims; Business Support's Legal domain supports and does not settle (policy, points 1 and 2).
 - A judgment, or a withdrawal by the other party, ends the dispute without a Durion decision; it is recorded.
-- Who decides to pursue, settle or withdraw, or to agree an agency penalty (third open register, P-24, mgmt3-068; policy content The Board set, draft; structure now, figures later): the Disputes and claims lead decides inside a delegated limit. The matter goes to the board if it is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between. No figure is set for the delegated limit or the material figure.
+- Who decides to pursue, settle or withdraw, or to agree an agency penalty (third open register, P-24, mgmt3-068; policy content The Board set, draft; structure now, figures later): the Disputes and claims lead decides inside a delegated limit. The matter goes to the board if it is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between.
+- The figures, as shares of the annual operating budget (fourth open register, P-01, mgmt4-061; policy content The Board set, draft): the lead may settle a claim or agree a penalty up to 1% of the annual operating budget per matter; a matter above 5% of that budget is material and goes to the board; the CEO decides in between. Where a claim is insured, the lead also needs the insurer's consent if the policy requires it. *Figures not checked:* they are the agent's Proposals, none checked against a Durion number.
 
 Not settled; each is an open question:
 
-- The figures: the Disputes and claims lead's delegated limit and the board's material figure (P-24 sets the structure only).
+- The dollar values of the 1% limit and the 5% material line: fixed when the first operating budget is approved; until then they have no value.
 - Whether a settlement is a contract that is tested against a delegated signature limit and signed in Governance, and which limit applies to a matter of the corporation's own (policy, open questions; the limits have no values).
 - Who pays a settlement or a judgment: no capability names it (journey gap, stage 8).
 - Whether the insurer must agree to a settlement (gap in `mgmt:journey/insurance-claim`, stage 3).
@@ -85,7 +87,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO decides, once Governance lists it; the board decides material matters. *Decided 10 December 2026 (third open register):* the Disputes and claims lead is the relabelled Disputes and claims coordinator (R-18); what goes to the board and what the CEO decides follow the structure in Exceptions (P-24). Still open: the figures for the delegated limit and the board's material figure.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO decides, once Governance lists it; the board decides material matters. *Decided 10 December 2026 (third open register):* the Disputes and claims lead is the relabelled Disputes and claims coordinator (R-18); what goes to the board and what the CEO decides follow the structure in Exceptions (P-24). *Decided 11 December 2026 (fourth open register, P-01, mgmt4-061):* the limit is 1% and the material line 5% of the annual operating budget. Still open: their dollar values, set at the first operating budget.
 2. *Decided above a limit (steward survey Risk & Compliance 13):* the settlement is signed in Governance (Above-limit contract signature). Still open: how a settlement within limits is signed, and whether the policy on contracts above delegated limits is reworded to cover settlements (`mgmt-strategy-governance`).
 3. *Decided 7 December 2026 (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; carried through 10 December 2026, The Board's confirmations, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due; recoveries and write-offs are recorded in Accounting & financial reporting. Still open: which Payables capability takes the payment due at stage 8, and the widening of the row Disputes & claims to Payables to carry it. Needs agreement from `mgmt-finance-investor-relations`.
 4. No context-map row carries the settlement or award to Accounting & financial reporting, or the outcome to Governance for board reporting.

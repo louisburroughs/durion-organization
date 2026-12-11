@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089, Q-053)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-029, bss3-032, pt3-027, P-31)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-048, pt4-050, pt4-051, P-03)
   - bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
   - bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
 ---
@@ -81,7 +82,6 @@ Codes are defined in [`errors.md`](errors.md), or are new and listed in this run
 | No pricing question has been stated (precondition 2) | `bss.not-ready.pricing-question-not-stated` | No options are worked out; nothing is decided for those who asked | States what is to be priced, then asks again |
 | The team pricing limit is not yet published with its values (precondition 3) | `bss.undecided.delegated-limit-values` (existing) | No option is presented as within the limit | Waits for publication: the values are decided (P-31), the dollar cap is set at the first operating budget (Open question 1) |
 | An existing product has no reviewed cost driver analysis (precondition 4) | `bss.not-found.no-cost-driver-analysis-made` (existing) | No options are worked out as if grounded in an analysis | Waits for the analysis, which needs the view for a closed period |
-| Advice is asked for a product that is only proposed, and the row from New product & ontology proposals is not yet drawn in both maps | `bss.undecided.pricing-advice-for-proposed-product` | The advice is given only over a recorded row; the Management Team's decision on the proposal is untouched (guarantee 4) | Waits for the row. Where the advice arrives is settled (second confirmation cycle, Q-089 a); whether the limit applies and what grounds the advice are settled (Financial Advisory 10); the row is drawn in the Business Support map and has its contract (bss3-032). Whether the code retires once the Product Team mirror is confirmed is not stated by a source (Open question 12) |
 | The accountable role does not accept the proposed options | `bss.declined.pricing-options-not-accepted` | Nothing is given as advice (guarantee 7) | The options are prepared again |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 8 |
 
@@ -117,7 +117,7 @@ No edge is reported to `bss:capability/product-p-l-reporting` (stage 4): for a p
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. The team pricing limit is not yet published (entry, open question 1). Its values are decided (third open register, P-31); the dollar cap is set at the first operating budget. Whether it applies to a proposed product is decided: as it would apply (Financial Advisory 10).
+1. The team pricing limit is not yet published (entry, open question 1). Its values are decided (third open register, P-31); the dollar cap is a rule (fourth open register, P-03: the lower of 10% of the team's yearly budget and half of the board line, also capping one discount's value), with no dollar amount until the first operating budget. Whether it applies to a proposed product is decided: as it would apply (Financial Advisory 10).
 2. *Decided 7 December 2026 (Financial Advisory 10):* without product results the advice rests on cost estimates and comparable products (guarantee 8). Where the estimates come from is still open (entry, open question 3).
 3. *Decided 10 December 2026 (second confirmation cycle, Q-089):* a Venture proposer's request comes from, and the advice returns to, New product & ontology proposals, as a `conditional` input to the business model outline and never a precondition of it or of the venture proposal (a); for an existing product, pricing advice has its own two-way row to Pricing & subscriptions (b). Both rows are still to be drawn (entry, open question 5).
 4. *Decided 7 December 2026 (Product Team, Go-to-Market 7):* a preferred price outside the limit goes from Price setting to Governance as a request (guarantee 10); it is not an error of this capability. *Decided 10 December 2026 (third open register, bss3-029; R-31):* the advice journey hands off to the above-limit price decision with no branch; the CEO decides and the Corporate secretary records the exception and returns it to the team.
@@ -131,4 +131,5 @@ Parked:
 9. The cross-domain contract's "Pricing advice" rows (Exposed, Required, Error behaviour) are still Open there; they were not edited in this run.
 10. Legal constraints on pricing (US federal and state; Canada) have no source in the RAG (entry, open question 12).
 11. *Decided 10 December 2026 (third open register, bss3-032):* one contract per row; written (Links).
-12. Whether `bss.undecided.pricing-advice-for-proposed-product` retires now that the row and its contract exist: no source says. Proposed for the steward once the Product Team mirror of the row is confirmed.
+12. *Decided 11 December 2026 (fourth open register, bss4-048 B):* `bss.undecided.pricing-advice-for-proposed-product` retires with no replacement; the row is drawn in both maps (bss3-032), so the case can no longer arise. Its Error behaviour row is removed.
+13. *Decided 11 December 2026 (fourth open register, pt4-051 a, pt4-050 b):* the request arrives on `pt:event/price-setting/pricing-advice-requested` (existing product, from `pt:operation/price-setting/request-pricing-advice`) and on `pt:event/product-business-model-outline/proposed-product-pricing-advice-requested` (proposed product); the tool design consumes both on `propose-pricing-options`. The effect of a pricing option travels with the request and comes back inside `pricing-options-given`, which Price setting consumes; no separate query.

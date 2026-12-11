@@ -27,6 +27,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-095)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-055)
+  - ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C31)
 ---
 
 # Product P&L review: capability contract
@@ -38,7 +41,7 @@ Promises a Product Team a reading of its product P&L for a closed period, made f
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team P&L explained | What drove the period's results and how the team's profit participation was derived (Business Support glossary, "Team P&L explained") | Product economics & profit participation (Business Support Team; `bss:capability/product-results-explanation`), as one message landing in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3; open question 1) | no. Open whether it can ever name a member (open question 6) | always (spec scenario 1) |
-| The product-level P&L view | The team's product results for the period, built from the team books and actuals (Business Support glossary) | Product economics & profit participation (`bss:capability/product-p-l-reporting`). Open: who may read the view outside Financial Advisory is undecided there (`bss.undecided.p-l-view-readers`) | no (as above) | Open |
+| The product-level P&L view | The team's product results for the period, built from the team books and actuals (Business Support glossary) | Product economics & profit participation (`bss:capability/product-p-l-reporting`). Who may read the view is decided (third open register, R-10, draft): the owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product; Business Support raises `bss.not-permitted.p-l-view-reader-not-named` for anyone else (`bss.undecided.p-l-view-readers` retired; fourth open register, pt4-055 and C31) | no (as above) | always, for the owning team |
 | That the period is closed | The period's books are closed and final (Management glossary, "Closed period") | Accounting & financial reporting (Management Team), through Business Support's reporting; no row carries it to the team directly | no | always (spec scenario 2) |
 | Interpretation of subscription revenue lines | What the Pricing steward contributes (graph, contributing role) | Pricing & subscriptions; Pricing steward (Go-to-Market). Open: no context-map row carries it into Team budget & P&L | no | Open |
 
@@ -81,7 +84,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The team's books are to be read directly from Accounting & financial reporting | `mgmt.undecided.team-books-readers` (existing, Management Team) | Nothing is given on an unrecorded link; the reading rests on what Business Support explained | Stop and raise the open question (open question 2) |
 | The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
 
-No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; to be retired), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by Business Support's `profit-participation-calculation`; open register 2, Q-091). Also no longer raised here (second confirmation cycle, 10 December 2026, Q-095): `bss.undecided.disputed-figure-route`, retired; a disputed figure takes the route stated under Guarantees.
+No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; retired in the Product Team `errors.md`; fourth open register, pt4-055), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by Business Support's `profit-participation-calculation`; open register 2, Q-091). Also no longer raised here (second confirmation cycle, 10 December 2026, Q-095): `bss.undecided.disputed-figure-route`, retired; a disputed figure takes the route stated under Guarantees.
 
 ## Rules enforced
 
@@ -96,7 +99,7 @@ Edges within `pt:journey/product-results-and-portfolio-exchange` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/product-p-l-review` | requires | `bss:capability/product-results-explanation` | Precondition 1 holds only because the explanation was given (its guarantee 1); both in stage 1 |
-| `bss:capability/product-p-l-reporting` | precedes | `pt:capability/product-p-l-review` | Both in stage 1; in `pt:journey/product-p-l-review` the reporting is stage 2 and the review stage 3. Not `requires`: the review rests on the explanation, and who may read the view is undecided (`bss.undecided.p-l-view-readers`) |
+| `bss:capability/product-p-l-reporting` | precedes | `pt:capability/product-p-l-review` | Both in stage 1; in `pt:journey/product-p-l-review` the reporting is stage 2 and the review stage 3. Not `requires`: the review rests on the explanation (precondition 1). The owning team may always read the view (third open register, R-10; fourth open register, C31), but the reading does not depend on it |
 | `pt:capability/product-p-l-review` | precedes | `pt:capability/product-results-reporting` | Stage 1 before stage 2. The reading reaches it as "The team's P&L" (Product Evolution 19). Not `requires`: that contract names the product's figures as Open |
 | `pt:capability/product-p-l-review` | precedes | `pt:capability/commercial-results-reporting` | Stage 1 before stage 2 in this journey. Mere order; in `pt:journey/commercial-results-reporting` the order is the other way round (stage 3, then this capability at stage 4) |
 

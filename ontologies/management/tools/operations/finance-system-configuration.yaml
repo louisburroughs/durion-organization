@@ -290,35 +290,43 @@ operations:
     when_not_to_use: >-
       It accepts only which records to preserve: never the hold notice, which Compliance holds, and
       never who is implicated. It does not request, lift or end a legal hold, and it changes no
-      record. A disposal of a record still checks the legal hold when it takes effect.
+      record. A disposal of a record still checks the legal hold when it takes effect. Do not use
+      it unless the hold request records the Compliance officer's judgement that Accounting is not
+      implicated (R-01): where that is not ruled out, the Records manager places the hold and the
+      instruction goes to Records management & retention, not here (C-06).
     inputs:
       - fact: "What to preserve"
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
         note: "Sent by mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction on the row Compliance to Accounting & financial reporting, widened with 'which records to preserve under the legal hold (never the hold notice, which Compliance holds)' (Confirmation 5; second confirmation cycle, Q-028 and C-06)."
+      - fact: "The Compliance officer's judgement that Accounting is not implicated, as recorded in the hold request"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "R-01 (The Board, fourth open register, 11 December 2026): mgmt:role/compliance-officer judges it and records it in the hold request; a hold from Legal or Disputes & claims asks the Compliance officer first. It says only implicated or not, never who."
     outputs:
       - fact: "The records under a preservation instruction"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
     preconditions: [6]
-    guarantees: [9, 10]
+    guarantees: [9, 10, 11]
     errors:
       - "mgmt.not-permitted.fraud-hold-notice-outside-compliance"
+      - "mgmt.not-permitted.preservation-where-accounting-may-be-implicated"
     permission: "mgmt:permission/finance-system-configuration/record-preservation-instruction"
     callers:
       roles:
         - "mgmt:role/financial-controller"
-        - "bss:role/records-manager"
       ai_agent: with_person
       on_behalf_of: required
     approval:
       required: true
-      approver: "The Financial controller (mgmt:role/financial-controller), who also carries out the preservation; where Accounting may be implicated, the Records manager (bss:role/records-manager) places the hold instead (The Board, R-27, third open register, 10 December 2026)"
+      approver: "The Financial controller (mgmt:role/financial-controller), who also carries out the preservation, only where the Compliance officer has judged that Accounting is not implicated (R-27; R-01). Where it is not ruled out, the Records manager (bss:role/records-manager) places the hold and the records-to-preserve instruction goes to Records management & retention, not here (The Board, C-06, fourth open register, 11 December 2026)"
       moment: before_effect
       what_is_approved: "That exactly the records Compliance named are kept from change and disposal, and nothing else is taken in."
     open: true
-    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges that Accounting may be implicated is not recorded. The Board confirmed R-27 as K-11 (10 December 2026): it stands together with Compliance's request for the hold (Risk & Compliance 10, mgmt2-034); Compliance requests, and on finance records these roles place the hold. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
+    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges it: the Compliance officer, recorded in the hold request (The Board, R-01, fourth open register, 11 December 2026). Where the Records manager places the hold, the instruction goes to Records management & retention (C-06), so bss:role/records-manager is no longer a caller here; that receiving operation is bss-data-management-security's. The error code for a request that does not rule out implication is proposed and not yet in errors.md. The Board confirmed R-27 as K-11 (10 December 2026): it stands together with Compliance's request for the hold (Risk & Compliance 10, mgmt2-034); Compliance requests, and on finance records these roles place the hold. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
 
 events:
   - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"

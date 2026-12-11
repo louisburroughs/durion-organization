@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-070)
 ---
 
 # Architecture and framework selection: capability contract
@@ -40,6 +41,7 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | The team's consensus record | That a choice that changes cost, vendors or the whole product, or a request for an exception, is agreed by the team; this record is the business decision the choice implements | Consensus decisions & escalation (Product Development 16) | no | for a choice that changes cost, vendors or the whole product, and before a request is passed on |
 | Standards' decision on an exception | Granted or refused, after the Technical Team's advice | Standards, Management Team (context map, "the decision back") | no | when an exception was asked for |
 | The business decision the choice implements | Which decision of the team the choice carries out: for a consensus choice, the team's consensus record | Consensus decisions & escalation (Product Development 16) | no | always; where the record is held is open (open question 3) |
+| Links to the Domain Decision Records the choice rests on | Which business rules' Domain Decision Records, in the Model decision record, the architecture choice rests on | Domain modeling & context mapping (Model decision record, `pt:capability/model-decision-record`), on the row "Links between Domain Decision Records and ADRs, both ways" (Product Ontology 3) | no | only when the choice rests on a business rule (third open register, pt3-033, R3-W7; fourth open register, pt4-034) |
 
 ## Outputs
 
@@ -47,6 +49,7 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | --- | --- | --- | --- |
 | The recorded architecture decision | The choice, its reason, the business decision it implements, and any exception granted it rests on | Product engineering and the team; DevOps and SRE build and run to it (same domain) | no |
 | A request for an exception to an approved standard | Which standard, the need and its reason | Standards, Management Team (context map, "Requests for an exception to an approved standard") | no |
+| A team's request for a standard, a revision or a retirement | The need and the team's reasons; no event, the receiver takes it as an input fact | Technical standards, Technical Team (two-way row "Product engineering \| technical standards", tech3-032; fourth open register, pt4-070) | no |
 | The hosting or provider chosen, to buy | The architecture choice of hosting or a provider, to be bought | Purchasing & outside services (Product Development 16; no context-map row yet from Product engineering) | no |
 | The shared architecture decision records | The team's architecture decision records, when it chooses to share them | Decision input to standards, Technical Team (Architecture & Standards 2; sharing is voluntary; the context-map row is still to be added) | no |
 
@@ -68,6 +71,7 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 7. A choice that changes cost, vendors or the whole product is recorded only with the team's consensus record linked as its business decision (scenario "A choice that changes cost, vendors or the whole product needs team consensus"; Product Development 16).
 8. Architecture decision records stay in Product engineering's own ADR set, not in the Model decision record, and link both ways to the Domain Decision Records of the business rules they rest on (scenario "Architecture decision records stay in Product engineering's ADR set and link to Domain Decision Records both ways"; Product Ontology 3).
 9. Sharing the team's architecture decision records with the Technical Team is voluntary; records shared feed Decision input to standards (scenario "Sharing architecture decision records with the Technical Team is voluntary"; Architecture & Standards 2).
+10. A team's request for a new standard, a revision or a retirement goes to the Technical Team's Technical standards intake as advice, with the need and the team's reasons; no approval or consensus record is needed first, it decides nothing, and it is kept apart from a request for an exception, which goes to Standards (scenario "A request for a standard, a revision or a retirement goes to Technical standards as advice"; fourth open register, pt4-070, with `tech-architecture-standards`' consent; tech3-032).
 
 It promises nothing about where the record is kept, whether the team may build while a request is pending, or how long Standards takes.
 

@@ -21,10 +21,10 @@
 # limits are defined"). It is not a recorded decision. The recorded capital decision and the requester's
 # confirmation of receipt rest on Shared Operations 9.
 # The line between routine and board spending is The Board's P-39 (third open register, 10 December 2026).
-# Not covered, because undecided: whether the Corporate buyer's approval remains beside the capital decision;
-# whether the team limit for outside buying (P-31) binds the corporation's own purchases; whether a contract
-# is signed before every order; a supplier that does not confirm or deliver; a need withdrawn after the order
-# is placed.
+# The fourth open register (11 December 2026) settled that P-31 does not bind the corporation's own
+# purchases (mgmt4-037) and that the Corporate buyer's approval stays beside the capital decision (mgmt4-038).
+# Not covered, because undecided: whether a contract is signed before every order; a supplier that does not
+# confirm or deliver; a need withdrawn after the order is placed.
 # See Open questions in capabilities/corporate-purchasing.md.
 Feature: Corporate purchasing
 
@@ -74,6 +74,24 @@ Feature: Corporate purchasing
     When the order is to be prepared
     Then no order is prepared
     And the purchase waits for a decision in Team budget & profit-share allocation, or for a larger item the board's decision through Board reporting
+
+  Scenario: The team limit for outside buying does not apply to a purchase for the corporation
+    Given a purchase is charged to the corporate lines of the board-approved annual budget
+    When it is asked whether the team limit for outside buying applies
+    Then the team limit does not apply
+    And P-39 decides whether the purchase goes to the board
+
+  Scenario: The Management Team's own team purchase is bound by the team limit
+    Given the Management Team buys as a team, for its own working needs and from its own team budget
+    When the purchase is measured against a limit
+    Then the team limit for outside buying applies, as for every team
+
+  Scenario: The Corporate buyer's approval stays beside the capital decision
+    Given a capital decision covering the purchase has been recorded
+    And the Corporate buyer has not approved the order
+    When the order is to be placed
+    Then no order is placed
+    And the capital decision is not treated as an approval of the order or the supplier
 
   Scenario: A purchase is payable only after the requester confirms receipt
     Given an order for the corporation has been placed and passed to Payables

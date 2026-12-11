@@ -34,8 +34,9 @@ operations:
     when_not_to_use: >-
       Do not use it when the team has not asked, or to tell a team whether a plan fits: that is
       Budget planning advice. It never sets or changes a funding envelope, a budget or a limit,
-      and never chooses for the team. Do not use it to treat a new product's funding envelope as
-      a budget: that case is undecided and the operation stops.
+      and never chooses for the team. Before a product's first operating budget, "its budget"
+      means its funding envelope (fourth open register, bss4-046): the alternatives are set out
+      against the envelope, and the envelope itself is never changed.
     inputs:
       - fact: "Request for alternatives: that a team asks for a way forward for a plan that does not fit"
         from: "pt:subdomain/team-budget-pl"
@@ -66,7 +67,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "The product's own amount and period, set by the Management Team at the investment decision, released in phases and reviewed at each (open register 3, P-01; no figure). No context-map row carries it to this subdomain (contract open question 2)."
+        note: "The product's own amount and period, released in phases and reviewed at each (open register 3, P-01; no figure). Before a first operating budget it is what the plan is set against (fourth open register, bss4-046). Capital planning sets the portfolio envelope and Product portfolio management sets each venture's envelope within it at the investment decision (C-08). No context-map row carries it to this subdomain (contract open question 2)."
       - fact: "The business model outline"
         from: "open"
         personal_data: false
@@ -80,10 +81,9 @@ operations:
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 5, 6]
+    guarantees: [3, 5, 6, 8]
     errors:
       - "bss.not-ready.plan-and-shortfall-not-stated"
-      - "bss.undecided.plan-against-funding-envelope"
       - "bss.undecided.funding-for-not-yet-profitable-product"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.advice-for-other-teams"
@@ -95,7 +95,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Three inputs are open (sourcing alternatives, the funding envelope, the business model outline), and the case of a newly authorized product's needs against its funding envelope is undecided (contract open questions 1, 2, 5 and 6). Missing product results or forecast are no longer a stop: partial advice goes out (open register bss-053)."
+    open_note: "Three inputs are open (sourcing alternatives, the funding envelope, the business model outline; contract open questions 2, 5 and 6). A newly authorized product's needs set against its funding envelope are advised on like a plan against a budget (fourth open register, bss4-046). Missing product results or forecast are no longer a stop: partial advice goes out (open register bss-053)."
 
   - id: "bss:operation/funding-and-phasing-options/issue-alternatives"
     purpose: "Gives the team the alternatives that were worked out, as advice, with the choice left to the team."
@@ -132,7 +132,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors: []
     permission: "bss:permission/funding-and-phasing-options/issue-alternatives"
     callers:
@@ -154,7 +154,7 @@ events:
 
 open_questions:
   - "No operation for the team to make the request: it arrives as an input fact over the cross-domain contract, so that it does not read as a gate."
-  - "A newly authorized product (this journey): whether the capability applies to needs set against a funding envelope with no budget yet is undecided (contract open question 1); the propose operation stops."
+  - "A newly authorized product (this journey): decided 11 December 2026 (fourth open register, bss4-046), the capability applies; before a first operating budget, 'its budget' means the product's funding envelope (P-01). Funding for a product not yet profitable comes from its envelope and counts as a loss carried forward (P-37)."
   - "The funding envelope has no context-map row to this subdomain (contract open question 2); its content is partly decided (P-01: own amount and period, released in phases, reviewed at each). No read operation on it is designed."
   - "An alternative that needs more funding: the route is the team's own separate funding request to Product portfolio management (Product Team decisions, Finance 9; open register 2, bss2-023). The advice names it; no hand-over operation or event is designed here, because the request is the team's, not Financial Advisory's."
   - "The team's choice is not reported back by any recorded message (cross-domain contract, open question 7): no record operation for it is designed."

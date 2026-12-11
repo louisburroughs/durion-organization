@@ -32,9 +32,9 @@ operations:
     when_to_use: >-
       Use it when a Product Team has asked what a service credit or refund does financially
       and has stated the credit or refund. It gives the effect on the team's revenue and
-      product P&L as advice, and the effect on profit participation through the P&L: lower
-      revenue in the period the books record it, so lower profit and participation for that
-      period, with no closed period reopened (third open register, P-20). What it issues is
+      product P&L as advice, and the effect on profit participation through the P&L: a cost
+      booked in the period the books record it, so lower profit and participation for that
+      period, with no closed period reopened (third open register, P-20; K-23). What it issues is
       advice, never a credit, a refund or a participation figure.
     when_not_to_use: >-
       Do not use it when the team has not asked. It never decides, approves or refuses a
@@ -62,12 +62,12 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: conditional
-        note: "When the team asks whether the credit or refund is within the limit. Values decided (third open register, P-31): up to one month's fees, under a dollar cap set at the first operating budget; not yet published (contract open question 5)."
-      - fact: "The customer's other discretionary credits and refunds in the last 12 months"
-        from: "open"
+        note: "When the team asks whether the credit or refund is within the limit. Values decided (third open register, P-31): up to one month's fees, under a dollar cap the Management Team sets (K-18). One month's fees is the current recurring monthly fee on the day of the request, after agreed discount and before sales taxes; a yearly plan's one twelfth; the product concerned only; one-off fees left out (fourth open register, P-17). The cap is the P-03 rule, with no dollar amount until the first operating budget. Not yet published (contract open question 5)."
+      - fact: "The customer's other discretionary credits and refunds in the last 12 months, as a total stated by the team"
+        from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: conditional
-        note: "The measure against the limit is the amount plus these, leaving out credits promised in the signed contract (P-64). Where the history comes from (the team's request, or Revenue collection & billing operations) is open (contract open question 5)."
+        note: "The measure against the limit is the amount plus these, leaving out credits promised in the signed contract (P-64). The team states the total with its request; the advice says it rests on the team's figure; Revenue collection & billing operations is not read (fourth open register, bss4-045)."
       - fact: "The team's budget"
         from: "open"
         personal_data: false
@@ -103,7 +103,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the advice given on the financial effect was sound; never the team's credit, refund or decision."
     open: true
-    open_note: "Contract open question 2: whether the review comes before or after the team receives the advice is not decided; open question 5: publication of the limit, its dollar cap and where the 12-month history comes from. Decided: the effect on profit participation runs through the P&L (third open register, P-20); the limit and its measure (P-31, P-64); what it supplies to the team's budget tracking is nothing (survey decision, Product Team Finance 10); without product results partial advice goes out (Q-090); above the team pricing limit the advice states the effect and that it is above the limit, and the team's request goes to Governance, never from here (Q-093; Go-to-Market 7). Second confirmation cycle, 10 December 2026."
+    open_note: "Contract open question 2: whether the review comes before or after the team receives the advice is not decided; open question 5: publication of the limit and the dollar amount of its cap. Decided 11 December 2026 (fourth open register): one month's fees (P-17), the cap as a rule (P-03), the 12-month history stated by the team (bss4-045). Decided earlier: the effect on profit participation runs through the P&L (third open register, P-20); the limit and its measure (P-31, P-64); what it supplies to the team's budget tracking is nothing (survey decision, Product Team Finance 10); without product results partial advice goes out (Q-090); above the team pricing limit the advice states the effect and that it is above the limit, and the team's request goes to Governance, never from here (Q-093; Go-to-Market 7). Second confirmation cycle, 10 December 2026."
 
   - id: "bss:operation/credit-and-refund-advice/read-financial-effect-advice"
     purpose: "Read the advice given on the financial effect of a service credit or refund."

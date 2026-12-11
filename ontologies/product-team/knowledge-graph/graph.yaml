@@ -2513,6 +2513,13 @@ nodes:
       outcome: "The decision is made and communicated, and any credit or refund is issued through central billing and tracked against the budget"
       hands_from: ["Customer Experience: customer complaint resolution", "Customer Experience: keeping customers informed during a product incident"]
       hands_to: ["Management Team: refund and credit issuance in Revenue collection & billing operations"]
+      branches:
+        - key: above-limit-credit-or-refund
+          when: "the credit or refund is above the team's pricing limit"
+          from_stage: 4
+          to_stage: 4
+          rejoins: 5
+          decision: "FINAL-SET.md, pt4-057 (ontologies/management/domain-models/reviews/open-register-4), 11 December 2026; as D-13 did for above-limit-price"
       stages:
         - name: "Receipt of the request or identification of the case"
           roles: ["pt:role/support-specialist", "pt:role/customer-success-partner"]
@@ -2522,7 +2529,10 @@ nodes:
           roles: ["bss:role/service-credit-financial-advisor", "pt:role/customer-success-partner"]
         - name: "Decision within the team pricing limit"
           roles: ["pt:role/customer-success-partner"]
-          gap: "The team pricing limit is not yet defined; what happens to a request above it is not stated in the domain map."
+          variants:
+            - branch: above-limit-credit-or-refund
+              roles: ["pt:role/customer-success-partner", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          gap: "The dollar cap of the team pricing limit is not yet set (P-03; the Management Team sets it, K-18). Outside the limit only (branch above-limit-credit-or-refund): the chief executive officer approves the one credit or refund as a recorded exception, which the Corporate secretary records and returns to the team, and the limit is unchanged; or declines it with reasons (R-31, third open register, 10 December 2026; fourth open register, pt4-057)."
         - name: "Issue through central billing"
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Notice of the decision to the customer"
@@ -3091,7 +3101,10 @@ nodes:
           roles: ["bss:role/sourcing-advisor", "bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator"]
         - name: "Ordering of the good or service"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward"]
-          gap: "Which Governance role decides an above-limit purchase is not agreed (Management open question 13); a declined request ends the journey with no order."
+          variants:
+            - branch: above-limit-purchase
+              roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          gap: "Outside the limit only (branch above-limit-purchase): the chief executive officer approves the one purchase as a recorded exception, which the Corporate secretary records and returns to the team, and the limit is unchanged; or declines it with reasons, and the journey ends with no order (R-31, third open register, 10 December 2026; fourth open register, pt4-026)."
         - name: "Confirmation of receipt and submission for payment"
           roles: ["pt:role/team-purchasing-coordinator"]
         - name: "Invoice processing and payment of the supplier"
@@ -4333,7 +4346,6 @@ nodes:
           roles: ["pt:role/delivery-engineer", "bss:role/access-administrator"]
         - name: "Deletion of data, including from backups"
           roles: ["pt:role/delivery-engineer", "pt:role/site-reliability-engineer"]
-          gap: "How deletion reaches backups is not stated"
         - name: "Confirmation to customer success"
           roles: ["pt:role/delivery-engineer", "pt:role/customer-success-partner"]
   - id: pt:journey/backup-and-recovery-assurance
@@ -5461,7 +5473,6 @@ nodes:
           roles: ["tech:role/ontology-methodologist", "pt:role/domain-modeler", "pt:role/catalog-steward"]
         - name: "Setup of the bundle, its prefix and its stewards"
           roles: ["pt:role/catalog-steward", "pt:role/consensus-facilitator", "pt:role/tmlu-steward"]
-          gap: "Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
         - name: "Inventory of existing artifacts"
           roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler", "pt:role/product-engineer", "pt:role/catalog-steward", "tech:role/ontology-methodologist"]
         - name: "Marking of historical and superseded material"
@@ -12087,6 +12098,62 @@ nodes:
       contract_kind: capability
     sources: ["pt:catalog/contract/vendor-data-recovery"]
 
+  - id: pt:contract/customer-success-accounts-to-governance-above-limit-credit-or-refund
+    type: Document
+    label: "Customer success & accounts to Governance, above-limit credit or refund: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund"]
+  - id: pt:contract/purchasing-outside-services-to-devops-vendor-exit-plan
+    type: Document
+    label: "Purchasing outside services to DevOps, vendor exit plan: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/purchasing-outside-services-to-devops-vendor-exit-plan"]
+  - id: pt:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: Document
+    label: "Responsibilities & TMLUs to Governance, original TMLU: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu"]
+  - id: pt:contract/devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration
+    type: Document
+    label: "DevOps to Contracts & MCP tool catalog, MCP catalog regeneration: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration"]
+  - id: pt:contract/catalog-stewardship-change-control-to-product-engineering-specifications-for-stories
+    type: Document
+    label: "Catalog stewardship & change control to Product engineering, specifications for stories: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/catalog-stewardship-change-control-to-product-engineering-specifications-for-stories"]
+  - id: pt:contract/responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation
+    type: Document
+    label: "Responsibilities & TMLUs to Catalog stewardship & change control, stewardship allocation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation"]
+  - id: pt:policy/launch-ready-means-minimum-lists-met
+    type: Rule
+    label: "A launch is ready when each area's minimum list is met"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/launch-ready-means-minimum-lists-met"]
 edges:
   - from: pt:domain/product-development
     to: pt:team
@@ -25816,12 +25883,6 @@ edges:
       basis: "journey stage 8; Product Team journey map"
       note: "Both in stage 8 (and in stage 5 of pt:journey/outside-service-contracting); no source shows either using the other's output."
   - from: pt:capability/opportunity-management
-    to: bss:capability/service-request-intake
-    type: triggers
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Contract from request to signature: trigger, 'Comes from', stage 1)"
-      note: "The journey starts when a Product Team asks for a contract for a deal; for a customer contract that request comes from an opportunity reaching the contract stage."
-  - from: pt:capability/opportunity-management
     to: bss:capability/contract-drafting
     type: precedes
     props:
@@ -29860,7 +29921,7 @@ edges:
     to: pt:capability/customer-off-boarding
     type: precedes
     props:
-      basis: "mgmt:journey/non-payment-stop-and-resume stages 4 and 5; pt.undecided.off-boarding-after-non-payment"
+      basis: "mgmt:journey/non-payment-stop-and-resume stages 4 and 5; P-34 (fourth open register, pt4-022)"
       note: "Stage 4 before stage 5; mere order, as when a stopped subscription passes to off-boarding is undecided."
   - from: pt:capability/cross-team-improvement-sharing
     to: pt:capability/team-process-improvement
@@ -31350,3 +31411,95 @@ edges:
     props:
       basis: "C-29; ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-029)"
       note: "Order only: the exchange is agreed before the Technical Team's member transfer hand-over."
+  - from: pt:subdomain/customer-success-accounts
+    to: pt:contract/customer-success-accounts-to-governance-above-limit-credit-or-refund
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: pt:contract/customer-success-accounts-to-governance-above-limit-credit-or-refund
+    type: documented_by
+  - from: pt:journey/service-credit-or-refund
+    to: mgmt:capability/above-limit-price-decision
+    type: uses
+    props:
+      basis: "FINAL-SET.md pt4-057 (ontologies/management/domain-models/reviews/open-register-4 (11 December 2026))"
+      stage: 4
+      branch: above-limit-credit-or-refund
+      adds: true
+  - from: pt:subdomain/purchasing-outside-services
+    to: pt:contract/purchasing-outside-services-to-devops-vendor-exit-plan
+    type: documented_by
+  - from: pt:subdomain/devops
+    to: pt:contract/purchasing-outside-services-to-devops-vendor-exit-plan
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: pt:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: documented_by
+  - from: pt:subdomain/devops
+    to: pt:contract/devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration
+    type: documented_by
+  - from: pt:subdomain/contracts-mcp-tool-catalog
+    to: pt:contract/devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration
+    type: documented_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:contract/catalog-stewardship-change-control-to-product-engineering-specifications-for-stories
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: pt:contract/catalog-stewardship-change-control-to-product-engineering-specifications-for-stories
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: pt:contract/responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation
+    type: documented_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:contract/responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation
+    type: documented_by
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:policy/launch-ready-means-minimum-lists-met
+    type: governed_by
+  - from: pt:capability/product-launch-coordination
+    to: pt:policy/launch-ready-means-minimum-lists-met
+    type: governed_by
+  - from: pt:capability/support-launch-readiness-confirmation
+    to: pt:policy/launch-ready-means-minimum-lists-met
+    type: governed_by
+  - from: pt:capability/product-retirement-execution
+    to: mgmt:capability/product-succession-and-retirement
+    type: triggers
+    props:
+      condition: "when the team reports that the retirement's steps are done (pt:event/product-retirement-execution/retirement-steps-done); Product portfolio management confirms completion (Q-139, pt3-038)"
+      basis: "pt3-038 B, R-43; FINAL-SET.md pt4-045 (ontologies/management/domain-models/reviews/open-register-4 (11 December 2026))"
+  - from: pt:subdomain/new-product-ontology-proposals
+    to: bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+    type: documented_by
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/ontology-bundle-setup
+    type: relates_to
+    props:
+      role: "runs the consensus on the bundle setup (R-15)"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/ontology-bundle-setup
+    type: relates_to
+    props:
+      role: "allocates each domain's stewardship (R-15)"
+  - from: pt:capability/ontology-bundle-setup
+    to: tech:subdomain/shared-semantic-model-registry
+    type: relates_to
+    props:
+      role: "the prefix check, and the new prefix entry the team records; the registry approves nothing (pt4-064)"
+  - from: mgmt:role/management-consensus-facilitator
+    to: pt:capability/deadlock-escalation
+    type: relates_to
+    props:
+      role: "receives the escalation at the Management Team (R-12)"
+  - from: pt:role/tmlu-steward
+    to: pt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "allocates the responsibilities (R-06)"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/responsibility-allocation
+    type: relates_to
+    props:
+      role: "runs the consensus on an allocation (K-13)"

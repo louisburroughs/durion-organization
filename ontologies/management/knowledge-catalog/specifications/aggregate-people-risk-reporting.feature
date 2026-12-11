@@ -7,7 +7,8 @@
 #          All domains to Risk & Compliance),
 #          ontologies/management/domain-models/journey-map.md (Reporting aggregate people risk),
 #          ontologies/management/knowledge-graph/graph.yaml (mode and roles; candidates),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-048)
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only
 # Not covered, because undecided: levels of aggregation other than the minimum group size; which signals
 # a report must contain and how often it is made; a signal that cannot wait for the cycle; whether
@@ -55,3 +56,19 @@ Feature: Aggregate people-risk reporting
     Then that group is not reported as it stands
     And it is merged with another group or withheld
     And the reason is given to Enterprise risk
+
+  # Fourth open register, mgmt4-048 (settled by consent, 11 December 2026)
+  Scenario: The Management Team's people-risk figures are not reported alone while it has fewer than 5 members
+    Given the Management Team has fewer than 5 members
+    And a people-risk report is being compiled
+    When the Management Team's absence, leave, engagement or intent-to-leave figures are taken in
+    Then they are not reported for the Management Team alone
+    And they are merged first into the corporate group with the Business Support and Technical Teams
+    And then into a company-wide total if the corporate group is still under 5
+    And they are withheld, with the reason given to Enterprise risk, if the total is still under 5
+
+  Scenario: Role facts are reported at role level and never say why a holder is absent or may leave
+    Given a role in the Management Team has only one holder
+    When the people-risk report is compiled
+    Then the fact that the role has one holder may be reported as role-level risk
+    And nothing in the report says why a holder is absent or may leave

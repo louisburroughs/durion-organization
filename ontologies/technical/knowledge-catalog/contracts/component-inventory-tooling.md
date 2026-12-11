@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling other 8)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047)
 ---
 
 # Component inventory tooling: capability contract
@@ -65,7 +66,6 @@ It promises nothing about licence status, about who outside the Product Team may
 | The Technical Team is asked to keep, hold or answer for a product's shipped component inventory | `tech.declined.inventory-is-the-teams-own-record` | No record of what the product ships is kept in the Technical Team (guarantee 2) | The Product Team keeps its own inventory in Product engineering |
 | The Technical Team is asked to run the tooling for a team or to run anything in a product | `tech.declined.components-are-provided-not-run` (existing) | Nothing is run in any product or in production (guarantee 3) | The Product Team runs the tooling in its own pipeline |
 | The register of recommendations and adoptions is asked to answer for what a product ships | `tech.declined.register-is-not-the-shipped-component-record` (existing) | Nothing is answered from the register (guarantee 4) | Uses the team's shipped component inventory |
-| The inventory, or component records from it, are to cross to Security operations & incident response or to the register in Reusable frameworks & components | `pt.undecided.shipped-component-inventory-handover-not-agreed` (existing) | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -96,7 +96,7 @@ No edge to Component advisory and withdrawal, Recommended component watch, Compo
 
 1. Which build manifests are read and what an entry holds beyond component and version (entry, open question 1): precondition 3.
 2. *Closed* (Delivery Practices & Tooling 4): release directly, Semantic Versioning, a second Pipeline tooling engineer approves.
-3. Component records to Security operations & incident response, and use alongside the register, travel on no context-map row (entry, open question 3).
+3. *Closed* (third open register, pt3-047; fourth open register, W row pt4-021): the inventory crosses from the Product Team's Product engineering on two drawn rows, "Dependency-watch findings and shipped-component inventory" (out to Business Support) and "Shipped-component records, read for adoption" (out to the Technical Team, Reusable frameworks & components; Product Team context map). Both rows are the Product Team's, not this capability's: the tooling hands the list only to the team. `pt.undecided.shipped-component-inventory-handover-not-agreed` is no longer cited here.
 4. *Closed* (Delivery Practices & Tooling other 8): the inventory sits in Product engineering; DevOps uses it in the pipeline; this subdomain supplies the tooling.
 5. What the team is told when a build's manifests cannot be read (entry, open question 5).
 6. Whether the decision binds a team to this tooling (entry, open question 6).

@@ -6,13 +6,15 @@
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard: trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, candidate mode and roles),
 #          mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 # Decided (Shared Operations 1): this capability is a review step; the decision is taken in Technical standards
 # approval, by Management Team consensus with the CTO's agreement, and recorded with its reasons.
 # Decided (Shared Operations 2): the check against security policies and obligations comes before the decision;
 # there is no consultation of Standards' own.
-# Not covered, because undecided: what follows a return; where approved requirements land in a Product Team;
-# how they reach Enterprise risk.
+# Decided (fourth open register, mgmt4-056, row 1): approved requirements reach Enterprise risk on a separate
+# row from Standards, for the corporate continuity plan.
+# Not covered, because undecided: where approved requirements land in a Product Team.
 # See Open questions in capabilities/backup-and-recovery-requirements-approval.md.
 Feature: Backup and recovery requirements approval
 
@@ -40,3 +42,9 @@ Feature: Backup and recovery requirements approval
     When the corporation's own continuity plan is prepared or revised
     Then the plan is kept in Enterprise risk
     And approving the product requirements has not set or changed the plan
+
+  Scenario: Approved requirements reach Enterprise risk for the corporate continuity plan
+    Given backup and recovery requirements have been approved and published
+    When Enterprise risk checks the corporate continuity plan against them
+    Then the approved requirements reach Enterprise risk from Standards on their own row
+    And they are not carried on the row for the risk of an accepted exception or an open shortfall

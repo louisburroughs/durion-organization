@@ -59,7 +59,7 @@ No input or output is personal data as the sources describe them. That a referra
 
 5. The referral ends only when the Venture proposer takes the idea up or declines it with reasons; the reasons come back to Local innovation (scenario "A referral ends when the idea is taken up or declined with reasons"; Product Evolution 7).
 
-It promises nothing about whether the Venture proposer takes the idea up, nor about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
+It promises nothing about whether the Venture proposer takes the idea up, nor about whether the idea meets incubation criteria, which Product portfolio management sets per venture when it authorizes one (fourth open register P-36 and C-08, 11 December 2026; draft).
 
 ## Error behaviour
 

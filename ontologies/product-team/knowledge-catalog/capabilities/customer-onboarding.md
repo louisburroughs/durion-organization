@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-060)
 ---
 
 # Customer onboarding
@@ -105,5 +106,5 @@ Jurisdiction: a customer's data moved into its environment may be personal data.
 5. **The customer's data on its way to migration.** How it arrives from the customer and which classification and privacy rules apply (journey gap at stage 3 of `pt:journey/customer-environment-setup`).
 6. **Order of setup and training.** Settled (Customer Experience 2): training follows acceptance in an expansion as for a new customer. The graph still puts both at stage 5 of `pt:journey/account-expansion`.
 7. **What comes back from Product engineering.** Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back. Still open: what the hand-back carries. Customer onboarding & education leads and arranges contact with the customer's people; Product engineering connects to the customer's systems on its own row (Product Development 10).
-8. **The customer's users' access** to the environment: Identity & access management or the Product Team alone (`pt.undecided.customer-access-on-environment-setup`).
+8. **The customer's users' access** to the environment. Settled (open register 4, pt4-060): the customer's own user accounts at setup are created in Customer environment and data migration (DevOps), under Business Support's security policy, as part of the setup onboarding asks for; Identity & access management covers only Durion people's access. `pt.undecided.customer-access-on-environment-setup` retires.
 9. **No context-map row runs from Customer onboarding & education to Customers**: the setup is put to the customer for acceptance on no recorded link.

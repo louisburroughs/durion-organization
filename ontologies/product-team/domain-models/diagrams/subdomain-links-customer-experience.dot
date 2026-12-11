@@ -40,7 +40,7 @@ digraph G {
   m4 [label="grounded answers", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_customer_support -> m4 [color="#2b4c78", penwidth=1.8, dir=back];
   m4 -> x_catalog_stewardship_change_control__customer_support [color="#2b4c78", penwidth=1.8, dir=none];
-  m5 [label="Recurring questions the\napproved catalog does not\nanswer", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m5 [label="Recurring questions the\napproved catalog does not\nanswer, and suspected catalog\nerrors", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_customer_support -> m5 [color="#2b4c78", penwidth=1.8, dir=none];
   m5 -> x_catalog_stewardship_change_control__customer_support [color="#2b4c78", penwidth=1.8, dir=forward];
   m6 [label="A failed activation after\nsignature", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

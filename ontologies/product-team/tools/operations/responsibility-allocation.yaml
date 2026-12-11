@@ -178,7 +178,54 @@ operations:
     open: true
     open_note: "Contract open question 2: what makes a gap a membership need is not recorded; the hand-over leaves it to the consensus decision."
 
+  # Fourth open register, pt4-039 and pt4-040 (FINAL-SET, 11 December 2026); The Board, R-06 and R-32.
+  - id: "pt:operation/responsibility-allocation/request-emergency-access"
+    purpose: "Ask Workplace technology & support to use emergency (break-glass) access to a registered critical account whose holder is unavailable."
+    kind: command
+    when_to_use: >-
+      Use it when the member who holds a registered critical account under the allocation is absent or has
+      left and the cover plan needs the account. The TMLU steward asks; the team's consensus authorises
+      (R-06; R-32).
+    when_not_to_use: >-
+      Never by an AI agent, and never to authorise the request: the Consensus facilitator records the team's
+      consensus and approves the use in Workplace technology & support. It recovers nothing, carries no
+      credentials, and reallocates no responsibility.
+    inputs:
+      - fact: "The registered critical account"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: "pt:role/continuity-steward contributes by saying whether the account is a tracked key dependency (R-06)."
+      - fact: "That the account's holder, per the allocation, is unavailable"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Whether a member who has resigned and is still at work counts is open on the Management side (mgmt.undecided.emergency-access-for-a-departing-holder)."
+      - fact: "The record of the use, and of the reset, back"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: conditional
+        note: "After the use (mgmt3-041, two-way row). Its event id is not named until the row's cross-domain contract is written (mgmt4-018)."
+    outputs:
+      - fact: "The request to use emergency access"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        note: "Read by mgmt:operation/break-glass-access-custody/request-emergency-access-use. Event pt:event/responsibility-allocation/emergency-access-requested (id confirmed by mgmt-shared-operations, pt4-039); no events entry until the cross-domain contract for the row exists (mgmt4-018)."
+    preconditions: [3]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-found.critical-account-not-registered"
+    permission: "pt:permission/responsibility-allocation/request-emergency-access"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by pt4-039 (fourth open register, 11 December 2026) as worded; caller decided by R-06. Open: the cross-domain contract and the events entries for the row with Workplace technology & support (mgmt4-018, mgmt-shared-operations)."
+
 open_questions:
+  - "The break-glass request (request-emergency-access) emits pt:event/responsibility-allocation/emergency-access-requested and consumes the custody record back; both events entries wait for the cross-domain contract of the two-way row with Workplace technology & support (mgmt3-041; mgmt4-018)."
   - "No event is written for the single-holder responsibility passed to Product succession & continuity (another domain of the Product Team): no cross-domain contract carries it."
   - "Contract open question 4: which capability sets the team's responsibilities out (precondition 2) is not named, so the source of that input is the subdomain only."
   - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only. Settled (R-34, The Board's choice, third open register): no such role is added; 'any member' is written in the notes and the callers stay the existing roles."

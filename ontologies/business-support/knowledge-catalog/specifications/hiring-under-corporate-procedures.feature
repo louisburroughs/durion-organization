@@ -46,7 +46,7 @@ Feature: Hiring under corporate procedures
   Scenario: Nobody is handed over on the outcome of an escalation alone
     Given the Business Support Team has not reached consensus on any candidate
     And the matter has gone through consensus facilitation and escalation
-    And the escalation has given its direction
+    And the escalation has given its outcome, which on a hiring decision is input (K-03)
     When the hire is to be carried through
     Then no selected hire is handed over to the Management Team
     And a hire can be handed over only when the team itself has selected a candidate by consensus

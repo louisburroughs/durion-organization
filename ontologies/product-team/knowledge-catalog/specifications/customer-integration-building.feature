@@ -6,8 +6,8 @@
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # The approval by the Product engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: the data handling rules for customer data an integration carries.
-# Settled, no scenario yet: an integration that cannot be built or is not accepted changes nothing in production; Customer
-#          onboarding & education decides with the customer what follows (third open register pt3-047; contract guarantee 8).
+# Settled: an integration that cannot be built or is not accepted changes nothing in production; Customer onboarding &
+#          education decides with the customer what follows (third open register pt3-047; contract guarantee 8; last scenario).
 Feature: Customer integration building
   Building the integrations that a new customer's customer-specific setup
   calls for.
@@ -61,3 +61,11 @@ Feature: Customer integration building
     Given an integration needs access to the customer's environment
     Then no access is granted within Customer integration building
     And the access is asked for in Identity & access management
+
+  # Third open register pt3-047 (integration-unbuildable-or-unaccepted); contract guarantee 8.
+  Scenario: An integration that cannot be built or is not accepted changes nothing in production
+    Given the customer's setup calls for an integration
+    When the integration cannot be built, or the customer does not accept it
+    Then nothing is released or changed in production for it
+    And that it could not be built, or was not accepted, is reported back to Customer onboarding & education
+    And Customer onboarding & education decides with the customer what follows

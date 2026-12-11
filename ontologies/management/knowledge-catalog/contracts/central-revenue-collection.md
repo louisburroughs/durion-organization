@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-38)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (W rows mgmt4-005; E row mgmt4-076)
 ---
 
 # Central revenue collection: capability contract
@@ -55,7 +56,7 @@ Promises Accounting & financial reporting and Capital planning that product reve
 2. All product revenue is collected centrally; a Product Team does not collect its own product's revenue ("All product revenue is collected centrally").
 3. The cash collected is supplied to Capital planning as cash receipts ("Collected cash is supplied to the cash plan").
 4. Attribution never changes a team's prices, plans or budget ("Attributing revenue does not reopen the team's prices").
-5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until it is attributed ("A receipt that cannot be attributed waits in a suspense account"; Finance & Investor Relations 7). At a product's wind-down, unmatched money waits there 12 months; then it is returned to the payer if known, otherwise handled as unclaimed-property law requires (The Board, P-38, third open register, draft, "needs evidence"; which US state's unclaimed-property law applies depends on the payer's state and is not researched).
+5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until it is attributed ("A receipt that cannot be attributed waits in a suspense account"; Finance & Investor Relations 7). At a product's wind-down, unmatched money waits there 12 months; then it is returned to the payer if known, otherwise handled as unclaimed-property law requires (The Board, P-38, third open register, draft, "needs evidence"; which US state's unclaimed-property law applies depends on the payer's state and is not researched). `record-suspense-money-return` in the tool design carries it out (fourth open register, mgmt4-005).
 6. Nothing here records revenue in the books or builds the cash forecast: those are the receiving capabilities' (entry, Where it sits; no scenario).
 
 ## Error behaviour
@@ -72,6 +73,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The team has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | Revenue is not passed on to a guessed team | Has the accounts opened, then starts again |
 | The billing service provider has not reported the payments collected | `mgmt.provider-unavailable.collected-payments-not-reported` (*new*) | Nothing is treated as collected | Asks the provider again; Open |
 | Collected revenue is asked about for a product for which nothing has been collected | `mgmt.not-found.collected-revenue-not-found` (*new*) | Nothing is returned as revenue | Checks the product and the period |
+| Unmatched money has waited 12 months at a wind-down, the payer is not known, and which state's unclaimed-property law applies is not known | `mgmt.undecided.unclaimed-property-state-not-known` (*new*, proposed in the fourth open register apply notes) | The money stays in the suspense account; nothing is reported or remitted to a state by assumption (guarantee 5) | Stops and raises the open question (open question 1; mgmt4-076) |
 
 ## Rules enforced
 

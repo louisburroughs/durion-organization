@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-036)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-039, mgmt4-053)
 ---
 
 # Service standards alignment: capability contract
@@ -109,4 +110,4 @@ Only capabilities of `bss:journey/new-service-introduction`, and only what the s
 3. Which service standards apply to which service (entry, open question 3).
 4. Whether Business Support sees the standards alignment result, and over which row (entry, open question 4).
 5. Technical Team services and other uses (entry, open questions 5 and 6).
-6. Decided (open register 3, mgmt3-036): a realigned agreement is checked afterwards (guarantee 9). Whether the realignment arrives as an event or the check is started by hand is not recorded.
+6. Decided (open register 3, mgmt3-036): a realigned agreement is checked afterwards (guarantee 9). Decided (fourth open register, mgmt4-039): the realignment arrives as an event, `mgmt:event/service-agreement-management/agreement-realigned` (Proposed id; agreement id, version and the service standard that caused it), emitted by `record-agreement-realignment` and consumed by `check-realigned-agreement`; the realignment never waits on the check. The edge `service-standards-alignment` `precedes` `service-agreement-management` stays, and no reverse edge is drawn (mgmt4-053).

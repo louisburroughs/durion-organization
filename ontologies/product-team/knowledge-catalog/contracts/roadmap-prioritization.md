@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-050)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-069)
 ---
 
 # Roadmap prioritization: capability contract
@@ -39,6 +40,7 @@ Promises a Product Team, and whoever plans or budgets from its roadmap, that the
 | The R&D fund | What the team has committed from its profit share to R&D | Profit participation allocation; Profit participation steward (context-map row "R&D fund") | no | when the team has committed one |
 | The improvements to order | Candidate improvements to the product within its existing scope | Product roadmap & improvement; Roadmap steward | no | always |
 | The assessment of an imposed change | Product engineering's report of what a mandatory cross-team change, a retired standard or an ending AI model does to the product, with any binding date | Product engineering, Product Development (Product Evolution 3), made by the new candidate capability `pt:capability/imposed-change-assessment` (open register, pt-053), which reports to Roadmap prioritization. The existing context-map row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" carries it; no new row is drawn (open register 2, pt2-050) | no | always, when the roadmap is re-ordered for an imposed change |
+| Compliant alternatives for a change the team asked Legal about | Advice on compliant paths for a change, given on the team's request | Regulatory compliance advisory, Business Support Team, event `bss:event/compliant-path-design/compliant-alternatives-given` on `bss:catalog/contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design`, consumed by `record-prioritization-proposal` (fourth open register pt4-069) | no | when the team asked (stage 3 of `pt:journey/compliant-path-redesign`); advice, never a gate. The team records its own choice of path in the agreed roadmap; Legal never chooses it |
 | The team's decision on the proposed order | That the team reached consensus on the order, or did not | Consensus decisions & escalation (context-map row "team decisions"; `pt:capability/consensus-decision-making`) | no | always, before a proposed order is the roadmap |
 
 Portfolio decisions, funding and capacity from the Management Team reach the subdomain over the two-way row "product results ⇄ portfolio decisions, funding, capacity", but the graph does not relate this capability to it, so they are not an input here (open question 5).

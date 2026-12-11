@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-36; C-08)
 ---
 
 # Opportunity assessment: capability contract
@@ -58,7 +59,7 @@ Promises whoever prepares a venture proposal that an opportunity assessment it r
 
 5. An approved assessment carries evidence of customer needs with its basis stated; a market study is used where one exists, and its absence does not hold the assessment back ("An assessment without evidence of customer needs is not approved"; "A market study is used where one exists but is not a condition"; Product Evolution 8).
 
-It promises nothing about whether the idea meets incubation criteria, which are not defined (domain map, open question 5).
+It promises nothing about whether the idea meets incubation criteria: those are set per venture by Product portfolio management when it authorizes the venture, with no company-wide figures (fourth open register P-36 and C-08, The Board, 11 December 2026; draft), and an idea is not judged against them here.
 
 ## Error behaviour
 
@@ -70,7 +71,6 @@ It promises nothing about whether the idea meets incubation criteria, which are 
 | The assembled case is declined at approval | `pt.declined.opportunity-assessment-not-accepted` | The draft does not stand | Change the case and propose it again |
 | The idea falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No assessment for a proposal is approved (guarantee 3) | Treat the idea as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |
 | An assessment is looked for and none exists for the idea | `pt.not-found.opportunity-assessment-not-found` | Nothing is returned as an assessment | Have one prepared |
-| The caller asks whether the idea meets the incubation criteria, or for their figures | `pt.undecided.incubation-criteria-undefined` (narrowed by P-56, pt3-061: the form is decided, the figures are not) | Open: no figure is assumed. Product portfolio management sets the envelope, time box and milestones when it authorizes a venture; an idea is not judged against them here | Stops and raises the open question (domain map, open question 5) |
 
 ## Rules enforced
 
@@ -99,7 +99,7 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 ## Open questions
 
 1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review comes straight to New product & ontology proposals. No context-map row inside the domain names that route.
-2. What an assessment must contain beyond evidence of customer needs (settled, Product Evolution 8); the incubation criteria are not defined.
+2. What an assessment must contain beyond evidence of customer needs (settled, Product Evolution 8). *Settled for incubation criteria (fourth open register P-36, C-08):* set per venture at authorization; `pt.undecided.incubation-criteria-undefined` is no longer raised here.
 3. Whether evidence of customer needs may identify a customer or a person. *Partly settled (Product Evolution 9):* the research sits in Customer feedback & discovery, which applies the Research privacy safeguards widened to cover it. No context-map row carries customer needs, the market study or usage analysis into this subdomain.
 4. What happens to an idea within the existing scope, or within another team's product.
 5. *Settled (Product Evolution 1):* the Venture proposer approves the assessment; consensus is needed only to submit the proposal.

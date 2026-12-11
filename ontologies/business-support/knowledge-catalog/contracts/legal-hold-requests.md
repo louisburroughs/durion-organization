@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (R-01, C-06)
 ---
 
 # Legal hold requests: capability contract
@@ -33,6 +34,7 @@ Promises Records management & retention, and the matters the Legal domain advise
 | The outside service's view of what the hold must cover | Which records, systems and people a hold must cover | External party: third-party legal expert service (policy) | Open: yes where it names people | to make a request |
 | The Legal hold requester's approval | That a person holding the role approved the request, or the request to lift, or did not | Legal hold requester | no | before anything goes to Records management & retention |
 | That the matter has ended | That the matter the hold serves is over | Legal hold requester | no | to ask for lifting |
+| The Compliance officer's judgement whether Accounting may be implicated | Whether Accounting "may be implicated" in a hold on finance records (R-27, K-11), judged and recorded in the hold request | Compliance officer (`mgmt:role/compliance-officer`, Management Team) | no | for a hold on finance records (The Board, R-01, mgmt4-073, fourth open register) |
 
 ## Outputs
 
@@ -49,6 +51,7 @@ Promises Records management & retention, and the matters the Legal domain advise
 2. To make a request: the third-party expert service has returned its view of what the hold must cover (same scenario; `bss:catalog/policy/legal-advice-from-third-party-expert-service`).
 3. The hold asked for is the Legal domain's own, not one for Disputes & claims or Compliance (scenario "Disputes & claims and Compliance request their own holds, not through Legal"; graph `relates_to` edges).
 4. To ask for lifting: a hold the Legal domain requested is in place and the matter it serves has ended (scenario "The Legal domain asks for its hold to be lifted when the matter ends", Given).
+5. For a hold on finance records: the Legal domain has first asked the Compliance officer, and the Compliance officer's judgement whether Accounting may be implicated is recorded in the hold request (The Board, R-01, mgmt4-073, fourth open register, 11 December 2026; draft; scenario "A hold on finance records carries the Compliance officer's judgement").
 
 ## Guarantees
 
@@ -61,6 +64,7 @@ Promises Records management & retention, and the matters the Legal domain advise
 7. Each request and request to lift, with the view and the approval behind it, can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
 8. The Legal domain asks to lift only the holds it placed; only the requester that placed a hold may ask for its lifting (Data Management & Security 13; scenario "The Legal domain asks to lift only the holds it placed").
 9. An urgent request may go before the third-party expert service's view, with the Legal hold requester's approval, and is confirmed or corrected once the view is given (Data Management & Security 13; scenario "An urgent hold is requested before the outside service's view and confirmed after"). Precondition 2 does not apply to an urgent request.
+10. A Legal hold request on finance records goes to Records management & retention only with the Compliance officer's judgement recorded in it. The Legal domain does not judge whether Accounting may be implicated. Where it cannot be ruled out, the matter counts as implicated and the Records manager places the hold, and the records-to-preserve contract goes to Records management & retention (C-06); otherwise the Financial controller approves and places it. Who places the hold is decided outside this capability (The Board, R-01 and C-06, fourth open register, 11 December 2026; draft; scenario "A hold on finance records carries the Compliance officer's judgement").
 
 ## Error behaviour
 
@@ -73,6 +77,7 @@ Promises Records management & retention, and the matters the Legal domain advise
 | The Legal hold requester does not approve the drafted request or request to lift | `bss.declined.hold-request-not-approved` | Nothing is sent; a hold already in place stays as it is | Revises the draft with the outside service, or drops it |
 | The Legal domain is asked to request a hold for Disputes & claims, Compliance or Tax & statutory filings | `bss.declined.hold-requested-directly-by-its-own-requester` | No request is made on their behalf (guarantee 4) | Disputes & claims and Compliance request directly; Tax & statutory filings through Compliance |
 | This capability is asked to preserve, keep or dispose of records itself | `bss.declined.hold-carried-out-by-record-holder` | Nothing is preserved or disposed of here (guarantee 5) | Requests a hold; the holder carries it out |
+| A hold request on finance records is to go and the Compliance officer's judgement whether Accounting may be implicated is not recorded in it | `bss.not-ready.finance-hold-implication-not-judged` (*new*) | Nothing reaches Records management & retention (precondition 5, guarantee 10) | Asks the Compliance officer, then approves the request again |
 | Lifting is to be asked for and the matter has not ended | `bss.not-ready.hold-matter-not-ended` | No request to lift is made; the hold stays in place (guarantee 6) | Asks again when the matter ends |
 | Lifting is asked for a hold that is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed | Checks which hold is meant |
 | Lifting is to be asked for a hold Disputes & claims or Compliance requested | `bss.not-permitted.lifting-hold-placed-by-another-requester` (replaces `bss.undecided.lifting-hold-placed-by-another-requester`) | No request to lift is made (guarantee 8) | Leaves the lifting to the requester that placed the hold |

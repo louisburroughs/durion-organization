@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-26, P-47, P-58, P-59)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-08)
 ---
 
 # The team sets its own bonus structure, within corporate rules
@@ -41,7 +42,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 
 - Consensus, never voting: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md).
 - Published roles and base pay: [`../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), point 6: base pay stays the published rate for the role, and team members can add to their earnings through profit sharing.
-- The corporate rules themselves, set in Governance (Finance 3). Their content was decided by The Board on 10 December 2026 (third open register, P-58; draft) but is not yet in Governance's catalog entry: a bonus is paid only from the team's allocated bonus share; the structure and the per-member split are set by consensus; current members and leavers are covered pro rata; bonuses are paid through Payroll with withholding; the structure is published before the period; nothing is recovered except as decided (P-47: until the law is known, a paid bonus is never recovered); nothing is promised for a future period. The rules are reviewed yearly (P-26). Payroll counts every corporate bonus toward overtime for hourly staff (P-59; US federal).
+- The corporate rules themselves, set in Governance (Finance 3). Their content was decided by The Board on 10 December 2026 (third open register, P-58; draft) but is not yet in Governance's catalog entry: a bonus is paid only from the team's allocated bonus share; the structure and the per-member split are set by consensus; current members and leavers are covered pro rata (counted in calendar days of employment and membership in the period, with paid leave counted as employed and the unpaid rest staying in the team's share: fourth open register, P-08 option A, The Board, 11 December 2026; draft); bonuses are paid through Payroll with withholding; the structure is published before the period; nothing is recovered except as decided (P-47: until the law is known, a paid bonus is never recovered); nothing is promised for a future period. The rules are reviewed yearly (P-26). Payroll counts every corporate bonus toward overtime for hourly staff (P-59; US federal).
 
 ## Governs
 

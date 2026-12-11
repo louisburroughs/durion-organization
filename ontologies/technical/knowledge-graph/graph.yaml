@@ -1018,9 +1018,9 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, human-only]
       provider: in-house
-      mode_reason: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review."
+      mode_reason: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review; when no business decision exists, the Reference architect always writes the reason from what the team tells it, and an AI agent never writes it (R-49)."
     sources: ["tech:catalog/capability/business-decision-traceability", "tech:catalog/contract/business-decision-traceability"]
   - id: tech:capability/technical-risk-reporting
     type: Capability
@@ -2315,6 +2315,7 @@ nodes:
         roles:
         - tech:role/agent-methods-engineer
         - tech:role/innovation-disseminator
+        - tech:role/agent-tooling-engineer
       - name: Choice of the agent framework and model integration
         roles:
         - tech:role/agent-tooling-engineer
@@ -3627,7 +3628,7 @@ nodes:
       trigger: "A fault is found in pipeline, monitoring or contract tooling the Technical Team provides"
       outcome: "Adopting teams are warned and have a corrected version"
       hands_from: ["Generator fault notification (AI & Agent Engineering) when the fault sits in the catalog refresh step"]
-      hands_to: ["Security incident response (Business Support) if the fault has a security effect"]
+      hands_to: ["Security operations & incident response (Business Support), for vulnerability tracking, if the fault has a security effect (Q-085, P-14; tech4-038)"]
       stages:
         - name: "Confirmation of the fault"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/observability-tooling-engineer", "tech:role/api-contract-steward"]
@@ -3829,8 +3830,7 @@ nodes:
         - name: "Alignment with strategic partnerships"
           roles: ["mgmt:role/chief-technology-officer"]
         - name: "Research agreement"
-          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
-          gap: "What the research agreement must settle (ownership of results, intellectual property, data sharing) is not defined."
+          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "tech:role/technology-researcher"]
         - name: "Joint experiments"
           roles: ["tech:role/technology-researcher", "tech:role/sandbox-steward"]
         - name: "Recording of shared results"
@@ -5158,7 +5158,8 @@ nodes:
         roles:
         - mgmt:role/chief-executive-officer
         - mgmt:role/governance-rules-steward
-        gap: The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20); whether the Governance rules steward also takes part is not stated. Management consults Coaching & Advice on steps already taken before it decides.
+        - mgmt:role/management-consensus-facilitator
+        gap: The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20). The Management consensus facilitator receives and records the escalated matter and the Governance rules steward contributes the reserved-matter check (R-12, fourth open register, 11 December 2026). Management consults Coaching & Advice on steps already taken before it decides.
       - name: Recording and carrying out of the Management Team's decision
         roles:
         - tech:role/consensus-facilitator
@@ -5747,6 +5748,86 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/automation-agent-tooling-to-security-operations-incident-response-security-relevant-finding"]
+  - id: tech:contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over
+    type: Document
+    label: "Advancement & transfer pathways to Membership & hiring, member hand-over: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over"]
+  - id: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice
+    type: Document
+    label: "Late tooling for a mandatory change: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice"]
+  - id: tech:contract/consensus-decisions-escalation-to-governance-escalated-matters
+    type: Document
+    label: "Consensus decisions & escalation to Governance, escalated matters and the decision back: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"]
+  - id: tech:contract/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault
+    type: Document
+    label: "MCP tool generation to Security operations & incident response, security-relevant generator fault: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault"]
+  - id: tech:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: Document
+    label: "Responsibilities & TMLUs to Governance, the original TMLU in a termination case: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu"]
+  - id: tech:contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations
+    type: Document
+    label: "Team budget & profit-share allocation to Payroll & benefits, bonus allocations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations"]
+  - id: tech:contract/technology-research-experiments-to-contract-support-research-agreement
+    type: Document
+    label: "Technology research & experiments to Contract support, research agreement: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"]
+  - id: tech:contract/technology-research-experiments-to-strategy-research-partnership-agreement
+    type: Document
+    label: "Technology research & experiments to Strategy, agreement to a research partnership: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement"]
+  - id: tech:contract/membership-hiring-to-talent-acquisition-declined-placement
+    type: Document
+    label: "Membership & hiring to Talent acquisition, a declined placement: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement"]
+  - id: tech:contract/placed-person-admission
+    type: Document
+    label: "Placed person admission: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/placed-person-admission"]
   - id: tech:contract/technical-skills-framework
     type: Document
     label: "Technical skills framework: capability contract"
@@ -13137,7 +13218,7 @@ edges:
     to: tech:capability/agent-tooling-from-methods
     type: relates_to
     props:
-      role: "Choice of framework and model integration for the packaged tooling"
+      role: "Choice of framework and model integration for the packaged tooling; prepares the method selection and the evidence of use beyond the origin (R-07, fourth open register, 11 December 2026)"
   - from: tech:capability/pipeline-automation
     to: tech:role/agent-tooling-engineer
     type: owned_by
@@ -13594,7 +13675,7 @@ edges:
     to: tech:capability/practical-experimentation
     type: relates_to
     props:
-      role: "Trials of agent frameworks and automation tools as experiments"
+      role: "Trials of agent frameworks and automation tools as experiments; judges whether a software licence allows evaluation use, for agent frameworks, and unclear terms go to Contract counsel and the trial waits (R-52)"
   - from: tech:role/sandbox-steward
     to: tech:capability/practical-experimentation
     type: relates_to
@@ -25407,7 +25488,7 @@ edges:
     to: tech:capability/observability-pattern-design
     type: relates_to
     props:
-      role: Consulted on the pattern before the Reference architect approves it
+      role: Consulted on the pattern before the Reference architect approves it; contributes to the decision between revising and withdrawing a reference pattern (R-50)
   - from: tech:capability/reference-architecture-publication
     to: tech:capability/observability-pattern-design
     type: triggers
@@ -25871,11 +25952,6 @@ edges:
     type: relates_to
     props:
       role: "Contributes to confirming that a demonstration honestly shows the value (R-51)"
-  - from: tech:role/agent-tooling-engineer
-    to: tech:capability/practical-experimentation
-    type: relates_to
-    props:
-      role: "Judges whether a software licence allows evaluation use, for agent frameworks; unclear terms go to Contract counsel and the trial waits (R-52)"
   - from: bss:role/contract-counsel
     to: tech:capability/practical-experimentation
     type: relates_to
@@ -25888,11 +25964,6 @@ edges:
       role: "Contributes to the decision between revising and withdrawing a reference pattern (R-50)"
   - from: tech:role/component-maintainer
     to: tech:capability/pattern-catalog-curation
-    type: relates_to
-    props:
-      role: "Contributes to the decision between revising and withdrawing a reference pattern (R-50)"
-  - from: tech:role/observability-tooling-engineer
-    to: tech:capability/observability-pattern-design
     type: relates_to
     props:
       role: "Contributes to the decision between revising and withdrawing a reference pattern (R-50)"
@@ -25939,3 +26010,71 @@ edges:
     props:
       basis: "The Board, K-27 (mgmt3-035, A2), 10 December 2026; ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md"
       note: "The generator tests each version against the approved permission-mapping standard; the standard must be published and versioned first (contract precondition 4)."
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:contract/consensus-decisions-escalation-to-governance-escalated-matters
+    type: documented_by
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:contract/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault
+    type: documented_by
+  - from: tech:subdomain/responsibilities-tmlus
+    to: tech:contract/responsibilities-tmlus-to-governance-original-tmlu
+    type: documented_by
+  - from: tech:subdomain/team-budget-profit-share-allocation
+    to: tech:contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:contract/technology-research-experiments-to-contract-support-research-agreement
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:contract/technology-research-experiments-to-strategy-research-partnership-agreement
+    type: documented_by
+  - from: tech:subdomain/membership-hiring
+    to: tech:contract/membership-hiring-to-talent-acquisition-declined-placement
+    type: documented_by
+  - from: tech:capability/placed-person-admission
+    to: tech:contract/placed-person-admission
+    type: documented_by
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/contract-compatibility-checking
+    type: uses
+    props:
+      stage: 3
+      basis: "fourth open register, tech4-056 (11 December 2026)"
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/openapi-specification-generation
+    type: uses
+    props:
+      stage: 3
+      basis: "fourth open register, tech4-056 (11 December 2026)"
+  - from: tech:capability/agent-action-observability
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: "destination of a security-relevant finding about recommended observability tooling built on the agent action trail, once, for vulnerability tracking"
+      basis: "open-register-2 ROUND-2-OUTCOME Q-085; open-register-3 tech3-035; fourth open register tech4-057"
+  - from: mgmt:role/management-membership-steward
+    to: tech:capability/member-transfer-handover
+    type: relates_to
+    props:
+      role: "receives the hand-over of a Technical member moving into the Management Team, as a candidate for Member selection (R-03, fourth open register, 11 December 2026)"
+  - from: tech:capability/recommendation-and-adoption-register
+    to: mgmt:subdomain/workplace-technology-support
+    type: relates_to
+    props:
+      role: "source of corporate adoptions, entered by the Workplace technology administrator (R-28, mgmt4-055)"
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:subdomain/technology-portability-migration-methods
+    type: relates_to
+    props:
+      role: "request for a replacement vendor or component a mandatory change needs; the build-or-buy result back (tech4-073)"
+  - from: tech:capability/standards-check-definition
+    to: tech:subdomain/reliability-observability-practices
+    type: relates_to
+    props:
+      role: "check definitions of the approved backup and recovery requirements, sent back (tech4-058)"

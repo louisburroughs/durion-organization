@@ -26,6 +26,8 @@
 # the Product Teams receive of the contract; the point at which a vendor's failure to perform becomes a claim;
 # the return of Durion's data at exit.
 # Decided by The Board, C-19 (10 December 2026): contract facts for a claim go to Disputes & claims.
+# Decided by The Board, P-16 (fourth open register, 11 December 2026): "used across teams" means on Procurement's
+# published list of shared vendors; a provider is added once a second team uses it or asks to.
 # See Open questions in capabilities/shared-vendor-contract-ownership.md.
 Feature: Shared vendor contract ownership
 
@@ -111,6 +113,18 @@ Feature: Shared vendor contract ownership
     Given a product that uses a shared vendor ends
     When the product's vendors are wound down
     Then the shared vendor's contract stays held in Procurement
+
+  Scenario: A provider joins the list of shared vendors when a second team uses it or asks to
+    Given one team uses a provider under its own account, within its outside-buying limit
+    When a second Durion team uses the same provider, or asks to use it, for the same kind of service
+    Then Procurement adds the provider to its published list of shared vendors
+    And the provider counts as used across teams from then on
+
+  Scenario: A provider only one team uses is not on the list of shared vendors
+    Given only one team uses a provider
+    When it is asked whether the provider is used across teams
+    Then the provider is not on the list of shared vendors
+    And the team's account stays its own, within its outside-buying limit
 
   Scenario: The old contract ends only when every product has switched
     Given a shared vendor is being replaced

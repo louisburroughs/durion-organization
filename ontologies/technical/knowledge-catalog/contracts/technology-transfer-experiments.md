@@ -23,7 +23,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
-  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043; P-78)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043; P-78; P-83)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073; P-21; C-05; tech4-034)
 ---
 
 # Technology transfer experiments: capability contract
@@ -37,9 +38,9 @@ Promises the Technical Team, and through Cross-team migration method the teams t
 | The method to try | A drafted or decided migration method, or the method being developed for a declared mandatory change | Same subdomain: Migration method development or Cross-team migration method (`tech:journey/migration-method-development`, stages 2 and 3; `tech:journey/mandatory-change-method-supply`, stage 3) | no | always |
 | The experiment design | How the trial is to be run | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph; Technology research & experiments (row "transfer experiments") | no | always |
 | A tools-development sandbox ready for the trial | That an isolated, non-production sandbox is set up for this trial | Tools-development sandboxes, Sandbox steward (`tech:role/sandbox-steward`; `tech:catalog/contract/sandbox-provisioning`) | no | always |
-| What is transferred | The application or sample moved in the trial. Its data: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061; sandbox policy, point 4). Whether a copy of a product's own application, a non-personal artifact, may be used is a point to confirm | Open (entry, open question 3) | no | always |
+| What is transferred | The application or sample moved in the trial. Its data: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061; sandbox policy, point 4). A copy of a product's own application may be used only when it is code, configuration and schema only, every secret, key and production address is removed, it holds no customer or personal data, and the owning Product Team agreed (The Board, P-21, 11 December 2026); personal data in product material is masked before hand-over (The Board, C-05) | Open (entry, open question 3) | no | always |
 | The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | Shared services management, Management Team, on the two-way row of the Technical context map, Management Team section: "A declared mandatory change that starts the method; the method for a mandatory change ..." (tech3-043, third open register) | no | when the trial is for a mandatory change |
-| The replacement vendor or component | Which vendor or component the change moves to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`). Open: no context-map row (entry, open question 4) | no | when the change replaces a vendor or component |
+| The replacement vendor or component | Which vendor or component the change moves to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`), on the two-way row Technology portability & migration methods and Component sourcing: a request for a replacement vendor or component that a mandatory change needs; the build-or-buy result back (fourth open register, tech4-073 link 2; to be drawn by the cartographer) | no | when the change replaces a vendor or component |
 | The steward's judgement | The Portability method steward's judgement of a trial result | Portability method steward (`tech:role/portability-method-steward`) | no | for a trial to be recorded as judged |
 
 ## Outputs
@@ -63,8 +64,10 @@ Promises the Technical Team, and through Cross-team migration method the teams t
 3. A judged trial is held with the method it tried, so that the method can be shown as tried ("A judged trial is recorded with the method it tried"; Technical glossary, *Migration method*, "whether transfer experiments have tried it").
 4. A trial does no work of a change in any product, runs nothing in production, supplies no method to Shared services management, recommends nothing and requires nothing of any team ("A trial does no work of the change in any product"; Technical domain map, purpose and Decisions from review; Management policy, points 1 to 3; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
 5. A method for a declared mandatory change is tried here before Cross-team migration method supplies it, and a judged trial records whether the trial was declined, so that a method whose trial was declined is revised and not supplied ("A method for a mandatory change is tried before it is supplied"; steward survey decision, Experimentation & Innovation 8).
+6. Where a trial is checked against a product's catalog and graph, it counts as preserving the ontology only when nothing covered before is uncovered after, no new inconsistency is found and every scenario that passed before still passes; any loss is listed as a gap, and the check blocks nothing: the judged trial is still recorded and the work goes on ("A loss found in a trial is listed as a gap and blocks nothing"; The Board, P-83, tech3-066, 10 December 2026; fourth open register, tech4-034).
+7. A copy of a product's own application is used in a trial only on P-21's four conditions, and product material only with its personal data masked (The Board, P-21 and C-05, 11 December 2026; sandbox policy, point 4).
 
-Not promised, because nothing recorded supports it: that a trial on a sample application shows the ontology preserved, since the measure decided in Experimentation & Innovation 9 is a product's catalog and graph before the transfer (entry, open question 1); what a trial transfers or with what data (entry, open question 3).
+Not promised, because nothing recorded supports it: that a trial on a sample application shows the ontology preserved, since the measure decided in Experimentation & Innovation 9 is a product's catalog and graph before the transfer (entry, open question 1); which application a trial transfers (entry, open question 3).
 
 ## Error behaviour
 
@@ -83,7 +86,9 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | Data other than synthetic data, the team's own test accounts, public data or Durion's own non-personal artifacts is to go into the sandbox (customer or personal data never does; K-21, The Board, 10 December 2026; replaces the earlier open question) | `tech.declined.data-not-allowed-in-sandbox` | That data does not enter; the rest of the work goes on without it | Declines that data and says which kinds are allowed |
 | A trial is asked to make the change in a product, or the Technical Team to run or track the change | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is done in a product (guarantee 4) | Each team makes its own change; Shared services management tracks it |
 | A trial is asked to supply the method, recommend it or require it of a team | `tech.declined.outside-technology-transfer-experiments` | Nothing is supplied, recommended or required (guarantee 4) | Cross-team migration method supplies; the register records recommendations; only the standards path binds |
-| The replacement vendor is to come from Component sourcing by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` (existing; narrowed, tech3-043) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+| A copy of a product's own application is to be used and one of P-21's conditions does not hold, or product material arrives with its personal data not masked (C-05) | `tech.declined.data-not-allowed-in-sandbox` (widened, fourth open register) | The copy or material does not enter (guarantee 7) | Has the copy cleaned, the owning team's agreement recorded or the data masked, then asks again |
+
+`tech.undecided.migration-method-route-not-agreed` is no longer raised here: the replacement vendor comes on the two-way row with Component sourcing (fourth open register, tech4-073 link 2).
 
 ## Rules enforced
 
@@ -98,7 +103,7 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/cross-team-migration-method` | requires | `tech:capability/technology-transfer-experiments` | The method is supplied only after a trial here (steward survey decision, Experimentation & Innovation 8; Cross-team migration method, precondition 4). Replaces the earlier `parallel_with` edge |
-| `tech:capability/shared-vendor-selection` | precedes | `tech:capability/technology-transfer-experiments` | Journey order (stage 2, then stage 3). Not `requires`: no context-map row carries the selection here (entry, open question 4) |
+| `tech:capability/shared-vendor-selection` | precedes | `tech:capability/technology-transfer-experiments` | Journey order (stage 2, then stage 3). Not `requires`: the row with Component sourcing is now agreed (tech4-073 link 2), but no source says a trial waits for the selection |
 | `tech:capability/technology-transfer-experiments` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 3, then stage 9); a judged trial is one of the transfer records patterns are drawn from. Not `requires`: transfer support records are another source |
 
 ## Links
@@ -113,6 +118,7 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 
 1. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application is marked "ontology check missing" and never shown as preserving the ontology. Settled (open register 2, FINAL-SET tech2-041): where a catalog exists, the check in a Technical Team trial is run by Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering); this capability only reads the result. Which role runs it is a role question (parked).
 2. Settled (Experimentation & Innovation 8): a method for a mandatory change is tried here before it is supplied (guarantee 5).
-3. What is transferred (entry, open question 3): the source of the fourth input is open. Its data is decided (The Board, P-78): synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only; whether a copy of a product's own application may be used is a point to confirm.
-4. The declared change: *settled* (tech3-043, third open register): it reaches this subdomain on the two-way row with Shared services management. The replacement vendor (sixth input) still has no row; `tech.undecided.migration-method-route-not-agreed` is narrowed and still raised for it.
+3. What is transferred (entry, open question 3): the source of the fourth input is open. Its data is decided (The Board, P-78 and K-21): synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only. *Settled* (P-21, C-05, fourth open register): a copy of a product's own application may be used on P-21's four conditions, with personal data masked before hand-over. How the owning Product Team's agreement reaches this subdomain has no context-map row.
+4. The declared change: *settled* (tech3-043, third open register): it reaches this subdomain on the two-way row with Shared services management. The replacement vendor: *settled* (tech4-073 link 2, fourth open register): it comes on a new two-way row with Component sourcing (build or buy), to be drawn; `tech.undecided.migration-method-route-not-agreed` is no longer raised here.
 5. Guarantee 2 rests on the graph's candidate mode; guarantees 1, 3 and 4 on draft catalog rules, the draft domain map and candidate journeys.
+6. What a transfer must preserve: *settled* (The Board, P-83, tech3-066): coverage, consistency and passing scenarios; a loss is listed as a gap and blocks nothing (guarantee 6). The check itself is read from Ontology consistency checking and Ontology coverage measurement (open question 1).

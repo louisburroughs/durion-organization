@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/capability/standards-publication-and-versioning
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Backup and recovery requirements approval
@@ -100,6 +101,6 @@ Laws: none is stated here. Whether any law, insurer or customer contract require
 4. **Who decides.** Decided (Shared Operations 1): Management Team consensus with the CTO's agreement, in Technical standards approval. By when Standards decides is parked as policy content (survey, #1327).
 5. **The decision back.** No context-map row carries Standards' decision back to the Technical Team.
 6. **Where approved requirements land in a Product Team.** The graph names SRE; the Management and Product Team context maps carry approved standards to Product engineering only; the Product Team contracts that rely on the requirements sit in DevOps and SRE (`pt:catalog/contract/backup-and-restore-operation`, open question 5).
-7. **Beside the corporate plan.** The graph relates this capability to Enterprise risk, and the continuity plan is checked against the approved requirements, but no context-map row carries them from Standards to Enterprise risk (`mgmt:catalog/contract/corporate-continuity-planning`, `mgmt.undecided.continuity-input-link-not-agreed`).
+7. **Beside the corporate plan.** The graph relates this capability to Enterprise risk, and the continuity plan is checked against the approved requirements, Decided (fourth open register, mgmt4-056, row 1, option A): a separate row Standards to Enterprise risk, "Approved backup and recovery requirements, for the corporate continuity plan", with this capability as sender and `mgmt:capability/corporate-continuity-planning` as receiver; `mgmt.undecided.continuity-input-link-not-agreed` is retired once the three continuity-input rows are drawn. No cross-domain contract is written for the row yet.
 8. **What the requirements hold.** None is proposed or approved; whether backups and recovery results recorded under earlier requirements are re-checked when they change is not stated.
 9. **After a return.** Decided (third open register, tech3-046, 10 December 2026): it may be redrafted and put forward again as a new version, answering each recorded reason.

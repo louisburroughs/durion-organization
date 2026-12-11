@@ -3,7 +3,8 @@
 # Written from tech:catalog/contract/shared-model-fault-notification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: pt:journey/shared-asset-change-response, stage 1, and the capability contract only.
+# Scope: pt:journey/shared-asset-change-response, stage 1, and the capability contract only; widened in the
+# fourth open register (tech4-063, 11 December 2026) with the notice of a proposed version (pt3-043.9).
 # Kept visible: the governing team's raising of a fault or withdrawal is an input fact, never a request
 # to approve. No operation judges the fault, changes or withdraws the model, changes its registry entry,
 # requires or approves an adopting team's response, or changes a team's ontology. The mode is
@@ -74,6 +75,58 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Registry statuses (superseded) and who receives a warning for an adopting team that can no longer be reached are not defined (contract open questions 2 and 4)."
+
+  - id: "tech:operation/shared-model-fault-notification/issue-proposed-version-notice"
+    purpose: "Before a governing team publishes a new version of a registered model, send that team's notice of the proposed version to every team recorded as having adopted it, and record what was sent."
+    kind: command
+    when_to_use: >-
+      Use it when the governing team of a registered model has a new version ready and, before
+      publishing it, gives notice of the proposed version through the registry (pt3-043.9; fourth open
+      register, tech4-063). It reads the adopting teams from the adoption record and notifies each one by
+      rule, with no person present.
+    when_not_to_use: >-
+      Do not use it for a version already published (issue-fault-warning carries that notice) or for a
+      notice raised by a team that does not govern the model. Comments that come back are advice: nothing
+      waits for them and nothing is approved. It never changes the model, its registry entry or an
+      adopting team's ontology, and it decides nothing about the version.
+    inputs:
+      - fact: "The governing team's notice of a proposed version"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "From the model's governing team; an input fact, not a request to approve (pt3-043.9)."
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The recorded adopters"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+        note: "From Model adoption record."
+    outputs:
+      - fact: "The notice of a proposed version"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+      - fact: "The record of warnings sent"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 8]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.not-permitted.model-fault-raised-by-non-governing-team"
+      - "tech.not-ready.model-adopters-not-readable"
+      - "tech.declined.outside-shared-model-fault-notification"
+      - "tech.undecided.shared-model-warning-recipient-not-defined"
+    permission: "tech:permission/shared-model-fault-notification/issue-proposed-version-notice"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who receives a notice for an adopting team that can no longer be reached is not defined (contract open question 4). Where a version line falls is P-33 (fourth open register); the convention as a whole waits on Standards (pt3-043.11)."
 
   - id: "tech:operation/shared-model-fault-notification/list-fault-warnings"
     purpose: "List, for a registered model, which adopting teams were warned, or that no team was recorded as adopting it."
@@ -149,9 +202,17 @@ events:
     cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
     counterpart: "pt:subdomain/domain-modeling-context-mapping"
     operation: "tech:operation/shared-model-fault-notification/issue-fault-warning"
+  - id: "tech:event/shared-model-fault-notification/proposed-version-notice"
+    direction: emits
+    fact: "That the governing team of a model the team adopted proposes a new version, before publishing it; comments are advice and nothing waits on them"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "tech:operation/shared-model-fault-notification/issue-proposed-version-notice"
 
 open_questions:
   - "The cross-domain contract for the row does not yet list the raising of a fault or the warning (contract open question 5)."
   - "Notices of a new version are carried by issue-fault-warning (Product Ontology 16; contract guarantee 6); changes that are neither a fault, a withdrawal nor a new version are carried by no operation (contract open question 3)."
   - "The Product Team side does not yet mirror the event; Shared asset dependency tracking is the likely receiver."
+  - "The proposed-version notice (tech4-063, fourth open register): the matching consumes entry now exists on pt:operation/shared-model-registration/propose-model-adoption."
   - "Other journeys use this capability (the home journey and the governance hand-over); those uses are outside this design."

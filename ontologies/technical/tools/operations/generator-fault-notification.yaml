@@ -105,7 +105,7 @@ operations:
       - fact: "That a warning was issued, and to which teams"
         to: "tech:subdomain/mcp-tool-generation"
         personal_data: false
-      - fact: "The referral of a mapping that grants more than `permissions.yaml` allows"
+      - fact: "The referral of a security-relevant generator fault, an over-granting mapping among them"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: false
     preconditions: [4, 5]
@@ -115,7 +115,6 @@ operations:
       - "tech.not-found.recommendation-not-in-register"
       - "tech.undecided.generator-adopters-beyond-register"
       - "tech.undecided.generator-fault-warning-route"
-      - "tech.undecided.generator-fault-security-referral"
       - "tech.undecided.catalog-refresh-step-withdrawal-not-defined"
     permission: "tech:permission/generator-fault-notification/approve-generator-fault-warning"
     callers:
@@ -129,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "The confirmation of the fault and the warning sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 1, 4, 5 and 8: the row for a security-relevant fault other than an over-granting mapping (the over-granting row is drawn; P-14 sets the tests), the warning's route, the row from the register and adopters it does not show, and the faulty version. Settled: generators are in the register (AI & Agent Engineering 1); the warning goes at once and the fix follows (AI & Agent Engineering 2); an over-granting mapping is referred to Data Management & Security (AI & Agent Engineering 3)."
+    open_note: "Contract open questions 4, 5 and 8: the warning's route, the row from the register and adopters it does not show, and the faulty version. Settled: every security-relevant generator fault (P-14), an over-granting mapping among them, is referred once on the widened row and its cross-domain contract, as the event below (fourth open register, tech4-052); generators are in the register (AI & Agent Engineering 1); the warning goes at once and the fix follows (AI & Agent Engineering 2); an over-granting mapping is referred to Data Management & Security (AI & Agent Engineering 3)."
 
   - id: "tech:operation/generator-fault-notification/decline-generator-fault-warning"
     purpose: "Record that the fault is not confirmed, or that the drafted warning is not accepted, so that nothing is sent."
@@ -233,8 +232,17 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/generator-fault-notification/security-relevant-finding-referred"
+    direction: emits
+    fact: "That a confirmed fault in a released MCP generator has a security effect (P-14), what it is and which generator version it affects; an over-granting mapping among them; no personal data"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "tech:operation/generator-fault-notification/approve-generator-fault-warning"
+
 open_questions:
-  - "No event is emitted: the MCP generators cross-domain contract does not list a warning among what it exposes, and no row carries a fault report back or a referral to Business Support."
+  - "Only the security-relevant referral is an event (tech4-052): the MCP generators cross-domain contract does not list a warning among what it exposes, and no row carries a fault report back."
   - "No operation releases the corrected generator: MCP tool catalog generation does, at stage 5, after the warning (AI & Agent Engineering 2 and 8)."
   - "No operation regenerates a catalog: each adopting team does, in its own pipeline."
   - "No review of the personal-data flags by Data Management & Security has been done."

@@ -49,7 +49,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Its data: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (The Board, P-78). Open: where it comes from, and whether a copy of a product's own application may be used (point to confirm; contract open question 3)."
+        note: "Its data: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (The Board, P-78, K-21). A copy of a product's own application only on P-21's four conditions, with personal data masked before hand-over (C-05; contract guarantee 7). Open: where it comes from (contract open question 3)."
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
@@ -59,13 +59,13 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When the change replaces a vendor or component. Open: no context-map row (contract open question 4)."
+        note: "When the change replaces a vendor or component. On the two-way row with Component sourcing agreed in the fourth open register (tech4-073 link 2; to be drawn); no event id yet."
     outputs:
       - fact: "A trial result, awaiting judgement"
         to: "tech:role/portability-method-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 7]
     errors:
       - "tech.not-ready.no-migration-method-to-try"
       - "tech.not-ready.trial-sandbox-not-available"
@@ -73,7 +73,6 @@ operations:
       - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.declined.outside-technology-transfer-experiments"
-      - "tech.undecided.migration-method-route-not-agreed"
     permission: "tech:permission/technology-transfer-experiments/propose-trial-result"
     callers:
       roles:
@@ -87,7 +86,7 @@ operations:
       moment: before_effect
       what_is_approved: "The judgement of the trial result, before the trial is recorded as judged or the method shown as tried."
     open: true
-    open_note: "Contract open questions 3 and 4: where what is transferred comes from (its data is decided, P-78; a copy of a product's own application is a point to confirm), and how the replacement vendor reaches this subdomain (the declared change comes on the two-way row with Shared services management, tech3-043)."
+    open_note: "Contract open question 3: where what is transferred comes from (its data is decided: P-78, K-21, P-21, C-05). The declared change comes on the two-way row with Shared services management (tech3-043) and the replacement vendor on the row with Component sourcing (tech4-073 link 2); tech.undecided.migration-method-route-not-agreed is no longer raised."
 
   - id: "tech:operation/technology-transfer-experiments/approve-trial-result"
     purpose: "Record the Portability method steward's judgement of a trial result, so that the judged trial is held with the method it tried."
@@ -112,7 +111,7 @@ operations:
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.trial-transfer-not-judged"
       - "tech.not-found.trial-transfer-not-found"
@@ -129,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "The steward's judgement of the trial, as recorded with the method it tried."
     open: false
-    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer; open register, tech-053: a trial on a sample application is marked 'ontology check missing'). Where a catalog exists, the check is run by Ontology consistency checking and Ontology coverage measurement, and this operation only reads the result (open register 2, tech2-041); which role runs it is a role question."
+    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer; open register, tech-053: a trial on a sample application is marked 'ontology check missing'). Where a catalog exists, the check is run by Ontology consistency checking and Ontology coverage measurement, and this operation only reads the result (open register 2, tech2-041); which role runs it is a role question. A loss the check finds is listed as a gap with the judged trial and blocks nothing (The Board, P-83; contract guarantee 6)."
 
   - id: "tech:operation/technology-transfer-experiments/decline-trial-result"
     purpose: "Decline a trial result as not a reliable account of the trial, so that nothing is recorded as judged."

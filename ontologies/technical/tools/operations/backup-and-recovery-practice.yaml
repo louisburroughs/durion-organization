@@ -50,8 +50,8 @@ operations:
       - fact: "Check definitions for the approved requirements"
         from: "tech:subdomain/technical-standards"
         personal_data: false
-        required: open
-        note: "Open: no context-map row from Technical standards to this subdomain (contract open questions 4 and 5)."
+        required: conditional
+        note: "When the practice is offered as meeting approved requirements. From tech:capability/standards-check-definition, on the Technical-internal row 'drafted backup and recovery requirements, for submission; the check definitions of the approved requirements back' (fourth open register, tech4-058, option B). Whether the tooling runs the checks stays open (contract open question 5)."
     outputs:
       - fact: "The drafted practice, awaiting acceptance"
         to: "tech:role/reliability-practice-engineer"
@@ -60,7 +60,6 @@ operations:
     guarantees: [2, 6, 7]
     errors:
       - "tech.undecided.backup-recovery-practice-before-approved-requirements"
-      - "tech.undecided.observability-tooling-split"
       - "tech.declined.backup-retention-is-set-in-records-management"
       - "pt.undecided.recovery-rehearsal-against-production"
     permission: "tech:permission/backup-and-recovery-practice/propose-backup-recovery-practice"
@@ -71,7 +70,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The route for the check definitions, a practice before any approval, and the split with Monitoring tooling provision are open (contract open questions 2, 4 and 5). The approved requirements come in on the drawn row from Standards (third open register, tech3-010)."
+    open_note: "A practice before any approval is open (contract open question 2), and whether the tooling runs the check definitions (contract open question 5). The approved requirements come in on the drawn row from Standards (third open register, tech3-010); the check definitions on the widened Technical-internal row (fourth open register, tech4-058); the split with Monitoring tooling provision is settled (tech4-061: backup and restore tooling stays here)."
 
   - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements"
     purpose: "Draft the backup and recovery requirements a product must meet, the only drafting of them, for Backup and recovery requirements proposal to submit to Standards after Business Support's review (open register tech-042; open register 2, tech2-030)."
@@ -301,6 +300,6 @@ operations:
 
 open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
-  - "No operation takes in the approved requirements by event: the row from Standards is drawn (tech3-010) but no cross-domain contract or event realizes it. No row carries the check definitions from Technical standards (contract open question 4)."
+  - "No operation takes in the approved requirements by event: the row from Standards is drawn (tech3-010) but no cross-domain contract or event realizes it. The check definitions come back from Technical standards on the Technical-internal row widened to both ways (fourth open register, tech4-058); inside the Technical Team no cross-domain contract is required, and none is written."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

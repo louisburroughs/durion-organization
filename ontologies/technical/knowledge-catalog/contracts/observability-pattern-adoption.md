@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-035, P-14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-061)
 ---
 
 # Observability pattern adoption: capability contract
@@ -45,9 +46,8 @@ Promises every Product Team's SRE that an observability practice offered by the 
 | The drafted practice, awaiting approval | The draft | Observability tooling engineer | no |
 | An offered observability practice | A practice Product Teams can use to observe their running products | SRE, Product Teams (context-map row "observability practices & tooling", out to the team); read in Reliability monitoring (`pt:catalog/contract/reliability-monitoring`, Inputs, "Observability practices and tooling") | no |
 | That a practice is offered to no team | That the draft was declined or is not approved | Whoever drafted or asked for it | no |
-| Tooling for an offered practice | Open: whether provided here or in Monitoring tooling provision (open question 2) | Open | no |
+| A pointer to the version in Monitoring tooling provision | Where an offered practice needs tooling, the released version of the monitoring tooling it uses (or, for agent trails, the offered tooling of Agent action observability); this capability supplies no tooling itself (fourth open register, tech4-061) | SRE, Product Teams, with the offered practice (context-map row "reliability and observability practices & tooling") | no |
 | The Observability tooling engineer's view on a pattern | The view given when consulted on an observability pattern before a reference architecture is published; the Reference architect role approves the pattern (decision, Architecture & Standards 11) | Reference architectures & patterns; Reference architect (`tech:role/reference-architect`). The existing row "observability patterns" between the two subdomains is made two-way (open register, tech-077, 9 December 2026): the return flow is "consultation on a pattern by the Observability tooling engineer role, before it is approved", added to the existing direction (observability patterns and notice of withdrawal); decided jointly with `tech-architecture-standards`. The cartographer redraws the row | no |
-| A security-relevant finding about tooling it recommends | That a fault in tooling this capability recommends has a security effect, what it is and which version it affects. While `tech.undecided.observability-tooling-split` is open this capability recommends no tooling, so nothing is sent; once the split is settled, it sends its findings (third open register, tech3-035) | Security operations & incident response (Business Support Team), once, for vulnerability tracking, on the finding row Reliability & observability practices to Security operations & incident response (open register 2, Q-085). Any finding takes the shape of tech3-039 (sent once, no personal data) under Business Support's test P-14 (bss3-061, draft) | no |
 
 ## Preconditions
 
@@ -62,8 +62,9 @@ Promises every Product Team's SRE that an observability practice offered by the 
 3. An approved practice is offered to every Product Team's SRE, as a service published once (first scenario; context-map row "observability practices & tooling"; domain coupling, open host service).
 4. Provided, not run: the Technical Team installs, operates and monitors nothing in a product, sets no product's reliability targets and handles no incident ("Observability practices are provided to Product Teams and run by them"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations").
 5. An offered practice binds no team: a team uses it by its own choice, and only a standard approved in Standards binds ("An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
+6. This capability turns patterns into practices only. Where a practice needs tooling, it points to a released version in Monitoring tooling provision (or to Agent action observability for agent trails) and supplies no tooling of its own; so it sends no security-relevant finding about tooling, which goes once from the capability that supplies the tooling (fourth open register, tech4-061; third open register, tech3-028 and tech3-035; scenario "A practice that needs tooling points to a released version and supplies none").
 
-It promises nothing about what was checked before approval, about tooling, about help to one product's set-up, or about what data a practice tells a team to capture (open questions 1 to 3 and 5).
+It promises nothing about what was checked before approval, about help to one product's set-up, or about what data a practice tells a team to capture (open questions 1, 3 and 5).
 
 ## Error behaviour
 
@@ -79,7 +80,6 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | The capability is asked to install, operate or monitor in a product, to set a product's reliability targets or to handle an incident | `tech.declined.observability-is-provided-not-run` | None of it is done here (guarantee 4) | The Product Team's SRE does it (Reliability monitoring; Incident response) |
 | The capability is asked to require a team to use a practice, or to treat one as binding | `tech.declined.observability-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
 | A practice is to be approved and it is needed what "faithful and practical" is checked against, or whether the Reliability practice engineer's view is needed first | `tech.undecided.observability-practice-checks-before-approval` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 3) |
-| It is needed whether tooling for a practice is provided here or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` | No tooling is offered from here on an assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what this capability does for one product's set-up beyond offering its practices | `tech.undecided.observability-help-to-one-product` | The offered practices stay available; nothing is done in the product (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | It is needed which personal data a practice may tell a team to capture, or which security and privacy policy applies | `tech.undecided.telemetry-personal-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 5) |
 
@@ -110,7 +110,7 @@ Not reported: `requires` on Observability pattern design (precondition 1), which
 ## Open questions
 
 1. What this capability does in one product's set-up (entry, open question 1; for the steward).
-2. Practices and tooling, or practices only; the line with Monitoring tooling provision (entry, open question 2; for the steward).
+2. *Closed* (fourth open register, tech4-061, 11 December 2026): practices only; Monitoring tooling provision supplies all observability and monitoring tooling, and a practice that needs tooling points to a released version there (guarantee 6). `tech.undecided.observability-tooling-split` is retired, with no replacement.
 3. What is checked before approval, and the Reliability practice engineer's part (entry, open question 3).
 4. A team's monitoring need where no pattern has been described (entry, open question 4).
 5. Personal data in telemetry and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law allow telemetry to capture has no source in the RAG.

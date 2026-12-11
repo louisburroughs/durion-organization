@@ -9,7 +9,8 @@
 #          interview, stage 1),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1;
-#          Team Management other 17)
+#          Team Management other 17),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-058; bss3-047)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
 # Not covered, because undecided: what is recorded of what a team used beyond its request, and
 # whether usage is recorded at the request or at delivery (settled for screening only: after delivery);
@@ -58,3 +59,10 @@ Feature: Service usage recording
     When the request is recorded as service usage
     Then the record counts the use for the team and the service only
     And it names no individual
+
+  Scenario: A team's deal requests are recorded as one count per period
+    Given a team's deal requests went straight to Contract support
+    And Contract support has reported the team's count of deal requests for the period
+    When service usage is recorded
+    Then the record of service usage shows one count of deal requests for the team and the period
+    And it holds no deal terms, customer names, values or the request's wording

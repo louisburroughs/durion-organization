@@ -183,17 +183,16 @@ operations:
         from: "pt:role/membership-coordinator"
         personal_data: true
         required: always
-        note: "Who is covered when membership changes within a period is Open (contract open question 6)."
+        note: "Current members and leavers are covered pro rata (P-58, K-15), counted in calendar days of employment and membership in the period (fourth open register, P-08; contract guarantee 13)."
     outputs:
       - fact: "The bonus allocations: the bonus each member is to be paid"
         to: "pt:subdomain/profit-participation-allocation"
         personal_data: true
     preconditions: [4]
-    guarantees: [6]
+    guarantees: [6, 13]
     errors:
       - "pt.not-ready.bonus-structure-not-agreed"
       - "pt.not-ready.bonus-portion-not-agreed"
-      - "pt.undecided.bonus-coverage-on-membership-change"
       - "pt.undecided.bonus-portion-remainder"
     permission: "pt:permission/bonus-structure-design/propose-bonus-allocations"
     callers:
@@ -202,7 +201,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 6: what happens to a held bonus portion, and who is covered on a membership change within a period. Settled (Finance 1 and 4): allocations follow by rule and are kept in Profit participation allocation's own record."
+    open_note: "Contract open question 4: what happens to a held bonus portion. Settled (fourth open register, P-08): a part period is counted in calendar days, and the unpaid rest stays in the team's share. Settled (Finance 1 and 4): allocations follow by rule and are kept in Profit participation allocation's own record."
 
   - id: "pt:operation/bonus-structure-design/hand-over-bonus-allocations"
     purpose: "Sends the bonus allocations, a correction or revision of them, or \"nothing allocated\", to Payroll & benefits to be paid."
@@ -243,7 +242,6 @@ operations:
       - "pt.not-ready.bonus-structure-not-agreed"
       - "pt.not-ready.bonus-portion-not-agreed"
       - "pt.not-ready.profit-share-split-not-agreed"
-      - "pt.undecided.bonus-coverage-on-membership-change"
     permission: "pt:permission/bonus-structure-design/hand-over-bonus-allocations"
     callers:
       roles:

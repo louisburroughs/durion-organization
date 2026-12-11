@@ -19,6 +19,9 @@
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126):
 #          Cross-team migration method drafts and supplies the method of a declared mandatory change
 #          (Experimentation & Innovation 8 for the trial before supply)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066):
+#          what a transfer must preserve; a loss is listed as a gap and the check blocks nothing
+#          (scenario added for the fourth open register, tech4-034)
 # Not covered, because undecided: how the portability need and the ontology checks reach this subdomain.
 # See Open questions in capabilities/migration-method-development.md.
 Feature: Migration method development
@@ -61,3 +64,11 @@ Feature: Migration method development
     When the method is to be recorded as preserving the ontology
     Then it is marked "ontology check missing"
     And it is not recorded as preserving the ontology
+
+  Scenario: A loss found against a product's catalog is listed as a gap and blocks nothing
+    Given the Portability method steward has decided a migration method
+    And a check against a product's catalog and graph finds something covered before that is uncovered after, a new inconsistency, or a scenario that passed before and now fails
+    When the result of the check is recorded with the method
+    Then each loss is listed as a gap with the method
+    And the method is not recorded as preserving the ontology
+    And the method stays recorded and nothing is blocked

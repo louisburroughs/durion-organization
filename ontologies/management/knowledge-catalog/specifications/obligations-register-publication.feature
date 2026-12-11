@@ -9,13 +9,22 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 3),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: what happens when outside counsel cannot say whether an obligation binds;
 # obligations of US states and Canadian provinces (the places are not listed); when a published version
 # takes effect. No scenario states a law.
 # See Open questions in capabilities/obligations-register-publication.md.
 Feature: Obligations register publication
+
+  # Fourth open register, bss4-049 (draft).
+  Scenario: A reserved matter a team refers is received in one place
+    Given Business Support's compliant-path design has told a team that a constraint is reserved to Compliance
+    When the team refers the matter to Compliance itself
+    Then the matter is received in Obligations register publication
+    And a sanctions or export-control matter is passed on inside Compliance to the trade-compliance programme
+    And nothing the team does is approved or stopped by the receipt
 
   Scenario: A binding obligation is published with its required controls
     Given outside counsel has identified an obligation that binds the corporation

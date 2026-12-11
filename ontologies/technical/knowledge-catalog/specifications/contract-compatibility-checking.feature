@@ -59,3 +59,12 @@ Feature: Contract compatibility checking
     And the team sets whether a failed check blocks its own pipeline
     And the finding is a non-conformance only where an approved standard requires the check
     And the Technical Team blocks nothing
+
+  # Added by the fourth open register, tech4-056 (R-45): contract guarantee 7.
+  Scenario: Adopters named in the register are warned of a faulty release of the check
+    Given a released version of the contract compatibility check is found to be faulty
+    And the one register of recommendations and adoptions names the teams that adopted it
+    When the API contract steward issues the fault warning
+    Then each adopting team's DevOps receives a warning saying what is affected and what the team can do
+    And the team's DevOps decides whether to roll back or keep the version
+    And the Technical Team repairs nothing in any team's pipeline and requires no team to move

@@ -59,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7); at a wind-down, 12 months, then returned to the payer if known, otherwise as unclaimed-property law requires (P-38, draft); no operation returns or escheats it yet. The code that says so is to be added (knock-on notes). Whether refunds, credits, chargebacks and sales tax are taken out before attribution is open (contract open question 2)."
+    open_note: "A receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7); at a wind-down, 12 months, then returned to the payer if known, otherwise as unclaimed-property law requires (P-38, draft); record-suspense-money-return does that (fourth open register, mgmt4-005). The code that says so is to be added (knock-on notes). Whether refunds, credits, chargebacks and sales tax are taken out before attribution is open (contract open question 2)."
 
   - id: "mgmt:operation/central-revenue-collection/hand-over-revenue-by-team"
     purpose: "Pass revenue by team on to Accounting & financial reporting, to be recorded in each team's books."
@@ -168,6 +168,50 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Whether a Product Team role may read the revenue collected for its own product has no context-map row behind it (contract open question 4); no Product Team role is a caller."
+
+  - id: "mgmt:operation/central-revenue-collection/record-suspense-money-return"
+    purpose: "After 12 months in the suspense account at a product's wind-down, return unmatched money to the payer if known, or hold it for handling as unclaimed-property law requires."
+    kind: command
+    when_to_use: >-
+      Use it when money received for a product that has been wound down has waited 12 months in
+      the suspense account without being attributed (P-38, draft).
+    when_not_to_use: >-
+      It never returns or releases money before the 12 months have passed, and never attributes
+      it to a team by assumption. Outside a wind-down no period is set, so it is not used. Where
+      the payer is not known and the state whose unclaimed-property law applies is not known, it
+      stops: it never reports or remits to a state by assumption.
+    inputs:
+      - fact: "The collected revenue of a product"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "The receipts held in the suspense account for the wound-down product, with the date each was received."
+      - fact: "The collected payment"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: conditional
+        note: "When the payer is known, to return the money by the provider to the original payment method."
+    outputs:
+      - fact: "Money returned to the payer"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "Money held for unclaimed-property handling"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.collected-revenue-not-found"
+      - "mgmt.undecided.unclaimed-property-state-not-known"
+    permission: "mgmt:permission/central-revenue-collection/record-suspense-money-return"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added in the fourth open register apply (W row mgmt4-005) for the accepted P-38 (third open register, draft, needs evidence). Which US state's unclaimed-property law applies depends on where the payer is and is not researched (mgmt4-076; E-02 parked, E-03 keeps the hosts listed); until then an unknown payer's money stops on the proposed code, not yet in errors.md. Canada's provincial rules are not checked either. Where unclaimed money is held in the books is not decided. Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
 
 open_questions:
   - "No event is defined: both hand-overs stay inside Finance & Investor Relations, and on the row that brings billing data in the Product Team is the emitting side."

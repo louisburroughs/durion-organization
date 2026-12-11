@@ -85,6 +85,45 @@ operations:
     open: true
     open_note: "Contract open question 2: no context-map row names a vendor contract request to the Business Support Team, so the destination is open."
 
+  - id: "pt:operation/outside-service-contracting/request-vendor-check"
+    purpose: "Ask Security policy & risk for a vendor security check, sending which vendor, for what purchase or renewal, and the vendor's evidence."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants the signed-off result of a vendor check
+      before it chooses a vendor, or before a renewal.
+    when_not_to_use: >-
+      Asking is the team's choice: no request, order or signature waits for
+      it, and the result never approves or refuses the purchase (bss3-024;
+      Data Management & Security 12). For a vendor that receives no personal
+      or restricted data, a self-declaration recorded with the purchase is
+      enough (P-13 of the third open register).
+    inputs:
+      - fact: "Which vendor, for what purchase or renewal"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The vendor's evidence about its security"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: "Sent with the request. Whether it can hold personal data is open (Business Support's vendor-check contract, open question 2); set false until Data Management & Security says otherwise."
+    outputs:
+      - fact: "The request for a vendor check, with the vendor's evidence"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: []
+    guarantees: [11]
+    errors: []
+    permission: "pt:permission/outside-service-contracting/request-vendor-check"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the fourth open register (W row bss4-029, 11 December 2026): names the inbound request event on bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check (its open question 1). Request and evidence travel as one event; draft names. Business Support (bss-data-management-security) adds the matching consumes entry in vendor-security-requirements.yaml. The permission is added when permissions are reassembled."
+
   - id: "pt:operation/outside-service-contracting/record-agreed-terms"
     purpose: "Record that terms are agreed with the outside service provider, and that nothing is signed."
     kind: command
@@ -149,7 +188,7 @@ operations:
       - fact: "Whether the contract is within or above the delegated signature limit"
         to: "pt:role/team-purchasing-coordinator"
         personal_data: false
-    preconditions: [2, 3]
+    preconditions: [2, 3, 5]
     guarantees: [3, 4, 8]
     errors:
       - "pt.not-ready.contract-terms-not-agreed"
@@ -162,7 +201,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own."
+    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own. A renegotiated contract or signed amendment that changes price, term, scope or terms is checked again, as a new contract, on its new total value and term (contract precondition 5; fourth open register, pt4-054)."
 
   - id: "pt:operation/outside-service-contracting/hand-over-contract-for-signature"
     purpose: "Pass the agreed contract on for signature: under the delegated authority within the limit, to the Management Team above it."
@@ -188,7 +227,7 @@ operations:
       - fact: "The contract passed on for signature, with whether it is within or above the limit"
         to: "open"
         personal_data: true
-    preconditions: [2, 3]
+    preconditions: [2, 3, 5]
     guarantees: [2, 3, 4, 6]
     errors:
       - "pt.not-ready.contract-terms-not-agreed"
@@ -237,6 +276,13 @@ operations:
     open_note: ""
 
 events:
+  - id: "pt:event/outside-service-contracting/vendor-check-requested"
+    direction: emits
+    fact: "The team's request for a vendor security check: which vendor, for what purchase or renewal, with the vendor's evidence"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "pt:operation/outside-service-contracting/request-vendor-check"
   - id: "bss:event/vendor-selection-guidance/vendor-selection-guidance"
     direction: consumes
     fact: "Guidance on the criteria and steps for the team's choice of vendor, as advice"
@@ -255,7 +301,7 @@ events:
 open_questions:
   - "Decided 9 December 2026 (conflict 10, OUTCOME.md): the capability requires bss:capability/signature-routing for the one limit check and keeps none; the within-limit signer is a Contract support role on Governance's list. The operations stay open for the other questions."
   - "Decided 9 December 2026 (open point 2, open-points/OUTCOME.md): a team's own vendor contract within its limits needs no supplier risk result from Procurement; check-signature-limit and hand-over-contract-for-signature test only the limit, and the signature routing check only that the results that apply to the route are on record, without judging them. No operation here produces or judges a supplier risk result."
-  - "No event is emitted: no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3). Consumed (Q-053, 10 December 2026): vendor selection guidance. Consumed (third open register, bss3-024): the signed-off vendor check result from Security policy & risk, as bss:event/vendor-security-requirements/vendor-assessment-result-approved, a conditional input of request-contract, never a precondition."
+  - "One event is emitted: the request for a vendor check (bss4-029). Otherwise no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3). Consumed (Q-053, 10 December 2026): vendor selection guidance. Consumed (third open register, bss3-024): the signed-off vendor check result from Security policy & risk, as bss:event/vendor-security-requirements/vendor-assessment-result-approved, a conditional input of request-contract, never a precondition."
   - "A builder cannot fix where a contract goes for signature until the routing subdomain and the holder of the delegated authority are decided (contract open question 1)."
   - "The personal-data flags are set true wherever a provider or signatory may be a person; Data Management & Security has not reviewed them."
   - "The signature result (signed, or returned with reasons) comes back to this capability (steward survey, Finance 12; contract guarantee 6), but no operation records it yet: a record-signature-result operation, with its permission, is to be added when permissions are reassembled and a context-map row carries the result back."

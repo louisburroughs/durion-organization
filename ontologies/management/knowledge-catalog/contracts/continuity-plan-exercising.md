@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Continuity plan exercising: capability contract
@@ -36,7 +37,7 @@ Promises Corporate continuity planning and the Enterprise risk officer that what
 | What the people who took part observed | What worked and what did not when the plan was rehearsed | The people who would act in the disruption; Workplace technology & support for emergency access and corporate systems (graph). Open: no context-map row from Workplace technology & support (entry, open question 4) | Open; treated as roles only (entry, open question 5) | for an exercise |
 | The record of a declared emergency and its binding decisions | What was declared and decided, and which teams it bound | Enterprise risk (`mgmt:capability/emergency-declaration-and-coordination`, guarantees 2 and 6; same subdomain) | Open, as that contract (its open question 7) | in `mgmt:journey/cross-team-emergency`, stage 7 |
 | A team's post-incident review findings | What a team's own review of the incident found, as the team gives it | Product Team SRE; Business Support Security operations & incident response (journey stage 7). Open: no context-map row (entry, open question 4) | Open | when the team shares them |
-| A Product Team's recovery results | Whether a product's recovery met the approved requirements | Product Teams (`pt:journey/backup-and-recovery-assurance`, stage 8). Open: no context-map row | no | when reported |
+| A Product Team's recovery results | Whether a product's recovery met the approved requirements | Product Teams, SRE (`pt:journey/backup-and-recovery-assurance`, stage 8), on the row SRE to Enterprise risk, a report and never a gate (fourth open register, mgmt4-056, row 3; to be drawn) | no | when reported |
 
 ## Outputs
 
@@ -78,7 +79,6 @@ All codes are *new*, proposed in this run's notes, except where marked existing.
 | A product's recovery is to be rehearsed in the corporate exercise | `mgmt.not-permitted.product-recovery-not-exercised-here` | Nothing is rehearsed for the product (guarantee 6) | Leaves it to the Product Team's recovery exercising |
 | It must be known whether the review of a declared emergency sits here | `mgmt.undecided.corporate-emergency-review-not-assigned` | What the emergency showed is kept as given; it is not treated as a reviewed finding | Stops and raises the open question (entry, open question 1) |
 | How often the plan is exercised, or on which scenarios, is needed | `mgmt.undecided.exercise-schedule-and-scope-not-defined` | Nothing is assumed (guarantee 7) | Stops and raises the open question (entry, open question 3) |
-| An input reaches Enterprise risk over a link no context map records (narrowed: Standards' backup and recovery requirements, Workplace technology & support's emergency access arrangements, a Product Team's recovery results; third open register, mgmt3-046, retires once those rows are drawn) | `mgmt.undecided.continuity-input-link-not-agreed` (existing) | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -112,6 +112,6 @@ Edges inside `mgmt:journey/cross-team-emergency`, only where the sources show th
 1. Whether the corporate review of a declared emergency sits here or needs its own capability (entry, open question 1).
 2. *Decided (steward survey Risk & Compliance 1):* the review follows closure (precondition 2, guarantee 9). The refusal of a review before closure has no error code yet (steward-survey knock-on notes).
 3. How often the plan is exercised and on which scenarios (entry, open question 3).
-4. The teams' post-incident findings, a Product Team's recovery results and Workplace technology & support's part in an exercise cross no context-map row (entry, open question 4). Until they do, the post-incident review edges stay `parallel_with`.
+4. The teams' post-incident findings and Workplace technology & support's part in an exercise cross no context-map row (entry, open question 4). *Decided 11 December 2026 (fourth open register, mgmt4-056):* a Product Team's recovery results come on the row SRE to Enterprise risk, and `mgmt.undecided.continuity-input-link-not-agreed` is no longer raised here. Until they do, the post-incident review edges stay `parallel_with`.
 5. *Decided (steward survey Risk & Compliance 7):* findings name responsibilities only (guarantee 8). The refusal of a finding that names a person has no error code yet (steward-survey knock-on notes).
 6. Whether a law, insurer or customer contract requires exercising (entry, open question 6).

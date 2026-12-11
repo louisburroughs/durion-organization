@@ -6,9 +6,10 @@
 #          ontologies/management/domain-models/context-map.md (section 2: the investment case is the one message to Capital planning);
 #          ontologies/product-team/domain-models/journey-map.md ("Proposing a new product or ontology", stage 4);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode reason and its edges)
-# Not specified because undecided: what an outline must contain; how a product that is not yet profitable is
-#          funded; what happens when the product would not pay for itself; how the outline relates to the
-#          investment case. See Open questions in capabilities/product-business-model-outline.md.
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-051; P-36; C-08)
+# Not specified because undecided: what an outline must contain beyond the form P-56 and P-36 give; what happens when
+#          the product would not pay for itself; how the outline relates to the investment case. See Open questions in
+#          capabilities/product-business-model-outline.md.
 Feature: Product business model outline
   Setting out, as part of a new product proposal, how the proposed product would earn and
   what it would need before it pays for itself.
@@ -37,3 +38,18 @@ Feature: Product business model outline
     When the venture proposal is submitted to Product portfolio management
     Then the outline is weighed in the venture decision
     And no funding is requested from Capital planning by the outline
+
+  # Third open register P-01; fourth open register P-36 and C-08 (The Board, 11 December 2026). pt4-032.
+  Scenario: The outline gives the costed model and sets no envelope
+    Given the Venture proposer has approved a business model outline
+    When the Management Team takes the investment decision on the venture
+    Then the outline's statement of what the product needs before it pays for itself is the costed model the decision reads
+    And Product portfolio management sets the venture's envelope, time box and milestones within the portfolio envelope
+    And the outline sets no envelope, time box, milestone or review trigger
+
+  # Third open register bss3-032; fourth open register pt4-051.
+  Scenario: Pricing advice for the proposed product is asked for and never waited on
+    Given a business model outline is being prepared
+    When the team asks Business Support for pricing advice on the proposed product
+    Then the request goes as proposed-product-pricing-advice-requested
+    And the outline can be approved without the advice

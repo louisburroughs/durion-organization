@@ -74,9 +74,9 @@ Feature: Member selection
   Scenario: The outcome of an escalation is not the team's selection
     Given the team has not reached consensus on any candidate
     And the matter has gone through consensus facilitation and escalation
-    When the escalation gives its direction
+    When the escalation gives its outcome, which on a hiring decision is input (K-03)
     Then the matter returns to the team
-    And the direction is not the team's selection
+    And the input is not the team's selection
     And no selection passes to Hiring under corporate procedures until the team itself reaches consensus on a candidate
 
   Scenario: Selection by the team does not offer or employ

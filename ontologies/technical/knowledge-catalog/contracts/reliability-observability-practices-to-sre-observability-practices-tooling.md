@@ -11,12 +11,12 @@ context_map_link:
   carries: "reliability and observability practices & tooling"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/reliability-observability-practices, pt:subdomain/sre]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring, tech:catalog/contract/reliability-practice-guidance, tech:catalog/contract/incident-practice-guidance, tech:catalog/contract/backup-and-recovery-practice, tech:catalog/contract/capacity-planning-practice, "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring, tech:catalog/contract/reliability-practice-guidance, tech:catalog/contract/incident-practice-guidance, tech:catalog/contract/backup-and-recovery-practice, tech:catalog/contract/capacity-planning-practice, "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)", tech:catalog/contract/monitoring-tooling-provision, "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-061)"]
 ---
 
 # Reliability & observability practices to SRE, reliability and observability practices and tooling: cross-domain contract
 
-Promises every Product Team's SRE and DevOps that a reliability or observability practice it takes from the Technical Team was accepted before it was offered, binds the team to nothing, and leaves setting up and running monitoring, recovery, incident handling and capacity in the product to the team. The row was renamed from "observability practices & tooling" and now carries recovery, incident and capacity-planning practice from Reliability & observability practices, besides observability practice; backup and recovery *requirements* still travel the standards path (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). The row also carries tooling: that half is named here and left open, because the line between Monitoring tooling provision and the practice capabilities is not recorded.
+Promises every Product Team's SRE and DevOps that a reliability or observability practice it takes from the Technical Team was accepted before it was offered, binds the team to nothing, and leaves setting up and running monitoring, recovery, incident handling and capacity in the product to the team. The row was renamed from "observability practices & tooling" and now carries recovery, incident and capacity-planning practice from Reliability & observability practices, besides observability practice; backup and recovery *requirements* still travel the standards path (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). The row also carries tooling: all observability and monitoring tooling is supplied by Monitoring tooling provision, and Observability pattern adoption offers practices only, pointing to a released version where a practice needs tooling (fourth open register, tech4-061).
 
 ## Context-map link realized
 
@@ -29,7 +29,7 @@ Both rows are to be renamed "reliability and observability practices & tooling" 
 
 Reliability & observability practices (Technical Team, Delivery Practices & Tooling) owns the meaning of the observability practices and tooling it offers. SRE (Product Team, Product Development) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capabilities: `tech:capability/observability-pattern-adoption` (observability practices); `tech:capability/reliability-practice-guidance` (reliability practice, including runbooks); `tech:capability/incident-practice-guidance` (incident practice); `tech:capability/backup-and-recovery-practice` (recovery practice); `tech:capability/capacity-planning-practice` (capacity-planning practice) (decision, Delivery Practices & Tooling 1). The tooling half sits with `tech:capability/monitoring-tooling-provision` (no entry). On the Product Team side the capability that uses what is offered is `pt:capability/reliability-monitoring` (SRE), whose contract lists "Observability practices and tooling" among its inputs.
+Source capabilities: `tech:capability/observability-pattern-adoption` (observability practices); `tech:capability/reliability-practice-guidance` (reliability practice, including runbooks); `tech:capability/incident-practice-guidance` (incident practice); `tech:capability/backup-and-recovery-practice` (recovery practice); `tech:capability/capacity-planning-practice` (capacity-planning practice) (decision, Delivery Practices & Tooling 1). The tooling half sits with `tech:capability/monitoring-tooling-provision`, which supplies all observability and monitoring tooling (fourth open register, tech4-061); agent-trail tooling sits with `tech:capability/agent-action-observability`. On the Product Team side the capability that uses what is offered is `pt:capability/reliability-monitoring` (SRE), whose contract lists "Observability practices and tooling" among its inputs.
 
 ## Exposed
 
@@ -38,7 +38,7 @@ Source capabilities: `tech:capability/observability-pattern-adoption` (observabi
 | An offered observability practice | A practice Product Teams can use to observe their running products, drafted from a reference architecture's observability pattern | no | Once the Observability tooling engineer has approved it (capability contract, guarantees 1 and 3) |
 | An offered reliability, incident, recovery or capacity-planning practice | A practice from Reliability practice guidance, Incident practice guidance, Backup and recovery practice or Capacity planning practice, which a team may use for the product it operates | no | Once accepted, as each capability contract states |
 | That no practice is offered yet | That nothing has been offered | no | On asking |
-| Monitoring and observability tooling | Open: tooling teams install and operate themselves; no capability contract states it yet (open question 1) | no | Open |
+| An offered version of the monitoring tooling | Monitoring and observability tooling teams install and operate themselves, from Monitoring tooling provision; an observability practice that needs tooling points to such a version (fourth open register, tech4-061) | no | Once the Observability tooling engineer has approved the version (`tech:catalog/contract/monitoring-tooling-provision`, guarantees 1, 3 and 11) |
 
 ## Required
 
@@ -71,7 +71,6 @@ Kind of interface: a **service** the Technical Team publishes once for every Pro
 | Offered practices are asked for and none has been offered | `tech.not-found.no-observability-practice-offered` | Waits for, or asks for, a practice; its own monitoring is unaffected |
 | The Technical Team is asked through this link to install, operate or monitor in a product, set targets or handle an incident | `tech.declined.observability-is-provided-not-run` | The Product Team's SRE does it |
 | The Technical Team is asked to require a team to use a practice | `tech.declined.observability-practice-is-not-a-requirement` | A requirement comes only from a standard approved in Standards |
-| It is needed whether tooling is provided with a practice, or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` | Either side stops and raises the open question |
 | It is needed which personal data a practice may tell a team to capture | `tech.undecided.telemetry-personal-data-handling` | Either side stops and raises the open question |
 
 ## Links
@@ -83,7 +82,7 @@ Kind of interface: a **service** the Technical Team publishes once for every Pro
 
 ## Open questions
 
-1. The tooling half of the row: nothing is promised for it here until the line between Monitoring tooling provision and Observability pattern adoption is drawn.
+1. *Closed* (fourth open register, tech4-061, 11 December 2026): the tooling half of the row is Monitoring tooling provision's (Exposed table); `tech.undecided.observability-tooling-split` is retired, with no replacement.
 5. *Closed* (open register, tech-074, Option B): the decision named "SRE and DevOps"; the row has one Product Team end, SRE, and is two-way; DevOps has no end of it and reads it through SRE, and uses the "pipeline tooling, CI checks" row. Context-map rename and two-way marking are the cartographer's.
 2. The row ends in SRE; the Product Team's contract of Reliability monitoring names the Product engineer as contributing "instrumentation of the product code" in Product engineering, where no row brings observability practices.
 3. Whether anything comes back: a team's monitoring need (which triggers `tech:journey/monitoring-tooling-lifecycle`), which practices a team has taken up, or a fault it has found.

@@ -19,9 +19,10 @@
 # The step "an accountable person gives the notice" rests on the graph's candidate mode and its reason.
 # Settled without a new scenario: the steps are planned and recorded here and carried out in Customer success &
 #          accounts, DevOps and Pricing & subscriptions (Business Support Legal 12; open register 2, confirmation 16).
-# Not specified because undecided: what a customer notice holds and when it is given; what shows
-#          that the retirement is complete and who confirms it; a customer who disputes the ending; what happens to the
-#          team afterwards; a retirement decision changed after execution has begun.
+# Added in the fourth open register (pt4-032, pt4-059): completion confirmed by Product portfolio management
+#          (pt3-038 B, R-43); a deletion recorded on the closure's disposal confirmation; guarantee 6.
+# Not specified because undecided: what a customer notice holds and how it is given; a customer who disputes the
+#          ending; what happens to the team afterwards; a retirement decision changed after execution has begun.
 Feature: Product retirement execution
   Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their
   data, ending contracts and switching the product off.
@@ -89,6 +90,27 @@ Feature: Product retirement execution
     When the customer's data is to be deleted
     Then the data the legal hold covers is kept
     And the retirement is not recorded as complete on the ground that the data was deleted
+
+  Scenario: Completion is recorded only after Product portfolio management confirms it
+    Given the Management Team has decided to retire the product
+    And the last step of the retirement plan has been recorded
+    When the Retirement coordinator reports that the team's steps are done
+    Then the report is sent to Product portfolio management as retirement-steps-done
+    And the team does not also agree completion by consensus
+    And the retirement is recorded as complete only after the Portfolio steward has confirmed it
+
+  Scenario: A deletion is recorded on the closure's disposal confirmation
+    Given the Management Team has decided to retire the product
+    And a customer's data is to be deleted under the approved data rules
+    When the deletion is to be recorded as a retirement step
+    Then it is recorded only on Customer environment closure's confirmation that deletion from production is done, with the backup expiry date
+    And Product retirement execution states no disposal method of its own
+
+  Scenario: The retirement decides no sale, spin-off or transfer
+    Given the Management Team has decided to retire the product
+    When Product retirement execution is asked to decide a sale, a spin-off or a transfer of the product
+    Then nothing is decided and the product is handed to nobody
+    And the matter is taken to Product portfolio management
 
   Scenario: The retirement signs nothing above the delegated limit and ends nobody's employment
     Given the Management Team has decided to retire the product

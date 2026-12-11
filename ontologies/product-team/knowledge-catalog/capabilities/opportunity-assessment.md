@@ -62,7 +62,7 @@ Not settled; each is an open question:
 
 - No catalog policy or invariant governs this capability yet.
 - Product Team domain map, Product Evolution: "Proposing a new ontology or application. The Management Team decides whether to authorize a new venture." The assessment is part of proposing; it never authorizes.
-- Product Team domain map, open question 5: the incubation criteria for new products are not defined, so the assessment cannot be checked against them.
+- Incubation criteria are set per venture by Product portfolio management when it authorizes the venture, with no company-wide figures (fourth open register P-36 and C-08, The Board, 11 December 2026; draft); the assessment is not checked against them.
 
 ## Used by
 
@@ -80,7 +80,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review comes straight to New product & ontology proposals. Only the row from Local innovation exists in the context map.
-2. What an assessment must contain beyond who the product serves, why it falls outside the existing scope and evidence of customer needs with its basis (Product Evolution 8). The incubation criteria are open (domain map, open question 5).
+2. What an assessment must contain beyond who the product serves, why it falls outside the existing scope and evidence of customer needs with its basis (Product Evolution 8). Incubation criteria are settled as set per venture at authorization (fourth open register P-36, C-08).
 3. No context-map row carries customer needs from Customer feedback & discovery, the market study from Marketing, or usage analysis from Business analytics, into New product & ontology proposals; the graph's contributing roles and Product Evolution 8 and 9 imply them.
 4. Whether evidence of customer needs may identify a customer or a person. *Proposed:* the assessment states needs by kind and names no person; the evidence stays where it is held, under the Research privacy safeguards widened by Product Evolution 9.
 5. Whether the Product marketer contributes (named in the journey stage, not in the graph's edges to this capability).

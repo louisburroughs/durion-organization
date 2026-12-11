@@ -25,7 +25,7 @@ Three things follow from the recorded sources:
 
 - Domain map, People Enablement: "People decisions stay with the Product Teams and the Management Team. Business Support equips them." (`ontologies/business-support/domain-models/domain-map.md`, "People Enablement")
 - Domain map, Candidate screening support: "Preliminary filtering of candidates at a team's request; the team makes the hiring decision." (same file, subdomain table)
-- Domain map, Scope decisions, "People enablement": "In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with Product Teams."
+- Domain map, Scope decisions, "People enablement": "In scope, limited to training, materials, preliminary screening and finding recruiting partners. Hiring stays with the team that hires: a Product Team, or the Business Support, Technical or Management Team for its own members." (reworded 11 December 2026, bss4-037)
 - Context map, Product Teams: "Every interface is a service they request or a published constraint with help to meet it. Hiring decisions, pricing within limits, customer relationships, marketing and analysis stay with the team." (`ontologies/business-support/domain-models/context-map.md`, section 4)
 - Operating model (evidence, a working draft): Business Support "advises and the Product Team decides ... hiring decisions stay with the Product Teams and the Management Team", and enablers "do not acquire routine veto authority by providing expertise" (`mgmt:rag/organizational-operating-model`, "Business Support Team" and "Technical Team").
 
@@ -35,7 +35,7 @@ It is a choice about how Durion divides people work between teams, recorded in a
 
 ## Scope
 
-The sources name Product Teams ("Hiring stays with Product Teams") and, in the People Enablement text, "the Product Teams and the Management Team". The graph has the Management, Business Support and Technical Teams' own hiring journeys using the same screening capability. Whether this policy is worded for every requesting team is an open question (below); the text above says "the team that asked" and does not decide it.
+Every team that asks: a Product Team, or the Business Support, Technical or Management Team for its own members. The domain map's scope decision says "Hiring stays with the team that hires" and that every team asks for screening and training the same way (third open register, bss3-028; reworded in the fourth, bss4-037). The graph has the Management, Business Support and Technical Teams' own hiring journeys using the same screening capability.
 
 ## Related rules
 
@@ -45,6 +45,6 @@ The sources name Product Teams ("Hiring stays with Product Teams") and, in the P
 
 ## Open questions
 
-1. Does the policy read "the requesting team" for every team (Management, Business Support and Technical Teams' own hiring too), or only Product Teams? The domain map's scope decision names Product Teams only. *Settled in part 10 December 2026 (third open register, bss3-028):* those three teams ask for screening the same way as a Product Team, from their own selection capability, and Business Support approves nothing about the request. That supports reading "the requesting team" for every team, but the domain map's scope decision is not reworded; rewording it is for the Business Support steward.
+1. Does the policy read "the requesting team" for every team (Management, Business Support and Technical Teams' own hiring too), or only Product Teams? The domain map's scope decision names Product Teams only. *Settled in part 10 December 2026 (third open register, bss3-028):* those three teams ask for screening the same way as a Product Team, from their own selection capability, and Business Support approves nothing about the request. *Settled 11 December 2026 (fourth open register, bss4-037):* the domain map's scope decision "People enablement" is reworded to name every team that hires, so the policy reads "the requesting team" for every team.
 2. The graph's reason for the screening capability's mode says human review of a screening result "may be required by law (jurisdiction to check)". No recorded source states such a rule. If one applies, it is an external constraint with its own entry and its own evidence, not part of this policy.
 3. May a team look at candidates the filter did not pass? "Preliminary" and "the team makes the hiring decision" suggest yes, but no source says so in terms.

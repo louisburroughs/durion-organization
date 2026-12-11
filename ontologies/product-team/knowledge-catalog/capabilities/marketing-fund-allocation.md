@@ -109,5 +109,5 @@ Product Team journeys (from the graph):
 6. **Whether marketing goals must be agreed before the fund is committed**, and whether goals must fit what the fund pays for (Marketing goal setting, open question 5).
 7. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus.
 8. **No Finance → Go-to-Market funding row at domain level**: the only domain-level funding row is "Finance → Product Evolution … (and marketing)". Parked for the Product Team context map.
-9. **A nil share or a loss** leaves no marketing portion; distributable profit, losses and reserves are open (Product Team domain map, open question 4).
+9. **A nil share or a loss** leaves no marketing portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. What happens to a held share is still open.
 10. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

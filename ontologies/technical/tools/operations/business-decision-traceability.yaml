@@ -4,9 +4,12 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: tech:journey/architecture-decision-recording, stage 3, and the capability contract only.
-# Kept visible: the mode is ai-autonomous (secondary: deterministic), so links are made unattended,
+# Kept visible: the mode is ai-autonomous (secondary: deterministic and human-only), so links are made unattended,
 # checked in code, and a sample is reviewed by the Reference architect AFTER the effect; the review
 # must not be built as a step a link waits on. No operation changes, approves or rejects a decision.
+# Secondary modes agreed in the fourth open register (tech4-050 (b)): deterministic and human-only,
+# because the "no business decision" reason is always written by the Reference architect (R-49).
+# The operations are unchanged.
 
 id: "tech:tools/operations/business-decision-traceability"
 status: draft

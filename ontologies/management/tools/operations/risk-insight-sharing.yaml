@@ -43,6 +43,7 @@ operations:
       - fact: "Risk insight"
         to: "open"
         personal_data: false
+        note: "To the reporting team's Project management on its two-way team-report row (mgmt3-051), as the event mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041). Only the Business Support row has a cross-domain contract so far; the other rows get the event when their contracts are written."
       - fact: "Insight awaiting review"
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
@@ -66,7 +67,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was the insight that concerns the recipient and stayed within the limits."
     open: true
-    open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
+    open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. The insight goes as the event risk-insight-issued (fourth open register, mgmt4-041). No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
 
   - id: "mgmt:operation/risk-insight-sharing/read-risk-insight"
     purpose: "Read the risk insight that was shared with a domain or team."
@@ -120,7 +121,16 @@ operations:
     open: true
     open_note: "What the review tests, and what happens to shared insight found wrong, are open (contract open question 6)."
 
+events:
+  - id: "mgmt:event/risk-insight-sharing/risk-insight-issued"
+    direction: emits
+    fact: "The risk insight that concerns the receiving team, for the quarter or the follow-up; no personal data"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"
+    counterpart: "bss:subdomain/project-management"
+    operation: "mgmt:operation/risk-insight-sharing/issue-risk-insight"
+
 open_questions:
-  - "No event is defined: an event needs a cross-domain contract, and none of the rows that carry 'risk insight back' has one (contract open question 1)."
+  - "One event, risk-insight-issued, for every team (fourth open register, mgmt4-041). It is listed once per cross-domain contract; only the Business Support team-report row has one (enterprise-risk-to-bss-project-management-team-risk-report). The Product Team, Technical Team and Management Team rows get an events entry with the same id when their team-report contracts are written. Each team's team-risk-reporting tool design names its own consuming operation."
   - "No operation withdraws or corrects shared insight: what follows a review that finds it wrong is not decided (contract open question 6)."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of issue-risk-insight, as in the enterprise risk register's design."

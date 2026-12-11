@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30, mgmt3-014)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, mgmt4-042, P-22)
 ---
 
 # Team risk reporting: capability contract
@@ -34,8 +35,11 @@ Promises Enterprise risk that what reaches it as the Management Team's own risk 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The residual key-person dependency and continuity input | Which of the team's responsibilities still rest on a single member after cover has been planned, by responsibility and as aggregates (Risk & Compliance 5 and 7) | Responsibilities & TMLUs ([Key-person dependency management](key-person-dependency-management.md)), same domain; Management Team responsibilities steward | Open: may point to one member in a small team; never reported as a named member | when there is one |
-| Risks to the team's own work | What the team's plan and progress show as a risk to its work. *Proposed*, mirroring the other teams; what the report holds is Enterprise risk's policy content | Project management (same subdomain); Management Team work coordinator | no | Open |
-| Risks to the team's own operating budget | What the team's budget against spend shows as a risk. *Proposed*, mirroring the other teams; no decision names it | Team budget & profit-share allocation, same domain; Management Team budget steward | no | Open |
+| Top risks | The team's top risks for the quarter (P-32 item 1). A risk to the team's own operating budget is reported here, when there is one; it is not a separate input (fourth open register, mgmt4-042) | Project management (same subdomain), gathered by the Management Team work coordinator from the team's members; a budget risk from Team budget & profit-share allocation, same domain (Management Team budget steward) | no | when there is one |
+| Delivery risk | What the team's plan and progress show as a risk to its work (P-32 item 3; formerly "Risks to the team's own work", mgmt4-042) | Project management (same subdomain); Management Team work coordinator | no | when there is one |
+| AI agent risk | Risk from the AI agents the team's own work uses (P-32 item 2) | Project management (same subdomain); Management Team work coordinator | no | when there is one |
+| Security and vendor dependencies | The security and vendor dependencies of the team's own work (P-32 item 4). A security risk itself goes through Security policy & risk, not this report (P-22) | Project management (same subdomain); Management Team work coordinator | no | when there is one |
+| Changes since the last report, and treatments | What has changed since the team's previous report, and the treatments the team has agreed (P-32 items 6 and 7) | Project management (same subdomain), from the team's previous report | no | when there is one |
 | A reporting cycle | That a reporting cycle for enterprise risk has opened. An input fact, not a request to approve | Enterprise risk (Risk & Compliance); the row "Project management to Enterprise risk" is two-way only for risk insight | no | always |
 | The team's agreement | That the Management Team has agreed the report by consensus (`mgmt:capability/consensus-decision-making`) | Consensus decisions & escalation, same domain | no | always |
 
@@ -64,7 +68,9 @@ Promises Enterprise risk that what reaches it as the Management Team's own risk 
 7. Reporting decides nothing about a risk and changes no budget, plan or TMLU ("Reporting decides nothing and changes no budget, plan or TMLU"; register contract, guarantee 7).
 8. An event-driven report keeps its own route and is not carried as the periodic report (mirrors the other teams; L3 for the Product Team). No scenario.
 9. The report is sent each quarter, within 15 working days of the quarter's end, and holds: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes since the last report, and treatments. On the due date the team is reminded; if no report has come 10 working days later, the register marks the team "not reported". The cycle is never a gate on the team's work ("The report is sent each quarter"; third open register P-32, mgmt3-076, The Board, 10 December 2026; Enterprise risk's policy content, draft).
-10. No group under 5 is reported; a smaller group is merged or withheld, with the reason sent to Enterprise risk (third open register P-15, bss3-062 and mgmt3-084, The Board, 10 December 2026; the figure guarantee 5 applies).
+10. No group under 5 is reported; a smaller group is merged or withheld, with the reason sent to Enterprise risk (third open register P-15, bss3-062 and mgmt3-084, The Board, 10 December 2026; the figure guarantee 5 applies). There is no exception for a Management Team of fewer than 5: its people-risk figures are merged into a larger group and withheld if still under 5; role facts and key-person dependency on the CEO and the CTO may still be reported at role level, never saying why a holder is absent or may leave (fourth open register mgmt4-048).
+11. A team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams. The team states it in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm. It never names or describes one person; key-person risk is reported in aggregate only. A security risk goes through Security policy & risk, not here (fourth open register P-22, bss4-076, The Board, 11 December 2026; one definition shared by every team; draft, not yet in a catalog policy). No scenario.
+12. The first report of a quarter stands. A correction goes to Enterprise risk as a note on that report, never as a second report; a new risk goes in the next quarterly report under "changes since the last report", or, if it cannot wait, as a referral of a possible emergency (fourth open register mgmt4-040 option B, with bss4-060). No scenario.
 
 ## Error behaviour
 
@@ -78,11 +84,10 @@ Codes marked (exists) are in the Management Team's [`errors.md`](errors.md); the
 | A draft or report names a member or holds a fact about one person, or a group is too small to hide one | `mgmt.not-permitted.fact-identifies-a-person` (exists; "Raised by" to be widened) | Nothing identifying a person is sent (guarantee 5) | Puts the risk as a responsibility without cover; merges or withholds the group, giving the reason |
 | The capability is asked to assess, rank, treat or accept a risk, or to change a budget, plan or TMLU | `mgmt.declined.outside-team-risk-reporting` | Nothing changes (guarantee 7) | Enterprise risk for assessment and treatment; the team's consensus for its own decision; the owning capability for a change |
 | An event-driven report is put forward to be carried as the periodic report | `mgmt.declined.event-risk-not-carried-in-team-risk-report` | It keeps its own route (guarantee 8) | Sends it by its own route |
-| A second report for a cycle already reported is to be sent | `mgmt.declined.team-risk-report-already-received` (exists; raised on the receiving side) | The first report stands | Nothing; corrections are a matter for Enterprise risk's policy content |
-| It is needed what makes something a team risk, and nothing is defined (what the report holds is set, guarantee 9) | `mgmt.undecided.team-risk-not-defined` (to be narrowed) | Open | Stops and raises the open question (entry, open question 2) |
-
-The row for `mgmt.undecided.team-risk-reporting-cycle-not-defined` was removed: The Board set the cycle (quarterly, within 15 working days of the quarter's end; third open register P-32, mgmt3-076, 10 December 2026; guarantee 9).
+| A second report for a cycle already reported is to be sent | `mgmt.declined.team-risk-report-already-received` (exists; raised by the register's `record-risk-report`; "Raised by" widened to this contract, mgmt4-040) | The first report stands (guarantee 12) | Sends a correction as a note on the first report; puts a new risk in the next quarterly report under "changes since the last report", or, if it cannot wait, refers it as a possible emergency |
 | The register cannot take the report because the taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
+
+The row for `mgmt.undecided.team-risk-reporting-cycle-not-defined` was removed: The Board set the cycle (quarterly, within 15 working days of the quarter's end; third open register P-32, mgmt3-076, 10 December 2026; guarantee 9). The row for `mgmt.undecided.team-risk-not-defined` was removed: The Board defined a team risk (fourth open register P-22, 11 December 2026; guarantee 11).
 
 ## Rules enforced
 
@@ -113,8 +118,8 @@ Edges proposed in the apply notes for the knowledge steward (`apply-2/mgmt-team-
 ## Open questions
 
 1. *Settled (third open register P-32, mgmt3-076, The Board, 10 December 2026):* the cycle and the report's content (guarantee 9). They are Enterprise risk's policy content (Risk & Compliance 5) and are not yet in a catalog policy.
-2. What a team risk is; the enterprise risk taxonomy is not defined.
+2. *Settled (fourth open register P-22, The Board, 11 December 2026):* what a team risk is (guarantee 11). Still open: the enterprise risk taxonomy is not defined (the register's code).
 3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* the Management Team work coordinator owns team risk reporting; the responsibilities steward and the consensus facilitator contribute. The graph does not yet carry it (no `owned_by` edge).
-4. Whether the two *Proposed* inputs (risks to the team's own work and budget) belong in the report. Guarantee 9 lists delivery risk and changes and treatments; whether "risks to the team's own work" is its delivery risk, and whether budget risk belongs at all, is not said.
-5. What comes back from Enterprise risk (risk insight, the two-way half of the row) and which operation receives it.
-6. Guarantees 6 and 8 have no scenario.
+4. *Settled (fourth open register mgmt4-042 (a)):* the inputs follow P-32's list. "Risks to the team's own work" is the delivery risk; a budget risk is reported under top risks, when there is one; the items the inputs lacked are added, each "when there is one".
+5. What comes back from Enterprise risk is the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `issue-risk-insight`, with no personal data, on the existing two-way row (fourth open register mgmt4-041). No cross-domain contract carries the Management row, so no `consumes` entry and no consuming operation are written yet; the consuming operation is named when that contract is written.
+6. Guarantees 6, 8, 11 and 12 have no scenario.

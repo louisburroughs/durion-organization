@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4; Team Management 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; W row mgmt4-018)
+  - mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
 ---
 
 # Responsibility allocation
@@ -28,7 +31,7 @@ Deciding which member carries which of the Business Support Team's responsibilit
 
 Subdomain **Responsibilities & TMLUs**, in the Business Support Team's **Team Management** domain ("Allocating responsibilities and negotiating, recording and reviewing each member's TMLU", domain map). A subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to no other subdomain. The context map says four of the five Team Management subdomains, this one among them, have no recorded links yet.
+The graph relates the capability to no other subdomain. The Business Support context map (Management Team table) has a two-way row from Responsibilities & TMLUs to Workplace technology & support for a break-glass request and the record of its use (mgmt3-041), realized by the Management contract [`workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`](../../../management/knowledge-catalog/contracts/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access.md) (mgmt4-018); the request is made from this capability (pt4-039 mirror).
 
 ## Roles
 
@@ -73,6 +76,7 @@ Settled by a source:
 
 - **Every allocation is the team's consensus.** Whatever binds the team is agreed by the team's consensus (steward survey, Team Management 4); an allocation binds it, so allocations outside onboarding need the team's consensus too (confirmed for `bss.undecided.own-allocation-consensus` by open register 2, confirmation point 16).
 - **A responsibility nobody takes leads to the team's choice.** When no present member can cover a responsibility, the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (steward survey, Team Management 9).
+- **Break-glass access is asked for by the record keeper and authorised by the team.** When a member who holds a critical account registered for emergency access is absent or has left and the cover plan needs it, the holder of the Business Support TMLU record keeper's role asks Workplace technology & support to use emergency access; the record keeper never authorises their own request. The team's consensus, recorded by the consensus steward, authorises the use, and a Workplace technology & support role carries it out and records it (The Board, R-06, option A, fourth open register; R-32; C-17).
 
 Not settled; each is an open question:
 

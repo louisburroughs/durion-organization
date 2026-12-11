@@ -29,7 +29,7 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain, which shares a model): source of the backups and the restore procedure ([Backup and restore operation](backup-and-restore-operation.md)).
-- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan. No context-map row carries them (open question 2).
+- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan, as a report and never a gate (fourth open register, mgmt4-056 row 3: SRE to Enterprise risk, `mgmt:capability/corporate-continuity-planning`; the row is for the cartographer to draw).
 - **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The context-map row "SRE | observability practices & tooling | Into the Product Team" is to become "reliability and observability practices & tooling" and carries recovery practice (Delivery Practices & Tooling 1).
 
 The Management graph also relates `mgmt:capability/backup-and-recovery-requirements-approval` to SRE: "fulfilment of the approved requirements for its product".
@@ -64,7 +64,7 @@ How often recovery is rehearsed otherwise is not recorded.
 - The result of a rehearsal, whether recovery met the approved requirements, has been recorded and confirmed by the Site reliability engineer (graph mode reason; stage 7 of `pt:journey/backup-and-recovery-assurance`, "Recording of whether recovery met the requirements").
 - A result that did not meet the requirements stands as a shortfall; correcting it is stage 9 of the assurance journey (Backup and restore operation), not this capability.
 
-The assurance journey's outcome says recovery results are "passed to Enterprise risk"; how is not recorded (open question 2).
+The assurance journey's outcome says recovery results are "passed to Enterprise risk"; they go there from SRE as a report, never a gate (fourth open register, mgmt4-056 row 3; open question 2).
 
 ## Exceptions
 
@@ -79,7 +79,6 @@ Not settled; each is an open question:
 
 - The approved requirements are not written; until they are, results are confirmed against the team's own recorded targets.
 - Whether a rehearsal may touch production, or runs only in a non-production environment.
-- How the results reach Enterprise risk.
 
 ## Rules it depends on
 
@@ -105,7 +104,7 @@ Product Team journeys:
 ## Open questions
 
 1. **A failed first rehearsal.** Settled on 7 December 2026 (Product Development 6): a product does not serve its first customers without a passed rehearsal and working monitoring, checked in a go-live readiness check in SRE, which is the capability [Go-live readiness check](go-live-readiness-check.md) (mode, provider and entry set in the open register, pt-042 and pt-043).
-2. **Recovery results to Enterprise risk.** The graph and the assurance journey's outcome send them there, but no context-map row carries them from SRE to Enterprise risk, and the assurance journey's stage 8 uses no capability. Needs agreement from `mgmt-risk-compliance`.
+2. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and this domain): a row SRE to Enterprise risk carries the results of the team's recovery tests to `mgmt:capability/corporate-continuity-planning`, a report and never a gate, in both teams' maps. Still open: its cross-domain contract and event id, and whether stage 8 of the assurance journey should use this capability.
 3. **The approved requirements are not written** (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
 4. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.
 5. **How often recovery is rehearsed** outside the triggers above.

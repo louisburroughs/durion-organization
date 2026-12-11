@@ -99,7 +99,6 @@ operations:
       - "pt.provider-unavailable.stopped-service-status-unreadable"
       - "pt.undecided.restoration-steps-not-published"
       - "pt.undecided.credit-or-refund-for-stopped-account"
-      - "pt.undecided.off-boarding-after-non-payment"
       - "pt.undecided.plan-state-handover-not-agreed"
     permission: "pt:permission/stopped-service-customer-handling/issue-stopped-service-answer"
     callers:
@@ -113,7 +112,7 @@ operations:
       moment: after_effect
       what_is_approved: "The answers given, reviewed after they are given; the reviewing role is proposed, the graph names none."
     open: true
-    open_note: "The restoration steps, the plan state and what is kept of the answer are open (contract open questions 2, 3 and 7)."
+    open_note: "The restoration steps, the plan state and what is kept of the answer are open (contract open questions 2, 3 and 7). A question on when a stopped subscription ends is answered with P-34's rule (90 days after the stop, reminders at 30 and 60 days); pt.undecided.off-boarding-after-non-payment is no longer raised (open register 4, pt4-022)."
 
   - id: "pt:operation/stopped-service-customer-handling/hand-over-disputed-enquiry"
     purpose: "Pass a customer's dispute of the stop or the charge to the Support specialist, who sends a dispute of the stop to Revenue collection & billing operations."

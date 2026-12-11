@@ -19,11 +19,12 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-022)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C39; C-08, P-36)
 ---
 
 # Capital allocation: capability contract
 
-Promises Product portfolio management, and the rest of Finance & Investor Relations, that each product and team of the product portfolio has a funding envelope agreed by the Management Team's consensus and approved by the board, from the strategic priorities and the published investment cases, and that the corporation's own capital spending is never allocated here.
+Promises Product portfolio management, and the rest of Finance & Investor Relations, that the product portfolio has a funding envelope (the capital available for ventures and any conditions on its use) agreed by the Management Team's consensus and approved by the board, within which Product portfolio management sets each venture's envelope (C-08), from the strategic priorities and the published investment cases, and that the corporation's own capital spending is never allocated here.
 
 ## Inputs
 
@@ -42,7 +43,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The funding envelope for each product and team | Funding envelope. Open: what it contains (entry, open question 4) | Product portfolio management (context map: "Funding envelopes") | no |
+| The funding envelope for the portfolio | Funding envelope: the capital available for ventures and any conditions on its use (C-08, fourth open register, 11 December 2026, draft). Each venture's envelope (amount, time box and milestones) is set within it by Product portfolio management (P-56, P-36) | Product portfolio management (context map: "Funding envelopes") | no |
 | The decided capital allocation | The allocation the envelopes come from | Capital planning (held there); Accounting & financial reporting for recording in the books (`mgmt:journey/portfolio-capital-allocation`, stage 6; same domain) | no |
 | Funding needs | What the plan cannot fund from available capital (context map: "Funding needs") | New investor relations (same domain) | no |
 | Use of capital | How capital is used (context map: "Use of capital, returns") | Existing investor relations (same domain; only disclosed figures leave the domain) | no |
@@ -52,21 +53,22 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 
 ## Preconditions
 
-1. The strategic priorities are set (`mgmt:capability/strategic-theme-setting`; context map, Strategy to Capital planning; specification, "Each product and team in the portfolio has a funding envelope").
+1. The strategic priorities are set (`mgmt:capability/strategic-theme-setting`; context map, Strategy to Capital planning; specification, "The portfolio has a funding envelope").
 2. An investment case has been received from Product portfolio management for each product and team to be funded, in its published form (`mgmt:capability/investment-case-management`; context map, section 2; specification, "Funding is asked for through the investment case and translated in Finance").
 3. Actuals from the books and a forecast of available cash and funding sources exist (context map, Accounting & financial reporting to Capital planning; `mgmt:journey/portfolio-capital-allocation`, stage 2; specification, "The allocation is drawn up against actuals from the books").
-4. For recording the allocation: the Management Team has agreed it by consensus and the board has approved it through Board reporting (Finance & Investor Relations 2; specification, "Each product and team in the portfolio has a funding envelope").
+4. For recording the allocation: the Management Team has agreed it by consensus and the board has approved it through Board reporting (Finance & Investor Relations 2; specification, "The portfolio has a funding envelope").
 
 ## Guarantees
 
-1. Each product and team for which an investment case was received has a funding envelope when the allocation is decided ("Each product and team in the portfolio has a funding envelope").
-2. The funding envelopes have passed to Product portfolio management ("Each product and team in the portfolio has a funding envelope"; context map, Capital planning to Product portfolio management).
+1. The portfolio has a funding envelope, the capital available for ventures and any conditions on its use, when the allocation is decided; no venture's own envelope is set here (C-08; "The portfolio has a funding envelope").
+2. The portfolio envelope has passed to Product portfolio management, which sets each venture's envelope within it at the investment decision (P-56; "The portfolio has a funding envelope"; context map, Capital planning to Product portfolio management).
 3. The investment case is taken as published and translated into capital-allocation terms inside Capital planning; the allocation never changes the investment case ("Funding is asked for through the investment case and translated in Finance").
 4. No funding envelope is ever set for the corporation's own capital spending ("The corporation's own capital spending is not allocated here").
 5. No funding envelope is set until the Management Team has agreed the allocation by consensus and the board has approved it; prepared scenarios and figures decide nothing ("Scenarios and figures do not decide the allocation"; "An allocation the board has not approved sets no envelope"; "An allocation without the Management Team's consensus does not go to the board"; Finance & Investor Relations 2).
 6. The allocation is set against the actuals supplied from the books ("The allocation is drawn up against actuals from the books").
 7. Funding envelopes leave Capital planning only to Product portfolio management, which carries them to teams and Financial Advisory ("A funding envelope reaches a team only through Product portfolio management"; Finance & Investor Relations 1).
 8. A team's separate request for further funding goes to Product portfolio management, which decides it together with Capital planning ("A team's request for further funding is decided with Capital planning"; Product Team decision Finance 9). Capital planning gives its part in the answer, whether and how much the funding envelopes allow, only to Product portfolio management; it sends nothing to the team, and its part changes no envelope and no team budget (Confirmation 9, 10 December 2026; guarantee 7).
+9. A venture envelope that would go beyond the portfolio envelope or its conditions comes back to Capital planning first ("A venture envelope beyond the portfolio envelope comes back to Capital planning first"; C-08; FINAL-SET, C39). What Capital planning then does (widen the portfolio envelope through a new allocation, or decline) is not recorded (open question 3).
 
 ## Error behaviour
 
@@ -117,7 +119,7 @@ No `requires` edge runs from Investment case management to Capital allocation: i
 
 1. Approval is settled (Finance & Investor Relations 2): Management Team consensus, then the board through Board reporting. No context-map row yet carries the allocation from Capital planning to Board reporting or the consensus from Team Management; what follows a board refusal is not recorded.
 2. No context-map row carries a funding envelope to Talent acquisition (entry, open question 2). Teams receive it through Product portfolio management (Finance & Investor Relations 1).
-3. What a funding envelope contains, and whether the Business Support, Technical and Management Teams have one (entry, open question 4).
+3. *Answered in part* (C-08, fourth open register): the portfolio envelope is the capital available for ventures and its conditions; each venture's envelope is set in Product portfolio management. Still open: whether the Business Support, Technical and Management Teams have one (entry, open question 4), and what Capital planning does when a venture envelope comes back beyond the portfolio envelope (guarantee 9); no error code is defined for that case.
 4. The inputs from cash flow and treasury management and the outputs to the investor relations subdomains and to the books stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.
 5. Whether this capability reports financial exposure to Enterprise risk (entry, open question 10).
 6. Capital planning's part in the answer on a funding request (Confirmation 9): what it holds beyond "whether, and how much, the envelopes allow", and whether granting extra funding changes an envelope between planning rounds (which `mgmt.undecided.funding-envelope-change-between-rounds` still covers), are not recorded.

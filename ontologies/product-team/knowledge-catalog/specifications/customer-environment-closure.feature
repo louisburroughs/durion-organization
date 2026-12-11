@@ -5,9 +5,9 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 # Roles are candidates from the Product Team graph. No times, periods or forms of return are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: how deletion reaches backups; what is returned, in what form and by when;
+# Not specified because undecided: what is returned, in what form and by when;
 #          a cancellation withdrawn after closure has begun.
-# Settled, no scenario yet: the customer's own user accounts are closed here, not in Identity & access management (third open register pt3-047; contract guarantee 6).
+# How deletion reaches backups: P-53's method, stated in Backup and restore operation (fourth open register pt4-059 option A; contract guarantee 7).
 Feature: Customer environment closure
   Carrying out the production side of customer off-boarding: closing the
   customer's environment and access and returning or deleting its data in the
@@ -58,6 +58,22 @@ Feature: Customer environment closure
     And every customer's environment has been closed
     Then each closure is confirmed in the same way as for a single departing customer
     And the product itself is not switched off by Customer environment closure
+
+  # Third open register pt3-047 (customer-access-closure-scope); contract guarantee 6.
+  Scenario: The customer's own user accounts are closed here and Identity & access management removes only Durion people's access
+    Given the Delivery engineer has approved a departing customer's closure
+    When the customer's environment and access are closed
+    Then the customer's own user accounts in the product are closed in Customer environment closure
+    And Identity & access management is asked only to remove Durion people's access to the customer's environment
+
+  # Fourth open register pt4-059 option A; P-53 (draft, needs evidence); contract guarantee 7.
+  Scenario: A closure confirms deletion from production and the backup expiry date
+    Given the Delivery engineer has approved a departing customer's closure
+    And no legal hold or retention rule keeps the customer's data
+    When the customer's data is deleted by P-53's method as Backup and restore operation states it
+    Then the closure confirms that deletion from production is done
+    And it states the date the backups holding the customer's data expire
+    And in a retirement that confirmation is the record of disposal Product retirement execution cites
 
   # Product Team decisions-steward-survey.md, Customer Experience 9.
   Scenario: In a retirement no closure is approved as part of a set

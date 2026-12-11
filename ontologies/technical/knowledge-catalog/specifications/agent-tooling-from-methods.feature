@@ -9,12 +9,14 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          guidelines/product-ontology/README.md (rule 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 8, 11 and 12;
-#          Experimentation & Innovation 15)
+#          Experimentation & Innovation 15),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-07, tech4-085)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Use beyond the origin means at least one Product Team other than the origin team (P-77, third open register);
 # test data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only (P-78).
-# Not covered, because undecided: who selects; what happens to approved tooling when its method is revised.
+# The Agent methods engineer approves the selection and the Agent tooling engineer prepares it (R-07, fourth open register).
+# Not covered, because undecided: what happens to approved tooling when its method is revised.
 # See Open questions in capabilities/agent-tooling-from-methods.md.
 Feature: Agent tooling from methods
 
@@ -59,6 +61,11 @@ Feature: Agent tooling from methods
     Given a published domain agent method is used by the team it came from and by one other Product Team
     When tooling for it is asked for
     Then the method counts as used beyond its origin and may be selected for tooling
+
+  Scenario: The Agent tooling engineer prepares the selection and the Agent methods engineer approves it
+    Given a published domain agent method is used by at least one Product Team other than the origin team
+    When the Agent tooling engineer has prepared the selection and shown that use
+    Then the method is selected for tooling only once the Agent methods engineer approves the selection
 
   Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) are used to test the tooling
     Given tooling is being built from a selected method in a tools-development sandbox

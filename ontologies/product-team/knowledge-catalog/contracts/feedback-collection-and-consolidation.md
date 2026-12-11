@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-023, pt3-024)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
 ---
 
 # Feedback collection and consolidation: capability contract
@@ -41,12 +42,14 @@ Promises Customer need synthesis and the roles that pass feedback on that questi
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The body of feedback | Each customer problem raised, held once, with the sources it came from | Customer feedback & discovery (held there; Customer need synthesis, same subdomain); Customer insight steward | Open (open question 3) |
+| Feedback evidence on a delivered improvement | What the body of feedback holds about one improvement under review, aggregated and anonymised (*Proposed* name; open register 3, pt3-024; open register 4, pt4-024) | Product roadmap & improvement, for Improvement outcome review only, on [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) | no, unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use |
 
 Not an output: the body of feedback for the roadmap. Consolidated feedback reaches Product roadmap & improvement only through stated needs, from Customer need synthesis, on the row "feedback & needs" ([`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)); the body of feedback stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026).
 
 ## Preconditions
 
 1. An item of feedback has reached Customer feedback & discovery from a source the context map or a recorded hand-over carries: Customer support, Customer success & accounts, or Customer off-boarding (scenarios "Questions, complaints and signals from support and accounts become one body of feedback" and "The reasons a departing customer gives join the body of feedback").
+2. For feedback evidence on an improvement: the improvement is under review in Improvement outcome review (Product roadmap & improvement) (scenario "Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024).
 
 ## Guarantees
 
@@ -55,6 +58,7 @@ Not an output: the body of feedback for the roadmap. Consolidated feedback reach
 3. The reasons a departing customer gives, once Customer off-boarding has passed them on, are part of the body of feedback and available to Customer need synthesis ("The reasons a departing customer gives join the body of feedback"; `pt:catalog/contract/customer-off-boarding`, guarantee 7).
 4. Consolidation does not wait for a person to approve each item ("Feedback is consolidated without waiting for a person"; rests on the candidate mode). Whether a role reviews afterwards is Open (open question 1).
 5. The body of feedback is never given as a stated need or as a decision on the roadmap; stating needs is Customer need synthesis and the roadmap is the team's consensus ("Consolidated feedback is not a stated need and decides nothing on the roadmap"; `pt:catalog/invariant/consensus-not-voting`).
+6. Feedback evidence on an improvement goes only to Improvement outcome review, only for the one improvement under review, aggregated and anonymised; it names no person unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use, and it is evidence, not a stated need or a decision ("Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024, the Q-140 fallback; open register 4, pt4-024).
 
 It promises nothing about how long feedback is kept, whether it may name a person, or what is done with a support matter it reveals (open questions 3 to 5).
 
@@ -93,7 +97,7 @@ Not reported: an edge to Customer off-boarding at stage 7 (confirmation of compl
 - Specification: [`../specifications/feedback-collection-and-consolidation.feature`](../specifications/feedback-collection-and-consolidation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions: open register 2, Q-140 (consolidated feedback crosses only through stated needs), confirmed by The Board on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md`; `BOARD-ANSWERS.md`).
-- Cross-domain contracts: [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) (written with this contract) carries stated needs only; nothing of this capability crosses on it. The rows that bring feedback in ("questions & complaints", "renewal & expansion signals") run inside the Customer Experience domain, which shares one model, so no cross-domain contract is needed for them.
+- Cross-domain contracts: [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) (written with this contract) carries stated needs, and from this capability only the feedback evidence on an improvement under review (guarantee 6). The rows that bring feedback in ("questions & complaints", "renewal & expansion signals") run inside the Customer Experience domain, which shares one model, so no cross-domain contract is needed for them.
 
 ## Open questions
 
@@ -103,4 +107,4 @@ Not reported: an edge to Customer off-boarding at stage 7 (confirmation of compl
 4. How long feedback is kept, and what follows when a customer asks that what it said not be used.
 5. What follows when feedback reveals a support matter, an incident or a complaint not yet with Customer support; no row runs back to Customer support.
 6. Whether the reasons for leaving travel on the row "renewal & expansion signals" or a link of their own (inside one domain).
-7. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses to Product roadmap & improvement only through stated needs; the event `feedback-consolidated` and the output "The body of feedback, for the roadmap" were dropped. Settled (open register 3, pt3-023 A and pt3-024 B): the Roadmap steward's read stays removed, and the Business analyst (Business analytics, Go-to-Market) no longer reads the body of feedback; an improvement review uses stated needs. Accepted as an optional addition: an event carrying feedback evidence on an improvement, aggregated and anonymised, naming no person unless the privacy check (`bss:capability/data-protection-impact-checks`) is done. Its id, emitting operation and contract are not named by any source, so it is not written.
+7. Settled (open register 2, Q-140, confirmed by The Board on 10 December 2026): consolidated feedback crosses to Product roadmap & improvement only through stated needs; the event `feedback-consolidated` and the output "The body of feedback, for the roadmap" were dropped. Settled (open register 3, pt3-023 A and pt3-024 B): the Roadmap steward's read stays removed, and the Business analyst (Business analytics, Go-to-Market) no longer reads the body of feedback; an improvement review uses stated needs. Accepted as an optional addition: an event carrying feedback evidence on an improvement, aggregated and anonymised, naming no person unless the privacy check (`bss:capability/data-protection-impact-checks`) is done. Written for the W row pt4-024 (open register 4): output, precondition 2 and guarantee 6 here, the operation `issue-improvement-feedback-evidence` and the event `pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued` (both *Proposed* ids), on the existing "feedback & needs" contract. Still open: what "aggregated" means (how many customers at least) is not set, and `pt-product-evolution` has to add the `consumes` entry on Improvement outcome review.

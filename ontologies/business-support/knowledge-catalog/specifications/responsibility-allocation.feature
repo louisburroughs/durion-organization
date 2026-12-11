@@ -15,6 +15,8 @@
 # Settled, no scenario yet (steward survey, Team Management 4 and 9; open register 2, CONFIRMATIONS point 16): every
 # allocation needs the team's consensus; a responsibility no present member takes goes to the team's consensus
 # between a staffing need and outside help, after its own budget check (contract guarantees 8 and 9).
+# Decided 11 December 2026 (The Board, open register 4, R-06 A; FINAL-SET.md pt4-039): the Business Support TMLU
+# record keeper asks for break-glass access; the team's consensus authorises (contract guarantee 10).
 # Not covered, because undecided: what happens when the member and the rest of the team do not agree on first
 # responsibilities; where the list of the team's responsibilities comes from; the return of responsibilities after a
 # long absence.
@@ -66,3 +68,12 @@ Feature: Responsibility allocation
     When the allocation is recorded
     Then no TMLU commitment is negotiated or recorded by the allocation
     And no access to a company system is granted by the allocation
+
+  # The Board, R-06, option A (fourth open register, 11 December 2026); R-32; C-17; pt4-039; mgmt4-018.
+  Scenario: Break-glass access is asked for by the record keeper and authorised by the team
+    Given a member who holds a critical account registered for emergency access is absent or has left
+    And the team's cover plan needs the account
+    When the holder of the Business Support TMLU record keeper's role asks Workplace technology & support to use emergency access
+    Then the use waits until the team's consensus is recorded by the Business Support consensus steward
+    And the record keeper does not authorise their own request
+    And the request carries no credentials and reallocates no responsibility

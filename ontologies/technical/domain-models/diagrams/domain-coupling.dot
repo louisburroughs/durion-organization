@@ -20,7 +20,9 @@ digraph G {
   EX -> AR [label="packaged components", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   TD -> EX [label="partnership:\nlearning through experiments", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
   AR -> GOVN [label="proposed standards", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
+  AR -> GOVN [label="open host: reusable components,\nadopted by choice (corporate adoption)", color="#158f83", fontcolor="#158f83", penwidth=2.4, constraint=false];
   GOVN -> PTM [label="conformist: only approved\nstandards are binding", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4, style=dashed];
+  AR -> PTM [label="open host: reusable components,\npatterns, adoption by choice", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   KE -> PTM [label="open host: methods,\ntemplates, coaching", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   DL -> PTM [label="open host: tooling\nteams run it themselves", color="#158f83", fontcolor="#158f83", penwidth=2.4];
 }

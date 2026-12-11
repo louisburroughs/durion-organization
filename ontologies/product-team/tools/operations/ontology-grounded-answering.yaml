@@ -95,7 +95,6 @@ operations:
       - "pt.not-found.published-language-entry-not-found"
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "pt.not-permitted.answering-changes-no-meaning"
-      - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
       - "pt.undecided.privacy-request-routing-from-support"
       - "pt.undecided.answer-sampling-not-defined"
     permission: "pt:permission/ontology-grounded-answering/issue-answer"
@@ -110,7 +109,7 @@ operations:
       moment: after_effect
       what_is_approved: "Answers given, sampled afterwards; the sampling role and frequency are open."
     open: true
-    open_note: "Which role samples answers, how often and what follows a wrong sample are open (contract open question 3); whether an answer record may name a person is open (open question 7)."
+    open_note: "Which role samples answers, how often and what follows a wrong sample are open (contract open question 3); whether an answer record may name a person is open (open question 7). A suspected catalog error travels on the widened row to Catalog stewardship & change control (open register 4, pt4-062); pt.undecided.support-patterns-to-catalog-handover-not-agreed is no longer raised here."
 
   - id: "pt:operation/ontology-grounded-answering/list-answers-on-entry"
     purpose: "List the reusable answers that rest on a given approved catalog entry, for following a correction."

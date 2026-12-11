@@ -11,7 +11,9 @@
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
-# No scenario covers a planned purchase above an outside-buying limit, what follows when the review finds guidance
+#          ontologies/management/domain-models/decisions-steward-survey.md (D-07, R-31: the route above a limit)
+#          ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-020)
+# No scenario covers what follows when the review finds guidance
 # wrong, or whether the current period's budget counts while the next is being set: each is an open question in the
 # capability entry.
 Feature: Budget and limit guidance
@@ -69,3 +71,13 @@ Feature: Budget and limit guidance
     When the Sourcing advisor has not yet reviewed it
     Then the guidance is not given to the team
     And the review is of the guidance and not of the team's purchase, order or budget
+
+  Scenario: Planned buying above a limit is pointed to the above-limit route
+    Given the outside-buying limits set by the Management Team are published in the service catalog
+    And the planned buying is above a published outside-buying limit
+    When budget and limit guidance is given
+    Then the guidance states that the planned buying is above that limit
+    And the team is pointed to the Management Team's above-limit purchase decision, where the CEO decides the one case and the Corporate secretary records it and returns it to the team
+    And nothing is sent to the Management Team by the guidance
+    And the purchase is not presented as approved or refused
+    And no limit is set, changed or waived by the guidance

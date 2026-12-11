@@ -24,7 +24,7 @@ Telling customers what became of the feedback they gave, including what was and 
 
 ## Where it sits
 
-Customer feedback & discovery subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The graph marks the capability `basis: proposal`: the domain map describes the subdomain as "Turning questions, complaints and signals into needs for the roadmap" and does not mention reporting back to customers (open question 1). The roadmap outcome it reports comes from Product roadmap & improvement (graph: "source of the roadmap outcome reported back to customers"); no context-map row carries it in that direction (open question 2).
+Customer feedback & discovery subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The graph marks the capability `basis: proposal`: the domain map describes the subdomain as "Turning questions, complaints and signals into needs for the roadmap" and does not mention reporting back to customers (open question 1). The roadmap outcome it reports comes from Product roadmap & improvement (graph: "source of the roadmap outcome reported back to customers"), on the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" (open register 3, pt3-046 code 56; open question 2).
 
 ## Roles
 
@@ -89,7 +89,7 @@ Jurisdiction: replying to customers uses customer contacts' details and may be a
 ## Open questions
 
 1. Whether reporting back to customers sits in Customer feedback & discovery; the capability is a proposal and the domain map's wording of the subdomain does not mention it.
-2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery; the row "feedback & needs" runs the other way. Needs agreement from `pt-product-evolution`.
+2. Settled: the row carrying the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery is drawn (open register 3, pt3-046 code 56), and `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised (open register 4, pt4-020). Still open: no cross-domain contract or event carries it; `pt-product-evolution` owns that link.
 3. How customers are reached. Settled (Product Evolution 19): through Customer success & accounts ("renewals, reviews") and Customer support ("support requests"), not directly. Still open: how customers are split between the two, and the graph names the Customer success partner for account customers only.
 4. Settled (open register 3, pt3-046 code 52): unconsidered feedback is acknowledged and kept; no date is promised before the item is handed to planning.
 5. Whether one reply per customer, per item of feedback or per round, and who is told when feedback came from many customers.

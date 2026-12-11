@@ -120,7 +120,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only a hiring decision has a cross-domain contract; for any other matter the contract and the receiving role are open (contract open questions 1 and 8; the escalation rows are redrawn in the third open register's apply, E-0 to E-3). The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
+    open_note: "A hiring decision travels on bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated; any other matter, a first TMLU not agreed included, on bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters (fourth open register, bss4-016; both draft). The Management role that receives it is the Management Team's Consensus facilitator (mgmt:role/management-consensus-facilitator; The Board, R-12, fourth open register). Where the Management Team has not decided, it tells the team at once if it finds it cannot agree, and in any case after 10 working days and every 10 working days after that, saying only that the matter has stalled and at which step (The Board, P-09, fourth open register); the matter stays escalated and undecided in the team. The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."
@@ -154,16 +154,19 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries an emergency referral from this subdomain, and nothing says what makes an issue one that cannot wait or who in the team may refer it (contract open question 2)."
+    open_note: "The row exists: Business Support context map, Management Team table, 'Consensus decisions & escalation | Referral of a possible emergency, to Enterprise risk'. A risk the team finds between quarterly risk reports that cannot wait for the next report is referred here, not reported as a team risk (fourth open register, bss4-060). Still open: what makes an issue one that cannot wait, who in the team may refer it, and the cross-domain contract and event for the row (contract open question 2)."
 
   - id: "bss:operation/escalation-to-management-team/record-escalation-outcome"
-    purpose: "Record the Management Team's decision on an escalated issue."
+    purpose: "Record the Management Team's decision on an escalated issue, or The Board's answer given on the Management Team's referral."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has given its decision on an issue the team escalated. It is
-      recorded as the Management Team's decision and binds the team on every matter but a hiring
-      decision; on a hiring decision it is recorded as direction for the team's own consensus (The Board,
-      E-2 and E-3, 10 December 2026; replaces Strategy & Governance 6 and pt2-039 on this point).
+      Use it when the Management Team has given its decision on an issue the team escalated, or when
+      The Board has answered a matter the Management Team could not agree and referred. The Management
+      Team's decision is recorded as the Management Team's; The Board's answer is recorded as "The
+      Board's answer, given on the Management Team's referral". Either binds the team on a decision that
+      belongs to the team; on a hiring decision either is input, and the matter goes back to the team's
+      own consensus (The Board, E-2 and E-3, 10 December 2026; K-03, K-04; fourth open register,
+      bss4-059; replaces Strategy & Governance 6 and pt2-039 on this point).
     when_not_to_use: >-
       Never to record the Management Team's decision as the team's own consensus, and, on a hiring
       decision, never to open a vacancy or to hand anybody over for employment on it alone. It does not
@@ -174,14 +177,19 @@ operations:
       - fact: "The Management Team's decision on the escalated issue"
         from: "mgmt:subdomain/governance"
         personal_data: true
-        required: always
-        note: "The return row for a matter that is not a hiring decision is redrawn in the third open register's apply (contract open question 1). Personal data depends on the matter."
+        required: conditional
+        note: "On the two-way rows Consensus decisions & escalation to Governance (Business Support context map, Management Team table: the team's own unresolved matters; a first TMLU not agreed), carried by bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters and, for a hiring decision, bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated (fourth open register, bss4-016). Personal data depends on the matter."
+      - fact: "The Board's answer on a matter the Management Team could not agree and referred"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Comes back on the same row as the Management Team's decision; no row runs between the team and The Board (fourth open register, bss4-059; E-0, E-3, K-07). Recorded apart from the team's own consensus, labelled 'The Board's answer, given on the Management Team's referral'."
     outputs:
-      - fact: "The Management Team's decision, recorded as the Management Team's: binding on the team, except on a hiring decision, where it is input and the matter goes back to the team"
+      - fact: "The Management Team's decision, recorded as the Management Team's, or The Board's answer, recorded as 'The Board's answer, given on the Management Team's referral': binding on the team on a decision that belongs to the team, except on a hiring decision, where it is input and the matter goes back to the team"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
-    guarantees: [4, 9]
+    guarantees: [4, 9, 10]
     errors:
       - "bss.not-found.own-escalated-issue-not-found"
       - "bss.declined.own-escalation-outcome-not-the-teams-decision"
@@ -193,15 +201,15 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself (contract open question 10) and how a board answer reaches the team when the Management Team could not agree (open question 13) are open. The team sends nothing to The Board (guarantee 9; E-0, E-3), so no record-board-referral operation is added (bss3-043 superseded)."
+    open_note: "Settled: The Board's answer, where the Management Team could not agree, reaches the team on the row that carries the Management Team's decision back and is recorded here as 'The Board's answer, given on the Management Team's referral' (fourth open register, bss4-059; contract guarantee 10). Still open: what follows when the team resolves the issue itself (contract open question 10), and the event id for the decision coming back, which is Management's to name (no event is emitted by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome yet). The team sends nothing to The Board (guarantee 9; E-0, E-3), so no record-board-referral operation is added (bss3-043 superseded)."
 
   - id: "bss:operation/escalation-to-management-team/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
     kind: query
     when_to_use: >-
       Use it to see whether an issue has been taken to the Management Team and whether an outcome has
-      come back, for example before the team takes a hiring decision up again after the Management
-      Team's direction.
+      come back, for example before the team takes a hiring decision up again with the Management
+      Team's input (K-03).
     when_not_to_use: >-
       It changes nothing. It does not say that the team has decided the matter, and it shows nothing of
       the process history reported to the Management Team or of any coaching.
@@ -237,10 +245,18 @@ events:
     cross_domain_contract: "bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated"
     counterpart: "mgmt:subdomain/governance"
     operation: "bss:operation/escalation-to-management-team/hand-over-escalation"
+  - id: "bss:event/escalation-to-management-team/matter-escalated"
+    direction: emits
+    fact: "A matter of the Business Support Team other than a hiring decision (a first TMLU not agreed included) that it cannot resolve by consensus after facilitation, what it is and which steps have been taken"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/escalation-to-management-team/hand-over-escalation"
 
 open_questions:
-  - "No event is written for an escalated matter that is not a hiring decision, for the Management Team's decision coming back, or for an emergency referral: no cross-domain contract carries any of them from this subdomain (contract open questions 1 and 2)."
-  - "The Board gave the sending and recording to each team's 'Consensus facilitator' (E-3); here the caller is the Business Support consensus steward, because bss:role/consensus-facilitator is Coaching & Advice's role and stays outside the team's own debate. A point to confirm."
+  - "The escalation of a matter that is not a hiring decision now has its own cross-domain contract and event (fourth open register, bss4-016; event id named by bss-team-management, a Proposal; Governance adds the consumes entry). No event is written for the Management Team's decision or The Board's answer coming back (Management's to name on hand-over-outcome), or for an emergency referral (no cross-domain contract for that row yet; contract open question 2)."
+  - "The Board gave the sending and recording to each team's 'Consensus facilitator' (E-3); here the caller is the Business Support consensus steward (K-02), because bss:role/consensus-facilitator is Coaching & Advice's role and stays outside the team's own debate."
+  - "No operation records the stall notice the Management Team sends when it has not decided (The Board, P-09, fourth open register): no event or operation carries it on the Management side yet. It is an input fact in the contract."
   - "No operation asks for consensus facilitation or for escalation readiness guidance: those are Coaching & Advice capabilities; that facilitation was tried is an input fact. Business Support's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the candidate Business Support consensus steward role only."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."

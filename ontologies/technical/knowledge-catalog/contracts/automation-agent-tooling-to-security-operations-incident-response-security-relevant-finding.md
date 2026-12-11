@@ -72,4 +72,4 @@ Kind of interface: an agreed message between two teams' domains, sent once. It i
 ## Open questions
 
 1. Needs agreement from `bss-data-management-security`: the Business Support side, and the `consumes` entry in `record-advisory` naming this contract and event.
-2. Whether `tech:capability/generator-fault-notification` sends its security-relevant findings on a contract of its own (MCP tool generation has its own row to Security operations & incident response) is not decided here.
+2. Decided (fourth open register, tech4-052): `tech:capability/generator-fault-notification` sends its security-relevant findings on a contract of its own, [`mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md`](mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md), on MCP tool generation's own row.

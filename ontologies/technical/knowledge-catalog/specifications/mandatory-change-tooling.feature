@@ -14,8 +14,9 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
-# Not covered, because undecided: how the declared change and the method reach this subdomain; whether every
-# team or every Product Team receives it; what help a stuck team receives.
+# Not covered, because undecided: whether every team or every Product Team receives it; what help a stuck team
+# receives. How the declared change and the method reach this subdomain is settled (fourth open register, tech4-060
+# and tech4-073: the two-way tooling row and the Technical-internal method row) and changes no scenario's outcome.
 # Open register tech-078 (9 December 2026): Shared services management is told when the tooling cannot be ready
 # by the fixed date. Third open register (mgmt3-040 option B, A1, tech3-016, 10 December 2026): the notice
 # leaves from CI/CD practices & pipeline tooling and what gives way comes back to it on the same two-way row;

@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 ---
 
 # Analytics method library
@@ -69,6 +70,8 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Notice period** (third open register, P-02, bss3-050; draft): a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
 - **Review point** (third open register, P-03, bss3-051; draft): each method is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
 - **Who marks** (third open register, R-04, bss3-072): the Analytics methods steward proposes and approves the keep, revise or retire mark for analytics methods.
+- **Who sets the review date** (fourth open register, R-04, bss4-077; draft): the Analytics methods steward records each method's yearly review date at publication and brings it forward when usage reports show six months without use.
+- **The archive** (fourth open register, bss4-035 and bss4-053; draft): when the notice period ends, the retired method is moved to the archive; an archived method can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the method that replaced it. How long the archive keeps it is not decided (parked, fourth open register, C10).
 - **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Analytics methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
 
 Resting on the graph's mode (candidate):
@@ -110,7 +113,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Closed: Management's use of Business Support's analytics methods sits in Strategy, as the context map shows; reporting standards needed company-wide go to Standards for approval, which is approval and not use (open register mgmt-086).
-2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Analytics methods steward marks an analytics method to retire (R-04, bss3-072). The review marks are proposed and approved by operations of the tool design (open register bss-089). The gap in `bss:journey/method-library-review`, stage 2, is for the steward to remove. Who sets the review date is not recorded.
+2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Analytics methods steward marks an analytics method to retire (R-04, bss3-072). The review marks are proposed and approved by operations of the tool design (open register bss-089). The gap in `bss:journey/method-library-review`, stage 2, is for the steward to remove. The Analytics methods steward sets the review date (fourth open register, R-04, bss4-077).
 3. Settled (Marketing & Analytics Enablement 1): a method must pass the data-use check (stage 3) before it is published (stage 4).
 4. How a method need reaches this subdomain from Service request intake, and how a published method and the review marks reach the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4). Service level definition for the method offer waits for an approved review (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
 5. Whether a team's practice that is product-specific or competitively sensitive may be shared (gap in `bss:journey/team-practice-harvest`, stage 2).
@@ -119,3 +122,4 @@ Not settled; each is an open question:
 8. Whether the goal and measure-setting method and the reporting standards are published through this library or by their own capabilities: the journey map names this capability at the publication stage of both lifecycles; the graph descriptions do not say.
 9. Whether the Technical Team uses the library: the Business Support context map has no row for it.
 10. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for analytics methods.
+11. How long the archive keeps a retired method is not decided (policy content, possibly under Records management & retention; fourth open register, C10, parked in the Business Support domain map's open questions).

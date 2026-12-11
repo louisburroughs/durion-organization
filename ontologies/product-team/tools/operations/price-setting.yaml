@@ -63,6 +63,37 @@ operations:
     open: true
     open_note: "Settled: pricing advice reaches Pricing & subscriptions on its own two-way row (second open register, Q-089 b; Q-053); existing customers keep their terms until renewal (steward survey, Go-to-Market 14). Still open: no row lands the published team pricing limit in Pricing & subscriptions (contract open question 4)."
 
+  - id: "pt:operation/price-setting/request-pricing-advice"
+    purpose: "Ask Business Support for pricing advice on a pricing question, including, where wanted, the effect of a pricing option."
+    kind: command
+    when_to_use: >-
+      Use it when the Pricing steward wants advice before or while a price proposal is prepared.
+      Name the option whose effect is asked for in the pricing question; the effect comes back with the advice.
+    when_not_to_use: >-
+      Never treat it as a step a proposal must pass: asking is the team's choice and advice is never approval.
+      It records no proposal and sets no price.
+    inputs:
+      - fact: "The pricing question"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: "What is to be priced, what is being considered and, where wanted, the option whose effect is asked for (fourth open register pt4-050)."
+    outputs:
+      - fact: "The pricing advice request"
+        to: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 11]
+    errors: []
+    permission: "pt:permission/price-setting/request-pricing-advice"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: "Settled (fourth open register pt4-051, option (a), 11 December 2026): the request has its own operation and event, on the two-way row Pricing, budgeting & expense advisory to Pricing & subscriptions (Q-089 b; bss3-032). The effect of a pricing option travels with this request and comes back inside pricing-options-given (pt4-050)."
+
   - id: "pt:operation/price-setting/check-price-against-limit"
     purpose: "Tell whether a proposed price is within the published team pricing limit: Price setting's own step at stage 4 (steward survey, Go-to-Market 7)."
     kind: query
@@ -99,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled in content (third open register P-31, P-63, P-64): a discount counts as price; the limit allows a discount up to 20% off the published price and a credit or refund up to one month's fees. Still open: Governance has not set it and Business Support has not published it (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
+    open_note: "Settled in content (third open register P-31, P-63, P-64): a discount counts as price; the limit allows a discount up to 20% off the published price and a credit or refund up to one month's fees. Fourth open register (draft): one month's fees is the customer's current recurring fee for one month (P-17); one discount's value is also capped by the P-03 dollar figure, not set until the first operating budget (contract guarantee 12). Still open: Governance has not set it and Business Support has not published it (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
 
   - id: "pt:operation/price-setting/request-price-outside-limit"
     purpose: "Send a price the team prefers that falls outside the team pricing limit to Governance as a request."
@@ -204,6 +235,13 @@ operations:
     open_note: ""
 
 events:
+  - id: "pt:event/price-setting/pricing-advice-requested"
+    direction: emits
+    fact: "The pricing advice request: the pricing question and, where wanted, the option whose effect is asked for"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/price-setting/request-pricing-advice"
   - id: "bss:event/pricing-advice/pricing-options-given"
     direction: consumes
     fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
@@ -214,5 +252,6 @@ events:
 
 open_questions:
   - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
-  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. The inbound request event is the Product Team's to name; Go-to-Market proposes pt:event/price-setting/pricing-advice-requested (a name only), emitted by a request operation not yet designed here."
+  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. Settled (fourth open register pt4-051, 11 December 2026): the request is pt:operation/price-setting/request-pricing-advice, emitting pt:event/price-setting/pricing-advice-requested; bss-financial-advisory adds the matching consumes entry in pricing-advice.yaml. Asking is never a gate (bss:catalog/policy/financial-advice-is-advisory)."
+  - "Guarantee 12 (P-03): the dollar cap on one discount's value is not set until the first operating budget; check-price-against-limit cannot test it until then."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

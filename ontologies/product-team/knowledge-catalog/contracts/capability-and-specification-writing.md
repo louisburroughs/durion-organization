@@ -91,11 +91,11 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Specification: [`../specifications/capability-and-specification-writing.feature`](../specifications/capability-and-specification-writing.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
 - Decisions: none recorded.
-- Cross-domain contracts it relies on: none. [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) carries approved contracts and the MCP catalog, not specifications or stories.
+- Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-product-engineering-specifications-for-stories.md`](catalog-stewardship-change-control-to-product-engineering-specifications-for-stories.md) (draft, fourth open register, pt4-035) for the specifications and the stories back. [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) carries approved contracts and the MCP catalog, not specifications or stories.
 
 ## Open questions
 
-1. *Decided* (third open register, pt3-043.12, 10 December 2026): a two-way row Catalog stewardship & change control and Product engineering carries approved capability specifications (Gherkin) for building stories, and stories back as evidence of behaviour (Product Ontology 17 treats stories as evidence). `pt.undecided.stories-and-specifications-link` retires once the row is drawn. No cross-domain contract or event for the row is written yet.
+1. *Decided* (third open register, pt3-043.12, 10 December 2026): a two-way row Catalog stewardship & change control and Product engineering carries approved capability specifications (Gherkin) for building stories, and stories back as evidence of behaviour (Product Ontology 17 treats stories as evidence). `pt.undecided.stories-and-specifications-link` retires once the row is drawn. Its cross-domain contract is written as a draft (fourth open register, pt4-035); no event is named for the row.
 2. The Technical Team's "specification & contract templates" row lands in a different subdomain (entry, open question 2).
 3. Who approves meaning (entry, open question 3).
 4. Whether the curator's approval and the Catalog steward's preparation are one check or two (entry, open question 4).

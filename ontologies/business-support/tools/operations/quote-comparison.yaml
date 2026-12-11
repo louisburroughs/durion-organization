@@ -65,9 +65,9 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: conditional
-        note: "Used when published; not a precondition (Procurement Advisory 1). None is written yet."
+        note: "One fixed table, one column per quote and one row per element, published by the Procurement guidance curator (The Board, fourth open register P-15, bss4-069; contract guarantee 10). Used when published; not a precondition (Procurement Advisory 1). None is written yet; the comparison follows the same table meanwhile."
     outputs:
-      - fact: "Quote comparison: the quotes the team provided, set side by side against its purchase requirements and the fixed elements, with any quote that does not fit shown as it is, its gaps flagged and advice to query the vendor"
+      - fact: "Quote comparison: one fixed table, one column per quote and one row per element, setting the quotes the team provided against its purchase requirements and the fixed elements; one-off and recurring costs apart; amounts in each quote's currency, not converted unless the team asks; taxes, fees and assumptions as each quote states them or 'not stated'; any quote that does not fit shown as it is, its gaps flagged and advice to query the vendor; nothing ranked and no supplier recommended"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
       - fact: "Compared quotes, for guidance on the team's choice of vendor (open: what passes and when is not recorded)"
@@ -77,7 +77,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 10]
     errors:
       - "bss.not-ready.quotes-not-provided"
       - "bss.not-ready.purchase-requirements-not-stated"
@@ -98,7 +98,7 @@ operations:
       moment: after_effect
       what_is_approved: "That a sampled comparison handed to a team was sound; never the team's choice of vendor."
     open: true
-    open_note: "Contract open question 6: what a quote may hold and who may see it. The basis, the eight elements of the fixed set (P-08), a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3; third open register P-08)."
+    open_note: "Contract open question 6: what a quote may hold and who may see it. The basis, the eight elements of the fixed set (P-08), a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3; third open register P-08), and so is the layout, one fixed table (fourth open register P-15)."
 
   - id: "bss:operation/quote-comparison/issue-corrected-quote-comparison"
     purpose: "Give a team a corrected comparison, with a notice, when a comparison already handed over was found wrong."
@@ -127,7 +127,7 @@ operations:
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 9]
+    guarantees: [2, 3, 4, 9, 10]
     errors:
       - "bss.not-found.no-quote-comparison-given"
       - "bss.declined.vendor-choice-stays-with-team"
@@ -193,7 +193,7 @@ open_questions:
   - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose 'Exposed' table still marks quote comparison as open."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
-  - "No operation keeps the quote-comparison template: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."
+  - "No operation publishes the quote-comparison template. The Board gave its layout and its publisher (one fixed table, published by the Procurement guidance curator; fourth open register P-15, bss4-069; contract guarantee 10), but no source names an operation for publishing it, and none is written yet."
   - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
   - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091), and its permission is added when the permissions are regenerated."
   - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."

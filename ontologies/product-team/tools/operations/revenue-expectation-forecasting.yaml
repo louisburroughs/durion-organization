@@ -200,7 +200,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: no context-map row carries revenue expectations to Business Support for pricing advice, so only Product Team roles are callers."
+    open_note: "Contract open question 6: no context-map row carries revenue expectations to Business Support for pricing advice, so only Product Team roles are callers. It returns no effect of a pricing option: that travels with the pricing advice request and the advice back (fourth open register pt4-050)."
 
 events:
   - id: "pt:event/revenue-expectation-forecasting/revenue-expectations-approved"
@@ -215,5 +215,5 @@ open_questions:
   - "The approver is the capability's owning role. Whether the team must also agree the revenue expectations by consensus is for the steward (contract open question 1); a builder cannot fix when they stand until it is answered."
   - "The periods revenue expectations cover and what they must contain are not recorded (contract open questions 2 and 3); a builder cannot fix the calculation's shape until they are."
   - "Where subscription numbers are read from (the billing service, Business analytics or the Management Team's billing operations) is not recorded (contract open question 5)."
-  - "Settled (third open register pt3-027, 10 December 2026): a calculation on a pricing option the team has not agreed is part of the pricing advice request, needs no approval, is labelled 'effect of a pricing option' and goes only to the advice request, never to Team budget & P&L (contract guarantee 5). No operation for the calculation itself is designed yet: whether it gets its own query here, or travels with the Product Team's advice request event (bss3-032), is a tool-design point left open."
+  - "Settled (third open register pt3-027, 10 December 2026): a calculation on a pricing option the team has not agreed is part of the pricing advice request, needs no approval, is labelled 'effect of a pricing option' and goes only to the advice request, never to Team budget & P&L (contract guarantee 5). Settled (fourth open register pt4-050, option (b), 11 December 2026): no query for it is designed here. The option whose effect is asked for travels in the pricing question of pt:operation/price-setting/request-pricing-advice (event pt:event/price-setting/pricing-advice-requested); Business Support returns the effect, labelled 'effect of a pricing option', inside bss:event/pricing-advice/pricing-options-given, which Price setting consumes, not this capability. With no operation here that produces the effect, it cannot reach Team budget & P&L from this capability."
   - "If revenue expectations are broken down by customer and a customer can be a person, the personal-data flags above change (contract open question 3)."

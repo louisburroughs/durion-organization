@@ -14,11 +14,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Analytics data preparation](analytics-data-preparation.feature) | 8 scenarios. | draft |
 | [API documentation](api-documentation.feature) | 6 scenarios. | draft |
 | [Approved knowledge publishing](approved-knowledge-publishing.feature) | 5 scenarios. | draft |
-| [Architecture and framework selection](architecture-and-framework-selection.feature) | 10 scenarios. | draft |
+| [Architecture and framework selection](architecture-and-framework-selection.feature) | 11 scenarios. | draft |
 | [Authorized venture handover](authorized-venture-handover.feature) | 5 scenarios. | draft |
 | [Automated testing](automated-testing.feature) | 9 scenarios. | draft |
-| [Backup and restore operation](backup-and-restore-operation.feature) | 9 scenarios. | draft |
-| [Billing integration operation](billing-integration-operation.feature) | 5 scenarios. | draft |
+| [Backup and restore operation](backup-and-restore-operation.feature) | 10 scenarios. | draft |
+| [Billing integration operation](billing-integration-operation.feature) | 7 scenarios. | draft |
 | [Agreed price and plan handover](billing-service-configuration.feature) | 11 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 13 scenarios. | draft |
 | [Bounded context mapping](bounded-context-mapping.feature) | 5 scenarios. | draft |
@@ -27,7 +27,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Campaign management](campaign-management.feature) | 9 scenarios. | draft |
 | [Capability and specification writing](capability-and-specification-writing.feature) | 5 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 6 scenarios. | draft |
-| [Catalog change control](catalog-change-control.feature) | 12 scenarios. | draft |
+| [Catalog change control](catalog-change-control.feature) | 13 scenarios. | draft |
 | [Catalog error correction](catalog-error-correction.feature) | 9 scenarios. | draft |
 | [Catalog version history](catalog-version-history.feature) | 9 scenarios. | draft |
 | [Change impact tracing](change-impact-tracing.feature) | 7 scenarios. | draft |
@@ -43,28 +43,28 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer analysis](customer-analysis.feature) | 6 scenarios. | draft |
 | [Customer breach notice delivery](customer-breach-notice-delivery.feature) | 9 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 7 scenarios. | draft |
-| [Customer data loss handling](customer-data-loss-handling.feature) | 5 scenarios. | draft |
-| [Customer discovery research](customer-discovery-research.feature) | 7 scenarios. | draft |
+| [Customer data loss handling](customer-data-loss-handling.feature) | 6 scenarios. | draft |
+| [Customer discovery research](customer-discovery-research.feature) | 9 scenarios. | draft |
 | [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | draft |
-| [Customer environment and data migration](customer-environment-and-data-migration.feature) | 5 scenarios. | draft |
-| [Customer environment closure](customer-environment-closure.feature) | 6 scenarios. | draft |
+| [Customer environment and data migration](customer-environment-and-data-migration.feature) | 9 scenarios. | draft |
+| [Customer environment closure](customer-environment-closure.feature) | 8 scenarios. | draft |
 | [Customer experience design](customer-experience-design.feature) | 6 scenarios. | draft |
-| [Customer integration building](customer-integration-building.feature) | 7 scenarios. | draft |
+| [Customer integration building](customer-integration-building.feature) | 8 scenarios. | draft |
 | [Customer need synthesis](customer-need-synthesis.feature) | 5 scenarios. | draft |
 | [Customer off-boarding](customer-off-boarding.feature) | 12 scenarios. | draft |
 | [Customer onboarding](customer-onboarding.feature) | 14 scenarios. | draft |
 | [Customer screening referral](customer-screening-referral.feature) | 7 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 9 scenarios. | draft |
 | [Customer training delivery](customer-training-delivery.feature) | 6 scenarios. | draft |
-| [Deadlock escalation](deadlock-escalation.feature) | 12 scenarios. | draft |
-| [Delivery pipeline operation](delivery-pipeline-operation.feature) | 8 scenarios. | draft |
+| [Deadlock escalation](deadlock-escalation.feature) | 15 scenarios. | draft |
+| [Delivery pipeline operation](delivery-pipeline-operation.feature) | 9 scenarios. | draft |
 | [Domain agent scoping](domain-agent-scoping.feature) | 6 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Evidence handoff](evidence-handoff.feature) | 8 scenarios. | draft |
 | [Existing knowledge inventory](existing-knowledge-inventory.feature) | 9 scenarios. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 10 scenarios. | draft |
 | [Feature implementation](feature-implementation.feature) | 9 scenarios. | draft |
-| [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 5 scenarios. | draft |
+| [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 6 scenarios. | draft |
 | [Feedback loop closure](feedback-loop-closure.feature) | 10 scenarios. | draft |
 | [Financial risk reporting](financial-risk-reporting.feature) | 8 scenarios. | draft |
 | [Glossary drafting](glossary-drafting.feature) | 5 scenarios. | draft |
@@ -75,11 +75,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Incident intake and reporting](incident-intake-and-reporting.feature) | 6 scenarios. | draft |
 | [Incident response](incident-response.feature) | 11 scenarios. | draft |
 | [Innovation capture](innovation-capture.feature) | 6 scenarios. | draft |
-| [Innovation sharing](innovation-sharing.feature) | 12 scenarios. | draft |
+| [Innovation sharing](innovation-sharing.feature) | 13 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 6 scenarios. | draft |
 | [Knowledge graph authoring](knowledge-graph-authoring.feature) | 7 scenarios. | draft |
 | [Lead generation](lead-generation.feature) | 3 scenarios. | draft |
-| [Live product maintenance](live-product-maintenance.feature) | 4 scenarios. | draft |
+| [Live product maintenance](live-product-maintenance.feature) | 5 scenarios. | draft |
 | [Local innovation trials](local-innovation-trials.feature) | 9 scenarios. | draft |
 | [Long-absence cover](long-absence-cover.feature) | 6 scenarios. | draft |
 | [Mandatory change planning](mandatory-change-planning.feature) | 5 scenarios. | draft |
@@ -101,7 +101,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New product idea referral](new-product-idea-referral.feature) | 7 scenarios. | draft |
 | [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
 | [On-call and operating procedures](on-call-and-operating-procedures.feature) | 5 scenarios. | draft |
-| [Ontology bundle setup](ontology-bundle-setup.feature) | 8 scenarios. | draft |
+| [Ontology bundle setup](ontology-bundle-setup.feature) | 9 scenarios. | draft |
 | [Ontology-grounded answering](ontology-grounded-answering.feature) | 5 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 15 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 7 scenarios. | draft |
@@ -115,32 +115,32 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Practitioner interviews and observation](practitioner-interviews-and-observation.feature) | 15 scenarios. | draft |
 | [Price setting](price-setting.feature) | 9 scenarios. | draft |
 | [Product brand management](product-brand-management.feature) | 6 scenarios. | draft |
-| [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
+| [Product business model outline](product-business-model-outline.feature) | 6 scenarios. | draft |
 | [Product continuity planning](product-continuity-planning.feature) | 7 scenarios. | draft |
 | [Product design system upkeep](product-design-system-upkeep.feature) | 8 scenarios. | draft |
-| [Product handover](product-handover.feature) | 11 scenarios. | draft |
+| [Product handover](product-handover.feature) | 13 scenarios. | draft |
 | [Product health assessment](product-health-assessment.feature) | 3 scenarios. | draft |
 | [Product launch coordination](product-launch-coordination.feature) | 8 scenarios. | draft |
 | [Product P&L review](product-p-l-review.feature) | 4 scenarios. | draft |
 | [Product positioning](product-positioning.feature) | 5 scenarios. | draft |
 | [Product purchasing](product-purchasing.feature) | 12 scenarios. | draft |
-| [Product results reporting](product-results-reporting.feature) | 6 scenarios. | draft |
-| [Product retirement execution](product-retirement-execution.feature) | 10 scenarios. | draft |
+| [Product results reporting](product-results-reporting.feature) | 7 scenarios. | draft |
+| [Product retirement execution](product-retirement-execution.feature) | 13 scenarios. | draft |
 | [Product trade classification](product-trade-classification.feature) | 5 scenarios. | draft |
-| [Production AI agent oversight](production-ai-agent-oversight.feature) | 10 scenarios. | draft |
-| [Production infrastructure operation](production-infrastructure-operation.feature) | 8 scenarios. | draft |
+| [Production AI agent oversight](production-ai-agent-oversight.feature) | 11 scenarios. | draft |
+| [Production infrastructure operation](production-infrastructure-operation.feature) | 9 scenarios. | draft |
 | [Profit share allocation](profit-share-allocation.feature) | 9 scenarios. | draft |
 | [Progress tracking](progress-tracking.feature) | 6 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 5 scenarios. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.feature) | 4 scenarios. | draft |
 | [R&D fund allocation](r-d-fund-allocation.feature) | 7 scenarios. | draft |
 | [RAG source curation](rag-source-curation.feature) | 6 scenarios. | draft |
-| [Recovery exercising](recovery-exercising.feature) | 6 scenarios. | draft |
+| [Recovery exercising](recovery-exercising.feature) | 7 scenarios. | draft |
 | [Release deployment](release-deployment.feature) | 10 scenarios. | draft |
 | [Release planning and rollback](release-planning-and-rollback.feature) | 9 scenarios. | draft |
 | [Reliability monitoring](reliability-monitoring.feature) | 9 scenarios. | draft |
 | [Renewal management](renewal-management.feature) | 5 scenarios. | draft |
-| [Research privacy safeguards](research-privacy-safeguards.feature) | 13 scenarios. | draft |
+| [Research privacy safeguards](research-privacy-safeguards.feature) | 15 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 8 scenarios. | draft |
 | [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 8 scenarios. | draft |
@@ -151,22 +151,22 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Sales channel selection](sales-channel-selection.feature) | 7 scenarios. | draft |
 | [Sales readiness confirmation](sales-readiness-confirmation.feature) | 5 scenarios. | draft |
 | [Sales target setting](sales-target-setting.feature) | 6 scenarios. | draft |
-| [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 7 scenarios. | draft |
+| [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 8 scenarios. | draft |
 | [Scope change initiation](scope-change-initiation.feature) | 6 scenarios. | draft |
 | [Scope change modeling](scope-change-modeling.feature) | 5 scenarios. | draft |
 | [Secure coding](secure-coding.feature) | 7 scenarios. | draft |
-| [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 12 scenarios. | draft |
+| [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 13 scenarios. | draft |
 | [Shared asset dependency tracking](shared-asset-dependency-tracking.feature) | 7 scenarios. | draft |
 | [Shared model registration](shared-model-registration.feature) | 9 scenarios. | draft |
 | [Shipped component inventory](shipped-component-inventory.feature) | 5 scenarios. | draft |
 | [Stopped-service customer handling](stopped-service-customer-handling.feature) | 8 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 6 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 14 scenarios. | draft |
-| [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
+| [Succession case preparation](succession-case-preparation.feature) | 6 scenarios. | draft |
 | [Support demand planning](support-demand-planning.feature) | 5 scenarios. | draft |
 | [Support issue pattern capture](support-issue-pattern-capture.feature) | 5 scenarios. | draft |
 | [Support launch readiness confirmation](support-launch-readiness-confirmation.feature) | 7 scenarios. | draft |
-| [Support performance measurement](support-performance-measurement.feature) | 5 scenarios. | draft |
+| [Support performance measurement](support-performance-measurement.feature) | 7 scenarios. | draft |
 | [Support request handling](support-request-handling.feature) | 11 scenarios. | draft |
 | [Support service design](support-service-design.feature) | 8 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 9 scenarios. | draft |
@@ -174,13 +174,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 5 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 11 scenarios. | draft |
 | [Team vendor exit planning](team-vendor-exit-planning.feature) | 8 scenarios. | draft |
-| [Team vendor management](team-vendor-management.feature) | 11 scenarios. | draft |
-| [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
+| [Team vendor management](team-vendor-management.feature) | 12 scenarios. | draft |
+| [Technical Team member selection](technical-team-member-selection.feature) | 7 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 7 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 8 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 9 scenarios. | draft |
 | [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
-| [Usability testing](usability-testing.feature) | 10 scenarios. | draft |
+| [Usability testing](usability-testing.feature) | 12 scenarios. | draft |
 | [Usage analysis](usage-analysis.feature) | 6 scenarios. | draft |
 | [User experience design](user-experience-design.feature) | 7 scenarios. | draft |
 | [User guide and help content authoring](user-guide-and-help-content-authoring.feature) | 8 scenarios. | draft |

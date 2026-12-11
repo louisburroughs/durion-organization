@@ -3,8 +3,12 @@
 # Written from pt:catalog/contract/contract-signature-routing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the route follows the published limit as a rule; routing signs
-# nothing. The signature is a person's act and has no operation here.
+# Kept visible: the route follows the one check in Signature routing as a rule;
+# for a customer contract that check tests the team's approval on record and the
+# terms, never a value (The Board, C-01 and P-41, 11 December 2026); routing
+# signs nothing. The signature is a person's act and has no operation here.
+# The operation ids keep their earlier names ("signature-limit", "above-limit"):
+# ids are stable, and only the purposes and wording change.
 
 id: "pt:tools/operations/contract-signature-routing"
 status: draft
@@ -22,39 +26,43 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/contract-signature-routing/check-contract-against-signature-limit"
-    purpose: "Ask the one delegated-limit check in Business Support's Signature routing whether a customer contract is within or above the published limit."
+    purpose: "Ask the one check in Business Support's Signature routing for a customer contract's route: whether the team's approval is on record and whether any term lies outside the published standard terms."
     kind: query
     when_to_use: >-
-      Use it when the customer and the team have agreed the terms and the contract is ready for signature.
-      It calls the one check; this capability has no limit check of its own (conflict 10).
+      Use it when the customer and the team have agreed the terms, the contract has been approved as P-41 requires, and it is ready for signature.
+      It calls the one check; this capability has no check of its own (conflict 10).
     when_not_to_use: >-
       It changes nothing and signs nothing.
-      It gives no answer while the limit has no value: it stops with the open question.
+      It tests no value of a customer contract against any limit (C-01; K-17).
     inputs:
       - fact: "The contract for signature"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
         note: "Personal data where the customer or a named signatory is a person (contract Inputs, open)."
-      - fact: "The result of the one delegated-limit check"
-        from: "bss:capability/signature-routing"
-        personal_data: false
-        required: always
-        note: "Open: no limit value is defined."
-      - fact: "The measure of the contract against the limit"
+      - fact: "The team's own approval of the contract"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: always
-        note: "Total value over the committed term after discounts, and whether any term lies outside the published standard terms, which sends the contract higher whatever its value (third open register P-62; contract guarantee 8)."
+        note: "As P-41 requires (fourth open register, option A): the Account executive alone for standard terms at published prices or within the agreed discount range; the team's consensus for a discount beyond that range within the team pricing limit, or a plan exception (contract guarantee 8)."
+      - fact: "The result of the one check"
+        from: "bss:capability/signature-routing"
+        personal_data: false
+        required: always
+        note: "Whether the team's approval is on record and whether any term lies outside the published standard terms; no value is tested (C-01)."
     outputs:
+      - fact: "The team's own approval, for the one check"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). No cross-domain contract or event names this hand-over yet."
       - fact: "The route"
         to: "pt:role/account-executive"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [1, 8]
     errors:
-      - "bss.undecided.delegated-limit-values"
       - "pt.not-ready.terms-not-agreed-with-customer"
+      - "pt.not-ready.customer-contract-approval-not-recorded"
     permission: "pt:permission/contract-signature-routing/check-contract-against-signature-limit"
     callers:
       roles:
@@ -62,16 +70,16 @@ operations:
         - "pt:role/team-governance-liaison"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The limit is not yet set or published (contract open question 4). Settled (third open register P-62): the measure is the total value over the committed term after discounts, with non-standard terms going higher whatever the value. Settled (conflict 10): the one check is Business Support's Signature routing; this operation calls it and checks nothing itself."
+    open: false
+    open_note: "Settled (fourth open register C-01 and P-41, The Board, 11 December 2026): for a customer contract the check tests the team's approval on record and P-62's rule that non-standard terms go to the Management Team; it tests no value. Settled (conflict 10): the one check is Business Support's Signature routing; this operation calls it and checks nothing itself."
 
   - id: "pt:operation/contract-signature-routing/request-delegated-signature"
-    purpose: "Pass a customer contract that is within the limit on for signature by a Contract support role on Governance's list of delegated signatories."
+    purpose: "Pass a customer contract on standard terms, with the team's approval on record, on for signature by a Contract support role on Governance's list of delegated signatories."
     kind: command
     when_to_use: >-
-      Use it when the one check says the contract is within the published delegated signature limit and the customer's trade-screening result is clear.
+      Use it when the one check says the contract is on the published standard terms with the team's approval on record, and the customer's trade-screening result is clear.
     when_not_to_use: >-
-      Never use it for a contract above the limit, or while the screening result is pending or blocked.
+      Never use it for a contract with any term outside the standard terms, or while the screening result is pending or blocked.
       It signs nothing: the contract is signed only when the named signatory signs it, and Sales receives the signed result.
     inputs:
       - fact: "The contract for signature"
@@ -87,15 +95,15 @@ operations:
         personal_data: true
         required: always
     outputs:
-      - fact: "The contract passed on for signature within the limit"
+      - fact: "The contract passed on for signature under delegated authority"
         to: "bss:subdomain/contract-support"
         personal_data: true
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 4, 6]
+    guarantees: [1, 2, 4, 6, 8]
     errors:
-      - "bss.undecided.delegated-limit-values"
       - "pt.not-ready.terms-not-agreed-with-customer"
-      - "pt.not-permitted.team-signature-above-delegated-limit"
+      - "pt.not-ready.customer-contract-approval-not-recorded"
+      - "pt.not-permitted.non-standard-terms-signed-under-delegation"
       - "pt.not-permitted.routing-signs-nothing"
       - "pt.not-ready.screening-not-cleared"
       - "pt.declined.prospect-blocked-by-screening"
@@ -106,16 +114,16 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled (conflict 10): the within-limit signer is a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; a clear screening result is a condition of signature (Go-to-Market 2). Whether a signing capability exists is Governance's call."
+    open_note: "Settled (conflict 10): the signer under delegated authority is a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; a clear screening result is a condition of signature (Go-to-Market 2). Settled (C-01, P-41): standard terms with the team's approval on record take this route, whatever the value. Whether a signing capability exists is Governance's call."
 
   - id: "pt:operation/contract-signature-routing/request-above-limit-signature"
-    purpose: "Pass a customer contract that is above the limit to the Management Team for signature."
+    purpose: "Pass a customer contract with any term outside the published standard terms to the Management Team for signature."
     kind: command
     when_to_use: >-
-      Use it when the check says the contract exceeds the team's delegated signature limit and the customer's trade-screening result is clear.
-      This capability sends the request to Governance (steward survey, Go-to-Market 1).
+      Use it when the check says a term lies outside the published standard terms (liability, indemnity, extra credits, termination rights), whatever the contract's value, and the customer's trade-screening result is clear.
+      This capability sends the request to Governance (steward survey, Go-to-Market 1; P-62 kept by C-01).
     when_not_to_use: >-
-      Never use it for a contract within the limit: it is signed under the delegation.
+      Never use it for a contract on standard terms: it is signed under the delegation.
       Never use it while the screening result is pending or blocked.
       It signs nothing and decides nothing for the Management Team.
     inputs:
@@ -132,14 +140,14 @@ operations:
         personal_data: true
         required: always
     outputs:
-      - fact: "The above-limit signature request"
+      - fact: "The signature request to the Management Team"
         to: "mgmt:subdomain/governance"
         personal_data: true
     preconditions: [1, 2, 4]
     guarantees: [1, 3, 4, 6]
     errors:
-      - "bss.undecided.delegated-limit-values"
       - "pt.not-ready.terms-not-agreed-with-customer"
+      - "pt.not-ready.customer-contract-approval-not-recorded"
       - "mgmt.declined.contract-within-delegated-limit"
       - "pt.not-ready.screening-not-cleared"
       - "pt.declined.prospect-blocked-by-screening"
@@ -151,7 +159,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No cross-domain contract carries the request (contract open question 2). Settled (open register pt-021, bss-017): the above-limit row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where the contract already needs it."
+    open_note: "No cross-domain contract carries the request (contract open question 2). Settled (open register pt-021, bss-017): the row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where P-41 already asks for it. Settled (C-01): non-standard terms go to the Management Team whatever the value."
 
   - id: "pt:operation/contract-signature-routing/record-signature-result"
     purpose: "Record that a routed contract was signed, or was returned with reasons, so the team knows the result."
@@ -166,7 +174,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From Governance for an above-limit contract; from the Contract support signatory on Governance's list otherwise (conflict 10), who keeps the signature record itself in bss:capability/delegated-contract-signing (open register 2 bss2-027). A within-limit contract a listed signer declines on the merits, or that no listed holder can sign, comes back with the reason and is never sent to Governance (open register 2 bss2-026). Who signed is personal data."
+        note: "From Governance for a contract with non-standard terms; from the Contract support signatory on Governance's list otherwise (conflict 10), who keeps the signature record itself in bss:capability/delegated-contract-signing (open register 2 bss2-027). A contract on standard terms a listed signer declines on the merits, or that no listed holder can sign, comes back with the reason and is never sent to Governance (open register 2 bss2-026). Who signed is personal data."
     outputs:
       - fact: "The result made known to the team"
         to: "pt:role/account-executive"
@@ -187,12 +195,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled (open register 2 bss2-026): a within-limit contract declined on the merits returns with the reason, and the team may revise it and ask again. Still open: what the team may do with a contract the Management Team returns, and what follows a customer's withdrawal (contract Error behaviour)."
+    open_note: "Settled (open register 2 bss2-026): a contract on standard terms declined on the merits returns with the reason, and the team may revise it and ask again. Still open: what the team may do with a contract the Management Team returns, and what follows a customer's withdrawal (contract Error behaviour)."
 
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract exists for the Governance row (contract open question 2). The above-limit request and its result should become events once one is written."
-  - "The signature itself (the secondary mode, human-only) has no operation: within the limit it is the act of a Contract support signatory on Governance's list (conflict 10), and above it the act belongs to the Management Team's Above-limit contract signature."
-  - "Every routing stops with bss.undecided.delegated-limit-values until the limit has a value."
+  - "No event is written: no cross-domain contract exists for the Governance row (contract open question 2). The request to the Management Team and its result should become events once one is written."
+  - "The signature itself (the secondary mode, human-only) has no operation: under delegated authority it is the act of a Contract support signatory on Governance's list (conflict 10), and for non-standard terms the act belongs to the Management Team's Above-limit contract signature."
+  - "Two codes are proposed by the fourth open register and wait for the steward: pt.not-ready.customer-contract-approval-not-recorded and pt.not-permitted.non-standard-terms-signed-under-delegation (which replaces pt.not-permitted.team-signature-above-delegated-limit here)."
   - "The personal-data flags have not been reviewed by Data Management & Security."

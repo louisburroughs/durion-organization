@@ -5,8 +5,7 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
 # Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
-# Not specified because undecided: which wrong actions halt the agent automatically; which role, beyond the
-#          Site reliability engineer's approval, agrees its return to service after a halt outside a security incident;
+# Not specified because undecided: which wrong actions halt the agent automatically;
 #          which security events are agreed; what the AI standards require;
 #          how agent activity reaches Security monitoring (Business Support's to decide); what an agent risk report contains; how the schedule and holds
 #          reach SRE; what evidence of disposal is returned.
@@ -91,3 +90,12 @@ Feature: Production AI agent oversight
     Then the agent stays halted or restricted
     When the Security incident responder agrees
     Then the team restores the agent to service
+
+  # Third open register R-35 (pt3-075); contract precondition 7 and guarantee 12.
+  Scenario: An agent halted outside a security incident is restored only once the Product engineer has agreed
+    Given the product's AI agent was halted outside a security incident
+    When the Site reliability engineer approves the agent's restoration
+    And the Product engineer has not agreed
+    Then the agent stays halted or restricted
+    When the Product engineer agrees
+    Then the agent is restored to service

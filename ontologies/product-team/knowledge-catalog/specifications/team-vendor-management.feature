@@ -51,6 +51,15 @@ Feature: Team vendor management
     And unapproved advice is not released
     And the renewal decision stays in Purchasing & outside services
 
+  # Decision: fourth open register, bss4-040 (consent, 11 December 2026); P-06 of the third open register
+  Scenario: A notice date already fewer than 30 days away is warned of at once
+    Given a team vendor's contract has a notice date the team states is fewer than 30 days away
+    And renewal advice for the vendor is not ready
+    When the team states the notice date
+    Then the team is warned at once
+    And it is warned again 7 days before the notice date if the advice is still not ready
+    And only one warning is sent if the notice date is 7 days away or less
+
   # Decision: Legal 11 (Business Support)
   Scenario: A single team vendor's exit is helped by Contract support
     Given the team has decided to leave one of its vendors

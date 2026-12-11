@@ -106,7 +106,6 @@ operations:
     errors:
       - "tech.not-found.ambiguity-detection-method-not-found"
       - "tech.not-ready.method-version-not-trialled-and-tested"
-      - "tech.undecided.ambiguity-detection-check-not-defined"
     permission: "tech:permission/ambiguity-detection/approve-ambiguity-detection-method"
     callers:
       roles:
@@ -119,7 +118,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version may be made available to Product Teams."
     open: true
-    open_note: "Contract open questions 2, 4 and 6: which three kinds of ambiguity must be found in every seeded case of the missed-ambiguity test is not named (P-84 sets seeded passages, the six kinds and the 80% mark), whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row. Settled: approval waits on a trial and a missed-ambiguity test (AI & Agent Engineering 10)."
+    open_note: "Contract open questions 4 and 6: whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row. Settled: approval waits on a trial and a missed-ambiguity test (AI & Agent Engineering 10); P-84 sets seeded passages, the six kinds and the 80% mark; P-26 (fourth open register, tech4-078) names the three kinds every seeded case of which must be found: a contradiction, a rule without an actor, condition or limit, and an unnamed jurisdiction."
 
   - id: "tech:operation/ambiguity-detection/decline-ambiguity-detection-method"
     purpose: "Decline a drafted version that lets an agent resolve an ambiguity, pick a winner or fill a gap, so that it does not stand."
@@ -207,7 +206,7 @@ events:
     operation: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
 
 open_questions:
-  - "No operation runs the trial or the missed-ambiguity test: the approval reads their results (AI & Agent Engineering 10); the test runs on seeded passages with the pass mark of P-84 (third open register); which three kinds must always be found is open (contract open question 2)."
+  - "No operation runs the trial or the missed-ambiguity test: the approval reads their results (AI & Agent Engineering 10); the test runs on seeded passages with the pass mark of P-84 (third open register) and the three always-found kinds of P-26 (fourth open register; contract guarantee 8)."
   - "No operation re-checks open questions raised under an earlier version when the method is revised (contract open question 5)."
   - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
   - "No review of the personal-data flags by Data Management & Security has been done."

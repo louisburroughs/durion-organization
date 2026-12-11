@@ -8,10 +8,11 @@
 #          into a product's pipeline; Setting up the MCP catalog refresh in a team's pipeline),
 #          ontologies/product-team/domain-models/journey-map.md (Changing product behavior through the catalog
 #          first, stage 6), guidelines rule 8 and guide 5 (Established), tech:catalog/contract/mcp-tool-catalog-generation
-#          (guarantee 3), graph mode and mode reason (candidate)
+#          (guarantee 3), graph mode and mode reason (candidate),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-062, option A)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: the line with MCP catalog refresh; which row carries the step on to a Product
-# Team; what the step does with missing or stale documentation or permission entries; whether it refreshes
+# Team; whether it refreshes
 # against the delivered or the deployed API version; whether a step needs a test result before it is made
 # available, and how a faulty step is withdrawn.
 # See Open questions in capabilities/tool-catalog-refresh-in-pipelines.md.
@@ -44,3 +45,14 @@ Feature: Tool-catalog refresh in pipelines
     And no contract, API documentation or permissions.yaml entry of the team is changed by the step
     And which tools the product's AI agent is given remains the team's decision
     And the catalog is not offered as access control
+
+  Scenario: A stale permission entry is reported and gets no tool
+    Given a Product Team's pipeline runs the catalog refresh step
+    And the team's permissions.yaml has an entry for an operation its current OpenAPI.yaml no longer has in that form
+    And no approved standard or check the team adopted makes a stale entry blocking
+    When the MCP tool catalog is regenerated
+    Then no tool is made from the stale entry
+    And the rest of the catalog is refreshed
+    And the stale entry is named as a finding in the pre-release report
+    And the team's delivery is not stopped
+    And the entry is neither edited nor deleted by the step

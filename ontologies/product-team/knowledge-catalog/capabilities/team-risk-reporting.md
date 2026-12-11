@@ -66,7 +66,7 @@ Candidate: mode **AI-led and human-approved**; provider **in-house**. AI gathers
 
 ## Starts when
 
-A reporting cycle for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger; stage 1, "Collection of risk reports from domains and teams"). The cycle's length is Enterprise risk's policy content (L3) and is not set here.
+A reporting cycle for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger; stage 1, "Collection of risk reports from domains and teams"). The cycle's length is Enterprise risk's policy content (L3): one report each quarter, sent within 15 working days of quarter end (P-32; P-40).
 
 ## Ends when
 
@@ -103,11 +103,11 @@ None is reported. Key-person dependency and continuity inputs can point to one m
 
 ## Open questions
 
-1. **Cycle length and content of the report** are Enterprise risk's policy content, not set here (L3).
-2. **What a team risk is**: no definition or rating scale is recorded; the enterprise risk taxonomy is not yet defined.
-3. **The context-map row** from the Product Team's Project management to Enterprise risk is implied by Risk & Compliance 5 and L3; it is drawn in stage 2 of this change. Until then the register stops on `mgmt.undecided.risk-report-link-not-agreed`.
-4. **Which role records the team's consensus and sends the report** (Work coordinator is a candidate); role question, parked in the Management domain map.
+1. **Settled: cycle and content of the report** (P-32, third open register; confirmed by P-40, The Board, 11 December 2026): one report each quarter, within 15 working days of quarter end. They are Enterprise risk's policy content; the open code retires once Enterprise risk's policy entry states P-32.
+2. **Settled: what a team risk is** (P-22, The Board, 11 December 2026): something that may or may not happen and that would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams; stated in the team's own words under P-32's headings and rated low, medium or high for likelihood and for harm. The enterprise risk taxonomy is still not defined.
+3. **The context-map row** from the Product Team's Project management to Enterprise risk is drawn two-way (L3); its cross-domain contract is not written.
+4. **Settled: the roles** (R-26, R-34; P-40): the Consensus facilitator records the team's consensus and the Work coordinator sends the report.
 5. **Closed (open register, pt-029; open register 2, pt2-017 and pt2-036):** delivery risk and AI-agent risk join the report as periodic inputs, from `pt:capability/release-planning-and-rollback` and `pt:capability/production-ai-agent-oversight`, each of which `precedes` this capability; an event keeps its own route. What the report holds stays Enterprise risk's policy content (mgmt-103, question 1).
 6. **Closed (open register, pt-030):** `pt:capability/key-dependency-tracking` `precedes` this capability, as an aggregate input with no personal data.
 7. **Realization (open register, pt-038):** see the tool design: `buy`, as use of the one enterprise risk register application proposed for Enterprise risk, and `build` in the team register Durion builds if that application is not bought; a proposal, not a decision. Data Management & Security reviews the personal-data flags before any product is chosen.
-8. **What comes back**: risk insight returned to reporters (`mgmt:capability/risk-insight-sharing`) has no recorded route to this capability.
+8. **What comes back**: risk insight returned to reporters (`mgmt:capability/risk-insight-sharing`) is the event `mgmt:event/risk-insight-sharing/risk-insight-issued` on the two-way row (fourth open register, mgmt4-041). No operation here takes it in yet: the row has no cross-domain contract and no source names the consuming operation.

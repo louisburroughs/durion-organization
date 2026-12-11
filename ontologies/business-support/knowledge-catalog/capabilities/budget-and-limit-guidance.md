@@ -17,6 +17,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
+  - ontologies/management/domain-models/decisions-steward-survey.md (D-07, R-31)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-020)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-052)
 ---
 
 # Budget and limit guidance
@@ -59,7 +62,7 @@ The team has been shown, as guidance, how what it plans to buy fits within its b
 
 - **The outside-buying limits have no values.** They are set by the Management Team and published in the service catalog; none is defined yet (Management glossary, "Delegated limits"). Until they are, no purchase is presented as within or above a limit: the guidance on limits is recorded as "not given, values missing" and the journey goes on (decisions-steward-survey.md, Procurement Advisory 2). The team is not held up.
 - **The planned buying does not fit the budget.** The guidance says so, and the team is pointed to funding, phasing or cost alternatives, which Financial Advisory sets out (`bss:capability/funding-and-phasing-options`). Source: glossary, "Plan that does not fit" (it names a purchase); policy "When a plan does not fit, alternatives are set out, not a refusal"; `bss:journey/over-limit-purchase-advice`, stages 1 and 2.
-- **The planned buying is above an outside-buying limit.** What follows is not recorded (Open questions, 4).
+- **The planned buying is above an outside-buying limit.** The guidance says so and points the team to the route: the team may send the purchase to the Management Team's Above-limit purchase decision (`mgmt:capability/above-limit-purchase-decision`; Management decision D-07), where the CEO approves that one case as a recorded exception or declines it and the Corporate secretary records it and returns it to the team (R-31). The guidance sends nothing for the team, decides nothing and waives no limit; the alternatives stay open (fourth open register bss4-020; Open questions, 4).
 - **No budget exists to guide within.** The guidance on the budget is recorded as "not given, values missing" and the journey goes on; the stage is not skipped and does not wait (Procurement Advisory 2). In `pt:journey/operating-budget-setting` the budget to guide within is the team's draft (Finance 5).
 - **The team decides against the guidance.** A decision that is the team's to take stands; the Management Team's limits stay in force (rules below).
 - **The review afterwards finds the guidance wrong.** What follows is not recorded (Open questions, 6).
@@ -95,7 +98,7 @@ Only the first was examined for this draft.
 1. **Settled: which budget the guidance works within when the budget is being set.** The team's draft budget: the guidance is given on the draft and before the team's consensus (Finance 5). Where no budget exists, the budget part is recorded as "not given, values missing" and the journey goes on (Procurement Advisory 2). The journey's stages (guidance at stage 3, drafting at stage 4) still follow the old order until the Product Team graph is changed.
 2. **Who gives it in this stage.** The graph makes the Sourcing advisor accountable; the journey's stage 3 names the Pricing and budget advisor and the Team finance steward only. Whether the Sourcing advisor takes part in the stage, or the guidance reaches the team through Financial Advisory's advice, is not recorded.
 3. **Where the guidance arrives in the team.** The context-map row lands in Purchasing & outside services; the budget is drafted in Team budget & P&L. No row runs from Sourcing & purchasing advice to Team budget & P&L. Needs agreement from `pt-finance`.
-4. **A planned purchase above an outside-buying limit.** The domain map says buying outside is allowed "within limits" and records what happens above the limit for contract signature only. Whether such a purchase goes to the Management Team, is split, or cannot be made is not recorded. Needs agreement from `mgmt-shared-operations` and `pt-finance`.
+4. **Settled: a planned purchase above an outside-buying limit** (fourth open register bss4-020). D-07 routes it to `mgmt:capability/above-limit-purchase-decision` and R-31 names the CEO as decider with the Corporate secretary recording; the guidance points to that route (contract guarantee 10). Stage 3 of `bss:journey/over-limit-purchase-advice` still carries the old gap; its change is listed for the graph.
 5. **How the published limits reach this capability.** The graph names Service catalog & service levels as their publication; the Business Support context map has no row from it to Sourcing & purchasing advice. Whether reading the published catalog needs a row is not recorded. Needs agreement from `bss-service-management`.
 6. **Settled in part: the review.** A person reviews the guidance before it reaches the team (open register bss-054; Finance other 16). What follows when the review finds the guidance wrong, and what the review covers beyond "sound guidance", is not recorded.
 7. **Settled: how the team's budget reaches it.** Nothing of a team's budget passes automatically; the guidance gets only the budget line and amount the team shares with its request, and `bss.undecided.team-budget-handover-to-sourcing` is retired (third open register bss3-034, 10 December 2026).

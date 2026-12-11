@@ -422,7 +422,7 @@ Gives a team the effect of a planned purchase or recurring cost on its budget an
 
 ### Advising on the financial effect of a service credit or refund
 
-Tells a Product Team what a service credit or refund it is considering or has promised does to its revenue, product P&L and profit participation, alongside Legal's advice on what the contract obliges.
+Tells a Product Team what a service credit or refund it is considering or has promised does to its costs, product P&L and profit participation, alongside Legal's advice on what the contract obliges.
 
 - **Kind:** event
 - **Trigger:** A Product Team considers or promises a service credit or refund to a customer
@@ -435,7 +435,7 @@ Tells a Product Team what a service credit or refund it is considering or has pr
 - **Branch** *above-limit-credit-or-refund*: the credit or refund is above the team pricing limit (stages 4 to 4, then rejoins at stage 5; decided: open-register-3 FINAL-SET bss3-031 (consent round 2, ROUND-2-OUTCOME 2.1), 10 December 2026; the deciding role follows R-31 (BOARD-ANSWERS.md): the CEO decides and the Corporate secretary records the exception). Its route is shown in the stages as *above-limit-credit-or-refund:*.
 | 1 | Request from Customer success & accounts | Service credit and refund decisions (Product Team), Service request intake | Customer success partner (Product Team), Service request coordinator |
 | 2 | Check of the team pricing limit and the contract terms | Delegated limits publication, Contract obligation advice | Service catalog owner, Contract counsel |
-| 3 | Assessment of the effect on revenue, P&L and participation | Credit and refund advice | Service credit financial advisor, Profit participation calculator |
+| 3 | Assessment of the effect on costs, product P&L and profit participation | Credit and refund advice | Service credit financial advisor |
 | 4 | Decision by the team | Service credit and refund decisions (Product Team)<br>*above-limit-credit-or-refund:* Above-limit price decision (Management Team) as well | Customer success partner (Product Team)<br>*above-limit-credit-or-refund:* Customer success partner (Product Team), Chief executive officer (CEO) (Management Team), Corporate secretary (Management Team) |
 | 5 | Issue through central billing | Refund and credit issuance (Management Team) | Billing operations specialist (Management Team), Financial controller (Management Team) |
 | 6 | Reflection in the product results | Product P&L reporting, Profit participation calculation | Product economics analyst, Profit participation calculator |
@@ -618,7 +618,7 @@ Helps a team understand the legal constraints on what it wants to do and, where 
 | 3 | Specialist advice from outside counsel where needed | Outside counsel engagement | Regulatory advisor |
 | 4 | Design of compliant alternatives with the team | Compliant-path design, Data protection impact checks | Regulatory advisor, Contract counsel, Privacy officer |
 | 5 | Team choice of a path | Consensus decision-making (Product Team) | Consensus facilitator (Product Team) |
-| 6 | Referral to the Management Team where the constraint is a reserved matter<br>*Gap:* The team refers a reserved matter to the Management Team's Compliance (Q-046: referred, not escalated). Legal's compliant alternatives say the matter is reserved and name Compliance. The Compliance capability that receives it is not named (open-register-3 bss3-039). | Standards exception and non-conformance handling (Management Team) | Compliance officer (Management Team) |
+| 6 | Referral to the Management Team where the constraint is a reserved matter<br>*Gap:* The team refers a reserved matter to Compliance's Obligations register publication (Q-046: referred, not escalated); a sanctions or export-control matter passes on inside Compliance to the trade compliance programme (fourth open register, bss4-049). | Obligations register publication (Management Team), Standards exception and non-conformance handling (Management Team) | Compliance officer (Management Team) |
 
 ### Tracking a change in the law
 
@@ -913,7 +913,7 @@ Takes a TMLU commitment a member has not fulfilled through direct discussion, re
 | 4 | Suitability check<br>*Gap:* Proposal. | Conflict coaching suitability check | Conflict coach |
 | 5 | Conflict coaching on the commitment | Conflict coaching | Conflict coach |
 | 6 | Recording of the outcome in the team's TMLU record<br>*Gap:* The team keeps the record; Business Support holds none. | TMLU record keeping (Product Team) | TMLU steward (Product Team) |
-| 7 | Escalation when the commitment stays unresolved | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Consensus facilitator, Consensus facilitator (Product Team) |
+| 7 | Escalation when the commitment stays unresolved<br>*Gap:* Gives escalation readiness guidance and the process history (steps taken, never their content); does not send the matter and carries no messages between sides (E-3, K-01). The sender is the escalating team's own Consensus facilitator, by team; for a Management Team member, that team's own route (E-1). Fourth open register, bss4-062 (C-07). | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Consensus facilitator, Consensus facilitator (Product Team), Business Support consensus steward, Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team) |
 
 ### Facilitating a team's consensus decision
 
@@ -1029,14 +1029,14 @@ Turns recurring themes into anonymised patterns that improve training and practi
 - **Trigger:** Recurring themes appear across coaching and conflict coaching engagements
 - **Outcome:** Anonymised patterns have reached the places that can act on them, with no content or person identifiable
 - **Comes from:** Coaching and conflict coaching engagements (this domain)
-- **Leads to:** People Enablement: people-practice training and materials; Privacy & data protection: impact checks
+- **Leads to:** People Enablement: people-practice training and materials; Privacy & data protection: impact checks; Management Team, Organizational well-being: anonymised patterns after the privacy check (Human Resources 17; no context-map row yet)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Distillation of recurring themes<br>*Gap:* Proposal; the test for adequate anonymisation is not defined. | Anonymised pattern sharing | Self-management coach, Conflict coach |
-| 2 | Check for re-identification risk | Data protection impact checks | Privacy officer |
-| 3 | Exchange between self-management coaching and conflict coaching | Anonymised pattern sharing | Self-management coach, Conflict coach |
-| 4 | Use in people-practice training | Onboarding and feedback training and materials, Hiring and interviewing training and materials | People-practice trainer |
+| 2 | Exchange between self-management coaching and conflict coaching | Anonymised pattern sharing | Self-management coach, Conflict coach |
+| 3 | Use in people-practice training | Onboarding and feedback training and materials, Hiring and interviewing training and materials | People-practice trainer |
+| 4 | Check for re-identification risk before a pattern leaves Business Support<br>*Gap:* Required before Organizational well-being (Management steward survey, Human Resources 17) and, as a Proposal, before a kaizen or gemba walk with other teams; which capability holds the check is open (contract open question 3); P-16 needs evidence (bss4-080). Fourth open register, bss4-063. | Data protection impact checks | Privacy officer, Self-management coach |
 | 5 | Use in kaizen and gemba walks | Kaizen and gemba walk organization | Improvement walk host |
 
 ## People Enablement
@@ -1631,7 +1631,7 @@ Finds a viable path for a team whose intended purchase exceeds its budget or the
 | --- | --- | --- | --- |
 | 1 | Recognition that the purchase does not fit<br>*Gap:* Limits not yet defined. | Budget and limit guidance | Sourcing advisor |
 | 2 | Exploration of lower-cost or phased alternatives | Funding and phasing options, Sourcing options advice | Pricing and budget advisor, Sourcing advisor |
-| 3 | Route for a decision above the team's limits<br>*Gap:* How an above-limit purchase (as opposed to an above-limit contract signature) is decided is not recorded in the domain maps; route needs confirmation from mgmt-finance-investor-relations. | Team spending decisions (Management Team), Above-limit contract signature (Management Team) | Financial controller (Management Team), Chief executive officer (CEO) (Management Team) |
+| 3 | Route for a decision above the team's limits<br>*Gap:* The Management Team's above-limit purchase decision: the CEO decides and the Corporate secretary records it (D-07, R-31; fourth open register, bss4-020). Whether the Financial controller stays at this stage, and whether the two other stage 3 capabilities stay beside it, is not decided. | Team spending decisions (Management Team), Above-limit contract signature (Management Team), Above-limit purchase decision (Management Team) | Financial controller (Management Team), Chief executive officer (CEO) (Management Team), Corporate secretary (Management Team) |
 | 4 | Team choice among the options | Consensus decision-making (Product Team), Operating budget planning (Product Team) | Consensus facilitator (Product Team), Team finance steward (Product Team) |
 
 ### Sourcing advice for a recruiting partner

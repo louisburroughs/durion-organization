@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-07, tech4-085)
 ---
 
 # Agent tooling from methods: capability contract
@@ -38,7 +39,7 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | --- | --- | --- | --- | --- |
 | The published domain agent method | A method by which domain agents research, find ambiguities and propose rules, as published to Product Teams | Domain agent methods (context-map row "agent tooling"; same domain) | no | always |
 | Teams' asks for tooling | That teams using the method ask for tooling to run it | Tooling needs gathering, Packaging & dissemination (stage 1). Open: no context-map row carries a stated need into Automation & agent tooling (entry, open question 5) | no | for a method to be selected |
-| The selection of the method | Which published method is to be implemented, once it is used beyond its origin (AI & Agent Engineering 11) | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Use beyond its origin means use by at least one Product Team other than the origin team (P-77, third open register, 10 December 2026, draft). Open: the deciding role (entry, open question 1) | no | always |
+| The selection of the method | Which published method is to be implemented, once it is used beyond its origin (AI & Agent Engineering 11) | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Use beyond its origin means use by at least one Product Team other than the origin team (P-77, third open register, 10 December 2026, draft). Deciding role (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer (`tech:role/agent-tooling-engineer`) prepares it and shows the use beyond the origin | no | always |
 | The chosen framework and model integration | The agent framework and, where the tooling uses a model, the approved model integration it is built on | Agent tooling engineer (`tech:role/agent-tooling-engineer`; graph, contributing role), from Agent framework evaluation and Model integration (stage 2; same subdomain) | no | always; the model integration only where a model is used |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning; Sandbox steward). Open: no context-map row from that subdomain to this one (entry, open question 5) | no | to build and test |
 | Test data | Data used to test the tooling: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | Tools-development sandboxes | no | to test |
@@ -78,14 +79,13 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 
 ## Error behaviour
 
-`tech.not-ready.model-integration-not-approved` and `tech.declined.model-access-without-anti-corruption-layer` exist; `tech.declined.data-not-allowed-in-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed); the other codes are new with this contract and are proposed in the notes. `tech.not-ready.method-not-used-beyond-origin` and `tech.withdrawn.agent-tooling-approval-withdrawn` follow from the steward survey (AI & Agent Engineering 8 and 11) and are listed for the error vocabulary in the survey knock-on notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.model-integration-not-approved` and `tech.declined.model-access-without-anti-corruption-layer` exist; `tech.declined.data-not-allowed-in-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed); the other codes are new with this contract and are proposed in the notes. `tech.not-ready.method-not-used-beyond-origin` and `tech.withdrawn.agent-tooling-approval-withdrawn` follow from the steward survey (AI & Agent Engineering 8 and 11) and are listed for the error vocabulary in the survey knock-on notes. `tech.undecided.method-tooling-selection-not-defined` is no longer raised: R-07 names the deciding role (fourth open register, tech4-085; retirement proposed). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Tooling is to be built from a method that has not been published | `tech.not-ready.domain-agent-method-not-published` | Nothing is built (guarantee 1) | Has the method released through Domain agent methods first |
 | Tooling is to be built and no method has been selected for it | `tech.not-ready.method-for-tooling-not-selected` | Nothing is built | Has the Agent methods engineer select the method |
 | A method is to be selected and it is used only by the team it came from | `tech.not-ready.method-not-used-beyond-origin` | The method is not selected (precondition 2) | Waits until the method is used beyond its origin |
-| A method is to be selected and the deciding role is needed and not recorded (narrowing proposed, third open register: P-77 sets the number of teams) | `tech.undecided.method-tooling-selection-not-defined` | No method is selected by an assumed role | Stops and raises the open question (entry, open question 1) |
 | Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
 | Data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register; replaces `tech.undecided.sandbox-data-rules-not-stated` here) | The data does not go into the sandbox and nothing is tested with it (guarantee 10) | Uses synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts |
 | The tooling's validation beyond the origin team or its packaging has failed | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn; the tooling goes on to no team (guarantee 8) | Changes the tooling and proposes it again |
@@ -131,7 +131,7 @@ No edge to the capabilities of stages 5 and 6 is reported: the tooling reaches t
 
 ## Open questions
 
-1. Decided: a method is selected once it is used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register, tech3-060). The deciding role is not recorded (entry, open question 1).
+1. Decided: a method is selected once it is used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register, tech3-060). Decided (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer contributes, preparing the selection and showing the use beyond the origin.
 2. What happens to approved tooling when its method is revised (entry, open question 2).
 3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (entry, open question 3).
 4. Decided: this capability approves the build and the release, and a failed validation or packaging withdraws the approval (AI & Agent Engineering 8). Whether the Agent tooling engineer also approves is not recorded (entry, open question 4).

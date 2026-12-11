@@ -10,10 +10,13 @@
 #          Reviewing team capacity against demand, stages 1 and 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045; P-15; R-09,
-#          The Board, 10 December 2026)
+#          The Board, 10 December 2026),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-056, bss4-057;
+#          fourth open register, 11 December 2026)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Not covered, because undecided: the reporting period; a team with no usage in the period; where the
-# Business Support-wide total of confidential-service use is published; the plain-language summary.
+# Not covered, because undecided: the reporting period; a team with no usage in the period; which role
+# in each team gives the member count; whether a reason goes to Enterprise risk when the
+# confidential-service line is merged (C15, parked); the plain-language summary.
 # See Open questions in capabilities/team-usage-reporting.md.
 Feature: Team usage reporting
 
@@ -70,6 +73,25 @@ Feature: Team usage reporting
     When the team's usage report is issued
     Then the report does not show the team's use of that confidential service
     And that use is counted only in one Business Support-wide total of confidential-service use
+
+  Scenario: Whether a team has fewer than 5 members comes from its own Membership & hiring as yes or no
+    Given a team's own Membership & hiring has given its member count at the end of the reporting period, as a number only with no names
+    When the team's usage report is issued
+    Then the report takes only whether the team has fewer than 5 members
+    And the member count itself is not copied into the report
+
+  Scenario: The confidential-service line is published only when it covers two or more small teams
+    Given two or more teams with fewer than 5 members used a confidential service in the reporting period
+    When the period's usage reports are published
+    Then one line with the Business Support-wide total of confidential-service use is published with them
+    And the line names no team and no person
+    And its counts come from service request counts only, never from coaching records
+
+  Scenario: A confidential-service line that would cover only one small team is merged into the next period's line
+    Given only one team with fewer than 5 members used a confidential service in the reporting period
+    When the period's usage reports are published
+    Then no confidential-service line is published for that period
+    And that use is merged into the next period's line
 
   Scenario: Usage reports are to hand when Business Support compares demand with its capacity
     Given usage reports have been issued

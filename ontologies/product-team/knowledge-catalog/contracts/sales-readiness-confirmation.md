@@ -13,6 +13,7 @@ sources:
   - pt:catalog/contract/product-launch-coordination
   - pt:catalog/contract/billing-service-configuration
   - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/policy/launch-ready-means-minimum-lists-met
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
@@ -50,7 +51,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 1. Sales readiness is confirmed explicitly by the Account executive, and by nobody else; no AI agent and no other area confirms it ("Nobody else confirms sales readiness"; Go-to-Market 10).
 2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109). The acceptance is read from Agreed price and plan handover (`pt:capability/billing-service-configuration`), which receives it from Revenue collection & billing operations; a hand-over returned with reasons is not an acceptance (open register 2 pt2-030).
 3. A sales readiness that is not confirmed leaves the launch readiness unconfirmed and puts the choice to wait or go without sales to the team's consensus ("Sales is not ready and the team decides"; Go-to-Market 10).
-4. Sales readiness is confirmed only when the minimum list is met: the billing hand-over is accepted (for a launch that sells, guarantee 2); standard terms are available; the sales roles are briefed; and, for new markets abroad, the trade-screening route is in place. The team may add items to the list for a launch; nothing on the list makes another area a gate (third open register P-51, pt3-056; policy content set by The Board, 10 December 2026, draft). No scenario yet.
+4. Sales readiness is confirmed only when the sales minimum list of the policy [`launch-ready-means-minimum-lists-met`](../policies/launch-ready-means-minimum-lists-met.md) is met (for a launch that sells, its first item is guarantee 2). The team may add items to the list for a launch; nothing on the list makes another area a gate (third open register P-51, pt3-056; fourth open register pt4-047). No scenario yet.
 
 ## Error behaviour
 
@@ -66,6 +67,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (the go or no-go is the team's, by consensus).
 - Guarantees 1 and 2 rest on the decisions of Go-to-Market 10 and open register pt-109, not yet on a catalog rule.
+- `pt:catalog/policy/launch-ready-means-minimum-lists-met`: guarantee 4 (the sales minimum list, P-51; fourth open register pt4-047).
 
 ## Related capabilities
 
@@ -78,13 +80,13 @@ Promises Product launch coordination, and the team that decides a launch, that s
 
 - Capability entry: [`../capabilities/sales-readiness-confirmation.md`](../capabilities/sales-readiness-confirmation.md)
 - Specification: [`../specifications/sales-readiness-confirmation.feature`](../specifications/sales-readiness-confirmation.feature)
-- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`../policies/launch-ready-means-minimum-lists-met.md`](../policies/launch-ready-means-minimum-lists-met.md)
 - Decisions: `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` (pt-109)
 - Cross-domain contracts it relies on: none directly. The acceptance of the hand-over crosses from Revenue collection & billing operations to Agreed price and plan handover on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030; the row is the cartographer's to redraw); this capability reads it inside Go-to-Market.
 
 ## Open questions
 
-1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (guarantee 4). Not yet a catalog rule; where the list is written as a policy is for the steward.
+1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (guarantee 4). Written as the draft policy `pt:catalog/policy/launch-ready-means-minimum-lists-met` (fourth open register pt4-047, 11 December 2026); the `governed_by` edge is a graph change for the steward.
 2. Which role confirms sales readiness (candidate: Account executive; a role question, parked).
 3. Settled (open register 2 pt2-030, part 1): the row Pricing & subscriptions to Revenue collection & billing operations is widened to two-way, carrying the acceptance of the hand-over (configured, or returned with reasons) back to `pt:capability/billing-service-configuration`, from which this capability reads it. No event is defined yet.
 4. How a launch that does not sell is recognised: **Proposal** (open register 2 pt2-030, part 3), not a decision: a launch sells when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.

@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-058)
 ---
 
 # Standards check definition: capability contract
@@ -40,6 +41,7 @@ Promises CI/CD practices & pipeline tooling that a check definition it receives 
 | The drafted definition, awaiting confirmation | The draft rules | Standards proposer | no |
 | A confirmed standards check definition | What the approved standard requires, in a form a pipeline check can test | CI/CD practices & pipeline tooling, on the row "standards checks" | no |
 | A confirmed definition for API documentation | What an approved standard requires of API documentation, in testable form | API documentation & contract tooling (graph). Open: which row carries it (entry, open question 4) | no |
+| Check definitions of the approved backup and recovery requirements | What the approved backup and recovery requirements require, in testable form, read so that a practice can be shown to meet them | Reliability & observability practices, on the row from that subdomain to Technical standards ("drafted backup and recovery requirements, for submission"), widened to two-way with "the check definitions of the approved requirements back" (fourth open register, tech4-058 option B). This capability is the sender on the "back" direction; the receiver reads them as an input fact; no event | no |
 | That a definition does not stand | That the draft was declined or is not confirmed | Technical standards | no |
 
 ## Preconditions
@@ -99,7 +101,7 @@ Not reported: an edge with Pipeline ontology checks (it packages ontology measur
 - Specification: [`../specifications/standards-check-definition.feature`](../specifications/standards-check-definition.feature)
 - Rules: none in a catalog.
 - Decisions: Technical domain map, Decisions from review, "Who approves technical standards?", "Who owns AI governance for product AI agents?", "Who sets the backup and recovery requirements every product must meet?"
-- Cross-domain contracts it relies on: [`technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md`](technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md) (draft, written with this contract). Management Team: [`standards-exception-and-non-conformance-handling`](../../../management/knowledge-catalog/contracts/standards-exception-and-non-conformance-handling.md).
+- Cross-domain contracts it relies on: [`technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md`](technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md) (draft, written with this contract). None is written yet for the check definitions sent back to Reliability & observability practices (tech4-058). Management Team: [`standards-exception-and-non-conformance-handling`](../../../management/knowledge-catalog/contracts/standards-exception-and-non-conformance-handling.md).
 
 ## Open questions
 

@@ -40,12 +40,12 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: open
-        note: "Open: no context-map row carries it."
+        note: "From mgmt:capability/backup-and-recovery-requirements-approval, on a separate row Standards to Enterprise risk (fourth open register, mgmt4-056, row 1, option A). Whether it is always needed is open."
       - fact: "The emergency access arrangements"
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: false
         required: open
-        note: "Which accounts are held, never the credentials. Open: no context-map row carries it."
+        note: "Which accounts are held, never the credentials, on the row Workplace technology & support to Enterprise risk (fourth open register, mgmt4-056, row 2). Whether it is always needed is open."
       - fact: "The Management Team's own key-person dependency"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -56,10 +56,10 @@ operations:
         personal_data: false
         required: always
       - fact: "A Product Team's recovery results"
-        from: "open"
+        from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8). Open: no context-map row."
+        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8), on the row SRE to Enterprise risk; a report, never a gate on the team (fourth open register, mgmt4-056, row 3)."
       - fact: "What exercises of the plan showed"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -73,7 +73,6 @@ operations:
     guarantees: [3, 4, 5, 6, 7]
     errors:
       - "mgmt.undecided.continuity-plan-content-not-defined"
-      - "mgmt.undecided.continuity-input-link-not-agreed"
       - "mgmt.not-permitted.continuity-plan-is-not-a-decision"
       - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
     permission: "mgmt:permission/corporate-continuity-planning/propose-continuity-plan"
@@ -89,7 +88,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft goes forward for approval as the corporation's plan; nothing stands yet."
     open: true
-    open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); three inputs (Standards' backup and recovery requirements, emergency access, a Product Team's recovery results) cross no context-map row, so continuity-input-link-not-agreed stays, narrowed to them (open questions 3 and 7)."
+    open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); the three inputs that crossed no row (Standards' backup and recovery requirements, emergency access, a Product Team's recovery results) now each have a row (fourth open register, mgmt4-056), so continuity-input-link-not-agreed is no longer raised here (open questions 3 and 7)."
 
   - id: "mgmt:operation/corporate-continuity-planning/approve-continuity-plan"
     purpose: "Approve a drafted plan or revision so that it stands as the corporation's continuity plan."

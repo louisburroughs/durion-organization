@@ -49,7 +49,7 @@ operations:
         from: "pt:subdomain/devops"
         personal_data: false
         required: conditional
-        note: "A pipeline run that regenerates the catalog, on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8; contract open question 4). No cross-domain contract or event id yet."
+        note: "A pipeline run that regenerates the catalog, on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8; contract open question 4). Cross-domain contract pt:catalog/contract/devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration (draft, pt4-035); no event id yet."
       - fact: "The capability contracts"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
@@ -82,7 +82,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). The pipeline trigger and the result back travel on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8). Still open: no cross-domain contract or event id exists for that row. The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
+    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). The pipeline trigger and the result back travel on the two-way row DevOps and Contracts & MCP tool catalog (decided 10 December 2026, pt3-043.8). Its cross-domain contract is written as a draft (fourth open register, pt4-035). Still open: no event id exists for that row. The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/mcp-catalog-generation/check-mcp-catalog-inputs"
     purpose: "Check that every operation has complete API documentation and a permissions.yaml entry before or after generation."
@@ -174,5 +174,5 @@ events:
     operation: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
 
 open_questions:
-  - "The source of generation is OpenAPI.yaml and permissions.yaml after implementation (Product Ontology 7); the generation result has no row to the release decision in DevOps (contract open question 4)."
+  - "The source of generation is OpenAPI.yaml and permissions.yaml after implementation (Product Ontology 7); the generation result goes back to DevOps on the two-way row (pt3-043.8), with a draft cross-domain contract and no event id (contract open question 4; pt4-035)."
   - "The Technical Team's row 'MCP generators' has no cross-domain contract yet (contract open question 5)."

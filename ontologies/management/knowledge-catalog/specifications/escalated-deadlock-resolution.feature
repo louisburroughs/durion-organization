@@ -14,12 +14,14 @@
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087),
 #          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-035, mgmt4-036, bss4-059, pt4-038),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-09, P-35, R-12)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-# Not covered, because undecided: how long a stall lasts before the team is told; a team that resolves
-# the matter itself after escalating; which Management capability holds the operation that records a
-# referral to The Board (its role is the Management Team's Consensus facilitator, K-07). A hiring decision
+# Settled in the fourth open register (11 December 2026) and now covered: the stall notice (P-09); a team
+# that resolves the matter itself after escalating (pt4-038); the referral to The Board recorded in
+# Own-deadlock handling by the Management Team's Consensus facilitator (K-07, mgmt4-035). A hiring decision
 # still without consensus after the Management Team's input is settled by K-04: no vacancy, nobody handed over.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
@@ -125,25 +127,26 @@ Feature: Escalated deadlock resolution
     Given a team has escalated a decision to the Management Team
     And the Management Team cannot reach consensus on the resolution
     When the matter is referred to The Board
-    Then the referral is made and recorded on the Management side
+    Then the Management Team's Consensus facilitator records the referral in own-deadlock handling, as a team's matter
+    And the matter goes to The Board with no CEO-or-CTO step
     And Governance puts the matter to the board through board reporting
     And the status quo stands until The Board answers
 
-  # confirm-apply/BOARD-ANSWERS.md (C-02); open-register-3/REVISIT.md (E-2, E-3)
-  Scenario: The Board's answer comes back through Governance and binds the team
-    Given the Management Team could not agree on a team's escalated matter and referred it to The Board
+  # confirm-apply/BOARD-ANSWERS.md (C-02); open-register-3/REVISIT.md (E-2, E-3); open-register-4 (mgmt4-035, bss4-059)
+  Scenario: The Board's answer comes back through the Management Team and binds the team
+    Given the Management Team could not agree on a team's escalated matter that belongs to the team and referred it to The Board
     And The Board has answered it
-    When board reporting brings the answer in
-    Then Governance returns it to the team on the row that carried the matter out
+    When own-deadlock handling records the answer and passes it on
+    Then the answer is returned to the team on the row that carries the Management Team's decision back
     And the answer binds the team
-    And the team's Consensus facilitator records it as The Board's answer, apart from the team's own consensus
+    And the team's Consensus facilitator records it as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus
 
-  # confirm-apply/BOARD-ANSWERS.md (C-32), kept by open-register-3/REVISIT.md (E-2)
-  Scenario: The Board's answer on a hiring decision is direction, not a decision
+  # open-register-3/CONFIRMATIONS-3.md (K-03, K-04); open-register-4 (mgmt4-014: C-32's "direction" read as input)
+  Scenario: The Board's answer on a hiring decision is input, not a decision
     Given the Management Team could not agree on a team's escalated hiring decision and referred it to The Board
     And The Board has answered it
-    When board reporting brings the answer in
-    Then Governance returns it to the team on the row that carried the matter out as direction
+    When own-deadlock handling records the answer and passes it on
+    Then the answer is returned to the team on the row that carried the matter out as input
     And the team must still reach consensus itself
     And no vacancy is opened and nobody is handed over on The Board's answer alone
 
@@ -154,11 +157,35 @@ Feature: Escalated deadlock resolution
     And the team must reach consensus itself before anything proceeds
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
+  # open-register-4/BOARD-ANSWERS.md (P-09)
   Scenario: The Management Team cannot agree on the resolution
     Given a team has escalated a decision to the Management Team
-    When the Management Team cannot reach consensus on the resolution
-    Then the Management Team's own-deadlock route applies
-    And the escalating team is told that the matter has stalled
+    When the Management Team finds it cannot reach consensus on the resolution
+    Then the escalating team is told at once that the matter has stalled
+    And the notice says only that the matter has stalled and which step it is at
+
+  # open-register-4/BOARD-ANSWERS.md (P-09)
+  Scenario: A matter with no decision after 10 working days is reported as stalled
+    Given a team has escalated a decision to the Management Team
+    And 10 working days have passed with no Management Team decision
+    Then the escalating team is told that the matter has stalled and which step it is at
+    And it is told again every 10 working days until a decision is given
+
+  # open-register-4/FINAL-SET.md (pt4-038)
+  Scenario: A team that reaches consensus itself withdraws its escalation
+    Given a team has escalated a decision to the Management Team
+    And the team reaches consensus itself before the Management Team's decision comes back
+    When the team's Consensus facilitator withdraws the escalation
+    Then the resolution stops and nothing further is returned to the team
+    And a decision already handed back before the withdrawal stands as recorded
+
+  # open-register-4/BOARD-ANSWERS.md (R-12)
+  Scenario: The Management Team's Consensus facilitator receives the escalation
+    Given a team's Consensus facilitator sends an escalated decision
+    When it reaches the Management Team
+    Then the Management Team's Consensus facilitator receives it and checks that facilitation took place
+    And frames it for the Management Team's consensus under the conflict-of-interest rule and the executive decision list
+    And records the Management Team's decision
 
   # open-register-3/FINAL-SET.md (P-40)
   Scenario: A person with a stake gives facts and leaves the discussion
@@ -176,11 +203,14 @@ Feature: Escalated deadlock resolution
     And a treatment that meets a legal obligation binds
     And a risk above appetite is never accepted
 
-  Scenario: A service agreement disagreement between teams gets a perspective and is returned
+  # open-register-4/FINAL-SET.md (mgmt4-036, option A)
+  Scenario: A service agreement disagreement with Shared services management follows the Management Team's own route
     Given Business Support and Shared services management disagree on a service agreement
-    When the disagreement is brought to Governance
-    Then Governance gives a perspective
-    And the matter returns to the two sides without a decision
+    When the disagreement is raised
+    Then a Coaching & Advice member with no part in the service helps the two sides agree
+    And if they still disagree, the CEO or the CTO gives direction, then The Board answers
+    And the current agreement stays in force meanwhile
+    And it is not decided as an escalated deadlock
 
   Scenario: An unfulfilled-commitment escalation is sent back without a TMLU review
     Given a team escalates a matter about an unfulfilled commitment
