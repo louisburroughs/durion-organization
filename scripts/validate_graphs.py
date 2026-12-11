@@ -7,10 +7,16 @@ journey that is_a an abstract journey matches its shape or lists the difference
 in props.deviations (see "Abstract and concrete journeys" in _schemas/README.md),
 and that a journey's branches, branched uses edges and stage variants agree
 (see "Branches" in the same README).
-Usage: python3 scripts/validate_graphs.py   (needs PyYAML; uses jsonschema if installed)
+Each file is loaded through the Pydantic models in scripts/models.py (wave 1 of the
+semantic-tooling migration): a value of the wrong type or outside its listed values is an
+error, and a props key no model names is a warning. The checks below read the data the
+models loaded, which equals the file's data.
+Usage: python3 scripts/validate_graphs.py   (needs PyYAML and Pydantic; uses jsonschema if installed)
 """
 import glob, json, pathlib, sys
 import yaml
+from pydantic import ValidationError
+import models
 
 root = pathlib.Path(__file__).resolve().parent.parent / "ontologies"
 schema = json.loads((root / "_schemas/knowledge-graph.schema.json").read_text())
@@ -20,10 +26,17 @@ except ImportError:
     jsonschema = None
     print("note: jsonschema not installed; checking structure and references only")
 
-errors, ids, graphs = [], {}, []
+errors, warnings, ids, graphs = [], [], {}, []
 for path in sorted(glob.glob(str(root / "*/knowledge-graph/*.yaml"))):
     rel = pathlib.Path(path).relative_to(root.parent)
     data = yaml.safe_load(open(path)) or {}
+    try:
+        model = models.load(data)
+        data = models.dump(model)
+        warnings.extend(f"{rel}: {msg}" for msg in models.unlisted_keys(model))
+    except ValidationError as err:
+        # Keep checking the raw data, so the other errors are still reported.
+        errors.extend(f"{rel}: {msg}" for msg in models.validation_messages(err))
     if jsonschema:
         for e in jsonschema.Draft202012Validator(schema).iter_errors(data):
             errors.append(f"{rel}: {'/'.join(map(str, e.path))}: {e.message}")
@@ -43,7 +56,6 @@ for rel, data in graphs:
                 errors.append(f"{rel}: edge {e.get('from')} -[{e.get('type')}]-> {e.get('to')}: unknown {end} node")
 
 # Abstract and concrete journeys -------------------------------------------------
-warnings = []
 nodes = {n["id"]: n for _, d in graphs for n in d.get("nodes") or []}
 edges = [e for _, d in graphs for e in d.get("edges") or []]
 is_abstract = lambda i: bool((nodes.get(i, {}).get("props") or {}).get("abstract"))

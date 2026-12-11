@@ -42,6 +42,7 @@ guidelines/
   product-ontology/         rules for every product ontology (README + guides 01–07 and 09), how-to guide 08 and appendix
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
+scripts/models.py           Pydantic models of the graph files (read only); run it to prove the data loads unchanged
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
 scripts/generate_capability_maps.py  writes each team's capability-map.md, role-map.md and journey-map.md from its graph.yaml
 scripts/validate_catalog.py  checks every knowledge catalog against the graphs, the RAG manifests and itself
@@ -49,6 +50,7 @@ scripts/generate_catalog_index.py  writes index.md for each knowledge catalog an
 scripts/journey.py          takes one journey through phases 5 to 8: `next` (which journey), `plan` (the worklist and agent runs), `apply` (carries the agents' notes into errors.md, the glossaries, the graphs and the tools files, runs every check, writes the review notes)
 scripts/validate_tools.py   checks every tool design against the graphs, the contracts and the error vocabularies
 scripts/generate_tools.py   assembles each team's permissions.yaml, access-capabilities.yaml and lexicon.yaml from its operations files
+scripts/migration_baseline.py  wave 0 of the semantic-tooling migration: counts the content and saves every check's output to build/migration-baseline/ (not committed)
 scripts/generate_diagrams.py  writes each team's generated diagrams (subdomain links per domain, external parties, each other team, candidate roles) and the image blocks in context-map.md from the context-map tables and graph.yaml
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
@@ -133,7 +135,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Checks
 
 ```sh
-python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
+python3 scripts/validate_graphs.py         # needs PyYAML and Pydantic; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
 python3 scripts/generate_capability_maps.py --check # capability, role and journey maps match the graphs
 python3 scripts/validate_catalog.py        # catalog ids, links, sources, graph nodes and error codes resolve

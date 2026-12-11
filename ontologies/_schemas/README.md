@@ -82,6 +82,23 @@ A capability is `owned_by` the one role of its team that is accountable for it, 
 
 A capability node lists its catalog entry and its contract in `sources`. Between capabilities, `requires` means a precondition of the source is true only because the target produced it (in any journey); `precedes` means the source merely comes first in a journey; `triggers` means finishing or starting the source starts the target with no separate request; `parallel_with` means neither needs the other's output. These edges carry `props.basis` and `props.note` and come from the contracts' "Related capabilities" tables.
 
+**Property keys in use.** Every `props` key the four graphs use is listed below as it is (The Board, M2, 11 December 2026: listed with no change to the data). [`scripts/models.py`](../../scripts/models.py) gives each one a type; a key that is not listed still loads, and `scripts/validate_graphs.py` reports it as a warning. Keys this README did not describe before are marked *listed*.
+
+| On | Keys |
+| --- | --- |
+| `Team` | `subtitle` (*listed*) |
+| `Capability` | `status`, `basis` (`map` or `proposal`), `mode`, `mode_secondary`, `mode_reason`, `provider`, `abstract` (a slot) |
+| `Actor` | `status`, `basis` (`map`, `proposal`, or the decision that added the role, in words) |
+| `Journey` | `status`, `basis`, `kind`, `trigger`, `outcome`, `stages`, `hands_to` and `hands_from` (*listed*: the journeys or other work handed on or received, by id or in words), `abstract`, `branches`, `deviations` |
+| a journey's stage | `name`, `roles`, `gap`, `key`, `of` (*listed*: the abstract stage key a concrete stage follows), `note` (*listed*), `variants` |
+| `Rule` | `status`, `kind`, `rule_kind` |
+| `Document` | `status`, `kind`, `contract_kind` |
+| `Concept` | `status`, `glossary` |
+| `relates_to` edge | `role`, `home`, `subdomains`, `basis`, `note` (*listed*) |
+| `uses` edge | `stage`, `optional`, `branch`, `replaces`, `adds`, `basis` and `note` (*listed*) |
+| `requires`, `precedes`, `triggers`, `parallel_with` edges | `basis`, `note`, `condition` (*listed*: when the edge holds, in words), `branch` (*listed*, on one `precedes` edge) |
+| `owned_by`, `governed_by` edges | `basis` (*listed*) |
+
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
 
-Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML).
+Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML and Pydantic).
