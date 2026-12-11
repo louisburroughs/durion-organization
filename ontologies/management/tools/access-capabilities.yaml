@@ -1553,9 +1553,9 @@ access_capabilities:
   roles:
   - mgmt:role/continuity-and-emergency-coordinator
 - id: mgmt:access/emergency-declaration-and-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Join referrals to an emergency, close it and review its decisions
+  description: Record a further referral against an open emergency, record that an emergency is closed, and record the later review of the binding decisions taken during it.
+  described: true
   permissions:
   - mgmt:permission/emergency-declaration-and-coordination/record-joined-referral
   - mgmt:permission/emergency-declaration-and-coordination/record-emergency-closure
@@ -1656,9 +1656,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/enterprise-risk-register
-  label: TODO
-  description: TODO
-  described: false
+  label: Follow up a team's late risk report
+  description: Remind a team whose quarterly risk report is late and mark it "not reported" for the quarter when the report still does not arrive.
+  described: true
   permissions:
   - mgmt:permission/enterprise-risk-register/record-team-report-overdue
   basis: owned_by
@@ -2130,9 +2130,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/government-inquiry-response
-  label: TODO
-  description: TODO
-  described: false
+  label: Ask for holds and counsel during a government inquiry
+  description: Ask Records management & retention to widen or release the holds Compliance requested for an inquiry, and ask Disputes & claims to instruct outside counsel for it.
+  described: true
   permissions:
   - mgmt:permission/government-inquiry-response/request-legal-hold-widening
   - mgmt:permission/government-inquiry-response/request-legal-hold-release
@@ -2386,9 +2386,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/insurance-programme-management
-  label: TODO
-  description: TODO
-  described: false
+  label: Pass on an insurer's condition of employment
+  description: Pass Talent acquisition a condition of employment an insurer requires, with its source, to be published with the other conditions.
+  described: true
   permissions:
   - mgmt:permission/insurance-programme-management/hand-over-condition-required
   basis: owned_by
@@ -3192,9 +3192,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/obligations-register-publication
-  label: TODO
-  description: TODO
-  described: false
+  label: Give the register entry for a legally required condition
+  description: Give Talent acquisition the obligations-register entry of a condition of employment the law requires, so the published condition cites it.
+  described: true
   permissions:
   - mgmt:permission/obligations-register-publication/read-required-condition-entry
   basis: owned_by

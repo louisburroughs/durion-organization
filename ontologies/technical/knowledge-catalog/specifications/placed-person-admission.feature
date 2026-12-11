@@ -10,6 +10,8 @@
 # Policy content decided by The Board, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md,
 #          section 4): P-73 (no waiting period before a further ask) and P-74 (a decline record is kept 2 years, or until
 #          1 year after employment ends if later; draft, evidence still needed).
+# Fourth open register: tech4-068 (no readiness finding for a person declined at placement) and
+#          P-29 (a legal hold overrides disposal; draft).
 # Not covered, because undecided: where the record is kept; how disposal is confirmed.
 # See Open questions in capabilities/placed-person-admission.md.
 Feature: Placed person admission
@@ -65,5 +67,20 @@ Feature: Placed person admission
     Given the team has declined a placed person
     And a new assessment of the person has been made outside the Technical Team since the decline
     When a further placement of the same person into the same team is asked for soon after the decline
-    Then the ask is considered, because the new finding counts as a change
+    Then the ask is considered, because the new assessment counts as a change
     And no waiting period is applied
+
+  # Fourth open register, tech4-068: a readiness review is made only on a Technical Team member
+  Scenario: A readiness finding is never the change for a person declined at placement
+    Given the team has declined a placed person
+    When a further placement of the same person into the same team is asked for
+    Then the change it states is a new assessment made outside the Technical Team, or another change measured against what the decline record says would have to change
+    And no readiness finding is offered as the change, because the person is not a Technical Team member
+
+  # Draft: The Board, P-29 (fourth open register); evidence still needed
+  Scenario: A legal hold keeps a decline record past its disposal date
+    Given a decline record has reached the end of its keeping period
+    And a legal hold applies to it
+    When disposal falls due
+    Then the record is kept, unchanged, until the hold is lifted
+    And it is disposed of at the later of the hold's end and the end of its keeping period
