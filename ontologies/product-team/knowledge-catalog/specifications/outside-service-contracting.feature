@@ -109,3 +109,18 @@ Feature: Outside service contracting
     When the Product Team decides not to enter the deal
     Then no contract is passed on for signature
     And the Business Support Team neither approves nor refuses the team's decision
+
+  # Decision: pt4-054 (fourth open register); P-32 option A (fifth open register, The Board, 11 December 2026)
+  Scenario: A changed contract passes signature routing again before it is signed
+    Given a signed vendor contract of the team is renegotiated
+    And the amendment changes the price, the term, the scope or the terms
+    When the amended contract is to be signed
+    Then signature routing measures it again as it will stand after the change
+    And above either limit it takes the above-limit route
+
+  # Decision: bss3-024 (third open register); bss4-029 (fourth open register)
+  Scenario: Asking for a vendor check is the team's choice
+    Given the team is choosing a vendor, or renewing one
+    When the team asks Security policy & risk for a vendor check, with the vendor's evidence
+    Then nothing waits for the request
+    And the result the team gets back is advice, never an approval of the purchase

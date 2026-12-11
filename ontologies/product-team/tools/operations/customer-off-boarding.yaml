@@ -38,7 +38,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "A decided retirement comes from Product succession & continuity on the row 'One off-boarding case per customer on a retirement' (Customer Experience 9). A stopped subscription ended 90 days after the stop comes from Revenue collection & billing operations (Finance & Investor Relations 6; open register 3, P-34, draft)."
+        note: "A decided retirement comes from Product succession & continuity on the row 'One off-boarding case per customer on a retirement' (Customer Experience 9). A stopped subscription ended 90 days after the stop comes from Revenue collection & billing operations as 'The end of a long-stopped subscription', with billing's end date (Finance & Investor Relations 6; open register 3, P-34, draft; open register 5, pt5-063)."
       - fact: "What the contract obliges at the end"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
@@ -108,6 +108,7 @@ operations:
       - fact: "The call to end the subscription"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: true
+        note: "Received by pt:operation/subscription-order-handling/record-subscription-end on the widened row 112. For a subscription central billing has already ended after P-34's period, it carries billing's end date, from 'The end of a long-stopped subscription'; record-subscription-end records that end and never ends the subscription again (open register 5, pt5-063)."
       - fact: "The call to close the environment"
         to: "pt:subdomain/devops"
         personal_data: true

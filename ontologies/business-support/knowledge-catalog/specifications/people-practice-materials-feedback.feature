@@ -54,3 +54,10 @@ Feature: People-practice materials feedback
     When the 2 years have passed
     Then the piece of feedback is deleted
     And a grouped summary that led to a change is kept as long as the materials version it changed
+
+  Scenario: A legal hold pauses the deletion of feedback
+    Given a piece of feedback on the materials has been held for 2 years
+    And a legal hold covers that piece of feedback
+    When the 2 years have passed
+    Then the piece of feedback is not deleted while the hold applies
+    And the deletion declines that piece with "bss.declined.records-under-legal-hold"

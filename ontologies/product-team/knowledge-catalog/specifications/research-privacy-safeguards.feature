@@ -138,3 +138,11 @@ Feature: Research privacy safeguards
     When someone asks to use the material for that new use
     Then the material is not used for it
     And the use waits for the participant's fresh consent and the team's consensus, recorded by the Consensus facilitator
+
+  # Basis: fifth open register, pt5-058 (11 December 2026; Proposal), with P-42
+  Scenario: Fresh consent for a new use is recorded where the first consent was recorded
+    Given a practitioner's consent to take part was recorded in Research privacy safeguards
+    And the team has agreed a new use of the practitioner's research material by consensus, recorded by the Consensus facilitator
+    When the practitioner gives fresh, separate consent to that use
+    Then the fresh consent is recorded in Research privacy safeguards with a reference to the consensus record
+    And the material may be used for that use only

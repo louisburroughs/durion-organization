@@ -74,3 +74,17 @@ Feature: Billing service configuration
     Given a product is being wound down and its end date is set
     When billing for the product is to end
     Then its customers were given notice 60 days before the end date
+
+  # Rests on The Board's P-08, R-03 and P-12 (fifth open register, 11 December 2026, draft).
+  # The figures are P-35's and P-36's; state and provincial law is not checked (E-03 parked).
+  Scenario: The wind-down notice carries a fixed list of facts and is approved before it is sent
+    Given an AI agent has prepared a wind-down notice for a product being retired
+    When the Billing operations specialist approves it
+    Then the end date matches Product portfolio management's decision and is at least 60 days after sending
+    And the notice names the product, the date billing ends, that unused prepayments are refunded, and whom to contact
+    And it is sent in-app and by email
+
+  Scenario: A billing end date refused for a short notice period succeeds unchanged once the period has passed
+    Given a billing end date was refused because it was fewer than 60 days after the notice
+    When the same request is sent again once 60 days after the notice have passed
+    Then it succeeds unchanged

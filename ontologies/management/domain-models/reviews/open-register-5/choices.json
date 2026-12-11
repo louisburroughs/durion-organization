@@ -1,0 +1,1120 @@
+[
+ {
+  "ids": [
+   "mgmt5-041"
+  ],
+  "header": "Claims $",
+  "question": "The Board already set the claims limit as percentages of the yearly operating budget (the company's approved spending plan): how much the Disputes and claims lead may settle alone, and the level above which a matter is \"material\" and goes to Durion's board of directors (fourth register, policy P-01). The dollar amounts cannot be worked out until a budget exists. When should the dollar amounts be fixed?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Recalculate each year (Recommended)",
+    "description": "Dollar values worked out from each yearly operating budget and recorded in the policy."
+   },
+   {
+    "label": "Fix once",
+    "description": "Dollar values fixed once at the first operating budget; changed only by The Board."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the first operating budget is known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-042"
+  ],
+  "header": "Top cap",
+  "question": "A rule already says how high any team's own spending limit can go: the lower of a share of the team's yearly budget and a share of the company's yearly operating budget (policy P-03 and P-39 of the fourth register). The dollar figure cannot be worked out until the first operating budget exists. How should it be set?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Decide later, from the rule (Recommended)",
+    "description": "Decide when the first budget is approved; the rule gives the figure (2.5% of company budget; team limit the lower of that and 10% of its budget). Reviewed yearly."
+   },
+   {
+    "label": "Fixed dollars now",
+    "description": "The Board sets a fixed dollar figure now. No source gives one."
+   },
+   {
+    "label": "Round, fix for a year",
+    "description": "At the first budget, round the rule's result to a figure fixed until the next yearly review."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-043"
+  ],
+  "header": "Reserve %",
+  "question": "Before profit is shared with a product team, a reserve (an amount held back from operating profit) is taken (policy P-37). How should the size of the reserve be set?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Decide later (Recommended)",
+    "description": "Decide at the first operating budget, as P-37 already says; The Board sets the figure then."
+   },
+   {
+    "label": "Months of costs",
+    "description": "Reserve covers a number of months of the product's operating costs; The Board sets the number."
+   },
+   {
+    "label": "No reserve at first",
+    "description": "No reserve until a product first shows a positive period profit; The Board sets the figure then."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-044"
+  ],
+  "header": "Mgmt share",
+  "question": "Part of Durion's company-wide profit goes to the Management Team as its share (policy P-12). What percentage should that share be, and when?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Decide later (Recommended)",
+    "description": "Decide when the first audited yearly accounts are known; The Board sets the figure then."
+   },
+   {
+    "label": "Ceiling now, rate later",
+    "description": "The Board sets only a ceiling now; the rate waits for the first audited accounts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-045"
+  ],
+  "header": "Limit values",
+  "question": "Teams may buy, discount and sign contracts alone up to limits that The Board set in relative form on 10 December 2026 (policies P-31 and P-62 to P-64 of the fourth register). Only the dollar results wait for budgets. Should anything more be chosen now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Nothing more now (Recommended)",
+    "description": "Relative values already set (10% buying, 20% discount, one month's fees); dollars computed when each yearly budget is approved."
+   },
+   {
+    "label": "Fixed dollars per team",
+    "description": "Replace the percentages with fixed dollar values per team, set at the first operating budget."
+   },
+   {
+    "label": "Review after accounts",
+    "description": "Keep the percentages; The Board reviews them after the first audited yearly accounts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-046"
+  ],
+  "header": "Risk wording",
+  "question": "The risk appetite statement has six categories (decided in the fourth register, P-02). Each still needs a sentence saying how much risk Durion accepts, a level, and measures that show whether Durion is within it. What should be set now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Set most now (Recommended)",
+    "description": "Sentence, level and measures for all six categories now (drafts given); thresholds decided after four quarterly team risk reports. Needs evidence: level words."
+   },
+   {
+    "label": "Sentences only now",
+    "description": "Sentences now; levels and measures after the first enterprise risk report."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the first operating budget and headcount are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-047"
+  ],
+  "header": "Small items",
+  "question": "The Management Team may settle some small items without a collective decision. The list uses a limit of 0.5% of the annual operating budget (policy P-07), which the agent marked \"figure not checked\" and which no source supports. What should happen to this limit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Dollar figure at first budget",
+    "description": "Replace the percentage with a dollar figure fixed at the first operating budget; The Board sets it."
+   },
+   {
+    "label": "Keep 0.5% for now (Recommended)",
+    "description": "Keep 0.5% as provisional; confirm at the first budget. Figure not checked and not sourced."
+   },
+   {
+    "label": "Confirm 0.5% now",
+    "description": "The Board confirms 0.5% now and removes the \"not checked\" mark. Figure not sourced."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-048"
+  ],
+  "header": "Notices",
+  "question": "When a customer's payment is overdue Durion sends a stop notice, then reminders at 30 and 60 days; when a product is retired it sends a wind-down notice. What must each notice say, and how is it sent?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Billing provider templates",
+    "description": "Use the billing provider's standard templates; Durion sets only dates and amounts."
+   },
+   {
+    "label": "Fixed list, in-app, email (Recommended)",
+    "description": "Fixed list of facts per notice; in-app and email for all four. 90 days after the stop is not sourced. Needs evidence (legal side)."
+   },
+   {
+    "label": "Same facts, wind-down by email",
+    "description": "Same facts; wind-down notice by email to the billing contact only. Same unsourced 90-day figure."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-049"
+  ],
+  "header": "Chargebacks",
+  "question": "A card chargeback is when a customer's bank takes a payment back; Durion loses the money and pays a fee. Product teams share in a product's profit. Should lost chargebacks and their fees, and revenue from services sold with a product, count in that product's profit and loss when profit is shared?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Both count in the product (Recommended)",
+    "description": "Chargebacks and fees are product costs; services revenue is the product's revenue. Both count."
+   },
+   {
+    "label": "Chargebacks only",
+    "description": "Chargebacks and fees count in the product; services revenue is company-wide."
+   },
+   {
+    "label": "Neither counts",
+    "description": "Both are company-wide and count only in the P-12 base."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-050"
+  ],
+  "header": "Area pay",
+  "question": "Should pay for employees in high-wage areas of the US be adjusted? In the fourth register The Board chose to decide later (P-11): one South Carolina rate per role applies until Durion knows which states its people work in and has its first operating budget. What now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Keep deciding later (Recommended)",
+    "description": "One South Carolina rate per role in every US state until the states and the first budget are known."
+   },
+   {
+    "label": "No area bands, ever",
+    "description": "Rule out area bands for good: one published rate per role in every state."
+   },
+   {
+    "label": "Add area bands",
+    "description": "Add bands on top of the South Carolina rate for named high-wage areas. Needs evidence: state pay law."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-051"
+  ],
+  "header": "Device nudge",
+  "question": "When a returned-device request is overdue, may it be repeated, and how often? (This depends on the item mgmt5-034, settled in round 2 as: it repeats, at the interval chosen here.)",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Separate repeat interval",
+    "description": "A separate repeat interval; The Board sets the figure."
+   },
+   {
+    "label": "Same as first flag (Recommended)",
+    "description": "Repeat at the interval of the first overdue flag (at most 30 calendar days; not checked against law)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the state wage-law research on device cost recovery is answered."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-052"
+  ],
+  "header": "Retry: date",
+  "question": "A billing end date set earlier than the wind-down notice allows is refused (refusal code mgmt.not-permitted.billing-end-before-wind-down-notice-period). May the caller send the same request again later, or must it change the request first?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Retry after change",
+    "description": "The caller must set a new end date before trying again."
+   },
+   {
+    "label": "Retry yes, wait (Recommended)",
+    "description": "The same request works unchanged after 60 days from the notice. Figure not sourced."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-053"
+  ],
+  "header": "Retry: state",
+  "question": "When Durion cannot yet say which state's unclaimed-property law applies (refusal code mgmt.undecided.unclaimed-property-state-not-known), may the same request be tried again once that is decided?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Retry after change (Recommended)",
+    "description": "The request works once the applicable state is decided."
+   },
+   {
+    "label": "Never retry",
+    "description": "Each case goes to a person."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-063"
+  ],
+  "header": "Masking",
+  "question": "Before product material goes to a sandbox (a test area) or to reverse engineering, personal data in it must be masked. The Board already set that masking happens (fourth register, C-05) but no method. Which method?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Remove personal data (Recommended)",
+    "description": "Empty or replace personal fields with synthetic values; clear free text; nothing reversible leaves the Product Team. Privacy officer approves."
+   },
+   {
+    "label": "Reversible pseudonyms",
+    "description": "Allow reversible pseudonyms if the key stays inside, and a re-identification check passes first."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the research on legal standards for de-identified data. Needs evidence."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-064"
+  ],
+  "header": "Archive time",
+  "question": "Durion's archive keeps retired methods, templates, training offers and reporting standards. How long should it keep a retired item?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "One period from withdrawal (Recommended)",
+    "description": "One period for retired reference material, counted from withdrawal; The Board sets the figure."
+   },
+   {
+    "label": "While anything cites it",
+    "description": "Keep while any record or published item still cites it; then dispose (marketing agent: plus a further period The Board sets)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the retention schedule and for the archive's size and use."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-065"
+  ],
+  "header": "Merged line",
+  "question": "To protect small teams, the usage line for a confidential service is merged into the next period's line (bss4-057). Policy P-15 of the fourth register also says the reason is sent to Enterprise risk (the Management Team's function that tracks company risks). Does the reason go to Enterprise risk when the confidential-service line is merged?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No reason on merge (Recommended)",
+    "description": "No reason when merged. A reason only when the line is withheld after a number of periods The Board sets; never a count or team."
+   },
+   {
+    "label": "Reason on every merge (Recommended)",
+    "description": "Send a reason to Enterprise risk each time the line is merged (period, no count or team). Risk: the reason could point to a small team."
+   },
+   {
+    "label": "No reason at all",
+    "description": "Nothing goes to Enterprise risk; the merge rule alone protects the line."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until a line has actually been merged."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-066"
+  ],
+  "header": "TMLU revise",
+  "question": "Business Support keeps each member's TMLU (the member's recorded responsibilities) for a set period after the member leaves (policy P-20 of the fourth register; the length of the period is still open as research item bss5-091). When a TMLU is revised, does a new period start?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Replaced version starts a period (Recommended)",
+    "description": "Each replaced version starts its own period; the current version's period starts when replaced or the member leaves."
+   },
+   {
+    "label": "Keep all, dispose together",
+    "description": "No new period on revision; all versions go together after the member leaves."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the research on the period's length."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-067"
+  ],
+  "header": "Multi credit",
+  "question": "A team may give a customer a credit up to one month's fee of the product it concerns (policy P-17 of the fourth register), and no more than the dollar cap (question P-02). How should a credit that concerns several products be counted?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Split by product (Recommended)",
+    "description": "Split the credit by product; each part is tested against that product's monthly fee; the dollar cap covers the whole credit."
+   },
+   {
+    "label": "Add up the fees",
+    "description": "Test the whole credit against the sum of the products' monthly fees, with the dollar cap on top."
+   },
+   {
+    "label": "Always over the limit",
+    "description": "Treat any multi-product credit as over the limit; it follows the over-limit path."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until customers use more than one product."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-065"
+  ],
+  "header": "Sandbox line",
+  "question": "The Technical Team's operating budget has a line for sandboxes (test areas). Policy P-23 takes 10% of that line for some purpose, but the size of the line itself is not set. How should it be set?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Team decides at first budget",
+    "description": "The team sets the line at its first operating budget; P-23's 10% applies to it."
+   },
+   {
+    "label": "The Board sets dollars now",
+    "description": "The Board sets a dollar figure now; the team's budget must include at least that."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-066"
+  ],
+  "header": "Sandbox keep",
+  "question": "When a sandbox is retired, Durion holds several kinds of record: its definition and change history, upkeep and isolation records, access and read logs, and spending records (policy P-24). How long should each kind be kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Keep all until research",
+    "description": "Dispose of nothing yet; The Board sets one period per kind after the spending-records research."
+   },
+   {
+    "label": "Use P-71's periods",
+    "description": "Reuse P-71: write-up periods (register plus one year); access logs 90 days; spending records wait."
+   },
+   {
+    "label": "Hand to Business Support",
+    "description": "Business Support's retention schedule sets all the periods; this domain sets none."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-067"
+  ],
+  "header": "Public data",
+  "question": "Public data that is about identifiable people (for example, information on a public web page) could be useful in a sandbox for developing tools. May it go in?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Keep it out (Recommended)",
+    "description": "Public data about an identifiable person counts as personal and stays out. Needs evidence."
+   },
+   {
+    "label": "Mask first",
+    "description": "It may enter only after masking by the method chosen in question P-14."
+   },
+   {
+    "label": "Allow unless customer or joined",
+    "description": "Allowed unless the person is a customer or the data is joined with other data about them."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-068"
+  ],
+  "header": "Mandatory",
+  "question": "Sometimes a change is mandatory by a fixed date and needs a replacement vendor. Should Durion's method for making the change (and the tooling for it) wait until the vendor is chosen (the build-or-buy result)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Do not wait (Recommended)",
+    "description": "Method and tooling go ahead; vendor-dependent parts follow the build-or-buy result; the fixed date stands."
+   },
+   {
+    "label": "Wait for the result",
+    "description": "Method and tooling wait for the build-or-buy result; the fixed date does not move."
+   },
+   {
+    "label": "Date setter decides",
+    "description": "The method waits; whoever set the fixed date decides whether to move it."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first such mandatory change."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-069"
+  ],
+  "header": "Tech share",
+  "question": "Part of company-wide profit goes to the Technical Team (policy P-12). When is it paid, and what percentage?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Timing set; % later (Recommended)",
+    "description": "Paid yearly after year-end close and audit; The Board sets the percentage after the first audited accounts."
+   },
+   {
+    "label": "Set % now",
+    "description": "The Board sets the percentage now and reviews it after the first audited accounts."
+   },
+   {
+    "label": "Decide both later",
+    "description": "Decide timing and percentage together after the first audited accounts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-070"
+  ],
+  "header": "Tech TMLU",
+  "question": "How long should the Technical Team keep a member's TMLU (recorded responsibilities) after the member leaves?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Same as Business Support (Recommended)",
+    "description": "Keep 3 years after the member leaves or the TMLU is replaced, as for Business Support and the Management Team. Needs evidence."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for research on employment-record retention law. Needs evidence."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-070"
+  ],
+  "header": "New product",
+  "question": "The Board accepted a standing default for new products (policy P-36 of the fourth register): a review, never automatic closure, opens when losses exceed the venture's spending envelope for two consecutive quarters or a milestone is missed by more than one quarter. The figures are marked \"not checked against a Durion number\". What now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Each venture sets triggers",
+    "description": "No default figures; each venture's authorization sets its own review triggers."
+   },
+   {
+    "label": "Keep the default (Recommended)",
+    "description": "Keep P-36's default (two quarters of losses; a milestone one quarter late). Figures not checked."
+   },
+   {
+    "label": "Envelope used up",
+    "description": "No quarter count: review when the envelope is used up or the time box ends."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first venture and its envelope."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-071"
+  ],
+  "header": "Aggregated",
+  "question": "Feedback evidence is used only when \"aggregated\" so that no person can be picked out. What group size counts as aggregated?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Minimums for customers and people (Recommended)",
+    "description": "Each figure needs a minimum of customers and a minimum of people; both set by The Board. Needs evidence."
+   },
+   {
+    "label": "Use P-15's 5 people (Recommended)",
+    "description": "At least 5 people per figure, as P-15 already sets for other reports; a customer-account minimum set by The Board."
+   },
+   {
+    "label": "Higher for free text",
+    "description": "A higher minimum for free-text or cross-referenceable feedback; The Board sets it."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for de-identification guidance or for typical group sizes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-072"
+  ],
+  "header": "Measures",
+  "question": "Six support measures are already decided (P-39 of the fourth register): time to first response, time to resolution, share resolved without escalation, share reopened, complaints, and satisfaction. The exact rule for computing them is not recorded. How should they be computed?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Monthly, medians, whole team (Recommended)",
+    "description": "Monthly figures over resolved cases; times as medians; complaints counted apart; satisfaction share. Scale and business-hours rule set by The Board."
+   },
+   {
+    "label": "Means, not medians",
+    "description": "As the first option, but times are means, not medians."
+   },
+   {
+    "label": "Per product and total",
+    "description": "As the first option, but times are given per product and for the whole team."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-073"
+  ],
+  "header": "Held share",
+  "question": "When a team's profit share or bonus portion is held back (a nil allocation, or a leaver's unpaid rest under policy P-08), P-08 says only that it \"stays in the team's share\". What happens to it?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Carry into next allocation (Recommended)",
+    "description": "Held portion is carried into the team's next allocation; no recalculation. Needs evidence: deferred-pay rules."
+   },
+   {
+    "label": "Lapses at year end",
+    "description": "The held portion returns to company-wide profit at the end of the financial year."
+   },
+   {
+    "label": "Kept some periods",
+    "description": "Kept for a number of periods The Board sets, then returns to the company."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first audited accounts and the first allocations."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-074"
+  ],
+  "header": "Cost split",
+  "question": "Profit shared with a product team depends on how costs are split between products. Durion uses an interim, provisional method until one is agreed (profit itself is defined: P-37 and C-04). Which method should Durion adopt?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Direct costs only (Recommended)",
+    "description": "Products carry only their direct costs; corporate costs are not split across products."
+   },
+   {
+    "label": "Shared costs by a driver (Recommended)",
+    "description": "Direct costs plus shared costs split by a driver (such as usage or headcount) that The Board names."
+   },
+   {
+    "label": "Shared costs by revenue",
+    "description": "Direct costs plus all shared costs split by each product's share of revenue."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first operating budget or the first audited accounts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-075"
+  ],
+  "header": "Failing prod",
+  "question": "When should a product be reviewed as failing? Policy P-36 and C-08 settle only incubation (new products). The Product Team's agent proposes this for established products; the half for failing teams is question P-31.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Named signals (Recommended)",
+    "description": "Review opens when signals hold for a period (losses over budget, falling health, uncovered dependency); The Board sets figures and periods."
+   },
+   {
+    "label": "Case by case",
+    "description": "No company-wide criteria; Product portfolio management sets triggers per product."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for operating results from the first products."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-075 (teams half)"
+  ],
+  "header": "Failing team",
+  "question": "When should a Product Team be reviewed as failing? The half for products is question P-30. Declaring a team failing is outside the team's authority and belongs to Product portfolio management.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Standing signals",
+    "description": "A review opens when named signals occur (losses, repeated deadlocks, empty responsibilities, missing risk reports). The Board sets counts and periods."
+   },
+   {
+    "label": "Case by case",
+    "description": "No standing criteria; judged case by case, with the team heard first."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for operating data from the first Product Teams."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-076"
+  ],
+  "header": "Renegotiate",
+  "question": "A team that signs a vendor contract within its limit (policy P-31 of the fourth register) may later change it. Is a renegotiated contract measured against the limits again? (Round 2 treats the consented text as team wording; it is offered here in case The Board treats it as policy.)",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Re-measure on changes (Recommended)",
+    "description": "Re-check a change to price, term, scope or terms as a new contract; an unchanged renewal is not re-checked."
+   },
+   {
+    "label": "No re-check",
+    "description": "No re-check; the limit applies only at first signing."
+   },
+   {
+    "label": "Re-check if value grows",
+    "description": "Re-check only a change that raises the contract's value or lengthens its term."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt5-078"
+  ],
+  "header": "Share base",
+  "question": "Shares of profit go to the Management Team, Business Support and the Technical Team (policy P-12). What are those shares measured on, as it affects the Product Team's profit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Company-wide, measured once (Recommended)",
+    "description": "Shares are taken once from company-wide distributable profit; not charged to products; percentages wait for audited accounts."
+   },
+   {
+    "label": "Charged to each product",
+    "description": "Charge each product its proportion and deduct before the Product Team's share."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first audited yearly accounts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-058",
+   "bss5-070",
+   "tech5-074",
+   "pt5-079"
+  ],
+  "header": "Member count",
+  "question": "At the end of each period every team (Management, Business Support, Technical, Product) must give Service usage and demand reporting its number of members, as a number only, with no names (decided in the fourth register, bss4-056). Reports use it for the small-group rule: a group under 5 is merged or left out. Which role in each team gives the number? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Each team's membership role (Recommended)",
+    "description": "The role that handles joining, hiring and leaving gives the number in each team."
+   },
+   {
+    "label": "TMLU record keeper",
+    "description": "The keeper of members' TMLUs counts members with a current TMLU. Counts TMLUs, not members."
+   },
+   {
+    "label": "Other Management role",
+    "description": "Management Team only: the responsibilities steward or the budget steward gives the count."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-059"
+  ],
+  "header": "Treasury",
+  "question": "Who owns the access capability for releasing a payment run (mgmt:access/treasury-controls-administration): the Treasurer or the Financial controller? Earlier decisions (R-13, R-27, K-11) put releasing payment runs with the Financial controller, but the generated capability still names the Treasurer.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Financial controller (Recommended)",
+    "description": "The Financial controller owns the capability; the Treasurer contributes."
+   },
+   {
+    "label": "Split the capability",
+    "description": "The Treasurer keeps the capability; release becomes a separate capability owned by the Financial controller."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-060"
+  ],
+  "header": "Wind-down",
+  "question": "An AI agent can prepare a wind-down notice (the notice that a product is retired and billing will end), but a human must approve it. Which role approves? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Financial controller",
+    "description": "The Financial controller approves, because the end date also drives period close."
+   },
+   {
+    "label": "Billing operations specialist (Recommended)",
+    "description": "A Billing operations specialist other than the requester approves. The 60-day minimum is not sourced."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-071"
+  ],
+  "header": "Requester",
+  "question": "Which Technical Team role asks Business Support for screening and training when the team opens a vacancy? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Membership coordinator (Recommended)",
+    "description": "The Membership coordinator makes both requests after the team's consensus; the Talent pathway steward contributes."
+   },
+   {
+    "label": "Split between two roles",
+    "description": "The Membership coordinator requests screening; the Talent pathway steward requests training."
+   },
+   {
+    "label": "Consensus facilitator",
+    "description": "The Consensus facilitator requests both."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-072"
+  ],
+  "header": "Stage 3",
+  "question": "When a team's purchase is over its limit, it goes through the over-limit purchase advice journey (R-31). At stage 3 the CEO decides and the Corporate secretary records the exception. Does the Financial controller (the role that checks the books and cash) also stay at stage 3? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Remove the controller (Recommended)",
+    "description": "The Financial controller leaves stage 3; the CEO decides and the Corporate secretary records."
+   },
+   {
+    "label": "Keep as contributor",
+    "description": "The Financial controller stays as a contributor who confirms the budget and cash; it does not decide."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-073"
+  ],
+  "header": "Masking role",
+  "question": "Which role does the masking of personal data in product material before it goes to a sandbox or reverse engineering? (The method is question P-14; one Product Team operation does the hand-over, per round 2, X16.) A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Product Team role masks (Recommended)",
+    "description": "The Product Team role that hands over the material masks it; the Privacy officer owns the method and checks on request."
+   },
+   {
+    "label": "Privacy officer masks",
+    "description": "The Privacy officer masks every hand-over itself."
+   },
+   {
+    "label": "Data steward owns method",
+    "description": "The Data steward owns the method; the Privacy officer contributes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-074"
+  ],
+  "header": "TMLU roles",
+  "question": "Business Support has two roles: the TMLU record keeper (keeps members' recorded responsibilities) and the consensus steward (sends a matter to the team and records its decision). How are they held? (The register marked this \"needs evidence\"; the agent says it is not a law question.)",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Chosen by consensus, rotate (Recommended)",
+    "description": "Each role is held by a member chosen by consensus and rotating at the quarterly TMLU review; the two roles stay apart."
+   },
+   {
+    "label": "One member holds both",
+    "description": "One member holds both roles at a time."
+   },
+   {
+    "label": "Different rotation",
+    "description": "The steward changes for each decision; the keeper serves a fixed year."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-072"
+  ],
+  "header": "Mentor",
+  "question": "Policy P-31 says the Mentor role is held by a member \"by the team's consensus\". Which role proposes a member for it and checks that the member is not in development? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Talent pathway steward (Recommended)",
+    "description": "The Talent pathway steward proposes a member and checks the condition; the team decides by consensus."
+   },
+   {
+    "label": "TMLU steward",
+    "description": "The TMLU steward is accountable; the Talent pathway steward contributes."
+   },
+   {
+    "label": "Consensus facilitator",
+    "description": "The Consensus facilitator is accountable; the Talent pathway steward contributes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech5-073"
+  ],
+  "header": "Steward",
+  "question": "Which role gives a member the Talent pathway steward role? A role is a named set of responsibilities, not a person.",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "TMLU steward (Recommended)",
+    "description": "The TMLU steward is accountable; the Consensus facilitator convenes the consensus."
+   },
+   {
+    "label": "Consensus facilitator",
+    "description": "The Consensus facilitator is accountable; the TMLU steward records."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-078",
+   "bss5-089",
+   "bss5-090",
+   "bss5-091",
+   "tech5-077",
+   "tech5-081",
+   "tech5-082",
+   "tech5-083",
+   "pt5-083",
+   "pt5-089"
+  ],
+  "header": "Research now",
+  "question": "Ten evidence items (questions of law that need research) can start now, because the websites they need loaded. The research would cover US federal law and, where a Canadian page loads, Canadian federal law, and each finding would say plainly that state and provincial law was not checked. Findings go in a research report; no research note is added to the library until question E-02 is answered. Should the research start now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Research them now (Recommended)",
+    "description": "Research now. US federal and Canada-federal law only; each finding says states were not checked."
+   },
+   {
+    "label": "Wait, then one run",
+    "description": "Wait until E-02 to E-04 are answered, then research everything in one run."
+   },
+   {
+    "label": "Park all evidence",
+    "description": "Park all evidence items for now."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-075",
+   "bss5-077",
+   "bss5-079",
+   "bss5-081",
+   "bss5-082",
+   "bss5-086",
+   "tech5-075",
+   "tech5-078",
+   "tech5-079",
+   "tech5-080",
+   "pt5-080"
+  ],
+  "header": "Licences",
+  "question": "In the fourth register The Board agreed to add 26 research notes to Durion's library after a licence check (is Durion allowed to store the source text?). That has not been carried out: no proposed note is in any library list, and the only licence work done is a correction for the Cornell legal site (linked, not stored). Canadian government pages, OWASP, California statute PDFs and NIST pages are still unchecked. Eleven items wait on this. What should happen?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Run the check first (Recommended)",
+    "description": "Run the licence check first in the next research run, then add the notes that pass."
+   },
+   {
+    "label": "Add federal notes only",
+    "description": "Add now only notes based on US federal government works; hold the rest."
+   },
+   {
+    "label": "Park the notes",
+    "description": "Park the notes; the 11 items stay as they are."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-061",
+   "mgmt5-062",
+   "mgmt5-063",
+   "mgmt5-064",
+   "mgmt5-065",
+   "bss5-080",
+   "bss5-083",
+   "bss5-084",
+   "bss5-085",
+   "bss5-087"
+  ],
+  "header": "States list",
+  "question": "Ten items cannot be researched until The Board says in which US states and Canadian provinces Durion has people and customers. The same list holds back the state part of about 20 other items. It is a fact about Durion, so only The Board can give it. In the fourth register The Board parked it, and that still stands. State research also needs new websites on the allow-list, which the librarian would name once the list exists. What now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "The Board lists them (Recommended)",
+    "description": "The Board lists the states and provinces with Durion people and customers; research then covers each."
+   },
+   {
+    "label": "List for some topics",
+    "description": "List them only for a few topics, such as unclaimed property and final pay."
+   },
+   {
+    "label": "Park it again",
+    "description": "Park it again; answers stay US federal only."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-088",
+   "pt5-081",
+   "pt5-082",
+   "pt5-084",
+   "pt5-086",
+   "mgmt5-066"
+  ],
+  "header": "Blocked URLs",
+  "question": "Five government websites on the research allow-list did not load (the Delaware code, Canada's laws, the Canadian anti-spam and broadcast regulators, and the Canadian ethics site), and the accounting-standards site (fasb.org) gave no citable page in one search. No read of any of them is recorded, and no agent has proposed a way to fix access. Six items depend on them. What now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Keep listed, retry (Recommended)",
+    "description": "Keep them on the list and retry in the next run; report which still fail."
+   },
+   {
+    "label": "Make them reachable",
+    "description": "Have the sites made reachable for the research agents before the next run."
+   },
+   {
+    "label": "Drop dependent items",
+    "description": "Drop the six dependent items until the sites work."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-076",
+   "tech5-076",
+   "pt5-090"
+  ],
+  "header": "Unstated law",
+  "question": "Three items cannot be researched because no law, place or exact question is given: what facts about a member's commitments Team Management may record (bss5-076), the evidence behind the permission-mapping standard (tech5-076), and which law is behind the \"needs evidence\" flag on the Go-to-Market refund and notice points (pt5-090). The research librarian will not guess one. What now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Owners state the question (Recommended)",
+    "description": "Each owning agent states the legal question first; then the librarian researches it."
+   },
+   {
+    "label": "Drop the flags",
+    "description": "Remove the \"needs evidence\" flags and treat them as Durion's own choices."
+   },
+   {
+    "label": "Leave open",
+    "description": "Leave them open."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt5-067"
+  ],
+  "header": "Positivity",
+  "question": "Who owns the intellectual property in Positivity (Durion's product)? The Board answered \"currently undecided\" in the fourth register. Research cannot change that: it depends on decisions outside Durion. Research could only list what each choice would need once those decisions exist. Do you want to decide now?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Keep undecided (Recommended)",
+    "description": "Keep \"currently undecided\", as The Board answered before."
+   },
+   {
+    "label": "Decide now",
+    "description": "Decide now: Durion owns it outright, a licence, or a consortium."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-060"
+  ],
+  "header": "Deadlock",
+  "multiSelect": false,
+  "question": "When does a Management Team matter count as a deadlock, so its own route starts (coaching, then the CEO or CTO, then the board of directors)? The glossary now says 'not defined'.",
+  "options": [
+   {
+    "label": "After direct discussion (Recommended)",
+    "description": "Proposal by mgmt-team-management: deadlock once the team has discussed it directly and not reached consensus. Executive-list and reserved matters are referred as the list says."
+   },
+   {
+    "label": "Leave undefined",
+    "description": "Glossary keeps 'not defined'; the team decides case by case when to call coaching."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss5-061"
+  ],
+  "header": "Sole trader",
+  "multiSelect": false,
+  "question": "Can a vendor be one individual (a sole trader), and how is that person recorded?",
+  "options": [
+   {
+    "label": "Yes, trading name only (Recommended)",
+    "description": "Proposal by bss-procurement-advisory, accepted by data management & security: a sole trader can be a vendor, recorded by trading name only (as bss4-054 already does); privacy rules apply."
+   },
+   {
+    "label": "Leave open",
+    "description": "Glossary keeps 'not recorded'; Privacy & data protection decides later."
+   }
+  ]
+ }
+]

@@ -403,7 +403,7 @@ Investigates an employee's complaint about pay or hours and corrects pay where i
 
 ### Investigating a complaint about a Management Team member
 
-Investigates a complaint about a Management Team member below C-level, received in Governance, and passes the findings to the C-level executives who decide.
+Investigates a complaint about a Management Team member below C-level, received in Governance, and passes the findings to the C-level executives who decide. When every holder of the Employee relations investigator role is the subject of the complaint or named in it, Employment & separation asks Procurement to engage the outside employee relations investigator as a corporate purchase, and that investigator passes the findings to the deciding role only (R-02; mgmt5-017).
 
 - **Kind:** event
 - **Trigger:** Governance passes on a complaint about a Management Team member who is not a C-level executive
@@ -414,10 +414,10 @@ Investigates a complaint about a Management Team member below C-level, received 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt of the complaint from Governance | Management member complaint intake, Complaint investigation | Governance rules steward, Employee relations investigator |
-| 2 | Check that no investigator is the subject<br>*Gap:* Where the investigator role is held by the person complained about, who steps in is not decided beyond 'nobody investigates themselves'. | Complaint investigation, Conflict-of-interest rule setting | Employee relations investigator |
+| 2 | Check that no investigator is the subject | Complaint investigation, Conflict-of-interest rule setting | Employee relations investigator |
 | 3 | Protection and support for the complainant | Complainant protection and support | Well-being and safety coordinator |
-| 4 | Investigation | Complaint investigation | Employee relations investigator |
-| 5 | Passing of findings to the C-level executives | Complaint investigation, Executive decision list | Employee relations investigator, Chief executive officer (CEO), Chief technology officer (CTO) |
+| 4 | Investigation | Complaint investigation | Employee relations investigator, Outside employee relations investigator |
+| 5 | Passing of findings to the C-level executives | Complaint investigation, Executive decision list | Employee relations investigator, Outside employee relations investigator, Chief executive officer (CEO), Chief technology officer (CTO) |
 
 ### Handling a report about Governance
 
@@ -1464,7 +1464,7 @@ Pursues what a supplier or any other party owes the corporation, from the report
 
 ### Allocating capital and funding envelopes across the product portfolio
 
-Turns the corporate strategy and the portfolio's investment cases into a funding envelope for each product and team that the books can track.
+Turns the corporate strategy and the portfolio's investment cases into a funding envelope for the portfolio and for each Product Team venture within it, that the books can track.
 
 - **Kind:** cycle
 - **Trigger:** A capital planning round opens, or the strategy, the cash position or the portfolio changes materially

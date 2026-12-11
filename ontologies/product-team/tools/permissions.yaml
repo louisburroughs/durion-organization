@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the team's request for a new, revised or retired standard, with its need and reasons, to the Technical Team's standards intake.
+  described: true
 - id: pt:permission/architecture-and-framework-selection/record-exception-decision
   capability: pt:capability/architecture-and-framework-selection
   kind: command
@@ -1706,6 +1706,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what customer interviews, surveys or observation found, working from research material that is personal data of the people who took part.
   described: true
+- id: pt:permission/customer-discovery-research/record-new-use-consent
+  capability: pt:capability/customer-discovery-research
+  kind: command
+  operations:
+  - pt:operation/customer-discovery-research/record-new-use-consent
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-discovery-research/read-discovery-findings
   capability: pt:capability/customer-discovery-research
   kind: query
@@ -1794,8 +1804,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of an environment whose migration failed or was declined, and customer data copied into it, once P-18's period has passed and a fresh legal-hold check shows no hold.
+  described: true
 - id: pt:permission/customer-environment-and-data-migration/read-customer-environment-setup
   capability: pt:capability/customer-environment-and-data-migration
   kind: query
@@ -2244,8 +2254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Withdraw the team's escalation when the team reaches consensus on the matter itself before the Management Team's decision comes back, telling Governance only that it is settled in the team, and when.
+  described: true
 - id: pt:permission/deadlock-escalation/record-escalation-outcome
   capability: pt:capability/deadlock-escalation
   kind: command
@@ -2514,8 +2524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Close the team's record of a request for facilitation when Business Support reports that the help has ended.
+  described: true
 - id: pt:permission/feature-implementation/propose-feature-change
   capability: pt:capability/feature-implementation
   kind: command
@@ -2584,8 +2594,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Issue, for one improvement under review, what the body of feedback holds about it, aggregated and anonymised, to Improvement outcome review only; a figure below the minimum number of customers or people is left out, and no person is named unless the privacy check is done.
+  described: true
 - id: pt:permission/feedback-loop-closure/propose-feedback-reply
   capability: pt:capability/feedback-loop-closure
   kind: command
@@ -2804,8 +2814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI's help, what an imposed change does to the product and any binding date it carries.
+  described: true
 - id: pt:permission/imposed-change-assessment/record-imposed-change-assessment
   capability: pt:capability/imposed-change-assessment
   kind: command
@@ -2814,8 +2824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the Product engineer's assessment of an imposed change for Roadmap prioritization.
+  described: true
 - id: pt:permission/imposed-change-assessment/read-imposed-change-assessment
   capability: pt:capability/imposed-change-assessment
   kind: query
@@ -2824,8 +2834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the recorded assessment of an imposed change.
+  described: true
 - id: pt:permission/improvement-outcome-review/propose-outcome-conclusion
   capability: pt:capability/improvement-outcome-review
   kind: command
@@ -3284,8 +3294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: End the cover for a member who does not return, once the team has reallocated the responsibilities by consensus.
+  described: true
 - id: pt:permission/mandatory-change-planning/propose-plan
   capability: pt:capability/mandatory-change-planning
   kind: command
@@ -3454,8 +3464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check a drafted piece of marketing material against Business Support's compliance guidance and checklists, and propose whether it passes; a proposal releases nothing.
+  described: true
 - id: pt:permission/marketing-material-compliance-check/approve-compliance-check-result
   capability: pt:capability/marketing-material-compliance-check
   kind: command
@@ -3464,8 +3474,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed check result, so the piece is recorded as passed and may be released or used.
+  described: true
 - id: pt:permission/marketing-material-compliance-check/decline-compliance-check-result
   capability: pt:capability/marketing-material-compliance-check
   kind: command
@@ -3474,8 +3484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: 'Decline a proposed check result: the piece has not passed and is changed or dropped.'
+  described: true
 - id: pt:permission/marketing-material-compliance-check/read-compliance-check-result
   capability: pt:capability/marketing-material-compliance-check
   kind: query
@@ -3484,8 +3494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether a piece of marketing material has passed the team's own check; changes nothing.
+  described: true
 - id: pt:permission/marketing-materials-production/propose-material
   capability: pt:capability/marketing-materials-production
   kind: command
@@ -3604,8 +3614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take in Employment & separation's notice of a departure that is not a resignation and tell the roles who handle the team's side.
+  described: true
 - id: pt:permission/member-departure-handling/hand-over-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -3714,6 +3724,26 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
+  description: Read Business Support's list of fitting recruiting partners, for the team's consensus on whether to use one and which.
+  described: true
+- id: pt:permission/member-selection-and-hiring/request-partner-search
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-partner-search
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/request-partner-engagement-help
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-partner-engagement-help
+  personal_data: false
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: pt:permission/member-selection-and-hiring/record-team-selection
@@ -3744,8 +3774,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support's Candidate screening support for preliminary screening of the candidates for an open vacancy.
+  described: true
 - id: pt:permission/member-selection-and-hiring/request-training
   capability: pt:capability/member-selection-and-hiring
   kind: command
@@ -3754,8 +3784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support's People Enablement for hiring and interviewing training before the team interviews.
+  described: true
 - id: pt:permission/member-selection-and-hiring/record-hire-outcome
   capability: pt:capability/member-selection-and-hiring
   kind: command
@@ -3764,8 +3794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Record what Talent acquisition returns on a hire the team handed over: approval at intake, a decline on a published condition, or the selected person''s withdrawal.'
+  described: true
 - id: pt:permission/member-selection-and-hiring/record-hiring-ended
   capability: pt:capability/member-selection-and-hiring
   kind: command
@@ -3774,8 +3804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell Candidate screening support that a hiring has ended, naming the vacancy only.
+  described: true
 - id: pt:permission/model-decision-record/propose-record
   capability: pt:capability/model-decision-record
   kind: command
@@ -4244,8 +4274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Security policy & risk for a vendor security check, with the vendor's evidence, before choosing a vendor or renewing one.
+  described: true
 - id: pt:permission/outside-service-contracting/record-agreed-terms
   capability: pt:capability/outside-service-contracting
   kind: command
@@ -4414,8 +4444,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compare a drafted plan's service levels with measured reliability and the team's recorded targets, and draft a confirmation.
+  described: true
 - id: pt:permission/plan-service-level-confirmation/approve-plan-service-level-confirmation
   capability: pt:capability/plan-service-level-confirmation
   kind: command
@@ -4424,8 +4454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted confirmation so that the plan's service levels count as confirmed.
+  described: true
 - id: pt:permission/plan-service-level-confirmation/decline-plan-service-level-confirmation
   capability: pt:capability/plan-service-level-confirmation
   kind: command
@@ -4434,8 +4464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted confirmation so that the plan's service levels are not confirmed.
+  described: true
 - id: pt:permission/plan-service-level-confirmation/read-plan-service-level-confirmation
   capability: pt:capability/plan-service-level-confirmation
   kind: query
@@ -4444,8 +4474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a plan's service level confirmation and the basis it rests on.
+  described: true
 - id: pt:permission/post-incident-review/propose-review-findings
   capability: pt:capability/post-incident-review
   kind: command
@@ -4554,8 +4584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support for pricing advice, where wanted on the effect of a pricing option; the advice is never a gate and decides no price.
+  described: true
 - id: pt:permission/price-setting/check-price-against-limit
   capability: pt:capability/price-setting
   kind: query
@@ -4994,8 +5024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support for optional guidance on how planned buying fits the budget and the outside-buying limit, once the Team finance steward approves what is shared.
+  described: true
 - id: pt:permission/product-purchasing/propose-order
   capability: pt:capability/product-purchasing
   kind: command
@@ -5826,6 +5856,16 @@ permissions:
   ai_agent: with_person
   description: Record that a practitioner has withdrawn from the research, so nothing more is recorded from them.
   described: true
+- id: pt:permission/research-privacy-safeguards/record-new-use-consent
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/record-new-use-consent
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record a practitioner's fresh, separate consent to a new use of research material, with a reference to the team's consensus on that use.
+  described: true
 - id: pt:permission/research-privacy-safeguards/request-requirement-explanation
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -5901,6 +5941,16 @@ permissions:
   kind: command
   operations:
   - pt:operation/responsibility-allocation/request-emergency-access
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Ask Workplace technology & support to use emergency (break-glass) access to a registered critical account whose holder is unavailable.
+  described: true
+- id: pt:permission/responsibility-allocation/record-emergency-access-use
+  capability: pt:capability/responsibility-allocation
+  kind: command
+  operations:
+  - pt:operation/responsibility-allocation/record-emergency-access-use
   personal_data: true
   approval: false
   ai_agent: none
@@ -6285,6 +6335,16 @@ permissions:
   approval: false
   ai_agent: unattended
   description: Remove a sandbox that is no longer needed.
+  described: true
+- id: pt:permission/sandbox-environment-provisioning/hand-over-product-material
+  capability: pt:capability/sandbox-environment-provisioning
+  kind: command
+  operations:
+  - pt:operation/sandbox-environment-provisioning/hand-over-product-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Mask the personal data in product material inside the team's environment by the approved method version, state the masking, and hand it over to a Technical Team sandbox or for reverse engineering; nothing unmasked leaves.
   described: true
 - id: pt:permission/sandbox-environment-provisioning/list-sandboxes
   capability: pt:capability/sandbox-environment-provisioning
@@ -6896,6 +6956,16 @@ permissions:
   ai_agent: with_person
   description: Read the recurring customer questions support could not answer from the approved catalog, for competency testing before a release.
   described: true
+- id: pt:permission/support-issue-pattern-capture/issue-suspected-catalog-error
+  capability: pt:capability/support-issue-pattern-capture
+  kind: command
+  operations:
+  - pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/support-launch-readiness-confirmation/record-support-readiness-checks
   capability: pt:capability/support-launch-readiness-confirmation
   kind: command
@@ -7154,8 +7224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: List the risk inputs the team holds for the cycle, as aggregates, before the report is assembled.
+  described: true
 - id: pt:permission/team-risk-reporting/propose-team-risk-report
   capability: pt:capability/team-risk-reporting
   kind: command
@@ -7164,8 +7234,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the team's one risk report for the quarter from its inputs, for the team to agree; the draft reports nothing.
+  described: true
 - id: pt:permission/team-risk-reporting/approve-team-risk-report
   capability: pt:capability/team-risk-reporting
   kind: command
@@ -7174,8 +7244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the team has agreed its risk report by consensus, so that it may be sent. People only; no AI agent.
+  described: true
 - id: pt:permission/team-risk-reporting/hand-over-team-risk-report
   capability: pt:capability/team-risk-reporting
   kind: command
@@ -7184,8 +7254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the team's agreed risk report for the quarter to Enterprise risk.
+  described: true
 - id: pt:permission/team-risk-reporting/read-team-risk-report
   capability: pt:capability/team-risk-reporting
   kind: query
@@ -7193,6 +7263,16 @@ permissions:
   - pt:operation/team-risk-reporting/read-team-risk-report
   personal_data: false
   approval: false
+  ai_agent: with_person
+  description: Read the risk report the team agreed for a cycle; never a draft.
+  described: true
+- id: pt:permission/team-risk-reporting/record-risk-insight
+  capability: pt:capability/team-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/team-risk-reporting/record-risk-insight
+  personal_data: false
+  approval: true
   ai_agent: with_person
   description: TODO
   described: false
@@ -7444,8 +7524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Hand the original of a member's TMLU record to Governance when a termination case concerning the member starts, keeping a marked copy and recording the date.
+  described: true
 - id: pt:permission/tmlu-review/read-review-status
   capability: pt:capability/tmlu-review
   kind: query
@@ -7545,6 +7625,26 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Record usability problems found in observed sessions with users; works with session material that is personal data.
+  described: true
+- id: pt:permission/usability-testing/record-new-use-consent
+  capability: pt:capability/usability-testing
+  kind: command
+  operations:
+  - pt:operation/usability-testing/record-new-use-consent
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record a usability participant's fresh, separate consent to a new use of session material, with a reference to the team's consensus on that use.
+  described: true
+- id: pt:permission/usability-testing/dispose-research-material
+  capability: pt:capability/usability-testing
+  kind: command
+  operations:
+  - pt:operation/usability-testing/dispose-research-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Dispose of session material in the product research repository when its schedule period ends, after a legal-hold check, keeping a disposal record with no content.
   described: true
 - id: pt:permission/usability-testing/read-usability-findings
   capability: pt:capability/usability-testing

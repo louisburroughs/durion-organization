@@ -47,7 +47,7 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: conditional
-        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). No amount is set until the team agrees its operating budget; no context-map row carries it to Tools-development sandboxes (contract open question 2)."
+        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). The team sets the amount by consensus at its first operating budget, and no figure is set now (The Board, P-19, fifth open register); no context-map row carries it to Tools-development sandboxes (contract open question 2)."
     outputs:
       - fact: "The kept sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -159,7 +159,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "For a retired sandbox's records The Board set the periods (P-71): write-ups while their item is in the register plus one year, agent logs 90 days, a legal hold overriding both; needs evidence. The other kinds P-24 names (definition and change history, upkeep and isolation records, access and read logs, spending records) have no period, and no context-map row carries the schedule to the Technical Team (contract open questions 4 and 5)."
+        note: "For a retired sandbox's records The Board set the periods (P-71): write-ups while their item is in the register plus one year, agent logs 90 days, a legal hold overriding both; needs evidence. The other kinds P-24 names (definition and change history, upkeep and isolation records, access and read logs, spending records) have no period yet and none of them is disposed of until the research on spending records returns (The Board, P-20, fifth open register), and no context-map row carries the schedule to the Technical Team (contract open questions 4 and 5)."
       - fact: "A legal hold"
         from: "bss:subdomain/records-management-retention"
         personal_data: false

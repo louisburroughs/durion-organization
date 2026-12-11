@@ -8,6 +8,7 @@ steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19).
+# Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-027, mgmt5-028).
 
 capability: "mgmt:capability/shared-vendor-contract-ownership"
 contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"
@@ -118,15 +119,19 @@ operations:
       outside-buying limit (P-07). It signs no contract and moves no team's existing account by itself.
     inputs:
       - fact: "That a second team uses a provider, or asks to use it, for the same kind of service"
-        from: "open"
+        from: "mgmt:subdomain/payables"
         personal_data: false
         required: always
-        note: "No context-map row names how a second team's use or request reaches Procurement (contract open question 7)."
+        note: "Use reaches Procurement on the existing row Payables to Procurement ('Payment records, including teams' own purchases, for the spend overview', Shared Operations 8), only if a payment record carries the vendor and the kind of service; if not, use is reported on the request row (fifth open register, mgmt5-027 (a), with mgmt-shared-operations' condition). Whether the payment record carries the kind of service is for mgmt-finance-investor-relations to confirm. A request to use a provider not yet paid for does not pass through Payables; no row is drawn for a non-Product team's request until a decision names it (X15)."
     outputs:
       - fact: "The list of shared vendors"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        note: "Published, with the provider added."
+        note: "Published, with the provider added, as mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed: the vendor and the kind of service, no personal data (fifth open register, mgmt5-028)."
+      - fact: "The list of shared vendors"
+        to: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        note: "To Sourcing & purchasing advice on the row already drawn ('Procurement's published list of shared vendors ..., read by Sourcing & purchasing advice; it decides nothing', P-16), as the same event (mgmt5-028). The row to the Technical Team's Component sourcing waits for tech-team-management's agreement and a named pattern."
     preconditions: []
     guarantees: [9, 11, 16]
     errors: []
@@ -137,7 +142,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the fourth open register (P-16, bss4-070); draft name. What follows for the first team's own account once the provider is listed (a move under a shared contract) is not recorded. No error code is needed for the rule itself."
+    open_note: "Added by the fourth open register (P-16, bss4-070); draft name. What follows for the first team's own account once the provider is listed (a move under a shared contract) is not recorded. No error code is needed for the rule itself. Fifth open register: use arrives from Payables (mgmt5-027); the listing emits shared-vendor-listed to the Product Teams and to Sourcing & purchasing advice (mgmt5-028)."
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract-end"
     purpose: "Record that the contract with a shared vendor has ended, once the Management Team has decided the exit and, for a replacement, every product has switched or has an agreed fallback."
@@ -272,6 +277,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+  - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed"
+    direction: emits
+    fact: "The list of shared vendors"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing"
+  - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed"
+    direction: emits
+    fact: "The list of shared vendors"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing"
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
     direction: consumes
     fact: "The selection of the vendor"

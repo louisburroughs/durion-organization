@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-016; R-27, mgmt3-104)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-01, mgmt4-073; C-06)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-010)
   - mgmt:catalog/contract/controller-fraud-outside-investigation
   - mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve
   - bss:catalog/contract/legal-hold-handling
@@ -43,7 +44,7 @@ It travels on the existing row between Compliance and Business Support's Records
 
 ## Owner
 
-Compliance subdomain, Risk & Compliance domain, Management Team. It owns what is to be preserved and the hold notice behind it. Records management & retention (Business Support's Data Management & Security domain) is its customer: the Records manager (`bss:role/records-manager`) places the hold and keeps the named records from change and disposal (`bss:capability/legal-hold-handling`). Which operation there takes the instruction in is not named (C-06 names the subdomain only); that is for `bss-data-management-security`. A subdomain says where the responsibility lives; the accountable role is a separate question.
+Compliance subdomain, Risk & Compliance domain, Management Team. It owns what is to be preserved and the hold notice behind it. Records management & retention (Business Support's Data Management & Security domain) is its customer: the Records manager (`bss:role/records-manager`) places the hold and keeps the named records from change and disposal (`bss:capability/legal-hold-handling`). The instruction is taken in by `bss:operation/legal-hold-handling/propose-hold-scope`, as a second input next to the hold request, and a confirmation comes back (fifth open register, mgmt5-010, consent; candidate wording). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
 ## Exposed
 
@@ -56,7 +57,7 @@ Compliance subdomain, Risk & Compliance domain, Management Team. It owns what is
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The Compliance officer's judgement | That the Compliance officer has judged whether Accounting & financial reporting may be implicated and recorded the judgement in the hold request (R-01) | no | Before the hold is placed |
-| Nothing else back on this link | Open: whether Records management & retention confirms that the records are preserved (open question 2) | no | Open |
+| The confirmation that the hold is placed | The notice to suspend disposal, in an outside fraud investigation: the existing output of `bss:operation/legal-hold-handling/approve-hold-scope`, sent to Compliance on the drawn row Records management & retention to Compliance; no new event or row (fifth open register, mgmt5-010) | no | Once the hold is placed |
 
 ## Permitted interactions
 
@@ -82,12 +83,12 @@ Kind of interface: a legal obligation passed on to Business Support, which the r
 
 ## Links
 
-- Capability contracts on each side: Compliance: [`controller-fraud-outside-investigation`](controller-fraud-outside-investigation.md) (guarantees 10 and 12). Records management & retention: [`legal-hold-handling`](../../../business-support/knowledge-catalog/contracts/legal-hold-handling.md) (open question 11 there; no operation named).
+- Capability contracts on each side: Compliance: [`controller-fraud-outside-investigation`](controller-fraud-outside-investigation.md) (guarantees 10 and 12). Records management & retention: [`legal-hold-handling`](../../../business-support/knowledge-catalog/contracts/legal-hold-handling.md) (open question 11 there; the receiving operation is `propose-hold-scope`, fifth open register mgmt5-010).
 - Decisions: The Board's confirmations of 10 December 2026, point 5; second open register mgmt2-034; third open register mgmt3-016 and R-27; fourth open register R-01 (mgmt4-073) and C-06.
 
 ## Open questions
 
-1. Which operation in `bss:capability/legal-hold-handling` consumes the event (needs agreement from `bss-data-management-security`).
-2. Whether Records management & retention confirms back that the records are preserved; no source says.
+1. *Decided 11 December 2026 (fifth open register, mgmt5-010, consent):* `bss:operation/legal-hold-handling/propose-hold-scope` takes in which records to preserve as a second input (Owner). Its `consumes` entry for the event is Business Support's to write.
+2. *Decided 11 December 2026 (fifth open register, mgmt5-010, option a):* a confirmation comes back: the notice to suspend disposal from `approve-hold-scope` (Required).
 3. How the records are named (by class, store or reference) is not defined.
 4. Whether anything still goes to Accounting & financial reporting on this branch (for example, so that it does not dispose of the records in its own system): C-06 names only Records management & retention. To confirm.

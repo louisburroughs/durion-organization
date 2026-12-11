@@ -32,6 +32,10 @@ Feature: Capital allocation
     When a venture's envelope would go beyond the portfolio envelope or its conditions
     Then it comes back to Capital planning first
     And no venture envelope beyond the portfolio envelope is set until Capital planning has dealt with it
+    And Capital planning either widens the portfolio envelope or returns the case with the room left, and records which
+    And Capital planning never resizes the venture's envelope itself
+    # Fifth open register, mgmt5-002 (by consent, draft). A widening outside the board-approved
+    # budget, or above P-39's line, goes to the board first (P-39).
 
   Scenario: An allocation the board has not approved sets no envelope
     Given the Management Team has agreed a capital allocation by consensus

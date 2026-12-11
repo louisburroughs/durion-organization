@@ -142,12 +142,48 @@ operations:
     open: true
     open_note: "When a person checks an unclear entry is not recorded (contract open question 3)."
 
+  - id: "tech:operation/semantic-model-registration/record-prefix-entry"
+    purpose: "Record the prefix a product team has chosen, with the team that recorded it, so later checks find it; the registry approves nothing."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team's ontology setup has recorded a new prefix and the team records the
+      prefix entry in the registry, on the two-way row with Catalog stewardship & change control
+      (fourth open register, pt4-064; fifth open register, tech5-059 A). The team checks the prefix
+      itself beforehand with read-registry-entry.
+    when_not_to_use: >-
+      Never to approve, decline or check a prefix: whether it is already listed is the team's own
+      check, and the Product Team keeps its meaning. It registers no model and changes no ontology.
+    inputs:
+      - fact: "A new prefix entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "Output 'The new prefix entry' of pt:operation/ontology-bundle-setup/record-bundle-setup; an input fact, never a request to approve."
+    outputs:
+      - fact: "The prefix entry"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "tech.declined.outside-semantic-model-registration"
+    permission: "tech:permission/semantic-model-registration/record-prefix-entry"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
   - id: "tech:operation/semantic-model-registration/read-registry-entry"
     purpose: "Read a registry entry: the model, its governing team and its scope of meaning."
     kind: query
     when_to_use: >-
       Use it to see what the registry records for a model, for example before aligning the registry
-      with the data catalog or before referring a team to a model's governing team.
+      with the data catalog or before referring a team to a model's governing team; and for a
+      Product Team's own check that a proposed prefix is not already listed (tech5-059).
     when_not_to_use: >-
       It changes nothing. It does not say whether a model fits another product: that is Model reuse
       compatibility assessment.
@@ -171,6 +207,7 @@ operations:
         - "tech:role/semantic-registry-curator"
         - "tech:role/ontology-methodologist"
         - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
         - "bss:role/data-steward"
       ai_agent: with_person
       on_behalf_of: required

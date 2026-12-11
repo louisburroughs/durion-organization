@@ -41,8 +41,8 @@ operations:
       - fact: "Load and usage metrics tooling"
         from: "tech:role/observability-tooling-engineer"
         personal_data: false
-        required: open
-        note: "Open: whether offered here or in Monitoring tooling provision (contract open question 2)."
+        required: conditional
+        note: "When a practice needs it: a released version in Monitoring tooling provision, to which the practice points (fifth open register, tech5-062; tech4-061; contract open question 2, closed)."
     outputs:
       - fact: "The drafted practice, awaiting approval"
         to: "tech:role/reliability-practice-engineer"
@@ -50,9 +50,9 @@ operations:
     preconditions: [1]
     guarantees: [2, 5, 6]
     errors:
-      - "tech.undecided.capacity-usage-metrics-tooling-split"
       - "tech.declined.capacity-practice-sets-no-budget"
       - "pt.undecided.capacity-plan-periods-undefined"
+    # tech.undecided.capacity-usage-metrics-tooling-split no longer cited: retired by tech5-062 (fifth open register).
     # pt.undecided.capacity-cost-tracking-source-undefined no longer cited: retired by pt3-047 (DevOps reads the
     # providers' figures; reconciliation is Team budget & P&L's job); fourth open register, W row pt4-021.
     permission: "tech:permission/capacity-planning-practice/propose-capacity-planning-practice"
@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted practice, before any team is offered it."
     open: true
-    open_note: "The split with Monitoring tooling provision, what prompts a practice and the Product Team's undecided points are open (contract open questions 2 to 4)."
+    open_note: "What prompts a practice and the Product Team's undecided points are open (contract open questions 3 and 4). The split with Monitoring tooling provision is settled (fifth open register, tech5-062)."
 
   - id: "tech:operation/capacity-planning-practice/approve-capacity-planning-practice"
     purpose: "Approve a drafted capacity planning practice, so that it is offered with its tooling to every Product Team."
@@ -191,6 +191,6 @@ operations:
 
 open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
-  - "No operation offers load and usage metrics tooling on its own: whether it is offered here or in Monitoring tooling provision is open (contract open question 2)."
+  - "No operation offers load and usage metrics tooling here: Monitoring tooling provision offers it (fifth open register, tech5-062; tech4-061)."
   - "No operation withdraws a superseded practice (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

@@ -75,6 +75,9 @@ operations:
       - fact: "The prioritization proposal: a proposed order of improvements, with what informed it"
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
+      - fact: "A request for compliant alternatives: the team's plan and what blocks it, only when the team asks Legal for compliant paths for a change (optional, conditional; fifth open register pt5-052)"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
     preconditions: [1, 3]
     guarantees: [2, 4, 5, 6]
     errors:
@@ -214,7 +217,7 @@ events:
     operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
 
 open_questions:
-  - "Five events are consumed: the compliant alternatives from Regulatory compliance advisory (fourth open register pt4-069; the optional conditional output 'A request for compliant alternatives' that pt-product-evolution proposed is not added), the stated need, usage insights and the committed R&D fund (added 10 December 2026 under point 23 of The Board's confirmations), and the strategic themes on the conditional input 'Strategic themes' (open register 2, Q-052, second confirmation cycle, 10 December 2026). The body of feedback (pt:event/feedback-collection-and-consolidation/feedback-consolidated) is not consumed: feedback reaches the roadmap only through stated needs (open register 2, Q-140, second confirmation cycle, 10 December 2026; `pt.declined.feedback-is-not-a-stated-need`). No event is emitted: no cross-domain contract exists for a hand-over this capability emits."
+  - "Five events are consumed: the compliant alternatives from Regulatory compliance advisory (fourth open register pt4-069; the optional conditional output 'A request for compliant alternatives' is added to record-prioritization-proposal, fifth open register pt5-052; no event id is named for it, so none is emitted), the stated need, usage insights and the committed R&D fund (added 10 December 2026 under point 23 of The Board's confirmations), and the strategic themes on the conditional input 'Strategic themes' (open register 2, Q-052, second confirmation cycle, 10 December 2026). The body of feedback (pt:event/feedback-collection-and-consolidation/feedback-consolidated) is not consumed: feedback reaches the roadmap only through stated needs (open register 2, Q-140, second confirmation cycle, 10 December 2026; `pt.declined.feedback-is-not-a-stated-need`). No event is emitted: no cross-domain contract exists for a hand-over this capability emits."
   - "The agreed roadmap reaches the draft budget through Revenue and cost forecasting (Finance 6); the context-map row is still to be added (contract open question 1)."
   - "The team's consensus is an input fact to record-agreed-roadmap, not an approval block: the mode is AI-assisted and the decision is made in Consensus decision-making."
   - "The personal-data flags assume needs and insights are stated by kind and name no customer or person (contract open question 7); not reviewed by Data Management & Security."

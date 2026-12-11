@@ -42,6 +42,8 @@ edges:
 | `uses` | Depends on a capability, tool or entity |
 | `documented_by` | Evidence or catalog entry for this node |
 
+No node or edge holds personal data in its label, description or `props`. A Concept names a kind of fact, never a fact about a person; an Actor is a role, never a person.
+
 **Capabilities** are `Capability` nodes with id `<prefix>:capability/<slug>`. Each is `part_of` the one subdomain that owns it, and `relates_to` every other subdomain or domain it spans, in any team, with `props.role` saying what that node contributes or receives. `props.status` is `candidate` until the capability is agreed, and `props.basis` is `map` (it restates the domain map's responsibility text) or `proposal` (a domain agent inferred it). The candidates were proposed by the domain agents in December 2026 for breadth, not depth.
 
 A capability also records its **degree of automation** in two properties. `props.mode` says how the work is done: `deterministic` (rules or code, no judgement), `ai-autonomous` (AI within set limits; a role reviews outcomes afterwards), `ai-led-human-approved` (AI does the work; a role approves each result), `ai-assisted` (a person does the work with AI help) or `human-only`. It is the primary mode, the one that determines how much of a person's time the capability needs; `props.mode_secondary` lists up to two other modes where the capability mixes them. `props.provider` says who does it: `in-house` or `third-party` (an outside expert service such as legal, regulatory, tax or audit, which may itself be a person, AI or both). For a third-party capability the mode describes Durion's part in it. `props.mode_reason` is the proposing agent's one-sentence reason. These are candidates, like the capabilities.

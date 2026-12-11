@@ -91,7 +91,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "The selection then ends and the team may select someone else (tech4-071, fourth open register; C-29)."
+        note: "The selection then ends and the team may select someone else (tech4-071, fourth open register; C-29). Announced by tech:event/member-transfer-handover/member-declined-move on tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over (fifth open register, tech5-043)."
     outputs:
       - fact: "The selected person's identity, and which team selected the person"
         to: "pt:subdomain/membership-hiring"
@@ -155,6 +155,13 @@ events:
     cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection"
     counterpart: "tech:subdomain/advancement-transfer-pathways"
     operation: "pt:operation/technical-team-member-selection/list-members-available"
+  - id: "tech:event/member-transfer-handover/member-declined-move"
+    direction: consumes
+    fact: "That the member has declined the move; no reasons"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over"
+    counterpart: "tech:subdomain/advancement-transfer-pathways"
+    operation: "pt:operation/technical-team-member-selection/record-team-selection"
 
 open_questions:
   - "The list of members available arrives under tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection (open register 2, confirmation 23), consumed by list-members-available. No event carries the selection back: no context-map row carries it (contract open question 2)."

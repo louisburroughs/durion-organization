@@ -98,7 +98,7 @@ operations:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
       - "mgmt.undecided.service-withdrawal-moves-responsibility"
-      - "mgmt.undecided.service-agreement-disagreement"
+      - "mgmt.declined.service-agreement-change-not-agreed"
     permission: "mgmt:permission/service-agreement-management/record-agreed-change"
     callers:
       roles:
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Decided (Service Management 6; fourth open register, mgmt4-036 option A): on disagreement the current agreement stays in force; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route applies (E-1): the CEO or the CTO (direction), then The Board. E-2 does not apply. A change that moves a responsibility waits for the steward. The two undecided codes listed are to be reworded in errors.md."
+    open_note: "Decided (Service Management 6; fourth open register, mgmt4-036 option A): on disagreement the current agreement stays in force; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route applies (E-1): the CEO or the CTO (direction), then the board of directors. E-2 does not apply. A change that moves a responsibility waits for the steward. The two undecided codes listed are to be reworded in errors.md."
 
   - id: "mgmt:operation/service-agreement-management/read-agreement-in-force"
     purpose: "Read the service agreement in force for a service, or that it has been withdrawn."
@@ -340,7 +340,7 @@ events:
     operation: "mgmt:operation/service-agreement-management/record-agreement-realignment"
 
 open_questions:
-  - "agreement-realigned (Proposed id, fourth open register, mgmt4-039) stays inside Shared services management (both capabilities are part of it): no cross-domain contract exists or is needed, so the event names this capability's own contract; the Technical Team's proposal for event and contract format does not yet say how an event inside one domain is written."
+  - "agreement-realigned (Proposed id, fourth open register, mgmt4-039) stays inside Shared services management (both capabilities are part of it): no cross-domain contract exists or is needed, so the event names this capability's own contract; the Technical Team's proposal for event and contract format does not say how an event inside one domain is written. Confirmed (fifth open register, mgmt5-032 (a)): the event uses the capability contract as its cross_domain_contract; no template extension."
   - "Written first for bss:journey/service-change-or-retirement. First agreements, fixed-term renewals and realignment on a changed service standard (mgmt:journey/service-agreement-lifecycle) were added by the second confirmation cycle (Q-111; The Board, C-21 and C-22, 10 December 2026)."
   - "The decided service change is an input fact from Business Support, not a command Business Support calls here."
   - "The Technical Team's services are under agreements as Business Support's are (Shared Operations 10), with Packaging & dissemination as the party (mgmt-076, tech-081) under mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements. No event to the Technical Team is written yet: its consuming operation is not named."

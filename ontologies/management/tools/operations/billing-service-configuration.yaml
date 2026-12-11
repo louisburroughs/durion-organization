@@ -228,6 +228,7 @@ operations:
       - fact: "The notice to the customer that billing ends"
         to: "external party: customers"
         personal_data: true
+        note: "One fixed list of facts: the product, the date billing ends (at least 60 days after the notice, P-35), that unused prepayments are refunded (P-36), whom to contact. Sent in-app and by email (The Board, P-08, fifth open register, 11 December 2026)."
     preconditions: []
     guarantees: [11]
     errors:
@@ -240,11 +241,11 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver: "not named yet: no source names who approves a wind-down notice before it is sent (open point, fourth open register apply)"
+      approver_role: "mgmt:role/billing-operations-specialist"
       moment: before_effect
-      what_is_approved: "The wind-down notice, before it is sent to the customer."
+      what_is_approved: "The wind-down notice, before it is sent to the customer: the end date matches Product portfolio management's decision and is at least 60 days after sending (The Board, R-03, fifth open register, 11 December 2026)."
     open: true
-    open_note: "Added in the fourth open register apply (W row mgmt4-004) for the accepted P-35 (third open register, draft, needs evidence). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C). The notice's content and channel are not defined; the error code is proposed in the apply notes and not yet in errors.md. Whether a state's law asks for more notice is not checked (E-02 parked). Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
+    open_note: "Added in the fourth open register apply (W row mgmt4-004) for the accepted P-35 (third open register, draft, needs evidence). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C). The notice's content and channels are set by The Board's P-08 (fifth open register, 11 December 2026, draft): one fixed list of facts, in-app and by email. The approver is the Billing operations specialist (R-03). A refused end date succeeds unchanged once 60 days after the notice have passed (P-12: retry yes, after waiting). Whether a state's law asks for more notice is not checked (E-02 parked). Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
 
 events:
   - id: "tech:event/billing-service-sourcing/standard-billing-service-sourced"

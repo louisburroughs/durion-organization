@@ -57,7 +57,6 @@ operations:
       - "tech.not-ready.agent-evaluation-tooling-not-approved"
       - "tech.not-ready.tooling-sandbox-not-ready"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.pipeline-automation-failure-effect-not-defined"
       - "tech.declined.outside-pipeline-automation"
     permission: "tech:permission/pipeline-automation/propose-pipeline-automation"
     callers:

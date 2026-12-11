@@ -2256,6 +2256,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue, which is a decision, or input on a hiring decision (the team must still reach consensus); it never records a team decision in the team's place.
   described: true
+- id: tech:permission/escalation-to-management/withdraw-escalation
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/withdraw-escalation
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
   kind: query
@@ -3146,6 +3156,26 @@ permissions:
   ai_agent: with_person
   description: Read a released MCP generator version and what it reads and produces, so a Product Team can run it on its own files.
   described: true
+- id: tech:permission/member-selection/request-screening
+  capability: tech:capability/member-selection
+  kind: command
+  operations:
+  - tech:operation/member-selection/request-screening
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/member-selection/request-training
+  capability: tech:capability/member-selection
+  kind: command
+  operations:
+  - tech:operation/member-selection/request-training
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -3216,6 +3246,16 @@ permissions:
   ai_agent: with_person
   description: 'Lets the holder see where a member''s resignation or move to another team stands in the Technical Team: received, passed on, membership adjusted. It reveals that a named member is leaving.'
   described: true
+- id: tech:permission/membership-change-handling/issue-member-count
+  capability: tech:capability/membership-change-handling
+  kind: command
+  operations:
+  - tech:operation/membership-change-handling/issue-member-count
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/mentor-capacity-monitoring/record-mentor-availability
   capability: tech:capability/mentor-capacity-monitoring
   kind: command
@@ -5266,6 +5306,16 @@ permissions:
   ai_agent: none
   description: Ask Workplace technology & support to use emergency (break-glass) access to a critical account whose holder is unavailable.
   described: true
+- id: tech:permission/responsibility-cover-planning/record-emergency-access-use
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/record-emergency-access-use
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/reuse-readiness-assessment/check-validation-evidence
   capability: tech:capability/reuse-readiness-assessment
   kind: query
@@ -5566,6 +5616,16 @@ permissions:
   ai_agent: unattended
   description: Hand a registry entry with an unclear description to the Semantic registry curator for a check.
   described: true
+- id: tech:permission/semantic-model-registration/record-prefix-entry
+  capability: tech:capability/semantic-model-registration
+  kind: command
+  operations:
+  - tech:operation/semantic-model-registration/record-prefix-entry
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/semantic-model-registration/read-registry-entry
   capability: tech:capability/semantic-model-registration
   kind: query

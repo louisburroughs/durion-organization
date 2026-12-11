@@ -188,7 +188,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: conditional
-        note: "After the use (mgmt3-041, two-way row). Its event, and the operation that takes it in, are not named (mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access, open question 1)."
+        note: "After the use (mgmt3-041, two-way row), as mgmt:event/break-glass-access-custody/emergency-access-used, taken in by record-emergency-access-use (fifth open register, mgmt5-008)."
     outputs:
       - fact: "The request to use emergency access: which registered critical account, that its holder is absent or has left and the cover plan needs it, and who asks"
         to: "mgmt:subdomain/workplace-technology-support"
@@ -205,7 +205,39 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Mirror of pt:operation/responsibility-allocation/request-emergency-access (pt4-039; bss-team-management's Proposal, named as worded there). Caller decided by The Board (R-06, option A). Open: the event and the receiving operation for the record of the use back (Management contract, open question 1), and whether Responsibility cover planning should hold the operation instead (contract open question 9)."
+    open_note: "Mirror of pt:operation/responsibility-allocation/request-emergency-access (pt4-039; bss-team-management's Proposal, named as worded there). Caller decided by The Board (R-06, option A). The record of the use comes back as mgmt:event/break-glass-access-custody/emergency-access-used and is taken in by record-emergency-access-use (fifth open register, mgmt5-008). Open: whether Responsibility cover planning should hold the operation instead (contract open question 9)."
+
+  - id: "bss:operation/responsibility-allocation/record-emergency-access-use"
+    purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
+    kind: command
+    when_to_use: >-
+      Use it when Workplace technology & support sends back the record that emergency access the team asked
+      for was used (fifth open register, mgmt5-008).
+    when_not_to_use: >-
+      Never by an AI agent. It authorises nothing, recovers nothing, carries no credentials and never the
+      reason the holder was unavailable. It reallocates no responsibility: that is a separate allocation
+      by the team's consensus. The full record of the use stays in Workplace technology & support.
+    inputs:
+      - fact: "That emergency access was used: the account, the date of the use and that the account was handed to an authorised holder"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "As mgmt:event/break-glass-access-custody/emergency-access-used, on mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access (fifth open register, mgmt5-008)."
+    outputs:
+      - fact: "That emergency access was used for the team's critical account, kept with the team's records"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [5, 10]
+    errors: []
+    permission: "bss:permission/responsibility-allocation/record-emergency-access-use"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal named by bss-team-management (fifth open register, mgmt5-008; the Management contract names it as this team's to name). Caller by analogy with request-emergency-access (R-06), not named by a source. Which team record holds it is not recorded (contract open question 4)."
 
 events:
   - id: "bss:event/responsibility-allocation/emergency-access-requested"
@@ -215,9 +247,16 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access"
     counterpart: "mgmt:subdomain/workplace-technology-support"
     operation: "bss:operation/responsibility-allocation/request-emergency-access"
+  - id: "mgmt:event/break-glass-access-custody/emergency-access-used"
+    direction: consumes
+    fact: "That emergency access was used"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "bss:operation/responsibility-allocation/record-emergency-access-use"
 
 open_questions:
-  - "The break-glass request emits bss:event/responsibility-allocation/emergency-access-requested (event id named by bss-team-management, mirroring pt4-039) on the Management contract written for mgmt4-018; Workplace technology & support adds the consumes entry on request-emergency-access-use. No event is written for the record of the use back. Every other hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
+  - "The break-glass request emits bss:event/responsibility-allocation/emergency-access-requested (event id named by bss-team-management, mirroring pt4-039) on the Management contract written for mgmt4-018; Workplace technology & support adds the consumes entry on request-emergency-access-use. The record of the use comes back as mgmt:event/break-glass-access-custody/emergency-access-used, consumed by record-emergency-access-use (fifth open register, mgmt5-008). Every other hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
   - "The member's own agreement is an input fact, not an operation: the graph has no role id for a team member as such."
   - "The team's consensus (Consensus decision-making) comes before record-responsibility-allocation for first responsibilities (steward survey, Team Management 5); for other allocations it is open (contract open question 1)."
   - "Who gives a member access that a newly allocated responsibility needs is not this capability: access is granted in Identity & access management."

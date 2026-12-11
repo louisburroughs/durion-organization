@@ -16,9 +16,10 @@
 #        rests on the recorded decisions; no policy in a catalog states it.
 # Settled: no criteria for a persistent deadlock are needed (Q-045); every matter coaching did not resolve may be
 # referred, with no weight test (third open register P-28, 10 December 2026); which matter falls under which subject
-# (open register mgmt-085); still no consensus after direction goes to The Board (D-02, C-02, C-32; kept by E-1).
-# Not covered, because undecided: a deadlock on the team's own matter that the decider is party to; a hiring decision
-# still without consensus after The Board's direction.
+# (open register mgmt-085); still no consensus after direction goes to the board of directors (D-02, C-02, C-32; kept by E-1); a hiring decision
+# still without consensus after the board's direction stays with the team (fifth open register mgmt5-021); opening a vacancy
+# and the hiring decision are separate decisions (L-29), and on opening a vacancy the answer binds (L-29a).
+# Not covered, because undecided: a deadlock on the team's own matter that the decider is party to.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
   Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching
@@ -108,12 +109,13 @@ Feature: Own-deadlock handling
     Then the matter is not settled
     And no tie-breaker settles it
 
+  # The Board, L-29 and L-29a, 11 December 2026: the hiring decision is the choice of a candidate for an open vacancy.
   Scenario: On a hiring decision the CEO's or the CTO's decision is direction to the team
-    Given the deadlocked matter is the decision to open a vacancy or the selection of a new member
+    Given the deadlocked matter is the choice of a candidate for a vacancy that is open
     And coaching by Business Support has not resolved it
     When the CEO or the CTO decides on the deadlock
     Then what they decide is direction to the team
-    And no vacancy is opened and no candidate is selected until the team itself reaches consensus
+    And no candidate is selected until the team itself reaches consensus
 
   Scenario: Another team's deadlock is not handled as the Management Team's own
     Given a Product, Business Support or Technical Team has escalated a matter it cannot decide by consensus
@@ -144,16 +146,36 @@ Feature: Own-deadlock handling
     And its weight only decides who answers it
 
   # Decided 10 December 2026 (D-02, C-02, C-32; kept for the Management Team's own matters by E-1 and E-3).
-  Scenario: Still no consensus after direction goes to The Board
+  Scenario: Still no consensus after direction goes to the board of directors
     Given the CEO or the CTO has given direction on a deadlocked matter of the Management Team's own
     And the team still cannot reach consensus on it
     When the matter is referred onward
-    Then it goes to The Board
-    And the referral and The Board's answer are recorded on the Management side
-    And The Board's answer binds the team unless the matter is a hiring decision
+    Then it goes to the board of directors
+    And the referral and the board's answer are recorded on the Management side
+    And the board's answer binds the team unless the matter is a hiring decision
 
-  Scenario: On a hiring decision The Board's answer is direction to the team
-    Given the Management Team's deadlocked hiring decision has gone to The Board after direction
-    When The Board answers
+  Scenario: On a hiring decision the board's answer is direction to the team
+    Given the Management Team's deadlocked hiring decision has gone to the board of directors after direction
+    When the board answers
     Then what it answers is direction to the team
-    And no vacancy is opened and no candidate is selected until the team itself reaches consensus
+    And no candidate is selected until the team itself reaches consensus
+
+  # The Board, L-29 and L-29a, 11 December 2026: opening a vacancy and the hiring decision are separate decisions,
+  # each blocked by its own lack of consensus; on opening a vacancy the answer binds.
+  Scenario: On opening a vacancy the answer binds the team
+    Given the Management Team cannot reach consensus on opening a vacancy
+    And coaching by Business Support has not resolved it
+    When the CEO or the CTO answers, or the board of directors where the matter reaches it
+    Then the answer binds the team
+    And no vacancy is opened without the team's consensus or that binding answer
+
+  # Fifth open register mgmt5-021 (option B), 11 December 2026; narrowed to the hiring decision by L-29 and L-29a.
+
+  Scenario: A hiring decision still without consensus after the board's direction stays with the team
+    Given a vacancy is open
+    And the board of directors has given direction on the Management Team's deadlocked choice of a candidate for it
+    And the team still cannot reach consensus on it
+    When the team considers what to do next
+    Then the matter stays with the Management Team with no further step
+    And no candidate is selected or handed over until the team agrees
+    And the team may withdraw the need

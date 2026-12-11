@@ -62,7 +62,7 @@ operations:
         from: "tech:role/technology-researcher"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061; public data and non-personal artifacts confirmed by K-21). A copy of a product's application only on the P-21 conditions; product material only with personal data masked first (C-05)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061; public data and non-personal artifacts confirmed by K-21). A copy of a product's application only on the P-21 conditions; product material only with personal data masked first (C-05)."
       - fact: "The researcher's agreement to host a learning member"
         from: "tech:role/technology-researcher"
         personal_data: false
@@ -90,7 +90,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Sandbox data is decided (P-78, K-21, P-21, C-05; contract open question 2). The trial owner judges the licence (R-52); unclear terms go to Contract counsel on the two-way row of tech4-046 (to be drawn; no event id yet); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
+    open_note: "Sandbox data is decided (P-78, K-21, P-21, C-05; contract open question 2). The trial owner judges the licence (R-52); unclear terms go to Contract counsel on the two-way row of tech4-046 (cross-domain contract tech5-023; received by bss:operation/contract-obligation-advice/hand-over-contract-question, bss5-042; event id Proposed below); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
 
   - id: "tech:operation/practical-experimentation/record-experiment-findings"
     purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."
@@ -204,7 +204,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/practical-experimentation/unclear-licence-terms-referred"
+    direction: emits
+    fact: "Unclear licence terms for an evaluation trial"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-unclear-licence-terms"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "tech:operation/practical-experimentation/propose-experiment"
 
 open_questions:
   - "No operation replies to an origin team: no capability covers it (entry, open question 6)."

@@ -553,8 +553,8 @@ nodes:
     sources: ["tech:catalog/capability/model-adoption-record", "tech:catalog/contract/model-adoption-record"]
   - id: tech:capability/shared-model-fault-notification
     type: Capability
-    label: "Shared model fault notification"
-    description: "Passes a warning from the team that governs a registered model to every team recorded as having adopted it when the model is found faulty or is withdrawn."
+    label: "Shared model notification"
+    description: "Passes a notice from the team that governs a registered model to every team recorded as having adopted it: when the model is found faulty or is withdrawn, and before a new version is published."
     props:
       status: candidate
       basis: proposal
@@ -1436,7 +1436,7 @@ nodes:
   - id: tech:capability/observability-pattern-adoption
     type: Capability
     label: "Observability pattern adoption"
-    description: "Turn the observability patterns in the reference architectures into practices and tooling teams can use."
+    description: "Turn the observability patterns in the reference architectures into practices teams can use, pointing to a released version of the tooling in Monitoring tooling provision."
     props:
       status: candidate
       basis: proposal
@@ -5702,6 +5702,14 @@ nodes:
       kind: policy
       rule_kind: application-policy
     sources: ["tech:catalog/policy/transfer-needs-selection-by-the-receiving-team"]
+  - id: tech:policy/scouted-work-share-of-planned-research
+    type: Rule
+    label: "Scouted work may use up to 20% of the research the agreed agenda plans"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/scouted-work-share-of-planned-research"]
   - id: tech:specification/technical-skills-framework
     type: Document
     label: "Technical skills framework (specification)"
@@ -5804,6 +5812,62 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"]
+  - id: tech:contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over
+    type: Document
+    label: "Advancement & transfer pathways to Management Membership & hiring, member hand-over: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over"]
+  - id: tech:contract/api-documentation-contract-tooling-to-security-operations-incident-response-security-relevant-finding
+    type: Document
+    label: "API documentation & contract tooling to Security operations & incident response, security-relevant finding: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/api-documentation-contract-tooling-to-security-operations-incident-response-security-relevant-finding"]
+  - id: tech:contract/automation-agent-tooling-to-contract-support-unclear-licence-terms
+    type: Document
+    label: "Automation & agent tooling to Contract support, unclear licence terms: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-contract-support-unclear-licence-terms"]
+  - id: tech:contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry
+    type: Document
+    label: "Shared semantic model registry to Catalog stewardship & change control, prefix entry: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry"]
+  - id: tech:contract/technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions
+    type: Document
+    label: "Technical standards to Reliability & observability practices, backup and recovery check definitions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions"]
+  - id: tech:contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request
+    type: Document
+    label: "Technology portability & migration methods to Component sourcing, replacement vendor request: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request"]
+  - id: tech:contract/technology-research-experiments-to-contract-support-unclear-licence-terms
+    type: Document
+    label: "Technology research & experiments to Contract support, unclear licence terms: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-research-experiments-to-contract-support-unclear-licence-terms"]
   - id: tech:contract/technology-research-experiments-to-strategy-research-partnership-agreement
     type: Document
     label: "Technology research & experiments to Strategy, agreement to a research partnership: cross-domain contract"
@@ -26078,3 +26142,58 @@ edges:
     type: relates_to
     props:
       role: "check definitions of the approved backup and recovery requirements, sent back (tech4-058)"
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over
+    type: documented_by
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:contract/api-documentation-contract-tooling-to-security-operations-incident-response-security-relevant-finding
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-contract-support-unclear-licence-terms
+    type: documented_by
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions
+    type: documented_by
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:contract/technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions
+    type: documented_by
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request
+    type: documented_by
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:contract/technology-research-experiments-to-contract-support-unclear-licence-terms
+    type: documented_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:policy/scouted-work-share-of-planned-research
+    type: governed_by
+  - from: tech:capability/team-work-planning
+    to: tech:policy/scouted-work-share-of-planned-research
+    type: governed_by
+  - from: tech:role/capability-assessor
+    to: tech:capability/mentor-capacity-monitoring
+    type: relates_to
+    props:
+      role: "Evidence that a member proposed for the Mentor role is not in development (The Board, R-08, fifth open register, 11 December 2026)"
+  - from: tech:role/membership-coordinator
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "gives the member count at the end of the reporting period (The Board, R-01, fifth open register, 11 December 2026)"
+  - from: tech:subdomain/membership-hiring
+    to: bss:contract/candidate-screening-support-to-tech-membership-hiring-screened-candidates
+    type: documented_by
+  - from: tech:subdomain/membership-hiring
+    to: bss:contract/people-practice-training-materials-to-tech-membership-hiring-training
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
+    type: documented_by
+  - from: tech:subdomain/team-budget-profit-share-allocation
+    to: bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
+    type: documented_by

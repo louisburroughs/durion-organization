@@ -19,7 +19,7 @@
 #          CONFIRMATIONS points 6 and 16),
 #          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (The Board, E-0 to E-3,
 #          10 December 2026: facilitation, then the Management Team decides; its decision binds except on a hiring
-#          decision; the team's consensus steward sends and records; the team never goes to The Board itself.
+#          decision; the team's consensus steward sends and records; the team never goes to the board of directors itself.
 #          Replaces Strategy & Governance 6, pt2-039 and C-32 as far as they concern this.)
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-059, bss4-060)
 # Not specified because undecided: what makes an issue one that cannot wait.
@@ -74,17 +74,17 @@ Feature: Escalation to Management Team
     And the Business Support consensus steward records it as the Management Team's decision, not as what the team decided
 
   # The Board, E-0 and E-3 (10 December 2026).
-  Scenario: The team does not send a matter to The Board
+  Scenario: The team does not send a matter to the board of directors
     Given the Management Team has given its decision on a matter the Business Support Team escalated
     When a member of the team wants to take the matter further
-    Then nothing is sent from the team to The Board
-    And The Board weighs in only when the Management Team cannot reach consensus, recorded on the Management side
+    Then nothing is sent from the team to the board of directors
+    And the board of directors weighs in only when the Management Team cannot reach consensus, recorded on the Management side
 
   # Fourth open register, bss4-059 (consent; closes C17 and C54); K-03, K-04, K-07.
-  Scenario: The Board's answer on the Management Team's referral is recorded as such
-    Given the Management Team could not agree on a matter the Business Support Team escalated and referred it to The Board
-    When The Board's answer comes back to the team on the row that carries the Management Team's decision back
-    Then the Business Support consensus steward records it as "The Board's answer, given on the Management Team's referral"
+  Scenario: The board's answer on the Management Team's referral is recorded as such
+    Given the Management Team could not agree on a matter the Business Support Team escalated and referred it to the board of directors
+    When the board's answer comes back to the team on the row that carries the Management Team's decision back
+    Then the Business Support consensus steward records it as "The board's answer, given on the Management Team's referral"
     And it is kept apart from the team's own consensus and never recorded as what the team decided
     And on a hiring decision it is input and the matter goes back to the team
 

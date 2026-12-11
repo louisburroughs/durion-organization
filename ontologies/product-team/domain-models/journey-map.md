@@ -268,7 +268,7 @@ Takes backup and recovery requirements from their proposal and approval, through
 | 5 | Operation of backups | Backup and restore operation | Delivery engineer |
 | 6 | Rehearsal of recovery | Recovery exercising | Site reliability engineer, Delivery engineer |
 | 7 | Recording of whether recovery met the requirements | Recovery exercising | Site reliability engineer |
-| 8 | Report to corporate continuity | Corporate continuity planning (Management Team), Continuity plan exercising (Management Team) | Site reliability engineer, Continuity and emergency coordinator (Management Team) |
+| 8 | Report to corporate continuity | Recovery exercising, Corporate continuity planning (Management Team), Continuity plan exercising (Management Team) | Site reliability engineer, Continuity and emergency coordinator (Management Team) |
 | 9 | Correction of shortfalls | Backup and restore operation, Work planning | Delivery engineer, Work coordinator |
 
 ### Choosing and recording the product's architecture
@@ -1326,7 +1326,7 @@ Keeps the product ontology sound when a shared semantic model, MCP generator or 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt of the notice | Shared model fault notification (Technical Team), Agent tooling fault notification (Technical Team), MCP specification tracking (Technical Team) | Semantic registry curator (Technical Team), MCP generator maintainer (Technical Team), Domain modeler |
+| 1 | Receipt of the notice | Shared model notification (Technical Team), Agent tooling fault notification (Technical Team), MCP specification tracking (Technical Team) | Semantic registry curator (Technical Team), MCP generator maintainer (Technical Team), Domain modeler |
 | 2 | Assessment of the dependency | Shared asset dependency tracking, Change impact tracing | Domain modeler, Contract and tool curator, Catalog steward |
 | 3 | Adaptation of the model | Strategic domain modeling, Shared model adoption support (Technical Team) | Domain modeler |
 | 4 | Regeneration of contracts and MCP catalog | MCP catalog generation, MCP catalog refresh (Technical Team) | Contract and tool curator, Product engineer |
@@ -1487,7 +1487,7 @@ Takes an authorized product from its proposed ontology through the same build st
 | --- | --- | --- | --- |
 | 1 | Receipt of the proposed ontology | Authorized venture handover, Proposed ontology drafting, Venture establishment (Management Team) | Venture proposer, Domain modeler, Portfolio steward (Management Team) |
 | 2 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Domain modeling and context mapping method (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
-| 3 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
+| 3 | Setup of the bundle, its prefix and its stewards | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
 | 4 | Inventory of the proposal and the proposers' findings | Existing knowledge inventory, Authorized venture handover | Practitioner researcher, Venture proposer, Domain modeler |
 | 5 | Gathering of first evidence | RAG source curation, Practitioner interviews and observation, Research privacy safeguards | Practitioner researcher, Domain modeler |
 | 6 | Drawing of the domain map | Strategic domain modeling, Model decision record | Domain modeler, Practitioner researcher, Product engineer |
@@ -2016,7 +2016,7 @@ The team selects and orders goods or outside services for the product within its
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 - **Branch** *above-limit-purchase*: the purchase is above the outside-buying limit (stages 4 to 4, then rejoins at stage 5; decided: BOARD-ANSWERS.md, D-07 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md); D-06). Its route is shown in the stages as *above-limit-purchase:*.
-| 1 | Check of the need against budget and buying limits<br>*Gap:* The limits for outside buying are not yet defined (CLAUDE.md known gaps). | Budget tracking and variance, Delegated limit setting (Management Team), Delegated limits publication (Business Support Team) | Team purchasing coordinator, Team finance steward |
+| 1 | Check of the need against budget and buying limits<br>*Gap:* The limits for outside buying are not yet defined (CLAUDE.md known gaps). The rule for the outside-buying cap is decided (fourth open register, P-03 option A); its dollar value waits for the first operating budget (fifth open register, P-02 and P-05). | Budget tracking and variance, Delegated limit setting (Management Team), Delegated limits publication (Business Support Team) | Team purchasing coordinator, Team finance steward |
 | 2 | Build-or-buy position for technical components | Build-or-buy evaluation (Technical Team), Vendor and licence assessment (Technical Team), Open-source licence advice (Business Support Team) | Sourcing analyst (Technical Team), Product engineer |
 | 3 | Sourcing advice and selection of the supplier | Sourcing options advice (Business Support Team), Vendor selection guidance (Business Support Team), Vendor security requirements guidance (Business Support Team) | Sourcing advisor (Business Support Team), Vendor security liaison (Business Support Team), Team purchasing coordinator |
 | 4 | Ordering of the good or service<br>*Gap:* Outside the limit only (branch above-limit-purchase): the chief executive officer approves the one purchase as a recorded exception, which the Corporate secretary records and returns to the team, and the limit is unchanged; or declines it with reasons, and the journey ends with no order (R-31, third open register, 10 December 2026; fourth open register, pt4-026). | Product purchasing<br>*above-limit-purchase:* Above-limit purchase decision (Management Team) as well | Team purchasing coordinator, Team finance steward<br>*above-limit-purchase:* Team purchasing coordinator, Team finance steward, Chief executive officer (CEO) (Management Team), Corporate secretary (Management Team) |
@@ -2326,7 +2326,7 @@ Passes the product, its ontology, its knowledge and its obligations to successor
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Planning of the handover | Product continuity planning | Continuity steward, Work coordinator |
+| 1 | Planning of the handover<br>*Gap:* Precondition (pt5-046), not a missing capability: for an existing receiving Product Team, that team's consensus to take the product, recorded by the receiving team's pt:role/consensus-facilitator in pt:subdomain/consensus-decisions-escalation (fifth open register, pt5-046). | Product continuity planning | Continuity steward, Work coordinator |
 | 2 | Transfer of the ontology and product knowledge | Product handover, Approved knowledge publishing, Catalog version history | Continuity steward, Catalog steward, Domain modeler |
 | 3 | Transfer of operation and access | On-call and operating procedures, Production infrastructure operation, Access provisioning (Business Support Team), Access revocation (Business Support Team) | Site reliability engineer, Delivery engineer, Access administrator (Business Support Team) |
 | 4 | Transfer of contracts and vendors<br>*Gap:* Whether customer contracts need notice or consent on transfer between Durion teams is not decided. | Customer contract register, Team vendor management, Contract ending and transfer support (Business Support Team) | Account executive, Team purchasing coordinator, Contract counsel (Business Support Team) |
@@ -2372,7 +2372,7 @@ Carries out a retirement the Management Team has decided, so customers are notif
 | 6 | Harvest of reusable knowledge and innovations | Innovation sharing, Product Team innovation intake (Technical Team), Innovation capture | Innovation liaison, Innovation generalizer (Technical Team) |
 | 7 | Keeping or disposal of records | Records disposal (Business Support Team) | Records manager (Business Support Team), Retirement coordinator |
 | 8 | Switching off the product | Product retirement execution, Production infrastructure operation | Retirement coordinator, Delivery engineer |
-| 9 | Report of completion to the Management Team<br>*Gap:* What happens to the team and its members after retirement is not decided. | Product results reporting | Team governance liaison, Portfolio steward (Management Team) |
+| 9 | Report of completion to the Management Team<br>*Gap:* What happens to the team and its members after retirement is not decided. | Product results reporting | Retirement coordinator, Team governance liaison, Portfolio steward (Management Team) |
 
 ## Capabilities in no journey
 

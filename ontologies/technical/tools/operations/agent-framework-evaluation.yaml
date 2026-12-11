@@ -61,7 +61,7 @@ operations:
         from: "bss:role/contract-counsel"
         personal_data: false
         required: conditional
-        note: "Only where the Agent tooling engineer finds the terms unclear (R-52). Contract counsel only, in bss:subdomain/contract-support; Open-source licence advice stays for adoption or shipping. Carried on the agreed two-way row Automation & agent tooling to Contract support, 'unclear licence terms for an evaluation trial; Contract counsel's answer back' (fourth open register, tech4-046); no cross-domain contract or event yet."
+        note: "Only where the Agent tooling engineer finds the terms unclear (R-52). Contract counsel only, in bss:subdomain/contract-support; Open-source licence advice stays for adoption or shipping. Carried on the agreed two-way row Automation & agent tooling to Contract support, 'unclear licence terms for an evaluation trial; Contract counsel's answer back' (fourth open register, tech4-046); cross-domain contract tech:catalog/contract/automation-agent-tooling-to-contract-support-unclear-licence-terms (tech5-023), answered through bss:operation/contract-obligation-advice/hand-over-contract-question (bss5-042); no event yet."
     outputs:
       - fact: "The trial results"
         to: "tech:role/agent-tooling-engineer"
@@ -82,7 +82,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9); the trial owner judges the licence, unclear terms go to Contract counsel (R-52); only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts go into the sandbox (P-78)."
+    open_note: "Contract open question 5: how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9); the trial owner judges the licence, unclear terms go to Contract counsel (R-52); only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts go into the sandbox (P-78)."
 
   - id: "tech:operation/agent-framework-evaluation/record-framework-evaluation"
     purpose: "Record the Agent tooling engineer's judgement of a candidate's fit for teams, favourable or not, with the reasons."

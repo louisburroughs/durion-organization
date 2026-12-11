@@ -81,7 +81,7 @@ operations:
         from: "mgmt:role/management-budget-steward"
         personal_data: false
         required: always
-        note: "The short list of contract guarantee 8 (fourth open register P-07, mgmt4-067): in an agreed line of the board-approved operating budget; a renewal on unchanged or cheaper terms, an expense under the corporation's published rules, or a single item at or below 0.5% of the annual operating budget (Proposal figure, not checked); no declared personal stake; no money committed for over 12 months."
+        note: "The short list of contract guarantee 8 (fourth open register P-07, mgmt4-067): in an agreed line of the board-approved operating budget; a renewal on unchanged or cheaper terms, an expense under the corporation's published rules, or a single item at or below a dollar figure set when the first operating budget is approved (fifth open register P-07: the 0.5% is dropped); no declared personal stake; no money committed for over 12 months."
     outputs:
       - fact: "Options and their cost, binding nobody"
         to: "mgmt:role/management-budget-steward"
@@ -107,7 +107,7 @@ operations:
     open_note: "Contract open question 1 is settled (P-07; guarantee 8), so mgmt.undecided.team-spending-limits-not-set is no longer raised. Still open, open question 2: what follows when an item does not fit the budget."
 
   - id: "mgmt:operation/team-spending-decisions/record-spending-decision"
-    purpose: "Record what the Management Team has decided on a spending item and, where it decided to buy, pass the need for the purchase on to Procurement."
+    purpose: "Record what the Management Team has decided on a spending item and, where it decided to buy, pass its own team purchase on to Team purchase payment (Payables)."
     kind: command
     when_to_use: >-
       Use it when the team has itself decided to spend, or not to spend, on a stated item from its own
@@ -134,8 +134,8 @@ operations:
       - fact: "That the team has decided to spend, or not, on the item from its operating budget"
         to: "mgmt:subdomain/team-budget"
         personal_data: false
-      - fact: "The need for a purchase for the corporation"
-        to: "mgmt:subdomain/procurement"
+      - fact: "The Management Team's own team purchase, made within its limits, for payment"
+        to: "mgmt:subdomain/payables"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 7, 8, 9]
@@ -146,6 +146,7 @@ operations:
       - "mgmt.not-permitted.spending-outside-team-operating-budget"
       - "mgmt.not-permitted.other-team-funding-not-a-team-spending-decision"
       - "mgmt.undecided.spending-beyond-operating-budget"
+      - "mgmt.not-permitted.item-not-on-short-list"
     permission: "mgmt:permission/team-spending-decisions/record-spending-decision"
     callers:
       roles:
@@ -154,12 +155,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the need for a purchase to Procurement, and whether this decision is the confirmation of need and budget that corporate purchasing lists is open (contract open question 4). A member's personal stake is declared and the member stands aside in Decision conflict handling (Team Management 10; contract guarantee 7), so mgmt.undecided.personal-stake-in-decision is not raised here (second open register, Confirmation 16)."
+    open_note: "The team's own purchase goes to Team purchase payment in Payables, not to Procurement (fifth open register mgmt5-005, X13); no context-map row carries it yet (contract open question 4). An item wrongly treated as on the short list raises mgmt.not-permitted.item-not-on-short-list (mgmt5-037). A member's personal stake is declared and the member stands aside in Decision conflict handling (Team Management 10; contract guarantee 7), so mgmt.undecided.personal-stake-in-decision is not raised here (second open register, Confirmation 16)."
 
 events: []
 
 open_questions:
-  - "No event is written for the hand-over to Procurement: no context-map row or cross-domain contract links Team budget & profit-share allocation with Procurement."
+  - "No event is written for the hand-over to Team purchase payment: no context-map row or cross-domain contract links Team budget & profit-share allocation with Payables (fifth open register mgmt5-005)."
   - "A Product Team's request for funding beyond its budget (pt:journey/budget-revision, stage 4) has no operation here: by the contract it is not this capability's. If it were ever received here it would be an input fact, never a command with an approval, which would read as a gate."
-  - "The secondary mode (deterministic) would apply to items on the short list (P-07, contract guarantee 8). No separate rule-following operation is designed; record-spending-decision records them, and no error code yet says that an item treated as on the list is not."
+  - "The secondary mode (deterministic) would apply to items on the short list (P-07, contract guarantee 8). No separate rule-following operation is designed; record-spending-decision records them; an item treated as on the list that is not raises mgmt.not-permitted.item-not-on-short-list (fifth open register mgmt5-037)."
   - "Whether every spending decision is also written to the Management Team's decision record is not stated."

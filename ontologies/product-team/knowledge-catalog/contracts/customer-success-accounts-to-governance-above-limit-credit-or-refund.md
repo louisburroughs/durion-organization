@@ -48,7 +48,7 @@ What the Product Team sends.
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| An above-limit credit or refund, for decision | The planned credit or refund, the customer and product it concerns, its amount, the 12-month total it is measured as (P-64), and the case facts behind it. Sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund` as the event `pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested` (*Proposed* id) | Open: yes where the customer is a person or a contact person is named | Once the Customer success partner has weighed the case and found the planned credit or refund above the team pricing limit (`pt:catalog/contract/service-credit-and-refund-decisions`, guarantee 8) |
+| An above-limit credit or refund, for decision | The planned credit or refund, the customer and product it concerns, its amount, the 12-month total it is measured as (P-64), and the case facts behind it. Sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund` as the event `pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested` (id accepted, open register 5, pt5-053) | Open: yes where the customer is a person or a contact person is named | Once the Customer success partner has weighed the case and found the planned credit or refund above the team pricing limit (`pt:catalog/contract/service-credit-and-refund-decisions`, guarantee 8) |
 
 ## Required
 
@@ -97,7 +97,7 @@ In `pt:journey/service-credit-or-refund` (*Deciding a service credit or refund*)
 
 ## Open questions
 
-1. The request event's id is *Proposed* here. Governance's tool design (`ontologies/management/tools/operations/above-limit-price-decision.yaml`) still has `events: []`: it needs the `consumes` entry for the request and the `emits` entry for `price-exception-decided` naming this contract (`mgmt-strategy-governance`).
+1. Settled (open register 5, pt5-053, option A): the request event's id `pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested` is accepted, and Governance's tool design (`ontologies/management/tools/operations/above-limit-price-decision.yaml`) lists it under `consumes`, naming this contract.
 2. What exactly the request carries is not agreed with Governance. Needs agreement from `mgmt-strategy-governance`.
 3. Privacy requirements for a request that names a customer who is a person are not written (Privacy & data protection, Business Support Team).
 4. No law is stated. Law on refunds and consumer protection (US federal and the customers' states, which are not listed; Canada, federal and provincial) is not in the RAG.

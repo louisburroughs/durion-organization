@@ -117,13 +117,18 @@ operations:
         from: "bss:subdomain/recruiting-partner-sourcing"
         personal_data: false
         required: always
-        note: "The hand-back from recruiting-partner-search.yaml (bss3-025). No hand-back event exists until the cross-domain contract is written; bss-people-enablement's Proposal for its id is bss:event/recruiting-partner-search/partner-recommendation-approved. Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. The personal_data flag is unreviewed by Data Management & Security."
+        note: "The hand-back from recruiting-partner-search.yaml (bss3-025), as bss:event/recruiting-partner-search/partner-recommendation-approved (a Proposal id, pt4-041). Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. The personal_data flag is unreviewed by Data Management & Security."
+      - fact: "The agreed terms and signed partner contract: a summary of the agreed terms and the contract record's reference, not the contract text"
+        from: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for engagement help and a contract is signed; as bss:event/recruiting-partner-engagement-support/partner-contract-signed (fifth open register, bss5-054). Business documents only; for a sole trader, the trading name only (bss4-054)."
     outputs:
       - fact: "The list of fitting partners with their check results, for the team's consensus"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: []
-    guarantees: [13]
+    guarantees: [13, 14]
     errors: []
     permission: "pt:permission/member-selection-and-hiring/read-fitting-recruiting-partners"
     callers:
@@ -132,7 +137,71 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by pt4-041 (fourth open register, 11 December 2026). Open: the hand-back's cross-domain contract and event (bss-people-enablement); until they exist the input is a fact, not a consumed event."
+    open_note: "Added by pt4-041 (fourth open register, 11 December 2026). The hand-back's cross-domain contract is written (bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners); the hand-back event id stays a Proposal (pt4-041). The signed-contract notice is read here too (bss5-054)."
+
+  - id: "pt:operation/member-selection-and-hiring/request-partner-search"
+    purpose: "Ask Business Support's Recruiting partner sourcing to find recruiting partners that fit a hiring need."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants outside help to fill a hiring need. No search starts without this request
+      (bss5-054).
+    when_not_to_use: >-
+      It chooses no partner and buys nothing: a chosen partner is bought through Outside service contracting
+      in Purchasing & outside services (P-31, P-11). It is never a condition of hiring and carries no
+      personal data about any candidate.
+    inputs:
+      - fact: "The hiring need the team wants outside help to fill"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Request to find recruiting partners, with the hiring need"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        note: "Emitted as pt:event/member-selection-and-hiring/partner-search-requested (fifth open register, bss5-054)."
+    preconditions: []
+    guarantees: [14]
+    errors: []
+    permission: "pt:permission/member-selection-and-hiring/request-partner-search"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by bss5-054 (fifth open register, 11 December 2026), from pt-management's round 1 Proposal, mirroring request-screening. The ROUND-2-OUTCOME apply note names it request-recruiting-partner-search; the cross-domain contract and this design use request-partner-search. Caller by analogy with request-screening, not named by a source."
+
+  - id: "pt:operation/member-selection-and-hiring/request-partner-engagement-help"
+    purpose: "Ask Business Support's Recruiting partner sourcing for help engaging the recruiting partner the team chose."
+    kind: command
+    when_to_use: >-
+      Use it once the team has chosen a partner by consensus and wants help engaging it (bss5-054).
+    when_not_to_use: >-
+      It does not choose the partner, sign anything or commit spending: the team's consensus chooses, and the
+      purchase goes through Outside service contracting (P-31, P-11). It is never a condition of hiring.
+    inputs:
+      - fact: "The partner the team chose (a business, not a person), by consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "For a sole trader, the trading name only (bss4-054)."
+    outputs:
+      - fact: "Request for help engaging a partner, with the chosen partner"
+        to: "bss:subdomain/recruiting-partner-sourcing"
+        personal_data: false
+        note: "Emitted as pt:event/member-selection-and-hiring/partner-engagement-help-requested (fifth open register, bss5-054)."
+    preconditions: []
+    guarantees: [13, 14]
+    errors: []
+    permission: "pt:permission/member-selection-and-hiring/request-partner-engagement-help"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by bss5-054 (fifth open register, 11 December 2026), from pt-management's round 1 Proposal. The ROUND-2-OUTCOME apply note names it request-recruiting-partner-engagement; the cross-domain contract and this design use request-partner-engagement-help. Caller by analogy with request-screening, not named by a source."
 
   - id: "pt:operation/member-selection-and-hiring/record-team-selection"
     purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
@@ -390,6 +459,36 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "pt:operation/member-selection-and-hiring/hand-over-selected-hire"
+  # Fifth open register, bss5-054: the requests for a recruiting-partner search and engagement help, and the
+  # hand-back and signed-contract notice coming back on the same cross-domain contract.
+  - id: "pt:event/member-selection-and-hiring/partner-search-requested"
+    direction: emits
+    fact: "Request to find recruiting partners"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "bss:subdomain/recruiting-partner-sourcing"
+    operation: "pt:operation/member-selection-and-hiring/request-partner-search"
+  - id: "pt:event/member-selection-and-hiring/partner-engagement-help-requested"
+    direction: emits
+    fact: "Request for help engaging a partner, with the chosen partner"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "bss:subdomain/recruiting-partner-sourcing"
+    operation: "pt:operation/member-selection-and-hiring/request-partner-engagement-help"
+  - id: "bss:event/recruiting-partner-search/partner-recommendation-approved"
+    direction: consumes
+    fact: "Fitting recruiting partners, with the sourcing advice and the check results"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "bss:subdomain/recruiting-partner-sourcing"
+    operation: "pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners"
+  - id: "bss:event/recruiting-partner-engagement-support/partner-contract-signed"
+    direction: consumes
+    fact: "Signed partner contract"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "bss:subdomain/recruiting-partner-sourcing"
+    operation: "pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners"
   - id: "pt:event/member-selection-and-hiring/screening-requested"
     direction: emits
     fact: "Screening request"

@@ -59,7 +59,7 @@ operations:
         from: "tech:subdomain/technology-research-experiments"
         personal_data: true
         required: conditional
-        note: "For a research agreement: Technology research & experiments is a requester on its own two-way row (Q-084; third open register, bss3-038). Drafted as a partner contract; signature stays with Signature routing. No event yet: the cross-domain contract and event ids are tech-experimentation-innovation's to write (tech3-013, tech4-019). The Technology researcher gives the research question, the partner and what would be shared (R-10). The agreement settles P-14's eight points (contract guarantee 13); it goes to Management Team signature (C-02). Personal data where a named signatory is a person."
+        note: "For a research agreement: Technology research & experiments is a requester on its own two-way row (Q-084; third open register, bss3-038). Drafted as a partner contract; signature stays with Signature routing. Carried by tech:event/research-partnership-coordination/research-agreement-requested (Proposed id) under tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement (fifth open register, W bss5-025). The Technology researcher gives the research question, the partner and what would be shared (R-10). The agreement settles P-14's eight points (contract guarantee 13); it goes to Management Team signature (C-02). Personal data where a named signatory is a person."
     outputs:
       - fact: "The drafting instruction"
         to: "external party: third-party legal expert service"
@@ -241,6 +241,37 @@ operations:
     open: true
     open_note: "Which roles of the other requesting teams may read a draft is not designed here; a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
 
+  - id: "bss:operation/contract-drafting/notify-deal-request-count"
+    purpose: "Pass each team's count of deal requests for the period to Service usage & demand reporting."
+    kind: event
+    when_to_use: >-
+      It follows the end of each period, once per team that made deal requests to Contract
+      support, so that deal requests are recorded as service usage (bss4-058).
+    when_not_to_use: >-
+      It never carries deal terms, customer names, values or the request's wording, and it
+      does not route the deal request itself, which still comes straight to Contract support.
+    inputs:
+      - fact: "The drafting instructions recorded in the period"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: "Counted only; nothing else is read from them."
+    outputs:
+      - fact: "Count of deal requests"
+        to: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+    preconditions: []
+    guarantees: [14]
+    errors: []
+    permission: "bss:permission/contract-drafting/notify-deal-request-count"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal (fifth open register, bss5-043, 11 December 2026): the consented id is report-deal-request-count, but the tool check accepts only notify for an event (and report for no kind), so the id here uses notify; the name is to be confirmed. Kind event, as bss-legal proposed; bss-service-management can live with either. No cross-domain contract and no events entry: both sides are in the Business Support Team (row note, bss4-058). How a period is set is open."
+
 events:
   - id: "pt:event/opportunity-management/contract-request-and-deal-facts"
     direction: consumes
@@ -270,11 +301,18 @@ events:
     cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-contract-support-vendor-contracts"
     counterpart: "bss:subdomain/sourcing-purchasing"
     operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
+  - id: "tech:event/research-partnership-coordination/research-agreement-requested"
+    direction: consumes
+    fact: "A research agreement request and its facts"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"
+    counterpart: "tech:subdomain/technology-research-experiments"
+    operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
 
 open_questions:
   - "Whether the capability covers the transaction contracts of a product's sale or spin-off (contract open question 1); no operation or event is designed for that hand-over."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The inputs and outputs name Sales & customer contracts because a context-map row carries that hand-over, and Technology research & experiments for a research agreement (Q-084, bss3-038); the capability is used by journeys of all four teams, some of whose requesting subdomains have no row."
-  - "The research agreement request and the agreement back have no event until tech-experimentation-innovation writes the cross-domain contract for the Q-084 row (tech3-013, tech4-019); the consumes entry is then added here (W bss4-034). What a research agreement must settle is set by The Board (P-14, fourth open register: eight points, contract guarantee 13)."
+  - "The research agreement request is consumed from tech:event/research-partnership-coordination/research-agreement-requested (a Proposed id in the Technical contract; fifth open register, W bss5-025). The agreement back has no event: no source names one, and the Technical tool design leaves it to Business Support (bss4-034). What a research agreement must settle is set by The Board (P-14, fourth open register: eight points, contract guarantee 13)."
   - "What happens when the service cannot deliver, the draft is not accepted or the request is withdrawn is open; no decline or withdraw operation is designed."
   - "Facts are marked personal data because a draft may name a person; to be reviewed by Data Management & Security."

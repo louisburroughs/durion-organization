@@ -34,3 +34,11 @@ Feature: Purchase submission for payment
   Scenario: Passing a purchase on asks for no approval of the team's choice
     Given a purchase of the Product Team has been passed to Payables
     Then the choice of supplier and of what was bought remains the team's
+
+  # Decision: P-37 (third open register); pt4-049 (fourth open register); pt5-039 (fifth open register)
+  Scenario: A supplier invoice for an ended product is still passed to Payables
+    Given the product has ended
+    And a supplier invoice for it reaches central accounting
+    When the invoice arrives within the window Period close sets
+    Then it is passed to Payables and booked to the product's closing accounts
+    And an invoice that arrives after the window is passed to Payables and booked as Period close decides

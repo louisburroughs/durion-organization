@@ -116,6 +116,7 @@ operations:
     errors:
       - "tech.not-found.release-practice-draft-not-found"
       - "tech.not-ready.release-practice-not-accepted"
+      - "tech.not-ready.release-practice-reliability-input-not-given"
       - "tech.declined.release-practice-is-not-a-requirement"
       - "tech.not-ready.pipeline-tooling-release-not-versioned"
       - "tech.declined.pipeline-tooling-release-approved-by-builder"
@@ -130,8 +131,10 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team; for the tooling the approver is a Pipeline tooling engineer other than its builder, and the tooling is released directly, versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4)."
-    open: true
-    open_note: "No error code is defined for an acceptance attempted before the Reliability practice engineer's judgement and criteria are given (The Board, R-09, makes them a required input; fourth open register apply notes). The versioning of the tooling is settled (Delivery Practices & Tooling 4); the route of the practice to DevOps is settled (the widened row 'pipeline tooling, CI checks and release practice'; open register 2, Q-126)."
+    open: false
+    open_note: ""
+    # Settled (fifth open register, tech5-063): an acceptance attempted before the Reliability practice engineer's judgement and
+    # criteria are given raises tech.not-ready.release-practice-reliability-input-not-given. Earlier note: "No error code is defined for an acceptance attempted before the Reliability practice engineer's judgement and criteria are given (The Board, R-09, makes them a required input; fourth open register apply notes). The versioning of the tooling is settled (Delivery Practices & Tooling 4); the route of the practice to DevOps is settled (the widened row 'pipeline tooling, CI checks and release practice'; open register 2, Q-126)."
 
   - id: "tech:operation/release-and-roll-back-practice/decline-release-practice"
     purpose: "Decline a drafted release and roll-back practice, so that no team is offered it."

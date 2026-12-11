@@ -25,6 +25,7 @@ sources:
   - mgmt:catalog/contract/shared-vendor-contract-ownership
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-028)
 ---
 
 # Contracts with vendors every product depends on: cross-domain contract
@@ -49,6 +50,10 @@ Source capability: `mgmt:capability/shared-vendor-contract-ownership`. Receiving
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The contract with a vendor every product depends on | That a signed contract with the vendor is held in Procurement. Open: what of the contract a team receives beyond that (open question 1) | no. Open: a signed contract may name a signatory; nothing says a team receives that | Once the signed contract is held (shared vendor contract ownership contract, guarantee 1) |
+
+| The list of shared vendors | A provider Procurement has added to its published list of shared vendors: the vendor and the kind of service (The Board, P-16; fifth open register, mgmt5-028) | no | Once a second team uses the provider or asks to use it |
+
+Event: `mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed`, emitted by `mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing` (mgmt5-028). The Product Team's consuming operation is not named.
 
 A contract that is not signed is never exposed as a contract in force (same contract, guarantee 2).
 

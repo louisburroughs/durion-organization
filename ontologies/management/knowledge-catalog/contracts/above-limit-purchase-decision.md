@@ -28,7 +28,8 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A request to buy above the outside-buying limit | What is to be bought, from which supplier, the amount and the reason | A Product Team: Purchasing & outside services, on the existing two-way row, widened "Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back" (pt3-031, conflict A11; Management context map row 293, Product Teams to Governance; Q-024) | no | always |
-| The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets (K-18, not The Board) by P-03's rule: the lower of that 10% and half of P-39's board line (2.5% of the company's annual operating budget), the dollar figure at the first operating budget (open register 4). P-31 does not bind purchases for the corporation, which P-39 governs (mgmt4-037) | Governance (Delegated limit setting) | no | always |
+| A Management Team purchase from its own team budget above the outside-buying limit | The same facts, for a purchase the Management Team makes as a team: it is recorded in Team spending decisions and, above the P-31 limit, comes here like any team's (P-05; mgmt5-005 A, fifth open register, 11 December 2026). A corporate purchase does not come here: P-39 governs it | Team budget (Management Team; `mgmt:capability/team-spending-decisions`). No context-map row is named for it (open question 5) | no | when the Management Team's own purchase is above its limit |
+| The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets (K-18, not the board) by P-03's rule: the lower of that 10% and half of P-39's board line (2.5% of the company's annual operating budget), the dollar figure at the first operating budget (open register 4). P-31 does not bind purchases for the corporation, which P-39 governs (mgmt4-037) | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
 ## Outputs
@@ -87,6 +88,8 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 ## Open questions
 
 1. *Settled* (The Board, R-31): the CEO decides; the Corporate secretary records and returns.
-2. *Draft value set* (P-31); the upper dollar cap is set at the first operating budget.
+2. *Draft value set* (P-31); the upper dollar cap's figure is recorded by Governance from P-03's rule when the first operating budget is approved (The Board, P-02, fifth open register).
 3. *Settled* (mgmt3-062): guarantee 6.
 4. No cross-domain contract carries the team's request; the row exists in both context maps but no contract is written.
+5. The Management Team's own purchase above its limit (mgmt5-005, P-05): no source names the row or message by which Team budget brings it here; both subdomains are in the Management Team, in different domains.
+6. In `bss:journey/over-limit-purchase-advice` stage 3 this capability is the decision and Above-limit contract signature the step that follows; Team spending decisions is no longer used there, and the Financial controller leaves the stage (bss5-049; The Board, R-05, fifth open register). The graph change is Business Support's.

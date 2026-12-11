@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-031)
+  - tech:catalog/policy/scouted-work-share-of-planned-research
 ---
 
 # Team work planning
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-No rule in the Technical Team's catalog governs this capability, and none was written.
+One rule in the Technical Team's catalog governs this capability: [`scouted-work-share-of-planned-research`](../policies/scouted-work-share-of-planned-research.md) (draft, held by Experimentation & Innovation; its Governs list names this capability, tech5-040). Scouted work may use up to 20% of the person-days the agreed research agenda plans for research, counted from this work plan (P-25); this capability only counts.
 
 - The team plans its own work: Technical domain map, Team Management, Project management. It has no catalog rule entry (open question 7).
 - The Technical Team does not run a mandatory cross-team change and supplies its method and tooling: Technical domain map, Decisions from review ("Does the Technical Team run a mandatory cross-team change ...?"; "Which Technical Team subdomain supplies the method and tooling ...?"). No catalog rule entry (open question 7).

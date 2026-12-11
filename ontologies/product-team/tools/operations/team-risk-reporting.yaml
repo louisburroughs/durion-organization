@@ -13,6 +13,11 @@
 # Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32; R-26; R-34)
 # Source: ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22: what a team risk is;
 #   P-40: the cycle as P-32 says) and FINAL-SET.md (mgmt4-041: the risk insight event), 11 December 2026.
+# Source: ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-066 and mgmt5-035:
+#   record-risk-insight; pt5-044: no report between quarters; bss5-058, X2: one meaning of "security"), 11 December 2026.
+# Source: ontologies/management/domain-models/reviews/open-register-5/apply/mgmt-risk-compliance.md (mgmt5-081: the
+#   cross-domain contract mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report; pt5-022:
+#   the cycle is stated in Enterprise risk's entry and contract), stage 2, 11 December 2026.
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD
@@ -130,7 +135,6 @@ operations:
     errors:
       - "pt.not-permitted.member-named-in-team-risk-report"
       - "pt.declined.event-risk-not-carried-in-team-risk-report"
-      - "pt.undecided.team-risk-reporting-cycle-not-defined"
     permission: "pt:permission/team-risk-reporting/propose-team-risk-report"
     callers:
       roles:
@@ -143,7 +147,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before it is put to the team for consensus."
     open: true
-    open_note: "Settled (P-22, 11 December 2026): what a team risk is. The cycle and the report's content are set by P-32 and confirmed by P-40 (quarterly; within 15 working days of quarter end), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it (P-40)."
+    open_note: "Settled (P-22, 11 December 2026): what a team risk is. The cycle and the report's content are set by P-32 and confirmed by P-40 (quarterly; within 15 working days of quarter end), Enterprise risk's policy content, now stated in mgmt:catalog/capability/enterprise-risk-register and its contract (guarantee 13), so pt.undecided.team-risk-reporting-cycle-not-defined is no longer raised here (pt5-022; fifth open register, stage 2)."
 
   - id: "pt:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Record that the team has agreed the drafted report by consensus, so that it may be sent."
@@ -225,7 +229,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the agreed report is sent to Enterprise risk."
     open: true
-    open_note: "The row Project management to Enterprise risk is drawn two-way in the Product Team map (L3); no cross-domain contract for it is written, so no event is emitted (contract, Links)."
+    open_note: "Emits pt:event/team-risk-reporting/team-risk-report-handed-over on mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report (mgmt5-081). The event id is mgmt-risk-compliance's Proposal, adopted here by pt-management; Enterprise risk adds its consumes entry in record-risk-report."
 
   - id: "pt:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read the team's agreed risk report for a cycle."
@@ -262,11 +266,63 @@ operations:
     open: true
     open_note: "Whether the Enterprise risk officer reads the report directly waits for the context-map row."
 
-events: []
+  - id: "pt:operation/team-risk-reporting/record-risk-insight"
+    purpose: "Take in the risk insight Enterprise risk shares back on the Product Team's reported risks, for the team's own use."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk shares insight that concerns the risks the Product Team reported
+      (fourth open register, mgmt4-041; fifth open register, pt5-066).
+    when_not_to_use: >-
+      It approves nothing and changes neither the work plan, a TMLU nor the operating budget: insight
+      is not an instruction, and what the team does with it is the team's own decision. It sends
+      nothing back.
+    inputs:
+      - fact: "Insight from Enterprise risk that concerns the team's reported risks"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "As mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041), on the back direction of the two-way row Project management to Enterprise risk, under mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report (mgmt5-035, mgmt5-081)."
+    outputs:
+      - fact: "The risk insight, as received, kept for the team's next report and its own treatment of risks"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [8, 13]
+    errors: []
+    permission: "pt:permission/team-risk-reporting/record-risk-insight"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
+    open: true
+    open_note: "Added as settled by consent (fifth open register, pt5-066, option A; mgmt5-035): accountable role Work coordinator. Consumes the risk insight event on the Product Team's cross-domain contract (mgmt5-081, stage 2)."
+
+events:
+  - id: "pt:event/team-risk-reporting/team-risk-report-handed-over"
+    direction: emits
+    fact: "The team's agreed risk report for the quarter, or 'no risk', in the team's own terms; key-person risk in aggregate only"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/team-risk-reporting/hand-over-team-risk-report"
+  - id: "mgmt:event/risk-insight-sharing/risk-insight-issued"
+    direction: consumes
+    fact: "Insight from Enterprise risk that concerns the risks a team reported; no personal data"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/team-risk-reporting/record-risk-insight"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the report on the row Project management to Enterprise risk (Business Support's matching row has mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report; the Product Team's counterpart is Enterprise risk's to write)."
+  - "The report travels as pt:event/team-risk-reporting/team-risk-report-handed-over on mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report (fifth open register, mgmt5-081; event id proposed by mgmt-risk-compliance and adopted here). Enterprise risk adds the consumes entry in mgmt:operation/enterprise-risk-register/record-risk-report."
   - "Delivery risk and AI-agent risk arrive as input facts on the rows DevOps to Project management and SRE to Project management (open register 2, pt2-017, pt2-036), not as consumed events: this design names no cross-domain contract for either row, and an event keeps its own route."
-  - "No operation takes in risk insight coming back from Enterprise risk. The event is named (mgmt:event/risk-insight-sharing/risk-insight-issued, mgmt4-041) and the row is two-way, but no cross-domain contract exists for the Product Team's row and no source names the consuming operation (contract open question 5)."
+  - "record-risk-insight takes in risk insight coming back from Enterprise risk (mgmt:event/risk-insight-sharing/risk-insight-issued, mgmt4-041; pt5-066) on the same contract's back direction (mgmt5-081)."
+  - "No report is sent between quarters: a new risk goes into the next quarterly report under 'changes since the last report', or as an emergency referral if it cannot wait (pt5-044; contract guarantee 12)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."

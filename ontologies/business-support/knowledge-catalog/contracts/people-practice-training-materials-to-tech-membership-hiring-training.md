@@ -11,7 +11,7 @@ context_map_link:
   carries: a request for hiring-practice training from the Technical Team's Membership & hiring; the training and materials back
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/people-practice-training-materials, tech:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/contract/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training, ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028), ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-014), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C11)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/contract/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training, ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028), ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-014), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C11), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-044), ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-04)]
 ---
 
 # People-practice training & materials to Membership & hiring (Technical Team), training: cross-domain contract
@@ -42,7 +42,7 @@ One `events` entry per contract for each event, as bss4-044 A.
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for training | That the team wants training; no candidate data | no | For training; the materials need no request. The Technical Team's own event, from its own selection capability (bss3-028). Its id is the Technical Team's to name (tech4-023; C11 parked) and is not named yet |
+| Request for training | That the team wants training; no candidate data | no | For training; the materials need no request. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A; a Proposal id until `tech-team-management` emits it). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
 
 ## Permitted interactions
 
@@ -74,5 +74,5 @@ This is a **service the team requests**, with materials published for any team. 
 
 ## Open questions
 
-1. The Technical Team's request event is not named (tech4-023; C11 parked in the Technical domain map's open questions). Until it is, `hiring-and-interviewing-training.yaml` has no `consumes` entry for it.
-2. Which Technical role calls the request is not named by any source.
+1. *Settled 11 December 2026 (fifth open register, tech5-044 A, bss5-026):* the Technical Team's request event is `tech:event/member-selection/hiring-practice-training-requested`; `hiring-and-interviewing-training.yaml` consumes it.
+2. *Decided 11 December 2026 (The Board, R-04):* `tech:role/membership-coordinator` is accountable for the request and calls it, after the team's consensus to ask; `tech:role/talent-pathway-steward` contributes input on mentor and capability needs.

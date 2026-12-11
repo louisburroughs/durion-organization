@@ -87,7 +87,7 @@ Decided 10 December 2026 (third open register; P-61 and P-67 are policy content,
 
 Not settled; each is an open question:
 
-- How a defect reaches the review from Product engineering (4). A suspected error from Customer support travels on row 134, widened (fourth open register, pt4-062).
+- How a defect reaches the review from Product engineering (4). A suspected error from Customer support travels on row 134, widened (fourth open register, pt4-062). It is sent by `pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error` (Proposal), de-identified per P-67, and received here as a signal (guarantee 9, P-61; fifth open register, pt5-055).
 
 ## Rules it depends on
 

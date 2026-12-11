@@ -40,6 +40,7 @@ Promises the Management Team that a confirmed coverage finding says which of its
 | A confirmed coverage finding: an overcommitted member | That a member is overcommitted. Open: by what measure | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs |
 | A gap that may need a new member | Which responsibility is not covered after reallocation was tried; it names no person | Membership & hiring (Membership needs assessment); Management Team membership steward. Only a gap reallocation has not closed (steward survey decision, Team Management 6) | no |
 | No finding | That the review found every subdomain covered | Responsibilities & TMLUs | no |
+| Role facts for the team risk report | Role facts at role level only, for the team risk report (role X has one holder; no cover for role Y; dependency on the CEO or the CTO); never why a holder is absent or may leave (fourth open register mgmt4-048; fifth open register mgmt5-036) | Project management (Team risk reporting), carried in its "residual key-person dependency and continuity input" | no |
 
 ## Preconditions
 

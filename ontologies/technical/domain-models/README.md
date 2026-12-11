@@ -8,3 +8,5 @@ A domain model describes what exists in an area: its concepts, actors, entities 
 
 - its terms, rules and states move into [`../knowledge-catalog/`](../knowledge-catalog/), which is authoritative;
 - its concepts and relationships are added to [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml).
+
+[`standards-proposals/`](standards-proposals/) holds the drafts that Technical standards puts to Standards for approval: the contract template, the error scheme, the node and edge types, the permission-mapping standard, and guide 8 with versioning (fifth open register, tech5-052). They are proposals, not catalog entries, and carry no graph node. A proposal's `status` becomes `approved` only when Standards records its decision with the CTO's agreement.

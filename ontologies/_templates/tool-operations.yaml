@@ -117,7 +117,8 @@ events:
     # If more than one team emits it, each tool design lists itself as an emitter.
     # Read who emits an event from the operations files, never from the prefix.
     # (Template Proposal, fourth open register, tech4-054 and tech4-053; no neutral id format: mgmt3-050.)
-    direction: emits             # emits | consumes
+    direction: emits             # emits | consumes. An `emits` entry that names an `operation`
+    # names one of this file's operations; `validate_tools.py` checks it (tech5-015).
     fact: "<kind of fact that crosses>"
     personal_data: false
     cross_domain_contract: "<prefix>:catalog/contract/<from-subdomain>-to-<to-subdomain>-<what>"

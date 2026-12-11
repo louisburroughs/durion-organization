@@ -150,7 +150,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 10]
     errors:
       - "tech.not-ready.team-risk-report-not-drafted"
       - "tech.declined.team-risk-report-not-accepted"
@@ -169,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted report is reported to the Management Team as it stands."
     open: true
-    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written; the Consensus facilitator records that consensus and the Work coordinator sends the report (P-40; R-26, R-34)."
+    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); the cross-domain contract is written (tech5-034), and the report goes out as the Proposed event team-risk-report-approved. The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written; the Consensus facilitator records that consensus and the Work coordinator sends the report (P-40; R-26, R-34)."
 
   - id: "tech:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read an approved report of the risks to the Technical Team's own work, commitments and budget."
@@ -204,7 +204,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The Enterprise risk officer is a caller on the graph edge, the Management domain map and the context-map row for the report (open register tech-068); no cross-domain contract is written yet (contract open question 1)."
+    open_note: "The Enterprise risk officer is a caller on the graph edge, the Management domain map and the context-map row for the report (open register tech-068); the cross-domain contract is mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report (tech5-034)."
 
   - id: "tech:operation/team-risk-reporting/record-risk-insight"
     purpose: "Take in the risk insight Enterprise risk shares back on the Technical Team's reported risks, for the team's own use."
@@ -221,13 +221,13 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "As mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041). No events entry is written: no cross-domain contract carries the Technical team-report row yet (contract open question 1), and the Technical context-map row is written 'Out to the team', not two-way with risk insight back (contract open question 7)."
+        note: "As mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041), on the back direction of the two-way row Project management to Enterprise risk under mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report (tech5-034)."
     outputs:
       - fact: "The risk insight, as received, kept for the team's next report and its own treatment of risks"
         to: "tech:subdomain/project-management"
         personal_data: false
     preconditions: []
-    guarantees: [4, 6]
+    guarantees: [4, 6, 9]
     errors: []
     permission: "tech:permission/team-risk-reporting/record-risk-insight"
     callers:
@@ -240,14 +240,30 @@ operations:
       approver_role: "tech:role/work-coordinator"
       moment: before_effect
       what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
-    open: true
-    open_note: "Operation named by tech-team-management (a Proposal), because mgmt4-041 asks each team's team-risk-reporting tool design to name its consuming operation; it mirrors Business Support's record-risk-insight. Its events entry waits on the Technical team-report contract."
+    open: false
+    open_note: "Settled (tech5-034, mgmt5-035, fifth open register, 11 December 2026): record-risk-insight is the only consuming operation of mgmt:event/risk-insight-sharing/risk-insight-issued on the Technical side; the team-report contract carries it."
 
-events: []
+events:
+  # Fifth open register, tech5-034. The event id is a Proposal of tech-team-management, mirroring Business
+  # Support's; Enterprise risk's consumes entry is for mgmt-risk-compliance.
+  - id: "tech:event/team-risk-reporting/team-risk-report-approved"
+    direction: emits
+    fact: "The team's risks, reported"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "tech:operation/team-risk-reporting/approve-team-risk-report"
+  - id: "mgmt:event/risk-insight-sharing/risk-insight-issued"
+    direction: consumes
+    fact: "Insight from Enterprise risk that concerns the team's reported risks"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "tech:operation/team-risk-reporting/record-risk-insight"
 
 open_questions:
-  - "No event is emitted or consumed: the context-map row for the report exists (open register tech-068), but no cross-domain contract is written for it yet (contract open question 1). When it is, the report gets an emits entry and record-risk-insight consumes mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041)."
-  - "record-risk-insight takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6; mgmt4-041). No operation takes in an agreed treatment from the Management Team; the Technical context-map row is not yet two-way (contract open question 7)."
+  - "Settled (tech5-034, fifth open register): mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report carries the report and the insight back. The report's event id is a Proposal; no separate report is sent between quarters (bss5-059)."
+  - "record-risk-insight takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6; mgmt4-041). Agreed treatments get no separate row and no operation (tech5-034)."
   - "tech:journey/sandbox-isolation-breach (stage 3), tech:journey/mandatory-change-work-planning (stage 4) and tech:journey/budget-tracking-and-adjustment (stage 4) use this capability and were not examined; the propose operation stops on tech.undecided.team-risk-scope-not-defined where their risk is put forward (contract open question 5)."
   - "Whether the Team budget steward approves the financial part of a report is open (contract open question 8); the role is a caller, not an approver."
   - "No review of the personal-data flags by Data Management & Security has been done."

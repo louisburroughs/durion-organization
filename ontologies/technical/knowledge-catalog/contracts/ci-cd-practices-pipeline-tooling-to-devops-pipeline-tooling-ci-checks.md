@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: tech:subdomain/ci-cd-practices-pipeline-tooling
   to: pt:subdomain/devops
-  carries: "pipeline tooling, CI checks and release practice; lessons from release incidents back"
+  carries: "pipeline tooling, CI checks and release practice; the tooling for a mandatory change, as help to meet it; lessons from release incidents back"
   maps:
     - ontologies/technical/domain-models/context-map.md
     - ontologies/product-team/domain-models/context-map.md
@@ -62,7 +62,7 @@ CI/CD practices & pipeline tooling makes pipeline tooling, CI checks and release
 
 ## Context-map link realized
 
-- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way" (`ontologies/technical/domain-models/context-map.md`). Widened by the fifth open register (mgmt5-026) with "; the tooling for a mandatory change, as help to meet it": the tools go directly to the Product Teams and Shared services management does not pass them on. The widening is the cartographer's to draw.
 - Product Team context map, Other Durion teams, Technical Team: "DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
 The two maps word what crosses the same way and both show it two-way (open register, tech-075; open register 2, Q-126, which widened the label). The Technical map names no Product Team subdomain; the Product Team map names DevOps, which this contract uses.
@@ -87,6 +87,7 @@ CI/CD practices & pipeline tooling subdomain, Delivery Practices & Tooling domai
 | A release of the contract compatibility checks | Checks that detect incompatible changes between versions of an API contract, for the team to run in its own pipeline; the results stay with the team (`tech:catalog/contract/contract-compatibility-checking`, precondition 3 and open question 1; open register 2, tech2-032) | no | Once a release is made available; it reaches Product Teams only on this row |
 | A release of the OpenAPI generation tooling | Tooling that generates a product's OpenAPI document from its API source; the generated document stays with the team (`tech:catalog/contract/openapi-specification-generation`, guarantee 6; open register 2, Q-126) | no | Once a release is made available; it reaches Product Teams only on this row |
 | A release of the permissions file tooling | Tooling that keeps `permissions.yaml` in step with the OpenAPI document; the findings stay with the team (`tech:catalog/contract/permissions-file-tooling`, guarantee 6; open register 2, Q-126) | no | Once a release is made available; it reaches Product Teams only on this row |
+| A warning of a fault in a released version of the contract compatibility check | What is affected and what teams can do; advice only, DevOps decides whether to roll back or keep the version (`tech:operation/contract-compatibility-checking/issue-fault-warning`; fourth open register, tech4-055 and tech4-056; event `tech:event/contract-compatibility-checking/fault-warning-issued`, a Proposal, fifth open register, pt5-030) | no | When the API contract steward finds a fault in a released version; adopters from the one register |
 
 Release practice, not only tooling, travels on this row (open register 2, Q-126). Reliability, recovery, incident and capacity-planning practice travel on the SRE row ("reliability and observability practices & tooling"; decision, Delivery Practices & Tooling 1; open register, tech-074).
 

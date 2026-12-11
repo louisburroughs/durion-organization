@@ -195,7 +195,16 @@ operations:
     open: true
     open_note: "Whether other domains and teams may read the plan, and in what form, is open (contract open question 4)."
 
+events:
+  - id: "pt:event/recovery-exercising/recovery-results-reported"
+    direction: consumes
+    fact: "A Product Team's recovery results, reported from SRE; a report, never a gate on the team"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-recovery-results"
+    counterpart: "pt:subdomain/sre"
+    operation: "mgmt:operation/corporate-continuity-planning/propose-continuity-plan"
+
 open_questions:
   - "Who approves the plan is a recorded gap (Keeping the corporate continuity plan ready, stage 3); every approval names the accountable role until it is set."
-  - "No events are defined: the plan crosses no context-map row, so no cross-domain contract carries it to other domains or teams."
+  - "The plan itself crosses no context-map row, so no event carries it to other domains or teams. One event is consumed: a Product Team's recovery results, on pt:catalog/contract/sre-to-enterprise-risk-recovery-results (fifth open register, pt5-030; the contract and event ids, proposed by pt-product-development, are agreed by mgmt-risk-compliance)."
   - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the supplier risk assessment comes on the row Enterprise risk and Procurement, and each team's continuity input inside its approved risk report; the other three inputs have no row (contract open question 3)."

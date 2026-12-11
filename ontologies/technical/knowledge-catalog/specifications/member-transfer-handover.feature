@@ -16,7 +16,8 @@
 #        mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: what the receiving team needs to know and may keep; a selection
 # withdrawn before the hand-over; the order against the adjustment of the Technical Team's membership;
-# the hand-over to the Business Support Team and the Management Team on their rows (C50, C51).
+# the hand-over to the Business Support Team on its row (C50). The Management Team's row is decided
+# (tech5-045, fifth open register): see the last scenario.
 # See Open questions in capabilities/member-transfer-handover.md.
 Feature: Member transfer handover
 
@@ -83,3 +84,10 @@ Feature: Member transfer handover
     And the member may add a short statement
     And the rest is handed over to the receiving team
     And whether the receiving team goes ahead without that part is its own decision about its selection, taken by its consensus
+
+  Scenario: A member the Management Team selects through its own hiring is handed over the same way
+    Given the Management Team has selected a member of the Technical Team through its own hiring, like any other candidate
+    And the member consents to the move
+    When the Mentor makes the hand-over with the member taking part
+    Then the Management Team's Membership & hiring is handed what it needs to know about the member's skills and remaining development needs
+    And if the member declines instead, the Management Team is told only that the member has declined, with no reasons

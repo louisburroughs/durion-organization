@@ -1649,7 +1649,7 @@ nodes:
   - id: mgmt:capability/funding-envelope-accounting
     type: Capability
     label: "Funding envelope accounting"
-    description: "Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns."
+    description: "Tracks spending and results against the portfolio funding envelope and each Product Team venture's envelope in the books, giving capital planning and investor reporting the use of capital and returns."
     props:
       status: candidate
       basis: proposal
@@ -1730,7 +1730,7 @@ nodes:
   - id: mgmt:capability/team-purchase-payment
     type: Capability
     label: "Team purchase payment"
-    description: "Pays suppliers for the purchases Product Teams have made within their limits."
+    description: "Pays suppliers for the purchases every team has made within its limits."
     props:
       status: candidate
       basis: map
@@ -2798,7 +2798,7 @@ nodes:
   - id: mgmt:journey/portfolio-capital-allocation
     type: Journey
     label: "Allocating capital and funding envelopes across the product portfolio"
-    description: "Turns the corporate strategy and the portfolio's investment cases into a funding envelope for each product and team that the books can track."
+    description: "Turns the corporate strategy and the portfolio's investment cases into a funding envelope for the portfolio and for each Product Team venture within it, that the books can track."
     props:
       status: candidate
       basis: proposal
@@ -3940,7 +3940,7 @@ nodes:
   - id: mgmt:journey/management-member-complaint-investigation
     type: Journey
     label: "Investigating a complaint about a Management Team member"
-    description: "Investigates a complaint about a Management Team member below C-level, received in Governance, and passes the findings to the C-level executives who decide."
+    description: "Investigates a complaint about a Management Team member below C-level, received in Governance, and passes the findings to the C-level executives who decide. When every holder of the Employee relations investigator role is the subject of the complaint or named in it, Employment & separation asks Procurement to engage the outside employee relations investigator as a corporate purchase, and that investigator passes the findings to the deciding role only (R-02; mgmt5-017)."
     props:
       status: candidate
       basis: proposal
@@ -3954,13 +3954,12 @@ nodes:
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/employee-relations-investigator"]
         - name: "Check that no investigator is the subject"
           roles: ["mgmt:role/employee-relations-investigator"]
-          gap: "Where the investigator role is held by the person complained about, who steps in is not decided beyond 'nobody investigates themselves'."
         - name: "Protection and support for the complainant"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Investigation"
-          roles: ["mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/outside-employee-relations-investigator"]
         - name: "Passing of findings to the C-level executives"
-          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/outside-employee-relations-investigator", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
   - id: mgmt:journey/governance-report-handling
     type: Journey
     label: "Handling a report about Governance"
@@ -14728,6 +14727,38 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"]
+  - id: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: Document
+    label: "Team risk report from the Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"]
+  - id: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: Document
+    label: "Team risk report from the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report"]
+  - id: mgmt:contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope
+    type: Document
+    label: "Venture envelope from Product portfolio management to Accounting & financial reporting: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope"]
+  - id: mgmt:contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption
+    type: Document
+    label: "Corporate adoption of a recommended item, to the Technical Team's register: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption"]
   - id: mgmt:contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim
     type: Document
     label: "Contract facts for a vendor claim: cross-domain contract"
@@ -16142,10 +16173,10 @@ edges:
     to: mgmt:subdomain/team-budget
     type: part_of
   - from: mgmt:capability/team-spending-decisions
-    to: mgmt:subdomain/procurement
+    to: mgmt:subdomain/payables
     type: relates_to
     props:
-      role: "buying, for the corporation, of what the team decides to purchase"
+      role: "payment of the team's own purchases made within its limits (Team purchase payment; X13, mgmt5-005)"
   - from: mgmt:capability/profit-share-allocation
     to: mgmt:subdomain/team-budget
     type: part_of
@@ -16718,7 +16749,7 @@ edges:
     to: mgmt:subdomain/product-portfolio-management
     type: relates_to
     props:
-      role: "destination of funded-product results for the investment cases"
+      role: "destination of funded-product results for the investment cases; source of the venture envelope set at authorization (mgmt5-001)"
   - from: mgmt:capability/provision-and-liability-accounting
     to: mgmt:subdomain/accounting-financial-reporting
     type: part_of
@@ -16865,6 +16896,11 @@ edges:
     type: relates_to
     props:
       role: "destination of single-holder dependencies as risk"
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "source of the leaver notice that reassigns custody of emergency access: the person reference and the leaving date, never the reason (mgmt5-009)"
   - from: mgmt:capability/workplace-asset-register
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -16896,6 +16932,11 @@ edges:
     type: relates_to
     props:
       role: "planning of the corporation's own capital spending that the plan calls for"
+  - from: mgmt:capability/workplace-technology-planning
+    to: tech:subdomain/reusable-frameworks-components
+    type: relates_to
+    props:
+      role: "destination of a corporate adoption of a recommended item, recorded in the register of recommendations and adoptions (mgmt5-040)"
   - from: mgmt:capability/workplace-service-management
     to: mgmt:subdomain/workplace-technology-support
     type: part_of
@@ -18333,13 +18374,15 @@ edges:
     props:
       role: "Payment proposals due for each run and execution of released runs"
   - from: mgmt:capability/treasury-controls-administration
-    to: mgmt:role/treasurer
+    to: mgmt:role/financial-controller
     type: owned_by
-  - from: mgmt:role/financial-controller
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-02, mgmt5-059)"
+  - from: mgmt:role/treasurer
     to: mgmt:capability/treasury-controls-administration
     type: relates_to
     props:
-      role: "Alignment of payment-release controls with the fraud controls"
+      role: "Contributes: schedules the payment runs that the Financial controller releases (R-02)"
   - from: mgmt:role/payables-specialist
     to: mgmt:capability/treasury-controls-administration
     type: relates_to
@@ -37962,6 +38005,60 @@ edges:
   - from: mgmt:capability/enterprise-risk-register
     to: mgmt:contract/enterprise-risk-to-bss-project-management-team-risk-report
     type: documented_by
+  - from: pt:subdomain/project-management
+    to: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: documented_by
+  - from: pt:capability/team-risk-reporting
+    to: mgmt:contract/enterprise-risk-to-pt-project-management-team-risk-report
+    type: documented_by
+  - from: tech:subdomain/project-management
+    to: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:capability/risk-insight-sharing
+    to: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: documented_by
+  - from: tech:capability/team-risk-reporting
+    to: mgmt:contract/enterprise-risk-to-tech-project-management-team-risk-report
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope
+    type: documented_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope
+    type: documented_by
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope
+    type: documented_by
+  - from: mgmt:capability/funding-envelope-accounting
+    to: mgmt:contract/product-portfolio-management-to-accounting-financial-reporting-venture-envelope
+    type: documented_by
+  - from: mgmt:subdomain/workplace-technology-support
+    to: mgmt:contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: mgmt:contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption
+    type: documented_by
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption
+    type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: mgmt:contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption
+    type: documented_by
   - from: mgmt:subdomain/procurement
     to: mgmt:contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim
     type: documented_by
@@ -38203,3 +38300,15 @@ edges:
   - from: mgmt:capability/exit-feedback-collection
     to: mgmt:policy/people-risk-reported-in-aggregate-only
     type: governed_by
+  - from: mgmt:subdomain/team-budget
+    to: bss:contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice
+    type: documented_by
+  - from: mgmt:role/management-membership-steward
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "Gives the Management Team's member count at the end of the reporting period (R-01; bss5-070)"
+      basis: "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-01)"

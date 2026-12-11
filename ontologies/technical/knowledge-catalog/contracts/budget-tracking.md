@@ -118,6 +118,6 @@ No edge is reported with Funding envelope accounting (stage 2) or Product P&L re
 1. What counts as a variance, who is told and when (precondition 3; `tech.undecided.budget-variance-not-defined`).
 2. The schedule and period of the spend report, and whether spend of a period that is not closed is tracked (Team spend reporting contract, open question 3).
 3. No cross-domain contract carries the context-map row from Payables; until one exists the tool design has no event, and the report is named only as an input fact.
-4. What "results" the Technical Team receives beside its spend, and whether its funding is followed against an envelope (entry, open question 5).
+4. What "results" the Technical Team receives beside its spend (entry, open question 5). *Settled in part (mgmt5-004, fifth open register, 11 December 2026):* only Product Team ventures have a funding envelope; the Technical Team works from its operating budget, so its spend is followed against that budget, not an envelope.
 5. Whether supplier spend is in the report, and whether the report names a person (Team spend reporting contract, open questions 1 and 5).
 6. Whether anything beyond the spend report (actuals from the books, payroll cost) is compared (entry, open question 7).

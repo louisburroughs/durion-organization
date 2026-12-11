@@ -40,7 +40,7 @@ Feature: Consensus facilitation
     And a matter still unresolved after facilitation is sent by the team's own Consensus facilitator to the Management Team for a decision
     And Business Support sends nothing and approves nothing
     And the Management Team's decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself)
-    And the team does not send the matter to The Board itself
+    And the team does not send the matter to the board of directors itself
 
   Scenario: Business Support checks only that facilitation took place before a member escalates
     Given a team's facilitated discussion has ended without consensus

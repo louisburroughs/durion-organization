@@ -148,10 +148,17 @@ operations:
     open: true
     open_note: "Contract open question 1: what counts as a divergence is not recorded, so the rule cannot be fixed. Open question 5 (which plans are adjusted and who agrees) is settled (steward survey, Team Management 10)."
 
-events: []
+events:
+  - id: "bss:event/team-usage-reporting/usage-report"
+    direction: consumes
+    fact: "The Business Support Team's own usage report for a reporting period, as information and never as a charge"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports"
+    counterpart: "bss:subdomain/service-usage-demand-reporting"
+    operation: "bss:operation/budget-to-actuals-tracking/record-budget-comparison"
 
 open_questions:
-  - "No event is written. The spend report arrives on a context-map row (Management Team, Payables, into Team budget & profit-share allocation) that has no cross-domain contract; the Management Team owns what is exposed. It is named here as an input fact."
+  - "No event is written for the spend report. The spend report arrives on a context-map row (Management Team, Payables, into Team budget & profit-share allocation) that has no cross-domain contract; the Management Team owns what is exposed. It is named here as an input fact."
   - "The comparison and the divergence stay inside Team Management, where subdomains may share a model."
   - "The graph gives ai-led-human-approved as a secondary mode for adjusting plans. No operation here adjusts a plan: that is Team work planning's, whose commands carry the approval."
   - "No operation sends the team's agreed budget to the Management Team's books: that it goes there as a fact the team owns is settled (steward survey, Team Management 11), but no context-map row carries it (contract open question 4)."

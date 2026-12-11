@@ -137,4 +137,4 @@ No edge to Innovation packaging, Licence clearance record keeping, Vendor and li
 5. Settled: what follows a return in Standards (tech3-046; guarantee 12; entry, open question 5).
 6. Who drafts a working standard from a regulatory requirement (entry, open question 6).
 7. The two context maps word the Standards row differently (entry, open question 7).
-8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain and context maps and a draft Management contract; guarantee 7 on a Board decision of 7 December 2026, read as naming this capability (entry, open question 10).
+8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain and context maps and a draft Management contract; guarantee 7 on a decision of The Board of 7 December 2026, read as naming this capability (entry, open question 10).

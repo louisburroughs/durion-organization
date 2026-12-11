@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-22, mgmt3-066)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-02, mgmt4-062)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-06, mgmt5-046)
 ---
 
 # Risk appetite reporting: cross-domain contract
@@ -54,7 +55,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The risk appetite | What Governance has set in `mgmt:capability/risk-appetite-setting` and the board has approved, and each revision. It does not travel on this row: it reaches Enterprise risk over its own row, Governance to Enterprise risk (second open register, mgmt2-037). Its form: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062; draft): delivery and product; financial (cash, capital, revenue concentration and fraud); technology and AI; security and privacy; legal and compliance; people and continuity (key-person risk in aggregate, well-being, the continuity plan). Each category's sentence, level and tolerances are not yet set | no | Before a position can be measured against it |
+| The risk appetite | What Governance has set in `mgmt:capability/risk-appetite-setting` and the board has approved, and each revision. It does not travel on this row: it reaches Enterprise risk over its own row, Governance to Enterprise risk (second open register, mgmt2-037). Its form: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062; draft): delivery and product; financial (cash, capital, revenue concentration and fraud); technology and AI; security and privacy; legal and compliance; people and continuity (key-person risk in aggregate, well-being, the continuity plan). Each category's sentence, level and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046; listed in `mgmt:catalog/capability/risk-appetite-reporting`); the thresholds are not set and are for The Board to set after four quarterly team risk reports | no | Before a position can be measured against it |
 
 ## Permitted interactions
 
@@ -94,7 +95,7 @@ Codes are raised by the capability contract; all are new in this run.
 
 ## Open questions
 
-1. *Decided (open register mgmt-066; second open register mgmt2-037):* the appetite is set in Governance by `risk-appetite-setting`, approved by the board, and reaches Enterprise risk over the row Governance to Enterprise risk. *Decided (third open register, P-22, mgmt3-066):* its form, per category (six categories, each with one plain sentence, a level of averse, cautious or open, and up to two measurable tolerances). *Decided 11 December 2026 (fourth open register, P-02, mgmt4-062):* which six categories (Inputs). Still open: each category's sentence, level and tolerances.
+1. *Decided (open register mgmt-066; second open register mgmt2-037):* the appetite is set in Governance by `risk-appetite-setting`, approved by the board, and reaches Enterprise risk over the row Governance to Enterprise risk. *Decided (third open register, P-22, mgmt3-066):* its form, per category (six categories, each with one plain sentence, a level of averse, cautious or open, and up to two measurable tolerances). *Decided 11 December 2026 (fourth open register, P-02, mgmt4-062):* which six categories (Inputs). *Set 11 December 2026 (fifth open register, P-06, mgmt5-046; draft):* each category's sentence, level and tolerance measures. Still open: the thresholds, for The Board to set after four quarterly team risk reports.
 2. What the reported position contains; the enterprise risk taxonomy is not defined.
 3. The reporting period; whether Governance may ask for a report outside it or send one back.
 4. What follows a position above the appetite.

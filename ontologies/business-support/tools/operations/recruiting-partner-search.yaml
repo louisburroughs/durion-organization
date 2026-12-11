@@ -224,9 +224,17 @@ events:
     cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
     counterpart: "pt:subdomain/membership-hiring"
     operation: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
+  # Fifth open register, bss5-054: the team's request for a search (pt-management's id).
+  - id: "pt:event/member-selection-and-hiring/partner-search-requested"
+    direction: consumes
+    fact: "Request to find recruiting partners"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "bss:operation/recruiting-partner-search/propose-partner-recommendation"
 
 open_questions:
-  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn on both maps (third open register, bss3-025). The fourth open register (bss4-014, pt4-041) writes its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, and emits the hand-back as `bss:event/recruiting-partner-search/partner-recommendation-approved` (a Proposal id), which the Product Team reads in `pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners`. Still open: the Product Team names no event for the team's request for a search, so the request stays an input fact here."
+  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn on both maps (third open register, bss3-025). The fourth open register (bss4-014, pt4-041) writes its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, and emits the hand-back as `bss:event/recruiting-partner-search/partner-recommendation-approved` (a Proposal id), which the Product Team reads in `pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners`. The team's request for a search arrives as `pt:event/member-selection-and-hiring/partner-search-requested` (fifth open register, bss5-054; `pt-management`'s id); it warns 'consumed, not emitted' until the Product Team emits it."
   - "The vendor check result is read from `vendor-assessment-result-approved`, which the third open register (bss3-024) adds read-only to the vendor security requirements contract. The fourth open register (bss4-055 A) keeps that citation: no People Enablement to Security policy & risk contract is written. The event warns 'consumed, not emitted' until `approve-vendor-assessment-result` emits it."
   - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."

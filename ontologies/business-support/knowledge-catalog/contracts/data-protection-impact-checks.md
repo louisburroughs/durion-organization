@@ -23,6 +23,7 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 | The published privacy requirements | What the plan is measured against | Privacy & data protection (same subdomain; `bss:capability/privacy-requirements-publication`). None is published yet (open question 4) | no | always |
 | Data inventory facts | Which data exists and how it is classified, behind the check | Data governance & stewardship, through the Data steward (context map, "data inventory"; same domain, shared model) | no | when the plan touches data already held |
 | The security risk view | The security risk of the planned feature, process or vendor | Security policy & risk, through the Security risk architect (graph; same domain) | no | when it bears on the check |
+| A stripped pattern to check | A coaching pattern for the re-identification check, already stripped by the coach | Team & individual coaching (Coaching & Advice), at stage 4 of `bss:journey/anonymised-pattern-sharing`; the coach's already-stripped pattern only; no content is kept (fifth open register, bss5-034) | no | when a coaching pattern is to be shared |
 
 ## Outputs
 
@@ -33,12 +34,13 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 | Recommended contract terms | For a vendor, the privacy terms the result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 | The record of the approval | That the Privacy officer approved the result before it was passed on | Privacy & data protection | no |
 | The approved result for a recruiting partner | The partner, the result (passed or not passed) and the date; never the assessment's detail. For a sole trader, the firm's trading name only | Recruiting partner sourcing (People Enablement), read-only, as the event `bss:event/data-protection-impact-checks/privacy-check-result-approved` emitted by `approve-privacy-check-result`, on the existing context-map row (fourth open register, bss4-054) | no |
+| Check passed or not passed | Whether a stripped coaching pattern passed the re-identification check; no content of the pattern is kept | Team & individual coaching (Coaching & Advice) (fifth open register, bss5-034) | no |
 
 ## Preconditions
 
 1. A team has asked for a check and described the plan and the kinds of personal data involved (scenario "The result of a check reaches the team once the Privacy officer has approved it"). The request is the team's; it is an input fact, never something this capability approves.
 2. Privacy requirements have been approved and published (same scenario; `bss:catalog/policy/privacy-requirements-published-once-for-every-team`). Open: none is published yet.
-3. For a recruiting partner: suitable partners have been found and how a partner would handle candidates' personal data has been described (scenario "A recruiting partner's handling of candidate data is checked before the team chooses"; `bss:capability/recruiting-partner-search`, journey stage 2).
+3. For a recruiting partner, in `bss:journey/recruiting-partner-engagement`: stage 2 (the partner search) comes before stage 3 (this check), so suitable partners have been found and how a partner would handle candidates' personal data has been described (scenario "A recruiting partner's handling of candidate data is checked before the team chooses"). This is the journey's stage order, not a dependency of the capability: a check of a feature, a process or another vendor needs no partner search (fifth open register, bss5-040 B, 11 December 2026).
 
 ## Guarantees
 
@@ -79,7 +81,6 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/data-protection-impact-checks` | requires | `bss:capability/recruiting-partner-search` | Precondition 3: the partners whose handling is checked are the ones the search found (stage 2 before stage 3). Not found in the graph (fourth open register check, bss4-028) |
 | `bss:capability/data-protection-impact-checks` | parallel_with | `bss:capability/vendor-security-requirements` | Both at stage 3; no source orders them. Redrawn from `vendor-security-requirements-guidance`, which no longer holds the vendor check (third open register, bss3-021 option A; C-27). In the graph (fourth open register, bss4-028) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4: the check comes before the choice (Data Management & Security 12). Not `requires`: the team still chooses |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/contract-drafting` | Results reach drafting as recommended terms (Data Management & Security 12). In the graph |

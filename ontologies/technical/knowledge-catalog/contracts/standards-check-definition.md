@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-058)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-031)
 ---
 
 # Standards check definition: capability contract
@@ -101,7 +102,7 @@ Not reported: an edge with Pipeline ontology checks (it packages ontology measur
 - Specification: [`../specifications/standards-check-definition.feature`](../specifications/standards-check-definition.feature)
 - Rules: none in a catalog.
 - Decisions: Technical domain map, Decisions from review, "Who approves technical standards?", "Who owns AI governance for product AI agents?", "Who sets the backup and recovery requirements every product must meet?"
-- Cross-domain contracts it relies on: [`technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md`](technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md) (draft, written with this contract). None is written yet for the check definitions sent back to Reliability & observability practices (tech4-058). Management Team: [`standards-exception-and-non-conformance-handling`](../../../management/knowledge-catalog/contracts/standards-exception-and-non-conformance-handling.md).
+- Cross-domain contracts it relies on: [`technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md`](technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks.md) (draft, written with this contract). [`technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions.md`](technical-standards-to-reliability-observability-practices-backup-and-recovery-check-definitions.md) (draft) for the check definitions sent back to Reliability & observability practices (tech4-058; fifth open register, tech5-031). Management Team: [`standards-exception-and-non-conformance-handling`](../../../management/knowledge-catalog/contracts/standards-exception-and-non-conformance-handling.md).
 
 ## Open questions
 

@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-009)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-06, mgmt5-046)
 ---
 
 # Risk appetite setting: capability contract
@@ -85,5 +86,5 @@ The capability also `relates_to` the subdomain Enterprise risk (`mgmt:subdomain/
 
 ## Open questions
 
-1. *In part set (third open register, P-22, mgmt3-066; draft):* the appetite is stated per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. Still open: which six categories and how often the appetite is reviewed (policy content).
+1. *In part set (third open register, P-22, mgmt3-066; draft):* the appetite is stated per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. *Set 11 December 2026 (fifth open register, P-06, mgmt5-046; draft; as in `mgmt:catalog/capability/risk-appetite-setting`):* the six categories, and for each a sentence, a level and its tolerance measures. (1) delivery and product: "We accept risk in trying new products, never in what we committed to customers"; level open; measure: committed releases late beyond a margin. (2) financial: "We protect runway and accept no fraud"; level cautious, fraud averse; measures: months of runway, share of revenue from the largest customer, fraud losses. (3) technology and AI: "We adopt new technology and AI agents where the risk is reported and reversible"; level cautious; measure: high-rated AI agent incidents per quarter. (4) security and privacy: "We accept the least risk practical"; level averse; measures: notifiable breaches, overdue critical findings. (5) legal and compliance: "We do not knowingly breach an obligation"; level averse; measures: overdue regulator or audit findings, open sanctions hits. (6) people and continuity: "We keep the company running if any one person is lost"; level cautious; measures: key roles without cover, untested continuity plan. Still open: the thresholds of the measures, for The Board to set after four quarterly team risk reports; whether the financial category may keep three measures where P-22 allows up to two tolerances; and how often the appetite is reviewed (policy content).
 2. Who accepts a residual risk above the appetite.

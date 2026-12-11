@@ -27,11 +27,11 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "bss:operation/credit-and-refund-advice/issue-financial-effect-advice"
-    purpose: "Give a team advice on what a service credit or refund it is considering or has promised does to its revenue and product P&L."
+    purpose: "Give a team advice on what a service credit or refund it is considering or has promised does to its costs, product P&L and profit participation."
     kind: command
     when_to_use: >-
       Use it when a Product Team has asked what a service credit or refund does financially
-      and has stated the credit or refund. It gives the effect on the team's revenue and
+      and has stated the credit or refund. It gives the effect on the team's costs and
       product P&L as advice, and the effect on profit participation through the P&L: a cost
       booked in the period the books record it, so lower profit and participation for that
       period, with no closed period reopened (third open register, P-20; K-23). What it issues is
@@ -57,12 +57,12 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: conditional
-        note: "Used when the team has them. Without them, partial advice on the effect of the credit or refund itself on the team's revenue and budget goes out, naming the missing inputs (contract guarantee 8; second confirmation cycle, Q-090)."
+        note: "Used when the team has them. Without them, partial advice on the effect of the credit or refund itself on the team's costs and budget goes out, naming the missing inputs (contract guarantee 8; second confirmation cycle, Q-090)."
       - fact: "The team pricing limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: conditional
-        note: "When the team asks whether the credit or refund is within the limit. Values decided (third open register, P-31): up to one month's fees, under a dollar cap the Management Team sets (K-18). One month's fees is the current recurring monthly fee on the day of the request, after agreed discount and before sales taxes; a yearly plan's one twelfth; the product concerned only; one-off fees left out (fourth open register, P-17). The cap is the P-03 rule, with no dollar amount until the first operating budget. Not yet published (contract open question 5)."
+        note: "When the team asks whether the credit or refund is within the limit. Values decided (third open register, P-31): up to one month's fees, under a dollar cap the Management Team sets (K-18). One month's fees is the current recurring monthly fee on the day of the request, after agreed discount and before sales taxes; a yearly plan's one twelfth; the product concerned only; one-off fees left out (fourth open register, P-17). A credit that concerns several products is split by product as the team states, each part tested against that product's fee, the dollar cap on the whole credit (fifth open register, P-18 A). The cap is the P-03 rule, with no dollar amount until the first operating budget. Not yet published (contract open question 5)."
       - fact: "The customer's other discretionary credits and refunds in the last 12 months, as a total stated by the team"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
@@ -74,7 +74,7 @@ operations:
         required: open
         note: "No row for this advice carries a budget (contract open question 7)."
     outputs:
-      - fact: "Advice on the financial effect: what the service credit or refund does to the team's revenue and product P&L"
+      - fact: "Advice on the financial effect: what the service credit or refund does to the team's costs, product P&L and profit participation"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
       - fact: "Advice on the effect on profit participation: is booked as a cost in the period the books record the credit or refund, so lower profit and participation for that period; no closed period reopened (P-20)"

@@ -45,6 +45,11 @@ operations:
         personal_data: true
         required: open
         note: "Open: whether beside the report or only through it. No context-map row."
+      - fact: "The team's usage report for the period"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: conditional
+        note: "Information only, never a charge (bss:catalog/policy/usage-is-not-a-basis-for-charging). The operation proposed by analogy (bss4-015) is confirmed by the owner (fifth open register bss5-024)."
     outputs:
       - fact: "The budget position"
         to: "mgmt:subdomain/team-budget"
@@ -139,10 +144,17 @@ operations:
     open: true
     open_note: "Contract open question 2: what counts as drift, who is told and when, is not set."
 
-events: []
+events:
+  - id: "bss:event/team-usage-reporting/usage-report"
+    direction: consumes
+    fact: "The team's usage report for the period"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports"
+    counterpart: "bss:subdomain/service-usage-demand-reporting"
+    operation: "mgmt:operation/budget-spend-tracking/record-spend-against-budget"
 
 open_questions:
-  - "No event is written: the Management Team's own spend report and its actuals cross from Finance & Investor Relations with no context-map row and no cross-domain contract; Payables is the side that exposes the report."
+  - "No event is written for the spend report: the Management Team's own spend report and its actuals cross from Finance & Investor Relations with no context-map row and no cross-domain contract; Payables is the side that exposes the report. The usage report is consumed (fifth open register bss5-024)."
   - "The drift stays inside Team Management (Team budget & profit-share allocation to Project management), where subdomains may share a model."
   - "The secondary mode (AI-autonomous) has AI explain drift; no operation is designed for it while drift is undefined."
   - "A Product Team's journeys use this capability (pt:journey/product-purchase-to-payment stage 7); no Product Team role is a caller here, since by the contract nothing is compared for another team."

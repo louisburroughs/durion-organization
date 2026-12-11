@@ -16,6 +16,10 @@ digraph G {
   x_advancement_transfer_pathways__responsibilities_tmlus [label="Advancement & transfer\npathways\n(Talent Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_mentoring_skill_growth__responsibilities_tmlus [label="Mentoring & skill\ngrowth\n(Talent Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_onboarding_capability_assessment__responsibilities_tmlus [label="Onboarding &\ncapability assessment\n(Talent Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_ci_cd_practices_pipeline_tooling__project_management [label="CI/CD practices &\npipeline tooling\n(Delivery Practices &\nTooling)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_technology_portability_migration_methods__project_management [label="Technology portability\n& migration methods\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_technology_research_experiments__project_management [label="Technology research &\nexperiments\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_tools_development_sandboxes__team_budget_profit_share_allocation [label="Tools-development\nsandboxes\n(Experimentation &\nInnovation)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_mentoring_skill_growth__team_budget_profit_share_allocation [label="Mentoring & skill\ngrowth\n(Talent Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   m1 [label="readiness finding for\nadvancement; advancement\ndecision by consensus back", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_consensus_decisions_escalation -> m1 [color="#2b4c78", penwidth=1.8, dir=back];
@@ -32,9 +36,21 @@ digraph G {
   m5 [label="development plan and mentor\nmatch for the first TMLU", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_onboarding_capability_assessment__responsibilities_tmlus -> m5 [color="#2b4c78", penwidth=1.8, dir=none];
   m5 -> s_responsibilities_tmlus [color="#2b4c78", penwidth=1.8, dir=forward];
-  m6 [label="training cost checked against\nthe agreed budget", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_mentoring_skill_growth__team_budget_profit_share_allocation -> m6 [color="#2b4c78", penwidth=1.8, dir=none];
-  m6 -> s_team_budget_profit_share_allocation [color="#2b4c78", penwidth=1.8, dir=forward];
+  m6 [label="method or tooling for a\nmandatory change cannot be\nready in time", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_project_management -> m6 [color="#2b4c78", penwidth=1.8, dir=none];
+  m6 -> x_ci_cd_practices_pipeline_tooling__project_management [color="#2b4c78", penwidth=1.8, dir=forward];
+  m7 [label="method or tooling for a\nmandatory change cannot be\nready in time", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_project_management -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
+  m7 -> x_technology_portability_migration_methods__project_management [color="#2b4c78", penwidth=1.8, dir=forward];
+  m8 [label="The planned research\nperson-days and the scouted\nperson-days used, from the\nwork plan (P-25)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_project_management -> m8 [color="#2b4c78", penwidth=1.8, dir=none];
+  m8 -> x_technology_research_experiments__project_management [color="#2b4c78", penwidth=1.8, dir=forward];
+  m9 [label="The sandbox line in the\nmonthly operating budget, and\nthe cap on unattended AI\nupkeep (P-23: 10% of that\nline)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_team_budget_profit_share_allocation -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
+  m9 -> x_tools_development_sandboxes__team_budget_profit_share_allocation [color="#2b4c78", penwidth=1.8, dir=forward];
+  m10 [label="training cost checked against\nthe agreed budget", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_mentoring_skill_growth__team_budget_profit_share_allocation -> m10 [color="#2b4c78", penwidth=1.8, dir=none];
+  m10 -> s_team_budget_profit_share_allocation [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Technical Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

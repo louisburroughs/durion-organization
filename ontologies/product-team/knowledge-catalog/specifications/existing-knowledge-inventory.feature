@@ -65,6 +65,14 @@ Feature: Existing knowledge inventory
     Then the stories are recorded as evidence
     And each conflict is listed as a gap for the Catalog steward
 
+  # Basis: The Board's answer C-05 (fourth open register) and pt5-060 (fifth open register, 11 December 2026; Proposal)
+  Scenario: A Technical Team draft that does not state masking is not taken in
+    Given the team has asked the Technical Team for labelled draft proposals from the product's code and stories
+    And a draft arrives without a statement that personal data was masked, with its masking record id
+    When the draft is to be taken into the inventory
+    Then it is not taken in
+    And the team asks the Technical Team for the masking statement
+
   Scenario: The bundle's IP notice follows the inventory
     Given the inventory has been approved
     When it is handed on

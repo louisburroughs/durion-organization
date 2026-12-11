@@ -141,8 +141,12 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
         # On the row "pipeline tooling, CI checks and release practice"; adopters from the one register (fourth open register, tech4-056).
+      - fact: "A security-relevant finding"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        # Once, only when the fault meets a P-14 test; the warning to adopters is not held back for it (fifth open register, tech5-064).
     preconditions: []
-    guarantees: [7]
+    guarantees: [7, 8]
     errors:
       - "tech.not-found.api-contract-tooling-version-not-found"
       - "tech.declined.outside-api-contract-tooling"
@@ -196,6 +200,14 @@ events:
     cross_domain_contract: "tech:catalog/contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml"
     counterpart: "tech:subdomain/mcp-tool-generation"
     operation: "tech:operation/openapi-specification-generation/publish-openapi-generation-tooling"
+
+  - id: "tech:event/openapi-specification-generation/security-relevant-finding-referred"
+    direction: emits
+    fact: "That a confirmed fault in, or finding about, a released version of the OpenAPI generation tooling has a security effect (P-14), what it is and which version it affects; no personal data"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/api-documentation-contract-tooling-to-security-operations-incident-response-security-relevant-finding"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "tech:operation/openapi-specification-generation/issue-fault-warning"
 
 open_questions:
   - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet."

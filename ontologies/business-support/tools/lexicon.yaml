@@ -837,6 +837,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/deadlock-of-the-management-team
+  terms:
+    en:
+    - Deadlock (of the Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/deal-facts
   terms:
     en:

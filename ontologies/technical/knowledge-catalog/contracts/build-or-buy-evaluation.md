@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-032)
 ---
 
 # Build-or-buy evaluation: capability contract
@@ -37,7 +38,7 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The component need | Which technical component is needed and what it must do | Component sourcing (build or buy); from a Product Team or Business Support, by service request (Procurement Advisory 4) | no | always |
-| A request for a replacement vendor or component that a mandatory change needs | Which vendor or component a mandatory change replaces, and what the replacement must do | Technology portability & migration methods (Experimentation & Innovation), on the new two-way row with Component sourcing (build or buy) (fourth open register, tech4-073 link 2). Vendor checks and the contract stay with Procurement, on the existing Component sourcing row to Shared operations | no | when a mandatory change needs a replacement |
+| A request for a replacement vendor or component that a mandatory change needs | Which vendor or component a mandatory change replaces, and what the replacement must do | Technology portability & migration methods (Experimentation & Innovation), on the new two-way row with Component sourcing (build or buy) (fourth open register, tech4-073 link 2), under the cross-domain contract [`technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`](technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md) (tech5-032 A). Vendor checks and the contract stay with Procurement, on the existing Component sourcing row to Shared operations | no | when a mandatory change needs a replacement |
 | Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
 | Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
 | Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
@@ -118,7 +119,7 @@ No edge to Shared vendor selection or Billing service sourcing (same stage) is r
 - Specification: [`../specifications/build-or-buy-evaluation.feature`](../specifications/build-or-buy-evaluation.feature)
 - Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`../policies/one-standard-billing-service-for-every-product.md`](../policies/one-standard-billing-service-for-every-product.md)
 - Decisions: Technical domain map, purpose ("Demonstrate, don't police"); scope decision "Billing"; steward survey, Architecture & Standards 7, 8 and 13.
-- Cross-domain contracts it relies on: none. The row "sourced or built components" is inside the Architecture & Standards domain.
+- Cross-domain contracts it relies on: [`technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`](technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md), on the two-way row with Technology portability & migration methods (tech4-073 link 2; fifth open register, tech5-032 A, 11 December 2026), owned by the sending side; the row "sourced or built components" is inside the Architecture & Standards domain. The contract does not set the method's timing (tech5-068, The Board's P-22).
 
 ## Open questions
 

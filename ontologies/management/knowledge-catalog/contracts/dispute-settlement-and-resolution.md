@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-01, mgmt5-041)
 ---
 
 # Dispute settlement and resolution: capability contract
@@ -129,7 +130,7 @@ Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`
 
 ## Open questions
 
-1. *Decided (steward survey Risk & Compliance 13):* Disputes & claims within delegated limits, the CEO above a limit once Governance lists it, the board for a material matter (guarantee 6). *Decided (third open register, P-24 and R-18):* the Disputes and claims lead decides inside the limit; the five tests of a material matter (guarantee 6). *Decided 11 December 2026 (fourth open register, P-01, mgmt4-061):* the lead's limit is 1% of the annual operating budget per matter and the material line 5%; the dollar figures are fixed when the first operating budget is approved (entry, open question 1).
+1. *Decided (steward survey Risk & Compliance 13):* Disputes & claims within delegated limits, the CEO above a limit once Governance lists it, the board for a material matter (guarantee 6). *Decided (third open register, P-24 and R-18):* the Disputes and claims lead decides inside the limit; the five tests of a material matter (guarantee 6). *Decided 11 December 2026 (fourth open register, P-01, mgmt4-061):* the lead's limit is 1% of the annual operating budget per matter and the material line 5%; the dollar figures are fixed when the first operating budget is approved (entry, open question 1). *Decided 11 December 2026 (fifth open register, P-01, mgmt5-041):* the dollar values are recalculated at each yearly budget approval and recorded in the policy.
 2. *Decided above a limit (steward survey Risk & Compliance 13):* signed in Governance. How a settlement within limits is signed is not stated (entry, open question 2).
 3. *Settled (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; confirmations of 10 December 2026, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due, and recoveries and write-offs are recorded in Accounting & financial reporting; `mgmt.undecided.settlement-payment-not-defined` is no longer raised here. Still open: which Payables capability takes the payment due (the `precedes` edge to `mgmt:capability/supplier-payment` rests on the journey gap only), and the widening of the row Disputes & claims to Payables to carry it.
 4. No context-map rows to Accounting & financial reporting or to Governance (entry, open question 4).

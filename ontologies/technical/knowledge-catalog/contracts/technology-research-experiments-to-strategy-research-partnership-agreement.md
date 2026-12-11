@@ -83,4 +83,4 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 1. The Management map's row names the Technical Team and Strategy; the sending subdomain is taken from the Technical map.
 2. Whether the Management Team's answer has a time limit is not recorded.
-3. Needs agreement from `mgmt-strategy-governance`: the Management side is stated only as its tool design and the fourth open register state it (mgmt4-052). The event `mgmt:event/strategic-partnership-planning/research-partnership-decided` is named on the Management side as proposed.
+3. Needs agreement from `mgmt-strategy-governance`: the Management side is stated only as its tool design and the fourth open register state it (mgmt4-052). The Management side now lists both events in `strategic-partnership-planning.yaml` (it consumes `tech:event/research-partnership-coordination/partnership-agreement-requested` and emits `mgmt:event/strategic-partnership-planning/research-partnership-decided` on this contract; mgmt5-073, fifth open register, 11 December 2026), so the event names are settled on both sides.

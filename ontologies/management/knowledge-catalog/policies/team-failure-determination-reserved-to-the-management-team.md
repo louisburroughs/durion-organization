@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-30, P-31)
 ---
 
 # Determining that a Product Team is failing is reserved to the Management Team
@@ -28,7 +29,7 @@ Draft. Not agreed until the steward approves it.
 
 ## Open questions
 
-- What "failing" means. No criteria are recorded (gap in `mgmt:journey/failing-team-response`, stage 3).
+- What "failing" means. A failing team is judged on signs of poor decision-making, not on its product's results, and a failing product is a separate question with its own named signals (The Board, P-30 and P-31, fifth open register, 11 December 2026; draft). Which signs of poor decision-making count is not stated (gap in `mgmt:journey/failing-team-response`, stage 3).
 - How the Management Team reaches the determination: consensus is its rule, and this decision is not on a recorded list of decisions that belong to the CEO or the CTO (Management domain map, open question 6); whether the board takes part is not recorded.
 - Whether the team is heard before the determination (the journey's stage 2 is a proposal), and whether it may contest it.
 - Whether a determination of failing can refer members to a termination case (`mgmt:journey/termination`, stage 1), beside the recorded responses of support, cover, rebuilding, transfer or retirement.

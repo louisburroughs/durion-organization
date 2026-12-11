@@ -34,8 +34,13 @@ operations:
       - fact: "The team's plan and what blocks it"
         from: "pt:subdomain/marketing"
         personal_data: false
-        required: always
-        note: "In this journey from the team's Marketing or Business analytics, or the Management Team; the context-map row names Product roadmap & improvement (contract open question 1)."
+        required: conditional
+        note: "In this journey from the team's Marketing or Business analytics, or the Management Team; the context-map row names Product roadmap & improvement (contract open question 1). One of this input and the next is always given."
+      - fact: "The team's plan and what blocks it"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "A request for compliant alternatives from a prioritization proposal (record-prioritization-proposal), on the two-way row Product roadmap & improvement / compliant-path design (fifth open register, pt5-052, 11 December 2026). Advice, never a gate."
       - fact: "The explanation of the constraints"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
@@ -131,7 +136,7 @@ operations:
       - fact: "That the matter is reserved, and to whom it goes"
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
-        note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); Legal makes no referral and keeps no gate (third open register, bss3-039). The receiver is mgmt:capability/obligations-register-publication; a sanctions or export-control matter passes on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049)."
+        note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); Legal makes no referral and keeps no gate (third open register, bss3-039). The receiver is mgmt:capability/obligations-register-publication; a sanctions or export-control matter passes on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049). The team refers it on one team-level row to Compliance, taken in by mgmt:operation/obligations-register-publication/record-reserved-matter-referral; a trade matter by mgmt:operation/trade-compliance-programme/record-referred-trade-matter (both Management Proposals; fifth open register, mgmt5-015, mgmt5-016)."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
@@ -160,8 +165,13 @@ operations:
       - fact: "The team's plan and what blocks it"
         from: "pt:subdomain/marketing"
         personal_data: false
-        required: always
-        note: "Which plan is meant."
+        required: conditional
+        note: "Which plan is meant. One of this input and the next is always given."
+      - fact: "The team's plan and what blocks it"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "Which plan is meant, where it came from a prioritization proposal (fifth open register, pt5-052)."
     outputs:
       - fact: "The compliant alternatives"
         to: "pt:role/product-marketer"

@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-047)
 ---
 
 # Recovery exercising
@@ -40,7 +41,7 @@ All roles are candidates from the graph. None is agreed.
 
 - **Accountable:** Site reliability engineer (`pt:role/site-reliability-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): backups and the restore procedure under test.
-- **Named on journey stages, without a graph edge to the capability:** Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`, Management Team; "Assuring backup and recovery", stage 8, "Report to corporate continuity", which uses no capability of this team).
+- **Named on journey stages, without a graph edge to the capability:** Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`, Management Team; "Assuring backup and recovery", stage 8, "Report to corporate continuity").
 
 ## How it is done
 
@@ -91,7 +92,7 @@ Product Team journeys:
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/production-environment-establishment`, Establishing the product's production environment | 4, Set-up of backups and the first recovery rehearsal |
-| `pt:journey/backup-and-recovery-assurance`, Assuring backup and recovery | 6, Rehearsal of recovery; 7, Recording of whether recovery met the requirements |
+| `pt:journey/backup-and-recovery-assurance`, Assuring backup and recovery | 6, Rehearsal of recovery; 7, Recording of whether recovery met the requirements; 8, Report to corporate continuity (the SRE side of the report, beside the two Management capabilities on that stage; fifth open register, pt5-047) |
 
 ## Specification
 
@@ -104,7 +105,7 @@ Product Team journeys:
 ## Open questions
 
 1. **A failed first rehearsal.** Settled on 7 December 2026 (Product Development 6): a product does not serve its first customers without a passed rehearsal and working monitoring, checked in a go-live readiness check in SRE, which is the capability [Go-live readiness check](go-live-readiness-check.md) (mode, provider and entry set in the open register, pt-042 and pt-043).
-2. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and this domain): a row SRE to Enterprise risk carries the results of the team's recovery tests to `mgmt:capability/corporate-continuity-planning`, a report and never a gate, in both teams' maps. Still open: its cross-domain contract and event id, and whether stage 8 of the assurance journey should use this capability.
+2. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and this domain): a row SRE to Enterprise risk carries the results of the team's recovery tests to `mgmt:capability/corporate-continuity-planning`, a report and never a gate, in both teams' maps. Stage 8 of the assurance journey uses this capability (fifth open register, pt5-047, 11 December 2026). Still open: its cross-domain contract and event id (pt5-030).
 3. **The approved requirements are not written** (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
 4. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.
 5. **How often recovery is rehearsed** outside the triggers above.

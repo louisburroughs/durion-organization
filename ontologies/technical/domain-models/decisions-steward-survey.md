@@ -554,3 +554,86 @@ The Board answered the points left for confirmation on 11 December 2026 ([`CONFI
 - **L4-25.** P-16 applies: the first team holds the model vendor account until Procurement lists the vendor as shared; from then Procurement holds the shared contract and AI & Agent Engineering 7 applies.
 - **L4-26.** R-08 and Product Team Finance 18 both hold: the notice is addressed to Product engineering; the team's purchasing coordinator acts on the vendor account.
 - The 24 bookkeeping points (L4-01, L4-03 to L4-16, L4-18 to L4-20 and L4-27 to L4-32) were confirmed as applied.
+
+## The fifth open register (11 December 2026)
+
+The items left unsettled after the fourth open register were gathered into a fifth register (`ontologies/management/domain-models/reviews/open-register-5/`). The agent teams settled the team items by consent in two rounds (`ROUND-2-OUTCOME.md`, `ROUND-3-OUTCOME.md`). On 11 December 2026 The Board chose to accept the recommended option where there is one, and to be asked one by one the questions with no recommendation and the questions whose recommended figure has no source. It took the recommendation on 39 of the 50 questions, was asked 10 one by one (P-07, P-08, P-11, P-12, P-19, P-20, P-25, P-27, R-03 and E-03), and gave its own words on one (P-31). It then confirmed the whole final set. Source: [`FINAL-SET.md`](../../management/domain-models/reviews/open-register-5/FINAL-SET.md) and [`BOARD-ANSWERS.md`](../../management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md) in that folder. This section holds the items whose id starts with `tech5-` and the Board answers that concern this team: the rows whose source ids start `tech5-`, R-01, and the E rows that list `tech5-` ids. The full set is in those files. Everything is `status: draft`; none is agreed policy. The wording of an answer is shortened from `CHOICES.md`; the figures are the agents' Proposals, taken as written, and the agents' notes ("needs evidence") still stand. A cut in a row is marked "[text cut]"; the full wording is in `BOARD-ANSWERS.md`.
+
+### The Board's answers (BOARD-ANSWERS.md)
+
+| No. | Ids | The Board's answer |
+| --- | --- | --- |
+| P-19 How the size of the Technical Team's sandbox budget line is set | tech5-065 | **A. Team decides at first budget.** The team sets the amount by consensus at its first operating budget. P-23's 10% applies to that amount. No figure is set now. _(asked one by one (no recommendation))_ |
+| P-20 How long each kind of record of a retired sandbox is kept | tech5-066 | **A. Keep all until research.** Nothing in the record kinds P-24 adds is disposed of until the research on spending records (tech5-077, E-01) returns. Then The Board sets one period for each kind. A legal hold overrides every period. _(asked one by one (no recommendation))_ |
+| P-21 Whether public data about identifiable people may go into a tools-development sandbox | tech5-067 | **A. Keep it out.** Public data that relates to an identifiable person counts as personal data in a tools-development sandbox and does not enter it. Only public data that relates to no person may enter. Needs evidence: whether publicly available personal information is still personal data under US federal and state law and Canadian federal law (not in the research library). _(recommended (tech-experimentation-innovation))_ |
+| P-22 Whether the method and tooling for a mandatory change wait for the vendor choice | tech5-068 | **A. Do not wait.** The method does not wait, and neither does the tooling. CI/CD practices and pipeline tooling matches tooling to the method as offered and starts the parts that do not depend on the vendor at once. The parts that depend on the vendor follow the build-or-buy result. If the tooling cannot be ready by the fixed date, the domain sends the existing late-tooling notice to Shared [text cut] _(recommended (tech-delivery-practices-tooling))_ |
+| P-23 When the Technical Team's profit share is paid, and what percentage | tech5-069 | **A. Timing set; % later.** Timing as P-12 already says: company-wide distributable profit as the base, paid once a year after the year-end close and the outside audit. The percentage is for The Board to set when the first audited yearly accounts are known. _(recommended (tech-team-management))_ |
+| P-24 How long the Technical Team keeps a member's TMLU after the member leaves | tech5-070 | **A. Same as Business Support.** The same rule as Business Support and the Management Team (P-20 A): a Technical TMLU record is kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the TMLU steward, unless a legal hold applies; the marked copy follows it (P-44). The 3 years comes from P-20 A; it names no jurisdiction. _(recommended (tech-team-management))_ |
+| R-01 Which role in each team gives its member count | mgmt5-058, bss5-070, tech5-074, pt5-079 | **A. Each team's membership role.** Each team's membership role gives the count: bss:role/bss-membership-coordinator (Business Support), pt:role/membership-coordinator (Product Team), tech:role/membership-coordinator (Technical Team), mgmt:role/management-membership-steward (Management Team). In every team this role already handles joining, hiring and leaving, so it knows the count without a new role. The [text cut] _(recommended (mgmt-team-management, bss-service-management, bss-team-management, tech-team-management and pt-management))_ |
+| R-08 Which role proposes a member for the Mentor role | tech5-072 | **A. Talent pathway steward.** tech:role/talent-pathway-steward is accountable. It proposes a member to hold the Mentor role when mentor capacity needs one, and checks P-31's condition that the member is not a person in development. The team then reaches consensus on the holding. Contributing: tech:role/capability-assessor (evidence that the member is not in development), tech:role/consensus-facilitator [text cut] _(recommended (tech-talent-development))_ |
+| R-09 Which role gives a member the Talent pathway steward role | tech5-073 | **A. TMLU steward.** tech:role/tmlu-steward is accountable: holding the role is a responsibility given to a member in their TMLU after the team's consensus. Contributing: tech:role/consensus-facilitator (convenes that consensus). _(recommended (tech-talent-development))_ |
+| E-01 Whether to research the ten items that can start now | tech5-077, tech5-081, tech5-082, tech5-083 (and others) | **A. Research them now.** Research them now. Federal and Canada-federal only, with "states not checked" stated in each finding. _(recommended (research-librarian))_ |
+| E-02 How to carry out the licence check on the 26 research notes | tech5-075, tech5-078, tech5-079, tech5-080 (and others) | **A. Run the check first.** Run the licence check as the first step of the next research run, then add the notes that pass. This is what The Board already answered. _(recommended (research-librarian))_ |
+| E-05 How to handle the three items with no stated law or question | bss5-076, tech5-076, pt5-090 | **A. Owners state the question.** Each owning agent states the legal question, then the research librarian researches it: bss-team-management, tech-architecture-standards with tech-ai-agent-engineering, and pt-go-to-market. _(recommended (research-librarian))_ |
+
+### Items of this team settled (33)
+
+These are the 30 items and 3 conflicts of FINAL-SET part 1, settled by consent.
+
+| Item | Decision | Source |
+| --- | --- | --- |
+| tech5-031 | **A.** Write a cross-domain contract for the back direction only (id and content as in candidate wording A). | ROUND-2-OUTCOME 2.3 |
+| tech5-032 | **A.** Write the contract (`technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md`). Condition (`tech-architecture-standards`): the contract must not set the method's timing (tech5-068, a P item). | ROUND-2-OUTCOME 2.3 |
+| tech5-033 | **A:** write both cross-domain contracts. For (1) Workplace technology & support to Reusable frameworks & components the sending capability is `mgmt:capability/workplace-technology-planning`; for (2) Product engineering to Reusable frameworks & components, the widened row with the adoption record and the shipped-component record (pt4-061). Order: mgmt5-080, then pt5-027. | ROUND-2-OUTCOME 2.3 |
+| tech5-034 | **A**, with `record-risk-insight` as the only operation name: contract `mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report` on the two-way row Project management to Enterprise risk; no separate row for agreed treatments. | ROUND-2-OUTCOME 2.3 |
+| tech5-035 | **B.** One escalated-matters contract per team, with the same content items worded alike. | ROUND-2-OUTCOME 2.3 |
+| tech5-036 | **A.** Apply P-35's six items to the Technical Team as written, in both Technical escalation contracts and in `escalation-to-management`. | ROUND-2-OUTCOME 2.3 |
+| tech5-037 | **A.** Add a return event: one event for all three teams, emitted by `hand-over-outcome`, consumed by `tech:operation/escalation-to-management/record-escalation-outcome`, saying whether the matter was a hiring decision (input) or not (binding). The id is the one agreed under pt5-042: `mgmt:event/escalated-deadlock-resolution/management-decision-returned`. | ROUND-2-OUTCOME 2.3 |
+| tech5-038 | **A.** Add `tech:operation/escalation-to-management/withdraw-escalation`, with event `escalation-withdrawn` (candidate wording). | ROUND-2-OUTCOME 2.3 |
+| tech5-040 | **A**, with `tech-team-management`'s change: Experimentation & Innovation holds the policy entry `scouted-work-share-of-planned-research.md`, and its `graph_nodes` also lists `tech:capability/team-work-planning`. | ROUND-2-OUTCOME 2.3 |
+| tech5-041 | **A.** Team Management keeps the decline record in `tech:capability/placed-person-admission`; Talent Development keeps no copy. | ROUND-2-OUTCOME 2.3 |
+| tech5-042 | **Part 1:** disposal is confirmed by the existing output of `dispose-decline-record` ("That a decline record has been disposed of", `personal_data: false`); no new event. **Part 2:** the end-of-employment fact (date and person reference only, no reason) is sent by Employment & separation, only for a person the Technical Team declined, not for every leaver. | ROUND-2-OUTCOME 2.3 |
+| tech5-043 | **A, the event part only.** Event `tech:event/member-transfer-handover/member-declined-move` (`personal_data: true`), emitted by `hand-over-skills-and-development-needs` when it stops on `tech.withdrawn.member-declined-move`; no new Talent pathway steward operation. | ROUND-2-OUTCOME 2.3 |
+| tech5-044 | **A.** Each team asks from its own selection capability with its own events (bss3-028). | ROUND-2-OUTCOME 2.3 |
+| tech5-045 | **A.** Widen the K-26 row to two-way; write the cross-domain contract `advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over`. | ROUND-2-OUTCOME 2.3 |
+| tech5-047 | **A.** Draw both rows inside the Technical Team (Project management to CI/CD practices & pipeline tooling, and to Technology portability & migration methods). | ROUND-2-OUTCOME 2.3 |
+| tech5-048 | **A.** Draw both rows. Row (1) as worded. Row (2) with `tech-experimentation-innovation`'s change: "The planned research person-days and the scouted person-days used, from the work plan (P-25)." (drop the "scouted work share used up" state). | ROUND-2-OUTCOME 2.3 |
+| tech5-049 | **A.** Draw the partnership row Talent Development and Team Management. | ROUND-2-OUTCOME 2.3 |
+| tech5-050 | **A.** Draw the partnership row Experimentation & Innovation and AI & Agent Engineering. | ROUND-2-OUTCOME 2.3 |
+| tech5-051 | **A.** Draw the customer-supplier row, Knowledge Engineering upstream: "Registered shared models are packaged for reuse". | ROUND-2-OUTCOME 2.3 |
+| tech5-052 | Candidate wording as written: one file per proposal in `ontologies/technical/domain-models/standards-proposals/<slug>.md`. | ROUND-2-OUTCOME 2.3 |
+| tech5-053 | **A.** No new row; the existing row "Knowledge Engineering, AI & Agent Engineering, Architecture & Standards to Delivery Practices & Tooling" covers it. | ROUND-2-OUTCOME 2.3 |
+| tech5-054 | **A.** Draw the customer-supplier row Team Management and the Management Team. | ROUND-2-OUTCOME 2.3 |
+| tech5-055 | **A.** Draw the open host service row Business Support to Team Management. | ROUND-2-OUTCOME 2.3 |
+| tech5-056 | (1) AI & Agent Engineering and Architecture & Standards: **Partnership**, a new row; (2) Knowledge Engineering to Architecture & Standards: **Customer-supplier**, a new row; (3) no new row, add the back flow to the existing row's Why. | ROUND-2-OUTCOME 2.3 |
+| tech5-059 | (A) New operation `tech:operation/semantic-model-registration/record-prefix-entry` (deterministic; approves nothing); the Shared semantic model registry owns the row's contract. | ROUND-2-OUTCOME 2.3 |
+| tech5-060 | (B) Rename the label to "Shared model notification"; the id stays; description as in the candidate wording. | ROUND-2-OUTCOME 2.3 |
+| tech5-061 | A failed pipeline automation step is a result reported to the Product Team; the team sets whether a failure stops its own pipeline or release. Retire `tech.undecided.pipeline-automation-failure-effect-not-defined`; use `tech.declined.outside-pipeline-automation`. | ROUND-2-OUTCOME 2.3 |
+| tech5-062 | **A.** tech4-061 covers it; retire `tech.undecided.capacity-usage-metrics-tooling-split` with no replacement. | ROUND-2-OUTCOME 2.3 |
+| tech5-063 | **A.** Add `tech.not-ready.release-practice-reliability-input-not-given`; then `publish-release-practice` is `open: false`. | ROUND-2-OUTCOME 2.3 |
+| tech5-064 | **A.** Add the row API documentation & contract tooling to Security operations & incident response, with its Business Support mirror. | ROUND-2-OUTCOME 2.3 |
+| X20 | Settled as tech5-064 A: these findings reach Security operations & incident response no other way (`bss-data-management-security`). | ROUND-2-OUTCOME 2.3 |
+| X21 | No conflict. Both points are P items for The Board: tech5-065 (the sandbox line's amount) and tech5-067 (masking). | ROUND-2-OUTCOME 2.3 |
+| X22 | `mgmt:capability/workplace-technology-planning`. No split. | ROUND-2-OUTCOME 2.3 |
+
+### The two different boards (FINAL-SET part 3)
+
+Decided by The Board on 11 December 2026: **The Board** (capitalised) is the user. It exists only for the agent teams, as the place where an agent matter ends and the one who confirms the agents' proposals. In the ontology, which describes Durion's human teams, **the board** means Durion's **board of directors**. Ontology files that describe a human team's matter going "to The Board" are to be changed to "the board of directors". Citations such as "(The Board, 11 December 2026)" stay as they are. FINAL-SET only records this decision; it does not make the changes in the ontology files, and this file has not made them either.
+
+### Not settled
+
+- P-19: the sandbox line has no figure. The team sets it by consensus at its first operating budget.
+- P-20: no retention period for the sandbox record kinds. Nothing is disposed of until the research on spending records (tech5-077, E-01) returns; then The Board sets one period for each kind. A legal hold overrides every period.
+- P-23: the Technical Team's profit-share percentage is for The Board to set when the first audited yearly accounts are known.
+- P-21 and P-24 keep the agents' notes: the evidence on public personal data (P-21) is not in the research library, and the 3 years in P-24 comes from the Business Support rule and names no jurisdiction.
+- E-03: the list of states and provinces is parked again. Research answers stay US and Canada federal only, and the state parts of about 20 other items stay held back. E-01 researches the ten items that can start now (tech5-077, 081, 082, 083 among them) on federal and Canada-federal law only, with "states not checked" stated in each finding.
+- E-02: the licence check on the research notes (tech5-075, 078, 079, 080) runs first in the next research run; the notes that pass are then added.
+- E-05: tech5-076 has no stated legal question yet; `tech-architecture-standards` with `tech-ai-agent-engineering` states it, then the research librarian researches it.
+- P-17 (the length of the TMLU keeping period, research item bss5-091) and P-31 (which signs show a failing team) are still for The Board and are not Technical items.
+
+### Confirmations (CONFIRMATIONS-5.md)
+
+On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../../management/domain-models/reviews/open-register-5/LEFT-OPEN-5.md) Part 1. The answers are in [`CONFIRMATIONS-5.md`](../../management/domain-models/reviews/open-register-5/CONFIRMATIONS-5.md). The Board confirmed the bookkeeping rows as applied and asked one by one the rows that change an owner, stages or an outcome. Every point below is **confirmed as applied** except where it says otherwise (L-04, L-09, L-11, L-12, L-13, L-31, L-34 to L-37 and L-40 were asked one by one and confirmed as applied; L-31 with its placement confirmed).
+
+- **Points that concern this team:** L-01, L-08, L-13, L-21, L-24, L-41, L-47, L-48, L-49.
+- **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.

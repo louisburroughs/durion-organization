@@ -73,9 +73,10 @@ Settled by a recorded decision or a catalog rule:
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
 - **Route to the Product Teams.** The practice reaches SRE on the row "reliability and observability practices & tooling", and DevOps (Capacity and cost planning) reads it through SRE and the "pipeline tooling, CI checks" row, so stage 1 of the journey hands to stage 2 on those (decisions, Delivery Practices & Tooling 1; open register, tech-074).
 
+- **Load and usage metrics tooling comes from Monitoring tooling provision** (fifth open register, tech5-062, 11 December 2026, applying tech4-061). Monitoring tooling provision offers it as part of all observability and monitoring tooling. This capability keeps the practice of comparing actual use with the forecast and points to a released version of that tooling.
+
 Not settled; each is an open question:
 
-- Whether the tooling for load and usage metrics is provided here or in Monitoring tooling provision (open question 3).
 - What prompts a new practice, and what is checked before approval (open questions 4 and 5).
 - What a practice may say about what a capacity plan's approval commits, the periods a plan covers, or where tracked cost comes from: the Product Team has not decided these (open question 6).
 
@@ -110,7 +111,7 @@ None is held here. A practice says how a team forecasts load and plans capacity;
 
 1. *Closed* (Delivery Practices & Tooling 1): stage 1 hands to stage 2 on the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development` (also `pt:catalog/contract/capacity-and-cost-planning`, open question 7).
 2. *Closed* (Delivery Practices & Tooling 1; ends fixed by open register tech-074): the same row carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row.
-3. **Line with Monitoring tooling provision.** The Observability tooling engineer contributes "load and usage metrics for comparison with the forecast". Whether that tooling is offered here or as part of the monitoring tooling (`tech:capability/monitoring-tooling-provision`) is not recorded.
+3. **Line with Monitoring tooling provision.** *Closed* (fifth open register, tech5-062, 11 December 2026): Monitoring tooling provision offers the load and usage metrics tooling, as part of all observability and monitoring tooling (tech4-061); this capability keeps the practice of comparing actual use with the forecast and points to a released version there. `tech.undecided.capacity-usage-metrics-tooling-split` is retired, with no replacement. Earlier text: The Observability tooling engineer contributes "load and usage metrics for comparison with the forecast". Whether that tooling is offered here or as part of the monitoring tooling (`tech:capability/monitoring-tooling-provision`) is not recorded.
 4. **What prompts a practice.** The journey is a request: a team plans growth, a launch or a cost review. Whether a practice is drafted once for every team, or in answer to one team's request, and whether that request reaches here on any row, is not recorded.
 5. **What is checked before approval.** The graph names approval, not its checks.
 6. **What a practice may say on points the Product Team has not decided:** what a capacity plan's approval commits is decided (Product Team Finance 7: plans that shape spending stand on the accountable role's approval, and nothing commits spend until the agreed budget holds it; open register 2, confirmation 16, so no code is raised for it), and the periods a plan covers (`pt.undecided.capacity-plan-periods-undefined`). A practice offered here does not settle them. Where tracked cost comes from is decided on the Product Team side: DevOps reads the providers' figures and reconciliation is Team budget & P&L's job (third open register, pt3-047); `pt.undecided.capacity-cost-tracking-source-undefined` is no longer cited here (fourth open register, W row pt4-021).

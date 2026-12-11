@@ -31,7 +31,7 @@ Promises CI/CD practices & pipeline tooling that a release of automation it rece
 | --- | --- | --- | --- | --- |
 | What is to be automated | In this journey, the approved evaluation tooling to run as a pipeline step; elsewhere, a Product Team's request | Automation & agent tooling, Agent evaluation tooling (same subdomain). Open: no row carries a team's request in (entry, open question 2) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
-| Test data | Data used to test the automation | Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft) | no | to test |
+| Test data | Data used to test the automation | Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft) | no | to test |
 | The approval or the decline | The Agent tooling engineer's decision on a built release | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before a release goes on |
 
 ## Outputs
@@ -58,7 +58,9 @@ Promises CI/CD practices & pipeline tooling that a release of automation it rece
 4. An approved release goes to CI/CD practices & pipeline tooling on the row "automation"; hosting it in pipeline tooling and packaging it as pipeline steps are left to that subdomain (same scenario; graph relation; Ontology check integration's contract, precondition 2).
 5. No Product Team is required to adopt it; it becomes a recommendation only once entered in the register (scenario "Approved automation binds no team"; one-register policy; "Demonstrate, don't police").
 
-Not promised, because nothing recorded supports it: the route from CI/CD practices & pipeline tooling to a Product Team (open question 1); that a failing step stops, or does not stop, a team's pipeline or release (open question 3).
+6. A failed automation step is a result reported to the Product Team. The step is built so the adopting team can set stop or continue; the Technical Team sets no default that binds and approves or blocks nothing (scenario "A failed automation step is a result for the Product Team to act on"; fifth open register, tech5-061, confirmed by The Board, 11 December 2026).
+
+Not promised, because nothing recorded supports it: the route from CI/CD practices & pipeline tooling to a Product Team (open question 1).
 
 ## Error behaviour
 
@@ -69,12 +71,12 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | Automation is to be built and nothing to automate is stated | `tech.not-ready.no-automation-call-stated` | Nothing is built | States what is to be automated |
 | Evaluation tooling is to be automated and the Agent tooling engineer has not approved it | `tech.not-ready.agent-evaluation-tooling-not-approved` (existing) | Nothing is built or handed over (guarantee 2) | Puts the evaluation tooling to the Agent tooling engineer first |
 | Automation is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` (existing) | Nothing is built or tested anywhere else (guarantee 3) | Asks the Sandbox steward for a sandbox and tries again |
-| Data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is to be used to test the automation (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register; replaces `tech.undecided.sandbox-data-rules-not-stated` here) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts |
+| Data other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts is to be used to test the automation (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register; replaces `tech.undecided.sandbox-data-rules-not-stated` here) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person or Durion's own non-personal artifacts |
 | A release is to be handed over, or read as approved, and the Agent tooling engineer has not approved it | `tech.not-ready.pipeline-automation-not-approved` | Nothing is handed over (guarantee 1) | Puts the built release to the Agent tooling engineer |
 | The Agent tooling engineer declines a built release | `tech.declined.pipeline-automation-not-accepted` | The release does not stand; releases approved earlier are unchanged (guarantee 1) | Changes the build and proposes it again |
 | A release is asked about, approved, declined or handed over and none exists | `tech.not-found.pipeline-automation-not-found` | Nothing is changed or returned; a built release is not returned as approved | Checks which release is meant, or has one built |
 | The capability is asked to run the automation in a team's pipeline or on a product, host it in pipeline tooling, package it as pipeline steps, approve or block a team's release, or require a team to adopt it | `tech.declined.outside-pipeline-automation` | None of it is done here (guarantees 3 to 5) | CI/CD practices & pipeline tooling hosts and packages; the Product Team runs its pipeline and decides its release |
-| A step is to be built so that a failure stops, or does not stop, a team's pipeline or release | `tech.undecided.pipeline-automation-failure-effect-not-defined` | No release is built to stop a pipeline; a failure is reported as a result only | Stops and raises the open question (open question 3) |
+| A step is to be built so that a failure stops, or does not stop, a team's pipeline or release by a default the Technical Team sets | `tech.declined.outside-pipeline-automation` | No default is set; a failed step is a result reported to the Product Team | Builds the step so the adopting team can set stop or continue; the team sets whether a failure stops its own pipeline or release (fifth open register, tech5-061, confirmed by The Board, 11 December 2026) |
 
 ## Rules enforced
 
@@ -106,7 +108,7 @@ Edges to other capabilities of `tech:journey/agent-evaluation-tooling-release` o
 
 1. The route from CI/CD practices & pipeline tooling to a Product Team (entry, open question 1). Needs agreement from `tech-delivery-practices-tooling`.
 2. How a Product Team's request reaches this subdomain (entry, open question 2); the first input is open for that case.
-3. Whether a failing automation step stops a team's pipeline or release (entry, open question 4).
+3. Settled: a failed step is a result reported to the Product Team, which sets whether a failure stops its own pipeline or release (guarantee 6; tech5-061).
 4. The approving role is the graph owner, taken as *Proposed* (entry, open question 3).
 5. Which data may be used to test the automation; the third input is open.
 6. Whether the tool-catalog refresh is one of these automations or travels only on its own row (entry, open question 5).

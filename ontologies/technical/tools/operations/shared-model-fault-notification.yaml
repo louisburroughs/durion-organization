@@ -1,4 +1,4 @@
-# Tool design for the capability "Shared model fault notification". Draft.
+# Tool design for the capability "Shared model notification" (id shared-model-fault-notification; label since tech5-060 B, fifth open register). Draft.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/shared-model-fault-notification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).

@@ -102,9 +102,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/architecture-and-framework-selection
-  label: TODO
-  description: TODO
-  described: false
+  label: Ask for a change to a standard
+  description: Pass the team's request for a new, revised or retired standard to the Technical Team's standards intake.
+  described: true
   permissions:
   - pt:permission/architecture-and-framework-selection/request-standard-change
   basis: owned_by
@@ -271,6 +271,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/budget-and-limit-guidance-for-buying
+  label: Asking for budget and limit guidance on buying
+  description: Ask Business Support, if the team chooses, how planned buying fits the team's budget and the published outside-buying limit; the guidance approves or refuses nothing.
+  described: true
+  permissions:
+  - pt:permission/product-purchasing/request-budget-and-limit-guidance
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/budget-tracking-and-variance
   label: Handling needs and funding requests against the budget
   description: Record that an unplanned need was deferred or refused, send a funding request for a shortfall to Product portfolio management, and record the decision that comes back.
@@ -968,6 +977,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/customer-discovery-research
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-discovery-research/record-new-use-consent
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/customer-discovery-research-conduct
   label: Carry out customer discovery research
   description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
@@ -1022,9 +1040,9 @@ access_capabilities:
   roles:
   - pt:role/account-executive
 - id: pt:access/customer-environment-and-data-migration
-  label: TODO
-  description: TODO
-  described: false
+  label: Dispose of an unaccepted customer environment
+  description: Dispose of an environment whose migration failed or was declined, and the customer data copied into it, after P-18's period and a fresh legal-hold check.
+  described: true
   permissions:
   - pt:permission/customer-environment-and-data-migration/dispose-unaccepted-environment
   basis: owned_by
@@ -1315,9 +1333,9 @@ access_capabilities:
   roles:
   - pt:role/onboarding-specialist
 - id: pt:access/deadlock-escalation
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdrawing an escalation
+  description: Withdraw the team's escalation when the team settles the matter itself by consensus before the Management Team's decision comes back.
+  described: true
   permissions:
   - pt:permission/deadlock-escalation/withdraw-escalation
   basis: owned_by
@@ -1578,9 +1596,9 @@ access_capabilities:
   roles:
   - pt:role/consensus-facilitator
 - id: pt:access/facilitation-and-mediation-requests
-  label: TODO
-  description: TODO
-  described: false
+  label: Closing a request for facilitation
+  description: Close the team's record of a request for facilitation once Business Support reports that the help has ended.
+  described: true
   permissions:
   - pt:permission/facilitation-and-mediation-requests/record-help-request-closed
   basis: owned_by
@@ -1610,9 +1628,9 @@ access_capabilities:
   - pt:role/work-coordinator
   - pt:role/delivery-engineer
 - id: pt:access/feedback-collection-and-consolidation
-  label: TODO
-  description: TODO
-  described: false
+  label: Issuing feedback evidence on an improvement
+  description: Give Improvement outcome review the feedback held about one improvement under review, aggregated and anonymised, as evidence and not as a stated need or a decision.
+  described: true
   permissions:
   - pt:permission/feedback-collection-and-consolidation/issue-improvement-feedback-evidence
   basis: owned_by
@@ -1772,9 +1790,9 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
 - id: pt:access/imposed-change-assessment
-  label: TODO
-  description: TODO
-  described: false
+  label: Assess an imposed change
+  description: Draft, record and read the assessment of what an imposed change does to the product and any binding date it carries.
+  described: true
   permissions:
   - pt:permission/imposed-change-assessment/propose-imposed-change-assessment
   - pt:permission/imposed-change-assessment/record-imposed-change-assessment
@@ -2121,9 +2139,9 @@ access_capabilities:
   roles:
   - pt:role/innovation-liaison
 - id: pt:access/long-absence-cover
-  label: TODO
-  description: TODO
-  described: false
+  label: Ending cover after a non-return
+  description: End the cover for a long absence when the member does not return, after the team has reallocated the responsibilities by consensus.
+  described: true
   permissions:
   - pt:permission/long-absence-cover/record-cover-ended-after-non-return
   basis: owned_by
@@ -2358,9 +2376,9 @@ access_capabilities:
   - pt:role/tmlu-steward
   - pt:role/continuity-steward
 - id: pt:access/member-departure-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in a departure notice
+  description: Take in Employment & separation's notice of a departure that is not a resignation and start the team's side of it.
+  described: true
   permissions:
   - pt:permission/member-departure-handling/record-departure-notice
   basis: owned_by
@@ -2419,15 +2437,17 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
 - id: pt:access/member-selection-and-hiring
-  label: TODO
-  description: TODO
-  described: false
+  label: Working with Business Support and Talent acquisition on a hire
+  description: Ask Business Support for candidate screening and interviewing training, read the fitting recruiting partners it returns, tell it when a hiring has ended, and record what Talent acquisition returns on a hire.
+  described: true
   permissions:
   - pt:permission/member-selection-and-hiring/read-fitting-recruiting-partners
   - pt:permission/member-selection-and-hiring/request-screening
   - pt:permission/member-selection-and-hiring/request-training
   - pt:permission/member-selection-and-hiring/record-hire-outcome
   - pt:permission/member-selection-and-hiring/record-hiring-ended
+  - pt:permission/member-selection-and-hiring/request-partner-search
+  - pt:permission/member-selection-and-hiring/request-partner-engagement-help
   basis: owned_by
   roles:
   - pt:role/membership-coordinator
@@ -2618,12 +2638,12 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
-- id: pt:access/outside-service-contracting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/ordering-under-a-shared-vendor-contract
+  label: Ordering under a shared vendor's contract
+  description: Pass an approved order to Procurement to place under the contract of a vendor every product depends on.
+  described: true
   permissions:
-  - pt:permission/outside-service-contracting/request-vendor-check
+  - pt:permission/product-purchasing/request-order-under-shared-contract
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
@@ -2681,9 +2701,9 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/plan-service-level-confirmation
-  label: TODO
-  description: TODO
-  described: false
+  label: Confirm a plan's service levels
+  description: Compare a drafted plan's service levels with measured reliability and the team's targets, draft a confirmation, approve or decline it, and read it.
+  described: true
   permissions:
   - pt:permission/plan-service-level-confirmation/propose-plan-service-level-confirmation
   - pt:permission/plan-service-level-confirmation/approve-plan-service-level-confirmation
@@ -2846,20 +2866,12 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
 - id: pt:access/price-setting
-  label: Ask for a price outside the pricing limits
-  description: Sending a price the team prefers that is outside the team pricing limit to Governance as a request; it sets no price.
+  label: Asking for pricing advice
+  description: Ask Business Support for pricing advice on a pricing question; the advice is advice only, never a gate, and the price stays the team's decision.
   described: true
   permissions:
-  - pt:permission/price-setting/request-price-outside-limit
-  basis: owned_by
-  roles:
-  - pt:role/pricing-steward
-- id: pt:access/price-setting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/price-setting/request-pricing-advice
+  - pt:permission/price-setting/request-price-outside-limit
   basis: owned_by
   roles:
   - pt:role/pricing-steward
@@ -3120,24 +3132,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
-- id: pt:access/product-purchasing
-  label: Ordering under a shared vendor's contract
-  description: Pass an approved order to Procurement to place under the contract of a vendor every product depends on.
-  described: true
-  permissions:
-  - pt:permission/product-purchasing/request-order-under-shared-contract
-  basis: owned_by
-  roles:
-  - pt:role/team-purchasing-coordinator
-- id: pt:access/product-purchasing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/product-purchasing/request-budget-and-limit-guidance
-  basis: owned_by
-  roles:
-  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -3277,23 +3271,15 @@ access_capabilities:
   roles:
   - pt:role/incident-coordinator
 - id: pt:access/production-ai-agent-oversight
-  label: Report the AI agent's risk to the team's risk report
-  description: Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report.
+  label: Oversee the product's AI agent in production
+  description: Approve or decline a change to the agent's controls, dispose of action-trail entries past their period, and report the agent's risk.
   described: true
-  permissions:
-  - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
-  basis: owned_by
-  roles:
-  - pt:role/site-reliability-engineer
-- id: pt:access/production-ai-agent-oversight
-  label: TODO
-  description: TODO
-  described: false
   permissions:
   - pt:permission/production-ai-agent-oversight/approve-agent-control-change
   - pt:permission/production-ai-agent-oversight/decline-agent-control-change
   - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
   - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
+  - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
@@ -3658,10 +3644,11 @@ access_capabilities:
   - pt:role/team-finance-steward
 - id: pt:access/research-privacy-safeguards
   label: Recording practitioner consent and withdrawal
-  description: Record a practitioner's written or electronic consent before any session, and a withdrawal, so nothing more is recorded from them. Holds personal data.
+  description: Record a practitioner's written or electronic consent before any session, fresh consent to a new use of research material, and a withdrawal, so nothing more is recorded from them. Holds personal data.
   described: true
   permissions:
   - pt:permission/research-privacy-safeguards/record-practitioner-consent
+  - pt:permission/research-privacy-safeguards/record-new-use-consent
   - pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
   basis: owned_by
   roles:
@@ -3677,11 +3664,12 @@ access_capabilities:
   roles:
   - pt:role/practitioner-researcher
 - id: pt:access/responsibility-allocation
-  label: TODO
-  description: TODO
-  described: false
+  label: Asking for emergency access
+  description: Ask Workplace technology & support to use emergency (break-glass) access to a registered critical account whose holder is unavailable.
+  described: true
   permissions:
   - pt:permission/responsibility-allocation/request-emergency-access
+  - pt:permission/responsibility-allocation/record-emergency-access-use
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
@@ -4015,6 +4003,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/sandbox-environment-provisioning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/sandbox-environment-provisioning/hand-over-product-material
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/sandbox-stewardship
   label: Running the team's sandboxes
   description: Set the sandbox template and limits, and create, list and remove the team's sandboxes.
@@ -4486,6 +4483,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/work-coordinator
+- id: pt:access/support-issue-pattern-capture
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-issue-pattern-capture/issue-suspected-catalog-error
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/support-issue-pattern-recording
   label: Recording recurring support questions and complaints
   description: Recording what recurs across customer support requests as patterns, and reading them back, as part of running customer support.
@@ -4679,15 +4685,16 @@ access_capabilities:
   roles:
   - pt:role/tmlu-steward
 - id: pt:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Coordinating the team's risk report
+  description: List the team's risk inputs, draft the quarterly risk report, record the team's consensus on it, send it to Enterprise risk and read what was sent.
+  described: true
   permissions:
   - pt:permission/team-risk-reporting/list-team-risk-inputs
   - pt:permission/team-risk-reporting/propose-team-risk-report
   - pt:permission/team-risk-reporting/approve-team-risk-report
   - pt:permission/team-risk-reporting/hand-over-team-risk-report
   - pt:permission/team-risk-reporting/read-team-risk-report
+  - pt:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:
   - pt:role/work-coordinator
@@ -4765,9 +4772,9 @@ access_capabilities:
   - pt:role/membership-coordinator
   - pt:role/consensus-facilitator
 - id: pt:access/tmlu-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Handing over a TMLU original
+  description: Hand the original of a member's TMLU record to Governance when a termination case starts, keeping a marked copy.
+  described: true
   permissions:
   - pt:permission/tmlu-record-keeping/hand-over-tmlu-original
   basis: owned_by
@@ -4838,6 +4845,16 @@ access_capabilities:
   roles:
   - pt:role/catalog-steward
   - pt:role/domain-modeler
+- id: pt:access/usability-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/usability-testing/record-new-use-consent
+  - pt:permission/usability-testing/dispose-research-material
+  basis: owned_by
+  roles:
+  - pt:role/product-designer
 - id: pt:access/usage-analysis
   label: Approve a usage insight for decisions
   description: Approving a usage insight before it informs a decision such as a price, a plan or positioning; no AI agent may approve.
@@ -4891,6 +4908,15 @@ access_capabilities:
   - pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan
   - pt:permission/team-vendor-exit-planning/decline-vendor-exit-plan
   - pt:permission/team-vendor-exit-planning/read-vendor-exit-plan
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/vendor-security-check-request
+  label: Asking for a vendor security check
+  description: Ask Security policy & risk for a vendor security check before choosing a vendor or before a renewal, sending which vendor, for what purchase, and the vendor's evidence.
+  described: true
+  permissions:
+  - pt:permission/outside-service-contracting/request-vendor-check
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator

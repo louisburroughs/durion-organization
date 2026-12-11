@@ -72,7 +72,7 @@ Feature: Service agreement management
     When the agreement is to be changed or withdrawn
     Then the current agreement stays in force
     And a Coaching & Advice member with no part in the service helps the two sides agree
-    And if they still disagree, the matter follows the Management Team's own route: the CEO or the CTO, then The Board
+    And if they still disagree, the matter follows the Management Team's own route: the CEO or the CTO, then the board of directors
 
   Scenario: Nothing that moves a responsibility is withdrawn before the steward decides
     Given a decided withdrawal or change would move a responsibility a decision from review assigned

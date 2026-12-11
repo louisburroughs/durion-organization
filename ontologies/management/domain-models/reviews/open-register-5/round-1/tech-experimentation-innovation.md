@@ -1,0 +1,39 @@
+---
+id: mgmt:domain-model/review/open-register-5/round-1/tech-experimentation-innovation
+status: draft
+owner: Technical Team, Experimentation & Innovation
+---
+
+# Round 1: tech-experimentation-innovation
+
+Rows answered: the T, P and R rows of `README.md` that name `tech-experimentation-innovation` as an owning agent. tech5-047, tech5-048, tech5-050 and tech5-051 name this agent only in their notes, as "Needs", and the owning agent is `tech-team-management`, so they are not answered here. bss5-046 is owned by `bss-legal`, so it is not answered here either. This agent's position on tech4-074 pairs 2 and 3 stands: it can live with both as worded (`open-register-4/apply-4/tech-experimentation-innovation.md`, Open points).
+
+## T rows
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| bss5-042 | Answer | **Contract obligation advice** (`bss:capability/contract-obligation-advice`, Contract support) receives "unclear licence terms for an evaluation trial" from Technology research & experiments and from Automation & agent tooling. Contract counsel's answer comes back on the same two-way rows (tech4-046). If the answer is that the terms must be changed before the trial, Contract obligation advice passes the matter on to **Contract negotiation support**. Keep C45 option A (Contract support only). An open-source licence question is not an evaluation-trial question, and it already has its own route to Open-source licence advice. | An unclear trial licence raises the question "what does this licence let us do, and what does it oblige us to do?". That is what Contract obligation advice answers. Contract negotiation support works on terms that are still being agreed, and most trial licences are offered on fixed terms. | `bss-legal`, `tech-ai-agent-engineering` |
+| tech5-032 | Answer | **A. Write a contract.** File: `technical/knowledge-catalog/contracts/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md`. It carries two things: the request for a replacement vendor or component that a mandatory change needs, with the change's fixed date; and the build-or-buy result back. Vendor checks and the purchase contract stay with Procurement (tech4-073). | The row carries a request and an answer that the method's timing depends on (see tech5-068), so its guarantees should be written down. The Technical catalog already has contracts between its own subdomains (for example `automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation.md`). | `tech-architecture-standards` |
+| tech5-040 | Answer | **A. Experimentation & Innovation.** Write a new policy entry, `technical/knowledge-catalog/policies/scouted-work-share-of-planned-research.md`, with `graph_nodes: [tech:capability/research-agenda-setting]`. It states P-25 and P-75. Team work planning's contract cites the entry as the source of its guarantee 11 and keeps only the counting: person-days come from the work plan. | The reserved share belongs to the agreed research agenda (Experimentation & Innovation 12), and this domain owns the `tech.not-ready.scouted-work-share-used-up` state. Project management only supplies the count of planned person-days. | `tech-team-management` |
+
+## P rows
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| tech5-065 | Options | **A. Proposal:** decide later, when the Technical Team agrees its first operating budget. The sandbox line's amount is set then, by the team's consensus, as tech4-067 already says, and P-23's 10% applies to that amount. No figure is set now. **B. Proposal:** The Board sets a dollar figure for the sandbox line now, for The Board to set, and the team's operating budget must include at least that figure. | No source in the repository gives a sandbox cost or a Technical budget figure, so no figure is offered. Under tech4-067, the amount may be a team budget matter, not policy content; option A keeps it there. | `tech-team-management` |
+| tech5-066 | Options | **A. Proposal:** until tech5-077 returns, nothing in the record kinds P-24 adds is disposed of. Then The Board sets one period for each kind: the recorded definition and change history; the upkeep and isolation records, with the person's later review; the access and read logs; and the spending records. A legal hold overrides every period, as under P-71. **B. Proposal:** use P-71's existing periods. Definitions, change history, and upkeep and isolation records are kept like write-ups (while the item is in the register, plus one year). Access and read logs are kept like agent logs (90 days). Spending records wait for tech5-077. **C. Proposal:** hand all the added kinds to Records management & retention's schedule (Business Support), with no period of this domain's own. | The only figures in the repository are P-71's (register plus one year; 90 days). No source sets periods for the other kinds. **Needs evidence:** spending records may be tax books (tech5-077: US federal first, then the states, which are parked under E-02, then Canada). Under option B, a 90-day keep for read logs may be shorter than any period those logs are meant to prove. | `bss-legal` (Records management & retention) for option C |
+| tech5-067 | Options | **A. Proposal:** public data that relates to an identifiable person counts as personal data in a tools-development sandbox and does not enter it. Only public data that relates to no person may enter. **B. Proposal:** it may enter only after it is masked by the method Data Management & Security sets (C-05). **C. Proposal:** it may enter as public data unless the person is a customer or the data is joined with other data about the person. | A matches the existing rule "never customer data or personal data" (P-78, A6) with no new judgement. It needs no masking method, and that method is still not named. **Needs evidence:** whether publicly available personal information is still personal data under US federal and state law and under Canadian federal law (tech4-093; not in the RAG). | `bss-data-management-security` |
+| tech5-068 | Options | **A. Proposal:** the method does not wait. It is offered on its own schedule, and the fixed date stands. Where the change needs a replacement vendor or component, the method makes the request to Component sourcing one of its steps (tech5-032). A team that cannot be ready in time takes the existing route for that (tech4-031, tech5-047). **B. Proposal:** the method is published only after Component sourcing returns a build-or-buy result, and the fixed date does not move. **C. Proposal:** the method waits for the result, and the body that set the fixed date decides whether to move it. | Only the change by the fixed date binds a team; the method is offered (domain map, Technology portability & migration methods). Under A, a vendor delay cannot hold back the method for teams that need no vendor. C would put the decision on the date with whoever set it, and this domain does not decide that. | `tech-delivery-practices-tooling`, `tech-architecture-standards` |
+
+## R rows
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| None | None | No R row names `tech-experimentation-innovation`. | None | None |
+
+## Cross-team conflicts
+
+None found. The other agents have not written their round-1 files yet, so none could be checked. Possible points of difference:
+
+- **tech5-065.** If `tech-team-management` treats the line's amount as policy content for The Board, it conflicts with option A here, which leaves the amount to the team under tech4-067.
+- **tech5-067.** If `bss-data-management-security` prefers masking (option B), it conflicts with this agent's recommended option A.

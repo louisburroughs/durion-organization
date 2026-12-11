@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-068)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-29)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-041, tech5-042)
 ---
 
 # Placed person admission: capability contract
@@ -94,8 +95,8 @@ None in the catalog. Guarantees rest on the recorded decisions of 9 December 202
 
 ## Open questions
 
-1. *Closed (P-74):* how long decline records are kept (guarantee 8). How disposal is carried out and confirmed to Records management & retention is not recorded.
+1. *Closed (P-74):* how long decline records are kept (guarantee 8). *Closed (tech5-042, part 1, fifth open register, 11 December 2026):* disposal is confirmed by the existing output of `dispose-decline-record` ("That a decline record has been disposed of", no personal data); no new event. *Settled (tech5-042, part 2):* the end-of-employment fact the P-74 date needs (date and person reference only, no reason) is sent by Employment & separation, only for a person the Technical Team declined, not for every leaver. Its event id and context-map row are not named.
 2. *Closed (open register tech-019):* the decline's crossing to Talent acquisition has its own cross-domain contract (see Links).
 3. *Closed (P-73):* no waiting period before a further ask (guarantee 7).
-4. Where the record is kept: no source names it.
+4. *Closed (tech5-041, fifth open register, 11 December 2026):* Team Management keeps the decline record in this capability (`tech:capability/placed-person-admission`); Talent Development keeps no copy. Which system holds it is the realization (build, open register tech-070), not decided.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

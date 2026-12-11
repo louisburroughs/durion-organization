@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039, pt4-040)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
   - mgmt:catalog/contract/break-glass-access-custody
+  - mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-008)
 ---
 
 # Responsibility allocation: capability contract
@@ -34,7 +36,7 @@ Promises the team's members that each responsibility considered is held by a mem
 | The registered critical account | Which critical account, registered with Workplace technology & support for emergency access, the request concerns (never its credentials) | Responsibilities & TMLUs; Product succession & continuity contributes by saying whether the account is a tracked key dependency (`pt:role/continuity-steward`, R-06) | no | for an emergency access request |
 | That the account's holder is unavailable | That the member who holds the account under the allocation is absent or has left, and the cover plan needs the account | Responsibilities & TMLUs (the allocation) | yes | for an emergency access request |
 | The team's authorisation | The team's consensus that the request is made, recorded in Team decision record by the Consensus facilitator (R-32; R-06) | Consensus decisions & escalation | no | before the use is approved |
-| The record of the use | That emergency access was used and the account handed to an authorised holder, and that the access was reset | Workplace technology & support, Management Team (two-way row, mgmt3-041; `mgmt:capability/break-glass-access-custody`) | yes | after the use |
+| The record of the use | That emergency access was used and the account handed to an authorised holder, and that the access was reset. It arrives as event `mgmt:event/break-glass-access-custody/emergency-access-used` (the account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable), on `mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access`, taken in by `pt:operation/responsibility-allocation/record-emergency-access-use` (fifth open register, mgmt5-008; the operation is a Proposal) | Workplace technology & support, Management Team (two-way row, mgmt3-041; `mgmt:capability/break-glass-access-custody`) | yes | after the use |
 
 ## Outputs
 
@@ -60,6 +62,7 @@ Promises the team's members that each responsibility considered is held by a mem
 5. An overlap is surfaced to the team (scenario "An overlap is surfaced to the team").
 6. It never changes a member's TMLU (capability entry, Exceptions; no scenario, see Open questions).
 7. A request for emergency access to a registered critical account is made by the TMLU steward (`pt:role/tmlu-steward`), never by an AI agent, and is never authorised by the person who asks: the team's consensus authorises it, recorded by the Consensus facilitator, who then approves the use in Workplace technology & support (two-person rule; The Board, R-06 and R-32; pt4-039). The request recovers nothing itself; a Workplace technology & support role carries out the use (K-13). No scenario.
+8. The record that emergency access was used is kept with the team's own records, as received. Recording it authorises nothing, recovers nothing, carries no credentials and never the reason the holder was unavailable, and reallocates no responsibility: that is a separate allocation by the team's consensus. The full record of the use stays in Workplace technology & support (fifth open register, mgmt5-008). *Proposed.* No scenario.
 
 ## Error behaviour
 
@@ -99,4 +102,4 @@ A gap that no present member takes is not an error: it is an output (guarantee 2
 4. Which capability sets the team's responsibilities out (precondition 2) is not named in any source.
 5. Guarantee 6 has no scenario in the specification.
 6. What AI may read to surface gaps unprompted (the candidate secondary mode) is undecided; TMLUs are confidential to the team.
-7. Settled (fourth open register, pt4-039 and pt4-040; The Board, R-06, 11 December 2026): the break-glass request starts in Responsibilities & TMLUs, here, made by the TMLU steward. Open: whether a member who has resigned and is still at work counts as unavailable (`mgmt.undecided.emergency-access-for-a-departing-holder`, Management's), and guarantee 7 has no scenario.
+7. Settled (fourth open register, pt4-039 and pt4-040; The Board, R-06, 11 December 2026): the break-glass request starts in Responsibilities & TMLUs, here, made by the TMLU steward. Open: whether a member who has resigned and is still at work counts as unavailable (`mgmt.undecided.emergency-access-for-a-departing-holder`, Management's), and guarantees 7 and 8 have no scenario. Settled (fifth open register, mgmt5-008): the use comes back as `mgmt:event/break-glass-access-custody/emergency-access-used` on the row's cross-domain contract; the consuming operation `record-emergency-access-use` is `pt-management`'s Proposal, and its caller (`pt:role/tmlu-steward`, as for the request) is named by analogy with R-06, not by a source.

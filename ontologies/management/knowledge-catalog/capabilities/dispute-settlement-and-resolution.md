@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068; R-18, mgmt3-095)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-01, mgmt5-041)
 ---
 
 # Dispute settlement and resolution
@@ -59,7 +60,7 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- The dollar values of the 1% limit and the 5% material line: fixed when the first operating budget is approved; until then they have no value.
+- The dollar values of the 1% limit and the 5% material line: worked out at each yearly budget approval from that budget and recorded in the policy (fifth open register, P-01, mgmt5-041); the first values are set at the first operating budget, and until then they have no value.
 - Whether a settlement is a contract that is tested against a delegated signature limit and signed in Governance, and which limit applies to a matter of the corporation's own (policy, open questions; the limits have no values).
 - Who pays a settlement or a judgment: no capability names it (journey gap, stage 8).
 - Whether the insurer must agree to a settlement (gap in `mgmt:journey/insurance-claim`, stage 3).

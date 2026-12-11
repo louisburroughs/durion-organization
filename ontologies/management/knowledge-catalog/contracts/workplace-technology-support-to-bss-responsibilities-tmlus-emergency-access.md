@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; R-06)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (W row mgmt4-018)
   - mgmt:catalog/contract/break-glass-access-custody
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-008; W row mgmt5-071)
 ---
 
 # The Business Support Team's request for emergency access: cross-domain contract
@@ -48,8 +49,9 @@ Source capability: on the team's side, the sending operation is `bss:operation/r
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset |
+| That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
-No event carries the record back yet (open question 1).
+Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `bss:operation/responsibility-allocation/record-emergency-access-use` (`bss-team-management`'s Proposal, now written; fifth open register, mgmt5-008).
 
 ## Required
 
@@ -58,7 +60,7 @@ No event carries the record back yet (open question 1).
 | The request to use emergency access | Which registered critical account, that its holder is absent or has left and the cover plan needs it, and who asks: `bss:role/bss-tmlu-record-keeper`, which never authorises its own request (The Board, R-06, fourth open register) | yes (who asks; who holds the account) | Before emergency access is used |
 | The authorisation of the use | That the team agreed the use by consensus, recorded by its consensus steward (`bss:role/bss-consensus-steward`, caller of `approve-emergency-access-use`), a holder of a role different from the requester's (The Board, C-17, R-32) | yes (who authorises) | Before anything is recovered |
 
-Event: `bss:event/responsibility-allocation/emergency-access-requested`, named by `bss-team-management` with its sending operation. Workplace technology & support adds the `consumes` entry on `request-emergency-access-use` (not yet added).
+Event: `bss:event/responsibility-allocation/emergency-access-requested`, named by `bss-team-management` with its sending operation. Workplace technology & support consumes it on `request-emergency-access-use` (added in the fifth open register, mgmt5-071).
 
 ## Permitted interactions
 
@@ -93,5 +95,5 @@ Kind of interface: a service to a team, as a customer; not an approval gate. The
 
 ## Open questions
 
-1. Neither the request event nor an event carrying the record of the use back is named: `bss-team-management` names the first with its sending operation; the team's consuming operation for the second is not named.
+1. Decided: the request event is `bss:event/responsibility-allocation/emergency-access-requested` (named by `bss-team-management`); the use goes back on `mgmt:event/break-glass-access-custody/emergency-access-used` (fifth open register, mgmt5-008). The team's consuming operation is `bss:operation/responsibility-allocation/record-emergency-access-use` (`bss-team-management`'s Proposal, now written).
 2. What makes an account critical, who names the authorised holder and what a reset consists of stay open (capability contract, open questions 3, 4 and 6).

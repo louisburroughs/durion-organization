@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-044)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-04)
 ---
 
 # Member selection
@@ -48,7 +50,7 @@ Candidate, from the graph: mode **human-only**; provider **in-house**. Reason gi
 
 ## Fills the slot
 
-`tech:capability/member-selection` `is_a` `mgmt:capability/common-member-selection` (graph). The slot's entry, specification and contract are written once, in the Management catalog, and **they govern**; this entry adds no rule and has no specification, contract or tool design of its own:
+`tech:capability/member-selection` `is_a` `mgmt:capability/common-member-selection` (graph). The slot's entry, specification and contract are written once, in the Management catalog, and **they govern**; this entry adds no rule and has no specification or contract of its own. Its tool design, [`member-selection.yaml`](../../tools/operations/member-selection.yaml), written against the slot's contract, holds only the team's two requests to Business Support, for candidate screening and for hiring-practice training, with the team's own events; the Membership coordinator calls them after the team's consensus to ask (fifth open register, tech5-044 A, bss5-026; R-04):
 
 - Entry: [Member selection (common)](../../../management/knowledge-catalog/capabilities/common-member-selection.md)
 - Specification: [`common-member-selection.feature`](../../../management/knowledge-catalog/specifications/common-member-selection.feature)
@@ -78,7 +80,7 @@ One touches the stage this capability is used in; none changes the capability it
 
 ## Open questions
 
-1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected). *Settled (The Board's escalation answers E-0, E-2 and K-04, 10 December 2026, `open-register-3/REVISIT.md`; they supersede open register tech-066):* after Business Support's consensus facilitation a selection the team cannot agree goes to the Management Team, whose input on a hiring decision goes back to the team: the team must still reach consensus, and the Consensus facilitator records the decision (E-3). A team never sends a matter to The Board. Settled (The Board, K-04, 10 December 2026): with no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. The wording matches C-32 as E-2 keeps it (pt3-009).
+1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected). *Settled (The Board's escalation answers E-0, E-2 and K-04, 10 December 2026, `open-register-3/REVISIT.md`; they supersede open register tech-066):* after Business Support's consensus facilitation a selection the team cannot agree goes to the Management Team, whose input on a hiring decision goes back to the team: the team must still reach consensus, and the Consensus facilitator records the decision (E-3). A team never sends a matter to the board of directors. Settled (The Board, K-04, 10 December 2026): with no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. The wording matches C-32 as E-2 keeps it (pt3-009).
 2. **How candidates and the screened shortlist reach the team.** The graph relates this capability to Business Support's Candidate screening support, and the journey uses Business Support's sourcing, intake and screening at stages 4 and 5; the Technical Team's context map has no row between Membership & hiring and those subdomains. The journey records as a gap whether the team posts and sources candidates itself (`tech:journey/member-hiring`, stage 4).
 3. **Mode.** The slot has no mode. This filler is human-only, as Business Support's is, and the Product Team's is AI-assisted (the slot's difference 5). Business Support's version carries a guarantee that no AI agent selects, ranks or rejects a candidate; the common contract carries none, so nothing in a catalog states it for this team. Whether it should is for the steward.
 4. **A member with a personal stake in a candidate.** *Settled for the Technical Team until Governance's conflict-of-interest rule is recorded (Team Management 7, 7 December 2026):* the member who declares an interest stands aside and the others select; if too few remain to reach consensus, the failed-hiring route applies (Business Support's consensus facilitation, then the Management Team, whose input on a hiring decision goes back to the team; E-0 and E-2). See [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md), guarantee 7 of its contract. The slot still stops on it (`mgmt.undecided.personal-stake-in-decision`) until its own files carry the decision.

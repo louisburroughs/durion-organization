@@ -6,6 +6,7 @@ id: "mgmt:tools/operations/workplace-technology-planning"
 status: draft
 steward: TBD
 version: 0.1.0
+# Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-040, mgmt5-080).
 
 capability: "mgmt:capability/workplace-technology-planning"
 contract: "mgmt:catalog/contract/workplace-technology-planning"
@@ -115,6 +116,10 @@ operations:
       - fact: "The system requirements"
         to: "mgmt:subdomain/procurement"
         personal_data: false
+      - fact: "A corporate adoption of a recommended item"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        note: "Only when an approved plan adopts an item the Technical Team's register shows as recommended (fifth open register, mgmt5-040). The Workplace technology administrator enters it with tech:operation/recommendation-and-adoption-register/record-adoption; no event (mgmt:catalog/contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption, mgmt5-080)."
     preconditions: [1, 2, 3, 5]
     guarantees: [1, 2, 3, 6, 7, 8]
     errors:

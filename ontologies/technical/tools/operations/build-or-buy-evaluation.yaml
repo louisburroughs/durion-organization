@@ -40,7 +40,7 @@ operations:
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
         required: conditional
-        note: "When a mandatory change needs a replacement; on the two-way row Technology portability & migration methods and Component sourcing (build or buy) (fourth open register, tech4-073 link 2). An input fact; no event. Vendor checks and the contract stay with Procurement."
+        note: "When a mandatory change needs a replacement; on the two-way row Technology portability & migration methods and Component sourcing (build or buy) (fourth open register, tech4-073 link 2), under the cross-domain contract tech:catalog/contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request (tech5-032 A, fifth open register, 11 December 2026). An input fact; no event. Vendor checks and the contract stay with Procurement."
       - fact: "Estimate of the build and upkeep effort"
         from: "tech:role/component-maintainer"
         personal_data: false
@@ -207,5 +207,5 @@ operations:
 open_questions:
   - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the answer, and no operation takes a service request (contract open question 4)."
   - "No operation buys or hands a purchase to anyone: a component used across teams is bought in Procurement (Procurement Advisory 4; contract guarantee 9)."
-  - "No events. Most hand-overs are inside the Architecture & Standards domain; the request for a replacement and the result back cross to Technology portability & migration methods on the tech4-073 link 2 row as input and output facts, and no cross-domain contract is written for that row yet."
+  - "No events. Most hand-overs are inside the Architecture & Standards domain; the request for a replacement and the result back cross to Technology portability & migration methods on the tech4-073 link 2 row as input and output facts, under the cross-domain contract tech:catalog/contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request (tech5-032 A, 11 December 2026), owned by the sending side; it does not set the method's timing (tech5-068, The Board's P-22). That contract names no event id."
   - "No review of the personal-data flags by Data Management & Security has been done."

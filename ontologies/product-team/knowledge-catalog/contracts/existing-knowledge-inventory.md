@@ -31,7 +31,7 @@ Promises the team that every artifact its product already holds is listed with i
 | --- | --- | --- | --- | --- |
 | The decision to build | That the team has decided by consensus to build the ontology of the product it runs | Consensus decisions & escalation (journey trigger, stage 1) | no | always |
 | The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | some may; such an artifact is listed by kind only (Product Ontology 4) | always |
-| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17). Open: no row lands here | no | when the team asks for them |
+| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17), on the row "Labelled draft proposals from a running product's code and stories, at the team's request". Each draft states that personal data was masked (guarantee 10; fifth open register, pt5-060) | no | when the team asks for them |
 | The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
 | The target of each artifact | The concept kind and folder an artifact becomes, or "asset", or "leave where it is and link" | Domain modeler (graph contributing role) | no | always |
 | Generated artifacts | Which artifacts are generated, from what source, by which generator | Product engineer (graph contributing role) | no | when an artifact is generated |
@@ -65,6 +65,7 @@ Promises the team that every artifact its product already holds is listed with i
 7. An artifact holding personal data is listed by kind only, its content is not copied into the inventory, and it is passed to Research privacy safeguards (scenario "An artifact holding personal data is listed by kind and passed to the safeguards"; Product Ontology 4).
 8. A Technical Team draft is taken in only as a labelled proposal the team has reviewed; screen and endpoint stories are recorded as evidence, and each conflict between a story and the code is listed as a gap for the Catalog steward (scenarios "Drafts from the Technical Team are labelled proposals the team reviews" and "Screen and endpoint stories become evidence and conflicts with code are gaps"; Product Ontology 17).
 9. Once approved, the inventory is handed on so the bundle can be recorded as Durion IP by notice, updated whenever its origin changes (scenario "The bundle's IP notice follows the inventory"; Product Ontology 15). The recording itself is Business Support's.
+10. A Technical Team draft is taken in only if it states that personal data was masked before the material went to the sandbox or was reverse engineered, in the words "Drawn from artifacts recorded as masked (masking record `<id>`); no value copied; items that still looked like personal data are listed as found, not copied." A draft without the statement is not accepted (scenario "A Technical Team draft that does not state masking is not taken in"; The Board's answer C-05, fourth open register; fifth open register, pt5-060, Proposal).
 
 ## Error behaviour
 
@@ -79,11 +80,13 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
 | The inventory is asked to approve an artifact's meaning into the catalog | `pt.not-permitted.inventory-approves-no-meaning` | Nothing is approved (guarantee 5) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
 | A Technical Team draft is to be taken in before the team has reviewed it | `pt.not-ready.technical-draft-not-reviewed` | It stays a proposal (guarantee 8) | Review it in the team |
+| A Technical Team draft does not state that personal data was masked, with its masking record id | `pt.not-ready.draft-proposal-masking-not-stated` (*new*, Proposal; fifth open register, pt5-060) | The draft is not taken in (guarantee 10) | Ask the Technical Team for the masking statement |
 | The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 5 and the error `pt.not-permitted.inventory-approves-no-meaning`.
+- The Board's answer C-05 (fourth open register, 11 December 2026: personal data is masked before product material goes to a Technical sandbox or is used for reverse engineering) and the fifth open register's pt5-060: guarantee 10.
 
 ## Related capabilities
 

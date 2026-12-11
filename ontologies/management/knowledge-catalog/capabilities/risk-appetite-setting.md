@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-009)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-06, mgmt5-046)
 ---
 
 # Risk appetite setting
@@ -58,7 +59,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- What a risk appetite states: its form is set in draft (third open register, P-22, mgmt3-066): for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; which six categories is not recorded.
+- What a risk appetite states: its form is set in draft (third open register, P-22, mgmt3-066): for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. The six categories and, for each, its sentence, level and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046; the wording is the agent's Proposal that The Board accepted; as in `risk-appetite-reporting`): (1) delivery and product: "We accept risk in trying new products, never in what we committed to customers"; level open; measure: committed releases late beyond a margin. (2) financial: "We protect runway and accept no fraud"; level cautious, fraud averse; measures: months of runway, share of revenue from the largest customer, fraud losses. (3) technology and AI: "We adopt new technology and AI agents where the risk is reported and reversible"; level cautious; measure: high-rated AI agent incidents per quarter. (4) security and privacy: "We accept the least risk practical"; level averse; measures: notifiable breaches, overdue critical findings. (5) legal and compliance: "We do not knowingly breach an obligation"; level averse; measures: overdue regulator or audit findings, open sanctions hits. (6) people and continuity: "We keep the company running if any one person is lost"; level cautious; measures: key roles without cover, untested continuity plan. Still open: the thresholds of the measures, for The Board to set after four quarterly team risk reports; and whether the financial category may keep three measures where P-22 allows up to two tolerances. *Needs evidence:* the level words (averse, cautious, open) are a common scale not sourced in the research library.
 - Who accepts a residual risk above the appetite for the corporation (gap, `mgmt:journey/risk-treatment`, stage 3).
 
 ## Rules it depends on
@@ -81,6 +82,6 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *In part set (P-22):* the form of the appetite: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; which six categories is not recorded. Still open: the six categories and how often the appetite is reviewed (policy content).
+1. *In part set (P-22):* the form of the appetite: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. *Set 11 December 2026 (fifth open register, P-06, mgmt5-046; draft):* the six categories, and each one's sentence, level and tolerance measures (Rules, above). Still open: the thresholds, for The Board to set after four quarterly team risk reports; whether the financial category may keep three measures; and how often the appetite is reviewed (policy content).
 2. *Settled* (10 December 2026, open register 2, mgmt2-038): stage 2 of `mgmt:journey/delegated-limit-setting` uses this capability; `mgmt:journey/enterprise-risk-reporting-cycle` does not (its stage 4 reads the approved appetite).
 3. Who accepts a residual risk above the appetite.

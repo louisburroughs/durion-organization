@@ -359,7 +359,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled: the period is 3 years after the member leaves or a new TMLU replaces the record, and disposal needs the approval of the TMLU record keeper's role, unless a legal hold applies (The Board, P-20, option A, fourth open register; marked 'needs evidence'); bss.undecided.own-tmlu-record-retention-period is no longer raised. The approval is an input fact from the role's holder, not an approval block, because the mode is deterministic. Still open: whether each revision 'replaces' the earlier version for this count (contract open question 2), and state or provincial law, which is not checked (E-02, parked)."
+    open_note: "Settled: the period is 3 years after the member leaves or a new TMLU replaces the record, and disposal needs the approval of the TMLU record keeper's role, unless a legal hold applies (The Board, P-20, option A, fourth open register; marked 'needs evidence'); bss.undecided.own-tmlu-record-retention-period is no longer raised. The approval is an input fact from the role's holder, not an approval block, because the mode is deterministic. Settled since: a revision starts the period for the version it replaces, never for versions already replaced (The Board, P-17, option A, fifth open register). Still open: state or provincial law, which is not checked (E-02, parked)."
 
 events:
   - id: "mgmt:event/termination-decision/case-start-notified"

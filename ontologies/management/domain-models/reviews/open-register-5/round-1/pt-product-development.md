@@ -1,0 +1,40 @@
+---
+id: mgmt:domain-model/review/open-register-5/round-1/pt-product-development
+status: draft
+owner: Product Team, Product Development (Product design & UX, Product engineering, DevOps, SRE)
+---
+
+# Fifth open register, round 1: pt-product-development
+
+Rows answered: the six T rows that name this agent in `README.md` (pt5-047, pt5-049, pt5-059, pt5-061, pt5-062, pt5-064). No P or R row names this agent.
+
+## T rows
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| pt5-047 | Answer | **A.** Add the edge `pt:journey/backup-and-recovery-assurance` `uses` `pt:capability/recovery-exercising`, `stage: 8`, beside the two Management edges already on stage 8 (`mgmt:capability/corporate-continuity-planning`, `mgmt:capability/continuity-plan-exercising`). Then, in `knowledge-catalog/capabilities/recovery-exercising.md`, remove the clause "which uses no capability of this team" (line 43), add stage 8 to "Used by", and close the stage 8 part of open question 2. | Stage 8 names the Site reliability engineer as the sender, and mgmt4-056 row 3 settled that the recovery results go from SRE to Enterprise risk as a report, never a gate. Recovery exercising is the SRE capability that records those results (stage 7), so it is the Product Team side of the report. Without the edge, stage 8 has a Product Team role acting through no Product Team capability. The event id stays open (pt5-030, W). | Cartographer to draw. `mgmt-risk-compliance` only to confirm the receiving side is unchanged. |
+| pt5-049 | Answer | **B.** No edge. `pt:role/team-purchasing-coordinator` does not `relate_to` `pt:capability/live-product-maintenance`. | L4-26 (`CONFIRMATIONS-4.md`): the provider's notice is addressed to Product engineering, and the purchasing coordinator acts on the vendor account. Live product maintenance already passes the notice on to Purchasing & outside services and SRE (its catalog entry, "Model change notice"). The coordinator's part is carried by `pt:capability/team-vendor-exit-planning`, which the coordinator owns (`owned_by` edge). A `relates_to` edge would suggest the coordinator takes part in changing the live product, which it does not. | `pt-finance` |
+| pt5-059 | Answer | **Proposal.** SRE's `pt:capability/sandbox-environment-provisioning` hands product material over, through a new operation `pt:operation/sandbox-environment-provisioning/hand-over-product-material` (Proposal name). It covers both cases: material going to a Technical Team sandbox, and material made available for reverse engineering (which, under P-69, is read inside the Product Team's own environment). Accountable: Site reliability engineer. Contributing: Product engineer, who picks the code, configuration and schema to hand over. The operation (1) accepts only what P-21 allows: code, configuration and schema, with no database copy, backup or log from a running environment, every secret, key and production address removed, seed and test data synthetic or the team's own test accounts; (2) refuses any material whose personal data is not recorded as masked (C-05); (3) keeps a hand-over record with no content: what kind of material, to whom or for what use, the masking record it relied on, the P-21 checks, the owning team's agreement, the date and the role. Who masks and by what method is not answered here: that is bss5-041 (T), bss5-073 (R) and bss5-063 (P). | SRE already holds the team's sandbox rule "synthetic or masked data only" (Product Development 15) and the sandbox template and limits, so the P-21 checks are environment checks SRE is placed to make. Product engineering owns the code, but has no capability that releases material out of the team. One hand-over point means C-05 binds one operation, not every capability that holds code. | `tech-knowledge-engineering` (receiving side, reverse engineering), `bss-data-management-security` (masking record it relies on), `pt-product-ontology` (Domain modeling receives reverse-engineering drafts) |
+| pt5-061 | Answer | **A.** Add a disposal operation to Product design & UX's `pt:capability/usability-testing`, in `tools/operations/usability-testing.yaml`: `pt:operation/usability-testing/dispose-session-material` (Proposal name). The product research repository has no catalog entry of its own (glossary), so the operation sits on the capability that fills it. Accountable: Product designer. It deletes session material when the cited period ends (contract guarantee 6: P-52, P-12, C-03), after a fresh legal-hold check against Records management & retention, and keeps a content-free disposal record in P-53's form (class, store, date, method, hold check, role). Remove the "disposes of session material" clause from the file's open note (line 159). | The repository is held by Product design & UX (Product Development 15, conflict 24), and usability testing is where its periods are already cited. P-53's method and record are already stated once in `backup-and-restore-operation` guarantee 8, so this operation cites it rather than restating it. If Customer Experience's discovery material is also kept there, the same operation serves it. | `pt-customer-experience`; `bss-data-management-security` (Records management & retention) |
+| pt5-062 | Answer | **A.** No. After a restore from a backup taken before a disposal, the records disposed of since that backup are disposed of again before the restore is recorded as having taken effect. Add this as guarantee 9 of `pt:catalog/contract/backup-and-restore-operation`, with a scenario, and close the "Not stated" sentence of open question 2. The disposal records kept under guarantee 8 (class, store, date) are how the records to dispose of again are found: the schedule and any recorded customer closures are applied again as at each disposal date. | A disposal the team has recorded, and in a customer closure told the customer about, must not be undone by a routine restore. Option B would make a disposal record untrue for as long as an old backup lives. Guarantee 8 already keeps the records needed to repeat the disposal. Whether the law requires proof of disposal is evidence (pt5-082, E), not this choice. | `bss-data-management-security` |
+| pt5-064 | Answer | **Proposal.** The Product Team writes it: one policy entry in the Product Team catalog, drafted by `pt-product-ontology` (Catalog stewardship & change control), Proposal id `pt:catalog/policy/research-material-retention-periods`. It states P-12 (bss3-059, research raw material; not the register-4 "P-12 Mgmt share"), P-52 and C-03 as The Board set them, and cites Business Support's retention schedule as where the periods sit. Records management & retention lists the two classes (product research repository material, restricted research store material) in its schedule by citing the entry, without restating the figures. In this domain, `usability-testing` contract guarantee 6 and the new disposal operation (pt5-061) then cite the entry instead of the survey decisions. | Both stores the periods govern are Product Team stores (research-privacy-safeguards, item 12), and the decisions were recorded in the Product Team survey. Writing a Product Team policy entry moves no responsibility between teams: the schedule stays Business Support's. | `pt-product-ontology` (writer), `pt-customer-experience`, `bss-data-management-security` |
+
+## P rows
+
+None name this agent.
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## R rows
+
+None name this agent.
+
+| Id | Response | Answer, options or proposal | Reason | Needs agreement from |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Cross-team conflicts
+
+None found. One overlap to watch: pt5-059 names the Product Team operation that hands material over and checks that a masking record exists; bss5-041 (T) and bss5-073 (R) decide which capability and role do the masking. If either places the masking in Product Development (for example in SRE), the two answers should be merged into one operation.

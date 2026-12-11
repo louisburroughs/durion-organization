@@ -123,8 +123,8 @@ Feature: Board reporting
     And the team is told to take it to the Management Team
 
   # confirm-apply/BOARD-ANSWERS.md (C-02); confirm-apply/ROUND-2-OUTCOME.md (Q-086 option B)
-  Scenario: The Board's answer on a team's matter comes back through Governance
-    Given The Board has answered a team's matter the Management Team could not agree
+  Scenario: The board's answer on a team's matter comes back through Governance
+    Given the board has answered a team's matter the Management Team could not agree
     When the answer is recorded
-    Then it is brought back to Governance as The Board gave it
+    Then it is brought back to Governance as the board gave it
     And escalated deadlock resolution returns it to the team, where it binds except on a hiring decision

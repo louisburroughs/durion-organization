@@ -177,7 +177,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The limits have no values (contract open question 2), and the contracting party on Durion's side is open (contract open question 3)."
+    open_note: "The limits have no values (contract open question 2), and the contracting party on Durion's side is open (contract open question 3). On record it emits partner-contract-signed to the team: a terms summary and the contract record's reference, not the contract text (fifth open register, bss5-054)."
 
   - id: "bss:operation/recruiting-partner-engagement-support/hand-over-contract-for-signature"
     purpose: "Send a contract above the delegated limits towards Management Team signature, by way of Contract support."
@@ -274,9 +274,24 @@ events:
     cross_domain_contract: "bss:catalog/contract/data-protection-impact-checks"
     counterpart: "bss:subdomain/privacy-data-protection"
     operation: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
+  # Fifth open register, bss5-054: the team's request (pt-management's id) and the one notice back.
+  - id: "pt:event/member-selection-and-hiring/partner-engagement-help-requested"
+    direction: consumes
+    fact: "Request for help engaging a partner, with the chosen partner"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "bss:operation/recruiting-partner-engagement-support/request-engagement-support"
+  - id: "bss:event/recruiting-partner-engagement-support/partner-contract-signed"
+    direction: emits
+    fact: "Signed partner contract"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
+    counterpart: "pt:subdomain/membership-hiring"
+    operation: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
 
 open_questions:
-  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn (third open register, bss3-025) and its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, is written (fourth open register, bss4-014). It carries the team's request for engagement help in, as a fact with no event (the Product Team names no request event). The agreed terms and the signed contract going back to the team are not on that row (its label names only the fitting partners, the sourcing advice and the check results going out), so no contract or event carries them yet (contract open question 1)."
+  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn (third open register, bss3-025) and its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, is written (fourth open register, bss4-014). It carries the team's request for engagement help in as `pt:event/member-selection-and-hiring/partner-engagement-help-requested`, and the agreed terms and the signed contract back as one notice, `bss:event/recruiting-partner-engagement-support/partner-contract-signed` (fifth open register, bss5-054). The request event warns 'consumed, not emitted' until the Product Team emits it."
   - "The vendor and privacy check results are read from Security policy & risk's and Privacy & data protection's events, citing their capability contracts read-only (fourth open register, bss4-055 A and bss4-054); each warns 'consumed, not emitted' until its owner emits it."
   - "No cross-domain contract carries the drafting request to Contract support, the draft back, or a contract above the limits on to Governance; no event is defined for them."
   - "No error code exists for the partner stopping before terms are agreed, or for Contract support's third-party expert service not delivering the draft (the second is for Legal to define)."

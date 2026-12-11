@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-080)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, mgmt3-084)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-16, bss5-065)
 ---
 
 # People risk is reported in aggregate only
@@ -22,7 +23,7 @@ Draft. Not agreed until the steward approves it.
 2. **Personal data stays inside Human Resources.** What the aggregate is made from stays in the Human Resources subdomain that holds it.[^2]
 3. **In Human Resources' own terms.** People risk is reported in Human Resources' own terms (the context map's example is "an attrition trend"); Risk & Compliance translates it into its risk taxonomy, and Human Resources never has to adopt that taxonomy.[^3]
 4. **Anonymised patterns too.** An anonymised pattern shared from a team's work (for example a coaching pattern) is bound by this rule as well as by Business Support's one rule on what may be shown at a walk or shared as a pattern: it crosses in aggregate only, never about one person.[^4]
-5. **Small groups.** No group of fewer than 5 people is reported. A smaller group is merged with another group or withheld, with the reason sent to Enterprise risk (The Board, third open register, 10 December 2026, P-15; draft).
+5. **Small groups.** No group of fewer than 5 people is reported. A smaller group is merged with another group or withheld, with the reason sent to Enterprise risk (The Board, third open register, 10 December 2026, P-15; draft). A confidential-service usage line merged into the next period's line sends no reason. A reason goes to Enterprise risk only when the line is withheld, and it gives the periods and "withheld under P-15" only, never a count or a team (The Board, fifth open register, 11 December 2026, P-16; bss5-065; draft). The number of periods after which a merged line is withheld is for The Board to set.
 
 ## Owner
 

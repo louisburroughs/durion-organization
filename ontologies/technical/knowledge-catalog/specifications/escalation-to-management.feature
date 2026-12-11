@@ -13,13 +13,13 @@
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
 # The Board's escalation answers, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/REVISIT.md, E-0 to E-3):
 #          after Business Support's consensus facilitation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
-#          where it is input (K-03) and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
+#          where it is input (K-03) and the team must still reach consensus; a team never sends a matter to the board of directors; the Consensus
 #          facilitator sends the matter and records the decision (R-55). They supersede tech-066 and Q-086/Q-087 (the team sending
-#          a matter to The Board) and the outcome being direction on every matter (Team Management 3 as worded).
+#          a matter to the board of directors) and the outcome being direction on every matter (Team Management 3 as worded).
 # No separate criteria for a persistent deadlock: any member may escalate once facilitation has failed
 #          (Management Strategy & Governance 7; second confirmation cycle, Q-045).
 # Fourth open register, 11 December 2026 (ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md):
-#          tech4-045 (the team's facilitation request record, closed by help ended), bss4-059 and C54 (The Board's answer
+#          tech4-045 (the team's facilitation request record, closed by help ended), bss4-059 and C54 (The board of directors' answer
 #          on the Management Team's referral, recorded apart), P-09 (notice that a matter has stalled), R-12.
 # See Open questions in capabilities/escalation-to-management.md.
 Feature: Escalation to Management
@@ -67,11 +67,11 @@ Feature: Escalation to Management
     Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
     And the decision binds the team
 
-  Scenario: A team never sends a matter to The Board
+  Scenario: A team never sends a matter to the board of directors
     Given a matter of the Technical Team has been escalated to the Management Team
     When the team considers taking the matter further
-    Then the team sends nothing to The Board
-    And The Board weighs in only if the Management Team itself cannot reach consensus
+    Then the team sends nothing to the board of directors
+    And the board of directors weighs in only if the Management Team itself cannot reach consensus
     And that referral is recorded on the Management side
 
   Scenario: A drafted referral is not an escalation
@@ -114,11 +114,11 @@ Feature: Escalation to Management
     When the team's members reach consensus on the matter
     Then the team's decision stands
 
-  Scenario: The Board's answer on the Management Team's referral is recorded apart
+  Scenario: The board of directors' answer on the Management Team's referral is recorded apart
     Given a matter of the Technical Team that belongs to the team has been escalated to the Management Team
-    And the Management Team could not agree and referred the matter to The Board
-    When The Board's answer comes back to the team
-    Then the Consensus facilitator records it as "The Board's answer, given on the Management Team's referral"
+    And the Management Team could not agree and referred the matter to the board of directors
+    When the board of directors' answer comes back to the team
+    Then the Consensus facilitator records it as "The board of directors' answer, given on the Management Team's referral"
     And it is kept apart from the team's own consensus
     And it binds the team, except on a hiring decision, where it is input and the matter goes back to the team
 

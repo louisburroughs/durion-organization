@@ -83,8 +83,13 @@ operations:
       - fact: "The Management Team's question"
         from: "mgmt:subdomain/governance"
         personal_data: false
-        required: always
-        note: "An input fact, not something approved."
+        required: conditional
+        note: "An input fact, not something approved. For an escalation by a team other than the Management Team."
+      - fact: "The Management Team's question"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For the Management Team's own deadlock only: the request comes from its Consensus facilitator (mgmt:role/management-consensus-facilitator), not from Governance only, as the event mgmt:event/own-deadlock-handling/steps-already-taken-requested, carrying only the matter's reference (fifth open register, bss5-021, mgmt5-038; C1)."
       - fact: "That conflict coaching took place"
         from: "bss:subdomain/mediation-conflict-resolution"
         personal_data: true
@@ -189,10 +194,19 @@ events:
     cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching"
     counterpart: "mgmt:subdomain/consensus-decisions-escalation"
     operation: "bss:operation/escalation-process-history/issue-steps-already-taken"
+  # The Management Team's Consensus facilitator asks for the steps already taken on its own
+  # deadlock (fifth open register, mgmt5-038 (a), bss5-021). Only the matter's reference crosses.
+  - id: "mgmt:event/own-deadlock-handling/steps-already-taken-requested"
+    direction: consumes
+    fact: "That the Management Team's Consensus facilitator asks which steps were already taken on its own deadlock; the matter's reference only, never coaching content"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching"
+    counterpart: "mgmt:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/escalation-process-history/issue-steps-already-taken"
 
 open_questions:
   - "The factual log and the fixed form the mode rests on are not defined, and no source says how Business Support learns of a team's own steps or ties an engagement to an issue (contract open question 1)."
   - "The history never says how a step ended (contract open question 2). It shows the fact of a suitability check, with team, date and result and no person or content (contract open question 3; OUTCOME.md, conflict 3)."
-  - "The Management Team's own deadlock uses issue-steps-already-taken, with the referral to the CEO or the CTO as a conditional input and the Management Team's Consensus decisions & escalation as a second destination; Business Support gives nothing to The Board (fourth open register, bss4-042; contract open question 5). The Business Support Team's own escalated issue has no operation of its own."
+  - "The Management Team's own deadlock uses issue-steps-already-taken, with the referral to the CEO or the CTO as a conditional input and the Management Team's Consensus decisions & escalation as a second destination; Business Support gives nothing to the board of directors (fourth open register, bss4-042; contract open question 5). The Business Support Team's own escalated issue has no operation of its own."
   - "Which Management role asks is not agreed; the caller named is the role the journey stage names (contract open question 6)."
-  - "The Management Team's question has no context-map row of its own, so it is an input fact and no event is consumed."
+  - "The Management Team's question from Governance has no context-map row of its own, so it is an input fact and no event is consumed. On the Management Team's own deadlock the question arrives as mgmt:event/own-deadlock-handling/steps-already-taken-requested on the deadlock-coaching row (fifth open register, mgmt5-038)."

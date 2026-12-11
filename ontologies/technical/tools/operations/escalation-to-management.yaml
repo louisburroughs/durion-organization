@@ -60,8 +60,8 @@ operations:
         - "tech:role/consensus-facilitator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6; P-35's six items, answered for the Product Team, are not yet stated as this team's rule). A persistent mentor shortfall is not escalated here (Talent Development 6)."
+    open: false
+    open_note: "Settled (tech5-036, fifth open register, 11 December 2026): the referral is drafted in P-35's six items, as written for the Product Team (contract guarantee 15); a matter resting on a member's TMLU is put without the TMLU's content. A persistent mentor shortfall is not escalated here (Talent Development 6)."
 
   # Fourth open register, tech4-045 (11 December 2026): the team's own record of a facilitation
   # request, so that help-ended closes it even when facilitation succeeds and nothing is escalated.
@@ -175,7 +175,7 @@ operations:
         to: "tech:role/consensus-facilitator"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 5, 6, 7, 8, 9, 15]
     errors:
       - "tech.not-ready.consensus-not-sought"
       - "tech.not-ready.failed-consensus-not-judged-by-members"
@@ -186,24 +186,24 @@ operations:
         - "tech:role/consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "The route for every matter is decided (Team Management 3; The Board's escalation answers E-0 to E-3, open-register-3/REVISIT.md: consensus facilitation, then the Management Team for a decision (binding only on a decision that belongs to the team; input on a hiring decision, K-03); the Consensus facilitator sends it, R-55) and the context-map row for any matter carries it both ways; tech.undecided.escalation-procedure-not-defined is no longer raised (open register 2, confirmation 16). A hiring decision and any other matter now each have a cross-domain contract and an event (tech4-021; the event for other matters is Proposed). The decision is the Management Team's, taken in Escalated deadlock resolution (tech4-041); the Management Team's Consensus facilitator receives the matter (R-12) and the CEO is accountable for the Management Team's side (R-20). What an escalation holds is still open (contract open question 6). No criteria for a persistent deadlock are asked: any member may escalate once facilitation has failed (Management Strategy & Governance 7; second confirmation cycle, Q-045)."
+    open: false
+    open_note: "Settled (fifth open register, 11 December 2026): the matter holds P-35's six items (tech5-036; contract guarantee 15), and each team keeps its own escalation contract (tech5-035). The route for every matter is decided (Team Management 3; The Board's escalation answers E-0 to E-3, open-register-3/REVISIT.md: consensus facilitation, then the Management Team for a decision (binding only on a decision that belongs to the team; input on a hiring decision, K-03); the Consensus facilitator sends it, R-55) and the context-map row for any matter carries it both ways; tech.undecided.escalation-procedure-not-defined is no longer raised (open register 2, confirmation 16). A hiring decision and any other matter now each have a cross-domain contract and an event (tech4-021; the event for other matters is Proposed). The decision is the Management Team's, taken in Escalated deadlock resolution (tech4-041); the Management Team's Consensus facilitator receives the matter (R-12) and the CEO is accountable for the Management Team's side (R-20). No criteria for a persistent deadlock are asked: any member may escalate once facilitation has failed (Management Strategy & Governance 7; second confirmation cycle, Q-045)."
 
   - id: "tech:operation/escalation-to-management/record-escalation-outcome"
-    purpose: "Record the Management Team's decision on an escalated issue (or The Board's answer on the Management Team's referral), apart from the team's own consensus, and any notice that the matter has stalled."
+    purpose: "Record the Management Team's decision on an escalated issue (or the board of directors' answer on the Management Team's referral), apart from the team's own consensus, and any notice that the matter has stalled."
     kind: command
     when_to_use: >-
       Use it when the Management Team has decided an issue the team escalated. The decision binds the
       team on a decision that belongs to it and is carried out, except on a hiring decision, where it is
       input and the matter goes back to the team's own consensus (The Board's escalation answers E-2 and
-      E-3, 10 December 2026; K-03, K-04). Use it also when The Board's answer comes back on the Management
-      Team's referral: record it as "The Board's answer, given on the Management Team's referral" (bss4-059;
+      E-3, 10 December 2026; K-03, K-04). Use it also when the board of directors' answer comes back on the Management
+      Team's referral: record it as "The board of directors' answer, given on the Management Team's referral" (bss4-059;
       C54). Use it to record a notice that the matter has stalled, as the matter's state only (P-09).
     when_not_to_use: >-
       Never to record the Management Team's decision as the team's own consensus, and never, on a hiring
       decision, to open a vacancy or to hand anybody over for employment on it alone. It does not record
       the team's own decision: that is Team decision record keeping. It does not cover the team resolving
-      the issue itself after escalating: that handling is not decided. It sends nothing to The Board: a
+      the issue itself after escalating: that handling is not decided. It sends nothing to the board of directors: a
       team never does (E-0).
     inputs:
       - fact: "The Management Team's decision on the escalated issue"
@@ -211,7 +211,7 @@ operations:
         personal_data: true
         required: conditional
         note: "Taken in Escalated deadlock resolution (tech4-041); returned by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome on the context-map row for any matter (Team Management 3; E-0), under consensus-decisions-escalation-to-governance-escalated-matters (tech4-021). Personal data depends on the matter."
-      - fact: "The Board's answer on the team's matter, given on the Management Team's referral"
+      - fact: "The board of directors' answer on the team's matter, given on the Management Team's referral"
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
@@ -225,14 +225,14 @@ operations:
       - fact: "The Management Team's decision, recorded as such: binding on the team, except on a hiring decision, where it is input and the matter goes back to the team, which must still reach consensus"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
-      - fact: "The Board's answer, recorded as 'The Board's answer, given on the Management Team's referral', with the same effect"
+      - fact: "The board of directors' answer, recorded as 'The board of directors' answer, given on the Management Team's referral', with the same effect"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
       - fact: "That the escalated matter has stalled at the step named, still undecided"
         to: "tech:role/consensus-facilitator"
         personal_data: false
     preconditions: []
-    guarantees: [4, 10, 11, 13, 14]
+    guarantees: [4, 10, 11, 13, 14, 16, 17]
     errors:
       - "tech.not-found.no-escalated-issue"
       - "tech.declined.escalation-outcome-not-the-teams-decision"
@@ -243,14 +243,58 @@ operations:
         - "tech:role/consensus-facilitator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What follows when the team resolves the issue itself, and what follows when the team still cannot reach consensus after input on a hiring decision is settled (K-04: no vacancy, no hand-over until the team agrees), is open (contract open question 9). The Consensus facilitator records the decision (E-3; R-55). The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3) supersede the earlier design: the operations record-board-referral and record-board-answer are removed, since a team never sends a matter to The Board and referrals to The Board are recorded on the Management side; the outcome is no longer direction on every matter (Team Management 3 as worded; Management Strategy & Governance 6; open register 2, pt2-039). E-2 against reserved matters is settled by K-03: the decision binds only on a decision that belongs to the team, so a reserved matter is not decided this way (tech4-003). The Management Team names no event for the decision coming back yet."
+    open: false
+    open_note: "Settled (fifth open register, 11 December 2026): the decision comes back as mgmt:event/escalated-deadlock-resolution/management-decision-returned, which says whether the matter was a hiring decision (input) or not (binding) (tech5-037); a decision that arrives after the team withdrew the escalation is not recorded (tech5-038; tech.withdrawn.escalated-issue-resolved-in-team). When the team still cannot reach consensus after input on a hiring decision, no vacancy is opened and nobody is handed over until the team agrees (K-04). The Consensus facilitator records the decision (E-3; R-55). The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3) supersede the earlier design: the operations record-board-referral and record-board-answer are removed, since a team never sends a matter to the board of directors and referrals to the board of directors are recorded on the Management side; the outcome is no longer direction on every matter (Team Management 3 as worded; Management Strategy & Governance 6; open register 2, pt2-039). E-2 against reserved matters is settled by K-03: the decision binds only on a decision that belongs to the team, so a reserved matter is not decided this way (tech4-003)."
 
   # Removed by The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3, 10 December 2026):
   # tech:operation/escalation-to-management/record-board-referral and
-  # tech:operation/escalation-to-management/record-board-answer. A team never sends a matter to The Board;
-  # referrals to The Board are recorded on the Management side. The Consensus facilitator's recording of the
+  # tech:operation/escalation-to-management/record-board-answer. A team never sends a matter to the board of directors;
+  # referrals to the board of directors are recorded on the Management side. The Consensus facilitator's recording of the
   # Management Team's decision is record-escalation-outcome (R-55).
+
+  # Fifth open register, tech5-038 (11 December 2026): candidate wording, as the Product Team's pt4-038.
+  - id: "tech:operation/escalation-to-management/withdraw-escalation"
+    purpose: "Withdraw an escalation because the team has reached consensus on the issue itself before the Management Team's decision came back, and tell Governance only that the matter is settled in the team, and when."
+    kind: command
+    when_to_use: >-
+      Use it when the team reaches consensus on an escalated issue itself before the Management Team's
+      decision comes back. The Consensus facilitator first records the team's consensus in Team decision
+      record keeping, then withdraws the escalation.
+    when_not_to_use: >-
+      Never by an AI agent, and never before the team's consensus is recorded. It undoes nothing: a
+      Management Team decision handed back before the withdrawal stands as recorded (binding, or input on
+      a hiring decision). It tells Governance nothing of the content of the team's decision.
+    inputs:
+      - fact: "The team's consensus on the escalated issue, recorded in Team decision record keeping"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Recorded in tech:capability/team-decision-record-keeping by the Consensus facilitator before the withdrawal."
+      - fact: "That the issue is escalated and still undecided"
+        from: "tech:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the escalated matter is settled in the team, and when; nothing more"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+        note: "Emitted as tech:event/escalation-to-management/escalation-withdrawn; Escalated deadlock resolution stops on it (as pt4-038)."
+      - fact: "That the escalation is withdrawn"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [16]
+    errors:
+      - "tech.not-found.no-escalated-issue"
+    permission: "tech:permission/escalation-to-management/withdraw-escalation"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: "Added by tech5-038 (fifth open register, FINAL-SET, 11 December 2026), consented to by tech-team-management and mgmt-strategy-governance. The event id is candidate wording."
 
   - id: "tech:operation/escalation-to-management/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or decided by the Management Team."
@@ -303,6 +347,59 @@ events:
     cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
     counterpart: "mgmt:subdomain/governance"
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
+  # Fifth open register, tech5-038: the withdrawal (candidate wording).
+  - id: "tech:event/escalation-to-management/escalation-withdrawn"
+    direction: emits
+    fact: "That the escalated matter is settled in the team, and when; nothing more"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/withdraw-escalation"
+  # Fifth open register, tech5-037 (ids agreed under pt5-042 and mgmt5-006): the way back.
+  - id: "mgmt:event/escalated-deadlock-resolution/management-decision-returned"
+    direction: consumes
+    fact: "The Management Team's decision on the escalated matter, saying whether it was a hiring decision (input) or not (binding)"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/escalation-stalled"
+    direction: consumes
+    fact: "That the escalated matter has stalled, and which step it is at"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/board-answer-returned"
+    direction: consumes
+    fact: "The board of directors' answer on the team's matter, given on the Management Team's referral"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  # Fifth open register, stage 2 (mgmt-strategy-governance apply row): the same three events, as
+  # Escalated deadlock resolution emits them on the hiring-decisions contract too.
+  - id: "mgmt:event/escalated-deadlock-resolution/management-decision-returned"
+    direction: consumes
+    fact: "The Management Team's input on an escalated hiring decision (K-03), which goes back to the team's own consensus"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/escalation-stalled"
+    direction: consumes
+    fact: "That the escalated hiring decision has stalled, and which step it is at"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
+  - id: "mgmt:event/escalated-deadlock-resolution/board-answer-returned"
+    direction: consumes
+    fact: "The board of directors' answer on the escalated hiring decision, given on the Management Team's referral; input too"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/record-escalation-outcome"
   # Third open register, bss3-042: Business Support's "help has ended", consumed by the receiving side.
   # Fourth open register, tech4-045: moved from hand-over-escalation to close-facilitation-request.
   - id: "bss:event/consensus-facilitation/help-ended"
@@ -315,11 +412,11 @@ events:
 
 open_questions:
   - "Settled (fourth open register, tech4-045): record-facilitation-request and close-facilitation-request hold the team's record of a facilitation request; help-ended is consumed by close-facilitation-request and is never a precondition of the team's own decision (bss3-042)."
-  - "Settled in part (fourth open register, tech4-021): the cross-domain contract for any other matter and the decision back is written, with the Proposed event matter-escalated going out. No event is named for the Management Team's decision, The Board's answer on its referral or the stalled notice coming back: Management's hand-over-outcome declares none (for mgmt-strategy-governance)."
-  - "When a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees, and the team may withdraw the need (K-04); the earlier route to The Board (open register tech-066) is superseded by E-0 (contract open question 9)."
+  - "Settled (fourth open register, tech4-021; fifth open register, tech5-037): the cross-domain contract for any other matter and the decision back is written, with the Proposed event matter-escalated going out and the Management events management-decision-returned, escalation-stalled and board-answer-returned coming back to record-escalation-outcome."
+  - "When a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees, and the team may withdraw the need (K-04); the earlier route to the board of directors (open register tech-066) is superseded by E-0 (contract open question 9)."
   - "The emitted event hiring-decision-escalated is consumed by mgmt:operation/escalated-deadlock-resolution/read-escalated-decision; the Proposed event matter-escalated has no consumer yet (for mgmt-strategy-governance)."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the Consensus facilitator, who sends the matter and records the Management Team's decision (E-3; R-55; R-53: no new role)."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
-  - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 9)."
+  - "Settled (tech5-038): withdraw-escalation withdraws an escalation the team settles itself; Management's consuming entry for escalation-withdrawn is for mgmt-strategy-governance."
   - "No review of the personal-data flags by Data Management & Security has been done."

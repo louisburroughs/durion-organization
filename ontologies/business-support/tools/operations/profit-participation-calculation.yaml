@@ -62,6 +62,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Only for a recalculation after a decline; it arrives on `mgmt:event/calculated-allocation-confirmation/calculated-allocation-declined` and starts the recalculation (open register 2, mgmt2-005 and mgmt2-006)."
+      - fact: "The closed books' total costs for the financial year, and the costs allocated to products"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "Only for the yearly company-wide base of P-12 (fourth open register): corporate costs not allocated to a product are worked out here from these two figures. Supplied by Accounting & financial reporting on the row widened to 'team and corporate books & actuals' (fifth open register, bss5-051). Under the method The Board chose (fifth open register, P-29 A, direct costs only), every corporate cost stays unallocated."
     outputs:
       - fact: "The calculated result: the team's profit participation under the rules in force, awaiting approval"
         to: "bss:role/profit-participation-calculator"
@@ -172,6 +177,9 @@ operations:
         personal_data: false
       - fact: "The Management Team's own share of company-wide distributable profit for the financial year, once its percentage is set"
         to: "mgmt:subdomain/team-budget"
+        personal_data: false
+      - fact: "Business Support's own share of company-wide distributable profit, issued once confirmed against the books (P-12)"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
     guarantees: [2, 6, 8, 9]
@@ -290,6 +298,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-participation"
     counterpart: "mgmt:subdomain/team-budget"
     operation: "bss:operation/profit-participation-calculation/issue-profit-participation"
+  - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    direction: emits
+    fact: "Business Support's own share of company-wide distributable profit, calculated under the same rules on the P-12 base, approved by a different person (R-01) and confirmed by Accounting & financial reporting (fifth open register, bss5-052)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-bss-profit-participation"
+    counterpart: "bss:subdomain/team-budget-profit-share-allocation"
+    operation: "bss:operation/profit-participation-calculation/issue-profit-participation"
   - id: "bss:event/profit-participation-calculation/calculated-allocation-returned"
     direction: emits
     fact: "The calculated allocation: a team's share as calculated under the rules, returned"
@@ -320,8 +335,10 @@ open_questions:
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."
   - "The profit participation statement is not defined (contract open question 5): the issued fact is named by kind only."
   - "A team that is not a Product Team asking about its own share of company profits uses the profit participation query, not Product results explanation (third open register, bss3-035); no operation for taking up a query is designed here."
-  - "One event, several contracts (fourth open register, bss4-044 A): `profit-participation-issued` has one `events` entry per cross-domain contract, same event id, each with its own contract and counterpart: the Product Team's (Team budget & P&L), the Technical Team's (Q-054) and the Management Team's (bss4-047). Each team receives one per period."
-  - "The Management Team's own share (fourth open register, bss4-047, P-12): calculated here under the same rules as every team's, approved by a different person (R-01), confirmed by Accounting & financial reporting, and issued to `mgmt:subdomain/team-budget`. Its base is company-wide distributable profit for the financial year (all products' distributable profit minus corporate costs not allocated to a product), measured once, before any team's participation is deducted, paid once a year after the year-end close and the outside audit. Nothing is calculated until the board sets the percentage (P-42; P-12: none is proposed before the first audited yearly accounts) and the rules carry the profit definition (C-04); until then the Management side raises `mgmt.not-ready.management-profit-share-not-calculated`. No operation inputs for the company-wide base are designed here: what the calculation reads for it (corporate costs not allocated to a product) has no context-map row yet."
-  - "Teams without a product (contract open question 7): P-12 says the Business Support and Technical shares use the same company-wide base as the Management Team's. Business Support's own Team budget & profit-share allocation has no event entry or context-map row for its share; none is designed here."
+  - "One event, several contracts (fourth open register, bss4-044 A): `profit-participation-issued` has one `events` entry per cross-domain contract, same event id, each with its own contract and counterpart: the Product Team's (Team budget & P&L), the Technical Team's (Q-054), the Management Team's (bss4-047) and Business Support's own (fifth open register, bss5-052). Each team receives one per period."
+  - "The Management Team's own share (fourth open register, bss4-047, P-12): calculated here under the same rules as every team's, approved by a different person (R-01), confirmed by Accounting & financial reporting, and issued to `mgmt:subdomain/team-budget`. Its base is company-wide distributable profit for the financial year (all products' distributable profit minus corporate costs not allocated to a product), measured once, before any team's participation is deducted, paid once a year after the year-end close and the outside audit. Nothing is calculated until the board sets the percentage (P-42; P-12: none is proposed before the first audited yearly accounts) and the rules carry the profit definition (C-04); until then the Management side raises `mgmt.not-ready.management-profit-share-not-calculated`. Decided 11 December 2026 (fifth open register, bss5-051): the base is worked out here; Accounting & financial reporting supplies the closed books' total costs and the costs allocated to products on the row widened to 'team and corporate books & actuals' (the conditional input of `propose-profit-participation`)."
+  - "Teams without a product (contract open question 7): P-12 says the Business Support and Technical shares use the same company-wide base as the Management Team's. Decided 11 December 2026 (fifth open register, bss5-052): Business Support's own share goes to its Team budget & profit-share allocation on a fourth `emits` entry, under its own contract; P-12 and P-08 both apply to that team's allocation. The internal context-map row is the cartographer's to draw."
+  - "A held profit share or bonus portion (fifth open register, P-28 A): it stays in the receiving team's share and is carried into its next allocation. The issued figure is not recalculated, and the held portion does not change the next period's participation calculated here. The time limit after which it lapses back to the company is for The Board to set. Needs evidence: deferred-pay rules (US federal, the states where members work; Canada differs)."
+  - "What counts in a product's P&L (fifth open register, P-09 A): lost card chargebacks and their fees are costs of the product that made the sale, and revenue from services sold with or for a product is that product's revenue; both count for participation."
   - "A participation that feeds pay is never calculated on the interim cost allocation method (second confirmation cycle, Q-091): `propose-profit-participation` stops with `bss.not-ready.cost-allocation-method-not-in-force` (to be defined in errors.md by the Business Support steward, replacing `bss.undecided.cost-allocation-method-not-defined`)."
   - "The secondary mode (deterministic) would let the calculation run by rule with no approval; nothing decides when it applies, and the reason for the mode says each result is approved before issue."

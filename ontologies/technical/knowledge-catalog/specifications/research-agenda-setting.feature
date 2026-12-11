@@ -12,7 +12,7 @@
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-25: counted in planned
 #          person-days from the team's work plan; tech4-042: only the escalation route of Experimentation &
 #          Innovation 12 is superseded)
-# rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2);
+# rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2); tech:catalog/policy/scouted-work-share-of-planned-research (points 1 to 4);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # "Agenda draft" and "agreed research agenda" are proposed names: the first for what stage 3 of

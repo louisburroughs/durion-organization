@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; R-06)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (W row mgmt4-018)
   - mgmt:catalog/contract/break-glass-access-custody
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-008; W row mgmt5-071)
 ---
 
 # A Product Team's request for emergency access: cross-domain contract
@@ -48,8 +49,9 @@ Source capabilities: on the team's side, `pt:capability/responsibility-allocatio
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset (guarantees 2 to 4 of the capability contract) |
+| That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
-No event carries the record back yet: the team's consuming operation is not named (open question 1).
+Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `pt:operation/responsibility-allocation/record-emergency-access-use` (a Proposal, fifth open register, mgmt5-008).
 
 ## Required
 
@@ -94,6 +96,6 @@ Kind of interface: a service to a Product Team, as a customer. It is not an appr
 
 ## Open questions
 
-1. No event carries the record of the use back to the team, because the team's consuming operation is not named (`pt-management`).
+1. Decided (fifth open register, mgmt5-008): `mgmt:event/break-glass-access-custody/emergency-access-used` carries the use back. The team's consuming operation is `pt:operation/responsibility-allocation/record-emergency-access-use` (a Proposal, fifth open register, mgmt5-008).
 2. What makes an account critical, who names the authorised holder and what a reset consists of stay open (capability contract, open questions 3, 4 and 6).
 3. Registering a critical account crosses the same team boundary with no context-map row (capability contract, open question 5).

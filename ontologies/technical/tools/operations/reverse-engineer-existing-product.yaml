@@ -157,6 +157,11 @@ operations:
         personal_data: false
         required: always
         note: "They may hold personal data; it is masked before use (C-05), they are read only inside the Product Team's environment and no value is copied (contract precondition 3, guarantee 8; P-69 A)."
+      - fact: "The masking statement"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "From pt:operation/sandbox-environment-provisioning/hand-over-product-material (Proposal): masked yes, the method and its version, the date, the confirming role and the masking record id (fifth open register, bss5-041, pt5-059, X16)."
       - fact: "The stage being drafted"
         from: "pt:role/domain-modeler"
         personal_data: false
@@ -173,7 +178,7 @@ operations:
         to: "pt:role/product-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5, 6, 7, 8]
+    guarantees: [2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.reverse-engineering-method-not-approved"
       - "tech.not-found.product-artifacts-not-found"
@@ -195,7 +200,7 @@ operations:
       moment: before_effect
       what_is_approved: "Which drafts enter the team's own working drafts; not their meaning."
     open: true
-    open_note: "Contract open question 2: masking before use added 11 December 2026 (fourth open register, C-05, a rule of Business Support's privacy policy); the masking method, who masks and how the masking is recorded are not defined, so the not-masked check rests on a Proposed record. Set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
+    open_note: "Contract open question 2: masking before use added 11 December 2026 (fourth open register, C-05, a rule of Business Support's privacy policy). Who masks and how it is recorded settled 11 December 2026 (fifth open register, bss5-041, pt5-059, X16): the Product Team masks in its one hand-over operation and states it (the masking statement input); each draft states it (guarantee 9, pt5-060). The masking method (bss5-063) and which role masks (bss5-073) are still open. Set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
     purpose: "Accept or decline ontology drafts into the team's own working drafts."

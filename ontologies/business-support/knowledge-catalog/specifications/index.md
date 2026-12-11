@@ -58,10 +58,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [IP recording](ip-recording.feature) | 8 scenarios. | draft |
 | [IP registration preparation](ip-registration-preparation.feature) | 6 scenarios. | draft |
-| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 12 scenarios. | draft |
+| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 13 scenarios. | draft |
 | [Legal awareness training](legal-awareness-training.feature) | 7 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 9 scenarios. | draft |
-| [Legal hold handling](legal-hold-handling.feature) | 12 scenarios. | draft |
+| [Legal hold handling](legal-hold-handling.feature) | 13 scenarios. | draft |
 | [Legal hold requests](legal-hold-requests.feature) | 9 scenarios. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.feature) | 6 scenarios. | draft |
 | [Licence clearance recording](licence-clearance-recording.feature) | 6 scenarios. | draft |
@@ -81,7 +81,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Operating budget management](operating-budget-management.feature) | 10 scenarios. | draft |
 | [Out-of-hours security response](out-of-hours-security-response.feature) | 7 scenarios. | draft |
 | [Outside counsel engagement](outside-counsel-engagement.feature) | 11 scenarios. | draft |
-| [People-practice materials feedback](people-practice-materials-feedback.feature) | 8 scenarios. | draft |
+| [People-practice materials feedback](people-practice-materials-feedback.feature) | 9 scenarios. | draft |
 | [Personal data inventory](personal-data-inventory.feature) | 4 scenarios. | draft |
 | [Policy non-conformance handling](policy-non-conformance-handling.feature) | 8 scenarios. | draft |
 | [Post-incident review](post-incident-review.feature) | 5 scenarios. | draft |
@@ -104,7 +104,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 6 scenarios. | draft |
 | [Renewal and exit advice](renewal-and-exit-advice.feature) | 12 scenarios. | draft |
-| [Reporting standards definition](reporting-standards-definition.feature) | 7 scenarios. | draft |
+| [Reporting standards definition](reporting-standards-definition.feature) | 9 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
@@ -125,7 +125,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Service request intake](service-request-intake.feature) | 10 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 8 scenarios. | draft |
-| [Signature routing](signature-routing.feature) | 26 scenarios. | draft |
+| [Signature routing](signature-routing.feature) | 30 scenarios. | draft |
 | [Sourcing options advice](sourcing-options-advice.feature) | 10 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 6 scenarios. | draft |
 | [Subscription-end data handling](subscription-end-data-handling.feature) | 6 scenarios. | draft |
@@ -134,7 +134,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team decision log](team-decision-log.feature) | 5 scenarios. | draft |
 | [Team process improvement](team-process-improvement.feature) | 7 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | draft |
-| [Team usage reporting](team-usage-reporting.feature) | 13 scenarios. | draft |
+| [Team usage reporting](team-usage-reporting.feature) | 14 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 6 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 8 scenarios. | draft |
 | [TMLU needs identification](tmlu-needs-identification.feature) | 6 scenarios. | draft |

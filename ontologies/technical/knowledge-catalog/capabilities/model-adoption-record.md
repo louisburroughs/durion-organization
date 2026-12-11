@@ -27,7 +27,7 @@ Keeping the record of which teams have adopted each registered model and in whic
 
 ## Where it sits
 
-Subdomain **Shared semantic model registry**, in the Technical Team's **Knowledge Engineering** domain: "The team that built a model governs it; the Technical Team keeps the registry and helps others adopt it" (Technical domain map). The subdomain says where the responsibility sits; it does not act. In the same subdomain, entering a model in the registry sits in Semantic model registration, help to find and adopt a model in Shared model adoption support, judging compatibility in Model reuse compatibility assessment, and warning recorded adopters of a fault in Shared model fault notification (all candidates).
+Subdomain **Shared semantic model registry**, in the Technical Team's **Knowledge Engineering** domain: "The team that built a model governs it; the Technical Team keeps the registry and helps others adopt it" (Technical domain map). The subdomain says where the responsibility sits; it does not act. In the same subdomain, entering a model in the registry sits in Semantic model registration, help to find and adopt a model in Shared model adoption support, judging compatibility in Model reuse compatibility assessment, and warning recorded adopters of a fault in Shared model notification (all candidates).
 
 It is kept apart from the recommendation and adoption register by a recorded decision: "Shared semantic models stay a separate record in the **Shared semantic model registry**, because the team that built a model governs it" (Technical domain map, Decisions from review, "How many registers ...?"; [policy](../policies/one-register-of-recommendations-and-adoptions.md), point 2).
 

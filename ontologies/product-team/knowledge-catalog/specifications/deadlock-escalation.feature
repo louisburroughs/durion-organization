@@ -22,11 +22,11 @@
 #          Coaching & Advice member outside the debate; only when the team and facilitation have both failed does
 #          the Management Team decide a matter that belongs to the team, and its decision then binds; on a hiring
 #          decision it gives input and the matter goes back to the team; a Management decision cannot set a
-#          member's TMLU; a team never sends a matter to The Board; the Consensus facilitator sends the matter
+#          member's TMLU; a team never sends a matter to the board of directors; the Consensus facilitator sends the matter
 #          and records the decision (E-3; R-40, R-42); P-17 (no test of being stuck);
 #          open-register-4/BOARD-ANSWERS.md (The Board, 11 December 2026: P-35, what an escalation holds; P-34, no
 #          separate test of a persistent deadlock) and FINAL-SET.md (pt4-038, withdrawing an escalation; bss4-059 and
-#          C54, The Board's answer on the Management Team's referral)
+#          C54, the board's answer on the Management Team's referral)
 # Not specified: the stall notices of P-09 (contract guarantee 14) and guarantee 7. See Open questions in
 #          capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
@@ -118,11 +118,11 @@ Feature: Deadlock escalation
 
   # The Board, E-0 and E-3 (third open register, 10 December 2026). Replaces the three scenarios on sending a matter
   # to the board and on the board's answer (tech-066; Q-086; Q-087; C-02; C-06; C-32 as far as it concerned the board).
-  Scenario: The team never sends a matter to The Board
+  Scenario: The team never sends a matter to the board of directors
     Given the team has escalated a matter to the Management Team
     When members of the team disagree with the Management Team's decision
-    Then nothing is sent from the team to The Board
-    And The Board weighs in only if the Management Team cannot reach consensus, which is recorded on the Management side
+    Then nothing is sent from the team to the board of directors
+    And the board of directors weighs in only if the Management Team cannot reach consensus, which is recorded on the Management side
 
   # The Board, P-35 (fourth open register, 11 December 2026).
   Scenario: An escalation holds the six items and nothing more
@@ -145,9 +145,9 @@ Feature: Deadlock escalation
     And a Management Team decision that arrives after the withdrawal is not recorded
 
   # Fourth open register, bss4-059 and C54 (11 December 2026).
-  Scenario: The Board's answer on a referral is recorded as such
+  Scenario: The board's answer on a referral is recorded as such
     Given the team has escalated a matter that belongs to the team
-    And the Management Team could not reach consensus and referred the matter to The Board
-    When The Board's answer reaches the team on the row that carries the Management Team's decision back
-    Then the Consensus facilitator records it as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus
+    And the Management Team could not reach consensus and referred the matter to the board of directors
+    When the board's answer reaches the team on the row that carries the Management Team's decision back
+    Then the Consensus facilitator records it as "The board's answer, given on the Management Team's referral", apart from the team's own consensus
     And it binds the team, unless the matter is a hiring decision, where it is input and the matter goes back to the team

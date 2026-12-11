@@ -12,19 +12,19 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: how a need for a sandbox reaches the capability; where sandbox
 # infrastructure comes from; what a sandbox definition holds; joint experiments with a Product Team or a
-# research partner; how personal data is masked (no method is named, C-05); whether public data that
-# relates to persons counts as personal data (evidence row tech4-093).
+# research partner; how personal data is masked (no method is named, C-05). Public data that relates to
+# an identifiable person stays out (The Board, P-21, fifth open register, 11 December 2026; needs evidence, tech4-093).
 # The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026) and K-21
 # (both lists allowed, 10 December 2026). The data scenarios after the last one rest on K-21 (tech4-033),
 # P-21 and C-05 (open register 4, FINAL-SET.md and BOARD-ANSWERS.md, 11 December 2026).
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
 
-  Scenario: Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are placed in a new sandbox
+  Scenario: Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts are placed in a new sandbox
     Given a tools-development sandbox is being set up
     When customer data or personal data is to be placed in it
     Then that data is not placed in the sandbox
-    And the sandbox may be set up with synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts
+    And the sandbox may be set up with synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person or Durion's own non-personal artifacts
 
   Scenario: A sandbox is set up from its definition for the Technical Team's tools development
     Given an experiment, a validation or the development of a tool in the Technical Team needs a sandbox
@@ -68,8 +68,14 @@ Feature: Sandbox provisioning
 
   Scenario: Public data and Durion's own non-personal artifacts are accepted into a sandbox
     Given a tools-development sandbox is being set up
-    When public data or one of Durion's own non-personal artifacts is to be placed in it
+    When public data that relates to no person or one of Durion's own non-personal artifacts is to be placed in it
     Then that data is placed in the sandbox
+
+  Scenario: Public data about an identifiable person is declined
+    Given a tools-development sandbox is being set up
+    When public data that relates to an identifiable person is to be placed in it
+    Then that data is declined as personal data
+    And no part of it is placed in the sandbox
 
   Scenario: Customer data or personal data is declined even when it arrives with allowed data
     Given a tools-development sandbox is being set up

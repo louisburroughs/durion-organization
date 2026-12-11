@@ -17,15 +17,15 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-11, P-31, P-62),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-050, pt4-054, C-01, C-02, P-13)
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-050, pt4-054, C-01, C-02, P-13),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-044, bss5-045), BOARD-ANSWERS.md (P-32)
 # The signing itself within the limit is the capability bss:capability/delegated-contract-signing (its own specification); the scenarios here that mention it state only what this capability promises.
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
-# Not covered, because undecided: a contract tested with no limit value; notices, and terminations and
-# assignments other than a sale's; a contract the Management Team returns with reasons; a limit that changes
-# before signature. See Open questions in
+# Not covered, because undecided: a contract tested with no limit value; a contract the Management Team
+# returns with reasons; a limit that changes before signature. See Open questions in
 # capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
@@ -153,8 +153,9 @@ Feature: Signature routing
     Then it is neither signed under the delegated authority nor sent to the Management Team
     And the team that asked is told that its approval is missing
 
-  # Fourth open register, bss4-050 item 1 and C-01 A, 11 December 2026; draft. Applying P-62's non-standard-terms
-  # rule to a purchase is marked "by extension of P-62, to confirm".
+  # Fourth open register, bss4-050 item 1 and C-01 A, 11 December 2026; draft. A purchase with non-standard
+  # terms goes to the Management Team (P-31: a purchase not on standard terms is outside the delegated limit;
+  # fifth open register, bss5-044 B, 11 December 2026).
   Scenario Outline: A purchase contract is measured by its total payable over the committed term
     Given a final <kind> contract on the published standard terms
     And its total payable over the committed term, one-off and recurring fees together after discounts, is <position> the outside-buying limit
@@ -208,7 +209,7 @@ Feature: Signature routing
     When the contract is put forward for signature routing
     Then the check confirms that the vendor security check is on record
 
-  # Fourth open register, pt4-054, 11 December 2026; draft (may be policy; if so, the Proposal).
+  # Fourth open register, pt4-054; The Board, P-32 A, 11 December 2026; draft.
   Scenario: A renegotiated contract that changes price, term, scope or terms passes the check again
     Given a signed vendor contract is renegotiated, or an amendment changes its price, term, scope or terms
     When the changed contract is ready for signature
@@ -224,3 +225,30 @@ Feature: Signature routing
     Given a signed vendor contract is renewed on unchanged terms
     When the renewal is ready
     Then it is not measured against the limits again
+
+  # Fifth open register, bss5-045 A as narrowed by bss-legal, 11 December 2026; draft (contract guarantee 18).
+  Scenario Outline: A termination or assignment other than a sale's is routed as the contract it ends or transfers was
+    Given a signed contract that was routed <original route>
+    And a termination or an assignment of it on its existing terms, not for a product's sale
+    When the termination or assignment is put forward for signature routing
+    Then it is routed <same route>
+
+    Examples:
+      | original route             | same route                                  |
+      | within the delegated limit | for signature under the delegated authority |
+      | to the Management Team     | to the Management Team                      |
+
+  Scenario: A termination that adds a payment or a release of claims is a settlement
+    Given a termination that adds a payment or a release of claims beyond the contract's own terms
+    When it is put forward for signature routing
+    Then it is sent to the Management Team as a settlement
+
+  Scenario: A notice on the existing terms is not measured again
+    Given a notice given under a signed contract's existing terms
+    When it is ready
+    Then it is not measured against the limits again
+
+  Scenario: A payment that ending or transferring a contract commits is measured as a purchase of its own
+    Given a termination or an assignment that commits Durion to a payment
+    When it is put forward for signature routing
+    Then the payment is measured against the limits as a purchase of its own

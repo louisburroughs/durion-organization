@@ -103,3 +103,11 @@ Feature: Team vendor management
     Given the team has not asked Business Support for renewal and exit advice
     When a renewal on unchanged terms is decided
     Then the decision is recorded without the advice
+
+  # Decision: pt4-054 (fourth open register); P-32 option A (fifth open register, The Board, 11 December 2026)
+  Scenario: A renegotiated vendor contract is measured against the limits again
+    Given the team has agreed by consensus to renegotiate a team vendor's contract
+    And the change alters the price, the term, the scope or the terms
+    When the renegotiated contract is to be recorded
+    Then it is measured against the outside-buying and delegated signature limits as a new contract, on its new total value and term
+    And a renewal on unchanged terms is not measured again

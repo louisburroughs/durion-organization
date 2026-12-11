@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/people-practice-materials-feedback
 graph_nodes: [bss:capability/people-practice-materials-feedback]
-sources: [bss:catalog/capability/people-practice-materials-feedback, bss:catalog/specification/people-practice-materials-feedback, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-031, bss-038), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)]
+sources: [bss:catalog/capability/people-practice-materials-feedback, bss:catalog/specification/people-practice-materials-feedback, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-031, bss-038), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-053)]
 ---
 
 # People-practice materials feedback: capability contract
@@ -43,10 +43,15 @@ Promises that feedback on the people-practice materials from teams and screeners
 4. No feedback of the Technical Team's own members is collected here; feedback on a member's own development stays in the Technical Team (scenario "The Technical Team's own members' feedback is not collected here"; open register bss-038, bss2-042).
 5. Feedback is reviewed every quarter and at each scheduled review of the materials (scenario "Feedback is reviewed every quarter"; third open register, P-04).
 6. Each piece of feedback is kept 2 years, then deleted; grouped summaries are kept as long as the materials version they changed (scenario "Feedback is deleted after 2 years and its summary kept with the materials version"; third open register, P-04).
+7. A legal hold pauses the 2-year deletion: a piece of feedback a legal hold covers is skipped and not deleted while the hold applies (scenario "A legal hold pauses the deletion of feedback"; fifth open register, bss5-053).
 
 ## Error behaviour
 
-No error row. `bss.undecided.training-gap-not-defined` is retired from this contract: what a training gap is was decided (open register bss2-040).
+| Code | When | Guarantee |
+| --- | --- | --- |
+| `bss.declined.records-under-legal-hold` | A legal hold covers a piece of feedback that has reached its 2 years; that piece is skipped and not deleted while the hold applies | 7 (fifth open register, bss5-053) |
+
+`bss.undecided.training-gap-not-defined` is retired from this contract: what a training gap is was decided (open register bss2-040).
 
 ## Rules enforced
 
@@ -72,4 +77,4 @@ Both edges already exist in the graph.
 
 1. *Decided 10 December 2026 (open register bss2-040):* a training gap is defined in the Business Support glossary (guarantee 2). *Decided 10 December 2026 (third open register, P-04):* feedback is reviewed every quarter and at each scheduled review (guarantee 5).
 2. Whether the cross-domain contract for the row "people-practice training" is widened to carry Product Team feedback in. *Decided for the Technical Team (open register bss2-042):* one narrowed contract and one context-map row in both teams' maps.
-3. *Decided 10 December 2026 (third open register, P-04):* how long feedback is kept (guarantee 6). *Carried 11 December 2026 (fourth open register, bss4-036):* the tool design's `delete-expired-feedback` deletes each piece when its 2 years have passed and keeps the grouped summary with its materials version. Still open: whether Records management & retention's schedule lists the period, and whether a legal hold stops the deletion, are for `bss-data-management-security`.
+3. *Decided 10 December 2026 (third open register, P-04):* how long feedback is kept (guarantee 6). *Carried 11 December 2026 (fourth open register, bss4-036):* the tool design's `delete-expired-feedback` deletes each piece when its 2 years have passed and keeps the grouped summary with its materials version. *Decided 11 December 2026 (fifth open register, bss5-053):* a legal hold pauses the deletion (guarantee 7); held pieces are skipped and the operation declines with `bss.declined.records-under-legal-hold`. Still open: Records management & retention's schedule listing the period (bss5-030) is for `bss-data-management-security`.

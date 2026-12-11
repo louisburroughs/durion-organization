@@ -33,7 +33,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Draft value (The Board, P-31, 10 December 2026): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget (K-18, not The Board). Not yet published in the service catalog."
+        note: "Draft value (The Board, P-31, 10 December 2026): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget (K-18, not the board). Not yet published in the service catalog."
     outputs:
       - fact: "The review of the request"
         to: "mgmt:subdomain/governance"

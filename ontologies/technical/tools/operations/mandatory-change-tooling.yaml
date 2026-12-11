@@ -46,7 +46,7 @@ operations:
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: conditional
-        note: "When the change follows a vendor's reselection."
+        note: "When the change follows a vendor's reselection. The tooling does not wait for it: the parts that do not depend on the vendor start at once, matched to the method; the parts that do follow the build-or-buy result (The Board, P-22; contract guarantee 11)."
       - fact: "What gives way"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
@@ -57,7 +57,7 @@ operations:
         to: "tech:role/pipeline-tooling-engineer"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 11]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
@@ -220,12 +220,17 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
+      - fact: "That the plan cannot show the tooling ready in time"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "From Team work planning, on the Technical-internal row 'method or tooling for a mandatory change cannot be ready in time' (fifth open register, tech5-047; fourth open register, tech4-031). An input fact; no event."
     outputs:
       - fact: "Notice that the tooling cannot be ready by the fixed date"
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 9]
+    guarantees: [2, 9, 11]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-ready.mandatory-change-tooling-late"

@@ -50,7 +50,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role not yet in the graph), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). How the outside firm is engaged and how its findings reach the deciding role have no context-map row."
+    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). The engagement starts at journey stage 2 on the row Employment & separation to Procurement, and the findings go to the deciding role only (mgmt5-017); no operation or event id carries the engagement request yet."
 
   - id: "mgmt:operation/complaint-investigation/record-investigation-opened"
     purpose: "Record that a complaint passed on for investigation is being investigated in Employment & separation."

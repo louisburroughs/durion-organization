@@ -11,9 +11,9 @@
 # rules: pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5);
-#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-39)
-# Not covered, because undecided: the exact rule for each measure; the channel the satisfaction question
-# is asked through; support data to and analysis
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-39);
+#            ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-27), FINAL-SET.md (pt5-056)
+# Not covered, because undecided: the satisfaction answer scale and business or calendar hours (P-27, not yet set); support data to and analysis
 # from Business analytics; measurement against promised service levels; how long results are kept.
 # See Open questions in capabilities/support-performance-measurement.md.
 Feature: Support performance measurement
@@ -64,3 +64,23 @@ Feature: Support performance measurement
     When the results are recorded or passed to Customer feedback & discovery
     Then each result is a total for the period
     And no result names a customer contact or ties a satisfaction answer to a person
+
+  # Open register 5, P-27 (option A; draft). The answer scale and business or calendar hours are not yet set;
+  # the 30-day reopen window is P-39's figure, not sourced.
+  Scenario: Each support measure is computed monthly by its rule over the whole team
+    Given cases recorded resolved in a calendar month are held in Customer support
+    When support performance is measured for that month
+    Then time to first response and time to resolution are given as medians over those cases
+    And the share resolved without escalation is the cases never escalated out of Customer support divided by all resolved cases
+    And the share reopened is the cases reopened within the reopen window divided by the cases resolved in the month that ends one window earlier
+    And complaints are counted and reported apart
+    And satisfaction is the share of responses that say satisfied
+    And the results are for the whole team
+
+  # Open register 5, pt5-056 (draft; needs evidence, pt5-089).
+  Scenario: The satisfaction question is asked once, in the case's own channel
+    Given a support case has been recorded as resolved
+    When the one satisfaction question is asked
+    Then it is asked once, in the channel the case was handled in
+    And no reminder is sent and no phone call or text message is used
+    And the responses are held only as monthly totals

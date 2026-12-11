@@ -19,7 +19,7 @@
 # change that is neither a fault, a withdrawal nor a new version; adopting teams that can no longer be reached; what the
 # warning carries beyond the model, its governing team and faulty or withdrawn. See Open questions in
 # capabilities/shared-model-fault-notification.md.
-Feature: Shared model fault notification
+Feature: Shared model notification
 
   Scenario: Every recorded adopting team is warned of a faulty or withdrawn model
     Given the governing team of a registered model has found it faulty or has withdrawn it, and has raised it

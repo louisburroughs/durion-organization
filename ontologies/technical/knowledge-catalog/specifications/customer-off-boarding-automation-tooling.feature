@@ -52,10 +52,10 @@ Feature: Customer off-boarding automation tooling
     Then the testing takes place in a tools-development sandbox of the Technical Team
     And nothing is run in a Product Team's production environment by the Technical Team
 
-  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) are used to test the tools
+  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data that relates to no person, Durion's non-personal artifacts) are used to test the tools
     Given off-boarding tools are being tested in a tools-development sandbox
     When test data is chosen
-    Then only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are used
+    Then only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts are used
     And no customer or personal data goes into the sandbox
 
   Scenario: Tools tested in a sandbox that held forbidden data are retested

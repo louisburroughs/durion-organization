@@ -66,3 +66,10 @@ Feature: Product launch coordination
     When the Product marketer records the launch review on stage 6
     Then the launch review is recorded in Marketing
     And nothing in the review changes the agreed roadmap
+
+  Scenario: Each area's confirmation means its minimum list is met
+    Given the policy sets a minimum list for sales and for support
+    And the team may have added items for this launch
+    When launch coordination tracks readiness
+    Then an area's readiness is recorded as confirmed only when that area confirms its own list is met
+    And launch coordination confirms no item for another area

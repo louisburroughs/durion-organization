@@ -215,9 +215,9 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
 - id: mgmt:access/billing-operations
-  label: TODO
-  description: TODO
-  described: false
+  label: Handing billing data to a team's analytics
+  description: Make a Product Team's billing and revenue data for its own product available, read-only, to its Business analytics.
+  described: true
   permissions:
   - mgmt:permission/billing-operations/hand-over-billing-and-revenue-data
   basis: owned_by
@@ -255,9 +255,9 @@ access_capabilities:
   - pt:role/delivery-engineer
   - pt:role/pricing-steward
 - id: mgmt:access/billing-service-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Sending a wind-down notice
+  description: Give a wound-down product's customers notice, at least 60 days before billing ends, of the date billing ends; the Billing operations specialist approves the notice before it is sent.
+  described: true
   permissions:
   - mgmt:permission/billing-service-configuration/issue-wind-down-notice
   basis: owned_by
@@ -403,13 +403,14 @@ access_capabilities:
   - bss:role/marketing-methods-steward
   - pt:role/product-marketer
 - id: mgmt:access/break-glass-access-custody
-  label: TODO
-  description: TODO
-  described: false
+  label: Handle emergency access to critical accounts
+  description: Take in a team's request to use emergency access, record its authorisation by a holder of a different role, list the critical accounts held for continuity planning (never the credentials), and reassign custody when a holder of the administrator role leaves.
+  described: true
   permissions:
   - mgmt:permission/break-glass-access-custody/request-emergency-access-use
   - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
   - mgmt:permission/break-glass-access-custody/list-held-critical-accounts
+  - mgmt:permission/break-glass-access-custody/hand-over-emergency-access-custody
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -542,9 +543,9 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/central-revenue-collection
-  label: TODO
-  description: TODO
-  described: false
+  label: Returning or holding suspense money at a wind-down
+  description: After 12 months in suspense at a product's wind-down, return unmatched money to a known payer, or hold it for handling as unclaimed-property law requires.
+  described: true
   permissions:
   - mgmt:permission/central-revenue-collection/record-suspense-money-return
   basis: owned_by
@@ -1647,9 +1648,9 @@ access_capabilities:
   roles:
   - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/employment-agreements
-  label: TODO
-  description: TODO
-  described: false
+  label: Closing the records of a hire who withdrew
+  description: Marking the employment agreement and eligibility records already started for a selected person who withdrew before starting as "withdrawn, not used", so they are kept but never used for another hire.
+  described: true
   permissions:
   - mgmt:permission/employment-agreements/record-withdrawn-hire-closure
   basis: owned_by
@@ -1773,6 +1774,15 @@ access_capabilities:
   roles:
   - mgmt:role/management-consensus-facilitator
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/escalated-deadlock-resolution
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/escalated-deadlock-resolution/issue-stall-notice
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/escalated-deadlock-resolving
   label: Resolving a team's escalated decision
   description: Read a decision a team has escalated, give and record its resolution, and return the outcome to the team.
@@ -3211,20 +3221,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/new-venture-authorization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/new-venture-authorization/record-venture-envelope
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/non-payment-service-stop
   label: Ending a long-stopped subscription
   description: Record the end of a subscription still unpaid 90 days after a stop for non-payment and pass it to the Product Team for off-boarding.
   described: true
   permissions:
   - mgmt:permission/non-payment-service-stop/record-subscription-end
-  basis: owned_by
-  roles:
-  - mgmt:role/billing-operations-specialist
-- id: mgmt:access/non-payment-service-stop
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder
   basis: owned_by
   roles:
@@ -3271,6 +3282,7 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/obligations-register-publication/read-required-condition-entry
+  - mgmt:permission/obligations-register-publication/record-reserved-matter-referral
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
@@ -3448,12 +3460,13 @@ access_capabilities:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
 - id: mgmt:access/own-deadlock-handling
-  label: Taking the Management Team's own deadlock to The Board
-  description: Handing a matter the Management Team still cannot agree on to The Board, with each member's position and whose matter it is, and recording The Board's answer.
+  label: Taking the Management Team's own deadlock to the board of directors
+  description: Handing a matter the Management Team still cannot agree on to the board of directors, with each member's position and whose matter it is, and recording the board's answer.
   described: true
   permissions:
   - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
   - mgmt:permission/own-deadlock-handling/record-board-answer
+  - mgmt:permission/own-deadlock-handling/request-steps-already-taken
   basis: owned_by
   roles:
   - mgmt:role/management-consensus-facilitator
@@ -4371,9 +4384,9 @@ access_capabilities:
   - pt:role/team-purchasing-coordinator
   - bss:role/contract-counsel
 - id: mgmt:access/shared-vendor-contract-ownership
-  label: TODO
-  description: TODO
-  described: false
+  label: Keep the list and contracts of shared vendors
+  description: Add a provider to the published list of shared vendors once a second team uses it or asks to, record the end of a shared vendor's contract, and hand contract facts over for a vendor claim.
+  described: true
   permissions:
   - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-listing
   - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
@@ -4911,6 +4924,16 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/team-hiring-within-procedures
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-hiring-within-procedures/request-partner-search
+  - mgmt:permission/team-hiring-within-procedures/request-partner-engagement-help
+  basis: owned_by
+  roles:
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/team-purchase-passing-on
   label: Pass the team's purchases on for payment
   description: Pass a purchase the team has made on to Payables and see whether its supplier has been paid.
@@ -4960,6 +4983,7 @@ access_capabilities:
   - mgmt:permission/team-risk-reporting/record-team-agreement
   - mgmt:permission/team-risk-reporting/hand-over-team-risk-report
   - mgmt:permission/team-risk-reporting/read-team-risk-report
+  - mgmt:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:
   - mgmt:role/management-work-coordinator
@@ -5141,6 +5165,15 @@ access_capabilities:
   - tech:role/tmlu-steward
   - pt:role/tmlu-steward
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/trade-compliance-programme
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/trade-compliance-programme/record-referred-trade-matter
+  basis: owned_by
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/trade-compliance-programme-advising
   label: Advise on the trade-compliance programme
   description: Read the published programme and its guidance to advise a Product Team or Compliance on a trade question.
@@ -5434,9 +5467,9 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/workplace-asset-register
-  label: TODO
-  description: TODO
-  described: false
+  label: Follow up a leaver's unreturned device
+  description: Record a device's asset status from Employment & separation's decision, and ask again for a decision every 30 days while a device stays still pending, with the device id and the overdue flag only.
+  described: true
   permissions:
   - mgmt:permission/workplace-asset-register/record-device-asset-status
   - mgmt:permission/workplace-asset-register/request-overdue-device-decision

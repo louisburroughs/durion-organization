@@ -10,8 +10,8 @@
 #          4, 8, 18), ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024; C-15)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated, mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Not covered, because undecided: a purchase by a team other than a Product Team (the Business Support
-# journey uses the capability, no source covers it); a purchase checked against a limit with no value;
+# Not covered, because undecided: a purchase by the Technical Team (the Business Support Team's and,
+# from the fifth open register (mgmt5-005), the Management Team's own are paid as a Product Team's); a purchase checked against a limit with no value;
 # an invoice that differs from the purchase; confirmation of receipt before payment; how the clearance of
 # a team purchase's checks reaches Payables. See Open questions in capabilities/team-purchase-payment.md.
 Feature: Team purchase payment

@@ -57,7 +57,7 @@ Settled by the maps:
 
 Not settled; each is an open question:
 
-- The Management Team does not reach consensus on the themes and goals. Its deadlock route is recorded (Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to and how weighty it is), but whether strategy counts as weighty enough is not set.
+- The Management Team does not reach consensus on the themes and goals. Its deadlock route is recorded (Business Support coaches the team through it; if that does not resolve it, the matter may go to the CEO or the CTO). There is no weight test: every Management Team matter that coaching did not resolve may go to the CEO or the CTO; weight decides only who answers, as Governance's executive decision list sets it, and a reserved matter needs both (The Board, P-10, fourth open register, 11 December 2026; mgmt5-079). Which of them answers on strategy is the list's to say.
 - A theme or goal is changed or withdrawn while an investment case, a capital allocation or a people strategy rests on it.
 
 ## Rules it depends on

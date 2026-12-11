@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-040, mgmt5-080)
 ---
 
 # Workplace technology planning: capability contract
@@ -44,6 +45,7 @@ Promises that, once the workplace technology plan calls for a new or replacement
 | --- | --- | --- | --- |
 | The drafted system requirements | What is needed from the system, for approval | Workplace technology planner | no |
 | The system requirements | What is needed from the system, approved | Procurement (Vendor sourcing and selection; same domain), as the need for a purchase. Context-map row Procurement to Workplace technology & support, "Devices and software". Open: whether the owning function also receives them (entry, open question 1) | no |
+| A corporate adoption of a recommended item | That an approved plan adopts, for the corporation, an item the Technical Team's register of recommendations and adoptions shows as recommended (fifth open register, mgmt5-040) | Reusable frameworks & components (Technical Team), on the row "Corporate adoption of a recommended item" (mgmt4-055), under [`workplace-technology-support-to-reusable-frameworks-components-corporate-adoption`](workplace-technology-support-to-reusable-frameworks-components-corporate-adoption.md) | no |
 | A need about a system's configuration or data | What the owning function needs configured or loaded, recorded and not decided | The subdomain that owns the system's configuration and data. Open: no context-map row carries it | no |
 
 No input or output is a fact about a person. Needs drawn from support requests are stated by kind.
@@ -109,7 +111,7 @@ Edges to other capabilities of the journey *Introducing, running and retiring an
 - Specification: [`../specifications/workplace-technology-planning.feature`](../specifications/workplace-technology-planning.feature)
 - Rules: [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md); [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
 - Decisions: Management domain map, Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?"; "Who runs workplace technology and buys for the corporation?"; "Who runs the corporation's HR/payroll and finance systems?"; "Is the standard billing service part of the finance system?".
-- Cross-domain contracts it relies on: none. Procurement is in the same domain, where the subdomains may share a model. The owning functions' needs cross from Human Resources and from Finance & Investor Relations with no context-map row, and the security policies cross from Business Support with no context-map row; no cross-domain contract was written for either. The three context-map rows from Workplace technology & support (platform administration; staff accounts and access) are carried out in company software administration, not here.
+- Cross-domain contracts it relies on: [`workplace-technology-support-to-reusable-frameworks-components-corporate-adoption`](workplace-technology-support-to-reusable-frameworks-components-corporate-adoption.md) (the corporate adoption, mgmt5-080). Otherwise none. Procurement is in the same domain, where the subdomains may share a model. The owning functions' needs cross from Human Resources and from Finance & Investor Relations with no context-map row, and the security policies cross from Business Support with no context-map row; no cross-domain contract was written for either. The three context-map rows from Workplace technology & support (platform administration; staff accounts and access) are carried out in company software administration, not here.
 
 ## Open questions
 

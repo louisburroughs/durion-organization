@@ -166,13 +166,14 @@ operations:
     when_not_to_use: >-
       It does not close the customer's environment or return or delete its data: those sit elsewhere in the off-boarding.
       It does not stop service for non-payment, and it does not end a stopped subscription; central billing does both.
+      For a subscription central billing has already ended, it records billing's end date and never ends the subscription again.
       It sets no notice period and gives no refund: at a retirement, P-35 and P-36 are minimums it respects, not rules it sets.
     inputs:
       - fact: "That the customer is off-boarded, or the product retired"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "An off-boarding arrives on the widened Customer success & accounts row (third open register pt3-048). At a retirement each subscription's end travels on the off-boarding row and row 112 together (fourth open register pt4-042). Open: no context-map row carries a hand-over or transfer to another team (pt.undecided.subscription-change-handover-not-agreed, narrowed to that case)."
+        note: "An off-boarding arrives on the widened Customer success & accounts row (third open register pt3-048). After a stop for non-payment, central billing ends the subscription after P-34's period and sends 'The end of a long-stopped subscription' to Customer success & accounts; the off-boarding then carries billing's end date here on the widened row 112 (fifth open register pt5-063, X14 side A). At a retirement each subscription's end travels on the off-boarding row and row 112 together (fourth open register pt4-042). Open: no context-map row carries a hand-over or transfer to another team (pt.undecided.subscription-change-handover-not-agreed, narrowed to that case)."
     outputs:
       - fact: "The active subscription, or the subscription as changed or ended"
         to: "pt:subdomain/pricing-subscriptions"
@@ -196,7 +197,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Settled: an off-boarding reaches Pricing & subscriptions on the widened row 112 (pt3-048), and at a retirement each subscription's end travels on the off-boarding row and row 112 together (pt4-042). A stopped subscription is ended by central billing after P-34's period (guarantee 13); a retirement end respects P-35 and P-36 as minimums (K-19; guarantee 14) (pt4-048, option C). Still open: a hand-over or transfer of subscriptions to another team (contract open question 3)."
+    open_note: "Settled: an off-boarding reaches Pricing & subscriptions on the widened row 112 (pt3-048), and at a retirement each subscription's end travels on the off-boarding row and row 112 together (pt4-042). A stopped subscription is ended by central billing after P-34's period, and this operation records billing's end date, carried by the off-boarding on row 112, and never ends it again (guarantee 13; fifth open register pt5-063, X14 side A); a retirement end respects P-35 and P-36 as minimums (K-19; guarantee 14) (pt4-048, option C). Still open: a hand-over or transfer of subscriptions to another team (contract open question 3)."
 
   - id: "pt:operation/subscription-order-handling/read-subscription"
     purpose: "Read a customer's subscription: its plan, its price and whether it is taken, active, changed or ended."
@@ -244,4 +245,5 @@ open_questions:
   - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the activation operation."
   - "That activation failed goes to Customer success & accounts in another domain of the team; no context-map row carries it, so no event is defined."
   - "The personal-data flags assume a customer can be a person; not reviewed by Data Management & Security."
-  - "Guarantee 13 (P-34, cited): no source names the input or row by which record-subscription-end learns that central billing ended a stopped subscription; none is designed here (fourth open register pt4-048)."
+  - "Settled (fifth open register pt5-063, X14 side A, 11 December 2026): record-subscription-end learns that central billing ended a stopped subscription from the off-boarding, which carries billing's end date on the widened row 112; central billing's output 'The end of a long-stopped subscription' goes to Customer success & accounts, not here. Proposal (pt-go-to-market, pt-customer-experience): that output's event id `mgmt:event/non-payment-service-stop/subscription-ended`; whether that id is used is the Management Team's to define."
+  - "The legal question behind the 'needs evidence' flag on P-34, P-35 and P-36 is stated in contract open question 8 (fifth open register pt5-090, E-05 A), for the research librarian; US and Canada federal only."

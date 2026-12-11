@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-30, P-31)
 ---
 
 # Product health assessment: capability contract
@@ -105,7 +106,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/po
 ## Open questions
 
 1. How the health judgement reaches the Management Team: inside the product results report, as its own message, inside a succession case, or not at all. No context-map row leaves Product succession & continuity.
-2. What "sustainable" and "failing" mean for a product and for a team (Product Team domain map, open question 5).
+2. What "sustainable" and "failing" mean for a product and for a team (Product Team domain map, open question 5). *Settled in part (fifth open register P-30 and P-31, pt5-075, The Board, 11 December 2026; draft):* a product's failure is never automatic. Product portfolio management opens a review when named signals hold for a period: sustained losses beyond the team's approved budget, a declining product health assessment, or a key dependency the team cannot cover; the review chooses improve, transfer, split, cover or retire. The figures and periods are not set (for The Board to set). A failing team is a different matter: it is judged on signs of poor decision-making, not on its product's results, and a failing product, whose causes may lie inside or outside the team, is not by itself a sign of a failing team; which signs count is still open. A declining judgement made here is one of the product's signals; it declares nothing (guarantee 3).
 3. Which indicators are computed, from which results and period, and whether account health, reliability, the product P&L and usage analysis are inputs. *Partly settled (Product Evolution 19):* account health (aggregated, without personal data) and the P&L reach Product roadmap & improvement on agreed rows, so they can reach this capability inside the domain; reliability still has no row.
 4. Whether the judgement stands on the Continuity steward's word or on the team's consensus, and what follows when members or the Management Team disagree.
 5. What the judgement may say about named members, who may see it and how long it is kept. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.

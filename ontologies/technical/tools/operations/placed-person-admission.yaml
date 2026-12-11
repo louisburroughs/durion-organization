@@ -104,8 +104,8 @@ operations:
         - "tech:role/membership-coordinator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Where a decline record is kept is open (contract open question 4). How long it is kept is decided (P-74: 2 years, or 1 year after employment ends if later); there is no waiting period before a further ask (P-73); for a person declined at placement the change a further ask states is never a readiness finding (tech4-068)."
+    open: false
+    open_note: "Settled (tech5-041, fifth open register): Team Management keeps the decline record here; Talent Development keeps no copy. The decline crosses under tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement (open register tech-019) as the Proposed event placement-declined (tech5-018). How long it is kept is decided (P-74: 2 years, or 1 year after employment ends if later); there is no waiting period before a further ask (P-73); for a person declined at placement the change a further ask states is never a readiness finding (tech4-068)."
 
   # Proposal (fourth open register, tech4-036; designed by tech-talent-development, adopted by
   # tech-team-management on the tmlu-record-keeping pattern). Rests on P-74 and P-29 (drafts).
@@ -154,7 +154,7 @@ operations:
         from: "tech:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "The decline date is in the record; the end of employment comes from the Management Team's records and no context-map row carries it to Membership & hiring (open)."
+        note: "The decline date is in the record. The end of employment (date and person reference only, no reason) is sent by Employment & separation, only for a person the Technical Team declined (tech5-042, part 2); no event id or context-map row is named for it yet."
       - fact: "That a legal hold covers a decline record, or no longer does"
         from: "tech:subdomain/membership-hiring"
         personal_data: true
@@ -176,7 +176,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "A Proposal. The two error codes are proposed for errors.md and the contract (listed in the fourth register's notes). Confirmation of a disposal to Records management & retention is not described. P-74 and P-29 are drafts; evidence still needed."
+    open_note: "A Proposal (tech4-036). The two error codes are proposed for errors.md and the contract (listed in the fourth register's notes). Disposal is confirmed by this operation's own output, with no new event (tech5-042, part 1). P-74 and P-29 are drafts; evidence still needed."
 
   - id: "tech:operation/placed-person-admission/read-admission-status"
     purpose: "Read whether a placed person's admission is awaiting a decision, admitted or declined."
@@ -212,9 +212,19 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  # Fifth open register, tech5-018: the contract for the decline exists (open register tech-019).
+  # The event id is a Proposal of tech-team-management; Talent acquisition's consuming entry
+  # (record-placement-decline) is for mgmt-human-resources.
+  - id: "tech:event/placed-person-admission/placement-declined"
+    direction: emits
+    fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "tech:operation/placed-person-admission/record-decline"
 
 open_questions:
-  - "No event is written for the decline's crossing to Talent acquisition: the context-map row exists, no cross-domain contract is written (contract open question 2)."
-  - "Where a decline record is kept is open (contract open question 4); how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register); record-decline-record-legal-hold and dispose-decline-record are Proposals (tech4-036)."
+  - "Corrected (tech5-018, fifth open register): the decline's crossing to Talent acquisition has its cross-domain contract, tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement (open register tech-019); the event placement-declined is a Proposal."
+  - "Settled (tech5-041): Team Management keeps the decline record in this capability, and Talent Development keeps no copy; how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register); record-decline-record-legal-hold and dispose-decline-record are Proposals (tech4-036)."
   - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

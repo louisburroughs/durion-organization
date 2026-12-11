@@ -166,7 +166,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the person has signed and the agreement is in force."
     open: true
-    open_note: "When the person does not accept, the records already started are closed by close-withdrawn-hire-records (contract guarantee 7; mgmt4-045)."
+    open_note: "When the person does not accept, the records already started are closed by record-withdrawn-hire-closure (contract guarantee 7; mgmt4-045; renamed from close-withdrawn-hire-records, mgmt5-031)."
 
   - id: "mgmt:operation/employment-agreements/record-withdrawn-hire-closure"
     purpose: "Close the agreement and eligibility records already started for a selected person who withdrew, as 'withdrawn, not used'."

@@ -18,12 +18,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Benefits programme design](benefits-programme-design.feature) | 8 scenarios. | draft |
 | [Billing operations](billing-operations.feature) | 8 scenarios. | draft |
 | [Billing provider management](billing-provider-management.feature) | 6 scenarios. | draft |
-| [Billing service configuration](billing-service-configuration.feature) | 10 scenarios. | draft |
+| [Billing service configuration](billing-service-configuration.feature) | 12 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
 | [Board reporting](board-reporting.feature) | 16 scenarios. | draft |
 | [Bonus payout](bonus-payout.feature) | 15 scenarios. | draft |
 | [Brand usage rules](brand-usage-rules.feature) | 8 scenarios. | draft |
-| [Break-glass access custody](break-glass-access-custody.feature) | 9 scenarios. | draft |
+| [Break-glass access custody](break-glass-access-custody.feature) | 11 scenarios. | draft |
 | [Budget spend tracking](budget-spend-tracking.feature) | 4 scenarios. | draft |
 | [Business model development](business-model-development.feature) | 3 scenarios. | draft |
 | [Calculated allocation confirmation](calculated-allocation-confirmation.feature) | 12 scenarios. | draft |
@@ -125,7 +125,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New-hire intake](new-hire-intake.feature) | 22 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 8 scenarios. | draft |
-| [Non-payment service stop](non-payment-service-stop.feature) | 10 scenarios. | draft |
+| [Non-payment service stop](non-payment-service-stop.feature) | 11 scenarios. | draft |
 | [Obligations register publication](obligations-register-publication.feature) | 10 scenarios. | draft |
 | [Offboarding](offboarding.feature) | 14 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
@@ -137,7 +137,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outside auditor arrangement](outside-auditor-arrangement.feature) | 6 scenarios. | draft |
 | [Outside counsel instruction](outside-counsel-instruction.feature) | 7 scenarios. | draft |
 | [Failed payment follow-up](overdue-payment-follow-up.feature) | 4 scenarios. | draft |
-| [Own-deadlock handling](own-deadlock-handling.feature) | 16 scenarios. | draft |
+| [Own-deadlock handling](own-deadlock-handling.feature) | 18 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 8 scenarios. | draft |
 | [Payment dispute handling](payment-dispute-handling.feature) | 6 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 7 scenarios. | draft |
@@ -168,7 +168,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Retention risk review](retention-risk-review.feature) | 7 scenarios. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.feature) | 3 scenarios. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.feature) | 7 scenarios. | draft |
-| [Risk appetite setting](risk-appetite-setting.feature) | 6 scenarios. | draft |
+| [Risk appetite setting](risk-appetite-setting.feature) | 7 scenarios. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.feature) | 6 scenarios. | draft |
 | [Risk insight sharing](risk-insight-sharing.feature) | 6 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 12 scenarios. | draft |
@@ -218,7 +218,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vision and mission stewardship](vision-and-mission-stewardship.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 5 scenarios. | draft |
 | [Workforce planning](workforce-planning.feature) | 7 scenarios. | draft |
-| [Workplace asset register](workplace-asset-register.feature) | 7 scenarios. | draft |
+| [Workplace asset register](workplace-asset-register.feature) | 8 scenarios. | draft |
 | [Workplace health and safety](workplace-health-and-safety.feature) | 5 scenarios. | draft |
 | [Workplace service management](workplace-service-management.feature) | 4 scenarios. | draft |
 | [Workplace technology planning](workplace-technology-planning.feature) | 6 scenarios. | draft |

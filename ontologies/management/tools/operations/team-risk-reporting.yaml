@@ -43,7 +43,7 @@ operations:
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: conditional
-        note: "From key-person-dependency-management, by responsibility. May point to one member in a small team; the output carries aggregates only (Risk & Compliance 5 and 7). P-32 item 5."
+        note: "From key-person-dependency-management, by responsibility, and role facts from responsibility-coverage-review. May point to one member in a small team; the output carries aggregates only (Risk & Compliance 5 and 7), plus role facts at role level only (role X has one holder; no cover for role Y; dependency on the CEO or the CTO), never why a holder is absent or may leave (mgmt4-048; fifth open register mgmt5-036). P-32 item 5."
       - fact: "Top risks"
         from: "mgmt:subdomain/project-management"
         personal_data: false
@@ -163,7 +163,7 @@ operations:
     when_to_use: >-
       Use it when the team has reached consensus on the drafted report (Consensus decision-making).
       If consensus fails, the Management Team's own route applies (Business Support's coaching, then
-      the CEO or the CTO, then The Board) and nothing is sent.
+      the CEO or the CTO, then the board of directors) and nothing is sent.
     when_not_to_use: >-
       Never called by an AI agent. It is not a vote, approves no treatment of a risk, and nobody
       outside the team may stand in for the team's agreement.
@@ -275,11 +275,47 @@ operations:
       on_behalf_of: required
     open: false
 
+  - id: "mgmt:operation/team-risk-reporting/record-risk-insight"
+    purpose: "Take in the risk insight Enterprise risk shares back on the Management Team's reported risks, for the team's own use."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk shares insight that concerns the risks the Management Team reported
+      (fourth open register mgmt4-041; fifth open register mgmt5-035).
+    when_not_to_use: >-
+      It approves nothing and changes neither the work plan, the operating budget nor any TMLU: insight is not
+      an instruction, and what the team does with it is the team's own decision. It sends nothing back.
+    inputs:
+      - fact: "Insight from Enterprise risk that concerns the team's reported risks"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "On the back direction of the row Project management to Enterprise risk, as mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041). Nothing about one person is shared."
+    outputs:
+      - fact: "The risk insight, as received"
+        to: "mgmt:subdomain/project-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors: []
+    permission: "mgmt:permission/team-risk-reporting/record-risk-insight"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The Management Team work coordinator, before the insight is recorded"
+      moment: before_effect
+      what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
+    open: true
+    open_note: "Operation named by the fifth open register (mgmt5-035), the same name in every team. No contract carries the Management row yet (mgmt5-081, mgmt-risk-compliance), so no consumes entry is written."
+
 events: []
 
 open_questions:
   - "No event is written: the row Project management to Enterprise risk (Q-083) runs between two domains of the Management Team and no cross-domain contract carries it; record-risk-report in enterprise-risk-register takes the report as an input fact."
-  - "Risk insight comes back as mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register mgmt4-041). No cross-domain contract carries the Management row, so no consumes entry is written and no consuming operation is named yet (contract open question 5)."
+  - "Risk insight comes back as mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register mgmt4-041) and is taken in by record-risk-insight (fifth open register mgmt5-035). No contract carries the Management row yet, so no consumes entry is written (contract open question 5; mgmt5-081)."
   - "A second report in a quarter is declined with mgmt.declined.team-risk-report-already-received; the first report stands, a correction goes as a note on it, and a new risk waits for the next report or goes as a referral of a possible emergency (mgmt4-040 B; contract guarantee 12)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "The accountable role is the work coordinator (R-30, mgmt3-107); the graph has no owned_by edge for it yet. The approvals name the team's consensus in words, with no role id."

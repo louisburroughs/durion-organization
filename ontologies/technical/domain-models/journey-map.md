@@ -395,7 +395,7 @@ Carries a fault or withdrawal raised by a model's governing team to every adopti
 | --- | --- | --- | --- |
 | 1 | Raising of the fault by the governing team | Catalog error correction (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
 | 2 | Identification of adopting teams | Model adoption record | Semantic registry curator |
-| 3 | Warning of adopting teams | Shared model fault notification | Semantic registry curator |
+| 3 | Warning of adopting teams | Shared model notification | Semantic registry curator |
 | 4 | Correction in each adopting product | Ontology rule correction method, Catalog error correction (Product Team), Change impact tracing (Product Team), Shared asset dependency tracking (Product Team) | Catalog steward (Product Team), Ontology methodologist |
 | 5 | Update of the registry entry<br>*Gap:* Registry statuses for faulty, superseded or withdrawn models are not defined. | Semantic model registration | Semantic registry curator |
 
@@ -429,7 +429,7 @@ Keeps every registered model with a governing team when the team that built it h
 | 1 | Notice of the change in the governing team<br>*Gap:* No step tells the registry when a governing team changes. | Product succession and retirement (Management Team), Product handover (Product Team), Product retirement execution (Product Team) | Portfolio steward (Management Team), Continuity steward (Product Team), Retirement coordinator (Product Team) |
 | 2 | Identification of affected models and adopters | Model adoption record | Semantic registry curator |
 | 3 | Agreement of a new governing team<br>*Gap:* Open question: who governs a model when its building team no longer exists; the decision 'the team that built it governs it' does not cover this. Not for this domain to decide. | – | Semantic registry curator |
-| 4 | Update of the registry or withdrawal | Semantic model registration, Shared model fault notification | Semantic registry curator |
+| 4 | Update of the registry or withdrawal | Semantic model registration, Shared model notification | Semantic registry curator |
 
 ### Aligning the registry with the data catalog
 

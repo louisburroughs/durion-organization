@@ -82,7 +82,7 @@ Not settled; each is an open question:
 - `bss:journey/records-production`, stage 5
 - `bss:journey/compliant-path-design`, stage 4
 - `bss:journey/method-application-help`, stage 4
-- `bss:journey/anonymised-pattern-sharing`, stage 2
+- `bss:journey/anonymised-pattern-sharing`, stage 4, "Check for re-identification risk before a pattern leaves Business Support" (fifth open register, bss5-034 C, 11 December 2026): this capability holds the check; it receives only the pattern as the coach has already stripped it, never a note, a theme or anything said, and the coach's own judgement stays first. Only a pattern that passed the check reaches a kaizen or gemba walk (bss5-035).
 - `mgmt:journey/hiring-procedure-maintenance` and other teams' journeys, per their journey maps (not read for this entry).
 
 ## Specification

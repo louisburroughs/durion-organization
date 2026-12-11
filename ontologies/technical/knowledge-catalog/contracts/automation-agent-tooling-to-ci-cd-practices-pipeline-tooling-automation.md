@@ -77,7 +77,7 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | A release is asked for and none exists | `tech.not-found.pipeline-automation-not-found` | Checks which release is meant |
 | Automation is to be packaged and none has been received on this row | `tech.not-ready.pipeline-automation-not-received` (existing) | Asks Automation & agent tooling for it |
 | Automation & agent tooling is asked through this link to host or package the automation, run it in a team's pipeline, approve or block a release, or require a team to adopt it | `tech.declined.outside-pipeline-automation` | CI/CD practices & pipeline tooling hosts and packages; the Product Team decides |
-| It is needed whether a failing step stops a team's pipeline or release | `tech.undecided.pipeline-automation-failure-effect-not-defined` | Either side stops and raises the open question |
+| A failing step is to be made to stop, or not stop, a team's pipeline or release by either side of this link | `tech.declined.outside-pipeline-automation` | Nothing is set here: a failed step is a result reported to the Product Team, and the team sets whether a failure stops its own pipeline or release (fifth open register, tech5-061, confirmed by The Board, 11 December 2026) |
 
 ## Links
 

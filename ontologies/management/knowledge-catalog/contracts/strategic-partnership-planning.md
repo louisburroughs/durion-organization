@@ -49,7 +49,7 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 | Partnership plan taken forward | The partner and the planned partnership, for screening and negotiation of terms | Open: Compliance (screening), Enterprise risk, and Business Support's Contract support (drafting and negotiation support) per the journey; no context-map row carries any of them | Open, as above |
 | Declined opportunity | That the opportunity was declined, with the reasons | Strategy (kept in the subdomain) | no |
 | Alliances and joint plans | What is planned with the partner, as evidence for the strategy | Strategy (Strategic theme setting) | no |
-| The Management Team's answer on a research partnership | Agreed by the Management Team's consensus, or refused with the reason; recorded by the Chief technology officer (R-11) | Technology research & experiments (Technical Team), back on the same two-way row; proposed event `mgmt:event/strategic-partnership-planning/research-partnership-decided` | no |
+| The Management Team's answer on a research partnership | Agreed by the Management Team's consensus, or refused with the reason; recorded by the Chief technology officer (R-11) | Technology research & experiments (Technical Team), back on the same two-way row, as `mgmt:event/strategic-partnership-planning/research-partnership-decided` under `tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement` (mgmt4-052; mgmt5-073) | no |
 
 ## Preconditions
 

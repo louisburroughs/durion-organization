@@ -11,7 +11,7 @@ context_map_link:
   carries: a screening request from the Technical Team's Membership & hiring; the screened candidates back
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/candidate-screening-support, tech:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/contract/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates, mgmt:catalog/contract/common-member-selection, ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028), ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-014), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C11)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/contract/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, bss:catalog/contract/candidate-screening-support-to-membership-hiring-screened-candidates, mgmt:catalog/contract/common-member-selection, ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028), ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-014), ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (C11), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-044), ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-04)]
 ---
 
 # Candidate screening support to Membership & hiring (Technical Team), screened candidates: cross-domain contract
@@ -39,7 +39,7 @@ Candidate screening support (Business Support Team, People Enablement) owns the 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Technical Team's own event, from its own selection capability (bss3-028). Its id is the Technical Team's to name (tech4-023; C11 parked) and is not named yet |
+| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/candidate-screening-requested` (fifth open register, tech5-044 A; a Proposal id until `tech-team-management` emits it). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
 | Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2) |
 | End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Technical Team's end event is not named (open question 2) |
 
@@ -77,6 +77,6 @@ This is a **service the team requests**. Business Support approves nothing about
 
 ## Open questions
 
-1. The Technical Team's request event is not named (tech4-023; C11 parked in the Technical domain map's open questions). Until it is, `preliminary-candidate-screening.yaml` has no `consumes` entry for it.
+1. *Settled 11 December 2026 (fifth open register, tech5-044 A, bss5-026):* the Technical Team's request event is `tech:event/member-selection/candidate-screening-requested`; `preliminary-candidate-screening.yaml` consumes it.
 2. Which Technical Team event tells Candidate screening support that its hiring has ended is not named.
-3. Which Technical role calls the request is not named by any source.
+3. *Decided 11 December 2026 (The Board, R-04):* `tech:role/membership-coordinator` is accountable for the request and calls it, after the team's consensus to ask; `tech:role/talent-pathway-steward` contributes input on mentor and capability needs.

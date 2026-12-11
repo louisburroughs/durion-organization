@@ -161,6 +161,45 @@ operations:
     open: true
     open_note: "Added 10 December 2026 (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner. Open: what happens to records already made (Business Support's privacy policy, policy content) and the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
 
+  - id: "pt:operation/research-privacy-safeguards/record-new-use-consent"
+    purpose: "Record a practitioner's fresh, separate consent to a new use of research material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants to use practitioner research material for a purpose the safeguards applied
+      to it do not cover, once the practitioner has given fresh, separate consent for that use (P-42).
+    when_not_to_use: >-
+      It does not record the team's consensus: the Consensus facilitator records that, and this operation only
+      references it. Never for discovery or usability participants: their first consent is recorded in
+      Customer feedback & discovery and in Product design & UX, which record their new-use consent too
+      (fifth open register, pt5-058). Never on the first consent to take part, which is record-practitioner-consent.
+    inputs:
+      - fact: "The practitioner's fresh consent to a new use"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+        note: "Separate from the first consent, and given for the stated new use only (P-42; contract guarantee 15)."
+      - fact: "The team's consensus on the new use"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Referenced, not recorded here: the Consensus facilitator's record of the team's consensus (P-42)."
+    outputs:
+      - fact: "The new-use consent record"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [15]
+    errors:
+      - "pt.not-permitted.research-use-beyond-safeguards"
+    permission: "pt:permission/research-privacy-safeguards/record-new-use-consent"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal): the capability that recorded the first consent records the fresh, separate consent for a new use and references the Consensus facilitator's record of the team's consensus (P-42, draft, needs evidence: pt5-083). Open: the personal-data flag review by Data Management & Security."
+
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
     kind: command
@@ -208,7 +247,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "When one is placed; no row carries it (contract open question 5)."
+        note: "When one is placed; it travels on the two-way row with Records management & retention (fifth open register, pt5-065); no cross-domain contract is named yet (contract open question 5)."
     outputs:
       - fact: "Research records kept or disposed of"
         to: "pt:role/practitioner-researcher"
@@ -225,7 +264,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The periods are cited as draft (P-52 for session recordings and masked notes, P-12 for other raw material, consent records as long as the material plus 12 months; third open register P-12, P-52, K-20; fourth open register pt4-065, C-03; contract guarantee 4; needs evidence). Open: a record kind neither covers, and no row carries a legal hold (contract open questions 3 and 5)."
+    open_note: "The periods are cited as draft (P-52 for session recordings and masked notes, P-12 for other raw material, consent records as long as the material plus 12 months; third open register P-12, P-52, K-20; fourth open register pt4-065, C-03; contract guarantee 4; needs evidence). Open: a record kind neither covers (contract open question 3). The periods are cited by the id of Business Support's retention schedule entry, bss:catalog/capability/retention-schedule-management, 'Research records' (pt5-064) and the legal hold travels on the row settled by pt5-065 (contract open question 5)."
 
   - id: "pt:operation/research-privacy-safeguards/dispose-research-records"
     purpose: "Dispose of research records whose period has passed and which no legal hold covers."
@@ -264,7 +303,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The periods are cited as draft (contract guarantee 4; pt4-065, C-03). Open: a record kind neither P-12 nor P-52 covers, and whether Records management & retention is told of a disposal (contract open questions 3 and 5)."
+    open_note: "The periods are cited as draft (contract guarantee 4; pt4-065, C-03). Open: a record kind neither P-12 nor P-52 covers (contract open question 3). The report of a disposal goes back to Records management & retention on the row settled by pt5-065; its contract and event are not named yet (contract open question 5)."
 
 events:
   - id: "bss:event/privacy-requirements-publication/privacy-requirements-published"
@@ -285,7 +324,7 @@ events:
 open_questions:
   - "No event is emitted. Two are consumed (added 10 December 2026 under point 23 of The Board's confirmations): Business Support's published privacy requirements, which bind, and the Technical Team's safeguards, offered for adoption and binding only where Standards approves them or they carry Business Support's privacy policy (contract guarantee 9)."
   - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; its form was decided 10 December 2026 (P-60: written or electronic, a separate yes for recording and for an AI agent; contract guarantee 14)."
-  - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
-  - "No operation records a use of research material beyond the safeguards (contract guarantee 15, P-42: fresh, separate consent and the team's consensus, recorded by the Consensus facilitator). Not designed here; the proposed code pt.not-permitted.research-use-beyond-safeguards waits for the steward."
+  - "The retention schedule and legal holds reach the team on a two-way row with Records management & retention, settled in the fifth open register (pt5-065) and drawn by the cartographer; the report that research records were kept or disposed of goes back on it. No cross-domain contract or event is named for it yet (contract open question 5)."
+  - "A use of research material beyond the safeguards needs fresh, separate consent and the team's consensus, recorded by the Consensus facilitator (contract guarantee 15, P-42). record-new-use-consent records the practitioner's fresh consent and references the consensus record (fifth open register, pt5-058, Proposal); without them it stops on pt.not-permitted.research-use-beyond-safeguards."
   - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
   - "Research personal data is kept in the team's restricted research store, held in Knowledge acquisition & practitioner research, at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Usability and research session material is kept in the product research repository, held by Product design & UX, not here (open register 2, bss2-014; contract guarantee 12)."

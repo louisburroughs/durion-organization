@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-040)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-041)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22, P-40)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-034, bss5-059, mgmt5-035)
+  - mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report
 ---
 
 # Team risk reporting: capability contract
@@ -68,7 +70,8 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 5. Technical risk found in architecture decisions is not reported as team risk; it stays with Technical risk reporting ("Technical risk found in architecture decisions is not reported as team risk").
 6. A report names no member ("A team risk report names no member"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 4). *Proposed shape.*
 7. A gap that remains after Team work planning has replanned for something the plan counts on and cannot meet in time is taken in as a team risk ("A gap replanning did not close is taken in as a team risk"; Team Management 14). For the team's method or tooling for a mandatory change, Shared services management is told directly, by CI/CD practices & pipeline tooling for tooling or Technology portability & migration methods for a method (open register 3, mgmt3-040 option B; fourth open register, tech4-031); this capability does not decide what gives way.
-9. Risk insight that Enterprise risk shares back is taken in and kept for the team's own use; it is not an instruction and changes no work plan, TMLU or budget (fourth open register, mgmt4-041; the operation is a Proposal mirroring Business Support's).
+9. Risk insight that Enterprise risk shares back is taken in and kept for the team's own use; it is not an instruction and changes no work plan, TMLU or budget (fourth open register, mgmt4-041). `record-risk-insight` is the only consuming operation (tech5-034; mgmt5-035).
+10. No separate report is sent between quarters: a new risk goes into the next quarterly report under the changes since the last report, or, if it cannot wait, is sent as an emergency referral; a correction is a note on the quarter's report (bss4-060, applied to the Technical Team as written by bss5-059, fifth open register, 11 December 2026). No scenario yet.
 8. The team pushes one approved report per cycle; when it finds no risk the report says "no risk"; the report carries the team's residual key-person dependency and continuity input, as aggregates, naming no member ("One approved report is given each cycle, saying no risk when there is none"; Risk & Compliance 5).
 
 ## Error behaviour
@@ -115,16 +118,16 @@ No edge to the other stage 1 capabilities (Business Support's Team risk reportin
 - Specification: [`../specifications/team-risk-reporting.feature`](../specifications/team-risk-reporting.feature)
 - Rules: none in a catalog.
 - Decisions: open register tech-068 (the team agrees its report by consensus and sends it to Enterprise risk); Team Management 14; Management Risk & Compliance 5.
-- Cross-domain contracts it relies on: none yet. The context-map row "One approved risk report per cycle ..." carries the report; a cross-domain contract for it is not written (open question 1).
+- Cross-domain contracts it relies on: [`enterprise-risk-to-tech-project-management-team-risk-report`](../../../management/knowledge-catalog/contracts/enterprise-risk-to-tech-project-management-team-risk-report.md) (tech5-034), on the two-way row Project management to Enterprise risk.
 
 ## Open questions
 
-1. *Narrowed (open register tech-068; open register 2, confirmation 16):* the Technical context map now has the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" from Project management to the Management Team, so `tech.undecided.team-risk-report-link-not-agreed` is no longer used. Left as work: no cross-domain contract and no event for the report (entry, open question 1).
+1. *Narrowed (open register tech-068; open register 2, confirmation 16):* the Technical context map now has the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input" from Project management to the Management Team, so `tech.undecided.team-risk-report-link-not-agreed` is no longer used. *Closed (tech5-034, fifth open register):* the cross-domain contract `mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report` is written. Left: the report's event id is a Proposal (`tech:event/team-risk-reporting/team-risk-report-approved`), for `mgmt-risk-compliance` to agree.
 2. *Settled as draft (The Board, P-22, fourth open register):* what a team risk is and how it is rated (Inputs). Left: which catalog holds the shared policy entry (Management's Enterprise risk is the likely home; for `mgmt-risk-compliance`).
-3. *Settled as draft (P-32, open register 3; P-40, fourth open register):* one report each quarter, within 15 working days of quarter end; it says "no risk" when there is none (Risk & Compliance 5; guarantee 8). Left: whether a new risk between quarters is reported on its own (Business Support decided no separate report between quarters for itself, bss4-060; nothing is stated for the Technical Team).
+3. *Settled as draft (P-32, open register 3; P-40, fourth open register):* one report each quarter, within 15 working days of quarter end; it says "no risk" when there is none (Risk & Compliance 5; guarantee 8). *Closed (bss5-059, fifth open register):* bss4-060 applies to the Technical Team as written: no separate report between quarters (guarantee 10).
 4. *Closed (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk; "the team's own rules" is read as the Technical Team's consensus (entry, open question 4).
 5. A breached sandbox isolation and a dependency on a single member (entry, open questions 5 and 8). A fixed date that cannot be met is settled (Team Management 14): a gap left after replanning is taken in here (guarantee 7).
 6. One report or two with Technical risk reporting, and which role sends it (entry, open question 7).
-7. *Narrowed (fourth open register, mgmt4-041):* risk insight comes back as `mgmt:event/risk-insight-sharing/risk-insight-issued` "on the existing two-way team-report rows", and guarantee 9 takes it in. But the Technical context-map row is written "Out to the team", not two-way with risk insight back, and no cross-domain contract carries it, so no events entry is written. Agreed treatments still have no row (entry, open question 9).
+7. *Narrowed (fourth open register, mgmt4-041):* risk insight comes back as `mgmt:event/risk-insight-sharing/risk-insight-issued` "on the existing two-way team-report rows", and guarantee 9 takes it in. *Closed (tech5-034):* the row is two-way, the cross-domain contract carries the insight back, and `record-risk-insight` consumes the event. Agreed treatments get no separate row (tech5-034).
 8. Whether the Team budget steward approves the financial part of the report (entry, open question 10).
 9. Guarantee 6 is a proposed shape resting on the register's draft contract; no rule of the Technical Team's own says a report names no member. No law is stated; no source in the RAG.

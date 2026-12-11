@@ -262,9 +262,9 @@ access_capabilities:
   roles:
   - bss:role/pricing-and-budget-advisor
 - id: bss:access/budget-and-limit-guidance
-  label: TODO
-  description: TODO
-  described: false
+  label: Prepare and confirm budget and limit guidance
+  description: Preparing guidance on how a team's planned buying fits within its budget and the published outside-buying limits, and confirming it before it is given to the team.
+  described: true
   permissions:
   - bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance
   - bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance
@@ -471,6 +471,15 @@ access_capabilities:
   roles:
   - pt:role/account-executive
   - mgmt:role/corporate-buyer
+- id: bss:access/contract-drafting
+  label: Passing Service usage & demand reporting the count of deal requests
+  description: Pass each team's count of deal requests for the period to Service usage & demand reporting; a count only, never deal terms, names, values or wording.
+  described: true
+  permissions:
+  - bss:permission/contract-drafting/notify-deal-request-count
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
 - id: bss:access/contract-drafting-work
   label: Drafting contracts with the outside legal service
   description: Instruct the outside legal service on a team's deal facts, record and check the draft, and approve it for hand-over to the team.
@@ -804,9 +813,9 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/customer-insight-steward
 - id: bss:access/delegated-contract-signing
-  label: TODO
-  description: TODO
-  described: false
+  label: Signing contracts within the delegated limit
+  description: Sign, pass on, decline, hand over and look up contracts that Signature routing found within the delegated limit; held only by a person on Governance's list of signatories.
+  described: true
   permissions:
   - bss:permission/delegated-contract-signing/record-within-limit-signature
   - bss:permission/delegated-contract-signing/hand-over-to-another-signatory
@@ -1229,9 +1238,9 @@ access_capabilities:
   roles:
   - bss:role/contract-counsel
 - id: bss:access/ip-recording
-  label: TODO
-  description: TODO
-  described: false
+  label: Giving Product portfolio management the IP record
+  description: Let Product portfolio management read Durion's one IP record, which it needs to own the IP and approve assignments; nothing is changed through it.
+  described: true
   permissions:
   - bss:permission/ip-recording/read-ip-record-for-product-portfolio-management
   basis: owned_by
@@ -1607,9 +1616,9 @@ access_capabilities:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
 - id: bss:access/member-selection
-  label: TODO
-  description: TODO
-  described: false
+  label: Asking for candidate screening and hiring training
+  description: Ask People Enablement for preliminary screening of candidates for the team's own vacancy and for hiring and interviewing training. Neither is a condition of the selection, and nobody approves the request.
+  described: true
   permissions:
   - bss:permission/member-selection/request-screening
   - bss:permission/member-selection/request-training
@@ -2407,14 +2416,6 @@ access_capabilities:
   permissions:
   - bss:permission/policy-non-conformance-handling/record-risk-acceptance
   - bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
-  basis: owned_by
-  roles:
-  - bss:role/security-risk-architect
-- id: bss:access/policy-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - bss:permission/policy-non-conformance-handling/record-agreed-path
   basis: owned_by
   roles:
@@ -2719,11 +2720,12 @@ access_capabilities:
   roles:
   - bss:role/tmlu-facilitator
 - id: bss:access/quote-comparison
-  label: TODO
-  description: TODO
-  described: false
+  label: Correct a quote comparison
+  description: Giving a team a corrected quote comparison, with a notice, when one already handed over was found wrong.
+  described: true
   permissions:
   - bss:permission/quote-comparison/issue-corrected-quote-comparison
+  - bss:permission/quote-comparison/publish-quote-comparison-template
   basis: owned_by
   roles:
   - bss:role/sourcing-advisor
@@ -2854,9 +2856,9 @@ access_capabilities:
   roles:
   - bss:role/recruiting-partner-liaison
 - id: bss:access/renewal-and-exit-advice
-  label: TODO
-  description: TODO
-  described: false
+  label: Warn that renewal and exit advice is not ready
+  description: Warning a team before its notice date that the renewal and exit advice it asked for is not ready.
+  described: true
   permissions:
   - bss:permission/renewal-and-exit-advice/issue-advice-not-ready-warning
   basis: owned_by
@@ -2896,6 +2898,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
+- id: bss:access/reporting-standards-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/reporting-standards-definition/withdraw-retired-standard
+  - bss:permission/reporting-standards-definition/read-archived-standard
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/reporting-standards-stewardship
   label: Keep the reporting standards
   description: Draft, clarify and publish the reporting standards and common metric definitions, and read what is published.
@@ -2968,11 +2980,12 @@ access_capabilities:
   roles:
   - bss:role/bss-tmlu-record-keeper
 - id: bss:access/responsibility-allocation
-  label: TODO
-  description: TODO
-  described: false
+  label: Asking for emergency access to a critical account
+  description: 'Ask Workplace technology & support to use break-glass access to a registered critical account whose holder is absent or has left. The request authorises nothing: the team''s consensus, recorded by the consensus steward, does.'
+  described: true
   permissions:
   - bss:permission/responsibility-allocation/request-emergency-access
+  - bss:permission/responsibility-allocation/record-emergency-access-use
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper
@@ -3513,9 +3526,9 @@ access_capabilities:
   roles:
   - pt:role/team-purchasing-coordinator
 - id: bss:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in risk insight from Enterprise risk
+  description: Take in the insight Enterprise risk shares back on the risks the team reported, for the team's own use. Insight is not an instruction; what the team does with it is the team's own decision.
+  described: true
   permissions:
   - bss:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
@@ -3547,9 +3560,9 @@ access_capabilities:
   roles:
   - bss:role/bss-work-coordinator
 - id: bss:access/tmlu-negotiation
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording a transferred member's first TMLU as pending
+  description: Record that a transferred member's first TMLU is not yet agreed, so that the transfer is reported with the TMLU marked pending. It holds no content of the TMLU.
+  described: true
   permissions:
   - bss:permission/tmlu-negotiation/record-first-tmlu-pending
   basis: owned_by
@@ -3586,9 +3599,9 @@ access_capabilities:
   roles:
   - bss:role/tmlu-facilitator
 - id: bss:access/tmlu-record-keeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Keeping commitment facts, work evidence and TMLU originals
+  description: Give Work-to-commitment matching the commitment facts it may read (capacity, availability, names of responsibilities), record evidence of delivered work for a TMLU review, and hand a TMLU original to Governance once a termination case concerning the member has started. Never the content of a TMLU outside the team.
+  described: true
   permissions:
   - bss:permission/tmlu-record-keeping/read-commitment-facts
   - bss:permission/tmlu-record-keeping/record-delivered-work-evidence

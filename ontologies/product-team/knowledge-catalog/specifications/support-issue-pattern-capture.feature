@@ -50,3 +50,11 @@ Feature: Support issue pattern capture
     When it has been recorded as a support issue pattern
     Then it is sent to Catalog stewardship & change control as a gap
     And Catalog stewardship & change control includes it in the one pre-release report for Release planning
+
+  # Open register 5, pt5-055 (option B); third open register, P-67 and P-61 (draft).
+  Scenario: A suspected catalog error is sent de-identified as a signal for review
+    Given recurring questions or complaints suggest that an approved catalog entry is wrong
+    When the Support specialist sends the suspected catalog error
+    Then it cites the entry, the question and the answer given, with names, contacts and account ids removed
+    And it reaches Catalog stewardship & change control as a signal that selects the entry for a rule correctness review
+    And no catalog entry is changed by sending it

@@ -110,3 +110,15 @@ Feature: Legal hold handling
     When the hold is placed
     Then the notice to suspend disposal goes to Compliance, which holds it
     And Accounting & financial reporting is told only which records to preserve
+
+  # Contract guarantee 15 (The Board, R-01 and C-06, fourth open register, 11 December 2026;
+  # fifth open register, mgmt5-010 (a) and bss5-023, 11 December 2026).
+  Scenario: On a hold on finance records the Records manager places, what to preserve comes here and a confirmation goes back to Compliance
+    Given Compliance has requested a legal hold on finance records
+    And the hold request records the Compliance officer's judgement that someone in Accounting & financial reporting may be implicated, or that it cannot be ruled out
+    And Compliance has named which records to preserve
+    When the Records manager drafts and approves what the hold covers
+    Then the scope takes in which records to preserve, by class, store or reference
+    And the notice to suspend disposal goes back to Compliance as the confirmation
+    And nothing about the hold, the judgement or what to preserve goes to Accounting & financial reporting
+    And the records themselves stay where they are held

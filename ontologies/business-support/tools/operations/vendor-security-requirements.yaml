@@ -276,6 +276,14 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
     counterpart: "bss:subdomain/vendor-management"
     operation: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
+  # Fifth open register, stage 2 (pt-finance row): the Product Team's request for a vendor check.
+  - id: "pt:event/outside-service-contracting/vendor-check-requested"
+    direction: consumes
+    fact: "The team's request for a vendor security check: which vendor, for what purchase or renewal, with the vendor's evidence"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/vendor-security-requirements/propose-vendor-assessment-result"
 
 open_questions:
   - "Decided (third open register, 10 December 2026, bss3-024): the signed-off result is the event vendor-assessment-result-approved, on the new cross-domain contract to a Product Team's Purchasing & outside services (consumed by pt:operation/outside-service-contracting/request-contract as a conditional input) and read-only on the existing contract to Vendor management advice (consumed by read-vendor-check-result). Recruiting partner sourcing reads the same event for the hand-back (bss3-025). Still no cross-domain contract carries the requirements, a request or a result to Contract support, the Management Team's Procurement or the Technical Team (contract open question 2), so the asking team stays 'open' on the inputs."

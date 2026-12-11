@@ -11,12 +11,12 @@ context_map_link:
   carries: "Coaching through the Management Team's own deadlocks"
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, mgmt:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-28), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-1), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-042), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-28), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-1), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-042), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-038)]
 ---
 
 # Consensus facilitation & escalation support to the Management Team's Consensus decisions & escalation, coaching through its own deadlocks: cross-domain contract
 
-Promises the Management Team coaching through its own deadlocks, at its request, and a notice when Business Support's help has ended. Nothing said and no outcome crosses. The Management Team's own route is unchanged by The Board's escalation answers: Business Support coaching, then the CEO or the CTO, then The Board (E-1). Written for the third open register (bss3-042).
+Promises the Management Team coaching through its own deadlocks, at its request, and a notice when Business Support's help has ended. Nothing said and no outcome crosses. The Management Team's own route is unchanged by The Board's escalation answers: Business Support coaching, then the CEO or the CTO, then the board of directors (E-1). Written for the third open register (bss3-042).
 
 ## Context-map link realized
 
@@ -35,7 +35,7 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 | --- | --- | --- | --- |
 | Coaching through the deadlock | Coaching of the Management Team, by a person, so it can reach its own consensus | no | When the Management Team asks |
 | That the help has ended | Event `bss:event/consensus-facilitation/help-ended`, emitted by `bss:operation/consensus-facilitation/record-help-ended`: the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When Business Support's help with the request has ended |
-| The steps already taken (process history) | The named steps about which Business Support holds a fact (coaching through the deadlock took place; conflict coaching took place), from `bss:operation/escalation-process-history/issue-steps-already-taken`, to the Management Team's Consensus facilitator for the referral to the CEO or the CTO; never what was said and never whether consensus was reached (fourth open register, bss4-042) | no personal data beyond the fact that named steps took place | On request, at the referral to the CEO or the CTO |
+| The steps already taken (process history) | The named steps about which Business Support holds a fact (coaching through the deadlock took place; conflict coaching took place), from `bss:operation/escalation-process-history/issue-steps-already-taken`, to the Management Team's Consensus facilitator for the referral to the CEO or the CTO; never what was said and never whether consensus was reached (fourth open register, bss4-042) | no personal data beyond the fact that named steps took place | On request, at the referral to the CEO or the CTO: when `mgmt:event/own-deadlock-handling/steps-already-taken-requested` arrives from `mgmt:operation/own-deadlock-handling/request-steps-already-taken` (fifth open register, mgmt5-038) |
 
 ## Required
 
@@ -43,6 +43,7 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 | --- | --- | --- | --- |
 | Request for coaching through a deadlock | That the Management Team, or any one member, wants help | no | To start |
 | The matter | The question as the team words it; it stays the team's | depends on the matter | To start |
+| Request for the steps already taken | Event `mgmt:event/own-deadlock-handling/steps-already-taken-requested`, from `mgmt:operation/own-deadlock-handling/request-steps-already-taken` (caller `mgmt:role/management-consensus-facilitator`, after coaching has failed and before the referral to the CEO or the CTO): the matter's reference only, never coaching content; consumed by `bss:operation/escalation-process-history/issue-steps-already-taken` (fifth open register, mgmt5-038, bss5-021) | no | To give the steps already taken |
 
 ## Permitted interactions
 
@@ -57,8 +58,8 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (fourth open register, bss4-064) |
-| Deadlock (of the Management Team) | none yet | Reported for the glossary (fourth open register, bss4-064) |
+| Help has ended | Business Support | `bss:term/help-has-ended`; says nothing about the outcome (fourth open register, bss4-064; fifth open register, bss5-019) |
+| Deadlock (of the Management Team) | Business Support | `bss:term/deadlock-of-the-management-team`, pointer entry (fourth open register, bss4-064; fifth open register, bss5-060, C-01) |
 | Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
 | Steps already taken | Business Support | `bss:term/steps-already-taken` (bss4-064) |
 | Process history | Business Support | `bss:term/process-history` (bss4-064) |
@@ -79,4 +80,4 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 ## Open questions
 
 1. The consuming operation on the Management side is `mgmt-team-management`'s to name and add (bss3-042).
-2. Closed (fourth open register, bss4-042): the service, the event and the confidentiality wall are the same as in the Product Team case. Four things differ: (1) the process history goes to the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) for the referral to the CEO or the CTO, not to Governance; (2) after coaching, that facilitator refers the matter to the CEO or the CTO by subject (P-28: no weight test), then to The Board (E-1, K-07), and Business Support checks only that coaching took place, sending, referring and weighing nothing; (3) a CEO or CTO who was coached as a member gets the same process history as anyone else, and the coach does not brief the decider on what was said; (4) Business Support gives nothing to The Board, and a referral to The Board carries the history the Management side already holds (K-07, E-3). Whether coaching resolved the deadlock is the Management Team's own statement, made by its Consensus facilitator; Business Support never reports it (C1).
+2. Closed (fourth open register, bss4-042): the service, the event and the confidentiality wall are the same as in the Product Team case. Four things differ: (1) the process history goes to the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) for the referral to the CEO or the CTO, not to Governance; (2) after coaching, that facilitator refers the matter to the CEO or the CTO by subject (P-28: no weight test), then to the board of directors (E-1, K-07), and Business Support checks only that coaching took place, sending, referring and weighing nothing; (3) a CEO or CTO who was coached as a member gets the same process history as anyone else, and the coach does not brief the decider on what was said; (4) Business Support gives nothing to the board of directors, and a referral to the board of directors carries the history the Management side already holds (K-07, E-3). Whether coaching resolved the deadlock is the Management Team's own statement, made by its Consensus facilitator; Business Support never reports it (C1).

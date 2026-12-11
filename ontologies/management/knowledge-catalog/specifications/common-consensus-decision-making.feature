@@ -30,8 +30,8 @@
 #          that cannot reach consensus goes to Business Support for mediation, then to the Management Team for a
 #          decision, which binds the team only on a decision that belongs to it after facilitation failed (K-03), and on a hiring decision is input that the team must still
 #          reach consensus. The team's Consensus facilitator sends the matter and records the decision. A team never
-#          sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus. The
-#          Management Team's own route: Business Support coaching, then the CEO or the CTO, then The Board.
+#          sends a matter to the board of directors; the board weighs in only when the Management Team cannot reach consensus. The
+#          Management Team's own route: Business Support coaching, then the CEO or the CTO, then the board of directors.
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
 #          returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself
 #          before anything proceeds. For the Management Team's own hires, what the CEO or the CTO decides on the team's

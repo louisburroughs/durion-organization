@@ -171,7 +171,7 @@ operations:
         from: "mgmt:role/compliance-officer"
         personal_data: false
         required: conditional
-        note: "For a hold on finance records only: the Legal domain first asks the Compliance officer, who judges it and records the judgement in the hold request (The Board, R-01, mgmt4-073, fourth open register). No context-map row carries it yet."
+        note: "For a hold on finance records only: the Legal domain first asks the Compliance officer, who judges it and records the judgement in the hold request (The Board, R-01, mgmt4-073, fourth open register). Carried on the two-way line \"Regulatory & compliance advisory | Legal's question whether Accounting may be implicated in a hold on finance records ⇄ the Compliance officer's judgement (R-01)\" beside the Business Support / Compliance legal-hold row, which keeps \"never the matter behind it\" (fifth open register, bss5-047, 11 December 2026; drawn by the context-map cartographer)."
     outputs:
       - fact: "The legal hold request"
         to: "bss:subdomain/records-management-retention"

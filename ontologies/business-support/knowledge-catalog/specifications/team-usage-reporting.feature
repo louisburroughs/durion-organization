@@ -12,11 +12,12 @@
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045; P-15; R-09,
 #          The Board, 10 December 2026),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-056, bss4-057;
-#          fourth open register, 11 December 2026)
+#          fourth open register, 11 December 2026),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-16, R-01;
+#          fifth open register, The Board, 11 December 2026)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Not covered, because undecided: the reporting period; a team with no usage in the period; which role
-# in each team gives the member count; whether a reason goes to Enterprise risk when the
-# confidential-service line is merged (C15, parked); the plain-language summary.
+# Not covered, because undecided: the reporting period; a team with no usage in the period; the number
+# of periods after which a merged confidential-service line is withheld; the plain-language summary.
 # See Open questions in capabilities/team-usage-reporting.md.
 Feature: Team usage reporting
 
@@ -76,6 +77,7 @@ Feature: Team usage reporting
 
   Scenario: Whether a team has fewer than 5 members comes from its own Membership & hiring as yes or no
     Given a team's own Membership & hiring has given its member count at the end of the reporting period, as a number only with no names
+    And the count was given by that team's membership role
     When the team's usage report is issued
     Then the report takes only whether the team has fewer than 5 members
     And the member count itself is not copied into the report
@@ -92,6 +94,14 @@ Feature: Team usage reporting
     When the period's usage reports are published
     Then no confidential-service line is published for that period
     And that use is merged into the next period's line
+    And no reason is sent to Enterprise risk for the merge
+
+  Scenario: A confidential-service line that is withheld sends its reason to Enterprise risk
+    Given a merged confidential-service line still does not cover two or more teams with fewer than 5 members after the set number of periods
+    When the line is withheld
+    Then a reason is sent to Enterprise risk
+    And the reason gives the periods and "withheld under P-15" only
+    And it gives no count and names no team
 
   Scenario: Usage reports are to hand when Business Support compares demand with its capacity
     Given usage reports have been issued

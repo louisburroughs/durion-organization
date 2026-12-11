@@ -42,7 +42,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "No context-map row carries it to this subdomain (contract open question 2)."
+        note: "On the internal row Product economics & profit participation to Team budget & profit-share allocation, as bss:event/profit-participation-calculation/profit-participation-issued (fifth open register, bss5-052); company-wide distributable profit for the financial year, paid once a year after the close and the audit (P-12). Contract bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-bss-profit-participation (written by bss-financial-advisory). A portion held back stays in the team's profit share and is carried into the team's next allocation, which the team splits by consensus as usual; it is not recalculated and does not change the next period's participation; the time limit after which it lapses back to the company is not set (P-28, option A, fifth open register)."
       - fact: "The effect on the team's profit participation of a change to the profit rules, explained before the change's effective date on a modelled figure that states the date"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -52,7 +52,7 @@ operations:
         from: "bss:subdomain/membership-hiring"
         personal_data: true
         required: always
-        note: "A person who joined or left during the period is Open (contract open question 4)."
+        note: "For a person who joined or left during the period, P-08 applies: what the team allocates is paid pro rata by calendar days by Bonus payout (fifth open register, bss5-052; contract open question 4, settled)."
       - fact: "A proposed division of the share among the members"
         from: "bss:role/bss-budget-steward"
         personal_data: true
@@ -69,7 +69,6 @@ operations:
       - "bss.not-permitted.own-profit-share-allocation-by-ai-agent"
       - "bss.declined.own-vote-or-tie-breaker"
       - "bss.undecided.own-personal-stake-in-decision"
-      - "bss.undecided.own-profit-share-on-membership-change"
       - "bss.undecided.own-profit-share-uses"
       - "bss.undecided.own-profit-share-allocation-not-equal-to-share"
     permission: "bss:permission/profit-share-allocation/propose-allocation"
@@ -79,7 +78,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 to 5 and 8: how the calculated share arrives, other uses of the share, a membership change in the period, a member's personal stake, and whether the allocation must add up to the share are not decided."
+    open_note: "Contract open questions 3, 5 and 8: other uses of the share, a member's personal stake, and whether the allocation must add up to the share are not decided. A membership change in the period follows P-08 (bss5-052)."
 
   - id: "bss:operation/profit-share-allocation/record-agreed-allocation"
     purpose: "Record the allocation of the team's profit share that the team has agreed by consensus."
@@ -151,10 +150,17 @@ operations:
     open: true
     open_note: "Who in the team besides the budget steward may read the whole allocation is not recorded; the graph has no role id for a team member as such."
 
-events: []
+events:
+  - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    direction: consumes
+    fact: "The Business Support Team's own share of company-wide distributable profit, issued once confirmed against the books (P-12)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-bss-profit-participation"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "bss:operation/profit-share-allocation/propose-allocation"
 
 open_questions:
   - "No event and no hand-over operation is written for the payout: the route is decided (one route to Bonus payout, Management steward survey, Human Resources 13), but no context-map row and no cross-domain contract carries the Business Support Team's agreed allocation to Payroll & benefits yet (contract open question 1)."
-  - "The calculated participation, and the explained effect of a profit-rule change (contract guarantee 11; steward survey, Financial Advisory 11), are input facts; no context-map row carries either from Product economics & profit participation to this subdomain (contract open question 2)."
+  - "The calculated participation arrives on the internal row decided in the fifth open register (bss5-052) as profit-participation-issued; consumed here on bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-bss-profit-participation. Whether the explained effect of a profit-rule change (contract guarantee 11; steward survey, Financial Advisory 11) travels on the same row is open (contract open question 2)."
   - "The graph gives deterministic as a secondary mode for the arithmetic after the decision. Mode human-only closes every operation here to AI agents; no separate operation is written for the arithmetic, which is not described anywhere."
   - "A member's own position on the allocation is given in Consensus decision-making, not here."

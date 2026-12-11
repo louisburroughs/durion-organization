@@ -31,6 +31,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (tech4-031)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-25)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-040, tech5-047, tech5-048)
+  - tech:catalog/policy/scouted-work-share-of-planned-research
 ---
 
 # Team work planning: capability contract
@@ -81,7 +83,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 8. When something the plan counts on cannot be met in time, the team replans; a gap that remains is reported to Team risk reporting. When it is the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way; the team does not decide it ("Something the plan counts on cannot be met in time"; "Method or tooling for a mandatory change cannot be ready in time"; Team Management 14). The notice starts in CI/CD practices & pipeline tooling for tooling, and in Technology portability & migration methods for a method, on their own rows with Shared services management, and what gives way comes back the same way; Team work planning tells that subdomain at once and does not send the notice itself (open register 3, mgmt3-040 option B, C-16; open register 4, tech4-031).
 9. Unmatched work returned from Commitment matching is replanned; what replanning does not cover goes to the team, then to Staffing needs planning ("Unmatched work is replanned, then goes to the team and to Staffing needs planning"; Team Management 5).
 10. Priorities the affected members agreed in a clash between domains are taken into the plan directly, without a further consensus decision (Team Management 1; no scenario).
-11. The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; when consensus on a new research agenda fails, the plan goes on from the previous agenda, which stands while the matter takes the escalation route (Experimentation & Innovation 12). *Draft (The Board, P-25, open register 4):* in each agenda cycle, scouted work may use up to 20% of the person-days the agreed research agenda plans for research, counted from this work plan; when that is used up, the "scouted work share used up" state applies. The policy entry is not yet written (open question 9).
+11. The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; when consensus on a new research agenda fails, the plan goes on from the previous agenda, which stands while the matter takes the escalation route (Experimentation & Innovation 12). *Draft (The Board, P-25, open register 4):* in each agenda cycle, scouted work may use up to 20% of the person-days the agreed research agenda plans for research, counted from this work plan; when that is used up, the "scouted work share used up" state applies. The rule is held in [`scouted-work-share-of-planned-research`](../policies/scouted-work-share-of-planned-research.md) (`tech:catalog/policy/scouted-work-share-of-planned-research`, tech5-040).
 
 ## Error behaviour
 
@@ -102,8 +104,7 @@ Method or tooling work for a mandatory change that cannot be planned to be ready
 
 ## Rules enforced
 
-No policy or invariant in the Technical Team's catalog governs this capability.
-
+- [`scouted-work-share-of-planned-research`](../policies/scouted-work-share-of-planned-research.md) (draft, held by Experimentation & Innovation; its `graph_nodes` list this capability, tech5-040): scouted work may use up to 20% of planned research person-days, counted from this plan (guarantee 11; P-25). This capability only counts; the "used up" state is raised by Research agenda setting.
 - The team plans its own work (Technical domain map, Project management); no catalog rule entry. Shows as the capability as a whole and guarantee 1.
 - The Technical Team does not run a mandatory cross-team change; it supplies the method and tooling (Technical domain map, Decisions from review); no catalog rule entry. Shows as precondition 2, guarantees 4 and 5 and the error `tech.declined.running-or-tracking-a-mandatory-change`.
 - `mgmt:catalog/capability/common-consensus-decision-making` (the slot's files govern consensus): shows as precondition 3, for the cycle's plan (Team Management 1).
@@ -141,5 +142,5 @@ Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `t
 6. Where the plan is recorded, and for how long; what a planning period is.
 7. Guarantee 7 has no scenario in the specification.
 8. What happens to planned work that no remaining member can carry after a member leaves: the workload view goes to Staffing needs planning; nothing else is recorded.
-9. P-25 (The Board, open register 4) sets the scouted-work share at up to 20% of planned research person-days, counted from this plan. Which catalog holds the policy entry (Experimentation & Innovation's research agenda or this capability) is not named; `tech-experimentation-innovation` owns the "scouted work share used up" state.
-10. *Settled (open register 4, tech4-031):* the late notice for a mandatory change is sent by CI/CD practices & pipeline tooling (tooling) or Technology portability & migration methods (method), not by Project management. No context-map row inside the Technical Team carries the hand-off from Project management to either subdomain; both sit in other domains, so only an agreed message may cross (listed for the steward).
+9. P-25 (The Board, open register 4) sets the scouted-work share at up to 20% of planned research person-days, counted from this plan. *Closed (tech5-040, fifth open register, 11 December 2026):* Experimentation & Innovation holds the policy entry `scouted-work-share-of-planned-research`, whose `graph_nodes` list this capability; the count stays in this plan. *Decided (tech5-048):* the row Project management to Technology research & experiments carries "the planned research person-days and the scouted person-days used, from the work plan (P-25)"; the cartographer draws it.
+10. *Settled (open register 4, tech4-031):* the late notice for a mandatory change is sent by CI/CD practices & pipeline tooling (tooling) or Technology portability & migration methods (method), not by Project management. *Decided (tech5-047, fifth open register):* both rows inside the Technical Team are to be drawn, Project management to CI/CD practices & pipeline tooling and to Technology portability & migration methods, carrying that the plan cannot show the work ready in time; the cartographer draws them.

@@ -304,7 +304,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "R-01 (The Board, fourth open register, 11 December 2026): mgmt:role/compliance-officer judges it and records it in the hold request; a hold from Legal or Disputes & claims asks the Compliance officer first. It says only implicated or not, never who."
+        note: "R-01 (The Board, fourth open register, 11 December 2026): mgmt:role/compliance-officer judges it and records it in the hold request; a hold from Legal or Disputes & claims asks the Compliance officer first. It says only implicated or not, never who. Fifth open register, mgmt5-012 (X8, option A, by consent): the row Compliance to Accounting & financial reporting carries the hold request with this recorded judgement; where Accounting may be implicated, nothing about the hold travels on this row (not the hold request, not the judgement, not what to preserve): all of it goes to Records management & retention (C-06)."
     outputs:
       - fact: "The records under a preservation instruction"
         to: "mgmt:subdomain/accounting-financial-reporting"

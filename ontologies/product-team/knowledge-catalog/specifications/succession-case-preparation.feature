@@ -65,4 +65,4 @@ Feature: Succession case preparation
     When the disagreement is to be resolved
     Then Business Support's consensus facilitation is tried first
     And if the team and facilitation have both failed, the Management Team decides and its decision binds the team
-    And the team never sends the case or the disagreement to The Board itself
+    And the team never sends the case or the disagreement to the board of directors itself

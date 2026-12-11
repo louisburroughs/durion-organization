@@ -146,6 +146,86 @@ operations:
     open: true
     open_note: "No context-map row carries the standards to the Management Team, so none of its roles is a caller (contract open question 6). Whether a team must report to a standard is decided: only one Standards has approved binds (Marketing & Analytics Enablement 10)."
 
+  - id: "bss:operation/reporting-standards-definition/withdraw-retired-standard"
+    purpose: "Move a retired reporting standard from the published standards to the archive when its 90-day notice period ends."
+    kind: command
+    when_to_use: >-
+      Use it when 90 days have passed since the retirement of a reporting standard was
+      approved at a review. The standard is then no longer shown among the published
+      standards and is kept in the archive, where it can still be read for reference.
+    when_not_to_use: >-
+      It retires no standard: the Analytics methods steward marks and approves the retirement
+      at the review. It never moves a standard before its notice period has ended, and it
+      deletes nothing; the archive keeps a standard for the period the retention schedule sets.
+    inputs:
+      - fact: "Approved retirement of a reporting standard"
+        from: "bss:role/analytics-methods-steward"
+        personal_data: false
+        required: always
+        note: "The approved retire mark and the date it was approved; the move waits for 90 days after that date (P-02, bss3-050)."
+    outputs:
+      - fact: "Archived reporting standard"
+        to: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "bss.not-ready.notice-period-not-ended"
+    permission: "bss:permission/reporting-standards-definition/withdraw-retired-standard"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "That the notice period of an approved retirement has ended and the standard moves to the archive."
+    open: true
+    open_note: "Proposal, added in the fifth open register (bss5-037; P-02 sets the 90 days and the archive). The steward confirms the move before effect (bss5-038). Retention (bss5-036 A, P-15 A): Records management & retention's retention schedule covers the archive and this subdomain keeps it; the archive keeps a standard for one retention period for retired reference material, counted from the date it is withdrawn; the figure is not yet set. How the retirement of a standard Standards has approved for company-wide reporting works is still open (entry; Marketing & Analytics Enablement 10)."
+
+  - id: "bss:operation/reporting-standards-definition/read-archived-standard"
+    purpose: "Read a retired reporting standard from the archive, for reference only."
+    kind: query
+    when_to_use: >-
+      Use it when a team or Product economics & profit participation needs to explain or
+      reproduce an earlier report made by a standard that has since been retired. It needs
+      no request and no approval.
+    when_not_to_use: >-
+      It does not return a standard for new reporting: the archived standard is marked
+      "archived: for reference, not for new work". Use read-published-standard for a current
+      standard.
+    inputs:
+      - fact: "The measure to be reported"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Which archived standard the reader wants to see; no request is needed."
+    outputs:
+      - fact: "Archived reporting standard"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+      - fact: "Archived reporting standard"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [9]
+    errors:
+      - "bss.not-found.no-reporting-standard-published"
+    permission: "bss:permission/reporting-standards-definition/read-archived-standard"
+    callers:
+      roles:
+        - "bss:role/product-economics-analyst"
+        - "pt:role/business-analyst"
+        - "pt:role/team-finance-steward"
+        - "bss:role/analytics-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Proposal, added in the fifth open register (bss5-037). It returns the archived standard marked 'archived: for reference, not for new work', with its retirement date and, where one exists, the standard that replaced it. The not-found code is reused when the archive does not hold the standard; no new code. Same callers as read-published-standard; no context-map row carries the standards to the Management Team (contract open question 6). The archive keeps a standard for one retention period from withdrawal; the figure is not yet set (bss5-036 A, P-15 A)."
+
 events:
   - id: "bss:event/reporting-standards-definition/reporting-standard-published"
     direction: emits
@@ -159,3 +239,4 @@ open_questions:
   - "No reporting standard has content yet; every read fails with not-found until one is published (contract open question 2)."
   - "Publishing a shared definition needs no approval step (Marketing & Analytics Enablement 10); the Standards approval of a company-wide standard is the Management Team's operation, and no event to Standards is written while no context-map row carries it (contract open question 1)."
   - "The standard need from Service request intake has no context-map row (contract open question 7)."
+  - "Fifth open register: withdraw-retired-standard moves a retired standard to the archive and read-archived-standard reads one for reference (bss5-037, Proposals); the steward confirms each move (bss5-038); a move before the notice period ends is refused (bss5-039). How the retirement of a standard Standards has approved for company-wide reporting works is still open (entry; Marketing & Analytics Enablement 10)."

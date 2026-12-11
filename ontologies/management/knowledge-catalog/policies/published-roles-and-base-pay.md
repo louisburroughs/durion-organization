@@ -32,7 +32,7 @@ The Management Team determines the roles and their base pay and publishes them o
 
 ## Open questions
 
-- Whether high-wage areas of the US get pay adjustment bands (Management domain map, open question 4; The Board chose to decide later, P-41; point 7 applies meanwhile).
+- Whether high-wage areas of the US get pay adjustment bands (Management domain map, open question 4; The Board chose to decide later, P-41, and kept that choice, P-10 of the fifth open register, 11 December 2026: it returns when Durion knows which states its people work in and has its first operating budget; point 7 applies meanwhile).
 - Which inflation measure is used for the yearly adjustment, and when it is applied (not decided).
 - Which pay data sources the benchmark uses (not decided).
 - Which corporate headquarters applies in each country or region outside the US (none named yet).

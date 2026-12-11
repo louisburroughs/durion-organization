@@ -52,7 +52,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the team that asks. Whether a vendor can be one person is not recorded (contract open question 7)."
+        note: "From the team that asks. A vendor may be one person, a sole trader, recorded by trading name only, and privacy requirements apply to that vendor record (The Board, C-02, bss5-061). Whether that makes this flag true is open, for Privacy & data protection (contract open question 7)."
       - fact: "The data classification"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false

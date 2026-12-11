@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-032)
 ---
 
 # Build-or-buy evaluation
@@ -100,7 +101,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/build-or-buy-evaluation.md`](../contracts/build-or-buy-evaluation.md) (draft). No cross-domain contract: the only context-map row it uses is inside its own domain.
+[`../contracts/build-or-buy-evaluation.md`](../contracts/build-or-buy-evaluation.md) (draft). Cross-domain contract: [`technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request`](../contracts/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request.md), on the two-way row with Technology portability & migration methods (tech4-073 link 2; fifth open register, tech5-032 A, 11 December 2026), owned by the sending side; it does not set the method's timing (tech5-068, The Board's P-22).
 
 ## Personal data
 

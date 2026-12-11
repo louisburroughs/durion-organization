@@ -35,7 +35,7 @@ Promises the registry's own capabilities, and the teams that adopt registered mo
 | --- | --- | --- | --- | --- |
 | An adopted model | That a registered model, in a version, is part of an adopting team's product model, approved by its Domain modeler | Domain modeling & context mapping of the adopting Product Team (Shared model registration, output "An adopted model", `pt:catalog/contract/shared-model-registration`). An input fact, not a request to approve | no | to record |
 | The registry entry | The registered model with its governing team (and its version, once a versioning convention exists) | Shared semantic model registry (Semantic model registration) | no | always |
-| A request for the recorded adopters | Which registered model is asked about | Shared semantic model registry (Shared model fault notification; Semantic registry curator) | no | to read |
+| A request for the recorded adopters | Which registered model is asked about | Shared semantic model registry (Shared model notification; Semantic registry curator) | no | to read |
 | A shared decision not to adopt | That a team decided not to adopt a registered model, with its reason, put forward by the team's own choice | Domain modeling & context mapping of the Product Team (Knowledge Engineering 6), sent by its Shared model registration (`pt:operation/shared-model-registration/record-adoption-decline`) and recorded by the operation `record-shared-non-adoption` (open-register-2 tech2-022) | no | only when the team chooses to share it |
 
 ## Outputs
@@ -44,7 +44,7 @@ Promises the registry's own capabilities, and the teams that adopt registered mo
 | --- | --- | --- | --- |
 | The adoption record entry | That a named team has adopted a registered model, in a version | Shared semantic model registry; readable by the Semantic registry curator | no |
 | A recorded decision not to adopt | That a named team decided not to adopt a registered model, with its reason, as the team shared it | Shared semantic model registry; readable by the Semantic registry curator and the model's governing team | no |
-| The recorded adopters of a model | Every team recorded as having adopted the model, each with its version, or that none is recorded | Shared semantic model registry (Shared model fault notification, `tech:catalog/contract/shared-model-fault-notification`, input "The recorded adopters"; Semantic registry curator) | no |
+| The recorded adopters of a model | Every team recorded as having adopted the model, each with its version, or that none is recorded | Shared semantic model registry (Shared model notification, `tech:catalog/contract/shared-model-fault-notification`, input "The recorded adopters"; Semantic registry curator) | no |
 
 ## Preconditions
 

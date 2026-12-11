@@ -136,6 +136,8 @@ operations:
     when_to_use: >-
       Use it when 30 calendar days have passed since a leaver's device was recorded as not returned and
       no asset status other than still pending has come back (The Board, P-05, mgmt4-065, fourth open register).
+      Use it again every 30 calendar days after that, until a decision is recorded or the device is returned
+      (The Board, P-11, fifth open register, mgmt5-034).
     when_not_to_use: >-
       Do not use it before the 30 days have passed, or once written off or recovered has come back. It
       decides nothing with the person, carries no reason or fact about the person, and unlocks or wipes nothing:
@@ -165,7 +167,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Added by the fourth open register (P-05, mgmt4-065); draft name. The 30 days are an internal figure, not checked against any law. No event carries the renewed request yet: Employment & separation's consuming operation is not named, so the event id is left to mgmt-human-resources (apply-4 notes). Whether the request repeats after a second wait is not recorded."
+    open_note: "Added by the fourth open register (P-05, mgmt4-065); draft name. The 30 days are an internal figure, not checked against any law. The renewed request goes out as mgmt:event/workplace-asset-register/overdue-device-decision-requested (Proposal, fifth open register, stage 2, at mgmt-human-resources' request), for record-device-not-returned-decision to consume; its consumes entry is mgmt-human-resources'. Decided (The Board, P-11, fifth open register, mgmt5-034 and mgmt5-051, draft): the request repeats at the same interval, 30 calendar days, until a decision is recorded or the device is returned; each repeat carries only the device id and the overdue flag. The figure is not checked against law."
 
   - id: "mgmt:operation/workplace-asset-register/record-software-released"
     purpose: "Record that company software is no longer held by a departing employee."
@@ -207,6 +209,13 @@ operations:
     open_note: "Who reports a release in this journey is open (contract open question 3)."
 
 events:
+  - id: "mgmt:event/workplace-asset-register/overdue-device-decision-requested"
+    direction: emits
+    fact: "The renewed request for a decision on an overdue device"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/workplace-asset-register/request-overdue-device-decision"
   - id: "mgmt:event/offboarding/device-asset-status-decided"
     direction: consumes
     fact: "The asset status of a device not returned"

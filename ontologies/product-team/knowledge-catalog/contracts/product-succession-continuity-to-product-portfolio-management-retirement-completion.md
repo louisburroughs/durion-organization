@@ -46,7 +46,7 @@ Product succession & continuity (Product Team, Product Evolution) owns the meani
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The confirmation that the retirement is complete | Product portfolio management's confirmation, given by the Portfolio steward (R-43) in `mgmt:operation/product-succession-and-retirement/record-succession-decision`, which consumes the report. Its event id is Management's to name | no | Before `pt:operation/product-retirement-execution/record-retirement-complete` records the retirement as complete |
+| The confirmation that the retirement is complete | Product portfolio management's confirmation, given by the Portfolio steward (R-43) in `mgmt:operation/product-succession-and-retirement/record-succession-decision`, which consumes the report. Sent as `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed` (the id Management named, fourth open register pt4-030, still marked Proposed in its design) and consumed by `record-retirement-complete` (fifth open register pt5-028) | no | Before `pt:operation/product-retirement-execution/record-retirement-complete` records the retirement as complete |
 
 ## Permitted interactions
 
@@ -78,5 +78,5 @@ The report is an **agreed message** and the confirmation is the answer on the sa
 
 ## Open questions
 
-1. The event id of the confirmation back is `mgmt-strategy-governance`'s to name; until it is named, `record-retirement-complete` takes the confirmation as an input from `mgmt:subdomain/product-portfolio-management`.
+1. *Settled (fourth open register pt4-030; fifth open register pt5-028, 11 December 2026):* `mgmt-strategy-governance` named the event id of the confirmation back, `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed`, and `record-retirement-complete` consumes it. The id is still marked Proposed in Management's design; dropping that mark is Management's.
 2. What Product portfolio management does when it does not accept a step as done is not recorded.

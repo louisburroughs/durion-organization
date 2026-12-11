@@ -69,3 +69,18 @@ Feature: Customer terms negotiation
     When a customer asks for a discount outside that range, or another term outside the set plans and prices
     Then the term is recorded as agreed only once the team's consensus on it is recorded
     And a price beyond the Management Team's pricing limit goes to Governance as a request through Price setting
+
+  Scenario: A customer contract is approved by its terms, not its value, before Signature routing
+    Given the Account executive and the customer have agreed terms
+    When the contract is approved inside Sales & customer contracts
+    Then standard terms at published prices, or within the agreed discount range, are approved by the Account executive alone
+    And a discount beyond that range but within the team pricing limit, or a plan exception, is approved only once the team's consensus is recorded
+    And a price above the team pricing limit takes the above-limit route
+    And a term outside the published standard terms goes to the Management Team to sign, whatever the value
+    And the approval is recorded so that Signature routing finds it on record, and nothing is signed here
+
+  Scenario: A discount's value is also capped by the one-purchase dollar figure
+    Given a customer asks for a discount inside the range the team agreed
+    When its value is measured against the dollar figure that caps one purchase a team makes alone
+    Then a discount whose value is above that figure is not agreed by the Account executive alone
+    And while no first operating budget has set the figure, no dollar figure is applied and none is invented
