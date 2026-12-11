@@ -919,9 +919,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/controller-fraud-outside-investigation
-  label: TODO
-  description: TODO
-  described: false
+  label: Run an outside investigation of fraud implicating Accounting
+  description: Ask for an outside investigator to be engaged, instruct the investigator, record and hand over what was found, and read where the investigation stands. Confidential; no AI agent.
+  described: true
   permissions:
   - mgmt:permission/controller-fraud-outside-investigation/hand-over-engagement-request
   - mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction
@@ -1487,9 +1487,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/dispute-settlement-and-resolution
-  label: TODO
-  description: TODO
-  described: false
+  label: Pass on settlement matters that Disputes & claims does not decide alone
+  description: Hand a settlement above the delegated limit to Governance for the CEO or the board, and ask a Product Team to decide a service credit a settlement would include.
+  described: true
   permissions:
   - mgmt:permission/dispute-settlement-and-resolution/hand-over-above-limit-settlement
   - mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision

@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-070)
   - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-068)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-29)
 ---
 
 # Placed person admission: capability contract

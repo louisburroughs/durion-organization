@@ -63,7 +63,7 @@ Feature: Placed person admission
 
   Scenario: No waiting period applies to a further ask
     Given the team has declined a placed person
-    And a new readiness finding for the person has been made since the decline
+    And a new assessment of the person has been made outside the Technical Team since the decline
     When a further placement of the same person into the same team is asked for soon after the decline
     Then the ask is considered, because the new finding counts as a change
     And no waiting period is applied
