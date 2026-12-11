@@ -13,6 +13,7 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 
 - 11 December 2026 (Technical domain map, Decisions from review): The Board accepted the recommendation on all five questions for the steward, (a) in each case, and reworded rule 25 as the reviewers suggested (see "Changes to the guidelines"). The guideline changes stay *Proposed* until the Standards subdomain approves them; the CI steps wait for a Governance decision. The other concerns in "Review by the ontology topic" are not decided.
 - 11 December 2026, the same day (Technical domain map, Decisions from review, item 5): The Board **amended** answer 5. SHACL still takes on new rules first, as warnings. Once that first step has been validated, a later step of the migration plan moves the existing Python graph checks to SHACL too. This changes our earlier recommendation that existing checks stay in Python; the sections changed are marked "Changed by The Board, 11 December 2026". The Board also asked for a migration plan for all the repository's current content; it is in "Migration plan" below.
+- 11 December 2026 (Technical domain map, Decisions from review): The Board answered the migration questions: M1 (a) and M2 (a) as recommended; on M3 it chose none of the options: the parallel run lasts **at most five runs**. Wave 8's exit criterion follows that answer where it differs from the text below.
 
 ## Answer
 
@@ -353,6 +354,8 @@ What stays in Python, with the reason, is in "What stays in Python" above.
 - This repository is the Durion Product Team's product: the plan needs agreement from `pt-product-ontology` before wave 1 starts.
 
 ### Questions for the steward about the migration
+
+*Answered by The Board on 11 December 2026: M1 (a), M2 (a), M3 at most five runs (see "Decided since").*
 
 Only questions whose answer changes the plan.
 
