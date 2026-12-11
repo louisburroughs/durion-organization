@@ -45,6 +45,7 @@ When an item mixes kinds, split it into one row per kind.
 - Never write "Governance team": Governance is a subdomain of the Management Team.
 - A role is not a person, and a subdomain is not a role.
 - The escalation path is settled (`open-register-3/REVISIT.md`, `CONFIRMATIONS-3.md`): a team other than the Management Team goes first to Business Support facilitation, then the Management Team decides; that decision binds, except on hiring, where it is input. A team never sends a matter to The Board. Any item that assumes another path is **S** or **W** against those decisions, not **T**.
+- **Two boards.** "The Board" is the user, for the agent teams only. In the ontology (Durion's human teams), "the board" is Durion's board of directors. An item about a human team's matter going "to the board" means the board of directors. Flag any file that mixes the two as a W item (wording fix).
 - No personal data in any row.
 
 ## Output
