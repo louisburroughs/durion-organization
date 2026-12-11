@@ -186,7 +186,49 @@ operations:
     open: true
     open_note: "Whether a Product Team may read the billing record of its customers is open (contract open question 5); its roles are not callers."
 
+  - id: "mgmt:operation/billing-operations/hand-over-billing-and-revenue-data"
+    purpose: "Make a Product Team's billing and revenue data for its own product available, read-only, to its Business analytics."
+    kind: command
+    when_to_use: >-
+      Use it when billing and revenue data for a product, as collected by the billing service, is
+      to be made available to the owning Product Team's Business analytics on the row decided in
+      the third open register (pt3-048).
+    when_not_to_use: >-
+      It is not the booked revenue, which comes from the books, and never another team's product.
+      It never passes card numbers, security codes or other card authentication data: at most a
+      provider's reference token, the last four digits and the card type, and only where a report
+      needs it (P-19). Customer personal data passes only as Business Support's privacy policy
+      allows. It changes nothing in billing.
+    inputs:
+      - fact: "The billing record of a subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Billing and revenue data"
+        to: "pt:subdomain/business-analytics"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.billing-record-not-found"
+    permission: "mgmt:permission/billing-operations/hand-over-billing-and-revenue-data"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added in the fourth open register apply (W row pt4-028) for the row decided in pt3-048, with P-19 (fourth open register, 11 December 2026) on card data. How often it is made available, and whether as a push or a read, are not decided. The personal_data flag stays true until Data Management & Security reviews it against Business Support's privacy policy (pt4-028; mgmt4-008). Its permission is added with scripts/generate_tools.py."
+
 events:
+  - id: "mgmt:event/billing-operations/billing-and-revenue-data-made-available"
+    direction: emits
+    fact: "Billing and revenue data"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data"
+    counterpart: "pt:subdomain/business-analytics"
+    operation: "mgmt:operation/billing-operations/hand-over-billing-and-revenue-data"
   - id: "pt:event/subscription-order-handling/billing-data"
     direction: consumes
     fact: "Billing data"

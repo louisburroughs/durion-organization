@@ -267,6 +267,6 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract carries the report on the row Project management to Enterprise risk (Business Support's matching row has mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report; the Product Team's counterpart is Enterprise risk's to write)."
   - "Delivery risk and AI-agent risk arrive as input facts on the rows DevOps to Project management and SRE to Project management (open register 2, pt2-017, pt2-036), not as consumed events: this design names no cross-domain contract for either row, and an event keeps its own route."
-  - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 5)."
+  - "No operation takes in risk insight coming back from Enterprise risk. The event is named (mgmt:event/risk-insight-sharing/risk-insight-issued, mgmt4-041) and the row is two-way, but no cross-domain contract exists for the Product Team's row and no source names the consuming operation (contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
   - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."

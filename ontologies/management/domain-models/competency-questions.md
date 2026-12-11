@@ -1149,6 +1149,8 @@ The questions below are for the journey *Revising the budget for an unplanned ne
 
 ## `mgmt-budgetrevision-02` What must be true before the Management Team decides an item of its own operating spending, which role is accountable, and which operations may an AI agent call?
 
+- **Retested 11 December 2026 (fourth open register, P-07 and mgmt4-001):** `mgmt.undecided.team-spending-limits-not-set` is no longer raised: The Board's short list (P-07) says which items need no collective decision (contract guarantee 8; scenarios "An item on the short list needs no collective decision" and "An item off the short list goes to the team's consensus"), so it can now be told when consensus is a precondition. The 0.5% is a Proposal figure, not checked. P-31 binds the Management Team's purchases as a team, not the corporation's (mgmt4-037; guarantee 9). Still open: no error code for an item wrongly treated as on the list, and no rule-following operation for the secondary mode. Result unchanged: partly.
+
 - **Kind:** accountability
 - **Asked by:** mgmt:role/management-budget-steward, mgmt:role/management-consensus-facilitator
 - **Answered today:** partly

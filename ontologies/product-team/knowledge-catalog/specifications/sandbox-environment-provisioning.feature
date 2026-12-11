@@ -61,6 +61,6 @@ Feature: Sandbox environment provisioning
     When the team chooses to host it
     Then the item comes in and the outcome goes back on the two-way row between Generalization & validation and SRE
     And neither side's agreement is a gate on the other
-    And the sandbox stays the team's, holding only synthetic or masked data
+    And the sandbox stays the team's, and no customer or production personal data is placed in it without an exception
     When the team chooses not to host it
     Then no validation run uses the team's sandbox

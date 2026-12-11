@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: always
-        note: "No context-map row carries it to Customer feedback & discovery (contract open question 2)."
+        note: "On the row 'Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome' (open register 3, pt3-046 code 56); no cross-domain contract or event carries it yet (contract open question 2)."
       - fact: "The feedback and stated needs the round considered"
         from: "pt:subdomain/customer-feedback-discovery"
         personal_data: true
@@ -55,7 +55,6 @@ operations:
       - "pt.not-ready.roadmap-order-not-agreed"
       - "pt.not-found.roadmap-not-found"
       - "pt.not-found.consolidated-feedback-not-found"
-      - "pt.undecided.roadmap-outcome-handover-not-agreed"
       - "pt.undecided.feedback-reply-content"
     permission: "pt:permission/feedback-loop-closure/propose-feedback-reply"
     callers:

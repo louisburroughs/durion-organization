@@ -25,6 +25,12 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; W row mgmt4-018)
+  - mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
+  - mgmt:catalog/contract/break-glass-access-custody
 ---
 
 # Responsibility allocation: capability contract
@@ -42,6 +48,8 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | The current spread and gaps | Which member carries which responsibility, and which responsibility no member carries | Responsibilities & TMLUs (the team's own records) | yes; held in Responsibilities & TMLUs | always |
 | The member's agreement | That the member agrees to carry the responsibility | The member concerned, in person (no role in the graph stands for a member) | yes | always, before an allocation is recorded |
 | The team's consensus on the allocation | That the team agrees the allocation by consensus | Consensus decisions & escalation (`bss:capability/consensus-decision-making`) | yes | always: for first responsibilities, of a new or transferred member (steward survey, Team Management 5), and for every other allocation, since an allocation binds the team (Team Management 4; for a departing member, Data Management & Security 8) |
+| A critical account whose holder is unavailable | Which registered critical account the team depends on, that the member who holds it is absent or has left, and that the team's cover plan needs it | Responsibilities & TMLUs (the team's own records; `bss:capability/responsibility-cover-planning`, `bss:capability/member-departure-handover`) | yes (who holds the account) | for a break-glass request (The Board, R-06, fourth open register) |
+| The record of the use back | That emergency access was used for the team's critical account, handed to the authorised holder and reset afterwards | Workplace technology & support, Management Team, on `mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`. No event named yet (that contract, open question 1) | yes | after a use |
 
 ## Outputs
 

@@ -68,7 +68,7 @@ It promises nothing about a customer who has left (open question 6), or about wh
 
 ## Error behaviour
 
-`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised here: the row is drawn (open register 4, pt4-020). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

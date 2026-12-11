@@ -4140,9 +4140,9 @@ access_capabilities:
   roles:
   - pt:role/domain-modeler
 - id: pt:access/shared-model-registration
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording reuse authorizations and adoption declines
+  description: Record the governing team's authorization or refusal of another product's reuse of a model it governs, and share a decision not to adopt a registered model when the team chooses to.
+  described: true
   permissions:
   - pt:permission/shared-model-registration/record-reuse-authorization
   - pt:permission/shared-model-registration/record-adoption-decline
