@@ -1,0 +1,13 @@
+---
+id: mgmt:review/open-register-4-round-3/mgmt-strategy-governance
+status: draft
+owner: Management Team
+---
+
+# Round 3: mgmt-strategy-governance
+
+One item names this agent: C39 (with pt4-077). The wording below is a **Proposal** inside Product portfolio management; it decides nothing and needs agreement from `mgmt-finance-investor-relations`. No figure, limit or period is given (P-56 leaves the figures for later).
+
+| Id | Response | Wording | Reason |
+| --- | --- | --- | --- |
+| C39 (with pt4-077) | **Objection** to the `mgmt-finance-investor-relations` wording as written, with a wording I could live with. | **Proposal (bridge):** Capital planning sets the funding envelope for the whole portfolio: the capital available for ventures and any conditions on its use (cash, treasury and financing conditions). Product portfolio management sets each venture's envelope (its amount, time box and milestones) within that portfolio envelope, at the investment decision. A venture envelope that would go beyond the portfolio envelope or its conditions goes back to Capital planning before the investment decision is made. The venture envelope then travels from Product portfolio management as the precondition of first-member choice and the first budget. | What I cannot live with is Capital planning setting "the envelope's amount and conditions" for each venture. The Board's P-56 (`open-register-3/FINAL-SET.md`, option A) says in so many words that "Product portfolio management sets an envelope, time box and milestones"; giving the venture's amount to Capital planning would contradict a recorded Board decision, not read it. The bridge keeps everything Finance relies on: the domain map's "funding envelopes for the portfolio" stays in Capital planning (`domain-map.md`, Capital planning row), and the survey decision Finance & Investor Relations 1 (`decisions-steward-survey.md`: the envelope "from Capital planning travels through Product portfolio management") holds, because the portfolio envelope comes from Capital planning and passes through portfolio management. Capital planning's say over the venture's money is kept by the go-back rule, so no venture can be funded beyond the capital Finance makes available. **What would change my mind:** The Board reading P-56 as "Product portfolio management applies an envelope Capital planning sets per venture"; I would then accept the Finance wording. If C39 stays contested, it follows the Management agents' route (Business Support coaching, then the Founder agents, then The Board) and, because it changes a capability's owner, also goes to the steward now. |
