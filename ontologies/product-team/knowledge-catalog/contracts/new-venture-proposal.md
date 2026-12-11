@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-36; C-08)
 ---
 
 # New venture proposal: capability contract
@@ -55,8 +56,9 @@ Promises Product portfolio management that a venture proposal it receives from a
 2. A proposal the team has not agreed by consensus is never submitted ("A proposal without the team's consensus is not submitted").
 3. A proposal authorizes nothing: no venture is started, no product mandate is replaced and no funding or people are committed on a proposal ("A submitted proposal starts no venture"; domain map, reserved column).
 4. The venture decision is held by the proposing team as the Management Team made it, a decline with its reasons; the capability neither makes nor changes the decision ("The proposing team receives the venture decision").
+5. A proposal is not judged here against incubation criteria. Those are set per venture: Product portfolio management sets the envelope, time box and milestones when it authorizes the venture, within the portfolio envelope Capital planning sets; there are no company-wide figures; unless the authorization says otherwise, a review (never automatic closure) opens when losses exceed the envelope for two consecutive quarters or a milestone is missed by more than one quarter (fourth open register P-36, pt4-077, and C-08, The Board, 11 December 2026; draft; figures not checked against a Durion number). A received authorization carries them to the team (guarantee 4). No scenario.
 
-It promises nothing about how or when the Management Team decides, or against which criteria (open question 3).
+It promises nothing about how or when the Management Team decides (open question 3).
 
 ## Error behaviour
 
@@ -68,7 +70,6 @@ It promises nothing about how or when the Management Team decides, or against wh
 | A decision is to be recorded and no proposal has been submitted | `pt.not-ready.venture-proposal-not-submitted` | Nothing is held as a venture decision | Submit the proposal first |
 | A proposal is looked for and none exists | `pt.not-found.venture-proposal-not-found` | Nothing is returned as a proposal | Check whether one was prepared |
 | A submitted proposal is to be withdrawn, or a declined one submitted again | `pt.undecided.venture-proposal-withdrawal-or-resubmission` | Open: the submitted proposal and any decision stay as they are | Stops and raises the open question (open question 4) |
-| The caller asks whether the proposal meets the incubation criteria, or for their figures | `pt.undecided.incubation-criteria-undefined` (narrowed by P-56, pt3-061: the form is decided, the figures are not) | Open: no figure is assumed. Product portfolio management sets the envelope, time box and milestones when it authorizes a venture; a proposal is not judged against them here | Stops and raises the open question (domain map, open question 5) |
 
 A decline by the Management Team is not an error of this capability: it is an outcome, held under guarantee 4. Its code, if any, belongs to the contract for `mgmt:capability/new-venture-authorization`.
 
@@ -105,7 +106,7 @@ The Management Team's consensus decision-making at stage 3 of `mgmt:journey/new-
 
 1. How a proposal from the Technical Team or the Management Team (named in the journey's trigger) is prepared: this capability belongs to a Product Team.
 2. Whether each part is a condition of submission.
-3. What a proposal must contain and what it is decided against; incubation criteria are not defined.
+3. What a proposal must contain and what it is decided against. *Settled for incubation criteria (fourth open register P-36 and C-08, 11 December 2026):* set per venture at authorization, with a standing default review (guarantee 5); `pt.undecided.incubation-criteria-undefined` is no longer raised here.
 4. Withdrawal, resubmission, and what the team may do while the decision is pending.
 5. Whether a proposal may name people.
 6. The Product Team's consensus to propose has no stage in `mgmt:journey/new-venture-to-running-team` (it is stage 5 of `pt:journey/new-product-proposal`).

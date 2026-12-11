@@ -68,7 +68,7 @@ operations:
       legal hold covering the records through Legal hold handling, and the Compliance officer has
       decided what is to be investigated. Governance is then told that an investigation of someone
       in Accounting & financial reporting is open, for the board, whoever is investigated, and
-      Accounting & financial reporting is told only what to preserve.
+      Records management & retention is told only what to preserve (fourth open register, C-06).
     when_not_to_use: >-
       Never before the engagement is in place or before the legal hold is requested, and never by or
       with an AI agent. It involves no one in Accounting & financial reporting, gives the person
@@ -82,7 +82,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "Requested directly by Compliance through bss:capability/legal-hold-handling at stage 3 of mgmt:journey/suspected-financial-fraud (open register 2, mgmt2-034). Compliance holds the hold notice (confirmations of 10 December 2026, point 5)."
+        note: "Requested directly by Compliance through bss:capability/legal-hold-handling at stage 3 of mgmt:journey/suspected-financial-fraud (open register 2, mgmt2-034). Compliance holds the hold notice (confirmations of 10 December 2026, point 5). The request carries the Compliance officer's recorded judgement that implication of Accounting & financial reporting cannot be ruled out, so the Records manager places the hold (fourth open register, R-01)."
       - fact: "The engagement of the investigator"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -92,6 +92,11 @@ operations:
         personal_data: true
         required: always
         note: "The confidentiality and conflicts declaration, and that the investigator reports only to Compliance (third open register, P-21)."
+      - fact: "The record of the investigator's choice"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "At least two firms' proposals, each checked against P-21's tests with evidence; the choice on fit, availability and cost, with reasons; nobody implicated took part; the board's confirmation, without them, where a founder or a board member is implicated (fourth open register, P-04)."
     outputs:
       - fact: "The instruction to the outside investigator"
         to: "external party: outside investigator"
@@ -104,11 +109,11 @@ operations:
         personal_data: false
         note: "Whenever someone in Accounting & financial reporting is investigated, for the board through mgmt:capability/board-reporting (open register 2, mgmt2-031; confirmations of 10 December 2026, point 20); Governance acts on none of the findings."
       - fact: "What to preserve"
-        to: "mgmt:subdomain/accounting-financial-reporting"
+        to: "bss:subdomain/records-management-retention"
         personal_data: false
-        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). On the row Compliance to Accounting & financial reporting, received by mgmt:operation/finance-system-configuration/record-preservation-instruction, not by financial-fraud-investigation (second confirmation cycle, Q-028; command confirmed by The Board, C-06 item 5). Sent as the event records-to-preserve-named on the contract compliance-to-accounting-financial-reporting-records-to-preserve (third open register, mgmt3-016). Records management & retention does not tell Accounting & financial reporting directly."
-    preconditions: [1, 2, 5, 6]
-    guarantees: [1, 2, 7, 9, 10, 11, 12, 13]
+        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). The Records manager places the hold on this branch, so the instruction goes to Records management & retention, not to Accounting & financial reporting (fourth open register, R-01 and C-06). Sent as the event records-to-preserve-named on the contract compliance-to-records-management-retention-records-to-preserve, which replaces the retired contract to Accounting & financial reporting. The consuming operation in bss:capability/legal-hold-handling is not named (C-06 names the subdomain only)."
+    preconditions: [1, 2, 5, 6, 7]
+    guarantees: [1, 2, 7, 9, 10, 11, 12, 13, 14, 15]
     errors:
       - "mgmt.declined.outside-investigator-not-qualified"
       - "mgmt.not-ready.outside-investigator-not-engaged"
@@ -122,7 +127,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only an investigator that is independent, competent and bound is instructed (third open register, P-21; contract guarantee 13); how Compliance chooses among those that qualify is open (contract open question 1). Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve (confirmations of 10 December 2026, point 5; contract guarantee 12)."
+    open_note: "Only an investigator that is independent, competent and bound is instructed (third open register, P-21; contract guarantee 13), chosen by comparing at least two firms (fourth open register, P-04; guarantee 14); both are marked needs evidence (E-07). Compliance holds the hold notice and only what to preserve leaves it, to Records management & retention (contract guarantees 12 and 15). Whether anything still goes to Accounting & financial reporting about the records on this branch is open (contract open question 6)."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/record-investigation-findings"
     purpose: "Record the facts and the loss the outside investigator has established."
@@ -237,13 +242,13 @@ operations:
 events:
   - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"
     direction: emits
-    fact: "Which records Accounting & financial reporting must preserve under the legal hold Compliance requested; never the hold notice and never who is implicated"
+    fact: "Which records must be preserved under the legal hold Compliance requested and the Records manager places; never the hold notice and never who is implicated"
     personal_data: false
-    cross_domain_contract: "mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve"
-    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-records-management-retention-records-to-preserve"
+    counterpart: "bss:subdomain/records-management-retention"
     operation: "mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction"
 
 open_questions:
-  - "One event is defined, for what to preserve (third open register, mgmt3-016); its consumer, record-preservation-instruction in finance-system-configuration, is mgmt-finance-investor-relations' to add. No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
+  - "One event is defined, for what to preserve (third open register, mgmt3-016). Since the fourth open register (C-06) it goes to Records management & retention; its consumer in bss:capability/legal-hold-handling is bss-data-management-security's to name, and the consumes entry on record-preservation-instruction in finance-system-configuration no longer applies to this branch (mgmt-finance-investor-relations). No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."
   - "The permissions for these operations are assembled by `generate_tools.py`; the codes marked new in the contract are listed in the apply notes of the open registers."

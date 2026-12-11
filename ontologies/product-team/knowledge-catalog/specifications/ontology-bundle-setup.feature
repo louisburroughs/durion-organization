@@ -12,6 +12,9 @@
 # Decided (open register 3, FINAL-SET pt3-045 oq 2, oq 6 and conflict A4): each steward is recorded as a role id,
 # never a named member; a prefix is checked against the shared model registry before setup records it, and the
 # team records the new prefix there (the registry approves nothing). Scenarios 7 and 8.
+# Decided 11 December 2026 (fourth open register, pt4-064): a two-way row with the shared model registry carries the
+# prefix check and the new prefix entry; no scenario changes. (R-15, pt4-089): the Catalog steward prepares and records,
+# the team approves by consensus, recorded as "the team" with the decision record id. Scenario 9.
 Feature: Ontology bundle setup
 
   Scenario: The bundle is set up on the team's own decisions
@@ -63,3 +66,11 @@ Feature: Ontology bundle setup
     When the bundle is to be set up
     Then the prefix is not recorded for the bundle
     And the team is asked to decide another prefix
+
+  # Basis: fourth open register, R-15 (pt4-089; The Board, 11 December 2026); R-39 (third open register)
+  Scenario: The setup is approved by the team's consensus and recorded as the team
+    Given the Catalog steward has prepared the bundle setup
+    When the setup is approved
+    Then the approval is the team's consensus decision
+    And the catalog version history records the approver as "the team" with the decision record id
+    And no person is recorded as having approved the setup alone

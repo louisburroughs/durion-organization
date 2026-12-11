@@ -7,10 +7,12 @@
 #          "Production operations"),
 #          ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator, stages 1 and 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 2, 3 and 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 2, 3 and 8),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-14, tech3-051),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-052)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: the row the referral to Business Support takes; how a fault report arrives; the
+# Not covered, because undecided: how a fault report arrives; the
 # warning's route; adopters the register does not show; what happens to the faulty version. See Open questions in
 # capabilities/generator-fault-notification.md.
 Feature: Generator fault notification
@@ -55,6 +57,19 @@ Feature: Generator fault notification
     Then it is referred to Business Support's Data Management & Security
     And whether it is a security incident is left to Business Support
     And the warning to the adopting teams is not held back for the referral
+
+  Scenario: A security-relevant generator fault is referred once to Vulnerability tracking
+    Given the MCP generator maintainer has confirmed a fault in a released generator
+    And the fault lets a person or agent act beyond its permissions, exposes or could expose data or secrets, bypasses a login, permission or logging control, or matches a published vulnerability
+    When the MCP generator maintainer approves the warning
+    Then the fault is referred once, with no personal data, to Business Support's Security operations & incident response for vulnerability tracking
+    And the warning to the adopting teams is not held back for the referral
+
+  Scenario: A generator fault in doubt is referred
+    Given the MCP generator maintainer has confirmed a fault in a released generator
+    And it is not clear whether the fault meets any of the tests for a security-relevant fault
+    When the MCP generator maintainer approves the warning
+    Then the fault is referred once to Security operations & incident response
 
   Scenario: A wrong catalog that comes from a team's own files is not a generator fault
     Given a Product Team's MCP tool catalog is wrong because of its own OpenAPI.yaml or permissions.yaml

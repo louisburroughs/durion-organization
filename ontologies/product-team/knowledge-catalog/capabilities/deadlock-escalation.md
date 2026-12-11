@@ -29,6 +29,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (section 2; P-17; R-34, R-40, R-42)
   - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-01 to K-07)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-038, bss4-059, C54)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-09, P-34, P-35, R-12)
 ---
 
 # Deadlock escalation
@@ -50,7 +52,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions". It sends the matter to the Management Team and records the Management Team's decision (The Board, E-3; R-40, R-42, 10 December 2026).
 - **Contributing, in the graph:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team". Under E-3 that submission and recording are the Consensus facilitator's; the graph text is for the steward to change.
 - **Any member of the team** may decide to escalate once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7; P-17); the members own the case (graph mode reason). No role is added for a team member as such (R-34, The Board's choice).
-- **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. Which Management role receives the escalation is not recorded.
+- **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. The Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives the escalation, checks that facilitation took place, frames it for the Management Team's consensus and records the decision; the CEO stays accountable for the process (The Board, R-12, 11 December 2026; R-20).
 
 ## How it is done
 
@@ -80,11 +82,11 @@ Settled by the sources:
 - **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; a member decides to escalate and the members own the case (graph mode reason, a candidate; Strategy & Governance 7).
 - **An unfulfilled commitment goes to a TMLU review or direct renegotiation first.** That step is a condition before the team escalates; Business Support's coaching stays offered and is never a condition (steward survey, Management 10, 7 December 2026).
 - **Business Support does not escalate for the team.** Its guidance on which steps remain declines to decide or to escalate (`bss:catalog/contract/escalation-readiness-guidance`, guarantee 3; code `bss.declined.escalation-decision-stays-with-team`). Asking for that guidance is not a condition of escalating.
-
-Not settled; each is an open question:
-
-- What an escalation holds.
-- The team resolves the issue itself after escalating.
+- **A deadlock is persistent once facilitation has ended.** There is no separate test: once Business Support's facilitation has been tried and has ended, and the team states it still has no consensus, the matter may be escalated (The Board, P-34, 11 December 2026; P-17).
+- **What an escalation holds.** Six items, in order: the decision needed, the options and the date needed; why it belongs to the team and is not a reserved matter; the steps taken, including that facilitation was held and has ended (with the date of the help-ended notice), with no content of coaching or facilitation; the positions, without naming members unless a member asks to be named; whether it is a hiring decision; and only the personal data the matter needs (The Board, P-35, 11 December 2026).
+- **The team resolves the issue itself after escalating.** The team's consensus stands: the Consensus facilitator records it and withdraws the escalation, telling Governance only that the matter is settled in the team, and when. A decision handed back before the withdrawal stands as recorded; one that arrives after it is not recorded (fourth open register, pt4-038).
+- **The Board's answer on a referral.** Where the Management Team could not agree and referred the matter to The Board, The Board's answer reaches the team on the same row as the Management Team's decision and is recorded as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus; on a hiring decision it is input (fourth open register, bss4-059; C54).
+- **A stalled escalation.** The team is told at once if the Management Team finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after; each notice says only that the matter has stalled and at which step (The Board, P-09, 11 December 2026).
 
 ## Rules it depends on
 
@@ -107,16 +109,16 @@ Not settled; each is an open question:
 
 ## Personal data
 
-An unresolved issue may concern named members (a disagreement over a TMLU commitment) or candidates (a selection). Which facts an escalation may hold is open. The team's record of the issue and of the steps taken is held in the team, in Consensus decisions & escalation. None of it is stored in this repository.
+An unresolved issue may concern named members (a disagreement over a TMLU commitment) or candidates (a selection). An escalation holds only the personal data the matter needs: a candidate by applicant reference only, a member named only if that member asks, and nothing about health, family or other protected matters (P-35). The team's record of the issue and of the steps taken is held in the team, in Consensus decisions & escalation. None of it is stored in this repository.
 
 ## Open questions
 
 1. **Escalation procedure.** Settled (Strategy & Governance 7; second-register confirmation 16): direct discussion and consensus facilitation first, then any member may escalate. Settled (P-17, third open register): no test of being stuck; Business Support checks only that facilitation took place. The journey's stage 3 gap is for the steward.
 2. **Steps that must come first.** Settled: for every matter direct discussion and consensus facilitation, coaching only where it applies (Strategy & Governance 7); for an unfulfilled commitment also a TMLU review or direct renegotiation (steward survey, Management 10).
 3. **The decision to escalate.** Settled (Strategy & Governance 7): any member may escalate, alone, once facilitation has failed.
-4. **What an escalation holds,** and how a matter resting on a member's TMLU or on candidates is put to the Management Team.
+4. **Settled: what an escalation holds** (The Board, P-35, 11 December 2026; pt4-076). See Exceptions.
 5. **Settled: the decision on other matters** (The Board, E-2 and K-03, 10 December 2026, superseding Strategy & Governance 6 and pt2-039 on this point): the Management Team's decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and not on a hiring decision, where it is input (Exceptions). The journey's outcome reads "The matter is resolved, by the team or by the Management Team" (graph text), which fits E-0.
-6. **After escalating.** What happens when the team reaches consensus itself after escalating. The earlier settlement for a matter the team still could not agree after the return (to The Board with each member's position, tech-066) is superseded by E-0 to E-3. Settled by K-04: when a hiring decision still has no consensus after the Management Team's input, no vacancy is opened, nobody is handed over, and the team may withdraw the need.
-7. **The receiving role.** Which Management Team role receives a Product Team's escalation. Role question, for the Management domain map's open questions. Settled on the team's side: the Consensus facilitator sends and records (E-3; R-40, R-42). On the Management side the Management Team's Consensus facilitator records a referral to The Board (K-07).
+6. **After escalating.** Settled (pt4-038, fourth open register, 11 December 2026): when the team reaches consensus itself after escalating, it withdraws the escalation (see Exceptions). The earlier settlement for a matter the team still could not agree after the return (to The Board with each member's position, tech-066) is superseded by E-0 to E-3. Settled by K-04: when a hiring decision still has no consensus after the Management Team's input, no vacancy is opened, nobody is handed over, and the team may withdraw the need.
+7. **Settled: the receiving role** (The Board, R-12, 11 December 2026; pt4-085): `mgmt:role/management-consensus-facilitator` receives a Product Team's escalation. Settled on the team's side: the Consensus facilitator sends and records (E-3; R-40, R-42). On the Management side the Management Team's Consensus facilitator records a referral to The Board (K-07).
 8. **Settled: referral of a reserved matter** (open register 2, Q-046, 10 December 2026). A reserved matter is referred, not escalated (Strategy & Governance 7), so it raises `pt.not-permitted.matter-reserved-outside-team` here; `pt.undecided.escalation-without-failed-consensus` is no longer raised. The stage 6 `uses` of this capability in `bss:journey/compliant-path-design` is removed (bss3-039, third open register; `pt-management` and `mgmt-risk-compliance` consent); that journey's gap stays `bss-legal`'s.
 9. **Law.** No legal point is stated. Whether an escalated workplace disagreement creates duties for the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

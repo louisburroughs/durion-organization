@@ -11,12 +11,13 @@
 #          ontologies/management/knowledge-graph/graph.yaml (mgmt:capability/bonus-payout, mode reason),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3, 4),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-049; P-47; P-59)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-049; P-47; P-59),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-044; P-08)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, mgmt:catalog/policy/tax-withholding-on-a-bonus
 # Scope: paying the bonus allocations a team passes on (written from pt:journey/bonus-structure-and-payout,
 # stage 4; every team's allocation takes the same route, steward survey Human Resources 13).
 # Not covered: the pay run, its approval and the posting to the books.
-# Not covered, because undecided: where the bonus portion comes from; how a leaver's pro rata part is counted (a leaver is paid pro rata, K-15); the pay
+# Not covered, because undecided: where the bonus portion comes from; the pay
 # cycle; whether a paid bonus may ever be recovered (P-47: decide later); state and provincial tax,
 # wage and overtime rules.
 # See Open questions in capabilities/bonus-payout.md.
@@ -92,8 +93,27 @@ Feature: Bonus payout
 
   Scenario: Nothing is paid while the team's consensus fails
     Given a team has not reached consensus on its bonus allocation
+    And the Management Team has made no binding decision on it
     When an allocation from the team reaches Payroll & benefits
     Then nothing is paid on it
+
+  Scenario: An allocation set by a binding Management Team decision is paid by the same route
+    Given a team and Business Support's facilitation have both failed to settle the team's bonus allocation
+    And the Management Team's binding decision on the allocation is recorded by the team's Consensus facilitator
+    And the allocation passed to Payroll & benefits states its basis as "Management Team decision, K-03, K-06"
+    And each person the allocation names is on payroll
+    When the allocation is checked before money moves
+    Then the decision is accepted as recorded
+    And each allocated bonus is paid through payroll by the same route as a team's consensus allocation
+
+  Scenario: A leaver's part is counted in calendar days in the team
+    Given a person was employed and a member of the allocating team for part of the bonus period
+    And the person has left before the bonuses are paid
+    When the person's bonus is worked out before money moves
+    Then the person is paid the allocated bonus times the days the person was both employed and a member of the team in the period, divided by the days in the period
+    And days on paid leave count as days employed
+    And the part is paid in the normal pay run, with withholding
+    And the unpaid rest stays in the team's share
 
   Scenario: An allocation already in a pay run is revised by a new record, never edited
     Given a team's bonus allocation has been taken into a pay run

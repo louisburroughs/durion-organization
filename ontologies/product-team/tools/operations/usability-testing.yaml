@@ -98,13 +98,13 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
         required: always
-        note: "Research privacy safeguards (Product Development 15; conflict 24): consent, restricted access, only aggregates leaving the repository, retention under Records management & retention's schedule. The period itself is set in that schedule, not here (contract open question 4)."
+        note: "Research privacy safeguards (Product Development 15; conflict 24): consent, restricted access, only aggregates leaving the repository, retention under Records management & retention's schedule. Periods cited in contract guarantee 6: recordings 90 days after findings, masked notes 2 years (P-52); other raw material 12 months after the study (P-12; K-20); consent records the material plus 12 months (C-03). Draft, needs evidence."
     outputs:
       - fact: "The usability findings"
         to: "pt:subdomain/product-design-ux"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "pt.not-found.design-not-found"
       - "pt.not-permitted.production-data-in-development-store"
@@ -156,6 +156,6 @@ operations:
 events: []
 
 open_questions:
-  - "No operation recruits participants, records their agreement or disposes of session material: the safeguards and retention are not recorded (contract open question 4)."
+  - "No operation recruits participants, records their agreement or disposes of session material. The retention periods are now cited (contract guarantee 6; P-52, P-12, K-20, C-03; fourth open register pt4-065 option B); a disposal operation for the product research repository is not designed yet (open point for the steward)."
   - "The personal-data flags assume findings identify no participant; a proposal not reviewed by Data Management & Security."
   - "No event is written: no cross-domain contract carries findings or needs between Product design & UX and Customer feedback & discovery."

@@ -16,9 +16,10 @@
 # decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7);
 #            ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7, 10 and 11);
 #            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056);
-#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-64)
-# Not covered, because undecided: a check against a limit whose draft value (one month's fees, P-31) is not yet
-# published and whose dollar cap is not set; whether the decision is one role's or the team's by consensus; a credit or refund due at a
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-64);
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-17)
+# Not covered, because undecided: a check against a limit whose draft value (one month's fees, P-31; its meaning,
+# P-17) is not yet published and whose dollar cap (rule P-03) has no dollar amount until the budgets are approved; whether the decision is one role's or the team's by consensus; a credit or refund due at a
 # subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost
 # reaches the team's budget. See Open questions in capabilities/service-credit-and-refund-decisions.md.
 Feature: Service credit and refund decisions
@@ -86,6 +87,16 @@ Feature: Service credit and refund decisions
     When it is measured against the team pricing limit
     Then the amount counted is the new amount plus every discretionary credit or refund to that customer in the last 12 months
     And credits promised in the signed contract are not counted
+
+  # Open register 4, P-17 (The Board, 11 December 2026; draft): what "one month's fees" means. The dollar cap
+  # (P-03) applies on top, but its dollar amount is not known until the budgets are approved, so no scenario checks it.
+  Scenario: One month's fees is the current monthly fee for the product concerned
+    Given a credit or refund is considered for a customer
+    When "one month's fees" is worked out for the team pricing limit
+    Then it is the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes
+    And for a yearly plan it is one twelfth of the yearly fee for the current plan year
+    And only the fee for the product the credit or refund concerns counts
+    And one-off fees for setup, migration or training are left out
 
   Scenario: A service credit after a breach is decided here within the team pricing limit
     Given a breach has affected a customer and a service credit, including one in a settlement, is asked for

@@ -9,10 +9,11 @@
 #          engagement signals, both ways),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/benefits-programme-renewal stage 1;
 #          mgmt:journey/engagement-and-retention-review stage 1),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
-# rules: none in a catalog; the recorded statements are listed in capabilities/engagement-measurement.md
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17; mgmt4-047)
+# rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only (P-15, applied by mgmt4-047); the other
+#        recorded statements are listed in capabilities/engagement-measurement.md
 # Not covered, because undecided: what the anonymous survey asks, of whom and how often;
-# the privacy limits AI works within; the level of aggregation and a group too small for one; a person who does
+# the privacy limits AI works within; levels of aggregation other than the P-15 threshold; a person who does
 # not take part; a signal that holds a complaint; what a team learns about itself; how long answers are kept.
 # See Open questions in capabilities/engagement-measurement.md.
 Feature: Engagement measurement
@@ -50,3 +51,11 @@ Feature: Engagement measurement
     Given patterns from coaching are offered as engagement signals
     When they have not passed a privacy check
     Then they are not taken in
+
+  Scenario: No engagement aggregate is reported for a group of fewer than 5 people
+    Given engagement signals have been gathered
+    And one group in the aggregate has fewer than 5 people
+    When the signals are shared or read in aggregate
+    Then no figure is given for that group alone
+    And the group is merged with another group or withheld
+    And the reason is sent to Enterprise risk

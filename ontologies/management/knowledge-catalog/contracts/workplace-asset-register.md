@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-042, P-45)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-05, mgmt4-065)
   - mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned
 ---
 
@@ -42,6 +43,7 @@ Promises whoever recovers a departing employee's technology that the register te
 | --- | --- | --- | --- |
 | What the departing employee holds | Which workplace devices and company software the register shows as held by the person | Workplace technology & support (Joiner and leaver setup; Workplace technology administrator) | yes; held in Workplace technology & support |
 | The register brought up to date | That each recovered device and each released piece of company software is no longer held by the person, with the device's state | Workplace technology & support. Open: who else is told (entry, open question 6) | yes |
+| The renewed request for a decision on an overdue device | That a device has stayed still pending for more than 30 calendar days: the device id and the overdue flag only (P-05, guarantee 9) | Employment & separation, on the two-way row with Workplace technology & support (C-20) | no |
 
 ## Preconditions
 
@@ -59,6 +61,7 @@ Promises whoever recovers a departing employee's technology that the register te
 6. A device's return is shown on the confirmation of the role holder who received it alone; no further agreement is asked (Shared Operations other 18; "A returned device is shown on the role holder's confirmation alone").
 7. Company software is shown as released only once the legal hold check has cleared, since no licence is released before then (Shared Operations 14).
 8. A device not returned is shown as still pending once it counts as not returned, and then with the asset status Employment & separation's decision gives (written off, recovered or still pending); the register records the device id and the status only, never a reason, a deduction or any fact about the person (third open register, mgmt3-042; "A device not returned shows the asset status that comes back").
+9. A device stays "still pending" for at most 30 calendar days after it was recorded as not returned. After that, the register flags it as overdue and Employment & separation is asked again for a decision, with the device id and the overdue flag only. The device stays locked remotely the whole time (The Board, P-05, mgmt4-065, fourth open register, draft; the figure is internal and not checked against any law; "A device still pending after 30 days is flagged overdue and the decision is asked for again").
 
 ## Error behaviour
 
@@ -95,7 +98,7 @@ Access revocation (`bss:capability/access-revocation`) is in the same stage; no 
 
 ## Open questions
 
-1. A device that is not returned (entry, open question 1). Decided: who decides what follows (Employment & separation) and when a remote wipe may follow (The Board, C-20); when it counts as not returned (P-45); what the register shows: the asset status that comes back, written off, recovered or still pending (third open register, mgmt3-042; guarantee 8). Still open: how long a status may stay "still pending".
+1. A device that is not returned (entry, open question 1). Decided: who decides what follows (Employment & separation) and when a remote wipe may follow (The Board, C-20); when it counts as not returned (P-45); what the register shows: the asset status that comes back, written off, recovered or still pending (third open register, mgmt3-042; guarantee 8). How long a status may stay "still pending" is decided (The Board, P-05, mgmt4-065, fourth open register: at most 30 calendar days, then flagged overdue and asked again; guarantee 9). Whether money may be deducted from final pay for a device is Employment & separation's question and depends on US state wage law (evidence row mgmt4-077, still open; The Board, E-03: its hosts are kept listed to be read later).
 2. Which states an asset may be in (entry, open question 2).
 3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 6 (entry, open question 3).
 4. The leaver signal has no context-map row, and precondition 1 rests on it (entry, open question 4).

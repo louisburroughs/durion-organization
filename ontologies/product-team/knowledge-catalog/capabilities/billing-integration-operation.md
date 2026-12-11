@@ -81,6 +81,8 @@ Settled by a recorded decision or a domain map:
 - **Activating a subscription and putting it in place in the billing service are not part of it.** Subscription order handling does both, once a payment method is usable (Go-to-Market 3).
 - **Service credits and refunds are not issued here.** Customer success & accounts decides them; Revenue collection & billing operations issues them through central billing (Decisions from review).
 - **Prices and plans are not configured here.** The team agrees and publishes them in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (Go-to-Market 5). This capability changes only how the product is connected to the billing service.
+- **A resumption still pending 4 hours after payment is confirmed is not timed here.** The resumption is applied at once and reported back; Revenue collection & billing operations counts P-33's 4 hours (draft, needs evidence) and raises the incident if the cause is on the product side, and the team then handles it in Incident response like any other incident (fourth open register, pt4-058 (b); contract guarantee 6).
+- **No payment card data is held in the product.** Card data stays with the third-party billing provider; at most a provider token, the last four digits and the card type, only where a report needs them (P-19, fourth open register; contract guarantee 7).
 
 Not settled; each is an open question:
 
@@ -94,7 +96,7 @@ No catalog rule entry covers this capability yet. Recorded statements it rests o
 - "Customers pay subscription fees by card on file or prepayment, so there is no customer credit, and non-payment stops service" (Decisions from review).
 - The decision that Revenue collection & billing operations stops and resumes service on non-payment (Decisions from review).
 - "The Technical Team runs nothing for the team" (Product Team context map, section 4): the standard billing integration is supplied; the team embeds and runs it.
-- Business Support's security and privacy policies are constraints the team accepts as they are (context-map design principle 3). No policy on billing or payment data is written in a catalog (open question 4).
+- Business Support's security and privacy policies are constraints the team accepts as they are (context-map design principle 3). P-19 (The Board, 11 December 2026: Durion holds no payment card data) is draft rule text for those policies; no catalog policy entry holds it yet (open question 4).
 
 ## Used by
 

@@ -9,7 +9,8 @@
 #          to Records management & retention, Legal hold requests),
 #          graph node bss:capability/legal-hold-requests (description, mode reason and relates_to
 #          edges, candidate); bss:journey/legal-hold, stage 1,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (R-01, C-06)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service

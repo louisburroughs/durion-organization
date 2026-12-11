@@ -11,7 +11,7 @@ context_map_link:
   carries: "Consensus facilitation when the Technical Team's own consensus fails on any matter"
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, tech:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064)]
 ---
 
 # Consensus facilitation & escalation support to the Technical Team's Consensus decisions & escalation, consensus facilitation: cross-domain contract
@@ -56,8 +56,10 @@ This is a **service the team requests**, never an approval gate. "Help has ended
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Consensus facilitation | none yet | *Proposed* term; reported for the glossary |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome |
+| Consensus facilitation | Business Support | `bss:term/consensus-facilitation`; the entry is to be widened from hiring to every matter a team cannot settle by consensus (Coaching & Advice 1; fourth open register, bss4-064) |
+| Facilitated discussion | Business Support | `bss:term/facilitated-discussion` (bss4-064) |
+| Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
+| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (bss4-064) |
 | Steps already taken | Business Support; Technical | Both glossaries hold it |
 
 ## Error behaviour

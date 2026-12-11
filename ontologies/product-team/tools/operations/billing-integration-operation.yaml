@@ -41,13 +41,13 @@ operations:
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
         required: always
-        note: "Personal data where the customer is an individual; which facts pass is open (contract open question 4)."
+        note: "Personal data where the customer is an individual; no payment card data ever passes (P-19, guarantee 7); which other facts pass is open (contract open question 4)."
     outputs:
       - fact: "Report that a stop or resumption was applied"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [3]
+    guarantees: [3, 6, 7]
     errors:
       - "pt.not-ready.billing-integration-not-running"
       - "pt.provider-unavailable.standard-billing-service-not-reachable"
@@ -240,4 +240,5 @@ open_questions:
   - "The mode is deterministic, which needs no approval block. The three change operations carry one because the graph's secondary mode and its reason have a role approve each change; whether that holds is for the steward (contract open question 6)."
   - "The only event is the consumed release of the standard billing integration (open register 2, confirmation 23), emitted since the second confirmation cycle in Component maintenance and release instead of component-release-published for this component, so one release gives one event (Q-122, the form pt-product-development preferred and tech-architecture-standards applied). Billing data and the subscription in place are carried by Subscription order handling (Go-to-Market 3); the stop or resumption from Revenue collection & billing operations has no event id agreed on both sides."
   - "Putting the subscription in the billing service belongs to Subscription order handling (Go-to-Market 3); the former record-subscription-in-billing-service operation was removed."
-  - "Which facts about a customer's means of payment pass through the integration, and the policy they fall under, are not recorded (contract open question 4); the personal-data flags are provisional."
+  - "Which facts about a customer's means of payment pass through the integration is partly settled: no payment card data is held (P-19, guarantee 7); the rest is open (contract open question 4) and the personal-data flags are provisional."
+  - "P-33's 4 hours are counted in Revenue collection & billing operations, which raises the incident; no operation here keeps a clock (guarantee 6; fourth open register, pt4-058 (b))."

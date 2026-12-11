@@ -19,6 +19,7 @@ sources:
   - bss:catalog/capability/team-risk-reporting
   - tech:catalog/capability/team-risk-reporting
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, mgmt4-042, mgmt4-048, P-22)
 ---
 
 # Team risk reporting
@@ -34,8 +35,8 @@ Enterprise risk, where the report is received, sits in a different domain of the
 ## Inputs and what stays outside
 
 - **The residual key-person dependency and continuity input** from [Key-person dependency management](key-person-dependency-management.md) (Responsibilities & TMLUs, same domain), by responsibility, naming no member; a group too small to hide a person is merged or withheld, with the reason given (Risk & Compliance 5 and 7; [people risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md)).
-- **Risks to the team's own work** that its plan and progress show (Project management, same subdomain). *Proposed*, mirroring the other teams' capabilities; no decision lists what the report holds, which is Enterprise risk's policy content.
-- **Risks to the team's own operating budget** (Team budget & profit-share allocation, same domain). *Proposed*, mirroring the other teams; no decision names it.
+- **The items of P-32's list**, each when there is one (fourth open register mgmt4-042): top risks, AI agent risk, delivery risk (what the team's plan and progress show, from Project management; formerly "risks to the team's own work"), security and vendor dependencies, and changes and treatments since the last report. A risk to the team's own operating budget (Team budget & profit-share allocation, same domain) is reported under top risks, not as a separate input.
+- **What a team risk is** follows The Board's one definition for every team (fourth open register P-22, 11 December 2026): something that may or may not happen and would harm the team's agreed work, its agreed operating budget, or its commitments to customers and other teams; stated in the team's own words and rated low, medium or high for likelihood and for harm; never naming one person.
 
 **What stays outside.** An event-driven report (for example an emergency or an incident) keeps its own route to Enterprise risk. Aggregate people risk for the corporation is reported by Organizational well-being (`mgmt:capability/aggregate-people-risk-reporting`), not here; this capability carries only the Management Team's own report.
 
@@ -96,10 +97,11 @@ None is reported. The residual key-person dependency can point to one member in 
 ## Open questions
 
 1. *Settled (The Board, third open register P-32, mgmt3-076, 10 December 2026):* quarterly, within 15 working days of the quarter's end; the report holds top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (contract guarantee 9). Enterprise risk's policy content; no catalog policy states it yet.
-2. **What a team risk is**: no definition or rating scale is recorded; the enterprise risk taxonomy is not defined.
+2. *Settled (The Board, fourth open register P-22, 11 December 2026):* what a team risk is and how it is rated (contract guarantee 11). The enterprise risk taxonomy is still not defined.
 3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* see Roles. The graph's `owned_by` edge is still to be added.
-4. **A team too small to hide a person**: the size is set: no group under 5 is reported, and a smaller group is merged or withheld with the reason sent to Enterprise risk (The Board, P-15, mgmt3-084 with bss3-062, 10 December 2026). The Management Team may itself be smaller than that, so its key-person dependency may always be merged or withheld; what then reaches Enterprise risk beyond the reason is not recorded.
+4. **A team too small to hide a person**: the size is set: no group under 5 is reported, and a smaller group is merged or withheld with the reason sent to Enterprise risk (The Board, P-15, mgmt3-084 with bss3-062, 10 December 2026). The Management Team may itself be smaller than that. *Settled (fourth open register mgmt4-048):* there is no exception from P-15 for it; its people-risk figures are merged into a larger group (one corporate group, or a company-wide total), and withheld if still under 5, with the reason to Enterprise risk. Role facts ("role X has one holder", "no cover for role Y") and key-person dependency on the CEO and the CTO may still be reported as role-level risk, never saying why a holder is absent or may leave.
 5. **Same people on both sides**: whether the Management Team reporting to its own Enterprise risk needs any safeguard is not recorded; none is proposed here.
 6. **Use in the enterprise risk cycle**: whether `mgmt:journey/enterprise-risk-reporting-cycle` stage 1 also uses this capability, as it uses the other teams'.
-7. **What comes back**: the row is two-way ("risk insight back"), but no operation here receives risk insight from `mgmt:capability/risk-insight-sharing`.
+7. **What comes back**: the event `mgmt:event/risk-insight-sharing/risk-insight-issued` (fourth open register mgmt4-041), on the two-way row. No operation here receives it yet: no cross-domain contract carries the Management row.
+9. **A second report in a quarter** is declined; the first stands, a correction goes as a note on it (fourth open register mgmt4-040 B; contract guarantee 12).
 8. **Realization** is not proposed: Component sourcing has not reviewed this capability.

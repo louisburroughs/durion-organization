@@ -76,11 +76,12 @@ Settled by a recorded decision or a catalog rule:
 - **No retirement is decided here** ([reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)), and the product is not switched off here: that is stage 7 of "Retiring a product" (Product retirement execution, Production infrastructure operation). The switch-off waits until every closure is confirmed or recorded as an exception, with data under a legal hold preserved first (decided 7 December 2026, Product Development 12).
 - **Members' access is not revoked here.** Identity & access management revokes access ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)).
 
+- **Deletion follows P-53's method as Backup and restore operation states it** (fourth open register, pt4-059 option A, 11 December 2026). This capability cites that guarantee and keeps its own confirmation: deletion from production done, and the date the backups expire. That confirmation is the record Product retirement execution cites. P-53 is draft policy and needs evidence.
+- **The customer's own user accounts are closed here**; Identity & access management covers Durion people's access only (third open register, pt3-047).
+
 Not settled; each is an open question:
 
-- How deletion reaches backups (journey gap, `pt:journey/customer-environment-closure`, stage 5).
 - What is returned, in what form and by when (`pt:catalog/contract/customer-off-boarding`, open question 4).
-- Whether the customer's own users' access falls under Identity & access management or the Product Team alone.
 - The customer withdraws its cancellation after a closure has begun.
 
 ## Rules it depends on
@@ -112,8 +113,8 @@ No rule is recorded for what the data rules are, any retention period, or any la
 
 1. **No context-map row reaches DevOps for off-boarding.** The closure call from Customer success & accounts, the confirmation back, the data rules from Records management & retention and the tools from Automation & agent tooling all cross a domain boundary to or from DevOps with no row. The policy entry already records the gap inside the team.
 2. **Who calls for closure in a retirement.** Settled (Customer Experience 9): each customer's closure is called for from the off-boarding case opened for it in Customer success & accounts, and the Delivery engineer approves each closure on its own.
-3. **How deletion reaches backups** (journey gap), and the line with Backup and restore operation and with Business Support's Records disposal, both on that stage.
-4. **What is returned, in what form and by when; what evidence of deletion is kept.** No law is stated: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG.
+3. **How deletion reaches backups.** Settled (fourth open register, pt4-059 option A): Backup and restore operation states P-53's method once; this capability cites it and confirms deletion from production and the backup expiry date; Records disposal (Business Support) is where the rule comes from, not where the deletion is done. The stage 5 gap of `pt:journey/customer-environment-closure` can be cleared (graph change for the steward).
+4. **What is returned, in what form and by when.** The evidence of deletion is P-53's content-free disposal record. No law is stated: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG.
 5. **Customer user accounts.** Settled (third open register, pt3-047, 10 December 2026, with `bss-data-management-security`'s consent): the customer's own user accounts are closed here, in DevOps; Identity & access management covers Durion's people only, so Access revocation on stage 4 of "Closing a departing customer's environment" concerns only Durion people's access (contract guarantee 6). Whether stage 4 should keep Access revocation is a journey question for the steward.
 6. **One approval or several.** The graph says "a role approves each closure"; whether return, closure of access and deletion are approved together or one by one is not recorded.
 7. **A withdrawn cancellation** after a closure has begun, and a customer that does not take its returned data.

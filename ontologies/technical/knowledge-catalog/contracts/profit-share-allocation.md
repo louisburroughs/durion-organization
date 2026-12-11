@@ -27,6 +27,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-044, mgmt4-009, bss4-044, C52)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-08, P-12, C-04)
+  - tech:catalog/contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations
 ---
 
 # Profit-share allocation: capability contract
@@ -37,11 +40,12 @@ Promises the Technical Team's members that the team's share of total company pro
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's calculated share | The Technical Team's share of total company profits for a period, as calculated under the profit participation rules ("Calculated allocation", Business Support glossary) | Product economics & profit participation (Business Support Team); Profit participation calculator. Business Support's map carries it ("profit participation", out to the Technical Team); the mirror row is agreed (second confirmation cycle, Q-054) and the cross-domain contract exists (`bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation`; open question 6) | no | always |
+| The team's calculated share | The Technical Team's share of total company profits for a period, as calculated under the profit participation rules ("Calculated allocation", Business Support glossary). Its base is company-wide distributable profit, the same base as the Management Team's share: all products' distributable profit minus corporate costs not allocated to a product, measured once before any team's participation is deducted (P-12, The Board, 11 December 2026). No percentage is set | Product economics & profit participation (Business Support Team); Profit participation calculator. Business Support's map carries it ("profit participation", out to the Technical Team); the mirror row is agreed (second confirmation cycle, Q-054) and the cross-domain contract exists (`bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation`; open question 6) | no | always |
 | The period the share is for | Which period | With the calculated share | no | always. Open: what a period is |
 | Who the team's members are | Which people are members of the Technical Team for the period | Membership & hiring (Technical Team) | yes; held in Membership & hiring | always. Open: whom the allocation covers when membership changed within the period (open question 4) |
 | The allocation proposal | How the share would be allocated among the members | Team budget steward, who prepares it | yes; a member's proposed share. *Proposed:* held in Team budget & profit-share allocation, the team's own records | always |
-| That the team has reached consensus on the allocation | A fact about the team's decision | Consensus decisions & escalation (Technical Team), Consensus decision-making; Consensus facilitator | no | always |
+| That the team has reached consensus on the allocation | A fact about the team's decision | Consensus decisions & escalation (Technical Team), Consensus decision-making; Consensus facilitator | no | always, unless the Management Team's binding decision stands in its place (next row) |
+| The Management Team's binding decision on the allocation | The allocation the Management Team set because the team and Business Support's facilitation both failed to reach consensus (K-03, K-06), as recorded by the team's Consensus facilitator in `tech:operation/escalation-to-management/record-escalation-outcome` (E-3) | Consensus decisions & escalation (Technical Team), Escalation to Management | yes; a member's allocation | only when the team and facilitation have both failed (fourth open register, tech4-044) |
 | The basis for allocating among members | Open: none is decided (open question 1) | Open | Open | Open |
 | The effect of a profit-rule change | How a change to the profit participation rules affects the team, explained before the effective date on a modelled figure that states the date, with a calculated participation | Financial Advisory, Business Support Team (Financial Advisory 11). No row in the Technical Team's map carries it | no | when a profit rule changes |
 

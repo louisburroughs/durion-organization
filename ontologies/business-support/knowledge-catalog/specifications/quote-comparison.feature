@@ -9,7 +9,8 @@
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/purchase-advice, stages 6 and 7),
 #          bss:catalog/contract/purchase-requirements-definition (the request to vendors stays with the team),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1, 2 and 3),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08: the eight elements of the fixed set)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08: the eight elements of the fixed set),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-15: one fixed table, bss4-069)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # No scenario covers a team that is not a
@@ -58,6 +59,17 @@ Feature: Quote comparison
     When a quote comparison is prepared for the team
     Then the payment terms of that quote are flagged as a gap
     And no payment terms are assumed for that quote
+
+  Scenario: The comparison is one fixed table that ranks nothing
+    Given one quote states one-off and recurring costs and another states its taxes and fees
+    And a third quote is silent on taxes
+    When a quote comparison is prepared for the team
+    Then the comparison is a table with one column per quote and one row per element
+    And one-off costs, recurring costs and the total are shown on separate lines
+    And each amount is shown in the quote's own currency and is not converted unless the team asks
+    And taxes and fees are shown on their own line exactly as each quote states them
+    And the third quote's taxes are shown as "not stated"
+    And no quote is ranked and no supplier is recommended
 
   Scenario: A comparison is issued although no quote-comparison template is published
     Given no quote-comparison template is published

@@ -339,12 +339,13 @@ operations:
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
     preconditions: [4]
-    guarantees: [6, 10]
+    guarantees: [6, 10, 11]
     errors:
       - "pt.not-found.team-vendor-not-found"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.purchase-not-within-budget"
       - "pt.not-ready.above-limit-item-not-decided"
+      - "pt.not-permitted.renewal-beyond-coordinator-authority"
     permission: "pt:permission/team-vendor-management/record-vendor-renewal-decision"
     callers:
       roles:
@@ -358,7 +359,7 @@ operations:
       moment: before_effect
       what_is_approved: "The renewal decision recorded against the named team vendor."
     open: true
-    open_note: "Added by the third open register (pt3-030, once R-37 was answered, 10 December 2026); draft name. Retires pt.undecided.vendor-renewal-decision-route. A renewal on changed terms or outside budget recorded on the coordinator's decision alone needs a new code (proposed: pt.not-permitted.renewal-beyond-coordinator-authority; not yet in errors.md, so not listed). Whether a renegotiated contract is tested against the limits again is not stated. The permission is added when permissions are reassembled."
+    open_note: "Added by the third open register (pt3-030, once R-37 was answered, 10 December 2026); draft name. Retires pt.undecided.vendor-renewal-decision-route. A renewal on changed terms or outside budget recorded on the coordinator's decision alone raises pt.not-permitted.renewal-beyond-coordinator-authority (fourth open register, pt4-053). A renegotiated contract or signed amendment that changes price, term, scope or terms is measured against the limits again as a new contract (contract guarantee 11; fourth open register, pt4-054); a renewal on unchanged terms is not. The permission is added when permissions are reassembled."
 
 events:
   - id: "bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance"

@@ -11,7 +11,7 @@ context_map_link:
   carries: IP assignments and registrations for approval; the decision back
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/intellectual-property-support, mgmt:subdomain/product-portfolio-management]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/ip-assignment-preparation, bss:catalog/specification/ip-assignment-preparation, bss:catalog/capability/ip-registration-preparation, bss:catalog/specification/ip-registration-preparation, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)"]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/ip-assignment-preparation, bss:catalog/specification/ip-assignment-preparation, bss:catalog/capability/ip-registration-preparation, bss:catalog/specification/ip-registration-preparation, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-051)"]
 ---
 
 # Intellectual property support to Product portfolio management, IP assignments and registrations for approval: cross-domain contract
@@ -72,10 +72,11 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 | A prepared assignment is asked for and the IP recorder has approved none | `bss.not-ready.ip-assignment-draft-not-approved` | Waits; asks the IP recorder |
 | A prepared application is asked for and the IP recorder has approved none | `bss.not-ready.ip-registration-application-not-approved` | Waits; asks the IP recorder |
 | The Management Team declines the assignment | `mgmt.declined.ip-assignment-not-approved` | Intellectual property support prepares it again, or the need is dropped |
+| The Management Team declines a prepared registration application | `mgmt.declined.ip-registration-not-approved` | Intellectual property support prepares it again, or the need is dropped |
 | An application is to be filed and the Management Team has not approved it | `bss.not-ready.ip-registration-not-approved-by-management` | Intellectual property support waits for the decision |
 | The need for an assignment is to come in and no agreed message carries it | `bss.undecided.ip-assignment-need-message` | Stops and raises the open question |
 
-`bss.undecided.ip-assignment-decision-return-message` is retired with no replacement (second confirmation cycle, Q-107): the decision comes back on this link. A declined registration is `mgmt.declined.ip-registration-not-approved` in the Management vocabulary; it is not yet in this table (open question 4).
+`bss.undecided.ip-assignment-decision-return-message` is retired with no replacement (second confirmation cycle, Q-107): the decision comes back on this link.
 
 ## Events
 
@@ -100,5 +101,5 @@ One IP record and no second approval: Intellectual property support acts on the 
 1. How the need for an assignment reaches Intellectual property support from the Management Team (for a sale or spin-off, from Product portfolio management): no row.
 2. *Closed (Q-107):* the decision comes back on this link. The decision events are named (`ip-assignment-decided`, `ip-registration-decided`; third open register, bss3-037). Still open: the fact that an approved assignment was executed (recorded in the one IP record, conflict 11) is Governance's to name, if it is to cross.
 3. *Closed (Q-107):* registrations cross on the same link; this contract is widened to them, keeping its id.
-4. Governance's registration approval and decline operations exist (`approve-ip-registration`, `decline-ip-registration`); the Management vocabulary defines `mgmt.declined.ip-registration-not-approved`; adding it to the error table above needs `mgmt-strategy-governance`'s agreement on its wording here.
+4. *Closed (fourth open register, bss4-051, 11 December 2026, agreed with `mgmt-strategy-governance`):* `mgmt.declined.ip-registration-not-approved` is in the error table above, after the assignment row.
 5. Privacy requirements for an assignment whose other party is a person, or an application that names an inventor, are not written (Privacy & data protection). "Prepared IP registration application" needs a glossary entry.

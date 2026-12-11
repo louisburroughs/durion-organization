@@ -16,16 +16,16 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-11, P-31, P-62)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-11, P-31, P-62),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-050, pt4-054, C-01, C-02, P-13)
 # The signing itself within the limit is the capability bss:capability/delegated-contract-signing (its own specification); the scenarios here that mention it state only what this capability promises.
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
-# Not covered, because undecided: a contract tested with no limit value; renewals, amendments, notices, and
-# terminations and assignments other than a sale's; a contract the Management Team returns with reasons; a
-# limit that changes before signature; which results each contract type other than a team's own vendor contract
-# requires. See Open questions in
+# Not covered, because undecided: a contract tested with no limit value; notices, and terminations and
+# assignments other than a sale's; a contract the Management Team returns with reasons; a limit that changes
+# before signature. See Open questions in
 # capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
@@ -130,10 +130,97 @@ Feature: Signature routing
     And it asks for trade advice only where Contract support raised a trade question
     And it judges none of the results
 
-  # The Board, third open register, P-31 and P-62 (pt3-067), 10 December 2026; draft.
-  Scenario: A customer contract with non-standard terms is above the delegated signature limit whatever its value
-    Given a final customer contract whose total value over the committed term, after discounts, is within the outside-buying limit
+  # The Board, third open register, P-31 and P-62 (pt3-067), 10 December 2026; fourth open register,
+  # bss4-050 item 2 and C-01 A, 11 December 2026; draft.
+  Scenario: A customer contract with non-standard terms goes to the Management Team whatever its value
+    Given a final customer contract with Sales & customer contracts' own approval on record
     And it carries a liability, indemnity, extra-credit or termination term outside the published standard terms
+    When the contract is put forward for signature routing
+    Then the contract is sent to the Management Team for signature
+    And no value is compared with any limit
+
+  # Fourth open register, bss4-050 item 2 and C-01 A (K-17), 11 December 2026; draft.
+  Scenario: A customer contract is checked for the team's approval, not against the delegated signature limit
+    Given a final customer contract on the published standard terms
+    When the contract is put forward for signature routing
+    Then the check confirms that Sales & customer contracts' own approval is on record
+    And the contract's value is not compared with the delegated signature limit
+    And the contract is not sent to the Management Team
+
+  Scenario: A customer contract without the team's approval on record is not routed
+    Given a final customer contract whose Sales & customer contracts' approval is not on record
+    When the contract is put forward for signature routing
+    Then it is neither signed under the delegated authority nor sent to the Management Team
+    And the team that asked is told that its approval is missing
+
+  # Fourth open register, bss4-050 item 1 and C-01 A, 11 December 2026; draft. Applying P-62's non-standard-terms
+  # rule to a purchase is marked "by extension of P-62, to confirm".
+  Scenario Outline: A purchase contract is measured by its total payable over the committed term
+    Given a final <kind> contract on the published standard terms
+    And its total payable over the committed term, one-off and recurring fees together after discounts, is <position> the outside-buying limit
+    And it runs 12 months or less
     When the contract is checked against the delegated signature limit
-    Then the result is that the contract is above the limit
-    And the contract is sent to the Management Team for signature
+    Then the result is that the contract is <result>
+
+    Examples:
+      | kind                            | position | result                |
+      | vendor                          | within   | within the limit      |
+      | partner where Durion pays       | within   | within the limit      |
+      | vendor                          | above    | above the limit       |
+
+  Scenario: A purchase contract with no fixed term counts 12 months of fees
+    Given a final vendor contract with no fixed term
+    When its value is measured for the delegated signature limit
+    Then 12 months of its fees are counted
+
+  # Fourth open register, bss4-050 item 3 and C-02 A, 11 December 2026; draft.
+  Scenario Outline: A contract with no purchase goes to the Management Team for signature
+    Given a final <kind> ready for signature
+    When the contract is put forward for signature routing
+    Then it is sent to the Management Team for signature
+    And it is not signed under the delegated authority
+
+    Examples:
+      | kind                                    |
+      | partner contract with no purchase       |
+      | standard non-disclosure agreement       |
+      | research agreement                      |
+      | settlement                              |
+
+  # The Board, fourth open register, P-13 (bss4-067), 11 December 2026; draft.
+  Scenario Outline: Each contract type has its own list of results on record
+    Given a final <kind> ready for signature
+    When the contract is put forward for signature routing
+    Then the check confirms that sanctions screening of the counterparty is on record
+    And that the privacy check is on record where <privacy condition>
+    And that each obligation the obligations register lists for that kind of contract is on record
+    And it asks for trade advice only where Contract support raised a trade question
+    And it judges none of the results
+
+    Examples:
+      | kind               | privacy condition                                      |
+      | customer contract  | Durion will process personal data for the customer     |
+      | partner contract   | personal data is shared                                |
+      | research agreement | personal data is shared                                |
+
+  Scenario: A partner contract also needs the vendor security check where the partner receives personal or restricted data
+    Given a final partner contract under which the partner will receive personal or restricted data
+    When the contract is put forward for signature routing
+    Then the check confirms that the vendor security check is on record
+
+  # Fourth open register, pt4-054, 11 December 2026; draft (may be policy; if so, the Proposal).
+  Scenario: A renegotiated contract that changes price, term, scope or terms passes the check again
+    Given a signed vendor contract is renegotiated, or an amendment changes its price, term, scope or terms
+    When the changed contract is ready for signature
+    Then it passes signature routing again, measured as it will stand after the change
+    And the results that apply are on record again before signature
+
+  Scenario: An amendment that changes none of price, term, scope or terms does not pass the check again
+    Given a signed contract is amended only to give a new contact address
+    When the amendment is ready for signature
+    Then it is not checked against the delegated signature limit again
+
+  Scenario: A renewal on unchanged terms is not re-measured
+    Given a signed vendor contract is renewed on unchanged terms
+    When the renewal is ready
+    Then it is not measured against the limits again

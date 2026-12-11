@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-061)
 ---
 
 # Monitoring tooling provision
@@ -37,7 +38,7 @@ Subdomain **Reliability & observability practices** (`tech:subdomain/reliability
 
 The graph relates the capability to **SRE** (Product Team), "operation of the tooling". What is offered reaches the Product Team on the row "Reliability & observability practices | observability practices & tooling | Out to the team" (Technical context map), worded identically on the Product Team side ("SRE | observability practices & tooling | Into the Product Team"). The interface is an **open host service**, "Tooling the teams run themselves" (Technical context map, domain coupling). The row's cross-domain contract exists ([`reliability-observability-practices-to-sre-observability-practices-tooling`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md)); it names this capability as the tooling half and leaves that half open (its open question 1).
 
-Two other capabilities in the same subdomain border it: Observability pattern adoption (practices drafted from a reference architecture's patterns) and Agent action observability (tooling to observe a product AI agent's actions). Where the lines run is not recorded (open questions 1 and 2).
+Two other capabilities in the same subdomain border it: Observability pattern adoption (practices drafted from a reference architecture's patterns) and Agent action observability (tooling to observe a product AI agent's actions). Both lines are settled (open questions 1 and 2).
 
 ## Roles
 
@@ -75,9 +76,10 @@ Settled by a recorded decision or a catalog rule:
 - **A security-relevant finding goes once, to Security operations & incident response.** A security-relevant finding about the observability or monitoring tooling offered here goes once to Business Support's vulnerability tracking, on the finding row Reliability & observability practices to Security operations & incident response; it is a finding about tooling, not run-time security events, which the Technical Team does not forward (decision, Experimentation & Innovation 5; open register 2, Q-085, confirmed by The Board on 10 December 2026; open register tech-076).
 - **Retention is carried out by the holder.** Where the tooling carries an agent's action trail (stage 3 of *Providing agent action trail tooling*), legal holds and the retention schedule reach AI agent logs; Records management & retention sets the rules and whoever holds the record carries them out (Technical domain map, Decisions from review; [Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The Product Team holding the logs carries them out; this capability sets no retention period and disposes of nothing.
 
+- **All observability and monitoring tooling is supplied here.** Observability pattern adoption turns patterns into practices only and points to a released version here (fourth open register, tech4-061), so a finding about the tooling is sent once, from here.
+
 Not settled; each is an open question:
 
-- The line with Observability pattern adoption (open question 1).
 - How a team's monitoring need reaches this subdomain (open question 3).
 - What the approval of a version checks, and the Reliability practice engineer's part (open question 4).
 - What personal data the tooling may capture, and which security and privacy policy applies (open question 5).
@@ -118,7 +120,7 @@ None is held here. The capability builds and offers tooling and runs nothing, so
 
 ## Open questions
 
-1. **For the steward: the line with Observability pattern adoption.** The row carries "observability practices & tooling"; the cross-domain contract and Observability pattern adoption's contract leave open whether tooling for a practice is provided there or here (`tech.undecided.observability-tooling-split`). This entry treats tooling as this capability's and practices as Observability pattern adoption's. The answer would change which capability owns the tooling half of the row and the outcome of both specifications.
+1. **The line with Observability pattern adoption.** *Closed* (fourth open register, tech4-061, 11 December 2026): this capability supplies all observability and monitoring tooling; Observability pattern adoption turns patterns into practices only and points to a released version here (or to Agent action observability for agent trails). `tech.undecided.observability-tooling-split` is retired, with no replacement.
 2. **The line with Agent action observability.** *Closed* (AI & Agent Engineering 6 and Delivery Practices & Tooling 7): the trail component is built in Automation & agent tooling and fitted here only after sandbox demonstration and release; this capability builds no trail; Agent action observability adds practices, dashboards and alerts on top and is not part of this capability. The `undecided` code for this line is no longer raised (10 December 2026). This entry still writes no scenario on fitting the trail beyond offering an approved version.
 3. **A team's monitoring need.** The trigger of `tech:journey/monitoring-tooling-lifecycle` includes "teams report a monitoring need"; the row is one-way, out to the team (cross-domain contract, open question 3), so no row brings that need here.
 4. **What the approval checks.** What a version is checked against before approval, and whether the Reliability practice engineer's alerting needs must be met first, is not recorded.

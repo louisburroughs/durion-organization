@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-08, tech4-086)
 ---
 
 # Model provider watch
@@ -40,7 +41,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Model provider watcher (`tech:role/model-provider-watcher`).
 - **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Identification of the integrations and adopting teams an affected model touches".
-- **On the receiving side, in the journey this entry is written for** (`pt:journey/team-vendor-exit`, stage 1): Site reliability engineer (`pt:role/site-reliability-engineer`) and Team purchasing coordinator (`pt:role/team-purchasing-coordinator`). In `pt:journey/ai-model-change`, stage 1: Product engineer (`pt:role/product-engineer`).
+- **On the receiving side, in the journey this entry is written for** (`pt:journey/team-vendor-exit`, stage 1): Site reliability engineer (`pt:role/site-reliability-engineer`) and Team purchasing coordinator (`pt:role/team-purchasing-coordinator`). In `pt:journey/ai-model-change`, stage 1: Product engineer (`pt:role/product-engineer`). Decided (R-08, The Board, fourth open register, 11 December 2026, tech4-086; draft): the receiver is set by task. A model change or end of support that affects a product's model integration goes to the Product engineer; a provider exit that touches the team's vendor account goes to the Team purchasing coordinator, with the Site reliability engineer contributing. The sender stays the Model provider watcher.
 
 ## How it is done
 

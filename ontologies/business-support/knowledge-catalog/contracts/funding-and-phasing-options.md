@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-01)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-046, C-08, P-37)
 ---
 
 # Funding and phasing options: capability contract
@@ -54,7 +55,7 @@ Promises a team whose plan does not fit its budget that funding, phasing or lowe
 ## Preconditions
 
 1. The team has asked for alternatives. Nothing requires a team to ask (policy `financial-advice-is-advisory`; specification, scenario "A plan that does not fit leads to alternatives, not a refusal").
-2. The team has stated the plan and the shortfall (specification, Background). In the hiring and budget journeys a result of "does not fit" comes from the team's own check in Operating budget planning (`pt:capability/operating-budget-planning`) or from Budget planning advice (`bss:capability/budget-planning-advice`); in `pt:journey/new-product-initial-budget` what makes it true is Open (entry, open question 1).
+2. The team has stated the plan and the shortfall (specification, Background). In the hiring and budget journeys a result of "does not fit" comes from the team's own check in Operating budget planning (`pt:capability/operating-budget-planning`) or from Budget planning advice (`bss:capability/budget-planning-advice`); in `pt:journey/new-product-initial-budget` it is true when what the newly authorized product needs does not fit its funding envelope (fourth open register, bss4-046).
 3. *Removed by the decision of 9 December 2026 (open register bss-053):* product results and a forecast are no longer a precondition. They are used when the team has them (context map, row "Product economics & profit participation → Pricing, budgeting & expense advisory: product results"); without them partial advice goes out, as for Budget planning advice and Expense advice (Financial Advisory 5).
 
 ## Guarantees
@@ -68,6 +69,8 @@ Promises a team whose plan does not fit its budget that funding, phasing or lowe
 6. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs; the forecast is used when the team has one and is not required (open register bss-053). Scenario: "Without product results or a forecast, partial advice still goes out".
 7. When no funding, phasing or lower-cost alternative makes the plan fit, the team still receives advice: it states that no option fits and names what is missing (the remaining shortfall, or the inputs, funding or scope it lacked); it is never a refusal, it names the separate funding request to Product portfolio management as the route for more funding, and the team decides by its own consensus what to do next (open register 2, bss2-023; Product Team decisions, Finance 9). Scenario: "When no alternative fits, the advice says so and names what is missing".
 
+8. Before a product's first operating budget, "its budget" means the product's funding envelope (P-01): when what a newly authorized product needs does not fit its envelope and the team asks, alternatives are set out against the envelope, the envelope stays as it was set, and extra funding is named only as the team's own request to Product portfolio management (fourth open register, bss4-046; bss2-023). Scenario: "A new product's needs do not fit its funding envelope".
+
 It does not guarantee that a fitting alternative exists; guarantee 7 says what the team receives when none does.
 
 ## Error behaviour
@@ -78,8 +81,8 @@ Codes are defined in [`errors.md`](errors.md), or are new and listed in this run
 | --- | --- | --- | --- |
 | No plan or shortfall has been stated (precondition 2) | `bss.not-ready.plan-and-shortfall-not-stated` | No alternatives are worked out; nothing is decided for the team | States the plan and the shortfall, then asks again |
 | No actual product results or forecast exist, for example a newly authorized product | None: not an error. Partial advice on the effect on the budget alone goes out, naming the missing inputs (guarantee 6); it replaces `bss.undecided.no-product-results-baseline` here (open register bss-053) | No effect on product results is given as if a baseline existed | The team reads the partial advice and may supply the missing inputs |
-| The plan is what a newly authorized product needs, set against its funding envelope, and there is no budget yet | `bss.undecided.plan-against-funding-envelope` | No alternatives are given as if the envelope were a budget; the envelope is unchanged (guarantee 3) | Open: waits on entry open questions 1 and 4 |
-| A funding alternative is wanted for a product that is not yet profitable | `bss.undecided.funding-for-not-yet-profitable-product` | No funding alternative is named; phasing and lower-cost alternatives may still be set out | Open: waits on Product Team domain map, open question 4 |
+| The plan is what a newly authorized product needs, set against its funding envelope, and there is no budget yet | None: not an error. Before a first operating budget, "its budget" means the product's funding envelope, and alternatives are set out against it (guarantee 8; fourth open register, bss4-046). `bss.undecided.plan-against-funding-envelope` is no longer raised here | The envelope is unchanged (guarantee 3) | The team reads the alternatives and decides; extra funding is its own request to Product portfolio management |
+| A funding alternative is wanted for a product that is not yet profitable | `bss.undecided.funding-for-not-yet-profitable-product` | No funding alternative is named; phasing and lower-cost alternatives may still be set out | Open: P-37 (fourth open register) says such funding comes from the P-01 envelope and counts as a loss carried forward; no envelope figure exists yet, so the code stays until one does |
 | An alternative needs funding beyond the team's budget or the product's funding envelope | None: not an error. The advice names the separate funding request to Product portfolio management as the route (guarantee 7); it replaces `bss.undecided.funding-beyond-budget-route` here (Product Team decisions, Finance 9; open register 2, bss2-023; the reading that this covers an alternative needing more funding as well as the no-fit case was confirmed by The Board, second open register confirmations, point 14, 10 December 2026) | The alternative is not presented as funded; the envelope is unchanged (guarantee 3) | The team decides by consensus whether to make the funding request |
 | No funding, phasing or lower-cost alternative makes the plan fit | None: not an error. Advice goes out saying no option fits and naming what is missing (guarantee 7); it replaces `bss.undecided.no-fitting-alternative` here (open register 2, bss2-023) | Nothing is refused and nothing is decided for the team | The team decides by its own consensus what to do next |
 | An alternative depends on a limit for pricing, outside buying or delegated signature | `bss.undecided.delegated-limit-values` (existing) | The alternative is not presented as within the limits | Open: the limits have no values yet |
@@ -115,7 +118,7 @@ No typed edge is reported to `mgmt:capability/capital-allocation` or `mgmt:capab
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. What this capability does at stage 2 of `pt:journey/new-product-initial-budget`: does it apply when a newly authorized product's needs do not fit its funding envelope, with no budget yet? (entry, open question 1).
+1. *Decided 11 December 2026 (fourth open register, bss4-046):* the capability applies at stage 2 of `pt:journey/new-product-initial-budget`; before a first operating budget, "its budget" means the product's funding envelope (guarantee 8; entry, open question 1).
 2. How the funding envelope is known in Pricing, budgeting & expense advisory: no context-map row carries it from Capital planning or from the books (entry, open question 4). Its content is partly decided (open register 3, P-01: own amount and period, set by the Management Team at the investment decision, released in phases, reviewed at each); any conditions beyond that are not defined. Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
 3. Funding for products not yet profitable (entry, open question 2; Product Team domain map, open question 4). *Decided 9 December 2026 (open register bss-053):* with no product results or forecast the alternatives are modelled on the budget effect alone, as partial advice naming the missing inputs (entry, open question 3).
 4. *Decided 10 December 2026 (open register 2, bss2-023; Product Team decisions, Finance 9):* when no alternative fits, advice goes out saying so and naming what is missing, never a refusal; the route for more funding is the team's separate funding request to Product portfolio management, which the advice names (guarantee 7; entry, open questions 5 and 6).

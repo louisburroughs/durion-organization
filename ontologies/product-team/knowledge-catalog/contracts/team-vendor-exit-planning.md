@@ -34,6 +34,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-26)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-061, Q-062)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-34, R-37, pt3-032)
+  - ontologies/management/domain-models/reviews/open-register-4/register-product-team.md (pt4-027)
   - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
 ---
 
@@ -62,6 +63,7 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 | --- | --- | --- | --- |
 | The vendor dependency assessment | How far the product depends on the team vendor | Purchasing & outside services; Team purchasing coordinator | no by kind; Open (question 8) |
 | The vendor exit plan | How the vendor would be replaced, with a second source and the return of data, and that it was approved | Purchasing & outside services; Team purchasing coordinator | Open (question 8) |
+| The decision to leave the vendor | The approved vendor exit plan, once the team has agreed it by consensus | DevOps (Product Team, Product Development), on the row "Purchasing & outside services \| DevOps \| The decision to leave the vendor (the approved vendor exit plan)" (pt3-032), as `pt:event/team-vendor-exit-planning/vendor-exit-plan-approved` under [`purchasing-outside-services-to-devops-vendor-exit-plan`](purchasing-outside-services-to-devops-vendor-exit-plan.md) (fourth open register, pt4-027; draft names) | Open (question 8) |
 | Supplier risk the team reports | The risk of losing the team vendor, with the dependency and second-source view; kept as the team's own result and given as an input to the team's one risk report (L3) | Team risk reporting (`pt:capability/team-risk-reporting`, Project management), which sends the report to Enterprise risk; the financial part is read through `pt:capability/financial-risk-reporting`. Nothing goes to Enterprise risk by a route of its own | no |
 
 ## Preconditions
@@ -80,6 +82,7 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 6. Business Support's advice is advice only: it drafts no assessment or plan for the team, and for a vendor already failing the advice comes from Renewal and exit advice (scenarios "Advice on dependency and exit leaves the decision with the team" and "A vendor already failing is met with renewal and exit advice"; Finance 15).
 7. A product's end leaves shared vendors and their contracts with Procurement untouched (scenario "A product's end leaves shared vendors untouched"; Finance 13).
 8. A model change or end notice reaches this capability from Product engineering, inside the team, not directly from the Technical Team (scenario "A model change notice reaches the team's buying through Product engineering"; Finance other 18; needs agreement from `pt-product-development`).
+9. Once the team has agreed an exit plan by consensus, the plan reaches DevOps as the decision to leave the vendor; a drafted plan never does, and sending it ends no contract and gives no notice (guarantee 5) (no scenario yet; pt3-032; fourth open register, pt4-027).
 
 It promises nothing about what a dependency assessment tests, about what is settled with a supplier when the product ends, or about who carries out an exit (questions 2, 3 and 5).
 
@@ -126,7 +129,7 @@ Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2
 - Specification: [`../specifications/team-vendor-exit-planning.feature`](../specifications/team-vendor-exit-planning.feature)
 - Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Who places a team's orders and manages its vendors?" and "Who watches the risk from AI agents and from the AI model providers they depend on?"; Management domain map, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?".
-- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`](../../../business-support/knowledge-catalog/contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (Business Support's; carries the advice). None is written here: this capability exposes nothing over a context-map row.
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`](../../../business-support/knowledge-catalog/contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (Business Support's; carries the advice). Written here: [`purchasing-outside-services-to-devops-vendor-exit-plan`](purchasing-outside-services-to-devops-vendor-exit-plan.md), which carries the approved plan to DevOps (fourth open register, pt4-027).
 
 ## Open questions
 

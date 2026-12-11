@@ -14,8 +14,9 @@
 #        mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: whether a practice may be offered before any requirements are approved; the
-# Standards steward's part at stage 4; the routes that bring the approved requirements and check definitions in; whether a recovery must be demonstrated before acceptance; rehearsals
-# against production. See Open questions in capabilities/backup-and-recovery-practice.md.
+# Standards steward's part at stage 4; whether a recovery must be demonstrated before acceptance; rehearsals
+# against production. See Open questions in capabilities/backup-and-recovery-practice.md. The routes in are settled
+# (third open register, tech3-010; fourth open register, tech4-058) and change no scenario's outcome.
 Feature: Backup and recovery practice
 
   Scenario: A backup and recovery practice is offered only once the Reliability practice engineer has accepted it

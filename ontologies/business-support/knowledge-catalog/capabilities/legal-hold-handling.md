@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-059)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-027)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-01, C-06, P-28, P-29)
 ---
 
 # Legal hold handling
@@ -44,7 +45,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: the graph records none on the capability. The journey *Placing and lifting a legal hold* (`bss:journey/legal-hold`) names, at its stages, the Legal hold requester (`bss:role/legal-hold-requester`), the Disputes and claims coordinator and the Compliance officer (Management Team) for the request and the lifting, and the Data steward and the Regulatory advisor for setting what the hold covers.
 - This journey's stage 4 names the Records manager and the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`, Management Team), who is accountable for Company software administration at the same stage. **The Board, 10 December 2026 (R-29, mgmt3-106):** these two roles hold the legal-hold check in the leaver recovery journey.
-- **Finance records (The Board, 10 December 2026, R-27, mgmt3-104):** the Financial controller (`mgmt:role/financial-controller`, Management Team) approves and carries out a legal hold and a record-preservation instruction in the finance system, unless Accounting may be implicated; then the Records manager places the hold. Confirmed with the requests rule by The Board (K-11, 10 December 2026): Compliance requests a hold, and on finance records these R-27 roles place it; see Open question 12.
+- **Finance records (The Board, 10 December 2026, R-27, mgmt3-104):** the Financial controller (`mgmt:role/financial-controller`, Management Team) approves and carries out a legal hold and a record-preservation instruction in the finance system, unless Accounting may be implicated; then the Records manager places the hold. Confirmed with the requests rule by The Board (K-11, 10 December 2026): Compliance requests a hold, and on finance records these R-27 roles place it; see Open question 12. **Fourth open register (The Board, 11 December 2026):** the Compliance officer (`mgmt:role/compliance-officer`) judges whether Accounting may be implicated and records the judgement in the hold request; a request from Legal or Disputes & claims first goes to the Compliance officer; if implication cannot be ruled out, the Records manager places the hold, otherwise the Financial controller (R-01). When the Records manager places it, the instruction naming which records to preserve goes to Records management & retention, not Accounting & financial reporting (C-06; contract guarantee 15).
 
 ## How it is done
 

@@ -72,7 +72,52 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: the limit has no published value, and which capability holds the one check is not recorded. Its rule is decided (third open register, P-31): one purchase up to 10% of the team's approved yearly budget, under an upper dollar cap the Management Team sets at the first operating budget (K-18); an AI model provider account the team buys falls under the same limit (P-07). Settled (Finance 11): above the limit the team may plan the purchase and the Management Team decides it (the CEO, R-31). Above the limit and not yet decided, pt.not-ready.above-limit-item-not-decided is raised (third open register, pt3-019), replacing the Business Support code here."
+    open_note: "Contract open questions 2 and 4: the limit has no published value, and which capability holds the one check is not recorded. Its rule is decided (third open register, P-31): one purchase up to 10% of the team's approved yearly budget, under an upper dollar cap the Management Team sets at the first operating budget (K-18); an AI model provider account the team buys falls under the same limit (P-07). Settled (Finance 11): above the limit the team may plan the purchase and the Management Team decides it (the CEO, R-31). Above the limit and not yet decided, pt.not-ready.above-limit-item-not-decided is raised (third open register, pt3-019), replacing the Business Support code here. The cap's rule is decided (fourth open register, P-03 option A, draft): the lower of P-31's 10% of the team's yearly budget and half of the third open register's P-39 board line (2.5% of the company's annual operating budget), reviewed by the Management Team with each yearly budget; its dollar value waits for the first operating budget. An AI model provider account is 'used across teams' only once it is on Procurement's published list of shared vendors (fourth open register, P-16 option A, draft)."
+
+  - id: "pt:operation/product-purchasing/request-budget-and-limit-guidance"
+    purpose: "Ask Business Support for guidance on how the team's planned buying fits its budget and the published outside-buying limit."
+    kind: command
+    when_to_use: >-
+      Use it when the team wants advice on planned buying before it checks the
+      purchase's fit. Asking is optional (fourth open register, pt4-052).
+    when_not_to_use: >-
+      It is never a precondition of check-purchase-fit, of an order or of the
+      one check of the limit, and the guidance never approves or refuses
+      anything (Finance 11; bss:catalog/policy/procurement-advice-is-advisory).
+      Do not send the budget line or amount unless the team chooses to share them.
+    inputs:
+      - fact: "The planned buying: what the team plans to buy, and its expected cost"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The budget line and amount the team chooses to share"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: conditional
+        note: "Only if the team chooses to share them (pt4-052; bss3-034: Business Support's guidance reads only what the team shares)."
+    outputs:
+      - fact: "The request for budget and limit guidance"
+        to: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [13]
+    errors:
+      - "pt.not-ready.purchase-need-not-stated"
+    permission: "pt:permission/product-purchasing/request-budget-and-limit-guidance"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the request, with whatever budget detail the team chooses to share, is sent to Business Support."
+    open: true
+    open_note: "Added by the fourth open register (pt4-052, consent, 11 December 2026); draft name. Business Support (bss-procurement-advisory) adds the matching consumes entry on bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits; the context-map row 'sourcing and vendor advice' becomes two-way (cartographer). The permission is added when permissions are reassembled."
 
   - id: "pt:operation/product-purchasing/propose-order"
     purpose: "Draft an order for a good or an outside service, for the accountable role to approve."
@@ -326,6 +371,13 @@ operations:
     open_note: ""
 
 events:
+  - id: "pt:event/product-purchasing/budget-and-limit-guidance-request"
+    direction: emits
+    fact: "The team's request for budget and limit guidance: the planned buying and, only if the team chooses, the budget line and amount"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/sourcing-purchasing"
+    operation: "pt:operation/product-purchasing/request-budget-and-limit-guidance"
   - id: "bss:event/delegated-limits-publication/published-limits"
     direction: consumes
     fact: "The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog"

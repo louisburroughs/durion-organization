@@ -22,11 +22,12 @@ sources:
   - mgmt:catalog/specification/capital-allocation
   - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C39; C-08, P-36)
 ---
 
 # Funding envelopes: cross-domain contract
 
-Capital planning makes known to Product portfolio management the funding envelope set for each product and team, so that the product portfolio is shaped within the money available. It promises nothing about any product decision.
+Capital planning makes known to Product portfolio management the funding envelope set for the whole portfolio (the capital available for ventures and any conditions on its use), within which Product portfolio management sets each venture's envelope at the investment decision (C-08, fourth open register, 11 December 2026, draft), so that the product portfolio is shaped within the money available. It promises nothing about any product decision.
 
 ## Context-map link realized
 
@@ -46,7 +47,7 @@ Source capability: `mgmt:capability/capital-allocation`.
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The funding envelope for each product and team | Funding envelope. Open: what it contains (open question 1) | no | When the capital allocation is decided (capability contract, guarantees 1, 2 and 5) |
+| The funding envelope for the portfolio | Funding envelope: the capital available for ventures and any conditions on its use (C-08) | no | When the capital allocation is decided (capability contract, guarantees 1, 2 and 5) |
 | *Proposed:* notice that an envelope has changed, been released or been transferred | A change to an envelope already made known | no | Open (open question 2) |
 | Capital planning's part in the answer on a team's funding request | Whether, and how much, the funding envelopes allow for the request; event `mgmt:event/capital-allocation/funding-request-part-given` (draft name, Confirmation 17), consumed by `mgmt:operation/investment-case-management/record-funding-request-decision` | no | When Product portfolio management passes on a team's funding request (Confirmation 9, 10 December 2026) |
 
@@ -65,10 +66,10 @@ Kind of interface: an agreed, published message between two domains of one team 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Capital planning | Set and make known the funding envelope for each product and team | Change an investment case, or shape a product decision through its financial models (context map, section 2) |
+| Capital planning | Set and make known the funding envelope for the portfolio and its conditions | Set a venture's own envelope (amount, time box and milestones: Product portfolio management, C-08, P-56); change an investment case, or shape a product decision through its financial models (context map, section 2) |
 | Capital planning | | Set an envelope for the corporation's own capital spending (`mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`) |
 | Capital planning | Give its part in the answer on a team's funding request | Decide the request, or send anything to the team (Confirmation 9: Product portfolio management answers, with Capital planning) |
-| Product portfolio management | Shape the portfolio within the envelopes; ask for funding through an investment case | Ask for funding by any other route than the investment case (context map, section 2: "one published investment case") |
+| Product portfolio management | Set each venture's envelope within the portfolio envelope at the investment decision (C-08, P-56); shape the portfolio within it; ask for funding through an investment case; bring back to Capital planning first a venture envelope that would go beyond the portfolio envelope or its conditions (C-08) | Set a venture envelope beyond the portfolio envelope or its conditions without first coming back to Capital planning; Ask for funding by any other route than the investment case (context map, section 2: "one published investment case") |
 | Product portfolio management | | Use "portfolio" in a financial sense on this link: it means the product portfolio (context map, section 2) |
 
 Whether Product portfolio management may question or return an envelope, and what then happens, is Open (open question 3).
@@ -99,7 +100,7 @@ Whether Product portfolio management may question or return an envelope, and wha
 
 ## Open questions
 
-1. What a funding envelope contains (an amount, a period, conditions, phasing) is not recorded.
+1. *Answered in part* (C-08 and P-36, fourth open register, 11 December 2026, draft): the portfolio envelope on this link is the capital available for ventures and any conditions on its use; a venture's envelope (amount, time box and milestones) is set by Product portfolio management within it. What the conditions may be, and the phasing, are not recorded. No figure is set.
 2. How a changed, released or transferred envelope is made known. Several journeys adjust envelopes (wind-down, sale or spin-off, succession); no rule covers it.
 3. Whether Product portfolio management may return an envelope, and how a disagreement between the investment cases and the money available is settled. Tied to where approval of the allocation sits (capability entry, open question 1).
 4. How an envelope goes on from Product portfolio management to a Product Team ("Portfolio decisions, funding, capacity") is that subdomain's side. Whether Capital planning also tells teams directly is open (capability entry, open question 3).

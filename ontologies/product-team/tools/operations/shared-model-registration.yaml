@@ -73,6 +73,11 @@ operations:
         personal_data: false
         required: always
         note: "Made with the Technical Team's method (tech:capability/model-reuse-compatibility-assessment)."
+      - fact: "The notice of a proposed version"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: conditional
+        note: "When the governing team of a model this team adopted proposes a new version, before publishing it (fourth open register, tech4-063). The team may judge and propose adopting the new version; its comments to the governing team are advice and nothing waits on them (contract guarantee 9)."
     outputs:
       - fact: "A proposed adoption, offer or change"
         to: "pt:role/domain-modeler"
@@ -96,7 +101,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the registered model, in the version named, is adopted into the product's model."
     open: true
-    open_note: "No versioning convention for registered models is defined (contract open question 5)."
+    open_note: "Where the minor and patch lines fall is P-33 (fourth open register, draft); the versioning convention as a whole waits on Standards (contract open question 5). The proposed-version notice is consumed here (tech4-063)."
 
   - id: "pt:operation/shared-model-registration/approve-model-adoption"
     purpose: "Approve a proposed adoption, so the model becomes part of the product's model and the adoption is passed on for the dependency record."
@@ -378,9 +383,16 @@ events:
     cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
     counterpart: "tech:subdomain/shared-semantic-model-registry"
     operation: "pt:operation/shared-model-registration/propose-model-adoption"
+  - id: "tech:event/shared-model-fault-notification/proposed-version-notice"
+    direction: consumes
+    fact: "That the governing team of a model the team adopted proposes a new version, before publishing it; comments are advice and nothing waits on them"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "tech:subdomain/shared-semantic-model-registry"
+    operation: "pt:operation/shared-model-registration/propose-model-adoption"
 
 open_questions:
-  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations). The team-to-registry direction (offers, change decisions, reuse authorizations, adoption declines) has no cross-domain contract and so emits no event; which side owns one is not recorded (contract open question 6)."
+  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations); a fourth, the proposed-version notice, was added on 11 December 2026 (fourth open register, tech4-063). The team-to-registry direction (offers, change decisions, reuse authorizations, adoption declines) has no cross-domain contract and so emits no event; which side owns one is not recorded (contract open question 6)."
   - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
   - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
   - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."

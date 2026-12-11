@@ -17,6 +17,7 @@ sources:
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-063)
 ---
 
 # Approved knowledge publishing: capability contract
@@ -49,7 +50,7 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 2. Nothing that is not approved is published: no evidence, proposal or draft (scenario "An entry that is not approved is not published").
 3. The published language states the approved meaning unchanged; publishing approves, adds and corrects nothing (scenario "Publishing adds no meaning"; rests on the capability's candidate mode).
 4. When approved meaning changes, the published language states the changed meaning, and the three subdomains can tell that it has changed (scenario "The published language follows a change of approved meaning").
-5. It makes the catalog available to the three subdomains of the team only. It is not a decision to publish catalog content outside the team (capability entry, Exceptions; guidelines rule 15; no scenario).
+5. It makes the catalog available to the three subdomains of the team only. It is not a decision to publish catalog content outside the team: such a decision is the team's consensus decision under its decision rights, on row 130, and licensing catalog content to others stays reserved outside the team (capability entry, Exceptions; guidelines rule 15; third open register, pt3-045 open question 7; fourth open register, pt4-063; no scenario).
 6. Publishing does not put a change of meaning in force: a changed entry is in force from release, and the published language shows the version recorded at approval (scenario "Published meaning is in force from release"; Product Evolution 16).
 7. In a product transfer the capability does nothing of its own: the published language stays published as it is, the bundle passes by Product handover, and the complete version history with its holds passes on the row Catalog stewardship & change control to Product succession & continuity (third open register, pt3-043.3, 10 December 2026; Product Evolution 14 and 15). No scenario.
 
@@ -63,7 +64,8 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | An approved entry is to be published and its version has not been recorded | `pt.not-ready.catalog-version-not-recorded` (new) | The entry is not published (precondition 2) | Have the version recorded in the catalog version history |
 | Publishing is asked to add to, reword or correct the meaning of an entry | `pt.not-permitted.publishing-changes-no-meaning` (new) | The published language is unchanged (guarantee 3) | Take the change to Catalog change control, or the error to Catalog error correction |
 | A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` (new) | Nothing is changed | Check whether the entry is approved; if not, it is evidence or a proposal and no answer may rest on it as a rule |
-| Catalog content is to be published outside the team | `pt.undecided.publication-outside-the-team` (new) | Nothing is published outside the team (guarantee 5) | Stop and raise the open question (open question 2) |
+| Catalog content is to be published outside the team and no team consensus decision to publish it is recorded | `pt.not-ready.publication-not-decided-by-team` (*new*, Proposal; fourth open register, pt4-063) | Nothing is published outside the team (guarantee 5) | Take the publication to the team's consensus decision on row 130 |
+| Catalog content is to be licensed to another party | `pt.not-permitted.catalog-licensing-reserved` (*new*, Proposal; fourth open register, pt4-063) | Nothing is licensed (guarantee 5) | The matter stays reserved outside the team (pt3-045, open question 7) |
 
 ## Rules enforced
 
@@ -94,7 +96,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 ## Open questions
 
 1. *Decided* (third open register, pt3-043.3, 10 December 2026): nothing of its own at stage 2 of `pt:journey/product-transfer` (guarantee 7). `pt.undecided.published-language-in-product-transfer` retires with no replacement; the gap on that stage can be removed in the graph.
-2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify). The third open register (pt3-045, `ontology-bundle-setup` open question 7, 10 December 2026) settled that a decision to publish part of the curated catalog is the team's consensus decision under its decision rights (row 130), and that licensing to others stays reserved outside the team. Whether that also retires `pt.undecided.publication-outside-the-team` is not stated there, so the code stays.
+2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify). The third open register (pt3-045, `ontology-bundle-setup` open question 7, 10 December 2026) settled that a decision to publish part of the curated catalog is the team's consensus decision under its decision rights (row 130), and that licensing to others stays reserved outside the team. *Decided (fourth open register, pt4-063, 11 December 2026):* this capability keeps no separate undecided case. `pt.undecided.publication-outside-the-team` is replaced here by `pt.not-ready.publication-not-decided-by-team`, with a second row, `pt.not-permitted.catalog-licensing-reserved`, for licensing (both new, Proposals). The old code stays, narrowed, only in other domains' files that ask where describing the product ends and publishing catalog content begins.
 3. *Decided* (Product Evolution 16): it does; the version is recorded at approval, before publishing, in every journey. The journeys whose stages do not yet show that order (for example `pt:journey/product-transfer`, stage 2) are listed in the survey knock-on notes.
 4. What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired.
 5. Whether the product's own AI agent reads the published language unattended when it answers customers; not examined.

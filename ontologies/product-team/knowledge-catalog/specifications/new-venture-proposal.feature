@@ -11,7 +11,8 @@
 #          ontologies/management/domain-models/journey-map.md ("Authorizing and establishing a new venture", outcome);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability and its edges)
 # Not specified because undecided: whether every part must be present; withdrawal and resubmission; what the
-#          proposal is decided against (incubation criteria); proposals from the Technical or Management Team.
+#          proposal is decided against; proposals from the Technical or Management Team. Incubation criteria are set
+#          per venture at authorization (fourth open register P-36, C-08); contract guarantee 5 has no scenario.
 #          See Open questions in capabilities/new-venture-proposal.md.
 Feature: New venture proposal
   Preparing and submitting a proposal for a new ontology or application for the Management

@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: always
-        note: "No context-map row carries it to Marketing (contract open question 4)."
+        note: "On the two-way row 'Product roadmap & improvement / Marketing: what is released and when; the launch review back' (pt3-048; fourth open register pt4-020)."
     outputs:
       - fact: "The launch"
         to: "pt:subdomain/marketing"
@@ -47,7 +47,6 @@ operations:
       - "pt.not-ready.roadmap-item-not-confirmed"
       - "pt.not-found.roadmap-item-not-found"
       - "pt.not-permitted.launch-changes-no-release-content"
-      - "pt.undecided.launch-handover-not-agreed"
     permission: "pt:permission/product-launch-coordination/record-launch"
     callers:
       roles:
@@ -56,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: no context-map row from Product roadmap & improvement to Marketing."
+    open_note: "Settled: the row is drawn (pt3-048; pt4-020). Still open, contract open question 4: no cross-domain contract or event for the row."
 
   - id: "pt:operation/product-launch-coordination/request-launch-readiness"
     purpose: "Ask sales, support and education to prepare for the launch and confirm their readiness."
@@ -233,12 +232,14 @@ operations:
       - fact: "The launch review"
         to: "pt:subdomain/marketing"
         personal_data: false
+      - fact: "The launch review, back to the roadmap"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
     preconditions: [4]
     guarantees: [3, 4]
     errors:
       - "pt.not-ready.launch-not-run"
       - "pt.not-ready.launch-review-not-recorded"
-      - "pt.undecided.launch-handover-not-agreed"
     permission: "pt:permission/product-launch-coordination/record-launch-review"
     callers:
       roles:
@@ -246,7 +247,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled: the review is run by this capability on stage 6 (Go-to-Market 10). Still open, contract open question 4: its route to Product roadmap & improvement."
+    open_note: "Settled: the review is run by this capability on stage 6 (Go-to-Market 10) and goes back to Product roadmap & improvement on the two-way row (pt3-048; pt4-020). Still open, contract open question 4: no cross-domain contract or event for the row."
 
   - id: "pt:operation/product-launch-coordination/read-launch"
     purpose: "Read a launch: what is released and when, its readiness, the launch decision and the launch review."
@@ -286,6 +287,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement (contract open question 4); the readiness rows with Customer support and Customer onboarding & education exist but have no cross-domain contract yet."
+  - "No event is written: the two-way row between Product roadmap & improvement and Marketing is drawn (pt3-048; pt4-020) but has no cross-domain contract or event id yet (contract open question 4); the readiness rows with Customer support and Customer onboarding & education exist but have no cross-domain contract yet."
+  - "Each area's readiness means its minimum list is met (policy pt:catalog/policy/launch-ready-means-minimum-lists-met; P-51; pt4-047)."
   - "The launch decision is the team's by consensus (Go-to-Market 10); record-launch-decision names the Product marketer as the caller who records it, as the accountable role."
   - "The Support specialist and the Education content author are given check-launch-readiness from journey stage 4, not from a graph edge to this capability."

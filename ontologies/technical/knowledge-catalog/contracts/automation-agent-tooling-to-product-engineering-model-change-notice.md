@@ -29,7 +29,7 @@ The two maps word what crosses the same way. The Technical map names no receivin
 
 Automation & agent tooling (Technical Team, AI & Agent Engineering) owns the meaning of the notice. Product engineering (Product Team) is its customer and owns what follows in the product. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains, and Product engineering passes the notice to Purchasing & outside services and SRE inside the team (Product Team decisions-steward-survey, Finance other 18).
+Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains, and Product engineering passes the notice to Purchasing & outside services and SRE inside the team (Product Team decisions-steward-survey, Finance other 18). Receiving role by task (R-08, The Board, fourth open register, 11 December 2026, tech4-086; draft): the Product engineer (`pt:role/product-engineer`) for a model change or end of support affecting a product's model integration; the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with the Site reliability engineer (`pt:role/site-reliability-engineer`) contributing, for a provider exit touching the team's vendor account. The sender stays the Model provider watcher (`tech:role/model-provider-watcher`).
 
 ## Exposed
 

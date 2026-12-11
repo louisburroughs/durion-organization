@@ -28,6 +28,7 @@ sources:
   - pt:catalog/contract/revenue-expectation-forecasting
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-089)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-032, pt3-027, P-31)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-064, pt4-050, pt4-051, P-03, P-17)
 ---
 
 # Pricing, budgeting & expense advisory to Pricing & subscriptions, pricing advice: cross-domain contract
@@ -43,21 +44,21 @@ Not this link: advice for a proposed product travels on its own row to New produ
 
 ## Owner
 
-Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice that is exposed. Pricing & subscriptions (Product Team, Go-to-Market) is its customer and owns the prices and the decision on them. The ids of the request events are the Product Team's to name (bss3-032). (A subdomain says where a responsibility lives; the accountable role is a separate question.)
+Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice that is exposed. Pricing & subscriptions (Product Team, Go-to-Market) is its customer and owns the prices and the decision on them. The request event id was named by the Product Team (fourth open register, pt4-051). (A subdomain says where a responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Pricing options and the effect of each, as advice | Options within the published team pricing limit, grounded in the reviewed cost driver analysis (capability contract, guarantees 1, 2 and 9), on the event `bss:event/pricing-advice/pricing-options-given` | no | When the team asks and the accountable role has approved the options (capability contract, guarantee 7). Service level: Open |
-| The effect of a pricing option, for Revenue expectation forecasting | The effect of an option the team has not agreed, labelled "effect of a pricing option", never "revenue expectations"; it states that it rests on an option not yet agreed (capability contract, guarantee 11; pt3-027) | no | When Revenue expectation forecasting asks, as part of the advice request |
+| The effect of a pricing option | The effect of an option the team has not agreed, labelled "effect of a pricing option", never "revenue expectations"; it states that it rests on an option not yet agreed (capability contract, guarantee 11; pt3-027). It travels inside `bss:event/pricing-advice/pricing-options-given`, which Price setting consumes, not Revenue expectation forecasting; no separate query (fourth open register, pt4-050 b) | no | When the effect of an option is asked for, as part of the advice request |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for pricing advice | That Price setting, or Revenue expectation forecasting, asks for advice; asking is the team's choice | no | To start. Event id: the Product Team's to name (bss3-032) |
-| The pricing question | What is to be priced and what is being considered; for Revenue expectation forecasting, the option whose effect is asked for | no | With the request |
+| Request for pricing advice | That Price setting asks for advice; asking is the team's choice and never a gate | no | To start. On `pt:event/price-setting/pricing-advice-requested`, emitted by `pt:operation/price-setting/request-pricing-advice`; consumed by `bss:operation/pricing-advice/propose-pricing-options` (fourth open register, pt4-051 a) |
+| The pricing question | What is to be priced and what is being considered; when the effect of an option is wanted, the option whose effect is asked for (pt4-050 b) | no | With the request |
 
 The cost driver analysis and the published limit do not cross this link: they come from inside Business Support.
 
@@ -74,9 +75,11 @@ Kind of interface: a **service the team requests**. It is never a routine approv
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Team pricing limit | Business Support | Values decided by The Board (P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap set at the first operating budget. Not yet published in the service catalog |
+| Team pricing limit | Business Support | Values decided by The Board (P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees (measured as P-17 says); an upper dollar cap the Management Team sets, a rule under P-03 with no dollar amount until the first operating budget. Not yet published in the service catalog |
 | Advice (as opposed to approval) | Business Support | Governs the whole link |
-| Pricing option; effect of a pricing option | none | Used in the Financial Advisory shared model; in no glossary. What an option contains and what its effect is measured in are Open (capability entry, open question 9) |
+| Pricing option | Business Support | `bss:term/pricing-option`; what an option contains is Open (capability entry, open question 9) |
+| Pricing question | Business Support | `bss:term/pricing-question`; the Required input of this contract |
+| Effect of a pricing option | none | In no glossary; what it is measured in is Open (capability entry, open question 9) |
 
 ## Error behaviour
 
@@ -98,7 +101,7 @@ Codes are raised by the capability contract ([`pricing-advice.md`](pricing-advic
 
 ## Open questions
 
-1. The ids of the request events from Price setting and Revenue expectation forecasting: the Product Team's to name (bss3-032).
+1. *Decided 11 December 2026 (fourth open register, pt4-051 a, pt4-050 b):* one request event, `pt:event/price-setting/pricing-advice-requested`; an effect wanted by Revenue expectation forecasting travels inside that request and comes back inside `pricing-options-given`.
 2. The Product Team mirror row's wording was not checked here (cartographer).
 3. What a pricing option contains and what its effect is measured in (capability entry, open question 9).
 4. Whether the advice is recorded, where and for how long (Records management & retention).

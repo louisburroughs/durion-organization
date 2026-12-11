@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20, P-31, P-64)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-045, P-03, P-17)
 ---
 
 # Pricing, budgeting & expense advisory to Customer success & accounts, advice on the financial effect: cross-domain contract
@@ -58,6 +59,7 @@ Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory
 | --- | --- | --- | --- |
 | Request for advice | That the team asks | Open, as above | To start; asking is the team's choice |
 | The service credit or refund | What the team is considering or has promised | Open, as above | With the request |
+| The customer's discretionary credits and refunds in the last 12 months, as a total | Stated by the team, leaving out credits promised in the signed contract (P-64); the advice says it rests on the team's figure (fourth open register, bss4-045) | Open, as above | With the request, when the team asks whether the credit or refund is within the team pricing limit |
 
 The product results the advice rests on do not cross this link: they come from Product economics & profit participation inside Business Support.
 
@@ -74,7 +76,7 @@ Kind of interface: a **service the team requests**. It is never a routine approv
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Team pricing limit | Business Support | Credits and refunds fall under it. The Management and Product Team glossaries hold the same term. For a credit or refund: up to one month's fees under a dollar cap set at the first operating budget, measured on the customer's 12-month total of discretionary credits and refunds (third open register, P-31, P-64); not yet published |
+| Team pricing limit | Business Support | Credits and refunds fall under it. The Management and Product Team glossaries hold the same term. For a credit or refund: up to one month's fees under a dollar cap the Management Team sets (K-18), measured on the customer's 12-month total of discretionary credits and refunds (third open register, P-31, P-64). One month's fees is the current recurring monthly fee (a yearly plan's one twelfth), for the product concerned only, after agreed discount and before sales taxes (fourth open register, P-17); the cap is the P-03 rule, with no dollar amount until the first operating budget; not yet published |
 | Product results | Business Support | |
 | Advice (as opposed to approval) | Business Support | Governs the whole link |
 | Service credit; Refund | none | Used in the domain maps and both context maps; in no glossary. Proposed in this run's notes |

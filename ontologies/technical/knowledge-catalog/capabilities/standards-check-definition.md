@@ -11,6 +11,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Turning an approved standard into a documentation and permissions check; Proposing a technical standard, stage 7; Revising an approved technical standard, stage 4)
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
   - mgmt:catalog/contract/standards-exception-and-non-conformance-handling
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-058)
 ---
 
 # Standards check definition
@@ -22,6 +23,8 @@ Defines what an approved standard requires, including the approved backup and re
 Subdomain **Technical standards**, in the Technical Team's **Architecture & Standards** domain. The subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to **CI/CD practices & pipeline tooling** ("implementation of the standards checks in pipeline tooling") and to **API documentation & contract tooling** ("destination of the API documentation standards"), both in Delivery Practices & Tooling. The definition reaches CI/CD practices & pipeline tooling on the context-map row "standards checks" ("Pipelines reject missing or stale documentation and permissions"); the coupling is customer–supplier ("standards all end up as pipeline tooling"). The approved standard comes from the Management Team's **Standards** subdomain on the row "proposed ⇄ approved standards (Standards)".
+
+The check definitions of the approved backup and recovery requirements go to **Reliability & observability practices** (Delivery Practices & Tooling), so that a practice can be shown to meet them. They travel back on the existing row from that subdomain to Technical standards ("drafted backup and recovery requirements, for submission"), widened to two-way with "the check definitions of the approved requirements back"; this capability is the sender on that direction (fourth open register, tech4-058 option B, 11 December 2026). The receiver reads them as an input fact; no event is sent.
 
 ## Roles
 

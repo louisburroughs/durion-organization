@@ -1,0 +1,101 @@
+# Tool design for the capability "Member selection" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Member selection is a binding entry: it fills the slot mgmt:capability/common-member-selection,
+# whose entry, specification and contract govern. This tool design holds only the two requests
+# the Management Team makes from its own selection capability (third open register bss3-028;
+# fourth open register mgmt4-043 (a)), mirroring Business Support's member-selection.yaml and the
+# Product Team (Q-112). Written to the template ontologies/_templates/tool-operations.yaml
+# (a Technical Team proposal), against the slot's contract.
+# Source: ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-043)
+#
+# Kept visible: the selection is the Management Team's own decision by consensus. No operation
+# here ranks, scores, recommends, selects or rejects a candidate, and neither request carries
+# candidate data. Screening and training are offered, never a condition of the selection;
+# Business Support approves nothing about either request. No AI agent may call any operation
+# here (mode human-only, the filler's own).
+
+id: "mgmt:tools/operations/member-selection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/member-selection"
+contract: "mgmt:catalog/contract/common-member-selection"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Not reviewed by the Technical Team's Component sourcing."
+
+operations:
+  - id: "mgmt:operation/member-selection/request-screening"
+    purpose: "Ask Business Support's Candidate screening support for preliminary screening of the candidates for one of the Management Team's own open vacancies."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team decides it wants preliminary screening for a vacancy it has opened.
+      Screening starts only on this request.
+    when_not_to_use: >-
+      Screening is never a condition of the selection; a team that does not ask is not held up. The request
+      carries no candidate data and asks for no ranking or selection, and a screening result never decides.
+      Nobody approves the request.
+    inputs:
+      - fact: "A vacancy opened within corporate hiring procedures, for a published role"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "From Vacancy definition."
+    outputs:
+      - fact: "Screening request"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.vacancy-not-opened"
+    permission: "mgmt:permission/member-selection/request-screening"
+    callers:
+      roles:
+        - "mgmt:role/management-membership-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row Membership & hiring to Candidate screening support for the team's own hiring is drawn (bss3-028). Proposed event id mgmt:event/member-selection/screening-requested (mgmt4-043); no cross-domain contract carries the row yet (W row bss4-014), so no events entry."
+
+  - id: "mgmt:operation/member-selection/request-training"
+    purpose: "Ask Business Support's People-practice training & materials for hiring and interviewing training for members of the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when members of the team want hiring and interviewing training or materials, for example
+      before they interview for an open vacancy.
+    when_not_to_use: >-
+      Training is offered, never a condition of the selection or of the hand-over. It carries nothing about
+      candidates. Nobody approves the request.
+    inputs:
+      - fact: "Which members want training, and for which vacancy, if any"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Names only the members who ask; no candidate data."
+    outputs:
+      - fact: "Request for training"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: []
+    guarantees: []
+    errors: []
+    permission: "mgmt:permission/member-selection/request-training"
+    callers:
+      roles:
+        - "mgmt:role/management-membership-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row Membership & hiring to People-practice training & materials for the team's own hiring is drawn (bss3-028). Proposed event id mgmt:event/member-selection/training-requested (mgmt4-043); no cross-domain contract carries the row yet (W row bss4-014), so no events entry."
+
+events: []
+
+open_questions:
+  - "No event is written: the two cross-domain contracts for the rows to Candidate screening support and to People-practice training & materials are Business Support's to write (W row bss4-014). When they exist, add two emits entries: mgmt:event/member-selection/screening-requested and mgmt:event/member-selection/training-requested (mgmt4-043)."
+  - "The slot's contract governs the selection itself; this design holds no operation for listing candidates or recording the selection, which stay with the slot's files."
+  - "The Technical Team's transfer hand-over reaches this capability as a candidate (K-26); the receiving role is the Management Team membership steward (The Board, R-03, 11 December 2026). No operation here receives it; the hand-over is read in new-member-onboarding after selection and consent (tech4-069)."

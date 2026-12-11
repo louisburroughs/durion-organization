@@ -20,6 +20,9 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/shared-model-adoption-support
   - tech:catalog/contract/shared-model-adoption-support
+  - tech:catalog/contract/shared-model-fault-notification
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-063)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-33)
 ---
 
 # Shared semantic model registry to Domain modeling & context mapping, shared model registry: cross-domain contract
@@ -49,6 +52,7 @@ Two-way, with ownership split by what crosses (Technical domain map, Decisions f
 | The registry entries | Each registered model with its governing team, version and scope of meaning (candidate outcome of `tech:journey/shared-model-registration`) | no | Once a model is registered (Semantic model registration; registration criteria are not defined, gap in that journey, stage 3) |
 | The candidate models for a search | Which registered models may fit a part of a team's domain, or that none does | no | When a team searches (`tech:catalog/contract/shared-model-adoption-support`, guarantee 1) |
 | Adoption help | Help to adopt a model the team has decided to adopt, after its compatibility is judged | no | `tech:catalog/contract/shared-model-adoption-support`, preconditions 3 and 4 |
+| The notice of a proposed version (event `tech:event/shared-model-fault-notification/proposed-version-notice`) | That the governing team of a model the team adopted proposes a new version, before publishing it; comments back are advice and nothing waits on them | no | Before the governing team publishes a new version (`tech:catalog/contract/shared-model-fault-notification`, guarantee 8; pt3-043.9; tech4-063, fourth open register) |
 
 ## Required
 
@@ -57,6 +61,7 @@ Two-way, with ownership split by what crosses (Technical domain map, Decisions f
 | A model the team offers for reuse | A model the team built, offered for the registry, with the team as its governor | no | When the team offers one (`tech:journey/shared-model-registration`, stage 1; Shared model registration, Product Team) |
 | The team's search | That the team looks for a model for a named part of its domain | no | To search |
 | The team's decision to adopt | That the team has decided to adopt a model | no | For adoption help |
+| The governing team's notice of a proposed version | That the team, as governing team, proposes a new version of a model it registered | no | Before it publishes the version (`pt:catalog/contract/shared-model-registration`, the guarantee of pt3-043.9) |
 
 How a team's adoption reaches Model adoption record is not stated by either map (open question 2).
 
@@ -99,4 +104,5 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 2. How a team's adoption of a model is reported to Model adoption record is not carried by either row.
 3. "Adopting team" is defined in the Technical glossary for the recommendation and adoption register only; whether the same term covers a team that adopted a shared model is open.
 4. Model reuse compatibility assessment and Semantic model registration (same subdomain) also act on this row; their contracts are not linked here because they are not written in this run.
-5. Registry statuses and the versioning convention are not defined (gaps in `tech:journey/shared-model-fault-or-withdrawal`, stage 5, and `tech:journey/shared-model-version-update`, stage 2).
+5. Registry statuses and the versioning convention are not defined (gaps in `tech:journey/shared-model-fault-or-withdrawal`, stage 5, and `tech:journey/shared-model-version-update`, stage 2). The line between a minor version and a patch is set (P-33, The Board, fourth open register, 11 December 2026, draft): a minor version adds meaning existing adopters can ignore; a patch changes no meaning. The convention as a whole and the statuses still wait on Standards (pt3-043.10 and .11; tech4-027).
+6. The fault and withdrawal warning (`tech:event/shared-model-fault-notification/shared-model-fault-warning`) is not yet listed in Exposed; only the notice of a proposed version was added in the fourth open register.

@@ -67,7 +67,10 @@ Settled by a recorded decision or a catalog rule:
 
 - **The setup is not led here, and the customer does not accept here.** Customer onboarding & education leads customer-specific setup and the customer's acceptance (Decisions from review, above).
 - **Integrations are not built here.** They sit in Product engineering (same decision; `pt:capability/customer-integration-building`).
-- **Access is not granted here.** Access to the environment is asked for and granted in Identity & access management ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md); "Preparing a new customer's environment", stage 2, Access provisioning).
+- **Durion people's access is not granted here.** Their access to the environment is asked for and granted in Identity & access management ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md); "Preparing a new customer's environment", stage 2, Access provisioning).
+- **The customer's own user accounts are created here at setup**, under Business Support's security policy; Identity & access management covers only Durion people's access. This mirrors the closure (fourth open register, pt4-060, 11 December 2026; contract guarantee 9).
+- **A failed or declined migration is rolled back and nothing goes live**; the next step with the customer stays in Customer onboarding & education (third open register, pt3-047; contract guarantee 8).
+- **An unaccepted environment is disposed of 30 days after the failure or decline is recorded**, by P-53's method and after a fresh legal-hold check; if the customer asks in writing to retry, it may be kept until the retry, for no more than 90 days in all (P-18, The Board, 11 December 2026; draft, needs evidence; contract guarantee 10).
 - **The retention schedule and legal holds reach customer data inside a product** ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)), so they reach migrated data.
 - **Data held with a leaving vendor is not recovered or moved here.** That is [Vendor data recovery](vendor-data-recovery.md), in DevOps (Product Development 11; open register 2, pt2-051).
 
@@ -75,7 +78,7 @@ Not settled; each is an open question:
 
 - The data handling rules for migrated customer data (classification, privacy): the journey records the gap.
 - The customer does not accept the setup: settled (Customer Experience 1). The setup returns here with a defect list; after correction and the Delivery engineer's approval it goes back for acceptance, and a second refusal goes to Customer success & accounts for a remedy.
-- A migration fails part-way, or the customer's source data cannot be read.
+- The customer's source data cannot be read (a migration that fails part-way is settled above).
 
 ## Rules it depends on
 
@@ -106,8 +109,8 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 
 1. **What the capability does at a vendor exit.** The graph describes it as setting up a *new customer's* environment and migrating *the customer's* data in. Stage 4 of "Exiting or replacing a team vendor" is "Return of data and closure of the contract": recovering the team's data from a leaving vendor, and presumably moving it to the replacement. *Settled* (Product Development 11; open register, bss-037 and pt-046; open register 2, pt2-051 and confirmation 16): the recovery of the team's data from a leaving vendor, and its transfer to where the team keeps it, is [Vendor data recovery](vendor-data-recovery.md), another DevOps capability, not this one widened; stage 4 uses it in place of this capability (the graph's `uses` edge was moved on 10 December 2026). Of the three typed edges that tied this capability to stages 3 to 5 of that journey, the second confirmation cycle (10 December 2026) redraws `outside-service-contracting` `precedes` it onto Vendor data recovery (Q-063) and removes it `precedes` `supplier-risk-and-exit-planning` (C-26 item 2); its `parallel_with` `contract-ending-and-transfer-support` is removed and redrawn as `vendor-data-recovery` `requires` it (C-26 item 3; `bss-legal` agreed on 10 December 2026).
 2. **Data handling rules for migrated customer data** (classification, privacy) are not linked to the capability (journey gap, `pt:journey/customer-environment-setup`, stage 3). No law is stated here: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG. Needs agreement from `bss-data-management-security`.
-3. **Customer user accounts.** Whether the customer's users' access to its environment falls under Identity & access management or the Product Team alone (the same gap as in customer off-boarding, `pt:catalog/contract/customer-off-boarding`, open question 9).
+3. **Customer user accounts.** Settled (fourth open register, pt4-060, 11 December 2026): created here at setup, under Business Support's security policy; Identity & access management covers Durion people's access only. Customer off-boarding's open question 9 (`pt:catalog/contract/customer-off-boarding`) is `pt-customer-experience`'s to update.
 4. **What the Delivery engineer approves**: the migrated result only, or also the environment before data goes in; and whether the Onboarding specialist's view is a condition.
-5. **A failed or partial migration**: whether the environment is kept, redone or removed. A customer that does not accept is settled (Customer Experience 1).
+5. **A failed or partial migration.** Settled: rolled back, nothing goes live (third open register, pt3-047); the unaccepted environment is kept 30 days, or until a written retry within 90 days in all, then disposed of (P-18). A customer that does not accept is settled (Customer Experience 1).
 6. **What the setup request must hold.** The row's cross-domain contract is now written by Customer onboarding & education (`pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment`), and the tool design consumes its setup-request event.
 7. **The line with Production infrastructure operation**, which also provides "a customer's environment" (`pt:journey/customer-environment-setup`, stage 2).

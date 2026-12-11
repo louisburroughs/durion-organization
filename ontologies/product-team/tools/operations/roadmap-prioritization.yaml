@@ -66,6 +66,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Required when the order is for an imposed change (Product Evolution 3); its error code, `pt.not-ready.imposed-change-not-assessed`, is defined in errors.md. It is made by pt:capability/imposed-change-assessment and carried on the existing context-map row 'Product engineering -> Product roadmap & improvement: Assessment of an imposed change' (open register 2, pt2-050)."
+      - fact: "Compliant alternatives for a change the team asked Legal about"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the team asked (stage 3 of pt:journey/compliant-path-redesign); advice, never a gate. The team records its own choice of path in record-agreed-roadmap; Legal never chooses it (fourth open register pt4-069, bss-legal's condition)."
     outputs:
       - fact: "The prioritization proposal: a proposed order of improvements, with what informed it"
         to: "pt:subdomain/product-roadmap-improvement"
@@ -200,9 +205,16 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes"
     counterpart: "mgmt:subdomain/strategy"
     operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
+  - id: "bss:event/compliant-path-design/compliant-alternatives-given"
+    direction: consumes
+    fact: "Compliant alternatives for a change the team asked Legal about; advice, never a gate"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
 
 open_questions:
-  - "Four events are consumed: the stated need, usage insights and the committed R&D fund (added 10 December 2026 under point 23 of The Board's confirmations), and the strategic themes on the conditional input 'Strategic themes' (open register 2, Q-052, second confirmation cycle, 10 December 2026). The body of feedback (pt:event/feedback-collection-and-consolidation/feedback-consolidated) is not consumed: feedback reaches the roadmap only through stated needs (open register 2, Q-140, second confirmation cycle, 10 December 2026; `pt.declined.feedback-is-not-a-stated-need`). No event is emitted: no cross-domain contract exists for a hand-over this capability emits."
+  - "Five events are consumed: the compliant alternatives from Regulatory compliance advisory (fourth open register pt4-069; the optional conditional output 'A request for compliant alternatives' that pt-product-evolution proposed is not added), the stated need, usage insights and the committed R&D fund (added 10 December 2026 under point 23 of The Board's confirmations), and the strategic themes on the conditional input 'Strategic themes' (open register 2, Q-052, second confirmation cycle, 10 December 2026). The body of feedback (pt:event/feedback-collection-and-consolidation/feedback-consolidated) is not consumed: feedback reaches the roadmap only through stated needs (open register 2, Q-140, second confirmation cycle, 10 December 2026; `pt.declined.feedback-is-not-a-stated-need`). No event is emitted: no cross-domain contract exists for a hand-over this capability emits."
   - "The agreed roadmap reaches the draft budget through Revenue and cost forecasting (Finance 6); the context-map row is still to be added (contract open question 1)."
   - "The team's consensus is an input fact to record-agreed-roadmap, not an approval block: the mode is AI-assisted and the decision is made in Consensus decision-making."
   - "The personal-data flags assume needs and insights are stated by kind and name no customer or person (contract open question 7); not reviewed by Data Management & Security."

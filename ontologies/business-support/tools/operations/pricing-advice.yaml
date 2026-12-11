@@ -53,12 +53,12 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: always
-        note: "Values decided (third open register, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap set by the Management Team at the first operating budget. Not yet published; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
-      - fact: "The pricing option whose effect Revenue expectation forecasting asks for"
+        note: "Values decided (third open register, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap the Management Team sets (K-18). The cap is a rule now (fourth open register, P-03): the lower of 10% of the team's yearly budget and half of the board line, the same figure capping one discount's value; no dollar amount until the first operating budget. Not yet published; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
+      - fact: "The pricing option whose effect is asked for"
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: conditional
-        note: "Only when Revenue expectation forecasting asks; part of the advice request, with no Business Support approval of the request (third open register, pt3-027)."
+        note: "Only when the effect of an option is asked for. It travels inside the pricing question of `pt:event/price-setting/pricing-advice-requested`, with no separate query and no Business Support approval of the request (third open register, pt3-027; fourth open register, pt4-050 b)."
       - fact: "Cost driver analysis: the reviewed analysis built on the product-level P&L view for a closed period"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -82,7 +82,6 @@ operations:
       - "bss.not-ready.pricing-question-not-stated"
       - "bss.undecided.delegated-limit-values"
       - "bss.not-found.no-cost-driver-analysis-made"
-      - "bss.undecided.pricing-advice-for-proposed-product"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/pricing-advice/propose-pricing-options"
     callers:
@@ -97,7 +96,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed pricing options, their effect and the assumptions behind them, before any of it is given as advice; never a price."
     open: true
-    open_note: "What grounds the advice without product results and whether the limit applies to a proposed product are decided (survey decision, Financial Advisory 10); the rows the request comes on are drawn (Q-089; bss3-032); the limit's values are decided (P-31). Still open: whether the business model outline is the pricing question, where the cost estimates come from, and the limit's publication and dollar cap (contract open questions 1, 2 and 5)."
+    open_note: "What grounds the advice without product results and whether the limit applies to a proposed product are decided (survey decision, Financial Advisory 10); the rows the request comes on are drawn (Q-089; bss3-032) and the request events are named (fourth open register, pt4-051); the limit's values are decided (P-31) and the cap is a rule (P-03); `bss.undecided.pricing-advice-for-proposed-product` is retired, no replacement (bss4-048). Still open: whether the business model outline is the pricing question, where the cost estimates come from, and the limit's publication and dollar cap (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/pricing-advice/approve-pricing-options"
     purpose: "A person confirms the proposed pricing options, and with that they are given to those who asked, as advice."
@@ -120,7 +119,7 @@ operations:
       - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for a proposed product (a conditional input to the business model outline, never a precondition; Q-089 a)"
         to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
-      - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for an existing product (Q-089 b; read by Price setting on its conditional input, Q-053). An effect asked for by Revenue expectation forecasting is labelled 'effect of a pricing option', never 'revenue expectations', goes only to the advice request and says it rests on an option not yet agreed (pt3-027)"
+      - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for an existing product (Q-089 b; read by Price setting on its conditional input, Q-053). An effect asked for is labelled 'effect of a pricing option', never 'revenue expectations', goes only to the advice request, inside `pricing-options-given`, which Price setting consumes (not Revenue expectation forecasting), and says it rests on an option not yet agreed (pt3-027; fourth open register, pt4-050 b)"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 8)"
@@ -130,7 +129,6 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
       - "bss.declined.pricing-options-not-accepted"
-      - "bss.undecided.pricing-advice-for-proposed-product"
     permission: "bss:permission/pricing-advice/approve-pricing-options"
     callers:
       roles:
@@ -160,10 +158,24 @@ events:
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"
     counterpart: "pt:subdomain/new-product-ontology-proposals"
     operation: "bss:operation/pricing-advice/approve-pricing-options"
+  - id: "pt:event/price-setting/pricing-advice-requested"
+    direction: consumes
+    fact: "A request for pricing advice on an existing product, with the pricing question (and, when asked, the option whose effect is wanted); asking is never a gate"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"
+    counterpart: "pt:subdomain/pricing-subscriptions"
+    operation: "bss:operation/pricing-advice/propose-pricing-options"
+  - id: "pt:event/product-business-model-outline/proposed-product-pricing-advice-requested"
+    direction: consumes
+    fact: "A request for pricing advice on a proposed product, with the pricing question; asking is never a gate"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"
+    counterpart: "pt:subdomain/new-product-ontology-proposals"
+    operation: "bss:operation/pricing-advice/propose-pricing-options"
 
 open_questions:
-  - "No operation for the request: it arrives as an input fact, so that it does not read as a gate. It comes from New product & ontology proposals for a proposed product and from Pricing & subscriptions for an existing one (second confirmation cycle, Q-089)."
-  - "Two events, one per row (third open register, bss3-032): `pricing-options-given` (existing product) is consumed by pt:operation/price-setting/record-price-proposal on its conditional input (Q-053) and now names the Pricing & subscriptions contract; `proposed-product-pricing-options-given` (proposed product) has no consumer yet: product-business-model-outline reads the advice and the consuming operation is pt-product-evolution's to name. The inbound request event ids are the Product Team's to name, so no consumes entry for them is written here."
+  - "The request arrives as an input fact on two consumed events (fourth open register, pt4-051 a; bss4-028): `pt:event/price-setting/pricing-advice-requested`, emitted by pt:operation/price-setting/request-pricing-advice (existing product), and `pt:event/product-business-model-outline/proposed-product-pricing-advice-requested`, emitted by pt:operation/product-business-model-outline/propose-business-model-outline (proposed product). Asking is the team's choice and never a gate (policy bss:catalog/policy/financial-advice-is-advisory). No request operation is designed on this side."
+  - "Two events out, one per row (third open register, bss3-032): `pricing-options-given` (existing product) is consumed by pt:operation/price-setting/record-price-proposal on its conditional input (Q-053) and names the Pricing & subscriptions contract; it also carries any 'effect of a pricing option' asked for (pt4-050 b). `proposed-product-pricing-options-given` (proposed product) has no consumer yet: product-business-model-outline reads the advice and the consuming operation is pt-product-evolution's to name."
   - "The team pricing limit's values are decided (third open register, P-31) but not yet published, and no check or read operation on it is designed here: publication sits in Service catalog & service levels, and no context-map row carries the limit to this subdomain (contract open questions 1 and 7)."
   - "A proposed product has no product results: the propose operation grounds the options in cost estimates and comparable products (survey decision, Financial Advisory 10); no operation fetches the estimates, because where they come from is open."
   - "A preferred price outside the limit goes from Price setting (Product Team) to Governance as a request (survey decision, Product Team Go-to-Market 7; contract guarantee 10). It is not this capability's hand-over, so no operation or event for it is designed here."

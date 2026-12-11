@@ -21,7 +21,7 @@ sources:
 
 # Management member complaint intake
 
-Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive.
+Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives (to start, the CEO and the CTO) for a member below C-level, and the board, which manages an external investigator, for a C-level executive. A C-suite title held as a team member follows the member route (decision of 6 December 2026; mgmt4-049, fourth open register, 11 December 2026). Where every holder of the Employment and separation officer and Employee relations investigator roles is named in a complaint, the Corporate secretary still receives it here; an outside employee-relations investigator engaged through Procurement investigates and reports only to the deciding role, and the CEO and the CTO decide jointly, or the board where either is named (The Board, R-02, 11 December 2026).
 
 Intake receives and routes. It does not investigate, protect the complainant, decide an outcome or record that outcome; each of those is another capability (see Used by).
 

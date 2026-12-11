@@ -10,11 +10,12 @@
 #          guidelines/product-ontology/07-domain-agents.md,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040, tech-041, tech-071),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-84, tech3-067)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-84, tech3-067),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-26, tech4-078)
 # rules: pt:catalog/policy/domain-agents-propose-stewards-decide, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
 # The kinds of ambiguity and the pass mark of the missed-ambiguity test follow P-84 (The Board, 10 December 2026;
-# draft). Not covered, because undecided: which three of the six kinds must be found in every seeded case (P-84
-# does not name them); what happens to open questions raised under a revised method. See Open questions in
+# draft); the three kinds that must always be found follow P-26 (The Board, 11 December 2026; draft).
+# Not covered, because undecided: what happens to open questions raised under a revised method. See Open questions in
 # capabilities/ambiguity-detection.md.
 Feature: Ambiguity detection
 
@@ -73,6 +74,13 @@ Feature: Ambiguity detection
     When it is run on passages seeded with known cases of the six kinds of ambiguity
     Then it passes only if it finds every seeded case of three of the kinds and at least 80% of the other seeded cases
     And a version that does not pass is not approved
+
+  Scenario: Every seeded contradiction, actorless rule and unnamed jurisdiction must be found
+    Given a version of the ambiguity-detection method is run on seeded passages
+    And it finds at least 80% of the seeded cases of the other three kinds
+    When it misses one seeded case of a contradiction, of a rule without an actor, condition or limit, or of a rule with no named jurisdiction
+    Then it does not pass the missed-ambiguity test
+    And it is not approved
 
   Scenario: The missed-ambiguity test applies to this method only
     Given a version of the agent-led domain research, the rule proposal or the agent-conducted interview method is to be approved

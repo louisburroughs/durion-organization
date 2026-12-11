@@ -12,6 +12,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-19)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-060)
 ---
 
 # Security policies are published once, for every team, with help to meet them
@@ -26,7 +28,12 @@ Durion's security policies and standards are set in Security policy & risk, publ
 4. **Accepted as given.** Security and privacy policies are among the few constraints a team must accept as they are; toward Product Teams they are non-negotiable.[^4]
 5. **With an explanation and help.** Business Support explains the policies and helps teams meet them; it enables rather than gates, and does not acquire routine veto authority by providing expertise.[^5]
 
-This entry states no security policy, no standard and no law. The content of Durion's security policies is not in the repository.
+**Security policy text The Board set** (fourth open register, 11 December 2026; `status: draft`):[^6]
+
+6. **No payment card data** (P-19, bss4-073): Durion holds no payment card data. Card numbers, security codes and other card authentication data stay with the third-party billing provider. They never pass on the row from billing and revenue to Business analytics, and never enter a Durion store, report, log or AI-agent context. What may pass on that row is a provider's reference token, the last four digits and the card type, and only where a report needs it. The same text is point 13 of the [privacy requirements](privacy-requirements-published-once-for-every-team.md).
+7. **A customer's own user accounts at setup** (pt4-060, settled by consent): they are created in the Product Team's Customer environment and data migration (DevOps), under this security policy. Identity & access management covers only Durion people's access.
+
+Beyond points 6 and 7, this entry states no security policy, no standard and no law. The rest of the content of Durion's security policies is not in the repository.
 
 ## Classification
 
@@ -50,3 +57,4 @@ This entry states no security policy, no standard and no law. The content of Dur
 [^3]: `ontologies/business-support/domain-models/context-map.md`, section 2, "Between domains", row "Data Management & Security → other domains" (open host service, published language).
 [^4]: Same file, row "Data Management & Security → Product Teams" (Conformist); `ontologies/product-team/domain-models/context-map.md`, Business Support Team ("Everything here is a service the team requests, or a security or privacy policy with help to meet it"); `ontologies/technical/domain-models/context-map.md`, Business Support Team ("Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling").
 [^5]: `ontologies/business-support/domain-models/context-map.md`, Conformist row ("Business Support explains them and helps teams meet them"); operating model ("Enablers explain the reasons, help teams meet requirements ... They do not acquire routine veto authority by providing expertise").
+[^6]: `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (P-19) and `FINAL-SET.md` (pt4-060), 11 December 2026.

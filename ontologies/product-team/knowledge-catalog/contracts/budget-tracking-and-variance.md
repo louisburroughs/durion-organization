@@ -30,6 +30,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-130)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047, P-15, P-20, R-09)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (R-14)
 ---
 
 # Budget tracking and variance: capability contract
@@ -42,7 +43,7 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | --- | --- | --- | --- | --- |
 | The agreed operating budget | The budget the actuals and the need are set against | Team budget & P&L (`pt:capability/operating-budget-planning`) | no | always |
 | The spend report | The team's expense and company-card spend for the period, as issued | Payables (Management Team), over `mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget` | Open; flagged yes until decided: whether the report shows which person claimed or spent is open in that contract. Held in Payables | for a comparison |
-| The usage report | The team's use of Business Support's services for the period, as counts per team and service; no group under 5 is reported (P-15) | Service usage & demand reporting (Business Support Team), over `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports`. Read in the team by its budget steward, the Team finance steward, for its own team's report only (third open register, R-09, The Board, 10 December 2026) | no | Open: what it adds to the comparison (question 5) |
+| The usage report | The team's use of Business Support's services for the period, as counts per team and service; no group under 5 is reported (P-15) | Service usage & demand reporting (Business Support Team), over `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports`. Read in the team by its budget steward, the Team finance steward, for its own team's report only (third open register, R-09, The Board, 10 December 2026; that the Product Team's budget steward is `pt:role/team-finance-steward`, with no new role, is confirmed by the fourth open register, R-14, The Board, 11 December 2026) | no | Open: what it adds to the comparison (question 5) |
 | The tracked capacity cost | What running the product cost in cloud and technology capacity, read by DevOps from the providers' own usage and cost figures | DevOps (Product Team), on the existing row "DevOps \| Team budget & P&L \| Capacity cost" (third open register, pt3-047 `capacity-cost-tracking-source-undefined`, retired with `pt-product-development`'s Proposal) | no | for a comparison; this capability reconciles it against the spend the Management Team reports back |
 | Reports of purchase spend | What the team has bought and committed | Purchasing & outside services; Team purchasing coordinator (same domain) | no | for a comparison |
 | Revenue and cost actuals | What the product earned and cost in the period, from the books (Finance 8) | Accounting & financial reporting (Management Team). Open: no context-map row or cross-domain contract yet (question 3) | no | for a comparison, and to work out the remaining budget |

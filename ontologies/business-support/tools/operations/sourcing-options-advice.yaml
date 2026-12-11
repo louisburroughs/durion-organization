@@ -65,6 +65,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Held in the Management Team's Procurement; no context-map row carries them here (contract open question 2)."
+      - fact: "Procurement's published list of shared vendors: the providers used across teams"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When the need may be for something used across teams, including an AI model provider account. A provider is used across teams when it is on this list; Procurement adds one once a second team uses it or asks to use it for the same kind of service (The Board, fourth open register P-16, bss4-070; contract guarantee 8). The advice reads the list and decides nothing. No context-map row carries it here yet (contract open question 2)."
       - fact: "Vendors already in use"
         from: "bss:subdomain/vendor-management"
         personal_data: false
@@ -110,7 +115,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the sourcing options handed to the team were sound; never what the team buys, by which route or from whom."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 9: which routes exist in full, how held vendors are known and what counts as used across teams, which teams may ask, and when a person joins. A technical component and the recruiting-partner hand-back are settled (Procurement Advisory 4; People Enablement 11), and so is Business Support buying outside coaching or legal help for its own services, whose owning roles call the operation (guarantee 10; Service Management 1)."
+    open_note: "Contract open questions 1, 2, 4 and 9: which routes exist in full, how held vendors and Procurement's list of shared vendors reach this subdomain, which teams may ask, and when a person joins. What counts as used across teams is settled (P-16: on Procurement's published list). A technical component and the recruiting-partner hand-back are settled (Procurement Advisory 4; People Enablement 11), and so is Business Support buying outside coaching or legal help for its own services, whose owning roles call the operation (guarantee 10; Service Management 1)."
 
   - id: "bss:operation/sourcing-options-advice/hand-over-vendors-under-consideration"
     purpose: "Make known to Vendor management advice the vendors the sourcing options brought into view, for guidance on the team's choice."
@@ -198,7 +203,7 @@ open_questions:
   - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
   - "The partner requirements arrive as an input fact; the cross-domain contract for the row 'partner requirements' is not written (it would be owned in Recruiting partner sourcing)."
   - "The mode's rule puts a review after the effect on each command. It must not be built as a step the team waits on. The secondary mode (a person joining for unusual or large purchases) has no operation: what makes a purchase unusual or large is not recorded."
-  - "No operation reads the vendors held in the Management Team's Procurement: no context-map row carries them."
+  - "No operation reads the vendors held in the Management Team's Procurement or its published list of shared vendors (P-16): no context-map row carries them, and no event id for the list is named on the Management side."
   - "No operation routes a technical component to the Technical Team: the team makes its own service request for the build-or-buy evaluation and vendor and licence assessment (Procurement Advisory 4); the options only point to it."
   - "For a recruiting partner the options reach the team through Recruiting partner sourcing, in one hand-back with the fitting partners (People Enablement 11); the event below still names the row 'sourcing and vendor advice'."
   - "The cross-domain contract for 'sourcing and vendor advice' does not yet list sourcing options in its Exposed table; the event refers to it all the same."

@@ -20,21 +20,27 @@ operations:
     when_to_use: >-
       Use it when any team's bonus allocations from its profit participation reach Payroll &
       benefits; every team's allocation takes this one route, as it arrives (steward survey Human
-      Resources 13). It records what the team allocated, to whom and from which team.
+      Resources 13). It records what was allocated, to whom and from which team, and the basis
+      the allocation rests on: the team's consensus, or the Management Team's binding decision
+      recorded by the team's Consensus facilitator after the team and facilitation both failed
+      (K-03, K-06; fourth open register, tech4-044). A revision of an allocation already in a pay
+      run is recorded here too, as a new record naming the one it corrects (contract guarantee 9;
+      mgmt4-046).
     when_not_to_use: >-
       Do not use it to set, change, question or approve an allocation or a bonus structure;
-      those are the team's own decisions. Do not use it while the team's consensus fails. It pays nothing.
+      those are the team's own decisions. Do not use it while neither the team's consensus nor
+      the Management Team's binding decision exists. It pays nothing.
     inputs:
       - fact: "The team's bonus allocations"
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: true
         required: always
         note: "An input fact from the team, not a request for approval, sent from Profit participation allocation's own record; it may be 'nothing allocated', or a correction before payment (Product Team Finance 4). Only the Product Team's row exists; no context-map row carries the other teams' allocations. No cross-domain contract carries it yet."
-      - fact: "That the allocations are the team's recorded consensus decision"
+      - fact: "That the allocations are the team's recorded consensus decision, or the Management Team's binding decision recorded by the team's Consensus facilitator"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Checked before money moves (steward survey Human Resources 13)."
+        note: "Checked before money moves (steward survey Human Resources 13). States its basis: 'team consensus' or 'Management Team decision, K-03, K-06' (fourth open register, tech4-044 and C52). Each team's own Consensus decisions & escalation subdomain is the source; only the Product Team's is named here until the other teams' contracts exist."
       - fact: "The total the allocations are checked against"
         from: "open"
         personal_data: false
@@ -118,7 +124,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The checks before paying (recorded decision, current employee, team member, total within the bonus portion) and what follows a failed check (only the failing item is returned, with reasons) are settled (steward survey Human Resources 13; Product Team Finance 3). No code yet names a failing item for team membership or the total. The pay cycle and where the approval before money moves sits are open (contract open question 4). The cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
+    open_note: "The checks before paying (recorded decision, current employee or leaver paid pro rata, team member, total within the bonus portion) and what follows a failed check (only the failing item is returned, with reasons) are settled (steward survey Human Resources 13; Product Team Finance 3). A leaver's part is counted in calendar days (contract guarantee 6; P-08, fourth open register). No code yet names a failing item for team membership or the total. The pay cycle and where the approval before money moves sits are open (contract open question 4). The cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
 
   - id: "mgmt:operation/bonus-payout/check-bonus-payout"
     purpose: "Say whether the bonuses a team allocated have been paid."
@@ -166,5 +172,6 @@ open_questions:
   - "What is checked before paying, and what follows a failed check, are settled (steward survey Human Resources 13; Product Team Finance 3); no error code yet covers an unrecorded decision, a Management Team allocation without board-approved rules, or a failing item."
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
   - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13). The row is drawn (Technical line 290, Management line 450); no cross-domain contract or event yet, so only the Product Team's source is named (third open register, conflict A10)."
-  - "An allocation already in a pay run is never edited: a revision is a new record naming the one it corrects, agreed by the team's consensus; an increase is paid in the next run; a decrease is recorded as 'difference not recovered', and a paid bonus is never recovered until the recovery rule is set (contract guarantee 9; pt3-049; P-47). Every corporate bonus counts toward the overtime rate of hourly staff (contract guarantee 10; P-59). No operation records a revision separately: record-bonus-allocations takes it as a new allocation record."
+  - "An allocation already in a pay run is never edited: a revision is a new record naming the one it corrects, agreed by the team's consensus; an increase is paid in the next run; a decrease is recorded as 'difference not recovered', and a paid bonus is never recovered until the recovery rule is set (contract guarantee 9; pt3-049; P-47). Every corporate bonus counts toward the overtime rate of hourly staff (contract guarantee 10; P-59). No operation records a revision separately: record-bonus-allocations takes it as a new allocation record (settled, fourth open register, mgmt4-046: no new operation, no new code)."
+  - "The Technical Team's cross-domain contract for its bonus allocations (row A10, tech3-040) is still not written, so no events entry consumes tech:event/profit-share-allocation/bonus-allocations-agreed (fourth open register, W row mgmt4-009: tech-team-management writes the contract, then this file adds the events entry)."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

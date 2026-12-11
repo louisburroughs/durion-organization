@@ -13,9 +13,11 @@
 # The second scenario rests on the graph's candidate mode (AI-led and human-approved) and its reason, not
 # on a recorded decision.
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-034; P-21, C-05)
 # Not covered, because undecided: which role runs the ontology check (a role question);
-# what is transferred in a trial and with what data. See Open questions in
+# which application a trial transfers. See Open questions in
 # capabilities/technology-transfer-experiments.md.
 Feature: Technology transfer experiments
 
@@ -67,3 +69,16 @@ Feature: Technology transfer experiments
     When the Portability method steward has judged its trial and has not declined it
     Then the judged trial is available to Cross-team migration method, which may then supply the method
     And a method whose trial was declined is revised and not supplied
+
+  Scenario: A loss found in a trial is listed as a gap and blocks nothing
+    Given a trial transfer has been carried out on an application that has a product catalog
+    And the check read from Ontology consistency checking and Ontology coverage measurement finds something covered before that is uncovered after, a new inconsistency, or a scenario that passed before and now fails
+    When the trial result is judged and recorded
+    Then each loss is listed as a gap
+    And the trial is not shown as preserving the ontology
+    And the judged trial is still recorded and nothing is blocked
+
+  Scenario: A copy of a product's own application is tried only on the conditions The Board set
+    Given a copy of a Product Team's own application is to be used in a trial transfer
+    When the copy holds a database copy, backup or log from a running environment, a secret, key or production address, or unmasked personal data, or the owning Product Team has not agreed
+    Then the copy is not placed in the sandbox for the trial

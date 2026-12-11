@@ -23,9 +23,12 @@
 #          the Management Team decide a matter that belongs to the team, and its decision then binds; on a hiring
 #          decision it gives input and the matter goes back to the team; a Management decision cannot set a
 #          member's TMLU; a team never sends a matter to The Board; the Consensus facilitator sends the matter
-#          and records the decision (E-3; R-40, R-42); P-17 (no test of being stuck)
-# Not specified because undecided: what an escalation holds; what happens when the team resolves the issue itself
-#          after escalating. (What follows when a hiring decision still has no consensus is settled, K-04.) See Open questions in capabilities/deadlock-escalation.md.
+#          and records the decision (E-3; R-40, R-42); P-17 (no test of being stuck);
+#          open-register-4/BOARD-ANSWERS.md (The Board, 11 December 2026: P-35, what an escalation holds; P-34, no
+#          separate test of a persistent deadlock) and FINAL-SET.md (pt4-038, withdrawing an escalation; bss4-059 and
+#          C54, The Board's answer on the Management Team's referral)
+# Not specified: the stall notices of P-09 (contract guarantee 14) and guarantee 7. See Open questions in
+#          capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
   Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching
   to the Management Team.
@@ -120,3 +123,31 @@ Feature: Deadlock escalation
     When members of the team disagree with the Management Team's decision
     Then nothing is sent from the team to The Board
     And The Board weighs in only if the Management Team cannot reach consensus, which is recorded on the Management side
+
+  # The Board, P-35 (fourth open register, 11 December 2026).
+  Scenario: An escalation holds the six items and nothing more
+    Given a member of the team has decided to escalate a matter after consensus facilitation has ended
+    When the Consensus facilitator sends the escalation to the Management Team
+    Then it states the decision needed, the options and the date needed
+    And it states why the matter belongs to the team and is not a reserved matter
+    And it names the steps taken, including the date of the notice that facilitation has ended, and nothing said in them
+    And it states the positions on the matter without naming members, unless a member asks to be named
+    And it states whether the matter is a hiring decision
+    And it holds only the personal data the matter needs, a candidate named only by applicant reference
+
+  # Fourth open register, pt4-038 (11 December 2026).
+  Scenario: The team withdraws an escalation once it reaches consensus itself
+    Given the team has escalated a matter and the Management Team's decision has not come back
+    And the team then reaches consensus on the matter itself
+    When the Consensus facilitator has recorded the team's consensus and withdraws the escalation
+    Then the team's consensus stands
+    And Governance is told only that the matter is settled in the team, and when
+    And a Management Team decision that arrives after the withdrawal is not recorded
+
+  # Fourth open register, bss4-059 and C54 (11 December 2026).
+  Scenario: The Board's answer on a referral is recorded as such
+    Given the team has escalated a matter that belongs to the team
+    And the Management Team could not reach consensus and referred the matter to The Board
+    When The Board's answer reaches the team on the row that carries the Management Team's decision back
+    Then the Consensus facilitator records it as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus
+    And it binds the team, unless the matter is a hiring decision, where it is input and the matter goes back to the team

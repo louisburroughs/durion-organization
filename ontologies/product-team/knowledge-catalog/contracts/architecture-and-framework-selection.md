@@ -40,6 +40,7 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | The team's consensus record | That a choice that changes cost, vendors or the whole product, or a request for an exception, is agreed by the team; this record is the business decision the choice implements | Consensus decisions & escalation (Product Development 16) | no | for a choice that changes cost, vendors or the whole product, and before a request is passed on |
 | Standards' decision on an exception | Granted or refused, after the Technical Team's advice | Standards, Management Team (context map, "the decision back") | no | when an exception was asked for |
 | The business decision the choice implements | Which decision of the team the choice carries out: for a consensus choice, the team's consensus record | Consensus decisions & escalation (Product Development 16) | no | always; where the record is held is open (open question 3) |
+| Links to the Domain Decision Records the choice rests on | Which business rules' Domain Decision Records, in the Model decision record, the architecture choice rests on | Domain modeling & context mapping (Model decision record, `pt:capability/model-decision-record`), on the row "Links between Domain Decision Records and ADRs, both ways" (Product Ontology 3) | no | only when the choice rests on a business rule (third open register, pt3-033, R3-W7; fourth open register, pt4-034) |
 
 ## Outputs
 

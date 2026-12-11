@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-071)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-22, mgmt3-066)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-02, mgmt4-062)
 ---
 
 # Risk appetite reporting
@@ -63,7 +65,7 @@ Resting on the candidate mode:
 
 Not settled; each is an open question:
 
-- No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated was policy content (second open register, mgmt2-036), now set: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066; policy content The Board set, draft). Which six categories is not recorded.
+- No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated was policy content (second open register, mgmt2-036), now set: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066; policy content The Board set, draft). *Set 11 December 2026 (fourth open register, P-02, mgmt4-062; draft):* the six categories are (1) delivery and product; (2) financial: cash, capital, revenue concentration and fraud; (3) technology and AI; (4) security and privacy; (5) legal and compliance; (6) people and continuity: key-person risk in aggregate, well-being and the continuity plan. Each category's sentence, level and tolerances are not yet set.
 - The position is above the risk appetite: who accepts a residual risk above appetite for the corporation is not decided (gap, `mgmt:journey/risk-treatment`, stage 3).
 - A domain or team has not reported for the period: no rule says whether the position may be reported without it.
 
@@ -89,7 +91,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk, with each revision. *Decided 10 December 2026 (third open register, P-22, mgmt3-066):* its form, per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; the position is reported against each category's level and tolerances. Still open: which six categories (no source names them).
+1. *Decided in part 9 December 2026 (open register, mgmt-066):* the appetite is drafted in Governance by `risk-appetite-setting` and approved by the board. *Decided 10 December 2026 (second open register, mgmt2-037):* it reaches Enterprise risk over the row Governance to Enterprise risk, with each revision. *Decided 10 December 2026 (third open register, P-22, mgmt3-066):* its form, per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; the position is reported against each category's level and tolerances. *Decided 11 December 2026 (fourth open register, P-02, mgmt4-062; draft):* the six categories, drawn from what the register takes in, are listed under Exceptions. Still open: each category's sentence, level and tolerances.
 2. *Decided 7 December 2026 (Management domain map, Decisions from review; carried through 10 December 2026, The Board's confirmations, point 16):* a position above the appetite is reported to Governance at once, outside the cycle, and Governance tells the board at once; nobody accepts a residual risk above the appetite.
 3. The reporting period, and whether an event other than a shortfall above appetite starts a report outside it. *Decided (steward survey Finance & Investor Relations 4):* a shortfall above appetite triggers the immediate report.
 4. Whether the position may be reported when a domain's or team's report is missing.

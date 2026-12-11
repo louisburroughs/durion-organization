@@ -35,18 +35,18 @@ operations:
         required: always
         note: "Open: what the evidence holds (entry, open question 7)."
       - fact: "That a review is asked for"
-        from: "open"
+        from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: always
-        note: "Open: who may ask for a review, and when (contract open question 3)."
+        note: "From the member, or the Mentor or the Talent pathway steward with the member's agreement (the steward only to renew a ready finding before it lapses, K-22); nobody outside the Technical Team. No waiting period; after a 'not ready' finding a new ask states what has changed (fourth open register, tech4-072; contract precondition 4)."
     outputs:
       - fact: "Evidence of the member's growth through mentoring"
         to: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
-    preconditions: [3]
+    preconditions: [3, 4]
     guarantees: [2, 4]
     errors:
-      - "tech.undecided.readiness-review-conduct-not-defined"
+      - "tech.declined.readiness-review-asker-not-entitled"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/readiness-review/record-mentoring-evidence"
     callers:
@@ -55,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may ask for a review and what the evidence holds are open (contract open question 3; entry, open question 7)."
+    open_note: "What the evidence holds is open (entry, open question 7). Who may ask for a review and when is settled (tech4-072)."
 
   - id: "tech:operation/readiness-review/check-evidence-against-criteria"
     purpose: "Set the Mentor's evidence against the published criteria, for the Capability assessor to judge."
@@ -128,14 +128,14 @@ operations:
       - fact: "The finding, for an advancement"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-found.advancement-criteria-not-published"
       - "tech.not-ready.mentoring-evidence-not-given"
       - "tech.declined.outside-readiness-review"
+      - "tech.declined.readiness-review-asker-not-entitled"
       - "tech.undecided.readiness-finding-disputed"
-      - "tech.undecided.readiness-review-conduct-not-defined"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/readiness-review/record-readiness-finding"
     callers:
@@ -144,7 +144,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); the period after which a finding lapses is 12 months (P-80); still open: who may ask for a review and when, the member's part and a disputed finding (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
+    open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); the period after which a finding lapses is 12 months (P-80); who may ask for a review and when is settled (tech4-072); still open: the member's part and a disputed finding (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
 
   - id: "tech:operation/readiness-review/read-readiness-finding"
     purpose: "Read whether a member has been found ready, or not ready, to advance or to transfer."
@@ -188,5 +188,5 @@ open_questions:
   - "No role exists in a graph for the member concerned, so the member's part is an input fact with no caller, and no operation lets a member ask for a review or dispute a finding."
   - "Nothing passes to the Management Team: findings stay in the Technical Team's own record (Talent Development 5); the capability leaves stage 1 of mgmt:journey/pay-change-after-advancement (tech-063; the graph edge is the Management steward's to remove)."
   - "A finding lapses after a set period (Talent Development 3); the period is 12 months (P-80, third open register, 10 December 2026, draft). No operation records the lapse: it follows from the finding's date, and the code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4)."
-  - "tech.undecided.readiness-review-conduct-not-defined now covers only who may ask for a review and when (narrowed, tech3-045); who judges is decided (Talent Development 3)."
+  - "Who may ask for a review and when is settled (fourth open register, tech4-072, 11 December 2026): tech.undecided.readiness-review-conduct-not-defined is no longer cited here, and tech.declined.readiness-review-asker-not-entitled is raised for an asker who is not entitled. Who judges is decided (Talent Development 3). No operation lets a member ask for a review in person: no role in a graph stands for a member, so the ask is an input fact."
   - "No review of the personal-data flags by Data Management & Security has been done."

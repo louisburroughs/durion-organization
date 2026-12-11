@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 ---
 
 # Marketing template provision
@@ -72,6 +73,8 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Notice period** (third open register, P-02, bss3-050; draft): a retired template stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
 - **Review point** (third open register, P-03, bss3-051; draft): each template is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
 - **Who marks** (third open register, R-04, bss3-072): the Marketing methods steward proposes and approves the keep, revise or retire mark for templates.
+- **Who sets the review date** (fourth open register, R-04, bss4-077; draft): the Marketing methods steward records each template's yearly review date at publication and brings it forward when usage reports show six months without use.
+- **The archive** (fourth open register, bss4-035 and bss4-053; draft): when the notice period ends, the retired template is moved to the archive; an archived template can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the template that replaced it. How long the archive keeps it is not decided (parked, fourth open register, C10).
 - **Publication and review by this capability** (Marketing & Analytics Enablement 5): this capability publishes templates at lifecycle stage 5 and reviews them at review stage 2; templates cross on the rows "marketing methods, training".
 - **Corporate brand rules** (Marketing & Analytics Enablement 9): a template may carry them as advice; they bind only if approved as a standard. Needs agreement from `mgmt-strategy-governance`.
 
@@ -108,7 +111,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Settled (Marketing & Analytics Enablement 5): this capability publishes templates at stage 5 of `bss:journey/marketing-method-lifecycle` and reviews them at stage 2 of `bss:journey/method-library-review`; the graph's journey stages do not show it there yet. (Whether research methods are published through the library is still open in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3.)
-2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Marketing methods steward marks a template to retire (R-04, bss3-072). Who sets the review date is not recorded.
+2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Marketing methods steward marks a template to retire (R-04, bss3-072). The Marketing methods steward sets the review date (fourth open register, R-04, bss4-077).
 3. Teams using a flagged or updated template are told (Marketing & Analytics Enablement 3), but by which route is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
 4. Settled (Marketing & Analytics Enablement 5): templates cross on the rows "marketing methods, training" to Product Teams and to the Management Team. The context-map rows' wording does not yet name templates, and the graph links this capability only to a Product Team's Marketing.
 5. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for templates unless approved as a standard.
@@ -117,3 +120,4 @@ Not settled; each is an open question:
 8. How a template need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/marketing-method-lifecycle`, stage 1).
 9. What the "report of adaptation difficulties" from training holds and whether it names anyone is not recorded; it is treated here as feedback about a template, never about an individual.
 10. Which published practice templates are drafted from is not recorded, and the RAG holds no source on marketing templates.
+11. How long the archive keeps a retired template is not decided (policy content, possibly under Records management & retention; fourth open register, C10, parked in the Business Support domain map's open questions).

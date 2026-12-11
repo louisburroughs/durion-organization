@@ -10,7 +10,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-14, R-10)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -91,3 +92,18 @@ Feature: Contract drafting
     When the contract would be drafted
     Then nothing is drafted
     And drafting goes ahead once the screening result is on record
+
+  # The Board, fourth open register, P-14 (bss4-068) and R-10, 11 December 2026; draft.
+  Scenario: A research agreement settles the eight points
+    Given Technology research & experiments has asked for a research agreement
+    And the Technology researcher has given the research question, the partner and what would be shared
+    When the agreement is drafted
+    Then it settles in writing the parties and the research scope
+    And that each side keeps the background IP it brings
+    And who owns the results each side creates, and any licence to the other side
+    And that Durion's share is recorded by Intellectual property support and any assignment goes to the Management Team for approval
+    And that no customer or personal data is shared unless the privacy check is on record
+    And whether results may be published, and how long Durion has to review them first
+    And confidentiality
+    And the term, the ending, and the return or deletion of shared data
+    And the governing law, with the US state named as an open question where it is not known

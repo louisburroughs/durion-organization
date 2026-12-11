@@ -61,7 +61,7 @@ Settled by the graph's candidate mode:
 Not settled; each is an open question:
 
 - Who may take part (customers' users only, or others) and how they are recruited.
-- What the safeguards for sessions are in detail and how long material is kept. No law is stated here.
+- What the safeguards for sessions are in detail. How long material is kept is cited from the policies (fourth open register, pt4-065 option B; contract guarantee 6): recordings 90 days after the findings and masked notes 2 years (P-52), other raw material 12 months after the study (P-12; K-20), consent records the material plus 12 months (C-03). All draft, needing evidence. No law is stated here.
 - What happens when too few users take part or a participant withdraws.
 
 ## Rules it depends on
@@ -95,5 +95,5 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 1. **When testing is required before build.** Settled on 7 December 2026 (Product Development 14): for any change to a user workflow; otherwise at the team's choice.
 2. **Customer needs and signals.** The graph has Customer feedback & discovery as a source; no context-map row carries anything between it and Product design & UX, in either direction. Whether usability findings that reveal a customer need go to Customer feedback & discovery is not stated.
 3. **Users as an external party.** No external-party row connects the product's users or customers to Product design & UX; every external interface goes through an anti-corruption layer (context map, section 3).
-4. **Privacy safeguards and recording.** Where material is kept is settled (Product Development 15: the product research repository, restricted access, consent, its own retention). What may be recorded in a session and for how long is not. Needs agreement from `bss-data-management-security`; the law depends on the states (and provinces) of the participants, which are not listed.
+4. **Privacy safeguards and recording.** Where material is kept is settled (Product Development 15: the product research repository, restricted access, consent, its own retention). How long material is kept is now cited (P-52, P-12, K-20, C-03; contract guarantee 6). What may be recorded in a session is not. Needs agreement from `bss-data-management-security`; the law depends on the states (and provinces) of the participants, which are not listed.
 5. **Participants.** Who may take part and how they are recruited; whether `pt.undecided.research-with-non-customers` (customer discovery research) applies here too.

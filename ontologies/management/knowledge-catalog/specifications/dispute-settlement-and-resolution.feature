@@ -6,9 +6,10 @@
 #          review, who owns disputes and litigation; legal advice from a third-party expert service),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 6 to 8),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: the delegated limits and what makes a matter material; how a settlement within
+# Not covered, because undecided: the dollar values of the delegated limit and the material line; how a settlement within
 # limits is signed; the policy's consent terms; who pays a settlement or judgment; whether the insurer must agree; appeal
 # of a judgment; release of the legal hold. See Open questions in capabilities/dispute-settlement-and-resolution.md.
 Feature: Dispute settlement and resolution
@@ -72,6 +73,27 @@ Feature: Dispute settlement and resolution
       | is a criminal or regulator action |
       | restricts a product |
       | involves a founder or a board member |
+
+  # Fourth open register, P-01 (mgmt4-061): shares of the annual operating budget now, dollar figures at the first
+  # operating budget; policy content The Board set, draft; figures not checked against a Durion number.
+  Scenario Outline: Who decides a settlement or penalty depends on its share of the annual operating budget
+    Given the first operating budget is approved
+    And a claim or an agency penalty is worth <share> of the annual operating budget
+    And the matter meets none of the other tests of materiality
+    When the corporation is to settle it or agree the penalty
+    Then <who> decides
+
+    Examples:
+      | share                        | who                          |
+      | up to 1%                     | the Disputes and claims lead |
+      | more than 1% and up to 5%    | the CEO                      |
+      | more than 5%                 | the board                    |
+
+  Scenario: No limit is applied in dollars before the first operating budget
+    Given the first operating budget is not yet approved
+    When the dollar value of the delegated limit or the material line is needed
+    Then nothing is agreed on an assumed figure
+    And the matter stops with mgmt.undecided.settlement-decision-authority
 
   Scenario: A service credit in a settlement is decided by Customer success & accounts
     Given a settlement with a customer would include a service credit

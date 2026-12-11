@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-049, P-26, P-47, P-58, P-59)
   - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-08)
 ---
 
 # Bonus structure design: capability contract
@@ -77,6 +78,7 @@ Promises a Product Team that its standing bonus structure is its own, set by con
 10. It promises nothing about: what the corporate rules require; the size of the bonus portion (Profit share allocation); what happens to a held bonus portion (question 4); payment, its timing, tax withholding or the charging of the cost to the team (Management Team: `mgmt:capability/bonus-payout`, `mgmt:capability/payroll-processing`, `mgmt:capability/payroll-tax-withholding`).
 11. Allocations reach Bonus payout by the one route every team uses, each carrying the ids of the recorded consensus decisions on the structure and the split; while the team's consensus fails, nothing is sent (scenario "Allocations go to Bonus payout only on a recorded consensus decision"; Human Resources 13).
 12. An allocation already in a pay run is never edited. A revision is sent as a new record that names the allocation it corrects, agreed by the team's consensus in Profit participation allocation; an increase is paid in the next pay run; a decrease is recorded as "difference not recovered", and no paid bonus is recovered from a person until the rule on recovery is set (third open register, pt3-049; P-47 "decide later", The Board, 10 December 2026). No scenario yet.
+13. For a person who was a member for only part of the period, the allocation is the allocated bonus multiplied by the days the person was both employed and a member of the team in the period, divided by the days in the period. The count starts on the later of the period's first day and the day they joined the team, and ends on the earlier of its last day and their last day of employment or membership; paid leave counts as days employed. It is paid in the normal run, with withholding, and the unpaid rest stays in the team's share (fourth open register, P-08 option A, The Board, 11 December 2026; draft; a Management policy point, applied here). No scenario yet.
 
 ## Error behaviour
 
@@ -93,9 +95,10 @@ New codes are proposed in the notes for the team's `contracts/errors.md`.
 | Allocations are asked for and the team has not agreed the bonus portion of its profit share | `pt.not-ready.bonus-portion-not-agreed` (new) | No allocations are calculated or sent | Agree the split of the profit share first (`pt:journey/profit-share-allocation`) |
 | A correction to sent allocations would change the split of the profit share and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` (existing; Profit share allocation) | The correction is not sent; the allocations already sent stand (guarantee 8) | Bring the changed split to the team's consensus decision (Profit share allocation) |
 | A member who declared a stake particular to them is to take part in the bonus decision | `pt.not-permitted.member-with-stake-stands-aside` (new, proposed by `pt-management`) | The member stands aside; the rest of the team decides. A stake every member shares raises no error (guarantee 5) | Decide without that member (Management other 18) |
-| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` (existing) | Coverage is settled (leavers pro rata, P-58, K-15); how a part period is counted is not recorded | Stop and raise the open question (question 6) |
 | Payroll & benefits returns a failing item | Payroll's code (Management Team; defined by `mgmt:catalog/contract/bonus-payout`) | Only that item is not paid; the rest of the allocations stand (guarantee 9) | Correct the item; a correction that changes the split goes to consensus (guarantee 8) |
 | A held bonus portion is to be used, or the profit participation for the period is a loss | `pt.undecided.bonus-portion-remainder` (existing) | Open: no rule exists for what is held | Stop and raise the open question (question 4; domain map open question 4) |
+
+No longer raised here (fourth open register, P-08, The Board, 11 December 2026): `pt.undecided.bonus-coverage-on-membership-change`; how a part period is counted is now set (guarantee 13), so the steward may retire it, no replacement.
 
 What happens when Payroll & benefits cannot pay an allocation it has received is defined by `mgmt:catalog/contract/bonus-payout` (expected id), not here.
 
@@ -135,7 +138,7 @@ No typed edge is reported to `pt:capability/responsibility-allocation` (same sta
 3. Settled (Finance 1): allocations follow by rule from the standing structure.
 4. **What happens to a held bonus portion** (Finance 4 holds it when nothing is allocated) and when the profit participation is a loss (domain map open question 4).
 5. **What a structure may be based on**, whether it names members, and how responsibilities and TMLUs enter it. Until then the "Personal data" column for the structure stays Open.
-6. **Who the structure covers when membership changes within a period**, and whether a former member or a former employee can receive an allocation. Settled (P-58, confirmed by The Board as K-15, 10 December 2026): current members and leavers are covered pro rata; P-58 governs over Payroll's check of facts (Finance 3, bonus payout guarantee 6), which changes to match, so a leaver is no longer returned as a failing item for that reason. What is not recorded is how a part period is counted; `pt.undecided.bonus-coverage-on-membership-change` stays for that point only.
+6. **Who the structure covers when membership changes within a period**, and whether a former member or a former employee can receive an allocation. Settled (P-58, confirmed by The Board as K-15, 10 December 2026): current members and leavers are covered pro rata; P-58 governs over Payroll's check of facts (Finance 3, bonus payout guarantee 6), which changes to match, so a leaver is no longer returned as a failing item for that reason. How a part period is counted is settled too (fourth open register, P-08 option A, The Board, 11 December 2026): in calendar days (guarantee 13), so `pt.undecided.bonus-coverage-on-membership-change` is no longer raised.
 7. **Timing:** how long an agreed structure stands, the period allocations are made for, and by when they must reach Payroll & benefits. Settled in part (P-58): the structure is published before the period it applies to, and nothing is promised for a future period.
 8. **Legal constraints** on a bonus structure and on bonus pay (US federal and state; Canada) are not in the RAG. None is stated here; see the review notes, evidence needed.
 9. Guarantees 3 (never changes a TMLU), 7 (the team pays no bonus itself) and 10 have no error code for an attempt to do otherwise.

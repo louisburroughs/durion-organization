@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-045, P-80)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-072)
+  - ontologies/management/domain-models/reviews/open-register-4/ROUND-2.md (tech4-072, full wording)
 ---
 
 # Readiness review: capability contract
@@ -32,7 +34,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 | --- | --- | --- | --- | --- |
 | The published criteria | The advancement and transfer criteria the judgement is made against. Open: whether transfer has its own (entry, open question 2) | Advancement criteria definition (`tech:capability/advancement-criteria-definition`), same subdomain | no | always |
 | Evidence of the member's growth through mentoring | What mentoring has shown of the member's growth ("Evidence of the member's growth through mentoring", graph). Open: what it holds (entry, open question 7) | Mentor (`tech:role/mentor`); Mentoring & skill growth, by the context-map row "readiness"; held in Talent Development | yes | always |
-| That a review is asked for | That the member's readiness is to be judged, and whether to advance or to transfer. Open: who may ask, and when (entry, open question 4) | Open | yes | always |
+| That a review is asked for | That the member's readiness is to be judged, and whether to advance or to transfer. It may be asked at any time once the member has a development plan and the Mentor has given evidence of growth (preconditions 2 and 3); after a "not ready" finding, a new ask states what has changed; there is no waiting period (fourth open register, tech4-072, as P-73) | From: the member, the Mentor (`tech:role/mentor`) or the Talent pathway steward (`tech:role/talent-pathway-steward`), with the member's agreement (tech4-072; precondition 4) | yes | always |
 | The member's part | Open: what part the member concerned takes (entry, open question 4) | The member concerned; no role in the graph stands for a member | yes | Open |
 
 ## Outputs
@@ -49,6 +51,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 1. Advancement and transfer criteria have been published (graph description: "against the published criteria"; Advancement criteria definition; specification, Background). Open: none are published yet (entry, open question 1); until criteria are published the capability stops on `tech.not-found.advancement-criteria-not-published`.
 2. The Mentor has given evidence of the member's growth through mentoring (graph edge from `tech:role/mentor`; context-map row "readiness"; specification, first and second scenarios).
 3. The person is a member of the Technical Team in development there (graph description: "a member's readiness"; `tech:journey/mentoring-and-skill-growth`, outcome).
+4. The review is asked for by someone entitled to ask (fourth open register, tech4-072, 11 December 2026): the member; or the member's Mentor, with the member's agreement; or the Talent pathway steward, to renew a ready finding before it lapses (K-22), with the member's agreement. Nobody outside the Technical Team may ask: a selecting team uses Transfer candidate availability. Specification: "A review asked by someone not entitled to ask is declined"; "A member may ask again after a finding of not ready without waiting". The register notes the "who" part may be a role question and the "when" part policy; if The Board answers either, its answer governs.
 
 ## Guarantees
 
@@ -72,7 +75,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 | A finding is used, or read as current, after its set period has passed | `tech.not-ready.readiness-finding-lapsed` | The member is not a ready member on it (guarantee 6) | Asks for a new readiness review |
 | The review is asked to decide an advancement or a transfer, to list the member for selection, or to select or move the member | `tech.declined.outside-readiness-review` | Nothing changes (guarantee 4) | Goes to Transfer candidate availability for a listing; the receiving team selects |
 | The member disagrees with the finding | `tech.undecided.readiness-finding-disputed` | The finding stands as recorded. Open: what follows | Stops and raises the open question (entry, open question 5) |
-| A review is asked for: who may ask for a review and when are not recorded (code narrowed in the third open register, tech3-045; basis Talent Development 3, which decides who judges: the Capability assessor with the Mentor's input) | `tech.undecided.readiness-review-conduct-not-defined` | No finding is given on an assumed procedure | Stops and raises the open question (entry, open question 4) |
+| A review is asked for by someone not entitled to ask: anyone outside the Technical Team, or the Mentor or the Talent pathway steward without the member's agreement (precondition 4; tech4-072) | `tech.declined.readiness-review-asker-not-entitled` | No review is started and no finding is given | The member asks, or the Mentor or Talent pathway steward asks with the member's agreement; a selecting team uses Transfer candidate availability |
 | The member leaves the team, or the member's development ends, before the review ends | `tech.withdrawn.person-left-during-development` (existing code) | Open; no finding is given | Open (`tech:journey/departure-during-development` is a candidate) |
 
 ## Rules enforced
@@ -105,7 +108,7 @@ No edge to Technical Team member selection, Member transfer handover, Membership
 
 1. Precondition 1 cannot be met today: no criteria are published (entry, open question 1). Every guarantee holds only once criteria exist.
 2. Whether transfer has criteria of its own, or criteria per receiving team (entry, open question 2); the finding's "to advance or to transfer" rests on it.
-3. Who may ask for a review, and the member's part (entry, open question 4): the third and fourth inputs are open. Who judges is decided (Talent Development 3).
+3. *Partly closed (fourth open register, tech4-072, 11 December 2026):* who may ask for a review and when is settled (third input; precondition 4); `tech.undecided.readiness-review-conduct-not-defined` is no longer raised here and is replaced by `tech.declined.readiness-review-asker-not-entitled`. Still open: the member's part in the review itself (fourth input; entry, open question 4). Who judges is decided (Talent Development 3).
 4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6), and the period is 12 months (P-80, third open register); who reviews the period is not recorded (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 5. The fourth output goes to the team's consensus (Talent Development 1); no context-map row carries it from Advancement & transfer pathways to Consensus decisions & escalation yet.
 6. *Closed (tech-063):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; no finding crosses to the Management Team (guarantee 8; Talent Development 5). The edge removal is for the Management graph.

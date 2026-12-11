@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 ---
 
 # Marketing method library
@@ -73,6 +74,8 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Notice period** (third open register, P-02, bss3-050; draft): a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
 - **Review point** (third open register, P-03, bss3-051; draft): each method is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
 - **Who marks** (third open register, R-04, bss3-072): the Marketing methods steward proposes and approves the keep, revise or retire mark for marketing methods.
+- **Who sets the review date** (fourth open register, R-04, bss4-077; draft): the Marketing methods steward records each method's yearly review date at publication and brings it forward when usage reports show six months without use.
+- **The archive** (fourth open register, bss4-035 and bss4-053; draft): when the notice period ends, the retired method is moved to the archive; an archived method can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the method that replaced it. How long the archive keeps it is not decided (parked, fourth open register, C10).
 - **Corporate brand rules** (Marketing & Analytics Enablement 9): a method may carry the corporate brand's usage rules as advice; they bind a method only if approved as a standard. Product marketing passes no disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 - **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Marketing methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
 
@@ -123,5 +126,6 @@ Not settled; each is an open question:
 8. How a draft method is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
 9. Where this library ends and Marketing template provision and Market and competitor research methods begin: the lifecycle names all three at drafting and only this library at publication.
 10. Whether the Technical Team, or Business Support's own domains, use the library: no context-map row carries marketing methods to the Technical Team.
-11. Settled in part (third open register, P-03, bss3-051): the review point is once a year from publication, and earlier if usage reports show no use for six months. Who sets the review date is not recorded.
+11. Settled (third open register, P-03, bss3-051; fourth open register, R-04, bss4-077): the review point is once a year from publication, and earlier if usage reports show no use for six months; the Marketing methods steward sets the review date.
 12. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for marketing methods.
+13. How long the archive keeps a retired method is not decided (policy content, possibly under Records management & retention; fourth open register, C10, parked in the Business Support domain map's open questions).

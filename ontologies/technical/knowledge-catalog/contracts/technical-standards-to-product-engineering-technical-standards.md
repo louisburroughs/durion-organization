@@ -11,7 +11,7 @@ context_map_link:
   carries: "technical standards"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technical-standards, pt:subdomain/product-engineering, tech:capability/standards-publication-and-guidance]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-032, tech3-047)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-032, tech3-047)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-070)"]
 ---
 
 # Technical standards to Product engineering, technical standards: cross-domain contract
@@ -46,7 +46,7 @@ Nothing for guidance or advice: the team does not need to ask to receive them. A
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| A request for a standard, a revision or a retirement | That the Product Team asks for one, and why, into the one intake in Technical standards (`tech:operation/standards-proposal-drafting/record-standard-request`). A request channel, never an approval gate | no | When the team asks (third open register, tech3-032: this row is widened to two-way to carry it; the cartographer draws the wording on both maps) |
+| A request for a standard, a revision or a retirement | That the Product Team asks for one, and why, into the one intake in Technical standards (`tech:operation/standards-proposal-drafting/record-standard-request`). Sent by `pt:operation/architecture-and-framework-selection/request-standard-change` (a command; not `request-standards-exception`, which goes to the Management Team's exception handling); nothing is approved first, and no event is sent or consumed (fourth open register, pt4-070). A request channel, never an approval gate | no | When the team asks (third open register, tech3-032: this row is widened to two-way to carry it; the cartographer draws the wording on both maps) |
 
 ## Permitted interactions
 

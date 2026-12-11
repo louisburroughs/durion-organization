@@ -1584,8 +1584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Stop the pending intake of a candidate component whose build-or-buy outcome was withdrawn, and send a component already in the set for review without removing it.
+  described: true
 - id: tech:permission/component-intake/check-component-intake
   capability: tech:capability/component-intake
   kind: query
@@ -2024,8 +2024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the Design system steward's check of a drafted design system change for design quality and consistency, before its release is approved.
+  described: true
 - id: tech:permission/design-system-maintenance/decline-design-system-change
   capability: tech:capability/design-system-maintenance
   kind: command
@@ -3644,8 +3644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Withdraw the observability pattern of a reference architecture withdrawn as retired, and tell Reliability & observability practices.
+  described: true
 - id: tech:permission/observability-pattern-design/read-observability-pattern
   capability: tech:capability/observability-pattern-design
   kind: query
@@ -4774,8 +4774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw a retired reference architecture from publication, tell its adopting teams, and start the revision or withdrawal of its patterns.
+  described: true
 - id: tech:permission/reference-architecture-publication/list-reference-architectures
   capability: tech:capability/reference-architecture-publication
   kind: query
@@ -5684,8 +5684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a team's request for a standard, a revision or a retirement, with its reasons, in the one intake in Technical standards; the request binds nobody.
+  described: true
 - id: tech:permission/standards-proposal-drafting/propose-standard-draft
   capability: tech:capability/standards-proposal-drafting
   kind: command

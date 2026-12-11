@@ -61,7 +61,78 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6). A persistent mentor shortfall is not escalated here (Talent Development 6)."
+    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6; P-35's six items, answered for the Product Team, are not yet stated as this team's rule). A persistent mentor shortfall is not escalated here (Talent Development 6)."
+
+  # Fourth open register, tech4-045 (11 December 2026): the team's own record of a facilitation
+  # request, so that help-ended closes it even when facilitation succeeds and nothing is escalated.
+  - id: "tech:operation/escalation-to-management/record-facilitation-request"
+    purpose: "Record that the team, or a member, asked Business Support for consensus facilitation on a matter, with the Service request intake reference."
+    kind: command
+    when_to_use: >-
+      Use it when the team, or a member, has asked Business Support's Consensus facilitation & escalation
+      support for help to reach consensus on a matter, so the team can later show that facilitation was
+      tried and close the request when help has ended.
+    when_not_to_use: >-
+      It asks Business Support for nothing: the request itself goes through Business Support's own intake.
+      It records no content of the facilitation, no position and nothing said. It escalates nothing.
+    inputs:
+      - fact: "The team's facilitation request, with the Service request intake reference"
+        from: "tech:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Names the matter and the reference only; no member's position."
+    outputs:
+      - fact: "The team's facilitation request, recorded as open"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [12]
+    errors: []
+    permission: "tech:permission/escalation-to-management/record-facilitation-request"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/escalation-to-management/close-facilitation-request"
+    purpose: "Close the team's record of a facilitation request when Business Support's notice that help has ended arrives."
+    kind: command
+    when_to_use: >-
+      Use it when Business Support's help-ended notice arrives for a request the team recorded, whether the
+      facilitation brought consensus or not.
+    when_not_to_use: >-
+      Help ended is never a precondition of the team's own decision, and closing the record decides nothing.
+      It stores no outcome and nothing said in facilitation.
+    inputs:
+      - fact: "That the help has ended"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: always
+        note: "bss:event/consensus-facilitation/help-ended, consumed below (bss3-042)."
+      - fact: "The team's facilitation request, recorded as open"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's facilitation request, closed"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [12]
+    errors:
+      - "tech.not-found.facilitation-request-not-recorded"
+    permission: "tech:permission/escalation-to-management/close-facilitation-request"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "tech:operation/escalation-to-management/hand-over-escalation"
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for a decision."
@@ -94,11 +165,12 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "For every matter (Team Management 3). No test of being stuck: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place (P-17, 10 December 2026). The event bss:event/consensus-facilitation/help-ended, consumed below, closes the facilitation request; it carries no outcome and is not a precondition (bss3-042)."
+        note: "For every matter (Team Management 3). No test of being stuck: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place (P-17, 10 December 2026; P-34, 11 December 2026). Read from the team's closed facilitation request (close-facilitation-request; tech4-045); help ended is not a precondition of the team's own decision (bss3-042)."
     outputs:
       - fact: "That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
         personal_data: true
+        note: "Received by the Management Team's Consensus facilitator (R-12). A hiring decision crosses on consensus-decisions-escalation-to-governance-hiring-decisions-escalated; any other matter on consensus-decisions-escalation-to-governance-escalated-matters (tech4-021)."
       - fact: "That the issue is escalated and still undecided"
         to: "tech:role/consensus-facilitator"
         personal_data: false
@@ -115,15 +187,18 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route for every matter is decided (Team Management 3; The Board's escalation answers E-0 to E-3, open-register-3/REVISIT.md: consensus facilitation, then the Management Team for a decision (binding only on a decision that belongs to the team; input on a hiring decision, K-03); the Consensus facilitator sends it, R-55) and the context-map row for any matter carries it both ways; tech.undecided.escalation-procedure-not-defined is no longer raised (open register 2, confirmation 16). Only a hiring decision has a cross-domain contract and an event (contract open question 1). The CEO is accountable for the Management Team's side (R-20). No criteria for a persistent deadlock are asked: any member may escalate once facilitation has failed (Management Strategy & Governance 7; second confirmation cycle, Q-045)."
+    open_note: "The route for every matter is decided (Team Management 3; The Board's escalation answers E-0 to E-3, open-register-3/REVISIT.md: consensus facilitation, then the Management Team for a decision (binding only on a decision that belongs to the team; input on a hiring decision, K-03); the Consensus facilitator sends it, R-55) and the context-map row for any matter carries it both ways; tech.undecided.escalation-procedure-not-defined is no longer raised (open register 2, confirmation 16). A hiring decision and any other matter now each have a cross-domain contract and an event (tech4-021; the event for other matters is Proposed). The decision is the Management Team's, taken in Escalated deadlock resolution (tech4-041); the Management Team's Consensus facilitator receives the matter (R-12) and the CEO is accountable for the Management Team's side (R-20). What an escalation holds is still open (contract open question 6). No criteria for a persistent deadlock are asked: any member may escalate once facilitation has failed (Management Strategy & Governance 7; second confirmation cycle, Q-045)."
 
   - id: "tech:operation/escalation-to-management/record-escalation-outcome"
-    purpose: "Record the Management Team's decision on an escalated issue, as the Management Team's decision and apart from the team's own consensus."
+    purpose: "Record the Management Team's decision on an escalated issue (or The Board's answer on the Management Team's referral), apart from the team's own consensus, and any notice that the matter has stalled."
     kind: command
     when_to_use: >-
       Use it when the Management Team has decided an issue the team escalated. The decision binds the
-      team and is carried out, except on a hiring decision, where it is input and the matter goes back to the team and the matter goes back
-      to the team's own consensus (The Board's escalation answers E-2 and E-3, 10 December 2026).
+      team on a decision that belongs to it and is carried out, except on a hiring decision, where it is
+      input and the matter goes back to the team's own consensus (The Board's escalation answers E-2 and
+      E-3, 10 December 2026; K-03, K-04). Use it also when The Board's answer comes back on the Management
+      Team's referral: record it as "The Board's answer, given on the Management Team's referral" (bss4-059;
+      C54). Use it to record a notice that the matter has stalled, as the matter's state only (P-09).
     when_not_to_use: >-
       Never to record the Management Team's decision as the team's own consensus, and never, on a hiring
       decision, to open a vacancy or to hand anybody over for employment on it alone. It does not record
@@ -134,14 +209,30 @@ operations:
       - fact: "The Management Team's decision on the escalated issue"
         from: "mgmt:subdomain/governance"
         personal_data: true
-        required: always
-        note: "Carried back on the context-map row for any matter (Team Management 3; E-0); no cross-domain contract is written for it yet (contract open question 1). Personal data depends on the matter."
+        required: conditional
+        note: "Taken in Escalated deadlock resolution (tech4-041); returned by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome on the context-map row for any matter (Team Management 3; E-0), under consensus-decisions-escalation-to-governance-escalated-matters (tech4-021). Personal data depends on the matter."
+      - fact: "The Board's answer on the team's matter, given on the Management Team's referral"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Only where the Management Team could not agree and referred the matter (K-07); it comes back by the same operation and row (mgmt4-035 A; bss4-059; C54)."
+      - fact: "Notice that the matter has stalled, and which step it is at"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "At once if the Management Team finds it cannot agree; in any case after 10 working days with no decision, then every 10 working days (P-09)."
     outputs:
       - fact: "The Management Team's decision, recorded as such: binding on the team, except on a hiring decision, where it is input and the matter goes back to the team, which must still reach consensus"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
+      - fact: "The Board's answer, recorded as 'The Board's answer, given on the Management Team's referral', with the same effect"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "That the escalated matter has stalled at the step named, still undecided"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
     preconditions: []
-    guarantees: [4, 10, 11]
+    guarantees: [4, 10, 11, 13, 14]
     errors:
       - "tech.not-found.no-escalated-issue"
       - "tech.declined.escalation-outcome-not-the-teams-decision"
@@ -153,7 +244,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself, and what follows when the team still cannot reach consensus after input on a hiring decision is settled (K-04: no vacancy, no hand-over until the team agrees), is open (contract open question 9). The Consensus facilitator records the decision (E-3; R-55). The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3) supersede the earlier design: the operations record-board-referral and record-board-answer are removed, since a team never sends a matter to The Board and referrals to The Board are recorded on the Management side; the outcome is no longer direction on every matter (Team Management 3 as worded; Management Strategy & Governance 6; open register 2, pt2-039). How E-2 fits the reserved matters is a point to confirm (open-register-3/FINAL-SET.md, section 9, point 6)."
+    open_note: "What follows when the team resolves the issue itself, and what follows when the team still cannot reach consensus after input on a hiring decision is settled (K-04: no vacancy, no hand-over until the team agrees), is open (contract open question 9). The Consensus facilitator records the decision (E-3; R-55). The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3) supersede the earlier design: the operations record-board-referral and record-board-answer are removed, since a team never sends a matter to The Board and referrals to The Board are recorded on the Management side; the outcome is no longer direction on every matter (Team Management 3 as worded; Management Strategy & Governance 6; open register 2, pt2-039). E-2 against reserved matters is settled by K-03: the decision binds only on a decision that belongs to the team, so a reserved matter is not decided this way (tech4-003). The Management Team names no event for the decision coming back yet."
 
   # Removed by The Board's escalation answers (open-register-3/REVISIT.md, E-0 to E-3, 10 December 2026):
   # tech:operation/escalation-to-management/record-board-referral and
@@ -165,8 +256,9 @@ operations:
     purpose: "Read where an unresolved issue stands: drafted, escalated, or decided by the Management Team."
     kind: query
     when_to_use: >-
-      Use it to see whether an issue has been taken to the Management Team and whether its decision has
-      come back, for example before the team takes a hiring decision up again after direction.
+      Use it to see whether an issue has been taken to the Management Team, whether it has stalled and
+      whether its decision has come back, for example before the team takes a hiring decision up again
+      after the Management Team's input.
     when_not_to_use: >-
       It changes nothing. It does not say that the team has decided the matter, and it shows nothing of
       what Business Support told the Management Team.
@@ -203,20 +295,29 @@ events:
     cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"
     counterpart: "mgmt:subdomain/governance"
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
+  # Fourth open register, tech4-021: any other matter (Proposed event id).
+  - id: "tech:event/escalation-to-management/matter-escalated"
+    direction: emits
+    fact: "A matter other than a hiring decision that the team still cannot agree after Business Support's facilitation"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "tech:operation/escalation-to-management/hand-over-escalation"
   # Third open register, bss3-042: Business Support's "help has ended", consumed by the receiving side.
+  # Fourth open register, tech4-045: moved from hand-over-escalation to close-facilitation-request.
   - id: "bss:event/consensus-facilitation/help-ended"
     direction: consumes
     fact: "That the help has ended"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation"
     counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
-    operation: "tech:operation/escalation-to-management/hand-over-escalation"
+    operation: "tech:operation/escalation-to-management/close-facilitation-request"
 
 open_questions:
-  - "No Technical operation asks for or closes a facilitation request; help-ended is consumed by hand-over-escalation as the nearest step, and never as a precondition of the team's own decision (bss3-042). Whether a team-level operation should close the request is not decided."
-  - "No event is written for an escalated matter that is not a hiring decision, or for the Management Team's decision coming back: the context-map row for any matter now carries both, but no cross-domain contract does yet (contract open question 1)."
+  - "Settled (fourth open register, tech4-045): record-facilitation-request and close-facilitation-request hold the team's record of a facilitation request; help-ended is consumed by close-facilitation-request and is never a precondition of the team's own decision (bss3-042)."
+  - "Settled in part (fourth open register, tech4-021): the cross-domain contract for any other matter and the decision back is written, with the Proposed event matter-escalated going out. No event is named for the Management Team's decision, The Board's answer on its referral or the stalled notice coming back: Management's hand-over-outcome declares none (for mgmt-strategy-governance)."
   - "When a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees, and the team may withdraw the need (K-04); the earlier route to The Board (open register tech-066) is superseded by E-0 (contract open question 9)."
-  - "The emitted event hiring-decision-escalated has no consumer: the receiving side is mgmt:capability/escalated-deadlock-resolution (Governance), whose tool design declares no events (open register 2, confirmation 23; for mgmt-strategy-governance)."
+  - "The emitted event hiring-decision-escalated is consumed by mgmt:operation/escalated-deadlock-resolution/read-escalated-decision; the Proposed event matter-escalated has no consumer yet (for mgmt-strategy-governance)."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the Consensus facilitator, who sends the matter and records the Management Team's decision (E-3; R-55; R-53: no new role)."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."

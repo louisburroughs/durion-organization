@@ -10,9 +10,10 @@
 #          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what the capability does in one product's set-up; whether it provides tooling
-# or practices only; what is checked before approval; a team's need with no pattern; personal data in
-# telemetry; retiring a practice. See Open questions in capabilities/observability-pattern-adoption.md.
+# Not covered, because undecided: what the capability does in one product's set-up; what is checked before
+# approval; a team's need with no pattern; personal data in telemetry; retiring a practice. See Open questions in
+# capabilities/observability-pattern-adoption.md. Practices only, tooling from Monitoring tooling provision:
+# fourth open register, tech4-061 (last scenario).
 Feature: Observability pattern adoption
 
   Scenario: An observability practice is offered only once the Observability tooling engineer has approved it
@@ -39,3 +40,12 @@ Feature: Observability pattern adoption
     When a Product Team chooses not to use it
     Then the team is not required to use it
     And only a standard approved in the Management Team's Standards subdomain would bind the team
+
+  # Added by the fourth open register, tech4-061: contract guarantee 6.
+  Scenario: A practice that needs tooling points to a released version and supplies none
+    Given an observability practice is offered
+    And the practice needs tooling
+    When the practice is offered to Product Teams' SRE
+    Then it points to a released version in Monitoring tooling provision, or to Agent action observability for agent trails
+    And Observability pattern adoption supplies no tooling of its own
+    And it sends no security-relevant finding about tooling, which goes once from the capability that supplies the tooling

@@ -27,6 +27,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-012, tech3-028, tech3-035, P-14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-061)
 ---
 
 # Monitoring tooling provision: capability contract
@@ -74,7 +75,9 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 9. Agent observability is not part of this capability: Agent action observability (same subdomain) adds the practices, dashboards and alerts for an agent's actions on top of the trail component; what is fitted here for an agent's trail is the released trail component itself (decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6; no scenario states it).
 10. A security-relevant finding about the observability or monitoring tooling offered here goes once, from this subdomain, to Business Support's Security operations & incident response for vulnerability tracking, which tells the owning team; the warning to adopters covers everything else and does not repeat the security notice. It is a finding about the tooling, never run-time security events, which this subdomain does not forward (decision, Experimentation & Innovation 5; open register 2, Q-085, consented in round 2 and confirmed by The Board on 10 December 2026; open register tech-076; scenarios "A security-relevant finding about offered tooling goes once to Security operations" and "A doubtful finding is sent", added by the third open register, tech3-012). What counts as security-relevant is Business Support's policy content P-14 (third open register, bss3-061, accepted by The Board on 10 December 2026, draft): a fault that exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is sent. The finding carries no personal data (tech3-035, the shape of tech3-039).
 
-It promises nothing about the line with Observability pattern adoption, about a team's monitoring need, about what the approval checks, about what personal data the tooling captures or about retiring a version (entry, open questions 1 to 6).
+11. All observability and monitoring tooling the Technical Team offers is supplied here; Observability pattern adoption turns patterns into practices only and, where a practice needs tooling, points to a released version here (fourth open register, tech4-061). So a finding about that tooling is sent once, from here (guarantee 10).
+
+It promises nothing about a team's monitoring need, about what the approval checks, about what personal data the tooling captures or about retiring a version (entry, open questions 3 to 6).
 
 ## Error behaviour
 
@@ -90,7 +93,6 @@ All codes but four are new and are proposed in this run's notes. No scenario cov
 | The capability is asked to install, operate or monitor in a product, set a product's targets or handle an incident | `tech.declined.observability-is-provided-not-run` (existing) | None of it is done here (guarantee 4) | The Product Team's SRE does it (Reliability monitoring) |
 | The capability is asked to set a retention period for agent logs, or to dispose of or hold them | `tech.declined.agent-log-retention-not-set-here` (existing) | No period is set and nothing is disposed of here (guarantee 5) | Records management & retention sets the rules; the Product Team holding the logs carries them out |
 | The capability is asked to require a team to use the tooling, or to treat it as binding | `tech.declined.monitoring-tooling-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
-| It is needed whether tooling for a practice is provided here or in Observability pattern adoption | `tech.undecided.observability-tooling-split` (existing) | No tooling is offered on an assumed split | Stops and raises the open question (entry, open question 1) |
 | A team's monitoring need is to be taken in here and no row carries it | `tech.undecided.monitoring-need-from-product-team-no-link` | Nothing is promised to the team on this contract | Stops and raises the open question (entry, open question 3) |
 | A version is to be approved and it is needed what it is checked against, or whether the Reliability practice engineer's alerting needs must be met first | `tech.undecided.monitoring-tooling-approval-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 4) |
 | It is needed which personal data the tooling may capture, or which security and privacy policy applies | `tech.undecided.telemetry-personal-data-handling` (existing) | Nothing is assumed about the data | Stops and raises the open question (entry, open question 5) |
@@ -124,7 +126,7 @@ Not reported: edges with Retention schedule management and Legal hold handling (
 
 ## Open questions
 
-1. The line with Observability pattern adoption (entry, open question 1; for the steward).
+1. *Closed* (fourth open register, tech4-061, 11 December 2026): the line with Observability pattern adoption is guarantee 11; `tech.undecided.observability-tooling-split` is retired, with no replacement.
 2. The line with Agent action observability. *Closed* (AI & Agent Engineering 6 and Delivery Practices & Tooling 7): the trail is built in Automation & agent tooling and fitted here after release (guarantee 7); agent observability is Agent action observability's, on top of it (guarantee 9). The `undecided` row for this line was removed (confirm-apply of 10 December 2026, point 16).
 3. A team's monitoring need, with no row (entry, open question 3).
 4. What the approval of a version checks, and the Reliability practice engineer's part (entry, open question 4).

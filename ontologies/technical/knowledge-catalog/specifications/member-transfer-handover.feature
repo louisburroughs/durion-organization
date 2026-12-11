@@ -10,14 +10,13 @@
 #          graph description and mode reason of tech:capability/member-transfer-handover (candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4 and 5),
 #          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126),
-#          open-register-3/FINAL-SET.md (tech3-029, tech3-037, tech3-044, A9)
+#          open-register-3/FINAL-SET.md (tech3-029, tech3-037, tech3-044, A9),
+#          open-register-4/FINAL-SET.md (tech4-071: a decline and an objection to part of the content)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: what follows when the member does not agree with what is to be handed over or has declined the move;
-# whether a Technical Team member may move into the Management Team at all (for The Board, A9; where such a move is agreed,
-# the receiver is the Management Team's Membership & hiring, tech3-037); what the receiving team
-# needs to know and may keep; a selection withdrawn before the hand-over; the order against the
-# adjustment of the Technical Team's membership.
+# Not covered, because undecided: what the receiving team needs to know and may keep; a selection
+# withdrawn before the hand-over; the order against the adjustment of the Technical Team's membership;
+# the hand-over to the Business Support Team and the Management Team on their rows (C50, C51).
 # See Open questions in capabilities/member-transfer-handover.md.
 Feature: Member transfer handover
 
@@ -66,3 +65,21 @@ Feature: Member transfer handover
     Given a move of a member has been agreed
     When the member has not consented to the move
     Then nothing about the member's skills or development needs is handed over
+
+  Scenario: A member who declines the move is not handed over and nothing is held against them
+    Given a Product Team has selected a member of the Technical Team
+    And the member has a readiness finding that has not lapsed
+    When the member declines the move
+    Then nothing about the member is handed over and no move takes place
+    And the member stays in the Technical Team and the readiness finding stands until it lapses
+    And the Talent pathway steward tells the selecting team only that the member has declined, with no reasons
+    And the decline is not counted and nothing about it goes into the readiness record or to the Management Team
+
+  Scenario: What the member still objects to is left out of the hand-over
+    Given a receiving team has selected a member who consents to the move
+    And the member, the Mentor and the Capability assessor have gone through the summary
+    When the member still objects to part of the summary
+    Then that part is left out of the hand-over
+    And the member may add a short statement
+    And the rest is handed over to the receiving team
+    And whether the receiving team goes ahead without that part is its own decision about its selection, taken by its consensus

@@ -11,7 +11,7 @@ context_map_link:
   carries: "the team's own failed consensus on any matter, for consensus facilitation"
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, bss:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064)]
 ---
 
 # Consensus facilitation & escalation support to the Business Support Team's own Consensus decisions & escalation: cross-domain contract
@@ -53,8 +53,13 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome |
+| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (fourth open register, bss4-064) |
 | Facilitation by a member outside the debate (inside the Business Support Team) | none yet | Help to reach consensus only; Business Support still carries no messages between sides (The Board, K-01, 10 December 2026; the 7 December 2026 wording "mediates" is replaced) |
+| Consensus facilitation | Business Support | `bss:term/consensus-facilitation`; the entry is to be widened from hiring to every matter a team cannot settle by consensus (Coaching & Advice 1; bss4-064) |
+| Facilitated discussion | Business Support | `bss:term/facilitated-discussion` (bss4-064) |
+| Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
+| Neutral go-between | Business Support | `bss:term/neutral-go-between`: what the facilitating member is not; it carries no messages between sides (K-01; bss4-064) |
+| Steps already taken | Business Support | `bss:term/steps-already-taken`: what the Management Team asks for on escalation (Error behaviour; bss4-064) |
 
 ## Error behaviour
 

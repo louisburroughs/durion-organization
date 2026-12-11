@@ -8,8 +8,9 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Proposing a new product or ontology", stages 1 and 2);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 7, 8 and 9)
-# Not specified because undecided: what an assessment must contain beyond evidence of customer needs (incubation
-#          criteria); what happens to an idea within the existing scope or within another team's product.
+# Not specified because undecided: what an assessment must contain beyond evidence of customer needs; what happens
+#          to an idea within the existing scope or within another team's product. Incubation criteria are set per
+#          venture at authorization, not here (fourth open register P-36, C-08).
 #          See Open questions in capabilities/opportunity-assessment.md.
 Feature: Opportunity assessment
   Assembling the case for a new product idea, including who it serves and why it falls

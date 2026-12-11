@@ -8,7 +8,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9 and 12),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-52; P-78)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-52; P-78),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-046; tech4-047)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
@@ -20,7 +21,7 @@ Feature: Agent framework evaluation
     Given a candidate agent framework is to be trialled before the vendor, licence and security checks are done
     When the Agent tooling engineer, as the trial owner, reads the framework's licence
     Then the Agent tooling engineer judges whether it allows evaluation use without anyone signing for Durion
-    And where the terms are unclear they go to Contract counsel and no trial starts until the answer is back
+    And where the terms are unclear they go to Contract counsel in Contract support and no trial starts until the answer is back
 
   Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) go into a trial
     Given a candidate agent framework is being trialled in a tools-development sandbox
@@ -57,7 +58,7 @@ Feature: Agent framework evaluation
     Given a candidate automation tool would need a vendor contract to be used
     When the candidate is evaluated
     Then nothing is bought, no vendor is selected and no contract is held as part of the evaluation
-    And no judgement on the licence or on the vendor's security is made in the evaluation
+    And no judgement on the licence for any use other than evaluation, or on the vendor's security, is made in the evaluation
 
   Scenario: A trial starts before the checks only where the licence allows evaluation use without signing
     Given a candidate agent framework has been brought forward and the stage 2 checks are not done

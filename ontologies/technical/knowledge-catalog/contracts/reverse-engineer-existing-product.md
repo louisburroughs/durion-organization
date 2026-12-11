@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-05)
 ---
 
 # Reverse engineer existing product: capability contract
@@ -33,7 +34,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 | --- | --- | --- | --- | --- |
 | A drafted method revision | A proposed change to the method or tooling, with what it changes | An AI agent, drafting for the Ontology methodologist (`tech:role/ontology-methodologist`) | no | for a revision |
 | The Ontology methodologist's approval or decline | Whether the revision stands | Ontology methodologist | no | for a revision |
-| The existing product artifacts | The product's code, decision records (ADRs and others), stories and business-rule documents, as the team names them for a stage | Product engineering, Product Team (graph: "Source of the existing code, decision records, stories and business-rule documents"); stay with the team | They may hold personal data; they are read only inside the Product Team's own environment and no value is copied (precondition 3, guarantee 8) | always for drafting |
+| The existing product artifacts | The product's code, decision records (ADRs and others), stories and business-rule documents, as the team names them for a stage | Product engineering, Product Team (graph: "Source of the existing code, decision records, stories and business-rule documents"); stay with the team | They may hold personal data; it is masked before they are used (C-05), they are read only inside the Product Team's own environment and no value is copied (precondition 3, guarantee 8) | always for drafting |
 | The stage being drafted | Which part of the ontology the drafts are for: domain map, context map, capabilities and specifications, or rules, decision records and state models | Domain modeler (`pt:role/domain-modeler`), Product Team | no | always for drafting |
 | The team's review | For each draft: accepted into the team's working drafts, or declined | Domain modeler, Product Team | no | for each draft |
 
@@ -49,7 +50,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 
 1. For a team to run the tooling: an approved version of the method and tooling exists (scenario "A drafted method revision is not used until it is approved"; graph mode reason).
 2. For drafting: the team names the artifacts and the stage, and the artifacts can be read (scenario "Drafts from an existing product are proposals for the team to review", Given).
-3. For drafting: the tooling reads the artifacts only inside the Product Team's own environment (P-69 A, third open register, 10 December 2026, policy content, draft; scenario "The tooling reads no artifact outside the Product Team's environment").
+3. For drafting: any personal data in the artifacts has been masked before they are used for reverse engineering, and the tooling reads them only inside the Product Team's own environment. Masking is a rule of Business Support's privacy policy (C-05, The Board, fourth open register, 11 December 2026, draft); reading only inside the team's environment is P-69 A (third open register, 10 December 2026, policy content, draft), which stands as well. The masking method is not named, and who masks is not recorded (open question 2). Scenarios "Artifacts are used only once their personal data is masked" and "The tooling reads no artifact outside the Product Team's environment".
 
 ## Guarantees
 
@@ -60,7 +61,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 5. The tooling changes nothing in the product's ontology or code, and the Technical Team runs nothing in production (scenario "A declined draft ...", last Then; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 6. Only at the Product Team's request does the Technical Team produce drafts from a running product's code and stories; they are labelled proposals the team reviews, screen and endpoint stories are treated as evidence, and every conflict between a story and the code is listed as a gap for the steward (scenario "At the team's request, the Technical Team drafts from code and stories"; decided 7 December 2026, Product Ontology 17).
 7. The same holds for a running product's decision records and business-rule documents: only at the team's request, as labelled proposals the team reviews; the documents are treated as evidence, and every conflict between a document and the code is listed as a gap for the steward (scenario "At the team's request, the Technical Team drafts from decision records and business-rule documents"; second confirmation cycle, 10 December 2026, Q-126).
-8. Drafts hold structure and wording, never values: no value from an artifact is copied into a draft, and anything that looks like personal data is listed to the team as "found, not copied" (scenario "Drafts carry structure and wording, never values from the artifacts"; P-69 A, third open register, 10 December 2026, policy content, draft; evidence still needed, entry open question 2).
+8. Drafts hold structure and wording, never values: no value from an artifact is copied into a draft, and anything that still looks like personal data after masking is listed to the team as "found, not copied" (scenario "Drafts carry structure and wording, never values from the artifacts"; P-69 A, third open register, 10 December 2026, policy content, draft; C-05, fourth open register, 11 December 2026). Masking (precondition 3) does not replace this guarantee.
 
 Not promised, because nothing recorded supports it: that drafts are complete or correct; that a recovered rule matches the running product (checking that uses Ontology quality & validation tooling); any marking of currency, which the team makes in Existing knowledge inventory.
 
@@ -79,6 +80,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | The Domain modeler declines a draft | `tech.declined.ontology-drafts-not-accepted` | The draft does not enter the team's working drafts (guarantee 2) | Drafts by hand, or runs again with other artifacts |
 | The tooling is asked to approve meaning, put a draft in the catalog as accepted, change the product's ontology or code, or mark an artifact's currency | `tech.declined.outside-reverse-engineer-existing-product` | Nothing is approved, changed or marked (guarantees 2 and 5) | The team decides in Existing knowledge inventory, Meaning approval and its own change control |
 | The tooling is asked to read artifacts outside the Product Team's own environment, or to copy a value from an artifact into a draft | `tech.declined.outside-reverse-engineer-existing-product` (meaning widened, third open register, P-69) | Nothing is read or copied (precondition 3, guarantee 8) | Runs the tooling inside the team's environment; drafts from structure and wording |
+| Artifacts are named for drafting and their personal data is not recorded as masked | `tech.not-ready.product-artifacts-not-masked` (new, fourth open register, C-05) | Nothing is drafted from them (precondition 3) | The Product Team masks the personal data under Business Support's privacy policy, then runs again |
 | The Technical Team is to read a product's artifacts without the Product Team's request | `tech.declined.outside-reverse-engineer-existing-product` | Nothing of the product's artifacts is read by the Technical Team (guarantees 6 and 7) | The team asks, or runs the tooling itself with coaching |
 
 ## Rules enforced
@@ -110,7 +112,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 ## Open questions
 
 1. Who reads the artifacts: settled for code and stories (Product Ontology 17; guarantee 6) and, on 10 December 2026, for decision records and business-rule documents (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board; guarantee 7). `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` is no longer cited and retires with no replacement (entry, open question 1).
-2. Personal data in the artifacts (entry, open question 2): set on 10 December 2026 as policy content, draft (third open register, P-69 A, The Board; precondition 3 and guarantee 8). `tech.undecided.artifact-personal-data-handling-not-defined` is no longer cited here. Still open: the decision is marked "needs evidence" (no RAG note covers personal data in product artifacts; US state privacy laws depend on states not listed; Canada PIPEDA not checked), and `bss-data-management-security` preferred the option of masking before hand-over.
+2. Personal data in the artifacts (entry, open question 2): set on 10 December 2026 as policy content, draft (third open register, P-69 A, The Board; precondition 3 and guarantee 8). `tech.undecided.artifact-personal-data-handling-not-defined` is no longer cited here. On 11 December 2026 The Board added masking before use (C-05, fourth open register): a rule of Business Support's privacy policy, written there by `bss-data-management-security`; this contract cites it and does not restate it as its own rule (tech4-064). P-69 stands as well. Still open: the masking method (no law names one; a policy item for Data Management & Security); who masks and how the masking is recorded (the `not-ready` row above assumes a record; *Proposed*); the evidence note for tech4-090 waits on a licence check (E-01); US state law is parked (E-02), so the rule rests on US federal law and Canada federal law only, and other state and provincial law is not checked.
 3. Receiving subdomains beyond Domain modeling & context mapping (entry, open question 3).
 4. Where a recovered rule's decision is drafted (entry, open question 4).
 5. Currency of drafts made before stage 6 (entry, open question 5).

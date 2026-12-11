@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-14, bss3-061; tech3-051)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-052)
 ---
 
 # Generator fault notification
@@ -72,11 +73,11 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **The warning goes at once and does not wait for the fix.** It carries the risk and a workaround; the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2).
 - **The warning requires nothing of a team.** Adopting teams are advised, not required, to regenerate (decisions-steward-survey, AI & Agent Engineering 2; Technical domain map, "Demonstrate, don't police"). The journey's outcome that every adopting team "has regenerated its catalog" is an outcome, not a requirement.
 - **A mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security.** Whether it is a security incident is for Business Support to decide (decisions-steward-survey, AI & Agent Engineering 3).
+- **Every security-relevant generator fault is referred once.** A confirmed fault that meets a test of P-14 (an over-granting mapping among them) goes once, with no personal data, to Security operations & incident response on the widened row and its own cross-domain contract and event, as agent tooling's do (fourth open register, tech4-052; draft). The warning is not held back for it.
 - **Security handling is not done here.** Tracking a vulnerability and responding to a security incident moved to Business Support (Technical domain map, scope decision "Security, identity & compliance").
 
 Not settled; each is an open question:
 
-- By which context-map row the referral goes to Business Support (Open questions 1).
 - How teams that took a version without being recorded in the register are reached (Open questions 5).
 - What happens to an offered catalog refresh step that runs the faulty version (`tech:catalog/contract/mcp-catalog-refresh`, open question 4).
 
@@ -98,7 +99,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/generator-fault-notification.md`](../contracts/generator-fault-notification.md) (draft). No new cross-domain contract is written: the existing "MCP generators" and "tool-catalog refresh" contracts carry released versions, not a warning or a fault report.
+[`../contracts/generator-fault-notification.md`](../contracts/generator-fault-notification.md) (draft). The existing "MCP generators" and "tool-catalog refresh" contracts carry released versions, not a warning or a fault report. The security referral has its own cross-domain contract, [`../contracts/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md`](../contracts/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md) (fourth open register, tech4-052; draft).
 
 ## Personal data
 
@@ -106,7 +107,7 @@ None is needed. A warning names the generator version, the fault and the teams i
 
 ## Open questions
 
-1. **Security referral route.** Decided: a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident (decisions-steward-survey, AI & Agent Engineering 3). The row is now drawn: "MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response" (Technical context map, section 5). Decided (P-14, third open register, bss3-061; draft): a fault is security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is sent. Still open: the row for a security-relevant generator fault other than an over-granting mapping. Needs agreement from `bss-data-management-security`.
+1. **Security referral route.** Decided: a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident (decisions-steward-survey, AI & Agent Engineering 3). The row is now drawn: "MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response" (Technical context map, section 5). Decided (P-14, third open register, bss3-061; draft): a fault is security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is sent. Decided (fourth open register, tech4-052, option (a); draft): the row is widened to "a security-relevant generator fault (P-14), an over-granting mapping among them", with its own cross-domain contract and the event `tech:event/generator-fault-notification/security-relevant-finding-referred`. Still open: the `consumes` entry on Business Support's `record-advisory` (`bss-data-management-security`).
 2. **Must teams regenerate?** Decided: advised, not required (decisions-steward-survey, AI & Agent Engineering 2).
 3. **How a fault report arrives.** No row carries a report from a Product Team or from a pipeline check back to MCP tool generation (MCP generators contract, open question 3). Needs agreement from `pt-product-ontology` and `tech-delivery-practices-tooling`.
 4. **Route of the warning.** The MCP generators row's contract does not list a warning among what it exposes. Whether the warning travels that row is not recorded.

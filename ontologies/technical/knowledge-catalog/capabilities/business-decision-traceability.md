@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-46, R-49)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-050)
 ---
 
 # Business decision traceability
@@ -54,7 +55,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, secondary mode **deterministic**; provider **in-house**. Reason given there: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review." An AI agent may make a link with no person present; a check in code tells whether each link resolves; the Reference architect reviews a sample of the links afterwards. How large the sample is, and what follows a link the review finds wrong, are not recorded (Open questions 5 and 6).
+Candidate, from the graph: mode **AI-autonomous**, secondary mode **deterministic**; provider **in-house**. Reason given there: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review." Agreed in the fourth open register (tech4-050 (b), 11 December 2026), not yet in the graph: the main mode stays AI-autonomous, the secondary modes become **deterministic** and **human-only**, and the mode reason gains "...; when no business decision exists, the Reference architect always writes the reason from what the team tells it, and an AI agent never writes it (R-49)." An AI agent may make a link with no person present; a check in code tells whether each link resolves; the Reference architect reviews a sample of the links afterwards. How large the sample is, and what follows a link the review finds wrong, are not recorded (Open questions 5 and 6).
 
 A link is not a decision. Guide 3 (*Established*) says "AI must not make consequential decisions on its own"; making a link changes, approves or rejects neither the architecture decision nor the business decision (Exceptions).
 

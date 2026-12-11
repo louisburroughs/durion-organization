@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/data-protection-impact-checks
 graph_nodes: [bss:capability/data-protection-impact-checks]
-sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)"]
+sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-054, bss4-028)"]
 ---
 
 # Data protection impact checks: capability contract
@@ -32,6 +32,7 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 | A compliant path | What the team can do so that the plan meets the published requirements | The team that asked | no |
 | Recommended contract terms | For a vendor, the privacy terms the result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 | The record of the approval | That the Privacy officer approved the result before it was passed on | Privacy & data protection | no |
+| The approved result for a recruiting partner | The partner, the result (passed or not passed) and the date; never the assessment's detail. For a sole trader, the firm's trading name only | Recruiting partner sourcing (People Enablement), read-only, as the event `bss:event/data-protection-impact-checks/privacy-check-result-approved` emitted by `approve-privacy-check-result`, on the existing context-map row (fourth open register, bss4-054) | no |
 
 ## Preconditions
 
@@ -78,10 +79,10 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/data-protection-impact-checks` | requires | `bss:capability/recruiting-partner-search` | Precondition 3: the partners whose handling is checked are the ones the search found (stage 2 before stage 3) |
-| `bss:capability/data-protection-impact-checks` | parallel_with | `bss:capability/vendor-security-requirements-guidance` | Both at stage 3; no source orders them (entry, open question 6) |
+| `bss:capability/data-protection-impact-checks` | requires | `bss:capability/recruiting-partner-search` | Precondition 3: the partners whose handling is checked are the ones the search found (stage 2 before stage 3). Not found in the graph (fourth open register check, bss4-028) |
+| `bss:capability/data-protection-impact-checks` | parallel_with | `bss:capability/vendor-security-requirements` | Both at stage 3; no source orders them. Redrawn from `vendor-security-requirements-guidance`, which no longer holds the vendor check (third open register, bss3-021 option A; C-27). In the graph (fourth open register, bss4-028) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4: the check comes before the choice (Data Management & Security 12). Not `requires`: the team still chooses |
-| `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/contract-drafting` | Results reach drafting as recommended terms (Data Management & Security 12). Proposed edge; not in the graph |
+| `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/contract-drafting` | Results reach drafting as recommended terms (Data Management & Security 12). In the graph |
 | `bss:capability/data-protection-impact-checks` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4 (choice of partner by the team) |
 
 ## Links
@@ -94,7 +95,7 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 
 ## Open questions
 
-1. No context-map row carries a request for a check, the description or the approved result between Privacy & data protection and a Product Team, Recruiting partner sourcing or Vendor management advice (entry, open question 1). No cross-domain contract was written.
+1. No context-map row carries a request for a check, the description or the approved result between Privacy & data protection and a Product Team or Vendor management advice (entry, open question 1). No cross-domain contract was written. **Settled for Recruiting partner sourcing** (fourth open register, bss4-054): the approved result reaches it as the event `privacy-check-result-approved`, read-only on this contract, on the existing row; no second contract (as bss4-055 for the vendor check).
 2. When a check is required rather than optional (entry, open question 2).
 3. What follows when no compliant path is found (entry, open question 3).
 4. No privacy requirement is published and the jurisdictions in scope are not decided, so precondition 2 cannot hold today (entry, open question 4).

@@ -9,11 +9,12 @@
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Growing a member's skills through mentoring and experiments),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 3 and 5),
-#          open-register-3/FINAL-SET.md (P-80: a finding lapses after 12 months; tech3-045)
+#          open-register-3/FINAL-SET.md (P-80: a finding lapses after 12 months; tech3-045),
+#          open-register-4/FINAL-SET.md (tech4-072: who may ask for a review and when)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
 # Not covered, because undecided: what the published criteria are and whether transfer has criteria of its
-# own; who may ask for a review and when; a finding the member disputes; how a finding for an advancement
-# reaches the team's consensus.
+# own; the member's part in the review itself; a finding the member disputes; how a finding for an
+# advancement reaches the team's consensus.
 # See Open questions in capabilities/readiness-review.md.
 Feature: Readiness review
 
@@ -63,3 +64,31 @@ Feature: Readiness review
     When the Technical Team reports to the Management Team
     Then the finding is kept in the Technical Team's own record
     And the finding is not sent to the Management Team
+
+  Scenario Outline: A review asked by someone not entitled to ask is declined
+    Given a member has a development plan and the Mentor has given evidence of the member's growth
+    When <asker> asks for a readiness review of the member
+    Then no review is started and no finding is given
+    And the request is declined as one from an asker who is not entitled
+
+    Examples:
+      | asker                                                        |
+      | a person outside the Technical Team                          |
+      | the Mentor, without the member's agreement                   |
+      | the Talent pathway steward, without the member's agreement   |
+
+  Scenario Outline: An entitled asker may ask for a review
+    Given a member has a development plan and the Mentor has given evidence of the member's growth
+    When <asker> asks for a readiness review of the member
+    Then the review may go ahead
+
+    Examples:
+      | asker                                                                                       |
+      | the member                                                                                  |
+      | the Mentor, with the member's agreement                                                     |
+      | the Talent pathway steward, with the member's agreement, to renew a ready finding before it lapses |
+
+  Scenario: A member may ask again after a finding of not ready without waiting
+    Given the Capability assessor found a member not ready
+    When the member asks for a new review and states what has changed
+    Then the new review may go ahead with no waiting period

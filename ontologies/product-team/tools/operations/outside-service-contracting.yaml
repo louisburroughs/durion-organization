@@ -149,7 +149,7 @@ operations:
       - fact: "Whether the contract is within or above the delegated signature limit"
         to: "pt:role/team-purchasing-coordinator"
         personal_data: false
-    preconditions: [2, 3]
+    preconditions: [2, 3, 5]
     guarantees: [3, 4, 8]
     errors:
       - "pt.not-ready.contract-terms-not-agreed"
@@ -162,7 +162,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own."
+    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own. A renegotiated contract or signed amendment that changes price, term, scope or terms is checked again, as a new contract, on its new total value and term (contract precondition 5; fourth open register, pt4-054)."
 
   - id: "pt:operation/outside-service-contracting/hand-over-contract-for-signature"
     purpose: "Pass the agreed contract on for signature: under the delegated authority within the limit, to the Management Team above it."
@@ -188,7 +188,7 @@ operations:
       - fact: "The contract passed on for signature, with whether it is within or above the limit"
         to: "open"
         personal_data: true
-    preconditions: [2, 3]
+    preconditions: [2, 3, 5]
     guarantees: [2, 3, 4, 6]
     errors:
       - "pt.not-ready.contract-terms-not-agreed"

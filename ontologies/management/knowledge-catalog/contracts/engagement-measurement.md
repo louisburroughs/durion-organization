@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-047)
 ---
 
 # Engagement measurement: capability contract
@@ -61,6 +62,7 @@ Promises Talent retention and the work inside Organizational well-being that use
 5. Nothing is gathered outside the set privacy limits (graph mode reason, candidate; no scenario, because the limits are not recorded).
 6. Engagement is gathered by anonymous surveys, and signals leave the gathering in aggregate only, to Talent retention as to anyone else; benefits advisers receive aggregates only ("Engagement signals come from anonymous surveys and are shared in aggregate only"; steward survey Human Resources 17).
 7. Patterns from coaching are taken in only after a privacy check ("Coaching patterns arrive only after a privacy check"; steward survey Human Resources 17).
+8. No engagement aggregate covers a group of fewer than 5 people. A smaller group is merged with another group or withheld, and the reason is sent to Enterprise risk (P-15 applies to engagement aggregates: fourth open register, mgmt4-047 (a), settled by consent; third open register, P-15; Q-044).
 
 ## Error behaviour
 
@@ -71,7 +73,7 @@ Promises Talent retention and the work inside Organizational well-being that use
 | A person does not take part | `mgmt.undecided.engagement-participation` | Nothing is recorded as that person's answer. Open: whether the person is asked again | Stops and raises the open question (entry, open question 7) |
 | Engagement signals are asked for and none has been gathered | `mgmt.not-found.engagement-signals-not-gathered` | Nothing is returned as a signal | Asks for signals to be gathered. Open: how long a signal stays current |
 | What one person answered or showed is asked for from outside Human Resources | `mgmt.not-permitted.individual-engagement-data-requested` | Nothing about an individual is returned (guarantee 4) | Asks for the signals in aggregate |
-| A group is so small that an aggregate could show one person | `mgmt.undecided.engagement-signal-aggregation-level` | No aggregate is returned for that group (guarantees 3 and 4) | Stops and raises the open question (entry, open question 4) |
+| A group is so small that an aggregate could show one person (fewer than 5 people, P-15) | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.engagement-signal-aggregation-level`, fourth open register, mgmt4-047) | No aggregate is returned for that group alone; it is merged with another group or withheld, with the reason sent to Enterprise risk (guarantees 3, 4 and 8) | Works from the merged figure or the stated reason |
 | A team, or a role in another team, asks for engagement signals about its own members | `mgmt.undecided.engagement-signals-to-a-team` | Nothing is passed to the team | Stops and raises the open question (entry, open question 9) |
 | A signal holds a complaint about conduct or pay, or a health and safety report | `mgmt.undecided.complaint-raised-in-engagement-signal` | It is not treated as a complaint or report received, and is not passed on, on this contract alone | Stops and raises the open question (entry, open question 8) |
 
@@ -82,6 +84,7 @@ No catalog policy covers engagement measurement. Recorded statements that show i
 - "Personal data stays inside this domain" (Management domain map; no catalog entry): guarantee 4 and the error `mgmt.not-permitted.individual-engagement-data-requested`.
 - Aggregate signals, "never individual data" (Management domain map, Organizational well-being; no catalog entry): guarantee 3.
 - Engagement signals pass both ways between Organizational well-being and Talent retention (Management context map; no catalog entry): guarantee 1.
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only` (point 5, the P-15 threshold of 5; applied to engagement aggregates by mgmt4-047): guarantee 8.
 
 ## Related capabilities
 

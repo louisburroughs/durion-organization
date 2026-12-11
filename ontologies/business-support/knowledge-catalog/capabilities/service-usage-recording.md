@@ -13,6 +13,7 @@ sources:
   - bss:catalog/contract/service-request-intake
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-058; bss3-047)
 ---
 
 # Service usage recording
@@ -57,8 +58,9 @@ Settled by a recorded source:
 
 - **Recording is not a gate.** It is a record of what was asked, made from the request record; it approves nothing, refuses nothing and asks nothing of the team. Interfaces to Product Teams are "services or published constraints with help to meet them, never routine approval gates" (context-map design rules; context map, design principle 2).
 - **Charging.** The record is never a basis for charging a team ([usage is not a basis for charging](../policies/usage-is-not-a-basis-for-charging.md), whose scope names this capability).
-- **Nothing to record.** Usage is captured "from request records" (graph, reason for the mode): where no request has been recorded at intake, no usage is recorded, except a delivered screening (next point).
+- **Nothing to record.** Usage is captured "from request records" (graph, reason for the mode): where no request has been recorded at intake, no usage is recorded, except a delivered screening and deal requests (next two points).
 - **A screening.** Recorded after delivery, from Candidate screening support's report, as that a screening was delivered to a team; the record holds no candidate data, and the service desk holds none (People Enablement 1).
+- **Deal requests.** A deal request goes straight to Contract support, not through intake (bss3-047). Contract support reports each team's deal requests as a count only, one per team per period, never with deal terms, customer names, values or the request's wording, and that count is recorded as service usage (bss4-058, fourth open register, 11 December 2026). Which Contract support capability sends the count is not named.
 - **Named people.** Usage is counted per team and per service only, with no named individuals and so no personal data (Team Management other 17); the requester's name and the request as the team worded it are never copied into the usage record (confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
 - **The team's hiring.** The record says that a team asked for training. It says nothing about the team's vacancy, candidates or hiring decision, which stay with the team (journey outcome: "the team runs its own hiring").
 

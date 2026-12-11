@@ -14,6 +14,8 @@
 # rollback the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
 # Decided 10 December 2026 (third open register, pt3-043.5): the written test for a change of meaning, and that a
 # disputed case is settled by the team's consensus and treated as a change of meaning until then.
+# Decided 11 December 2026 (fourth open register, tech4-062, option A): a stale permission entry flagged by the tool
+# catalog refresh is a finding in the pre-release report and blocks only under an approved standard or an adopted check.
 Feature: Catalog change control
 
   Scenario: The catalog is updated before the product's behaviour changes
@@ -68,6 +70,16 @@ Feature: Catalog change control
     Given no input from Customer support has reached the pre-release check
     When the pre-release report is prepared
     Then the missing support input is reported as a separate gap
+
+  # Basis: fourth open register, tech4-062, option A (11 December 2026)
+  Scenario: A stale permission entry is a finding in the pre-release report
+    Given the tool catalog refresh has flagged a permission entry for an operation the current OpenAPI document no longer has
+    And no approved standard or check the team adopted makes that finding blocking
+    When the pre-release report is prepared
+    Then the stale entry is named in the report as a finding
+    And no tool is made from it
+    And the entry is neither edited nor deleted by the refresh
+    And delivery is not stopped by it
 
   Scenario: A rollback of behaviour leaves the catalog unless the meaning is withdrawn
     Given the catalog has been changed ahead of a change of behaviour

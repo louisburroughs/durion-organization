@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Workplace technology & support to Employment & separation)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018, mgmt3-042, P-45)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-05, mgmt4-065)
   - mgmt:catalog/contract/device-provisioning-and-lifecycle
   - mgmt:catalog/contract/workplace-asset-register
   - mgmt:catalog/contract/offboarding
@@ -52,6 +53,12 @@ Source capabilities: `mgmt:capability/device-provisioning-and-lifecycle` (operat
 | That a leaver's device is not returned | Which leaver's device has not come back, that a prepaid return kit was sent and at least two reminders went unanswered, and that the device was locked remotely | yes | 10 business days after the leaver's last working day, once the kit and two unanswered reminders are on record (The Board, P-45; device contract, precondition 5) |
 
 Event: `mgmt:event/device-provisioning-and-lifecycle/device-not-returned`, emitted by `mgmt:operation/device-provisioning-and-lifecycle/record-device-not-returned`.
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The renewed request for a decision on an overdue device | The device id and the overdue flag only: the device has stayed still pending for more than 30 calendar days | no | 30 calendar days after the device was recorded as not returned, if no written off or recovered status has come back (The Board, P-05, mgmt4-065, fourth open register) |
+
+Sent by `mgmt:operation/workplace-asset-register/request-overdue-device-decision`. No event id yet: Employment & separation's consuming operation is not named (for `mgmt-human-resources`).
 
 ## Required
 
@@ -95,5 +102,5 @@ Kind of interface: an agreed message between two domains of the Management Team,
 ## Open questions
 
 1. The event back is named here as a Proposal; `mgmt-human-resources` emits it and may name it otherwise.
-2. How long a device may stay "still pending" is not recorded.
+2. Decided (The Board, P-05, mgmt4-065, fourth open register, draft): a device may stay "still pending" for at most 30 calendar days after it was recorded as not returned; then Workplace technology & support flags it as overdue and asks Employment & separation again; the device stays locked remotely. Still open: the event id for the renewed request, and Employment & separation's consuming operation (`mgmt-human-resources`).
 3. Whether Offboarding's close-out may be approved while a device is still pending is that contract's open question 4.

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37, P-38)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-049)
 ---
 
 # Period close: capability contract
@@ -36,7 +37,7 @@ Promises everyone who plans or reports from the books that a period counts as cl
 | The period's books | The per-team and consolidated books for the period (bookkeeping contract) | Accounting & financial reporting | no for the close; the entries follow the bookkeeping contract | always |
 | The cut-offs and reconciliations for the period | That billing and collection data, payables, expenses and card spend are cut off, and bank and cash are reconciled (graph, contributing roles) | Billing operations specialist; Payables specialist; Treasurer (same domain). Open: whether each is confirmed, and what else must be complete (entry, open question 2) | no | Open |
 | The state of the fraud alerts for the period | That every alert of the financial fraud controls is cleared, or carried forward with a reason (Finance & Investor Relations 9) | Accounting & financial reporting (financial fraud controls; same subdomain) | no: alerts are passed by state, not by name | always, before a period is closed |
-| The end date of a product that has ended | The date to which its team's profit participation is settled (Finance & Investor Relations 7) | Product portfolio management (Strategy & Governance), through the retirement decision | no | in a wind-down |
+| The end date of a product that has ended | The date to which its team's profit participation is settled (Finance & Investor Relations 7); supplier invoices and receipts reaching central accounting within 90 days after it are booked to the closing accounts, so the participation is final only after that window (The Board, P-37, third open register, draft) | Product portfolio management (Strategy & Governance), through the retirement decision | no | in a wind-down |
 | The approval or the decline of a proposed close | A role holder's decision on the close | Financial controller (candidate role). Open: who may approve (entry, open question 7) | no | always, before a period is closed |
 
 ## Outputs
@@ -116,7 +117,7 @@ The edges from fixed-asset accounting, provision and liability accounting and re
 
 1. What a period is and by when it is closed (entry, open question 1).
 2. What must be complete before a close is proposed (entry, open question 2). The third input is open for that reason, and no precondition states it.
-3. Settled: profit participation for a product that ends is settled to its end date, and late or unattributed money waits in a suspense account (Finance & Investor Relations 7). *Set* (P-37, draft): items received within 90 days after the end go to the closing accounts, and participation is finalised after that window; items after it wait in the suspense account (12 months at a wind-down, P-38). How P-37's window reads beside "settled to the end date" (Finance & Investor Relations 7) is listed for confirmation in the notes. Still open: the closing of a team's accounts for good (entry, open question 4).
+3. Settled: profit participation for a product that ends is settled to its end date, and late or unattributed money waits in a suspense account (Finance & Investor Relations 7). *Set* (P-37, draft): items received within 90 days after the end go to the closing accounts, and participation is finalised after that window; items after it wait in the suspense account (12 months at a wind-down, P-38). How P-37's window reads beside "settled to the end date" (Finance & Investor Relations 7) is listed for confirmation in the notes; the input row now states both. A supplier invoice that arrives after the window is passed to Payables, which pays every valid invoice, and is booked as Period close decides: P-37 does not say where (fourth open register, pt4-049, consent; the Product Team's Finance files cite P-37 by reference). Still open: where such a late invoice is booked, and the closing of a team's accounts for good (entry, open question 4).
 4. Reopening a closed period, and where an item for a closed period goes (entry, open question 6).
 5. Who approves a close (entry, open question 7).
 6. What announces that a period is closed (entry, open question 8): the output "That the period is closed" has no row of its own.

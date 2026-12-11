@@ -70,10 +70,9 @@ operations:
         to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.business-model-assumptions-not-stated"
-      - "pt.undecided.incubation-criteria-undefined"
     permission: "pt:permission/product-business-model-outline/propose-business-model-outline"
     callers:
       roles:
@@ -87,7 +86,7 @@ operations:
       moment: before_effect
       what_is_approved: "The outline and the assumptions it rests on, before it is part of a venture proposal."
     open: true
-    open_note: "Contract open questions 1 and 4: what an outline must contain (the figures of the incubation criteria, P-56), and the inputs no context-map row carries. Funding of a product not yet profitable is settled (P-01: its own envelope, set by the Management Team at the investment decision)."
+    open_note: "Contract open question 4: the inputs no context-map row carries. Settled: funding of a product not yet profitable (P-01: its own envelope, set by the Management Team at the investment decision); the incubation figures are set per venture at authorization, with a standing default review, and the outline sets none of them (fourth open register P-36, C-08; guarantee 7)."
 
   - id: "pt:operation/product-business-model-outline/approve-business-model-outline"
     purpose: "Approve the drafted outline and its assumptions so that it is part of the venture proposal."
@@ -184,5 +183,5 @@ events:
 
 open_questions:
   - "The outline itself crosses to Product portfolio management only as part of the proposal, which New venture proposal emits."
-  - "Pricing advice for a proposed product (open register 2, Q-089 (a); third open register bss3-032): the request is emitted as pt:event/product-business-model-outline/proposed-product-pricing-advice-requested (id proposed by this domain, which bss3-032 leaves to the Product Team) and the advice consumed from bss:event/pricing-advice/proposed-product-pricing-options-given, both on Business Support's contract for the row. The advice stays a conditional input."
+  - "Pricing advice for a proposed product (open register 2, Q-089 (a); third open register bss3-032): the request is emitted as pt:event/product-business-model-outline/proposed-product-pricing-advice-requested (id adopted by the fourth open register pt4-051; no separate request operation; Business Support adds the consumes entry in pricing-advice.yaml) and the advice consumed from bss:event/pricing-advice/proposed-product-pricing-options-given, both on Business Support's contract for the row. The advice stays a conditional input."
   - "Whether the investment case at stage 2 is drawn from the outline is not recorded (contract open question 3)."

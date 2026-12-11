@@ -9,7 +9,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6;
 #          People Enablement 5; Coaching & Advice 4),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-056),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-036, option A:
+#          K-01 facilitation, then the Management Team's own route E-1; E-2 does not apply)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
 # Covers keeping a service's listing, with the decided cases: the people-practice service (People
 # Enablement 5), the Coaching & Advice services (Coaching & Advice 4), the Technical Team's services
@@ -64,6 +66,14 @@ Feature: Service catalog publication
     And the Management Team's agreement owner does not accept the change in the service agreements
     When a team looks for the service in the service catalog
     Then the team finds the listing as it was last published, under the agreement still in force
-    And the disagreement goes to escalation in Governance, which returns it to the two sides without deciding
+    And a Coaching & Advice member who has no part in the service helps the two sides reach agreement
     And a change that would move a responsibility assigned by a decision from review goes to the steward first
     And nothing is withdrawn before the steward decides
+
+  Scenario: A service-agreement disagreement that facilitation does not settle takes the Management Team's own route
+    Given the Management Team's agreement owner does not accept a change or withdrawal of a listed service
+    And a Coaching & Advice member with no part in the service has helped the two sides and they still disagree
+    When the disagreement goes on
+    Then the matter takes the Management Team's own route: the CEO or the CTO, whose answer is direction, then The Board
+    And the Management Team does not decide it as a decision that belongs to one team, because it is itself a party
+    And the current agreement stays in force and the listing stays as last published until the matter ends

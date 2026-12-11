@@ -7,11 +7,12 @@
 #          domain"; Organizational well-being: aggregate signals, never individual data),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/voluntary-separation stage 6;
 #          mgmt:journey/engagement-and-retention-review stage 2),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
-# rules: none in a catalog; the recorded statements are listed in capabilities/exit-feedback-collection.md
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4; mgmt4-047)
+# rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only (P-15, applied by mgmt4-047); the other
+#        recorded statements are listed in capabilities/exit-feedback-collection.md
 # Not covered, because undecided: whether a person who declines is asked again; the limits AI works
-# within; a termination, a collective separation or a death; how feedback is made aggregate when few
-# people leave; feedback that holds a complaint; how long the feedback is kept.
+# within; a termination, a collective separation or a death; levels of aggregation other than the P-15
+# threshold; feedback that holds a complaint; how long the feedback is kept.
 # See Open questions in capabilities/exit-feedback-collection.md.
 Feature: Exit feedback collection
 
@@ -61,3 +62,10 @@ Feature: Exit feedback collection
     Given no departure of the person has been signalled from offboarding
     When exit feedback is asked for about the person
     Then the person is not asked for reasons for leaving
+
+  Scenario: Exit feedback from fewer than 5 leavers is merged or withheld
+    Given exit feedback has been recorded for fewer than 5 people in a period
+    When the feedback is to be passed on as an aggregate signal
+    Then it is merged across periods or teams until the group reaches 5
+    And if the group cannot reach 5 it is withheld and the reason is sent to Enterprise risk
+    And nothing passed on points to one person

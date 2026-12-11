@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-061)
 ---
 
 # Observability pattern adoption
@@ -62,12 +63,12 @@ Settled by a recorded decision or a catalog rule:
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** Each result is checked by a role before it is offered (graph mode reason; candidate).
 - **Consulted on patterns before publication.** A reference architecture is published only with an approved observability pattern and a confirmed demonstration; the Observability tooling engineer role is consulted on the pattern, and the Reference architect role approves it (decision, Architecture & Standards 11). The consultation is this domain's part; the approval is Reference architectures & patterns'. The consultation runs on the row "observability patterns", which is two-way (open register, tech-077): "consultation on a pattern by the Observability tooling engineer role, before it is approved" is its return flow.
+- **Practices only; tooling comes from Monitoring tooling provision** (fourth open register, tech4-061, 11 December 2026). Monitoring tooling provision supplies all observability and monitoring tooling. This capability turns patterns into practices and, where a practice needs tooling, points to a released version in Monitoring tooling provision (or to Agent action observability for agent trails). It sends no security-relevant finding about tooling: a finding is sent once, by the capability that supplies the tooling (third open register, tech3-028 and tech3-035). `tech.undecided.observability-tooling-split` is retired.
 - **Told when a pattern is revised or withdrawn.** When a reference architecture is retired, Reference architecture publication withdraws it, tells adopters from the register, and revises or withdraws its observability pattern; Reliability & observability practices is told (decision, Architecture & Standards 12). What this capability then does with a practice built on that pattern is not recorded (open question 6).
 
 Not settled; each is an open question:
 
 - What the capability does in a single product's set-up (open question 1).
-- Which tooling is provided here and which in Monitoring tooling provision (open question 2).
 - What "faithful and practical" is checked against, and whether the Reliability practice engineer's view is needed before approval (open question 3).
 - What a team's monitoring need leads to where no observability pattern has been described (open question 4).
 - What personal data observation may capture, and which policy applies (open question 5).
@@ -106,7 +107,7 @@ None is held here. The capability works from reference architectures and their p
 ## Open questions
 
 1. **For the steward: what this capability does in one product's set-up.** The Product Team's journey puts it in stage 3, "Set-up of monitoring", with the Site reliability engineer as the only role. Whether it only offers practices already adopted (the team reads them) or also helps a team fit them to its product is not recorded. The answer would change stage 3 (and whether the Observability tooling engineer is a role there, as in `pt:journey/reliability-review`, stage 3).
-2. **For the steward: practices and tooling, or practices only.** The graph gives this capability "practices and tooling"; Monitoring tooling provision (same subdomain, no entry) "Provide[s] monitoring and observability tooling that teams install and operate themselves", and `tech:journey/monitoring-tooling-lifecycle` puts building the tooling in stage 2, after this capability. This entry and its specification treat the offered result as a practice and leave the tooling half open. The answer would change the specification's outcome.
+2. *Closed* (fourth open register, tech4-061, 11 December 2026): **practices only.** Monitoring tooling provision supplies all observability and monitoring tooling; this capability points to a released version there (contract guarantee 6; specification, last scenario). The graph description still says "practices and tooling"; rewording it is a graph change listed in the apply notes.
 3. **What is checked before approval.** "Faithful and practical" (graph mode reason) is not defined, and whether the Reliability practice engineer's view on fit is needed before approval is not recorded.
 4. **A team's need with no pattern.** `tech:journey/monitoring-tooling-lifecycle` is also triggered when "teams report a monitoring need"; no context-map row brings such a need to this subdomain, and what follows where no pattern has been described is not recorded.
 5. **Personal data in telemetry.** Which facts a practice may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.

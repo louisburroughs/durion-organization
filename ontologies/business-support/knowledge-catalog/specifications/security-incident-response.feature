@@ -90,3 +90,19 @@ Feature: Security incident response
     When vendor failure advice reaches its stages 3 to 6
     Then Vendor management advice receives a summary of the incident's outcome
     And the incident record itself is not passed on
+
+  # Contract guarantee 11 (third open register, conflict A5, R3-2 (a), The Board, 10 December 2026;
+  # fourth open register, bss4-033).
+  Scenario: A Product Team contains a suspected security incident at once and tells Security operations
+    Given harm from a suspected security incident is happening now in a team's product
+    When the team's Incident coordinator contains it, taking the product offline if needed
+    Then the team does not wait for Security operations before containing it
+    And Security operations is told in the same step
+    And the evidence is kept and no log is wiped
+
+  Scenario: Once Security operations takes part, bringing the product back online is the responder's decision
+    Given a Product Team has contained a suspected security incident and told Security operations
+    And Security operations has taken part in handling it
+    When it is decided whether to bring the product back online
+    Then the decision is made by the Security incident responder and carried out jointly with the team
+    And if the team disagrees it uses Security incident escalation while the decision stands

@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-037, tech4-070, tech4-071)
 ---
 
 # Technical Team member selection: capability contract
@@ -31,6 +32,8 @@ Promises the team that the choice of a member from the Technical Team is its own
 | Members available for selection | Who the Technical Team has made available for transfer. What else the team is told of each person is Open (open question 3) | Advancement & transfer pathways, Technical Team (context map, "members available for selection"; `tech:capability/transfer-candidate-availability`) | yes; held in Advancement & transfer pathways. What the team may keep is Open | always |
 | The membership need | What the team lacks and what a new member is needed for | Membership & hiring (`pt:capability/membership-need-identification`) | no | Open: the journey's trigger is "the team needs a member"; whether a stated need is a condition is not recorded (open question 1) |
 | The team's consensus decision on the people available | The selected person's identity, or that the matter is undecided | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | yes; held in Membership & hiring | always |
+| The Management Team's input on an escalated selection | The Management Team's decision on a selection the team escalated; input only, as on any hiring decision (pt4-037; K-03) | Consensus decisions & escalation (`pt:capability/deadlock-escalation`) | depends on the matter | when the selection was escalated |
+| That the selected member has declined the move | Only that the member has declined; no reasons (tech4-071) | Advancement & transfer pathways, Technical Team (Talent pathway steward) | yes | when the member declines |
 
 ## Outputs
 
@@ -55,6 +58,8 @@ No vacancy, published role, budget result or approval is a precondition here: no
 5. Selection is not the transfer: the hand-over is handled in the Technical Team, with the member, and the person is brought into the team through New member onboarding (scenario "Selection is not the transfer itself"). The capability promises nothing about the member's role, pay or employment record.
 6. The selection is made by the members; a summary of skills and needs, whoever or whatever prepared it, never decides (capability entry, How it is done; no scenario).
 7. The selected member moves only with the member's own agreement, and may withdraw before the move takes effect; the agreed move is reported to Advancement outcome intake in Talent retention, which records the role after the move (Management steward survey, Human Resources 10). This capability does not report it itself: the Technical Team reports "advancement & transfer outcomes" to Talent retention (open question 2). No scenario.
+8. Selecting a Technical Team member is a hiring decision: an escalated selection returns to the team with the Management Team's input, and no hand-over follows until the team reaches consensus (K-03, K-04); the member must also consent (C-29) (scenario "An escalated selection returns to the team with the Management Team's input"; fourth open register, pt4-037, 11 December 2026).
+9. If the selected member declines the move, the team is told only that, with no reasons; the selection ends, nobody moves, and the team may select someone else. If the member consents but objects to part of the hand-over and the team says it cannot go ahead without what was left out, that is the team's own decision about its selection, taken by its consensus (scenario "A selected member declines the move"; fourth open register, tech4-071, with `pt-management`'s addition).
 
 ## Error behaviour
 

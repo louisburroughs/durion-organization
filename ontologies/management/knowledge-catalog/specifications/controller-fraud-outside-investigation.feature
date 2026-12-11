@@ -11,8 +11,9 @@
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-21, mgmt3-065; mgmt3-016)
-# Not covered, because undecided: how Compliance chooses among investigators that qualify; reporting to an authority
-# (needs evidence).
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-04, mgmt4-064; R-01, mgmt4-073; C-06)
+# Not covered, because undecided: reporting to an authority (needs evidence); whether anything still goes to
+# Accounting & financial reporting about the records on this branch.
 # See Open questions in capabilities/controller-fraud-outside-investigation.md.
 Feature: Outside investigation of fraud implicating someone in Accounting & financial reporting
 
@@ -31,6 +32,29 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
       | has a lead who holds no forensic accounting or fraud examination credential |
       | has not signed a confidentiality and conflicts declaration |
       | will not report only to Compliance |
+
+  # Fourth open register, P-04 (mgmt4-064): policy content The Board set, draft, marked "needs evidence".
+  Scenario: The investigator is chosen by comparing at least two firms
+    Given the Compliance officer has decided that an outside investigator is needed
+    When the investigator is chosen
+    Then at least two firms are asked for a proposal
+    And each is checked against the three tests with evidence
+    And the choice is made on fit, availability and cost, and the reasons are recorded
+    And nobody implicated takes part in the choice
+
+  Scenario: The board confirms the choice when a founder or a board member is implicated
+    Given the suspicion implicates a founder or a board member
+    When the Compliance officer has chosen an investigator
+    Then the board, without the person implicated, confirms the choice
+    And nobody is instructed before it has
+
+  # Fourth open register, R-01 (mgmt4-073) and C-06.
+  Scenario: On this branch the Records manager places the hold and receives what to preserve
+    Given a suspicion implicating someone in Accounting & financial reporting has been handed to Compliance
+    When Compliance requests the legal hold on finance records
+    Then the Compliance officer records in the hold request that implication of Accounting & financial reporting cannot be ruled out
+    And the Records manager places the hold
+    And which records to preserve goes to Records management & retention, not to Accounting & financial reporting
 
   Scenario: A suspicion that implicates someone in Accounting & financial reporting is investigated under Compliance by an outside investigator
     Given a suspicion of financial fraud implicates the Financial controller or anyone else in Accounting & financial reporting
@@ -59,12 +83,12 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     Then the Compliance officer holds the stages the Financial controller holds in any other case
     And the person implicated holds none of them
 
-  Scenario: Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve
+  Scenario: Compliance holds the hold notice and only what to preserve leaves Compliance
     Given Compliance has requested a legal hold covering the records of an outside investigation
-    When Accounting & financial reporting must preserve records under it
+    When records must be preserved under it
     Then Compliance holds the hold notice
-    And Accounting & financial reporting is told only which records to preserve
-    And it is not given the hold notice or told who is implicated
+    And Records management & retention is told only which records to preserve
+    And Accounting & financial reporting is not given the hold notice or told who is implicated
 
   Scenario: Governance is told that an investigation of someone in Accounting & financial reporting is open
     Given an outside investigation of the Financial controller, or of anyone else in Accounting & financial reporting, has started

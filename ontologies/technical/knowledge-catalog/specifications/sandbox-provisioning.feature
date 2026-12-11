@@ -10,11 +10,13 @@
 #          tech:catalog/contract/new-hire-onboarding (precondition 3),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: how a need for a sandbox reaches the capability; whether public data and
-# Durion's own non-personal artifacts may enter a sandbox (point to confirm after P-78); where sandbox
+# Not covered, because undecided: how a need for a sandbox reaches the capability; where sandbox
 # infrastructure comes from; what a sandbox definition holds; joint experiments with a Product Team or a
-# research partner.
-# The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026).
+# research partner; how personal data is masked (no method is named, C-05); whether public data that
+# relates to persons counts as personal data (evidence row tech4-093).
+# The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026) and K-21
+# (both lists allowed, 10 December 2026). The data scenarios after the last one rest on K-21 (tech4-033),
+# P-21 and C-05 (open register 4, FINAL-SET.md and BOARD-ANSWERS.md, 11 December 2026).
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
 
@@ -63,3 +65,35 @@ Feature: Sandbox provisioning
     When a tools-development sandbox is asked for to meet that need
     Then no sandbox is set up
     And the Product Team keeps its own sandboxes for product development
+
+  Scenario: Public data and Durion's own non-personal artifacts are accepted into a sandbox
+    Given a tools-development sandbox is being set up
+    When public data or one of Durion's own non-personal artifacts is to be placed in it
+    Then that data is placed in the sandbox
+
+  Scenario: Customer data or personal data is declined even when it arrives with allowed data
+    Given a tools-development sandbox is being set up
+    And the material to be placed in it holds customer data or personal data alongside public data
+    When the material is to be placed in the sandbox
+    Then the customer data or personal data is declined
+    And only the allowed data is placed in the sandbox
+
+  Scenario: A copy of a product's own application enters a sandbox only when every condition holds
+    Given a copy of a Product Team's own application is to be placed in a tools-development sandbox
+    And the copy is code, configuration and schema only, with no database copy, backup or log from a running environment
+    And every secret, key and production address has been removed from it
+    And its seed and test data are synthetic or the team's own test accounts, with no customer or personal data
+    And the owning Product Team has agreed
+    When the copy is to be placed in the sandbox
+    Then the copy is placed in the sandbox as one of Durion's own non-personal artifacts
+
+  Scenario: A copy of a product's own application is declined when a condition is missing
+    Given a copy of a Product Team's own application is to be placed in a tools-development sandbox
+    And the copy holds a database copy, a backup or a log from a running environment, or a secret, key or production address, or the owning Product Team has not agreed
+    When the copy is to be placed in the sandbox
+    Then the copy is not placed in the sandbox
+
+  Scenario: Product material reaches a sandbox only with its personal data masked
+    Given product material holding personal data is to be handed over to a tools-development sandbox
+    When the personal data in it has not been masked
+    Then the material is not placed in the sandbox

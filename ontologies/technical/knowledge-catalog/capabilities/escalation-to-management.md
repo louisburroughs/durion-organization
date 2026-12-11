@@ -26,6 +26,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-041, tech4-045, bss4-059, C54)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-09, P-35, R-12)
 ---
 
 # Escalation to Management
@@ -41,7 +43,7 @@ The graph relates the capability to:
 - Governance, Management Team: "destination and resolution of escalated issues" ("resolving escalated deadlocks", Management domain map, Governance).
 - Consensus facilitation & escalation support, Business Support Team: "support for the escalation and the steps before it".
 
-The context maps carry escalation for **hiring decisions only**: "Consensus decisions & escalation | Hiring decisions escalated when consensus is still not reached after facilitation | Out to the team" (Technical context map, Management Team; mirrored in the Management context map as "Technical Team | Governance | The Technical Team's own hiring decisions escalated when consensus is still not reached after facilitation | Into the Management Team"). No row carries the escalation of any other matter (Open questions 1).
+The context maps carry escalation of **any matter** on one two-way row with Governance: the matter the team still cannot agree after Business Support's facilitation, sent for the Management Team's decision, and the decision back, with notice that a matter has stalled (Technical and Management context maps, E-0 to E-3). The decision is the Management Team's decision, taken in Escalated deadlock resolution (fourth open register, tech4-041). Two cross-domain contracts realize the row: one for hiring decisions, one for any other matter and the decision back (tech4-021).
 
 ## Roles
 
@@ -52,7 +54,7 @@ All candidates from the graph; none is agreed.
 - **Sends the matter and records the Management Team's decision:** the Consensus facilitator (The Board's escalation answer E-3; R-55, 10 December 2026).
 - **Who judges and owns the case:** the Technical Team's members ("Members judge that consensus has failed and own the case", graph mode reason). No role in the graph stands for "a member", so none is named.
 - **In `tech:journey/mentor-capacity`, stage 5:** Talent pathway steward (`tech:role/talent-pathway-steward`) and Consensus facilitator.
-- **On the other side:** in `tech:journey/unresolved-issue-escalation`, stage 3, the Chief executive officer (`mgmt:role/chief-executive-officer`) and the Governance rules steward (`mgmt:role/governance-rules-steward`); the stage's gap says "Which Management role resolves a Technical Team deadlock is not agreed". R-20 (10 December 2026) makes the CEO accountable for the escalated deadlock resolution process, with the outcome staying the Management Team's.
+- **On the other side:** R-12 (The Board, 11 December 2026): the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives the escalation, checks that facilitation took place (P-17), frames it for the Management Team's consensus under the conflict-of-interest rule and the executive decision list, and records the decision (and the referral to The Board if the Management Team cannot agree, K-07); the CEO stays accountable for the process (R-20); the Governance rules steward (`mgmt:role/governance-rules-steward`) contributes by checking whether the matter is reserved. In `tech:journey/unresolved-issue-escalation`, stage 3 still names the Chief executive officer and the Governance rules steward, with the gap "Which Management role resolves a Technical Team deadlock is not agreed"; aligning the stage to R-12 is a graph change for the steward.
 
 ## How it is done
 
@@ -96,6 +98,9 @@ Not settled; each is an open question:
 - **Settled (The Board, K-04, 10 December 2026):** when a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need.
 - **Settled (The Board, K-05):** a Management Team decision cannot stand in for a member's own agreement to a TMLU; the TMLU is not agreed until the member agrees.
 - **Facilitation, not mediation (The Board, K-01):** Business Support's step is a Coaching & Advice member, outside the debate, helping the team reach consensus; Business Support carries no messages between sides.
+- **The team's facilitation request (fourth open register, tech4-045):** the Consensus facilitator records the team's request for facilitation and closes it when Business Support's "help has ended" arrives, whether or not consensus was reached. Help ended is never a precondition of the team's own decision.
+- **The Board's answer on the Management Team's referral (bss4-059; C54):** it comes back on the same row as the Management Team's decision and is recorded as "The Board's answer, given on the Management Team's referral", apart from the team's own consensus; it binds the team on a decision that belongs to it, and on a hiring decision it is input.
+- **A stalled matter (P-09, 11 December 2026):** the team is told at once if the Management Team finds it cannot agree, and in any case after 10 working days with no decision, then every 10 working days; the notice says only that the matter has stalled and at which step, and the matter stays undecided.
 
 ## Rules it depends on
 
@@ -118,7 +123,7 @@ The operating model's section "Consensus, not voting" ("an unresolved issue must
 
 ## Contract
 
-[`../contracts/escalation-to-management.md`](../contracts/escalation-to-management.md) (draft). The crossing of an escalated hiring decision to the Management Team: [`../contracts/consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md`](../contracts/consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md) (draft).
+[`../contracts/escalation-to-management.md`](../contracts/escalation-to-management.md) (draft). The crossing of an escalated hiring decision to the Management Team: [`../contracts/consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md`](../contracts/consensus-decisions-escalation-to-governance-hiring-decisions-escalated.md) (draft); of any other matter, with the decision back: [`../contracts/consensus-decisions-escalation-to-governance-escalated-matters.md`](../contracts/consensus-decisions-escalation-to-governance-escalated-matters.md) (draft).
 
 ## Personal data
 
@@ -126,14 +131,14 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 
 ## Open questions
 
-1. *Narrowed (open register 2, confirmation 16):* the route for every matter is decided (Team Management 3), and the Technical context map now has the row "Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself" (two-way; its label is for the cartographer to reword to the Management Team's decision under E-0 to E-3). What is left is work: the cross-domain contract covers hiring decisions only, so no contract or event yet covers another matter or the Management Team's decision coming back. `tech.undecided.escalation-procedure-not-defined` is no longer used.
+1. *Closed (fourth open register, tech4-021):* the route for every matter is decided (Team Management 3; E-0 to E-3), the two-way row carries it, and a cross-domain contract now covers any other matter and the decision back. `tech.undecided.escalation-procedure-not-defined` is no longer used. Left for the Management side: an event for the decision coming back.
 2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability, which the decision changes (survey knock-on notes).
 3. **Closed (Management Strategy & Governance 7; open register 2, confirmation 16):** the criteria for persistent deadlock are not asked: facilitation must come first and any member may escalate once it has failed (`mgmt:catalog/contract/common-consensus-decision-making`, open question 2). The escalation procedure is settled by Team Management 3 and the row for any matter (open register 2, confirmation 16).
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
 5. *Closed (The Board, 10 December 2026, E-2 and K-03):* the Management Team's decision binds the team only on a decision that belongs to it, after the team and facilitation have both failed; on a hiring decision it is input and the matter goes back to the team. A reserved matter is not decided this way. This replaces Team Management 3's wording (the outcome returns every matter to the team) and, for team decisions, Strategy & Governance 6. The outcome of `tech:journey/unresolved-issue-escalation` is worded to it.
 6. *Superseded (E-0):* open register tech-066's answer (the team sends the matter to The Board with each member's position) no longer applies; a team never sends a matter to The Board. What follows if the team still cannot agree after the input on a hiring decision is settled by K-04: no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need.
-7. **What an escalation holds**, and how a matter that rests on a member's TMLU or on candidates is put to Governance without content that stays in the team. Not recorded.
-8. *Narrowed (R-20):* the CEO is accountable for the Management Team's escalated deadlock resolution, and the outcome stays the Management Team's. The stage 3 gap of `tech:journey/unresolved-issue-escalation` is to be narrowed to that (graph change, for the steward).
+7. **What an escalation holds**, and how a matter that rests on a member's TMLU or on candidates is put to the Management Team without content that stays in the team. P-35 (The Board, 11 December 2026) sets six items for the Product Team's escalation (pt4-076); whether it governs the Technical Team's too is not stated.
+8. *Closed (tech4-041 a; R-12):* Governance's Escalated deadlock resolution stands for the Management Team's decision; the Management Team's Consensus facilitator receives the matter; the CEO is accountable for the process and the outcome stays the Management Team's (R-20). Stage 3 of `tech:journey/unresolved-issue-escalation` is to be aligned to R-12 (graph change, for the steward).
 9. **Whether the team itself tells the Management Team which steps it has taken.** The graph's mode reason has AI "assemble the steps already taken"; the recorded decision has the Management Team learn the process history from Business Support.
 10. *Closed (E-3; R-55):* the Consensus facilitator records the Management Team's decision, in this capability (`record-escalation-outcome`).
 11. **Whether a member may escalate alone**, or only the team: the mode reason says "members judge"; nothing says how many, or how the judgement is reached when the team cannot agree even on that.

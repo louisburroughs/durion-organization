@@ -12,8 +12,7 @@
 #          (stages 2, 4 and 5, outcome);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Not covered, because undecided: which Compliance capability receives a reserved matter the team refers;
-# which context-map link carries the alternatives to a Marketing or Business analytics requester or the
+# Not covered, because undecided: which context-map link carries the alternatives to a Marketing or Business analytics requester or the
 # Management Team;
 # what happens when the outside service cannot deliver. See Open questions in
 # capabilities/compliant-path-design.md.
@@ -67,3 +66,11 @@ Feature: Compliant-path design
     Then the team is told that the matter is reserved and that it goes to Compliance
     And the team refers the matter to Compliance itself
     And Legal makes no referral and approves or refuses nothing
+
+  # Fourth open register, bss4-049 (11 December 2026).
+  Scenario: A reserved matter goes to Compliance's obligations register publication
+    Given a team has been told that a matter is reserved to the Management Team's Compliance
+    When the team refers the matter
+    Then the matter is received by Obligations register publication in Compliance
+    And a sanctions or export-control matter is passed on inside Compliance to the trade compliance programme
+    And no new row is needed for that passing on

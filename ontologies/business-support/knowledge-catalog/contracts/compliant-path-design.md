@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (open register bss-064)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 23)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
 ---
 
 # Compliant-path design: capability contract
@@ -44,7 +45,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | The question put to the outside service | The plan, what blocks it, and what is asked | External party: third-party legal expert service | no in this journey |
 | The compliant alternatives | One or more ways the team could do what it wants that the outside service judges compliant, each naming the constraints it meets and their jurisdictions, and any open point | The team subdomain that asked, also when the question was referred from method help (Marketing & Analytics Enablement 15), named in the message on the one team-level row to Product Teams and the Management Team (open register bss-064) | no |
 | The record of alternatives given | The alternatives, the service's advice behind them, and to whom they went | Held in Regulatory & compliance advisory (*Proposed* shape) | no |
-| That the matter is reserved, and to whom it goes | Where a constraint can be settled only by the Management Team's Compliance: that the matter is reserved, and that it goes to Compliance | The team subdomain that asked (third open register, bss3-039) | no |
+| That the matter is reserved, and to whom it goes | Where a constraint can be settled only by the Management Team's Compliance: that the matter is reserved, and that it goes to Compliance's `mgmt:capability/obligations-register-publication` (fourth open register, bss4-049) | The team subdomain that asked (third open register, bss3-039) | no |
 
 ## Preconditions
 
@@ -61,7 +62,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 6. The alternatives given can be read afterwards by the team that asked and the Regulatory advisor (Outputs; *Proposed* shape, no scenario covers it).
 7. A legal question the method steward refers from method help is taken up here, and the alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15; scenario "A question referred from method help is answered to the team that asked").
 8. Where no compliant alternative is found, the team is told so, with Legal's advice on record, and decides its path itself; nothing is approved or refused here, and the legal obligations still bind (Marketing & Analytics Enablement 15; scenario "With no compliant path found, the team decides with Legal's advice on record").
-9. Where a constraint can be settled only by the Management Team's Compliance, the team is told that the matter is reserved and that it goes to Compliance. The team refers it itself: a reserved matter is referred, not escalated (Q-046). Legal makes no referral and keeps no gate (third open register, bss3-039; scenario "A reserved matter is named to the team, which refers it itself").
+9. Where a constraint can be settled only by the Management Team's Compliance, the team is told that the matter is reserved and that it goes to Compliance. The team refers it itself: a reserved matter is referred, not escalated (Q-046). Legal makes no referral and keeps no gate (third open register, bss3-039; scenario "A reserved matter is named to the team, which refers it itself"). The receiver is `mgmt:capability/obligations-register-publication`, for every reserved matter a team refers; a sanctions or export-control matter is passed on inside Compliance to `mgmt:capability/trade-compliance-programme` (same subdomain, no new row). Stage 6's use of `mgmt:capability/standards-exception-and-non-conformance-handling` is kept only where the matter is an exception to a standard (fourth open register, bss4-049, 11 December 2026; draft).
 
 ## Error behaviour
 
@@ -73,7 +74,6 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | The capability is asked to carry out the team's marketing, analysis or change | `bss.declined.compliant-path-carried-out-by-team` | Nothing is carried out here (guarantee 3) | Does the work itself, with method help from Marketing & Analytics Enablement where needed |
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No alternative is given in its place | Open (open question 6) |
 | No compliant alternative is found | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-found* class; replaces `bss.undecided.no-compliant-path-found` for this capability) | The team is told none was found, with Legal's advice on record; nothing is approved or refused, and the legal obligations still bind (guarantee 8) | Decides its path itself, with the advice on record |
-| The constraint can only be settled by the Management Team's Compliance, and the Compliance capability that receives a reserved matter is not named (narrowed, third open register, bss3-039) | `bss.undecided.reserved-matter-referral` | No alternative is given on the matter reserved; the team is told that the matter is reserved and that it goes to Compliance (guarantee 9) | Refers the matter to Compliance itself; the receiving capability stays an open question (open question 3) |
 | The plan involves personal data and something about it is to go to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing identifying a person goes to the service | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
@@ -105,7 +105,7 @@ No edge to the stage 2 and 3 capabilities (method advice, the team's own applica
 
 1. *Closed by Marketing & Analytics Enablement 15 and open register bss-064 (second open register, confirmation 16, 10 December 2026):* the method steward refers the question, and the alternatives go to the team subdomain that asked, on one team-level row to Product Teams and the Management Team that names the asking subdomain in the message; `bss.undecided.compliant-path-handover-message` is retired. Not covered by any decision: a Business Support domain asking about its own plan (inside the team, between domains); no case of it is known in a journey, and it is listed for the steward rather than given a code.
 2. *Closed by Marketing & Analytics Enablement 15:* with no compliant path found, the team decides with Legal's advice on record, and legal obligations still bind (guarantee 8).
-3. *Narrowed (third open register, bss3-039, 10 December 2026):* the team refers a reserved matter to the Management Team's Compliance (Q-046: referred, not escalated), and this capability tells it that the matter is reserved and to whom it goes (guarantee 9). Still open: the Compliance capability that receives the referral (`mgmt-risk-compliance`'s to name).
+3. *Closed (fourth open register, bss4-049, 11 December 2026):* the team refers a reserved matter to the Management Team's Compliance (Q-046: referred, not escalated), and this capability tells it that the matter is reserved and that it goes to `mgmt:capability/obligations-register-publication`; a sanctions or export-control matter passes on inside Compliance to `mgmt:capability/trade-compliance-programme` (guarantee 9). `bss.undecided.reserved-matter-referral` is retired, with no replacement.
 4. What follows when a team keeps to its blocked path (entry, open question 4).
 5. What may go to the outside service when a plan involves personal data (entry, open question 6).
 6. What happens when the outside service cannot deliver, and any time limit (entry, open question 7).

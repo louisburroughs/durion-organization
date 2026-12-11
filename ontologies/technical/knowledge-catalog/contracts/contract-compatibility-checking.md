@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-055, tech4-056)
 ---
 
 # Contract compatibility checking: capability contract
@@ -44,6 +45,7 @@ Promises CI/CD practices & pipeline tooling a release of the contract compatibil
 | --- | --- | --- | --- |
 | A release of the contract compatibility check | The check, with what it compares and which kinds of change it reports as incompatible | CI/CD practices & pipeline tooling, same domain (graph: "running of the checks in pipelines"; Pipeline tooling engineer contributes). To Product Teams: only on the row "pipeline tooling, CI checks", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline; no row runs from API documentation & contract tooling to a Product Team (open register 2, tech2-032) | no |
 | Contract compatibility findings | For two versions of a contract, each incompatible change the release detects, or that none was found | The Product Team running it (Contract and tool curator, Product engineer); it stays with the team | no |
+| A warning of a fault in delivery tooling | That a released version of the check is faulty, what is affected and what teams can do; sent to the adopters named in the one register of recommendations and adoptions | DevOps (`pt:subdomain/devops`), on the row "pipeline tooling, CI checks and release practice"; DevOps reads it as advice and decides whether to roll back or keep the version (fourth open register, tech4-056) | no |
 
 ## Preconditions
 
@@ -60,6 +62,7 @@ Promises CI/CD practices & pipeline tooling a release of the contract compatibil
 4. The same release gives the same findings on the same two versions (scenario "The same two versions give the same findings"). Rests on the graph's candidate mode.
 5. A release of the check reaches Product Teams as pipeline tooling, directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register, tech-033). This is the only route: DevOps takes the release into the team's pipeline, the results stay inside the team, and no row is drawn from API documentation & contract tooling to a Product Team (open register 2, tech2-032).
 6. An incompatible change the check reports is a finding the Product Team weighs in its release decision; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check; the Technical Team blocks nothing (guarantee 3) (open register 2, Q-126, the same reading as Q-006, confirmed 10 December 2026; Knowledge Engineering 2 by analogy; scenario "An incompatible change is a finding the team weighs, not a stop set by the Technical Team", added by the third open register, tech3-012).
+7. When a fault is found in a released version of the check, the API contract steward warns the adopters named in the one register of recommendations and adoptions, through DevOps; the warning is advice: DevOps decides whether to roll back or keep the version, and the Technical Team repairs nothing in any team's pipeline and requires no team to move (third open register, R-45; fourth open register, tech4-056, Proposal agreed by consent; scenario "Adopters named in the register are warned of a faulty release of the check").
 
 Not promised, because nothing recorded supports it: that a team's pipeline stops on an incompatible change by default (guarantee 6); what the Product Team side decides for `pt.undecided.incompatible-contract-change` (entry, open question 3); which kinds of change are incompatible (entry, open question 2); how a deliberate breaking change is versioned or announced (entry, open question 4); that findings come back to the Technical Team (entry, open question 5).
 
@@ -73,6 +76,7 @@ Not promised, because nothing recorded supports it: that a team's pipeline stops
 | A team runs the check and one of the two versions of the contract is not given | `tech.not-found.contract-version-not-given` (new) | No findings are produced | States which earlier and which changed version are meant |
 | It is to be settled which kinds of change the check reports as incompatible, and the contract method does not say | `tech.undecided.incompatible-change-rules-not-defined` (new) | Nothing is reported as incompatible on an assumed rule | Stops and raises the open question (entry, open question 2) |
 | A change is reported as a deliberate breaking change and is to be versioned or announced | `tech.undecided.breaking-change-versioning-not-defined` (new) | Nothing is versioned or announced on an assumed scheme | Stops and raises the open question (entry, open question 4) |
+| A fault warning is to be issued for a version of the check that is not found among the released versions | `tech.not-found.api-contract-tooling-version-not-found` (new, fourth open register, tech4-056) | No warning is sent | States which released version is faulty |
 | The Technical Team is asked to run a team's check or pipeline, change a team's contract, approve or block a team's change or release, or require a team to adopt the check | `tech.declined.outside-api-contract-tooling` (existing) | Nothing of it is done (guarantee 3) | The team runs its own pipeline and decides its own contracts and release |
 
 ## Rules enforced
@@ -107,3 +111,4 @@ Edges within `pt:journey/catalog-first-behavior-change` only. Report only; propo
 4. Versioning and announcing a deliberate breaking change (entry, open question 4).
 5. Missed or false findings coming back (entry, open question 5); which earlier version is compared (entry, open question 6). Closed: who approves a release (entry, open question 7; guarantee 5).
 6. Guarantee 4 rests on the graph's candidate mode.
+7. *Closed* (fourth open register, tech4-055 and tech4-056, 11 December 2026): warning adopters of a faulty release is guarantee 7, through `issue-fault-warning`, at stage 3 of `tech:journey/delivery-tooling-fault-response` (R-45 is the decision; no separate stage confirmation). No row carries a security-relevant fault in API contract tooling to Security operations & incident response; none is proposed.

@@ -10,7 +10,9 @@
 #          validation tool, stage 1),
 #          ontologies/technical/domain-models/journey-map.md (Handling a faulty or withdrawn shared model, stages 1 to 3),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.9),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-063)
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them (point 1);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
 # Not covered, because undecided: the names of registry statuses and whether "superseded" is one; notices of a
@@ -63,3 +65,12 @@ Feature: Shared model fault notification
     When the team reads the warning
     Then the warning states no duty or deadline to act
     And the team decides when to act and records the risk
+
+  Scenario: Adopters are told of a proposed version before it is published
+    Given the governing team of a registered model proposes a new version and has not yet published it
+    And the model adoption record shows the teams that have adopted the model
+    When the governing team's notice of the proposed version is passed on from the shared semantic model registry
+    Then every team recorded as having adopted the model receives the notice
+    And what was sent is recorded with the model in the registry
+    And any comment an adopting team sends back is advice, and publication of the version does not wait for it
+    And nothing is approved by the registry or by the adopting teams

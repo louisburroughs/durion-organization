@@ -23,11 +23,13 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-02)
 ---
 
 # Management member complaint intake: capability contract
 
-Promises whoever raises a complaint about a Management Team member, and the places that investigate and decide it, that the complaint is received in Governance and taken to the right investigator and decider: Employment & separation and the C-level executives for a member below C-level, the board for a C-level executive. It promises that intake itself investigates and decides nothing. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises whoever raises a complaint about a Management Team member, and the places that investigate and decide it, that the complaint is received in Governance and taken to the right investigator and decider: Employment & separation and the C-level executives for a member below C-level, the board for a C-level executive. It promises that intake itself investigates and decides nothing. Here "the C-level executives" means the C-level executives (to start, the CEO and the CTO), so the route still works if the board adds a C-level role; a C-suite title held as a team member follows the member route (decision of 6 December 2026; mgmt4-049, fourth open register). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -67,6 +69,7 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 10. Protection of the complainant starts at intake, on a new Governance to Organizational well-being row; the board does the same for a C-level case (Strategy & Governance 14).
 11. Findings reach the executives on a new row and the decision returns to Governance for applying; a named coordinator or investigator who is party to the matter is replaced (Strategy & Governance 14).
 12. Of a complaint, the corporate records keep only that "a decision was made"; nothing else about the person is kept there (Strategy & Governance 8; `mgmt.undecided.personal-matter-in-corporate-records` retired under Confirmation 16 of the second open register, 10 December 2026).
+13. Where every holder of the Employment and separation officer and Employee relations investigator roles is named in a complaint, the complaint concerns Management Team members and is still received here by the Corporate secretary. It is investigated by an outside employee-relations investigator, a firm engaged through Procurement, who reports only to the deciding role; the outcome is decided by the CEO and the CTO jointly (R-21), and by the board where either is named (The Board, R-02, 11 December 2026). Intake neither engages nor instructs the firm. No scenario yet.
 
 ## Error behaviour
 
@@ -115,4 +118,5 @@ Edges inside `mgmt:journey/management-member-complaint` and `mgmt:journey/manage
 4. A withdrawn complaint (entry, open question 5). A complaint about members at several levels is settled (it goes wholly to the board), as is a party who is replaced.
 5. How a complaint reaches the board and what it hands the board's external investigator (entry, open question 8).
 6. Where a received complaint is kept while it is in Governance, and for how long (entry, open question 7).
-7. Guarantee 7 has no scenario.
+7. Guarantees 7 and 13 have no scenario.
+8. Guarantee 13 names a new candidate role, the outside employee-relations investigator (`mgmt:role/outside-employee-relations-investigator`, R-02), which is not in the graph yet; Procurement's engagement of the firm has no context-map row from this capability.

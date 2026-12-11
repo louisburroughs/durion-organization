@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-058; bss3-047)
 ---
 
 # Service usage recording: capability contract
@@ -30,6 +31,7 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 | --- | --- | --- | --- | --- |
 | The recorded service request | That a team asked, for which service, as the team worded it (output of Service request intake). In this journey: that a team asked for hiring or interviewing training | Service catalog & service levels (Service request intake; context-map row "service usage": "Requests are recorded as usage") | no: the usage record takes the team and the service only (Team Management other 17) | for every service except screening |
 | Screening delivered | That a screening was delivered to the requesting team; no candidate data | Candidate screening support (`bss:capability/preliminary-candidate-screening`; People Enablement 1) | no | for a screening, after delivery |
+| Count of deal requests | How many deal requests a team made to Contract support in the period: a count only, one per team per period, never with deal terms, customer names, values or the request's wording. The request itself goes straight to Contract support and not through Service request intake (bss3-047) | Contract support (bss4-058, fourth open register, 11 December 2026). Which Contract support capability sends it is not named | no | for deal requests, once per team per period |
 | The fixed rules for recording | What a usage record holds and how a request becomes one (graph, reason for the mode: "under fixed rules") | Open: not recorded. The Service demand analyst (`bss:role/service-demand-analyst`) contributes the "Shape of the usage record needed for reporting and planning" | no | always; Open (open question 2) |
 | What the team used beyond its request | That the service asked for was delivered | Open: no source says what it is or where it comes from (open question 1) | Open | Open |
 
@@ -41,7 +43,7 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 ## Preconditions
 
-1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario); or, for a screening, Candidate screening support has reported that it was delivered (People Enablement 1; specification, screening scenario).
+1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario); or, for a screening, Candidate screening support has reported that it was delivered (People Enablement 1; specification, screening scenario); or, for deal requests, Contract support has reported the period's count for the team (bss4-058).
 2. Service usage has been recorded before it is read (specification, fifth scenario).
 
 ## Guarantees
@@ -54,6 +56,7 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 6. Recorded service usage says nothing about the team's vacancy, candidates or hiring decision (entry, Exceptions; journey outcome, "the team runs its own hiring"). No scenario: the specification states what the record rests on (guarantee 2).
 7. A screening is recorded as service usage after it is delivered, from Candidate screening support's report, as that a screening was delivered to the team; the record holds no candidate data ("A delivered screening is recorded as service usage with no candidate data"; People Enablement 1).
 8. Recorded service usage is counted per team and per service only and names no individual; the requester's name and the request as the team worded it are never copied into the usage record ("Recorded service usage names no individual"; Team Management other 17; confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
+9. Deal requests are recorded as service usage from Contract support's count only: one count per team per period, never with deal terms, customer names, values or the request's wording. The deal request itself still goes straight to Contract support and never through Service request intake, so guarantee 2's "recorded service request" does not apply to it ("A team's deal requests are recorded as one count per period"; bss4-058, fourth open register, 11 December 2026; bss3-047).
 
 ## Error behaviour
 
@@ -82,7 +85,7 @@ Edges inside `bss:journey/hiring-practice-training` only.
 | Service usage recording | requires | Service request intake (`bss:capability/service-request-intake`) | Precondition 1 holds only because intake recorded the request (intake contract, guarantees 1 and 5; context map, "Requests are recorded as usage"). Both are in stage 1 |
 | Service satisfaction measurement (`bss:capability/service-satisfaction-measurement`) | requires | Service usage recording | That contract's precondition 1 names this capability: the team's request "has been recorded as service usage". Stage 6 after stage 1 |
 
-Outside this journey: Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) `triggers` Service usage recording, for a screening recorded after delivery (People Enablement 1; not yet in the graph, listed in the People Enablement pass 1 notes).
+Outside this journey: Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) `triggers` Service usage recording, for a screening recorded after delivery (People Enablement 1; not yet in the graph, listed in the People Enablement pass 1 notes). Contract support's deal-request count reaches Service usage recording (bss4-058); no source names the sending capability, so no edge is reported.
 
 No edge to Hiring and interviewing training and materials (`bss:capability/hiring-and-interviewing-training`) is reported: its contract takes the team's asking as its precondition and does not name recorded usage, and no source says the training waits for the record. Whether usage is also recorded after the training is delivered is open question 1.
 

@@ -17,6 +17,7 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-39)
 ---
 
 # Support performance measurement
@@ -42,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: deterministic, with AI-assisted as the secondary mode. Provider: in-house. Reason given in the graph: "Measures and satisfaction scores are computed by rules from support records; deciding what to improve takes a person with AI help." Which measures, by which rules, is not recorded (open question 1).
+Candidate. Mode: deterministic, with AI-assisted as the secondary mode. Provider: in-house. Reason given in the graph: "Measures and satisfaction scores are computed by rules from support records; deciding what to improve takes a person with AI help." The measures are set by P-39 (see Exceptions); the exact rule for each is not recorded (open question 1).
 
 ## Starts when
 
@@ -63,11 +64,12 @@ Settled by the sources:
 - The results are asked for as a decision on how support changes, or on the roadmap. They decide nothing: changes to channels, priorities and escalation are agreed by the team (*Designing and reviewing the support service*, stage 5, Consensus decision-making; [consensus, not voting](../invariants/consensus-not-voting.md)), and needs are stated in Customer need synthesis (Customer insight steward's graph role description).
 - Business Support is asked to measure the team's support. It does not: Business Support supplies analytics methods and training only, and the team measures its own support ([Marketing and analytics: methods and training only](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)).
 - **Complaints are reported separately.** A complaint is a support request marked as a complaint in Customer support; this capability reports complaints apart from ordinary requests, including the remedy chosen or the dispute referral, and Customer feedback & discovery turns them into needs (Decisions from review, steward survey, Customer Experience 5).
+- **The measures** (draft, The Board, 11 December 2026; open register 4, P-39). Five handling measures and one satisfaction measure, computed monthly from the recorded resolutions: time to first response, time to resolution, the share resolved without escalation, the share reopened within 30 days, and the number of complaints (reported apart); and the share of customers satisfied, from one optional question asked after a request is resolved. Results are totals, never name a customer contact, and decide nothing. The team may change the list by consensus.
 
 Not settled; each is an open question:
 
-- Which measures of handling and satisfaction, and by which rules they are computed.
-- How customers' satisfaction is gathered, and whether a response may be tied to a customer contact.
+- The exact rule for each measure.
+- Through which channel the satisfaction question is asked (**needs evidence**: the law on surveying customers and keeping their answers is not checked).
 - Support data passing to, or analysis coming back from, Business analytics (no context-map row).
 - Whether handling is measured against the service levels promised to a customer, which the contract register in Sales & customer contracts holds (domain map, Decisions from review); no row carries them to Customer support.
 
@@ -101,8 +103,8 @@ This entry was written for the first journey; the others were read for inputs an
 
 ## Open questions
 
-1. **Which measures.** No measure of handling (for example time to resolve, reopened requests) or of satisfaction is recorded, nor the rules that compute them, nor whether they must follow Business Support's analytics methods. None is set here.
-2. **How satisfaction is gathered.** Whether customers are asked through the support channel (context map, section 3, row "support requests") or another way, when, and whether a response may be tied to a customer contact. No privacy requirement is published for it.
+1. **Which measures.** Settled (open register 4, P-39, draft): see Exceptions. Left open: the exact rule for each measure; Business Support's analytics methods may be used without approval.
+2. **How satisfaction is gathered.** P-39 settles that it is one optional question after resolution and that no result ties an answer to a person. Whether the question is asked through the support channel (context map, section 3, row "support requests") or another way is open. No privacy requirement is published for the answers.
 3. **Complaints apart from requests.** Settled (steward survey, Customer Experience 5): a complaint is a support request marked as a complaint, and complaints are reported separately, with the remedy chosen or the dispute referral.
 4. **Business analytics.** The graph makes Business analytics the source of the team's analysis of support data; no context-map row carries support data to it or analysis back.
 5. **Promised service levels.** Whether support handling is measured against service levels promised to a customer in the contract register (Sales & customer contracts); no row runs from that subdomain to Customer support.

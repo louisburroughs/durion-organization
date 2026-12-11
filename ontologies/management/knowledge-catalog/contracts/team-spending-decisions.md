@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39; E-1)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-07, mgmt4-037, mgmt4-044)
 ---
 
 # Team spending decisions: capability contract
@@ -37,8 +38,8 @@ Promises the Management Team's members that what the team spends its own operati
 | --- | --- | --- | --- | --- |
 | The spending need | What the Management Team needs to buy or pay for from its own budget, and its expected cost | A member of the Management Team, through the Management Team budget steward | no | always |
 | The team's operating budget and what is left of it | The agreed budget and the spend against it | Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`; `mgmt:capability/budget-spend-tracking`) | no | always for the budget; what must be shown of the remaining room is Open |
-| The team's consensus on the item | That the team has, or has not, reached consensus to spend | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | when the item is a collective decision; which items are is Open (open question 1) |
-| The limits for routine items | Limits within which an item needs no collective decision | Open: none is set; the limit for outside buying sits in Governance and is not defined | no | Open |
+| The team's consensus on the item | That the team has, or has not, reached consensus to spend | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | when the item is a collective decision, that is, every item not on the short list of guarantee 8 |
+| Whether the item is on the short list | That the item is in a line of the board-approved operating budget the team already agreed and is one of the three kinds of guarantee 8, that no member declared a personal stake, and that it commits no money for over 12 months | Management Team budget steward, from the team's operating budget (`mgmt:capability/operating-budget-planning`) and Decision conflict handling | no | always |
 | A case prepared with the help of AI | Options and their cost, binding nobody | Management Team budget steward | no | optional |
 
 ## Outputs
@@ -63,6 +64,8 @@ Promises the Management Team's members that what the team spends its own operati
 5. Another team's funding is never decided here: a Product Team's request for funding beyond its budget is not decided from the Management Team's operating budget and is taken to Capital planning ("Another team's funding is not a team spending decision"; domain map, Capital planning row).
 6. A case prepared with the help of AI decides nothing; the choice of what to spend on remains the team's ("An AI agent prepares the case and does not decide"; graph mode and mode reason, candidates).
 7. A member with a personal stake in an item declares it and stands aside, in Decision conflict handling (`mgmt:capability/decision-conflict-handling`); anyone may raise a stake, and the stake is judged only if disputed, outside the team; the item is still decided by the team's consensus (steward survey decision, Team Management 10; second open register, Confirmation 16). What standing aside covers is raised there, not here.
+8. An item needs no collective decision only if it is in a line of the board-approved operating budget the team already agreed, and is (1) a renewal of an agreed commitment on unchanged or cheaper terms, (2) an expense under the corporation's published rules, or (3) a single item at or below 0.5% of the annual operating budget; and no member declared a personal stake in it, and it commits no money for over 12 months. The budget steward records each such item. Every other item is decided by the team's consensus, and P-39's line still sends larger items to the board (fourth open register P-07, mgmt4-067, The Board, 11 December 2026; draft; the 0.5% is a Proposal figure, not checked against anything). No scenario.
+9. The team limits of P-31 do not apply to purchases for the corporation, which P-39 governs; a purchase the Management Team makes as a team, from its own team budget, is bound by P-31 as for every team (P-05) (fourth open register mgmt4-037; how this reads beside "for its own working needs" is reconciled in Procurement's corporate-purchasing note, `mgmt-shared-operations`). No scenario.
 
 ## Error behaviour
 
@@ -76,7 +79,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | What the team would purchase is to be passed to Procurement and the team has not decided | `mgmt.not-ready.spending-decision-not-made` | Nothing is passed on | Takes the item to the team's decision |
 | The request is to spend corporate retained funds or portfolio capital | `mgmt.not-permitted.spending-outside-team-operating-budget` | Guarantee 4 | Takes it to Capital planning. A capital item of the corporation's own goes to corporate capital spending planning, in this subdomain |
 | The request is for another team's funding (for example a Product Team's request beyond its budget) | `mgmt.not-permitted.other-team-funding-not-a-team-spending-decision` | Guarantee 5 | Takes it to Capital planning; how a team asks for a change to its funding envelope between rounds is open there (`mgmt.undecided.funding-envelope-change-between-rounds`) |
-| It must be known whether an item is routine or needs the team's consensus | `mgmt.undecided.team-spending-limits-not-set` | Open; no item is treated as routine on an assumed limit | Stops and raises the open question (open question 1) |
+| An item is treated as needing no collective decision and is not on the short list (guarantee 8) | Open: no code is defined (apply notes, `open-register-4/apply-4/mgmt-team-management.md`) | Nothing is decided without the team's consensus | Takes the item to the team's consensus |
 | The item does not fit what is left of the operating budget | `mgmt.undecided.spending-beyond-operating-budget` | Open | Stops and raises the open question (open question 2) |
 
 ## Rules enforced
@@ -108,7 +111,7 @@ None is reported. The journey places this capability in stage 4 beside capital a
 
 ## Open questions
 
-1. Which items are routine and need no collective decision, and within which limits (entry, open question 1). Until decided, input 3 cannot say when the team's consensus is needed. The Board's line in the third open register (P-39, mgmt3-079) separates spending the team decides from spending that goes to the board; it does not say which items need no collective decision at all, so it does not settle this question.
+1. *Settled (The Board, fourth open register P-07, mgmt4-067, 11 December 2026):* the short list of guarantee 8; `mgmt.undecided.team-spending-limits-not-set` is no longer raised. The 0.5% is a Proposal figure, not checked against anything; the annual operating budget it is taken of is the board-approved budget set in Operating budget planning (mgmt4-044).
 2. What follows when an item does not fit what is left of the operating budget (entry, open question 3).
 3. Whether `pt:journey/budget-revision`, stage 4, should use this capability at all (entry, open question 2). Guarantee 5 follows the graph description and the domain map.
 4. No context-map row carries what the team has decided to purchase to Procurement; corporate purchasing has the same question from its side (its contract, open questions 1 and 2), including whether this decision is the "confirmation of need and budget" it lists as an open input.

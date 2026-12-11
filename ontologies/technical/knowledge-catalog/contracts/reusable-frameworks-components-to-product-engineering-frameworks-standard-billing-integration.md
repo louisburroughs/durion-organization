@@ -70,7 +70,7 @@ Kind of interface: a **service** the Technical Team publishes once for every Pro
 | The Technical Team is asked through this link to embed, deploy or run the integration, to configure the billing service or to collect revenue | `tech.declined.integration-is-provided-not-run` | The Product Team's DevOps embeds and runs; Revenue collection & billing operations configures and collects |
 | An integration to a billing service other than the standard one is asked for | `tech.declined.one-standard-billing-service-only` | The product embeds the standard billing integration |
 | It is needed whether, or by when, a team must take a release | `tech.undecided.billing-integration-release-uptake` | Either side stops and raises the open question |
-| It is needed what billing and payment data the integration handles | `tech.undecided.billing-integration-data-handling` | Either side stops and raises the open question |
+| It is needed what billing and payment data the integration handles, other than payment card data (card data stays with the provider; only its token, the last four digits and the card type may pass on: The Board, P-19, fourth open register) | `tech.undecided.billing-integration-data-handling` | Either side stops and raises the open question |
 
 ## Links
 

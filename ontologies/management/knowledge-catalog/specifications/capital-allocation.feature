@@ -10,20 +10,28 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9),
-#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C39; The Board, C-08)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Not covered, because undecided: what happens when the capital available does not cover the investment
 # cases; how an envelope is changed between planning rounds; how a funding envelope reaches Human
 # Resources; funding of products not yet profitable. See Open questions in capabilities/capital-allocation.md.
 Feature: Capital allocation
 
-  Scenario: Each product and team in the portfolio has a funding envelope
+  Scenario: The portfolio has a funding envelope
     Given Strategy has set the strategic priorities
     And Product portfolio management has sent an investment case for each product and team
     When the Management Team has agreed the capital allocation by consensus
     And the board has approved it through Board reporting
-    Then each of those products and teams has a funding envelope
-    And the funding envelopes have passed to Product portfolio management
+    Then the portfolio has a funding envelope: the capital available for ventures and any conditions on its use
+    And the portfolio envelope has passed to Product portfolio management
+    And each venture's envelope is set within it by Product portfolio management, not here
+
+  Scenario: A venture envelope beyond the portfolio envelope comes back to Capital planning first
+    Given the portfolio envelope has passed to Product portfolio management
+    When a venture's envelope would go beyond the portfolio envelope or its conditions
+    Then it comes back to Capital planning first
+    And no venture envelope beyond the portfolio envelope is set until Capital planning has dealt with it
 
   Scenario: An allocation the board has not approved sets no envelope
     Given the Management Team has agreed a capital allocation by consensus

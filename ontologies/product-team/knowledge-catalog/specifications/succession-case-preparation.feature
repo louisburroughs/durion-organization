@@ -15,7 +15,7 @@
 # The steps "the members have written it themselves" and "the Continuity steward records" rest on the graph's candidate
 #          mode, its reason and its owner.
 # Not specified because undecided: how the case reaches the Management Team; what a case must hold and whether it may
-#          put a retirement; whether the team must agree the case by consensus; what it may say about named members;
+#          put a retirement; what it may say about named members;
 #          whether a recorded case can be changed or withdrawn.
 Feature: Succession case preparation
   Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting
@@ -48,3 +48,21 @@ Feature: Succession case preparation
     Then the case says that the team can no longer run its product and needs cover or a rebuild
     And the team has arranged no cover and begun no rebuild
     And arranging cover and rebuilding the team remain with the Management Team
+
+  # Third open register pt3-040; Product Evolution 11. Added by the fourth open register (pt4-032).
+  Scenario: The case goes to the Management Team only on the team's consensus
+    Given a succession case stands
+    And the team has not agreed by consensus to submit it
+    When the case is to go to the Management Team
+    Then the case is not sent
+    And where the team has lost most of its people, the remaining members agree it
+    And where none remain, the role in Product portfolio management that holds the rebuild speaks for the team
+
+  # Third open register pt3-040; escalation path E-0 to E-3 and K-03. Added by the fourth open register (pt4-032).
+  Scenario: Members who cannot agree the case take the common route
+    Given a succession case stands
+    And the members cannot reach consensus on submitting it
+    When the disagreement is to be resolved
+    Then Business Support's consensus facilitation is tried first
+    And if the team and facilitation have both failed, the Management Team decides and its decision binds the team
+    And the team never sends the case or the disagreement to The Board itself

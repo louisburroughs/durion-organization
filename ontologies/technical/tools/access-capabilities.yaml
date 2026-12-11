@@ -1020,9 +1020,9 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
 - id: tech:access/component-intake
-  label: TODO
-  description: TODO
-  described: false
+  label: Stopping a component intake after a withdrawn outcome
+  description: Stopping the pending intake of a component whose build-or-buy outcome was withdrawn, and sending a component already in the set for review without removing it.
+  described: true
   permissions:
   - tech:permission/component-intake/withdraw-pending-intake
   basis: owned_by
@@ -1333,9 +1333,9 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
 - id: tech:access/design-system-maintenance
-  label: TODO
-  description: TODO
-  described: false
+  label: Checking design system changes for quality
+  description: Recording the Design system steward's check of a drafted design system change for design quality and consistency, before its release is approved.
+  described: true
   permissions:
   - tech:permission/design-system-maintenance/record-design-quality-check
   basis: owned_by
@@ -2360,9 +2360,9 @@ access_capabilities:
   roles:
   - tech:role/onboarding-guide
 - id: tech:access/observability-pattern-design
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdrawing the observability pattern of a retired architecture
+  description: Deciding to withdraw, rather than revise, the observability pattern of a reference architecture withdrawn as retired, and telling Reliability & observability practices.
+  described: true
   permissions:
   - tech:permission/observability-pattern-design/withdraw-observability-pattern
   basis: owned_by
@@ -3030,9 +3030,9 @@ access_capabilities:
   - tech:role/component-maintainer
   - tech:role/design-system-steward
 - id: tech:access/reference-architecture-publication
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdrawing a retired reference architecture
+  description: Withdrawing a retired reference architecture from publication, telling its adopting teams from the register, and starting the revision or withdrawal of its patterns.
+  described: true
   permissions:
   - tech:permission/reference-architecture-publication/withdraw-reference-architecture
   basis: owned_by
@@ -3794,9 +3794,9 @@ access_capabilities:
   roles:
   - tech:role/standards-proposer
 - id: tech:access/standards-proposal-drafting
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in teams' requests for standards
+  description: Recording a team's request for a standard, a revision or a retirement, with its reasons, in the one intake in Technical standards; a recorded request starts a draft and binds nobody.
+  described: true
   permissions:
   - tech:permission/standards-proposal-drafting/record-standard-request
   basis: owned_by

@@ -47,6 +47,7 @@ operations:
         from: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
         required: always
+        note: "On the two-way row with the shared model registry (fourth open register, pt4-064); the registry approves nothing."
     outputs:
       - fact: "What is missing before setup"
         to: "pt:role/catalog-steward"
@@ -65,7 +66,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The decision travels on row 130; the allocation row (Responsibilities & TMLUs to Catalog stewardship & change control, by role) is decided but not yet drawn (contract open question 4)."
+    open_note: "The decision travels on row 130; the allocation travels on the row Responsibilities & TMLUs to Catalog stewardship & change control (by role), now drawn, with a draft cross-domain contract (pt4-035); the prefix check travels on the two-way row with the shared model registry (pt4-064). Still open: the personal-data flags have not been reviewed by Data Management & Security."
 
   - id: "pt:operation/ontology-bundle-setup/record-bundle-setup"
     purpose: "Set up the bundle from the team's decisions: name, permanent prefix, root index with routing description, licence, stewards, decision rights and layer statuses."
@@ -94,6 +95,7 @@ operations:
         from: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
         required: always
+        note: "On the two-way row with the shared model registry (fourth open register, pt4-064)."
       - fact: "An explicit publication decision"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -110,7 +112,7 @@ operations:
         to: "tech:subdomain/shared-semantic-model-registry"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     errors:
       - "pt.not-ready.bundle-decisions-not-agreed"
       - "pt.declined.vote-or-tie-breaker"
@@ -126,7 +128,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Licence advice is sought only on the team's request (Q-129). Stewards are role ids, the prefix is checked against and recorded in the shared model registry, and publication is the team's consensus decision (open register 3, pt3-045). Still open: the two new error codes are not yet in errors.md, and no row names the recording of the prefix in the registry."
+    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Licence advice is sought only on the team's request (Q-129). Stewards are role ids, the prefix is checked against and recorded in the shared model registry, and publication is the team's consensus decision (open register 3, pt3-045). The prefix entry travels on the two-way row with the shared model registry (fourth open register, pt4-064). The Catalog steward prepares and records the setup; the approval is the team's consensus decision, recorded as 'the team' with the decision record id (R-15, R-39; contract guarantee 12). Still open: no cross-domain contract for the prefix row, and the Technical operation that receives a prefix entry is not designed."
 
   - id: "pt:operation/ontology-bundle-setup/record-layer-status"
     purpose: "Record the status of a layer of the bundle (empty, drafted or in use)."
@@ -190,5 +192,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event: no cross-domain contract carries anything from this capability. The team's decision travels on row 130, the conventions on row 366, and the stewardship allocation on a decided row not yet drawn (contract open questions 4 and 5). Licence advice, on the team's request, travels on the widened two-way row with Intellectual property support (Q-129), with no cross-domain contract and no operation here."
+  - "No event: the team's decision travels on row 130, the conventions on row 366, the stewardship allocation on the Responsibilities & TMLUs row (draft cross-domain contract, pt4-035, which names no event) and the prefix on the two-way row with the shared model registry (pt4-064, no contract yet) (contract open questions 4, 5 and 6). Licence advice, on the team's request, travels on the widened two-way row with Intellectual property support (Q-129), with no cross-domain contract and no operation here."
   - "No personal data: stewards are recorded as role ids, never named members (contract open question 2, decided)."

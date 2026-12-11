@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Customer success & accounts, service credits and refunds the team has decided)
   - ontologies/management/knowledge-catalog/glossary.md (Team pricing limit, Standard billing service, Finance system)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-047, P-31, P-36, P-64)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, P-17, pt4-056, C30)
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/contract/central-revenue-collection
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
@@ -51,7 +52,7 @@ Settled by a decision or a map:
 
 - Nothing is issued that a Product Team has not decided: the decision sits in Customer success & accounts (Decisions from review).
 - Issuing never weighs, approves or refuses the team's decision: an interface to a Product Team is never a routine approval gate (context-map design rule).
-- There is no separate limit for credits and refunds: they fall under the team pricing limit (Decisions from review). Its value is The Board's P-31 (third open register, draft): a credit or refund up to one month's fees, measured as a 12-month total per customer (P-64), until Governance writes it into the limit.
+- There is no separate limit for credits and refunds: they fall under the team pricing limit (Decisions from review). Its value is The Board's P-31 (third open register, draft): a credit or refund up to one month's fees, measured as a 12-month total per customer (P-64), until Governance writes it into the limit. "One month's fees" is the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; for a yearly plan, one twelfth of the yearly fee for the current plan year, for the product the credit concerns only; one-off fees are left out (The Board, fourth open register, P-17, 11 December 2026, draft). The dollar cap still applies on top: the same dollar figure that caps one purchase a team makes alone (the lower of 10% of the team's yearly budget and half of P-39's board line, 2.5% of the company's annual operating budget) caps one customer's credits and refunds over 12 months, and the Management Team reviews it with each yearly budget (fourth open register, P-03). The dollar figure is set at the first operating budget.
 - A chargeback is not a refund decided by a team; it is handled in payment dispute handling.
 - Above the team pricing limit (Q-093; third open register, mgmt3-047): a credit or refund is issued only with Governance's recorded exception approving it, which comes with the team's decision from Customer success & accounts, never straight from Governance; without it nothing is issued (`pt.not-ready.above-limit-item-not-decided`).
 - A refund "by rule" of an unused prepayment at a wind-down (The Board, P-36, draft, "needs evidence"): the unused part pro rata, with no minimum amount, to the original payment method within 30 days after the end date.
@@ -92,7 +93,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. *Settled* (Q-093; third open register, mgmt3-047): above the limit, issued only with the recorded exception that comes with the team's decision. Still open: the limit's value until Governance writes P-31 into it; the narrowed code retires then.
+1. *Settled* (Q-093; third open register, mgmt3-047): above the limit, issued only with the recorded exception that comes with the team's decision. Still open: the limit's value until Governance writes P-31 into it, and the dollar figure, whose rule is now set (fourth open register, P-03 and P-17) and whose amount waits for the first operating budget. The narrowed code `mgmt.undecided.credit-or-refund-above-pricing-limit` retires once the Management Team sets the dollar cap (K-18; P-31), together with `pt.undecided.credit-or-refund-against-pricing-limit` and `bss.undecided.credit-or-refund-outside-pricing-limit`, with no replacement (fourth open register, C30 and pt4-056; parked in the Management domain map's open questions until then).
 2. **Settled (Finance & Investor Relations 7, 7 December 2026):** at a wind-down, unused prepayments are refunded by rule under the retirement decision; discretionary credits stay with Customer success & accounts, or Product portfolio management once the team is gone; billing ends after the refunds. The refund by rule is computed pro rata, no minimum, paid within 30 days after the end date (P-36, draft). Still open: how a credit decided in Product portfolio management reaches here (no context-map row).
 3. What a decided credit or refund carries when it is passed on (the customer, the amount, credit against future fees or refund of money paid), and whether a team's consensus or one role's decision stands behind it.
 4. A refund the billing provider does not confirm, or that fails or is returned.

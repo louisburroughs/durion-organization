@@ -51,11 +51,6 @@ operations:
         personal_data: false
         required: open
         note: "Open: when a purchase needs a contract and a signature is not recorded."
-      - fact: "The limit for outside buying"
-        from: "mgmt:subdomain/governance"
-        personal_data: false
-        required: open
-        note: "Set for teams (The Board, P-31, mgmt3-075); whether it binds the corporation's own purchases is not recorded."
     outputs:
       - fact: "The proposed order"
         to: "mgmt:role/corporate-buyer"
@@ -69,7 +64,6 @@ operations:
       - "mgmt.undecided.purchase-need-handover-not-agreed"
       - "mgmt.not-ready.capital-decision-not-recorded"
       - "mgmt.undecided.purchase-contract-and-signature"
-      - "mgmt.undecided.outside-buying-limit-not-defined"
     permission: "mgmt:permission/corporate-purchasing/propose-purchase-order"
     callers:
       roles:
@@ -82,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "The order: what is bought for the corporation, and from which supplier."
     open: true
-    open_note: "A recorded capital decision is required (Shared Operations 9); the line between routine and board spending is set (The Board, P-39, third open register), so purchase-without-confirmed-budget is no longer raised here. Financing counsel: the Investor relations officer or the Treasurer instructs, by kind of financing (R-14); counsel holds the candidate role Outside financing counsel (R-19, a role not yet in the graph). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5)."
+    open_note: "A recorded capital decision is required (Shared Operations 9); the line between routine and board spending is set (The Board, P-39, third open register), so purchase-without-confirmed-budget is no longer raised here. Financing counsel: the Investor relations officer or the Treasurer instructs, by kind of financing (R-14); counsel holds the candidate role Outside financing counsel (R-19, a role not yet in the graph). P-31's team limit for outside buying does not bind a purchase for the corporation; P-39 governs it, and a purchase the Management Team makes as a team, for its own working needs and from its own team budget, is bound by P-31 as for every team (fourth open register, mgmt4-037; contract, note under precondition 4). Whether a contract in force is a condition of an order is open (contract open questions 1 and 5)."
 
   - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
     purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."
@@ -104,7 +98,6 @@ operations:
     preconditions: [1, 2, 3, 4]
     guarantees: [2, 7]
     errors:
-      - "mgmt.undecided.outside-buying-limit-not-defined"
       - "mgmt.withdrawn.purchase-need-withdrawn"
     permission: "mgmt:permission/corporate-purchasing/approve-purchase-order"
     callers:
@@ -117,8 +110,8 @@ operations:
       approver_role: "mgmt:role/corporate-buyer"
       moment: before_effect
       what_is_approved: "That this order is placed for the corporation."
-    open: true
-    open_note: "Whether this approval remains beside the recorded capital decision (Shared Operations 9) is open (contract open question 2); the approver here is the capability's candidate owner."
+    open: false
+    open_note: "This approval remains beside the recorded capital decision. The capital decision allows the spending; this approval accepts the order and the supplier (fourth open register, mgmt4-038). The approver here is the capability's candidate owner."
 
   - id: "mgmt:operation/corporate-purchasing/decline-purchase-order"
     purpose: "Decline a proposed order, so that it is not placed."

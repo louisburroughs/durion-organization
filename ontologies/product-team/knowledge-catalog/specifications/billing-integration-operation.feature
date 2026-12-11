@@ -46,6 +46,23 @@ Feature: Billing integration operation
     And the product's billing integration applied it automatically
     And no role of the Product Team has decided to stop or resume it
 
+  # P-33 (draft, needs evidence); fourth open register pt4-058 option (b): central billing counts the 4 hours and raises the incident.
+  Scenario: A resumption still pending 4 hours after payment is confirmed is raised as an incident by central billing
+    Given Revenue collection & billing operations has set a customer's service to resume after payment was confirmed
+    And the resumption could not be applied in the product
+    Then the report back to Revenue collection & billing operations says so straight away
+    When 4 hours have passed since the payment was confirmed and the resumption is still pending for a cause on the product side
+    Then Revenue collection & billing operations raises the incident
+    And the team handles it in Incident response like any other incident
+    And the product side has kept no separate clock
+
+  # P-19 option A (The Board, 11 December 2026): Durion holds no payment card data.
+  Scenario: No payment card data is held in the product
+    Given a customer pays through the third-party billing provider
+    When the integration handles the customer's billing
+    Then no card number, security code or other card authentication data enters the product's stores, logs or AI-agent context
+    And at most the provider's reference token, the last four digits and the card type are held, only where a report needs them
+
   # Graph mode reason: changes touch customers' money, so a role approves each one.
   Scenario: A change to the integration takes effect only once the Delivery engineer has approved it
     Given a change to the embedded billing integration has been drafted

@@ -7,12 +7,13 @@
 #          decides, and what is reserved");
 #          ontologies/technical/domain-models/domain-map.md ("Advancement & transfer pathways"; Decisions from review,
 #          "Who decides a transfer?");
-#          ontologies/product-team/domain-models/journey-map.md ("Selecting a member from the Technical Team")
-# Not specified because undecided: how a team selects a member from the Technical Team (Product Team domain map, open
-#          question 3), including whether a vacancy, a published role or the team's budget check is a condition; whether
-#          the member selected may decline; whether the order set on 5 December 2026 for a failed hiring consensus holds
-#          for a transfer selection; whether the transfer changes the member's role or pay; what AI may do in comparing
-#          people; who decides in a new team with too few members to reach consensus.
+#          ontologies/product-team/domain-models/journey-map.md ("Selecting a member from the Technical Team");
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-037: selecting a Technical
+#          Team member is a hiring decision; tech4-071: a member who declines the move)
+# Not specified because undecided: how a team selects a member from the Technical Team beyond P-48's outline
+#          (Product Team domain map, open question 3), including whether a vacancy, a published role or the team's
+#          budget check is a condition; whether the transfer changes the member's role or pay; what AI may do in
+#          comparing people; who decides in a new team with too few members to reach consensus.
 Feature: Technical Team member selection
   Selecting members from those the Technical Team makes available for transfer.
 
@@ -47,3 +48,20 @@ Feature: Technical Team member selection
     When the Technical Team has been told of the selection
     Then the hand-over of what the team needs to know is handled in the Technical Team, with the member
     And the person is brought into the team as a new member through New member onboarding
+
+  # Fourth open register, pt4-037 (11 December 2026); The Board, K-03 and K-04; C-29.
+  Scenario: An escalated selection returns to the team with the Management Team's input
+    Given the team and Business Support's consensus facilitation have both failed to reach consensus on a selection
+    And the team has escalated the selection to the Management Team
+    When the Management Team gives its decision
+    Then the decision is input and the selection goes back to the team
+    And nothing is handed over until the team reaches consensus on the selection
+    And the selected member must also consent to the move
+
+  # Fourth open register, tech4-071 (11 December 2026); C-29.
+  Scenario: A selected member declines the move
+    Given the team has selected, by consensus, a person the Technical Team made available
+    When the Technical Team tells the team that the member has declined the move
+    Then the team is told no reasons
+    And the selection ends and nobody moves
+    And the team may select someone else

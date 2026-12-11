@@ -113,7 +113,10 @@ operations:
 # Only by reference to a cross-domain contract; if no cross-domain contract
 # carries the hand-over, do not invent one here: report it as an open question.
 events:
-  - id: "<prefix>:event/<capability-slug>/<fact-slug>"   # prefix of the team that emits it
+  - id: "<prefix>:event/<capability-slug>/<fact-slug>"   # prefix of the team that first emits it; once given, the id never changes.
+    # If more than one team emits it, each tool design lists itself as an emitter.
+    # Read who emits an event from the operations files, never from the prefix.
+    # (Template Proposal, fourth open register, tech4-054 and tech4-053; no neutral id format: mgmt3-050.)
     direction: emits             # emits | consumes
     fact: "<kind of fact that crosses>"
     personal_data: false

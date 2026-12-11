@@ -20,11 +20,15 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
+  - ontologies/management/domain-models/reviews/open-register-4/CHOICES.md (R-02, option A, accepted by The Board)
 ---
 
 # Complaint investigation: capability contract
 
-Promises the person who raised a complaint, the person it is about and whoever decides its outcome that the complaint is investigated by someone who is not its subject, that a person makes the findings, that conduct is measured against Governance's code, and that a complaint about a C-level executive is left to the board's external investigator. It does not decide any outcome, and it does not say who steps in when the investigator is the subject: that is not decided.
+Promises the person who raised a complaint, the person it is about and whoever decides its outcome that the complaint is investigated by someone who is not its subject, that a person makes the findings, that conduct is measured against Governance's code, and that a complaint about a C-level executive is left to the board's external investigator. It does not decide any outcome. When every holder of the Employee relations investigator role is named in a complaint, an outside investigator engaged through Procurement investigates it (guarantee 9; fourth open register, R-02).
+
+**C-level executive**, in this contract, means one of the C-level executives (to start, the CEO and the CTO: `mgmt:role/chief-executive-officer` and `mgmt:role/chief-technology-officer`), so the route still works if the board adds a C-level role. A C-suite title held as a team member (decision of 6 December 2026) is not a C-level executive here: a complaint about its holder follows the Management Team member route, and the CEO and the CTO decide the outcome (fourth open register, mgmt4-049, settled by consent; R-21).
 
 ## Inputs
 
@@ -62,6 +66,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 6. The investigation decides no outcome. For a Management Team member below C-level the findings are for the C-level executives to decide; otherwise they go to corrective outcome decisions ("A complaint about a Management Team member below C-level ..."; Decisions from review, "Who decides the outcome ...?").
 7. Nothing about the individuals concerned leaves Human Resources on this contract, except the findings for the decision on the outcome and the cover notice ("A person makes the findings ..."; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2).
 8. Where a complaint about a Management Team member is investigated here, the Management Team is told, before it reallocates responsibilities or plans work, only that the member's responsibilities need cover for a time, with no complaint content ("The Management Team is told only that cover is needed"; Team Management 11).
+9. When a holder of the Employee relations investigator role is named in a complaint, a holder who is not named investigates it. When every holder of the role is named, the complaint concerns Management Team members: it is investigated by an outside employee relations investigator (`mgmt:role/outside-employee-relations-investigator`, a candidate role held by an outside firm engaged through Procurement), who reports only to the deciding role; the outcome is decided by the CEO and the CTO jointly (R-21), and by the board where either of them is named (fourth open register, R-02, The Board, 11 December 2026). How Procurement engages the firm is Shared Operations' (needs agreement from `mgmt-shared-operations`).
 
 ## Error behaviour
 
@@ -69,8 +74,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 | --- | --- | --- | --- |
 | No complaint has been passed on for investigation | `mgmt.not-ready.complaint-not-received` | No investigation is opened | Has the complaint taken in first (complaint intake, or Governance for a Management Team member) |
 | The complaint is about a C-level executive | `mgmt.not-permitted.c-level-complaint-investigated-in-house` | No investigation is opened in Employment & separation (guarantee 4) | Leaves the complaint with the board, which manages an external investigator |
-| The person who would investigate is the subject of the complaint | `mgmt.not-permitted.investigator-is-subject-of-complaint` | That person does not investigate it (guarantee 3) | Asks who else investigates (next row) |
-| Who investigates instead of an investigator who is the subject is asked | `mgmt.undecided.substitute-investigator` | No investigation is opened by anyone named on an assumption | Stops and raises the open question (entry, open question 1) |
+| The person who would investigate is the subject of the complaint, or is named in it | `mgmt.not-permitted.investigator-is-subject-of-complaint` | That person does not investigate it (guarantees 3 and 9) | A holder of the role who is not named investigates; if every holder is named, the outside employee relations investigator does, reporting only to the deciding role (guarantee 9; R-02). `mgmt.undecided.substitute-investigator` is no longer used here |
 | A wage complaint questions the work of a person taking part in the investigation | `mgmt.undecided.investigation-of-own-work` | That person's records are used; that person does not make findings on this contract | Stops and raises the open question (entry, open question 4) |
 | The code of conduct is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | No conduct is measured against a draft or another text (guarantee 5) | Stops; what the investigation does meanwhile is open |
 | The code changes during the investigation | `mgmt.undecided.code-of-conduct-changed-during-investigation` | No text is assumed to apply | Stops and raises the open question (entry, open question 8) |
@@ -107,7 +111,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 
 ## Open questions
 
-1. Who steps in when the investigator is the subject (entry, open question 1).
+1. *Settled (fourth open register, R-02):* who steps in when the investigator is the subject (guarantee 9). Not settled: how Procurement engages the outside firm, and how the firm's findings reach the deciding role (no context-map row).
 2. The findings for the C-level executives cross from Human Resources with no context-map row (entry, open question 2). Reported, not invented.
 3. The employment rules from Compliance have no context-map row (entry, open question 3).
 4. The termination decision's `requires` edge rests on its contract's input "Investigation findings"; whether the termination decision for a Management Team member uses the findings from this capability or from the executives' decision is not recorded (`mgmt:catalog/capability/corrective-outcome-decisions`, open question 7).

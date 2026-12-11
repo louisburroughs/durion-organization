@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: tech:subdomain/ci-cd-practices-pipeline-tooling
   to: mgmt:subdomain/shared-services-management
-  carries: "The tooling for a mandatory change every team must make by a fixed date"
+  carries: "The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back"
   maps:
     - ontologies/technical/domain-models/context-map.md
     - ontologies/management/domain-models/context-map.md
@@ -29,6 +29,7 @@ sources:
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)"
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040, A1, tech3-016)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-059, tech4-060)
 ---
 
 # The tooling for a mandatory change: cross-domain contract
@@ -40,7 +41,7 @@ CI/CD practices & pipeline tooling makes the approved tooling for each declared 
 - Technical context map, Other Durion teams, Management Team: "CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
 - Management context map, Other Durion teams: "Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
 
-The two maps word what crosses the same way, and both show it one-way, into the Management Team. The Technical map names no Management subdomain; the Management map names Shared services management, which this contract uses.
+The sending subdomain is **CI/CD practices & pipeline tooling**, confirmed as written (fourth open register, tech4-060 part 1). The row is widened to **two-way** (tech4-060 part 2, accepted by `mgmt-shared-operations` with the Management mirror): "The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back". Until the cartographer redraws it, both maps may still show the row one-way, into the Management Team. The Management map names Shared services management, which this contract uses.
 
 ## Owner
 
@@ -61,7 +62,7 @@ Drafted tooling that has not been approved is never exposed (capability contract
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | no | Before the tooling is drafted (capability contract, precondition 1). Open: this row carries nothing back to the Technical Team, and no other row does (open question 2) |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when; it starts the tooling | no | Before the tooling is drafted (capability contract, precondition 1). From Shared services management on this row, now two-way (fourth open register, tech4-060 part 2). An input fact; no event id is named |
 
 ## Permitted interactions
 
@@ -101,7 +102,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes from the team to Shared services management, not over this link. Needs agreement from `mgmt-shared-operations`. The existing row "Mandatory cross-team changes and their dates out; progress back" (Product Team Project management to Shared services management) is the nearest carrier; whether its "progress" includes the evidence is for its owners to word.
-2. How the declared change and its fixed date reach CI/CD practices & pipeline tooling: this row is one-way into the Management Team and no row runs back.
+2. *Closed* (fourth open register, tech4-060, 11 December 2026): the declared change and its fixed date reach CI/CD practices & pipeline tooling on this row, widened to two-way; `tech.undecided.mandatory-change-tooling-route` is retired, with no replacement. The method for the change comes on a Technical-internal row from Technology portability & migration methods (tech4-060 part 3, the same row as tech4-073 link 3).
 3. *Closed* (Delivery Practices & Tooling 4): the Product Teams receive the tooling directly on the row "pipeline tooling, CI checks" into DevOps.
 4. Whether the tooling serves every team or every Product Team only.
-5. The late-tooling notice and what gives way travel on a separate two-way row that starts in CI/CD practices & pipeline tooling at both ends (third open register, mgmt3-040 option B, A1, tech3-016); no cross-domain contract or event realizes that row yet, and this contract does not stand in for it.
+5. The late-tooling notice and what gives way travel on a separate two-way row that starts in CI/CD practices & pipeline tooling at both ends (third open register, mgmt3-040 option B, A1, tech3-016). Its own cross-domain contract is [`ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice`](ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice.md) (fourth open register, tech4-059); this contract does not stand in for it.

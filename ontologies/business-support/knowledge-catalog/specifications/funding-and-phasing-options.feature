@@ -9,18 +9,20 @@
 #          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-046)
 # rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario is written for a newly authorized product's needs set against its funding envelope: see the
-# capability entry's open questions 1, 2 and 4.
+# Before a first operating budget, "its budget" means the product's funding envelope (fourth open register,
+# bss4-046; P-01). How the envelope reaches this subdomain is still open (capability entry, open question 4).
 Feature: Funding and phasing options
   Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget,
-  so the team has a viable path forward. The team chooses; the alternatives never become approval.
+  or, before its first operating budget, its funding envelope, so the team has a viable path forward.
+  The team chooses; the alternatives never become approval.
 
   Background:
-    Given a Product Team with a plan that does not fit its budget
+    Given a Product Team with a plan that does not fit its budget, or, before its first operating budget, its funding envelope
     And the Team finance steward has stated the plan and the shortfall
 
   Scenario: A plan that does not fit leads to alternatives, not a refusal
@@ -58,6 +60,16 @@ Feature: Funding and phasing options
     And the advice names a separate funding request to Product portfolio management as the route for more funding
     And nothing is refused
     And the team decides by its own consensus what to do next
+
+  # Fourth open register, bss4-046 (11 December 2026); P-01; open register 2, bss2-023.
+  Scenario: A new product's needs do not fit its funding envelope
+    Given the product is newly authorized and the team has no operating budget yet
+    And what the product needs does not fit its funding envelope
+    When the team asks for alternatives
+    Then the Pricing and budget advisor sets out funding, phasing or lower-cost alternatives against the funding envelope
+    And the funding envelope stays as it was set
+    And extra funding is named only as the team's own request to Product portfolio management
+    And the choice among the alternatives stays with the team
 
   Scenario: The team is not charged for the alternatives
     When the team receives the alternatives

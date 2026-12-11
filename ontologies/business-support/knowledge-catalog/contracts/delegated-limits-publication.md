@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, P-17; C25)
 ---
 
 # Delegated limits publication: capability contract
@@ -110,7 +111,7 @@ No edge to Contract signature routing (`pt:capability/contract-signature-routing
 2. *(Closed, second confirmation cycle, Q-051 (4), 10 December 2026.)* The row "limits: outside buying, signature, pricing" from Governance is realized by `mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits`; its event `mgmt:event/delegated-limit-setting/limits-set` is consumed by `publish-limits`. Governance owns what is exposed.
 3. The check of explanatory wording: who checks, and whether a limit is published before it (entry, open question 5). No input is required and no guarantee is written for it.
 4. The Management context map also sends limits to Product Teams directly, and names a "spending" limit (entry, open questions 3 and 4).
-5. The limits' values, and whether a limit differs by team or kind of contract (entry, open question 1). If a limit were set for one named person, the tables' "Personal data" columns would change.
+5. The limits' values, and whether a limit differs by team or kind of contract (entry, open question 1). If a limit were set for one named person, the tables' "Personal data" columns would change. The fourth open register (11 December 2026) settled how the upper dollar cap is formed (P-03, mgmt4-063: a rule now; one purchase a team makes alone may not exceed the lower of P-31's 10% of the team's yearly budget and half of P-39's board line, and the same dollar figure caps one discount and one customer's credits and refunds over 12 months; the Management Team sets it, K-18, and reviews it with each yearly budget) and what "one month's fees" means for the credit and refund limit (P-17: the customer's current monthly fee). These are the Management Team's rules: they reach this capability as part of the limit as set (`limits-set`) and are published as set (guarantee 1). No dollar figure exists until the Management Team sets one, so `bss.undecided.delegated-limit-values` still applies. Parked (C25): the P-31 row should name the Management Team, not The Board, as the body that sets the cap (K-18) before the cap is published here.
 6. Whether a published limit passes through an approved catalog change (entry, open question 9). This contract follows the graph's mode: no approval.
 7. Guarantee 1 rests on a candidate mode reason; guarantee 7 has no scenario.
 8. *(Closed, open register 2, point 23.)* `pt:tools/operations/product-purchasing` consumes `bss:event/delegated-limits-publication/published-limits` on `check-purchase-fit`. Inside Business Support, Signature routing reads the published limit by query (`read-published-limits`), not by event.

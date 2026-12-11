@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-072)
 ---
 
 # Readiness review
@@ -49,7 +50,8 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 ## Starts when
 
 - Mentoring evidence suggests a member meets the criteria for the next level (`tech:journey/member-advancement`, trigger and stage 1), or the member has shown the growth set out in the development plan, "with evidence that can feed a readiness review" (`tech:journey/mentoring-and-skill-growth`, outcome).
-- The transfer journeys start at the review's finding (Talent Development 3): the review comes before them, not as their stage 1. The graph still shows it as stage 1 of `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`. Who may ask for a review is not recorded (Open questions 4).
+- The transfer journeys start at the review's finding (Talent Development 3): the review comes before them, not as their stage 1. The graph still shows it as stage 1 of `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`.
+- **Who may ask, and when** (fourth open register, tech4-072, 11 December 2026): the member; or the member's Mentor, with the member's agreement; or the Talent pathway steward, to renew a ready finding before it lapses (K-22), with the member's agreement. Nobody outside the Technical Team may ask; a selecting team uses Transfer candidate availability. A review may be asked at any time once the member has a development plan and the Mentor has given evidence of growth. After a finding of not ready, a new ask states what has changed, with no waiting period (as P-73).
 - A ready member has stayed unselected for a long time and the member's path is reviewed with the member and the mentor (`tech:journey/unselected-ready-member`, stages 2 and 3).
 - An earlier finding has lapsed: a lapsed finding needs a new review (Talent Development 3).
 
@@ -72,7 +74,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - The member disagrees with the finding (Open questions 5).
-- Who may ask for a review, and when (Open questions 4).
+- The member's part in the review itself (Open questions 4).
 - The member leaves, or is selected, before the review ends.
 
 ## Rules it depends on
@@ -107,7 +109,7 @@ No law is stated here. Which rules bear on how an employer documents a judgement
 1. **No criteria are published yet.** [Advancement criteria definition](advancement-criteria-definition.md) now has an entry; the criteria are agreed by the Technical Team by consensus without Management Team approval (Talent Development 1), but where they are published is not decided (gap, `tech:journey/advancement-criteria-setting`, stage 5). Until criteria are published, no review can give a finding.
 2. **Readiness to advance and readiness to transfer.** The description names both; the criteria capability's description says only "by which a member advances". Whether there are separate transfer criteria, or criteria per receiving team, is not recorded.
 3. *Closed (Talent Development 3 and 1):* the Capability assessor makes the finding with the Mentor's input; for an advancement, the Technical Team decides by consensus after the review (`tech:journey/member-advancement`, stage 2). How the finding reaches that consensus has no output here yet (Open questions 5 of the contract).
-4. **Who may ask for a review, and when:** the member, the Mentor, the Capability assessor, or a fixed point in the development plan. Not recorded; nor is what part the member takes. This is all `tech.undecided.readiness-review-conduct-not-defined` now covers (narrowed in the third open register, tech3-045; who judges is decided, Talent Development 3).
+4. *Partly closed (fourth open register, tech4-072, 11 December 2026):* who may ask for a review and when is settled (Starts when). A request from someone not entitled is declined with `tech.declined.readiness-review-asker-not-entitled`; `tech.undecided.readiness-review-conduct-not-defined` is retired here. The register notes the "who" part may be a role question and the "when" part policy; if The Board answers either, its answer governs. **Still open:** what part the member takes in the review itself.
 5. **A disputed finding.** No source says what follows when the member disagrees. The same is open for an assessment (`tech.undecided.assessment-disputed-by-person`).
 6. **How long a finding stands.** Decided that it lapses after a set period and then needs a new review (Talent Development 3); the period is 12 months (P-80, third open register, draft). Who reviews the period later is not recorded. Whether the reviews in `tech:journey/unselected-ready-member` (stages 2 and 3) are a new readiness review or a different conversation is still open.
 7. **What the Mentor's evidence holds** and how it relates to the check of progress against the development plan (`tech:journey/mentoring-and-skill-growth`, stage 4).

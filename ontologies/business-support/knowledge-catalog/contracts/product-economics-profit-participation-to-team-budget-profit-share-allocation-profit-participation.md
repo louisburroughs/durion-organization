@@ -17,6 +17,7 @@ graph_nodes:
   - tech:subdomain/team-budget-profit-share-allocation
 sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-054)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-044, P-12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
   - ontologies/business-support/domain-models/context-map.md
@@ -102,10 +103,10 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 
 For the steward:
 
-1. The format point: one event naming more than one cross-domain contract. Until it is settled, the emitter's fields in `ontologies/business-support/tools/operations/profit-participation-calculation.yaml` keep naming the Product Team contract and counterpart (Q-054).
+1. *Decided 11 December 2026 (fourth open register, bss4-044 A):* one `events` entry per contract, same event id, each with its own contract and counterpart. The emitter in `ontologies/business-support/tools/operations/profit-participation-calculation.yaml` now has a second `emits` entry naming this contract and `tech:subdomain/team-budget-profit-share-allocation`.
 
 Parked:
 
-2. How the Technical Team's share is derived when the team has no product of its own (capability contract, open question 7): the rules are the Management Team's and are not recorded.
+2. How the Technical Team's share is derived when the team has no product of its own (capability contract, open question 7). *Partly decided 11 December 2026 (fourth open register, P-12):* the Business Support and Technical shares use the same base as the Management Team's, company-wide distributable profit for the financial year, measured once before any team's participation is deducted. The percentage and the rest of the rules are the Management Team's and are not recorded.
 3. When and how often the profit participation is issued (capability entry, open question 5); whether the figure can name a member (capability entry, open question 7).
 4. The profit participation statement is to be defined as a catalog entry (Business Support context map, "Next steps", 2).

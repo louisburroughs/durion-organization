@@ -232,8 +232,9 @@ operations:
       Use it when follow-up shows the team is not following the agreed path. The published
       policy keeps binding the team throughout.
     when_not_to_use: >-
-      It imposes nothing on the team and decides nothing; facilitation and escalation give
-      direction, and the team must still agree.
+      It imposes nothing on the team and decides nothing. Facilitation only helps the team
+      reach consensus; if the team and facilitation both fail, the Management Team's decision
+      binds the team (E-0 to E-3, K-03, third open register).
     inputs:
       - fact: "The record of the shortfall"
         from: "bss:subdomain/security-policy-risk"

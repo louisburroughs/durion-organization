@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-047)
 ---
 
 # Exit feedback collection: capability contract
@@ -36,7 +37,7 @@ Promises a person who leaves that only the reasons they give are recorded, that 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The exit feedback | The reasons the person gave, as recorded. *Proposed term.* | Talent retention (retention work; Reward and retention specialist); held there | yes |
-| Exit feedback as an engagement signal | The reasons people gave for leaving, in aggregate. Open: how it is made aggregate (entry, open question 6) | Organizational well-being (Well-being and safety coordinator) | no, once aggregate; Open where few people leave |
+| Exit feedback as an engagement signal | The reasons people gave for leaving, in aggregate, never for a group of fewer than 5 (guarantee 10) | Organizational well-being (Well-being and safety coordinator) | no, once aggregate |
 | What the leaver's own team learns | Open (entry, open question 7); no context-map row | Open | Open |
 
 ## Preconditions
@@ -54,6 +55,7 @@ Promises a person who leaves that only the reasons they give are recorded, that 
 7. Exit feedback is voluntary; a person who declines has nothing recorded as reasons and the departure goes on ("Exit feedback is voluntary"; steward survey Human Resources 4).
 8. The person is asked before access is recovered ("Exit feedback is asked before access is recovered"; steward survey Human Resources 4; offboarding contract, guarantee 10).
 9. Teams, the leaver's own included, receive exit feedback in aggregate only ("Teams receive exit feedback in aggregate only"; steward survey Human Resources 4).
+10. No exit-feedback aggregate covers fewer than 5 people. Because few people leave in any one period, feedback is merged across periods or teams until a group reaches 5; a group that cannot reach 5 is withheld, and the reason is sent to Enterprise risk (P-15 applies to exit-feedback aggregates: fourth open register, mgmt4-047 (a), settled by consent; third open register, P-15).
 
 ## Error behaviour
 
@@ -65,7 +67,7 @@ Promises a person who leaves that only the reasons they give are recorded, that 
 | What one person said is asked for from outside Human Resources | `mgmt.not-permitted.individual-exit-feedback-requested` | Nothing about an individual is returned (guarantee 5) | Asks Organizational well-being for the aggregate signal. Open: what a team may learn |
 | What may be asked or kept, or what a person reviews afterwards, is needed | `mgmt.undecided.exit-feedback-limits-not-set` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | The person leaves by termination or in a collective separation, or has died | `mgmt.undecided.exit-feedback-for-other-departures` | The person is not asked on this contract | Stops and raises the open question (entry, open question 5) |
-| An aggregate would still point to one person | `mgmt.undecided.exit-feedback-aggregation` | Nothing is passed on that points to one person (guarantee 5) | Stops and raises the open question (entry, open question 6) |
+| An aggregate would still point to one person (fewer than 5 people, P-15) | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.exit-feedback-aggregation`, fourth open register, mgmt4-047) | Nothing is passed on that points to one person; the feedback is merged across periods or teams until the group reaches 5, or withheld with the reason sent to Enterprise risk (guarantees 5 and 10) | Works from the merged figure or the stated reason |
 | The leaver's own team, or another team, asks for what one person said | `mgmt.not-permitted.individual-exit-feedback-requested` | Nothing about the person is passed to the team; an aggregate may be (guarantee 9) | Asks for the aggregate |
 | What the person says is a complaint about conduct or pay | `mgmt.undecided.complaint-raised-in-exit-feedback` | It is not treated as a complaint received, and is not passed on, on this contract alone | Stops and raises the open question (entry, open question 9) |
 
@@ -76,6 +78,7 @@ No catalog policy covers exit feedback. Recorded statements that show in this co
 - "Personal data stays inside this domain" (Management domain map; no catalog entry): guarantee 5 and the error `mgmt.not-permitted.individual-exit-feedback-requested`.
 - Aggregate signals, "never individual data" (Management domain map, Organizational well-being; no catalog entry): guarantee 4.
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 6 (a team's removal is not a departure).
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only` (point 5, the P-15 threshold of 5; applied to exit-feedback aggregates by mgmt4-047): guarantee 10.
 
 ## Related capabilities
 

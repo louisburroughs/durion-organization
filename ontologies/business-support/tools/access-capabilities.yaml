@@ -222,9 +222,9 @@ access_capabilities:
   roles:
   - bss:role/security-incident-responder
 - id: bss:access/breach-notification
-  label: TODO
-  description: TODO
-  described: false
+  label: Approve and follow breach notices
+  description: Approve each breach notice and send a notice to an authority, pass a decision that a product's customers are to be told to the team that tells them, and record what the team reports back on delivery.
+  described: true
   permissions:
   - bss:permission/breach-notification/approve-breach-notice
   - bss:permission/breach-notification/notify-breach-decision-to-team
@@ -436,10 +436,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
-- id: bss:access/consensus-facilitation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/consensus-facilitation-offer
+  label: Offering facilitation to a new team
+  description: Offer a newly formed team facilitation of its first consensus decisions; the team takes it up only by asking, and nothing waits on the offer.
+  described: true
   permissions:
   - bss:permission/consensus-facilitation/issue-facilitation-offer
   basis: owned_by
@@ -655,9 +655,9 @@ access_capabilities:
   roles:
   - bss:role/service-credit-financial-advisor
 - id: bss:access/data-catalog-maintenance
-  label: TODO
-  description: TODO
-  described: false
+  label: Approve significant data catalog changes
+  description: Approve, before it takes effect, a catalog change that settles a disagreement between records or changes an asset's owner, classification or meaning.
+  described: true
   permissions:
   - bss:permission/data-catalog-maintenance/approve-catalog-change
   basis: owned_by
@@ -1121,9 +1121,9 @@ access_capabilities:
   roles:
   - bss:role/records-manager
 - id: bss:access/identity-lifecycle-management
-  label: TODO
-  description: TODO
-  described: false
+  label: Suspend an AI agent's identity in an incident
+  description: Suspend an AI agent's identity once triage confirms a security incident involving it, and lift the suspension once the Security incident responder agrees to restore the agent.
+  described: true
   permissions:
   - bss:permission/identity-lifecycle-management/record-agent-identity-suspension
   basis: owned_by
@@ -2394,9 +2394,9 @@ access_capabilities:
   roles:
   - bss:role/security-risk-architect
 - id: bss:access/policy-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Record risk acceptances and hand over unfollowed paths
+  description: Record a team's written, time-limited acceptance of a security risk within the risk appetite, and hand a path the team is not following to consensus facilitation; neither imposes anything on the team.
+  described: true
   permissions:
   - bss:permission/policy-non-conformance-handling/record-risk-acceptance
   - bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
@@ -2694,9 +2694,9 @@ access_capabilities:
   roles:
   - bss:role/procurement-guidance-curator
 - id: bss:access/quarterly-tmlu-review-facilitation
-  label: TODO
-  description: TODO
-  described: false
+  label: Holding TMLU review reminders for a team
+  description: Hold the review dates a team gives and remind it when a member's TMLU review falls due, at the team's request only; no interval is set, no review is opened and no TMLU is held.
+  described: true
   permissions:
   - bss:permission/quarterly-tmlu-review-facilitation/request-review-reminders
   basis: owned_by
@@ -3543,9 +3543,9 @@ access_capabilities:
   roles:
   - pt:role/tmlu-steward
 - id: bss:access/tmlu-procedure-guidance
-  label: TODO
-  description: TODO
-  described: false
+  label: Helping a team with an unusual TMLU case
+  description: Help the team that asked apply the Management Team's TMLU procedures to an unusual case, with AI help only in preparing; no procedure is changed or waived and no TMLU is approved.
+  described: true
   permissions:
   - bss:permission/tmlu-procedure-guidance/issue-facilitator-help
   basis: owned_by

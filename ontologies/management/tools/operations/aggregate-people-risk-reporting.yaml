@@ -97,7 +97,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 8, 9]
     errors:
       - "mgmt.not-found.people-risk-report-not-found"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
@@ -114,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the report is aggregate, that no individual can be identified in it, and that it is passed to Enterprise risk."
     open: true
-    open_note: "A group too small to hide a person is merged or withheld, with the reason given to Enterprise risk, under mgmt.not-permitted.fact-identifies-a-person (Risk & Compliance 7; Q-044, second confirmation cycle, 10 December 2026). The size below which a group is too small is policy content, not set (contract open question 1)."
+    open_note: "A group too small to hide a person is merged or withheld, with the reason given to Enterprise risk, under mgmt.not-permitted.fact-identifies-a-person (Risk & Compliance 7; Q-044, second confirmation cycle, 10 December 2026). A group of fewer than 5 is too small (P-15; contract guarantee 8). The Management Team has no exception: while under 5, its figures are merged first into the corporate group, then into a company-wide total; if still under 5, withheld. Role facts may still be reported at role level (contract guarantee 9; fourth open register, mgmt4-048)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report"
     purpose: "Record that a compiled people-risk report is not approved, and why, so that nothing from it reaches Enterprise risk."
@@ -205,6 +205,7 @@ events:
 open_questions:
   - "The size threshold is set (third open register, P-15, The Board, 10 December 2026): no group of fewer than 5 people is reported; the approval applies the merge-or-withhold rule to such a group, with the reason sent to Enterprise risk (mgmt.not-permitted.fact-identifies-a-person; Q-044; contract guarantee 8)."
   - "This capability leaves stage 5 of mgmt:journey/mgmt-key-person-dependency (third open register, mgmt3-025 (b)); a team's residual key-person dependency goes into the team's own risk report."
+  - "The Management Team gets no exception from P-15 while it has fewer than 5 members (fourth open register, mgmt4-048; contract guarantee 9): merged into the corporate group, then a company-wide total, else withheld; role facts and key-person dependency on the CEO and the CTO may still be reported as role-level risk."
   - "Whether the contributing subdomains supply trends already in aggregate, or this capability reads their records, is open. If it reads records, propose-people-risk-report would touch personal data and its flags change."
   - "A team's own people-risk signal (for example a single-person dependency) and the Technical Team's outcome report do not come into this capability by design (Risk & Compliance 5 and 7; mgmt.not-permitted.people-risk-signal-outside-its-route); no operation takes them in."
   - "Nothing comes back from Enterprise risk on the context-map row; risk insight sharing to Organizational well-being has no row and no input is defined for it."

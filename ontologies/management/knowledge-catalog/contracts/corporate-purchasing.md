@@ -32,6 +32,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39, mgmt3-079; P-31, mgmt3-075; R-14, R-19)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-037, mgmt4-038, mgmt4-044)
 ---
 
 # Corporate purchasing: capability contract
@@ -48,7 +49,7 @@ Promises a Management Team subdomain that needs something bought for the corpora
 | The recorded capital decision | That spending on the purchase has been decided (Shared Operations 9) | Team budget & profit-share allocation for routine spending; the board through Board reporting for larger items. Open: no context-map row carries either to Procurement | no | always. Routine: an item in the board-approved annual budget. To the board: anything outside it, any single commitment above 5% of the annual operating budget, and any commitment longer than 12 months (The Board, P-39, mgmt3-079, third open register) |
 | The requester's confirmation of receipt | That what was ordered was received | The subdomain that has the need (Shared Operations 9); one row to Payables, "Confirmation of receipt before an invoice is payable", from each Management subdomain that raises a corporate purchase: Workplace technology & support, Organizational well-being, Disputes & claims and Governance, and any subdomain that later raises purchases (mgmt-074, 9 December 2026) | no | before payment |
 | That a contract with the supplier is in force | A fact about the purchase | Open: contract drafting and signature sit with Business Support's Legal and, above delegated limits, Governance (*Buying for the corporation*, stage 3; candidate) | no | Open: when a purchase needs one is not recorded |
-| The limit for outside buying | Delegated limits (Management glossary) | Governance | no | Set for teams (The Board, P-31, mgmt3-075: one purchase up to 10% of the team's approved yearly budget; the Management Team sets an upper dollar cap at the first operating budget (The Board, K-18, 10 December 2026: not The Board, as P-31 first said)). Open: whether it binds the corporation's own purchases is not recorded |
+| The limit for outside buying | Delegated limits (Management glossary) | Governance | no | Never, for a purchase for the corporation: P-31's team limit (one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget, K-18) does not bind the corporation's own purchases; P-39 governs them (fourth open register, mgmt4-037; see the note under precondition 4) |
 
 ## Outputs
 
@@ -65,6 +66,8 @@ Promises a Management Team subdomain that needs something bought for the corpora
 2. The purchase is for the corporation and not a Product Team's own (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2).
 3. A supplier to order from has been chosen (`mgmt:capability/vendor-sourcing-and-selection`; *Buying for the corporation*, stage 2 before stage 4; specification, first scenario).
 4. A capital decision covering the purchase has been recorded: in Team budget & profit-share allocation for routine spending, by the board through Board reporting for larger items (Shared Operations 9; "Nothing is bought before a capital decision is recorded"). Routine spending is an item in the board-approved annual budget; the board decides anything outside it, any single commitment above 5% of the annual operating budget, and any commitment longer than 12 months (The Board, P-39, mgmt3-079; "Spending outside the budget, above 5% or longer than 12 months goes to the board").
+
+   *Note (fourth open register, mgmt4-037; closes conflict C22):* The team limits of P-31 do not apply to purchases for the corporation; P-39 sets when such a purchase goes to the board. A purchase for the corporation is one charged to the corporate lines of the board-approved annual budget (P-39). A purchase the Management Team makes as a team, for its own working needs and from its own team budget, is bound by P-31 as for every team (P-05). The board-approved annual budget is the Management Team's own annual operating budget set in `mgmt:capability/operating-budget-planning` and approved by the board each year; it includes the corporation's own capital spending, and P-39's 5% is taken of its total (mgmt4-044).
 
 ## Guarantees
 
@@ -100,7 +103,6 @@ Promises a Management Team subdomain that needs something bought for the corpora
 | Payment is asked for and the requester has not confirmed receipt | `mgmt.not-ready.receipt-not-confirmed` | Nothing is payable (guarantee 8) | The requester confirms receipt |
 | The purchase may need a contract and a signature first, and the delegated signature limits are not defined | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
 | Financing counsel is to be engaged and no instructing Finance & Investor Relations subdomain is named on the engagement | `mgmt.not-ready.purchase-need-not-stated` | No order is prepared (guarantee 16) | Finance & Investor Relations names the one instructing subdomain, and states the need |
-| It is asked whether the purchase is within the limit for outside buying, or what happens above it | `mgmt.undecided.outside-buying-limit-not-defined` | The order still needs the Corporate buyer's approval (guarantee 2) | Stops and raises the open question with Governance |
 | The supplier does not confirm the order, or cannot deliver | `mgmt.provider-unavailable.supplier-order-not-confirmed` | Open | Open (entry, open question 7) |
 | The need is withdrawn | `mgmt.withdrawn.purchase-need-withdrawn` | Before the order is placed: no order is placed. After: Open | Open (entry, open question 7) |
 
@@ -131,7 +133,7 @@ Outplacement support (`mgmt:capability/outplacement-support`) starts this capabi
 ## Open questions
 
 1. A need from Organizational well-being or Employment & separation (benefits, well-being and outplacement providers), Disputes & claims (outside counsel) or Governance (the outside auditor), and from any other Management domain, reaches Procurement with no context-map row. The link to Workplace technology & support is inside Shared Operations and has a row.
-2. A recorded capital decision is required before every order (Shared Operations 9). The line between routine and larger spending is set (The Board, P-39, third open register: outside the board-approved annual budget, above 5% of the annual operating budget for one commitment, or longer than 12 months goes to the board). Still open: whether the Corporate buyer's approval remains a second approval, and the context-map rows that carry the decision from Team budget & profit-share allocation and from Board reporting to Procurement (entry, open question 1).
+2. A recorded capital decision is required before every order (Shared Operations 9). The line between routine and larger spending is set (The Board, P-39, third open register: outside the board-approved annual budget, above 5% of the annual operating budget for one commitment, or longer than 12 months goes to the board). Settled (fourth open register, mgmt4-038): this approval remains beside the recorded capital decision. The capital decision allows the spending; this approval accepts the order and the supplier. Still open: the context-map rows that carry the decision from Team budget & profit-share allocation and from Board reporting to Procurement (entry, open question 1).
 3. How the approval of the outplacement arrangement "for each departure" (Outplacement support, candidate) relates to the approval of the order (entry, open question 3).
 4. What the purchase for payment must carry so that Payables can match an invoice (cross-domain contract, open questions). Receipt is confirmed by the requester (Shared Operations 9); whether the confirmation travels with the purchase for payment or on its own is to be agreed with `mgmt-finance-investor-relations`.
 5. Guarantee 2 rests on a candidate mode whose own reason ends "until buying limits are defined": what replaces it then is not recorded.

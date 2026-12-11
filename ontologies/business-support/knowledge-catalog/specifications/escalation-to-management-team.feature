@@ -21,8 +21,8 @@
 #          10 December 2026: facilitation, then the Management Team decides; its decision binds except on a hiring
 #          decision; the team's consensus steward sends and records; the team never goes to The Board itself.
 #          Replaces Strategy & Governance 6, pt2-039 and C-32 as far as they concern this.)
-# Not specified because undecided: by which link an emergency referral leaves this subdomain and what makes an
-# issue one that cannot wait.
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-059, bss4-060)
+# Not specified because undecided: what makes an issue one that cannot wait.
 # See Open questions in capabilities/escalation-to-management-team.md.
 Feature: Escalation to Management Team
   Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution,
@@ -43,11 +43,11 @@ Feature: Escalation to Management Team
     Then it is not escalated
     And it goes to consensus facilitation first
 
-  # The Board, E-2 (10 December 2026).
-  Scenario: The Management Team's decision on a hiring decision is direction
+  # The Board, E-2 (10 December 2026); K-03 and K-04 (input, not direction).
+  Scenario: The Management Team's decision on a hiring decision is input
     Given a hiring decision of the Business Support Team has been escalated to the Management Team
     When the Management Team gives its decision
-    Then the decision is direction to the team
+    Then the decision is input to the team and the matter goes back to the team
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
@@ -79,6 +79,22 @@ Feature: Escalation to Management Team
     When a member of the team wants to take the matter further
     Then nothing is sent from the team to The Board
     And The Board weighs in only when the Management Team cannot reach consensus, recorded on the Management side
+
+  # Fourth open register, bss4-059 (consent; closes C17 and C54); K-03, K-04, K-07.
+  Scenario: The Board's answer on the Management Team's referral is recorded as such
+    Given the Management Team could not agree on a matter the Business Support Team escalated and referred it to The Board
+    When The Board's answer comes back to the team on the row that carries the Management Team's decision back
+    Then the Business Support consensus steward records it as "The Board's answer, given on the Management Team's referral"
+    And it is kept apart from the team's own consensus and never recorded as what the team decided
+    And on a hiring decision it is input and the matter goes back to the team
+
+  # Fourth open register, bss4-060 (consent).
+  Scenario: A risk that cannot wait for the next quarterly risk report is referred as a possible emergency
+    Given the Business Support Team finds a new risk between quarterly risk reports
+    And the risk cannot wait for the next report
+    When the team acts on it
+    Then it is referred to Enterprise risk as a possible emergency
+    And it is not sent as a separate team risk report
 
   Scenario: A drafted escalation record is not an escalation and holds no coaching content
     Given an AI agent has drafted the escalation record from the steps already taken

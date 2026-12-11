@@ -414,8 +414,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Privacy officer approve a prepared breach notice and send a notice to an authority; no AI agent holds it.
+  described: true
 - id: bss:permission/breach-notification/notify-breach-decision-to-team
   capability: bss:capability/breach-notification
   kind: event
@@ -424,8 +424,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer pass a decision that a product's customers are to be told to that team's Customer success & accounts, which tells them; it tells no customer itself.
+  described: true
 - id: bss:permission/breach-notification/record-notice-delivery
   capability: bss:capability/breach-notification
   kind: command
@@ -434,8 +434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Privacy officer record in the breach record, per customer, that the team reported a notice delivered or a failed delivery; it delivers nothing.
+  described: true
 - id: bss:permission/breach-notification/read-notification-decision
   capability: bss:capability/breach-notification
   kind: query
@@ -674,8 +674,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator offer a newly formed team facilitation of its first consensus decisions; the offer is not a request, starts nothing, needs no answer and waits for no first TMLU.
+  described: true
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -1094,8 +1094,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Data steward approve, before it takes effect, a catalog change that settles a disagreement between records or changes an asset's owner, classification or meaning; no AI agent holds it.
+  described: true
 - id: bss:permission/data-catalog-maintenance/record-personal-data-marking
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder suspend an AI agent's identity once triage confirms a security incident involving it, and lift the suspension once the Security incident responder agrees to the agent's restoration.
+  described: true
 - id: bss:permission/identity-lifecycle-management/check-identity
   capability: bss:capability/identity-lifecycle-management
   kind: query
@@ -3174,8 +3174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security risk architect record an owning team's written, time-limited acceptance of a security risk, only within the risk appetite and where the policy allows an exception.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
   capability: bss:capability/policy-non-conformance-handling
   kind: command
@@ -3184,8 +3184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Security risk architect hand a team's unfollowed path to consensus facilitation with the steps already taken; it imposes nothing on the team.
+  described: true
 - id: bss:permission/policy-non-conformance-handling/read-non-conformance
   capability: bss:capability/policy-non-conformance-handling
   kind: query
@@ -3634,8 +3634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a team ask TMLU facilitation to hold the review dates the team gives and remind it when a member's TMLU review falls due; it sets no interval, opens no review and holds no TMLU.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: event
@@ -5274,8 +5274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the TMLU facilitator, with AI help in preparing, help the team that asked apply the Management Team's TMLU procedures to an unusual case; it changes or waives no procedure and approves no TMLU.
+  described: true
 - id: bss:permission/tmlu-procedure-guidance/read-procedure-explanation
   capability: bss:capability/tmlu-procedure-guidance
   kind: query

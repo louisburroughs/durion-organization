@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-07, tech4-085)
 ---
 
 # Agent tooling from methods
@@ -40,7 +41,8 @@ Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent E
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Agent methods engineer (`tech:role/agent-methods-engineer`), whose responsibility includes "turning those methods into tooling teams can run themselves".
-- **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Choice of framework and model integration for the packaged tooling".
+- **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Choice of framework and model integration for the packaged tooling"; and, in stage 1, preparing the selection of the method and showing its use beyond the origin (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft).
+- **Selection of a method for tooling (R-07):** the Agent methods engineer is accountable and approves it; the Agent tooling engineer prepares it.
 - **Named in the journey beside it:** Innovation disseminator (`tech:role/innovation-disseminator`) in stage 1; Sandbox steward (`tech:role/sandbox-steward`) in stage 3.
 
 ## How it is done
@@ -78,7 +80,6 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 
 Not settled; each is an open question:
 
-- The deciding role for the selection (Open questions 1).
 - What happens to approved tooling when its method is revised (Open questions 2).
 
 ## Rules it depends on
@@ -108,7 +109,7 @@ None is needed to build the tooling. A team that runs the tooling on its own ont
 
 ## Open questions
 
-1. **Which method, and when.** Decided: a method is selected once it is used beyond its origin (decisions-steward-survey, AI & Agent Engineering 11). Decided (P-77, third open register, tech3-060; draft): at least one Product Team other than the origin team. No deciding role for the selection in stage 1 is recorded. Stage 1 names the Agent methods engineer and the Innovation disseminator.
+1. **Which method, and when.** Decided: a method is selected once it is used beyond its origin (decisions-steward-survey, AI & Agent Engineering 11). Decided (P-77, third open register, tech3-060; draft): at least one Product Team other than the origin team. Decided (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable for the selection and approves it; the Agent tooling engineer contributes, preparing the selection and showing the use beyond the origin. Stage 1 names the Agent methods engineer and the Innovation disseminator; adding the Agent tooling engineer to stage 1 is a graph change listed in the fourth open register's apply notes.
 2. **Method revised after tooling is approved.** Whether approved tooling is re-checked, withdrawn or left as it is when its method changes is not recorded.
 3. **Test data.** Decided (P-78, third open register, tech3-061; draft): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data.
 4. **Approver.** The graph's mode reason says "a role holder"; this entry takes the accountable role. Decided: this capability approves the build and the release, and a failed validation or packaging withdraws the approval; only tooling the team agrees is a shared component products embed is released through Component maintenance and release (decisions-steward-survey, AI & Agent Engineering 8). Whether the Agent tooling engineer also approves is not recorded.

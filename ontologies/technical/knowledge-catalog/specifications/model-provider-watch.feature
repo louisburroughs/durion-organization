@@ -11,7 +11,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Notice of a model change or end of support),
 #          ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-08, tech4-086)
 # rules: tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
 # Not covered, because undecided: the limits within which notice is given unattended; how soon a team is told and whether migration guidance is
 # part of the notice; what follows a missed or false alert found at the review; receivers outside Product
@@ -57,3 +58,14 @@ Feature: Model provider watch
     When the model change notice is given
     Then it goes to Product engineering
     And passing it to Purchasing & outside services and SRE is the Product Team's own, inside the team
+
+  Scenario Outline: The notice reaches the receiving role by task
+    Given a Product Team is known to depend on a model from an AI model provider
+    And the provider's announcement concerns <task>
+    When the Model provider watcher's notice reaches the Product Team
+    Then it is received by <receiver>
+
+    Examples:
+      | task                                                                 | receiver                                                                     |
+      | a model change or end of support affecting the product's model integration | the Product engineer                                                   |
+      | a provider exit that touches the team's vendor account               | the Team purchasing coordinator, with the Site reliability engineer contributing |

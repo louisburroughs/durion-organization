@@ -136,10 +136,10 @@ operations:
         to: "mgmt:subdomain/talent-retention"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 4, 6]
+    guarantees: [1, 4, 6, 8]
     errors:
       - "mgmt.not-found.engagement-signals-not-gathered"
-      - "mgmt.undecided.engagement-signal-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.undecided.engagement-signals-to-a-team"
     permission: "mgmt:permission/engagement-measurement/hand-over-engagement-signals"
     callers:
@@ -153,7 +153,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was shared was aggregate and pointed to no one person."
     open: true
-    open_note: "Talent retention receives aggregates only (steward survey Human Resources 17); the level of aggregation is open (entry open question 4)."
+    open_note: "Talent retention receives aggregates only (steward survey Human Resources 17). No aggregate covers a group of fewer than 5 people: it is merged or withheld, with the reason sent to Enterprise risk (contract guarantee 8; P-15; fourth open register, mgmt4-047). Other levels of aggregation (by team, period) are open (entry open question 4)."
 
   - id: "mgmt:operation/engagement-measurement/read-engagement-signals"
     purpose: "Read engagement signals in aggregate, for work inside Human Resources that uses them."
@@ -179,11 +179,11 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: false
     preconditions: [2]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 8]
     errors:
       - "mgmt.not-found.engagement-signals-not-gathered"
       - "mgmt.not-permitted.individual-engagement-data-requested"
-      - "mgmt.undecided.engagement-signal-aggregation-level"
+      - "mgmt.not-permitted.fact-identifies-a-person"
       - "mgmt.undecided.engagement-signals-to-a-team"
     permission: "mgmt:permission/engagement-measurement/read-engagement-signals"
     callers:
@@ -193,7 +193,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The level of aggregation, and what happens for a small group, are open (entry open question 4)."
+    open_note: "A group of fewer than 5 people is merged or withheld, with the reason sent to Enterprise risk (contract guarantee 8; P-15; mgmt4-047). Other levels of aggregation are open (entry open question 4)."
 
 open_questions:
   - "Every hand-over here stays inside Human Resources (one domain, shared model); no event is defined and no cross-domain contract exists."

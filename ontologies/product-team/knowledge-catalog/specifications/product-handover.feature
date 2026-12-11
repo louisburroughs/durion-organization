@@ -13,13 +13,14 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11, 14 and 15);
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059);
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-039; R-36, pt3-076; P-54, pt3-059)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-039; R-36, pt3-076; P-54, pt3-059);
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-044; P-38; R-13; bss4-032)
 # The rebuild scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of
 #          the capability names a transfer and cover, not a rebuild (capability entry, open question 1).
 # Collision to confirm: R-36 (The Board's choice) puts the readiness confirmation with the Portfolio steward, a Product
 #          portfolio management role; pt-059 had said Product portfolio management does not confirm readiness. R-36 is applied.
-# Not specified because undecided: whether the receivers must agree; whether customer contracts, vendor arrangements,
-#          budget and profit participation pass by this capability; which role in the cover hands back; what personal data may pass.
+# Not specified because undecided: whether customer contracts, vendor arrangements, budget and profit participation pass
+#          by this capability; what personal data may pass beyond what the privacy policy allows.
 Feature: Product handover
   Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a
   transfer, or to whoever the Management Team arranges as cover when the team cannot run its product.
@@ -84,11 +85,33 @@ Feature: Product handover
     Then the overlap ends
     And the handing-over team's access is removed by Identity & access management
 
-  # Third open register, pt3-039, 10 December 2026.
+  # Third open register, pt3-039; fourth open register P-38 (pt4-080) and R-13 (pt4-086), The Board, 11 December 2026.
   Scenario: The hand-back from cover is recorded
     Given a product handed to cover comes back to a team
-    When the cover hands back what changed while it ran the product
-    Then the receiving team's Continuity steward records the hand-back in Product handover
+    And the people arranged as cover hold the Continuity steward role for the product
+    When the cover's Continuity steward hands back what changed while the cover ran the product
+    Then the hand-back lists releases made, incidents and their reviews, changed runbooks, and catalog changes with their version history and holds
+    And it lists commitments made to customers, vendor arrangements started, changed or ended, access granted during cover and its revocation, and open matters
+    And it holds no assessment of any individual, and personal data passes only as Business Support's privacy policy allows
+    And the hand-back is recorded in Product handover once the receiving team's Continuity steward acknowledges receipt
+
+  # Fourth open register, pt4-044, 11 December 2026.
+  Scenario: An existing team agrees by consensus before it receives a product
+    Given the Management Team has decided to transfer the product to an existing Product Team
+    And the receiving team has not recorded its consensus to take the product
+    When the Portfolio steward is to confirm that the receivers are ready
+    Then readiness is not confirmed and the handover is not confirmed
+    And if the receiving team cannot agree, Business Support's facilitation is tried and then the Management Team decides
+    And a member who moves with the product joins the receiving team only by that team's consensus on membership
+
+  # Third open register, pt3-039; fourth open register bss4-032, 11 December 2026.
+  Scenario: Customer personal data waits for a privacy check and held records stay
+    Given the Management Team has decided a sale of the product and the transaction contracts are signed
+    And no privacy check on passing customer personal data to the buyer is on record
+    And some of the product's records are under a legal hold
+    When the product is handed over to the buyer
+    Then no customer personal data passes to the buyer
+    And the records under the legal hold do not leave until the hold is dealt with
 
   # Third open register, pt3-039, 10 December 2026.
   Scenario: A sale to a buyer outside Durion passes only what the transaction contracts list

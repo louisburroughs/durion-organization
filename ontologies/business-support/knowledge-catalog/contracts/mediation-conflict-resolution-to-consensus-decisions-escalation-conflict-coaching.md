@@ -11,7 +11,7 @@ context_map_link:
   carries: conflict coaching
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/mediation-conflict-resolution, pt:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-041)]
 ---
 
 # Conflict coaching & advice to Consensus decisions & escalation, conflict coaching: cross-domain contract
@@ -35,7 +35,7 @@ Conflict coaching & advice (Business Support Team, Coaching & Advice) owns the c
 | --- | --- | --- | --- |
 | Conflict coaching | Coaching of the people in a disagreement and advice on ways through it | no | When the people ask |
 | That conflict coaching took place | A fact about the engagement, never anything said, never an outcome and never whether the people settled; given only on escalation, as one of the steps taken (steward survey, Coaching & Advice 2) | yes: it is about named people; held in Conflict coaching & advice | On escalation |
-| That the help has ended | That Business Support's help has ended, so the team's record of its request closes; nothing of the content (steward survey, Coaching & Advice 4) | Open: whether it names a person | When the help ends |
+| That the help has ended | Event `bss:event/disagreement-mediation/help-ended`, emitted by `bss:operation/disagreement-mediation/record-help-ended`. It carries the request reference and the fact that help has ended, so the team's record of its request closes. It never carries what was said, whether the people settled, or a person's name (steward survey, Coaching & Advice 4; fourth open register, bss4-041) | no | When the help ends |
 
 ## Required
 
@@ -46,7 +46,7 @@ Conflict coaching & advice (Business Support Team, Coaching & Advice) owns the c
 
 ## Permitted interactions
 
-This is a **service the team's people request**. It is never a routine approval gate: Business Support gives no approval of, and no opinion on, a removal or any other decision of the team (capability contract, guarantee 4).
+This is a **service the team's people request**. It is never a routine approval gate: Business Support gives no approval of, and no opinion on, a removal or any other decision of the team (capability contract, guarantee 4). "Help has ended" is never a precondition of the team's own decision (P-17; fourth open register, bss4-041).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
@@ -57,8 +57,9 @@ This is a **service the team's people request**. It is never a routine approval 
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Conflict coaching | none yet | The domain map's wording; reported for the glossary |
-| Neutral go-between | none yet | The domain map's wording for what Business Support is not; reported for the glossary |
+| Conflict coaching | Business Support | The domain map's wording (`bss:term/conflict-coaching`) |
+| Neutral go-between | Business Support | The domain map's wording for what Business Support is not (`bss:term/neutral-go-between`) |
+| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary |
 | Confidentiality wall | Business Support | |
 | Steps already taken | Business Support | Conflict coaching is one of the steps named |
 | Removal from the team | Product Team | |
@@ -88,4 +89,4 @@ This is a **service the team's people request**. It is never a routine approval 
 4. What Conflict coaching & advice may keep of an engagement, and when it has ended.
 5. The same link carries conflict coaching over an unfulfilled TMLU commitment, now part of the same capability (`bss:capability/disagreement-mediation`; steward survey, Coaching & Advice 8).
 6. No row carries conflict coaching to the Technical Team, the Management Team or the Business Support Team's own Team Management.
-7. No event is defined: nothing about a conflict coaching engagement is announced across the boundary.
+7. Closed: one event, `bss:event/disagreement-mediation/help-ended`, carries the fact that help has ended and nothing of the engagement (fourth open register, bss4-041). The Product Team's `record-help-request-closed` consumes it (`pt-management`).

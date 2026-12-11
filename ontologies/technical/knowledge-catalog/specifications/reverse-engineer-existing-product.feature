@@ -8,11 +8,13 @@
 #          guidelines rules 2, 5, 6 and 10 (Established) and 11 (Proposed); guide 8, steps 3 and 16,
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-69, tech3-052),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-05)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
 # decisions: Product Ontology 17; Q-126, second confirmation cycle, 10 December 2026 (Product Ontology 17's terms
 #            cover decision records and business-rule documents too); P-69 A, third open register, 10 December 2026
-#            (policy content, draft; evidence still needed)
+#            (policy content, draft; evidence still needed); C-05, fourth open register, 11 December 2026
+#            (personal data masked before use; a rule of Business Support's privacy policy; method not named)
 # "Ontology draft" and "method revision" are proposed names.
 # Not covered, because undecided: where a recovered rule's decision is drafted. See Open questions in
 # capabilities/reverse-engineer-existing-product.md.
@@ -70,12 +72,21 @@ Feature: Reverse engineer existing product
 
   Scenario: Drafts carry structure and wording, never values from the artifacts
     Given a Product Team runs the approved tooling on its product's artifacts inside the team's own environment
-    And one artifact holds what looks like personal data
+    And the personal data in the artifacts has been masked
+    And one artifact still holds what looks like personal data
     When the tooling produces the drafts
     Then the drafts hold structure and wording only, and no value from the artifact is copied into them
     And the suspected personal data is listed to the team as "found, not copied"
 
   Scenario: The tooling reads no artifact outside the Product Team's environment
     Given a Product Team's artifacts are to be read
+    And the personal data in them has been masked
     When the tooling is asked to read them outside the team's own environment, or to copy a value from them into a draft
     Then nothing is read or copied
+
+  Scenario: Artifacts are used only once their personal data is masked
+    Given a Product Team names artifacts for drafting
+    And the personal data in them is not recorded as masked
+    When the tooling is asked to draft from them
+    Then nothing is drafted from them
+    And the team is told to mask the personal data under Business Support's privacy policy first

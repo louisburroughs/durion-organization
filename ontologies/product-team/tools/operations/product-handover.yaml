@@ -54,7 +54,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "When a product is sold or spun off to a buyer outside Durion (third open register pt3-039); they limit what passes. Personal data passes only as those contracts and Business Support's privacy policy allow. No context-map row carries them here (contract open question 2)."
+        note: "When a product is sold or spun off to a buyer outside Durion (third open register pt3-039); they limit what passes. Personal data passes only as those contracts and Business Support's privacy policy allow, and only once a privacy check is on record (guarantee 12, bss4-032). Carried on the row Product portfolio management to Product succession & continuity drawn by the fourth open register (pt4-066), by a cross-domain contract the Management Team writes; no event id yet."
       - fact: "That the team is being rebuilt, and the formed members who have joined"
         from: "pt:subdomain/membership-hiring"
         personal_data: true
@@ -132,15 +132,21 @@ operations:
         personal_data: true
         required: always
         note: "The receiving team, the people arranged as cover, or the formed members; in a rebuild their joining is known in Membership & hiring."
+      - fact: "The privacy check on passing customer personal data to the buyer"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "In a sale or spin-off, before any customer personal data passes to a buyer outside Durion; records under a legal hold do not leave until the hold is dealt with (pt3-039; written in by bss4-032). Read as an input fact; no event id is named here."
     outputs:
       - fact: "The product handed over"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6, 7, 8, 9, 11]
+    guarantees: [1, 2, 4, 5, 6, 7, 8, 9, 11, 12]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.not-ready.product-receivers-not-known"
+      - "pt.not-ready.buyer-privacy-check-not-on-record"
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.not-permitted.not-part-of-product-handover"
       - "pt.undecided.product-handover-scope"
@@ -169,7 +175,12 @@ operations:
         from: "pt:subdomain/product-succession-continuity"
         personal_data: false
         required: always
-        note: "The person's confirmation is recorded by this operation of Product handover (open register, pt-059). The Portfolio steward gives it (third open register R-36, pt3-076, The Board's choice); whether the receivers must agree is not decided."
+        note: "The person's confirmation is recorded by this operation of Product handover (open register, pt-059). The Portfolio steward gives it (third open register R-36, pt3-076, The Board's choice), for an existing Product Team only after its consensus to take the product is recorded (fourth open register pt4-044)."
+      - fact: "The receiving team's consensus to take the product"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the receivers are an existing Product Team (a transfer, or a split where the product goes to another team); recorded by the receiving team's Consensus facilitator. Not for cover or the formed members of a rebuild (precondition 4, pt4-044)."
       - fact: "The receiving members' on-call duty and production access"
         from: "bss:subdomain/identity-access-management"
         personal_data: true
@@ -187,11 +198,12 @@ operations:
       - fact: "That the handover is confirmed"
         to: "mgmt:role/portfolio-steward"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [3, 7]
     errors:
       - "pt.not-ready.product-receivers-not-confirmed-ready"
       - "pt.not-ready.transfer-handover-conditions-not-met"
+      - "pt.not-ready.receiving-team-not-agreed"
       - "pt.not-found.product-handover-not-found"
     permission: "pt:permission/product-handover/record-receivers-ready"
     callers:
@@ -207,7 +219,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a product handed to cover comes back to a team and the cover has handed back what changed while it ran the product (third open register pt3-039).
-      The receiving team's Continuity steward records receipt.
+      The people arranged as cover hold the Continuity steward role for the product and are accountable for the hand-back; the receiving team's own Continuity steward acknowledges receipt (fourth open register R-13).
     when_not_to_use: >-
       Never called by an AI agent.
       Not for a transfer, a rebuild or a sale: only for the return of a product from cover.
@@ -222,7 +234,12 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From the cover; which role in the cover hands back is not decided (contract open question 6). Proposed content: releases, incidents and their reviews, changed runbooks, catalog changes with history and holds, commitments made to customers, open matters. Flagged as a precaution (contract open question 7)."
+        note: "From the cover's Continuity steward (R-13). Content (P-38, The Board, 11 December 2026): releases made; incidents and their reviews; changed runbooks; catalog changes with version history and holds; commitments made to customers; vendor arrangements started, changed or ended; access granted during cover and its revocation; open matters. No assessment of any individual. Personal data only as Business Support's privacy policy allows; flagged as a precaution (contract open question 7)."
+      - fact: "The receiving team's acknowledgement of the hand-back"
+        from: "pt:role/continuity-steward"
+        personal_data: false
+        required: always
+        note: "The receiving team's own Continuity steward, contributing (R-13, option A)."
     outputs:
       - fact: "The hand-back from cover, recorded"
         to: "pt:subdomain/product-succession-continuity"
@@ -240,7 +257,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Proposed operation (third open register pt3-039). Contract open questions 6 and 7: which role in the cover hands back; what personal data may pass."
+    open_note: "Operation from pt3-039; caller (R-13) and contents (P-38) settled by the fourth open register. Still open: what personal data may pass (contract open question 7)."
 
   - id: "pt:operation/product-handover/read-product-handover"
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."
@@ -296,6 +313,6 @@ open_questions:
   - "No event is emitted: no context-map row and no cross-domain contract carries the handed-over product to a receiving team, to cover or to new members, or the confirmation to Product portfolio management (contract open question 2). The receiver is 'open' in hand-over-product."
   - "Two Management events are consumed on the Management Team's cover contract (open register 2, Q-052, second confirmation cycle, 10 December 2026): the cover arranged (personal data on both sides) and the return of the product to a team."
   - "No command carries an approval block: the mode is AI-assisted. The person's confirmation of readiness is its own operation (record-receivers-ready), which no AI agent may call."
-  - "The hand-back from cover is recorded by record-hand-back-from-cover (third open register pt3-039); which role in the cover hands back is still open (contract open question 6). The return event is consumed by propose-product-handover-material; record-hand-back-from-cover reads the same return as an input."
+  - "The hand-back from cover is recorded by record-hand-back-from-cover (third open register pt3-039); the cover's Continuity steward hands back (R-13) the list P-38 sets. The return event is consumed by propose-product-handover-material; record-hand-back-from-cover reads the same return as an input."
   - "The edge product-handover requires on-call-and-operating-procedures holds for a transfer's handover (precondition 3, Product Evolution 14; open register 2, Q-049); it is not widened to the cover handover."
   - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) have flags not yet reviewed by Data Management & Security."

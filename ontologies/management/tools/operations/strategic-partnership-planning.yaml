@@ -28,15 +28,19 @@ operations:
         personal_data: true
         required: always
         note: "Flagged as personal data until it is decided whether the profile may name the partner's contact persons, owners or representatives. Open: a partner brought by a team or an investor has no context-map row."
+      - fact: "Request for the Management Team's agreement to a research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "From tech:capability/research-partnership-coordination (Q-084; mgmt4-052, fourth open register): the partner organisation (no person), the research question and agenda item, why a partner is needed, the material to be shared, and a statement that nothing runs in production. Its event tech:event/research-partnership-coordination/partnership-agreement-requested is not listed under events until the cross-domain contract (tech4-019) exists. The Chief technology officer puts it to the Management Team (R-11)."
     outputs:
       - fact: "Potential strategic partner, as recorded"
         to: "mgmt:subdomain/strategy"
         personal_data: true
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 9]
     errors:
       - "mgmt.undecided.partner-handover-not-agreed"
-      - "mgmt.undecided.research-partnership-as-strategic-partnership"
     permission: "mgmt:permission/strategic-partnership-planning/record-potential-partner"
     callers:
       roles:
@@ -46,7 +50,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Routes from the teams and from Existing investor relations into Strategy, and whether a research partnership counts, are open (contract open questions 2 and 3)."
+    open_note: "Routes from the teams and from Existing investor relations into Strategy are open (contract open question 3). A research partnership comes in as the Technical Team's request (Q-084, mgmt4-052); mgmt.undecided.research-partnership-as-strategic-partnership is retired."
 
   - id: "mgmt:operation/strategic-partnership-planning/propose-partnership-plan"
     purpose: "Put an assessment of the partner's fit with the corporate goals and a draft partnership plan before the decision."
@@ -124,14 +128,19 @@ operations:
       - fact: "Partnership to be pursued"
         to: "mgmt:subdomain/strategy"
         personal_data: false
+      - fact: "The Management Team's answer on a research partnership (agreed by consensus, or refused with the reason)"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        note: "Back on the same two-way row (Q-084; mgmt4-052). Proposed event mgmt:event/strategic-partnership-planning/research-partnership-decided, listed under events once the cross-domain contract (tech4-019) exists. Recorded by the Chief technology officer (R-11)."
     preconditions: [2]
-    guarantees: [2, 6]
+    guarantees: [2, 6, 7, 9]
     errors:
       - "mgmt.withdrawn.partner-withdrew-before-agreement"
     permission: "mgmt:permission/strategic-partnership-planning/record-partnership-decision"
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
       ai_agent: with_person
       on_behalf_of: required
     open: true

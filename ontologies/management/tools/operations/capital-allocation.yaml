@@ -23,11 +23,12 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/capital-allocation/read-funding-envelopes"
-    purpose: "Read the decided capital allocation and the funding envelope set for a product and team."
+    purpose: "Read the decided capital allocation and the funding envelope set for the portfolio."
     kind: query
     when_to_use: >-
-      Use it to see what funding envelope a product and team of the product portfolio has, or
-      the whole decided allocation, when shaping the portfolio or tracking spend against it.
+      Use it to see the portfolio's funding envelope and its conditions, or the whole decided
+      allocation, when shaping the portfolio or tracking spend against it. A venture's own
+      envelope is set in Product portfolio management within the portfolio envelope (C-08).
     when_not_to_use: >-
       It never shows an allocation that is not decided, and it holds nothing on the
       corporation's own capital spending, which is planned in the Management Team's own budget.
@@ -39,7 +40,7 @@ operations:
         required: conditional
         note: "When one envelope is asked for and not the whole allocation."
     outputs:
-      - fact: "The funding envelope for each product and team"
+      - fact: "The funding envelope for the portfolio: the capital available for ventures and any conditions on its use (C-08)"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
       - fact: "The decided capital allocation"
@@ -61,7 +62,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Teams and Financial Advisory read envelopes through Product portfolio management (Finance & Investor Relations 1), so they are not callers here. No context-map row carries a funding envelope to Talent acquisition (contract open question 2). What an envelope contains is open (open question 3)."
+    open_note: "Teams and Financial Advisory read envelopes through Product portfolio management (Finance & Investor Relations 1), so they are not callers here. No context-map row carries a funding envelope to Talent acquisition (contract open question 2). What an envelope contains is answered in part by C-08 (fourth open register, 11 December 2026): the portfolio envelope is the capital available for ventures and its conditions, and each venture's envelope is set in Product portfolio management. The input naming a product and team stays until it is decided whether any team has an envelope of its own (contract open question 3)."
 
   - id: "mgmt:operation/capital-allocation/propose-allocation"
     purpose: "Prepare allocation scenarios and figures from the strategic priorities, the investment cases, the actuals and the forecast of available cash."
@@ -119,7 +120,7 @@ operations:
     open_note: "No rule ranks investment cases when the capital available does not cover them (contract error behaviour)."
 
   - id: "mgmt:operation/capital-allocation/record-allocation-decision"
-    purpose: "Record the capital allocation the Management Team has agreed by consensus and the board has approved, which sets the funding envelope for each product and team."
+    purpose: "Record the capital allocation the Management Team has agreed by consensus and the board has approved, which sets the funding envelope for the portfolio (C-08; each venture's envelope is set within it in Product portfolio management)."
     kind: command
     when_to_use: >-
       Use it when the Management Team has agreed the allocation by consensus and the board has
@@ -188,7 +189,7 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "The funding envelope for each product and team"
+      - fact: "The funding envelope for the portfolio: the capital available for ventures and any conditions on its use (C-08)"
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
     preconditions: []
@@ -246,7 +247,7 @@ operations:
 events:
   - id: "mgmt:event/capital-allocation/funding-envelopes-set"
     direction: emits
-    fact: "The funding envelope for each product and team"
+    fact: "The funding envelope for the portfolio: the capital available for ventures and any conditions on its use (C-08)"
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/product-portfolio-management"
