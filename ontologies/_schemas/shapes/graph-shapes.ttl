@@ -73,7 +73,8 @@ dvs:S4 a sh:NodeShape ;
             sh:qualifiedMinCount 1 ] ] ) ;
     sh:message "S4: a capability that is not a slot is used by at least one journey" .
 
-# S5: a capability that fills no slot is documented_by exactly one specification and one contract.
+# S5: a capability that fills no slot is documented_by exactly one specification and one capability contract
+# (cross-domain contracts it also documents are not counted).
 dvs:Filler sh:property [ sh:path dv:is_a ; sh:minCount 1 ] .
 dvs:S5 a sh:NodeShape ;
     sh:name "S5" ;
@@ -86,14 +87,27 @@ dvs:S5 a sh:NodeShape ;
             sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ;
         sh:property [
             sh:path dv:documented_by ;
-            sh:qualifiedValueShape [ sh:class dv:Document ; sh:property [ sh:path dvp:kind ; sh:hasValue "contract" ] ] ;
+            sh:qualifiedValueShape [ sh:class dv:Document ; sh:property [ sh:path dvp:contract_kind ; sh:hasValue "capability" ] ] ;
             sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ] ) ;
-    sh:message "S5: a capability that fills no slot is documented_by exactly one specification and one contract" .
+    sh:message "S5: a capability that fills no slot is documented_by exactly one specification and one capability contract" .
 
-# S6: every uses edge of a journey has a stage between 1 and the journey's number of stages.
+# S6: every uses edge of a journey has a stage, and the journey has a stage of that number
+# (stages are numbered 1 to n in order, so this is the same as "between 1 and n").
+# Speed: a SPARQL target picks out, in one pass, only the journeys with such an edge; the
+# constraints that write the message then run on those journeys alone. Run per journey over
+# all 545 journeys, the same constraints took several minutes in rdflib.
 dvs:S6 a sh:NodeShape ;
     sh:name "S6" ;
-    sh:targetClass dv:Journey ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this a dv:Journey ; dv:uses ?value .
+                  MINUS { ?e dv:from ?this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?s } }
+                UNION
+                { ?e dv:edgeType dv:uses ; dv:from ?this ; dvp:stage ?stage .
+                  MINUS { ?this dvp:stage ?st . ?st dvp:order ?stage } }
+            }""" ] ;
     sh:severity sh:Warning ;
     sh:sparql [
         sh:message "S6: uses {?value} with no stage" ;
@@ -109,8 +123,7 @@ dvs:S6 a sh:NodeShape ;
         sh:select """
             SELECT $this ?value ?stage WHERE {
                 ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?stage .
-                { SELECT $this (COUNT(?st) AS ?n) WHERE { $this dvp:stage ?st . FILTER(isIRI(?st)) } GROUP BY $this }
-                FILTER (?stage < 1 || ?stage > ?n)
+                FILTER NOT EXISTS { $this dvp:stage ?st . ?st dvp:order ?stage }
             }""" ] .
 
 dvs:prefixes sh:declare
