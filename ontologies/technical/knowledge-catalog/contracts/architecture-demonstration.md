@@ -63,7 +63,7 @@ Not promised, because nothing recorded supports it: that teams are told a demons
 
 ## Error behaviour
 
-`tech.not-found.packaged-innovation-not-found` and `tech.undecided.sandbox-data-rules-not-stated` are existing (Technical `errors.md`); every other code is new and is reported in the run notes. `tech.declined.tool-or-method-demonstrated-in-adoption-support` is proposed in the open register 2 confirmation notes (`confirm-apply/tech-architecture-standards.md`).
+`tech.not-found.packaged-innovation-not-found` and `tech.undecided.sandbox-data-rules-not-stated` (retired by K-21; settled by `tech.declined.data-not-allowed-in-sandbox`) are existing (Technical `errors.md`); every other code is new and is reported in the run notes. `tech.declined.tool-or-method-demonstrated-in-adoption-support` is proposed in the open register 2 confirmation notes (`confirm-apply/tech-architecture-standards.md`).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Not promised, because nothing recorded supports it: that teams are told a demons
 | A demonstration is asked about and none is recorded for that item | `tech.not-found.demonstration-not-found` | Nothing changes | Checks which item is meant, or asks for a demonstration |
 | A demonstration is asked to approve, require or stop a team's adoption, or to record an adoption in the register | `tech.declined.demonstration-is-not-an-approval-or-requirement` | Nothing is approved, required, stopped or recorded (guarantees 4 and 5) | The team decides by its own consensus; adoptions go to the Recommendation and adoption register; a requirement on every team goes to the standards path |
 | An item that is not an architecture (a packaged tool or method) is to be demonstrated here | `tech.declined.tool-or-method-demonstrated-in-adoption-support` (new, **Proposal**; open register 2, confirmations point 16) | Nothing is built here (guarantee 6) | Adoption support (Packaging & dissemination) demonstrates it |
-| Data is to be placed in the sandbox for a demonstration and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No such data is placed | Stops and raises the open question (entry, open question 5) |
+| Data other than synthetic data, the team's own test accounts, public data or Durion's own non-personal artifacts is to go into the sandbox (customer or personal data never does; K-21, The Board, 10 December 2026; replaces the earlier open question) | `tech.declined.data-not-allowed-in-sandbox` | That data does not enter; the rest of the work goes on without it | Declines that data and says which kinds are allowed |
 
 ## Rules enforced
 

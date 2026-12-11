@@ -15,8 +15,9 @@
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-042; P-66, pt3-070)
 # Not specified because undecided: what happens to an innovation whose trial shows no value.
 #          See Open questions in capabilities/local-innovation-trials.md.
-# Collision to confirm: P-66 allows a trial in production behind a switch for consenting
-#          customers; Experimentation & Innovation 14 said never on the live product. P-66 is applied.
+# Confirmed by The Board (K-16, 10 December 2026): P-66 governs a Product Team's own trial, which may run in
+#          production behind a switch for consenting customers; Experimentation & Innovation 14 covers only the
+#          Technical Team's experiments.
 Feature: Local innovation trials
   Trying a promising local idea on a small scale to show whether it has value before sharing or proposing it.
 

@@ -59,7 +59,7 @@ Settled by a recorded decision (steward survey Human Resources 13):
 
 Not settled; each is an open question:
 
-- What happens when a check fails (a person not on payroll, or who has left; a total above the bonus portion), beyond the payment not being made.
+- What happens when a check fails (a person not on payroll; a total above the bonus portion). A person who has left is paid pro rata (The Board, K-15, 10 December 2026: P-58 governs and the contract's guarantee 6 changed to match), beyond the payment not being made.
 - An allocation does not fit the corporate rules a bonus structure must fit; those rules are not defined anywhere in the repository.
 - The team withdraws or changes an allocation after passing it on.
 - An allocation does not state a fact the payout needs.

@@ -85,4 +85,4 @@ Feature: TMLU review
     When the member and the team renegotiate the commitments
     Then the renegotiation counts only when the member and the team agree by consensus
     And it is recorded in Responsibilities & TMLUs
-    And if they cannot agree, a Coaching & Advice member who steps outside the debate mediates, then Governance, then the matter returns to the team
+    And if they cannot agree, a Coaching & Advice member who steps outside the debate facilitates, and if consensus still fails the Management Team may decide the team's position, which never stands in for the member's own agreement to the TMLU (K-05), and the matter returns to the team

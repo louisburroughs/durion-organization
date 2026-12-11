@@ -62,7 +62,7 @@ operations:
         from: "tech:role/technology-researcher"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (The Board, P-78, tech3-061). Whether public data and Durion's own non-personal artifacts are also allowed is a point to confirm (contract open question 2)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (The Board, P-78, tech3-061). Whether public data and Durion's own non-personal artifacts are also allowed is a point to confirm (contract open question 2)."
       - fact: "The researcher's agreement to host a learning member"
         from: "tech:role/technology-researcher"
         personal_data: false
@@ -79,7 +79,6 @@ operations:
       - "tech.not-ready.experiment-purpose-not-stated"
       - "tech.not-ready.researcher-has-not-agreed-to-host"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.not-ready.trial-awaits-licence-clearance"
       - "tech.declined.customer-data-in-early-trial"
       - "tech.declined.outside-practical-experimentation"

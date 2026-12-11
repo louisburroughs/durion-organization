@@ -49,7 +49,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Its data: only synthetic or made-up data and the Technical Team's own test accounts (The Board, P-78). Open: where it comes from, and whether a copy of a product's own application may be used (point to confirm; contract open question 3)."
+        note: "Its data: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (The Board, P-78). Open: where it comes from, and whether a copy of a product's own application may be used (point to confirm; contract open question 3)."
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
@@ -71,7 +71,6 @@ operations:
       - "tech.not-ready.trial-sandbox-not-available"
       - "tech.declined.trial-outside-tools-development-sandbox"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.declined.outside-technology-transfer-experiments"
       - "tech.undecided.migration-method-route-not-agreed"

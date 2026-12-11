@@ -138,7 +138,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
     open: true
-    open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. This collides with Finance 15 with Finance 7 and is listed for The Board's confirmation. The specification's scenarios are reworded; the graph's journey-stage roles are not yet changed."
+    open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. R-37 governs over Finance 15 and Finance 7 (confirmed by The Board, K-14, 10 December 2026). The specification's scenarios are reworded; the graph's journey-stage roles are not yet changed."
 
   - id: "pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan"
     purpose: "Decline the drafted plan so that it does not stand."

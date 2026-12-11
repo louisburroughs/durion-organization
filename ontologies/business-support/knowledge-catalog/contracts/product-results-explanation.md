@@ -71,7 +71,7 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 8. A change to the pricing limit alone is explained without a calculated participation. Scenario: "A change to the pricing limit is explained without a calculated participation" (Financial Advisory 11).
 9. A team's dispute is taken up first in Product economics & profit participation; a dispute about the rules goes on to Accounting & financial reporting. Scenario: "A disputed figure goes first to Product economics & profit participation" (Financial Advisory 9).
 10. The explanation reaches a Product Team as "team P&L explained", in Team budget & P&L. Scenario: "A team is walked through its numbers" (Financial Advisory 3).
-11. The explanation of a period's results is given to Product Teams only; a team that is not a Product Team asking about its own share of company profits is answered as a profit participation query. Scenario: "Another team's question on its share is a profit participation query" (third open register, bss3-035).
+11. The explanation of a period's results is given to Product Teams only; a team that is not a Product Team asking about its own share of company profits is answered as a profit participation query, received by Product economics & profit participation (The Board, K-29, 10 December 2026). Scenario: "Another team's question on its share is a profit participation query" (third open register, bss3-035).
 
 It does not guarantee that a team agrees with its numbers, nor that a disputed figure is corrected.
 

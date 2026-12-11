@@ -102,7 +102,7 @@ Promises every Product Team that uses it that a released generator version turns
 
 ## Related capabilities
 
-Edges to other capabilities of `pt:journey/existing-product-ontology-build` only. Report only; proposed.
+Edges to other capabilities of `pt:journey/existing-product-ontology-build`, and the one edge to `mgmt:capability/standards-publication-and-versioning` decided by The Board (K-27). Report only; proposed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -110,6 +110,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | MCP tool catalog generation | requires | Permissions file tooling (`tech:capability/permissions-file-tooling`) | Precondition 1: the `permissions.yaml` the generator reads is kept by that tooling "as input to MCP tool generation" (its graph description) |
 | MCP catalog generation (`pt:capability/mcp-catalog-generation`) | requires | MCP tool catalog generation | The team generates its catalog "using the Technical Team's generators" (its graph description); it needs a released version (guarantee 3). Needs agreement from `pt-product-ontology` |
 | MCP tool catalog generation | parallel_with | Agent tool exposure (`pt:capability/agent-tool-exposure`) | Both in stage 20; which tools the agent gets is the team's decision (guarantee 4); how it reaches the generator is open (entry, open question 4) |
+| MCP tool catalog generation | requires | Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`) | Precondition 4: the permission-mapping standard the release is tested against must be published and versioned (mgmt3-035, A2; The Board, K-27) |
 
 ## Links
 
@@ -122,7 +123,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 ## Open questions
 
 1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
-2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Decided (P-79, third open register, tech3-062): the six rules the Technical Team proposes for the standard (second input). Open: Standards has not approved it, so the test still cannot run; and whether this capability `requires` `mgmt:capability/standards-publication-and-versioning` (mgmt3-035 and A2: both "no edge" and that edge have every consent, and the record does not say which was chosen; under "no edge" this contract must also record which standard version a release was tested against) (entry, open question 2).
+2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Decided (P-79, third open register, tech3-062): the six rules the Technical Team proposes for the standard (second input). Open: Standards has not approved it, so the test still cannot run; Decided (mgmt3-035, A2; The Board, K-27, 10 December 2026): this capability `requires` `mgmt:capability/standards-publication-and-versioning` (option B; see Related capabilities) (entry, open question 2).
 3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

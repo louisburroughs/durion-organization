@@ -56,7 +56,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "For a run in a willing Product Team's own product-development sandbox, at its choice (contract guarantee 10; Q-126, Experimentation & Innovation 14), on the two-way row Generalization & validation to a willing Product Team's SRE agreed in tech3-034 (third open register, round 3; drawn by the cartographer). No cross-domain contract or event id exists for it yet."
+        note: "For a run in a willing Product Team's own product-development sandbox, at its choice (contract guarantee 10; Q-126; Experimentation & Innovation 14 covers only the Technical Team's experiments, K-16), on the two-way row Generalization & validation to a willing Product Team's SRE agreed in tech3-034 (third open register, round 3; drawn by the cartographer). No cross-domain contract or event id exists for it yet."
       - fact: "Ontology validation tooling"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
@@ -74,7 +74,6 @@ operations:
       - "tech.declined.validation-in-production"
       - "tech.undecided.agent-tooling-to-validation-route"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/cross-context-validation/propose-validation-result"
     callers:
       roles:

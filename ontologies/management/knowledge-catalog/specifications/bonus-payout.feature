@@ -16,7 +16,7 @@
 # Scope: paying the bonus allocations a team passes on (written from pt:journey/bonus-structure-and-payout,
 # stage 4; every team's allocation takes the same route, steward survey Human Resources 13).
 # Not covered: the pay run, its approval and the posting to the books.
-# Not covered, because undecided: where the bonus portion comes from; a person who has left; the pay
+# Not covered, because undecided: where the bonus portion comes from; how a leaver's pro rata part is counted (a leaver is paid pro rata, K-15); the pay
 # cycle; whether a paid bonus may ever be recovered (P-47: decide later); state and provincial tax,
 # wage and overtime rules.
 # See Open questions in capabilities/bonus-payout.md.
@@ -71,7 +71,7 @@ Feature: Bonus payout
     Given a team has passed a bonus allocation to Payroll & benefits
     When the allocation is checked before money moves
     Then payroll checks that the team's decision is recorded
-    And payroll checks that each person named is a current employee on payroll and a member of the team
+    And payroll checks that each person named is on payroll, or is a leaver paid pro rata under the corporate bonus rules, and a member of the team
     And payroll checks that the total is within the team's bonus portion
     And nothing else in the team's decision is weighed
     And no role approves the team's choice

@@ -13,8 +13,10 @@
 #          discussion and consensus facilitation come before escalation, and any member may escalate once
 #          facilitation has failed; no scenario here depends on criteria for a "persistent deadlock".
 #          The Board, E-0 to E-3 (third open register, 10 December 2026; supersedes tech-066 here): after Business
-#          Support's mediation the Management Team decides; its decision binds the team except on a hiring decision,
-#          where it is direction; a team never sends a matter to The Board.
+#          Support's facilitation (K-01) the Management Team decides a decision that belongs to the team; its decision
+#          binds the team only once the team and facilitation have both failed (K-03), and on a hiring decision it is
+#          input and the matter goes back (if there is still no consensus, no vacancy is opened, nobody is handed
+#          over and the team may withdraw the need, K-04); a team never sends a matter to The Board.
 # Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-024):
 #          a revised draft budget never opens the vacancy in the journey that gave "does not fit"; "fits" comes only in
 #          a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.

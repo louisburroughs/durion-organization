@@ -80,7 +80,7 @@ Feature: Cross-context validation
     Given a validation run in a Technical Team sandbox would use customer or personal data
     When the run is set up
     Then the data is not used in the run
-    And the run uses only synthetic or made-up data and the Technical Team's own test accounts
+    And the run uses only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts
 
   Scenario: An item counts as working beyond its origin only in two other products
     Given an item was found in one team's product

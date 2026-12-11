@@ -28,7 +28,7 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A request to buy above the outside-buying limit | What is to be bought, from which supplier, the amount and the reason | A Product Team: Purchasing & outside services, on the existing two-way row, widened "Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back" (pt3-031, conflict A11; Management context map row 293, Product Teams to Governance; Q-024) | no | always |
-| The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap The Board sets at the first operating budget | Governance (Delegated limit setting) | no | always |
+| The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget (K-18, not The Board) | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
 ## Outputs

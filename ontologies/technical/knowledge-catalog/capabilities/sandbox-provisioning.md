@@ -58,12 +58,11 @@ Settled by the domain map:
 Settled by the steward survey:
 
 - **A person being onboarded joins an existing sandbox.** Granting a newly placed person access to the lab sits in Business Support's Identity & access management; the person joins an existing tools-development sandbox, and the request is part of Sandbox provisioning (Talent Development other 14; needs agreement from `bss-data-management-security`). No sandbox is set up for the person, and no access is granted here.
-- **No customer or personal data.** Only synthetic or made-up data and the Technical Team's own test accounts enter a sandbox (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4).
+- **No customer or personal data.** Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts enter a sandbox; other data is declined (`tech.declined.data-not-allowed-in-sandbox`) (AI & Agent Engineering 12; The Board, P-78, tech3-061 and K-21, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4).
 
 Not settled by any recorded decision; each is an open question:
 
 - No sandbox infrastructure is available. Whether it is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided (`tech:journey/sandbox-lifecycle`, stage 2, gap).
-- Public data or Durion's own non-personal artifacts are to be placed in the sandbox: whether P-78 allows them is a point to confirm (`tech:journey/sandbox-lifecycle`, stage 4, gap, narrowed).
 - No definition exists for the kind of sandbox that is needed.
 
 ## Rules it depends on
@@ -91,7 +90,7 @@ Not settled by any recorded decision; each is an open question:
 
 1. How a need for a sandbox reaches this capability. The journey map records that no capability covers requesting a sandbox; stage 1 of *Providing a tools-development sandbox* uses Team work planning. Whether stating the need is part of this capability, of work planning, or of each using capability is not decided.
 2. **Settled** (Talent Development other 14): granting a newly placed person access to the lab sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. Still open: the only access row between the teams in the context maps is "access requests" at Automation & agent tooling, so no row yet carries the lab-access request from this subdomain and the grant back; which Identity & access management capability grants it is not named.
-3. Which data may enter a sandbox. *Decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data. Point to confirm: public data and Durion's own non-personal artifacts (FINAL-SET A6 allows them; P-78's wording does not name them).
+3. Which data may enter a sandbox. *Decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; never customer or personal data (both lists allowed, K-21, The Board, 10 December 2026).
 4. Where sandbox infrastructure comes from and who pays for it (the Technical Team's own budget, or the Management Team's workplace technology and procurement). Recorded as a gap; not decided.
 5. What a sandbox definition holds, and whether keeping the definitions is part of this capability. The graph's mode reason says "a role owns the definitions"; no source describes them, so the contract takes a definition as an input and promises nothing about its content.
 6. Three hand-overs have no context-map row: the ready lab environment from Tools-development sandboxes to Onboarding & capability assessment (Talent Development); the same to Mentoring & skill growth (`tech:journey/mentoring-and-skill-growth`, stage 2); and sandboxes for the tool development of other domains (Knowledge Engineering, AI & Agent Engineering, Architecture & Standards, Delivery Practices & Tooling), which the journey map shows in many journeys. The only recorded row runs to Technology research & experiments, inside the same domain.

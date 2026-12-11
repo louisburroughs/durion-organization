@@ -71,7 +71,7 @@ This is an **agreed message**: the team sends what it has decided, and the Manag
 | The team has no standing structure or has not agreed the bonus portion, or its consensus on either fails | `pt.not-ready.bonus-structure-not-agreed`; `pt.not-ready.bonus-portion-not-agreed` | Nothing: nothing is sent, and nothing is paid while consensus fails (Human Resources 13) |
 | Allocations arrive without a recorded consensus decision | Management's code (proposed by `mgmt-human-resources`: mgmt.not-ready.bonus-allocation-decision-not-recorded) | Payroll pays nothing on them; the team sends the decision's id or reaches consensus first |
 | A correction would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | Nothing: the correction is not sent; the allocations already sent stand |
-| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` | Nothing until the open question is answered |
+| An allocation is for a person whose membership changed within the period | `pt.undecided.bonus-coverage-on-membership-change` | Leavers are covered pro rata (P-58, K-15); nothing for the part-period count until the open question is answered |
 | An allocation fails Payroll & benefits' check of facts, or cannot be paid | Open: the code belongs to `mgmt:catalog/contract/bonus-payout` (expected id) | Payroll returns only the failing item, with reasons; the team corrects it (Finance 3) |
 
 ## Links

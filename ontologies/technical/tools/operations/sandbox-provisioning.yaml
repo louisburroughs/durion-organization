@@ -51,7 +51,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061; Data Management & Security's answer governs, FINAL-SET A6). Point to confirm: public data and Durion's own non-personal artifacts. No context-map row carries the rule (contract open question 3)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061; Data Management & Security's answer governs, FINAL-SET A6). Point to confirm: public data and Durion's own non-personal artifacts. No context-map row carries the rule (contract open question 3)."
     outputs:
       - fact: "The ready sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -68,7 +68,6 @@ operations:
       - "tech.undecided.sandbox-infrastructure-sourcing"
       - "tech.declined.not-a-tools-development-sandbox"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/sandbox-provisioning/issue-sandbox"
     callers:
       roles:

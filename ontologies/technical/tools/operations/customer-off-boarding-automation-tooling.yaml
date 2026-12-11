@@ -63,7 +63,7 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
-        note: "An input fact. Only synthetic or made-up data and the Technical Team's own test accounts are used for testing; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
+        note: "An input fact. Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are used for testing; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
       - fact: "A change or a fault"
         from: "open"
         personal_data: false

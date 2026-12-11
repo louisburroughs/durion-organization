@@ -12,7 +12,7 @@
 #          Experimentation & Innovation 12)
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
 # The Board's escalation answers, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/REVISIT.md, E-0 to E-3):
-#          after mediation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
+#          after Business Support's consensus facilitation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
 #          where it is direction and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
 #          facilitator sends the matter and records the decision (R-55). They supersede tech-066 and Q-086/Q-087 (the team sending
 #          a matter to The Board) and the outcome being direction on every matter (Team Management 3 as worded).

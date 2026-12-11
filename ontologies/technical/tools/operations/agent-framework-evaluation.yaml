@@ -82,7 +82,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9); the trial owner judges the licence, unclear terms go to Contract counsel (R-52); only synthetic or made-up data and the Technical Team's own test accounts go into the sandbox (P-78)."
+    open_note: "Contract open question 5: how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9); the trial owner judges the licence, unclear terms go to Contract counsel (R-52); only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts go into the sandbox (P-78)."
 
   - id: "tech:operation/agent-framework-evaluation/record-framework-evaluation"
     purpose: "Record the Agent tooling engineer's judgement of a candidate's fit for teams, favourable or not, with the reasons."

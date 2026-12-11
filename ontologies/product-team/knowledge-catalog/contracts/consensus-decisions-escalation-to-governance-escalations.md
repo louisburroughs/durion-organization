@@ -16,7 +16,7 @@ sources: [ontologies/product-team/domain-models/context-map.md, ontologies/manag
 
 # Consensus decisions & escalation to Governance, escalations: cross-domain contract
 
-Promises Governance (Management Team) that an issue of a Product Team reaches it only on a member's decision to escalate, and only after Business Support's consensus facilitation (a Coaching & Advice member outside the debate helps the team reach consensus, K-01) has failed (any matter; Strategy & Governance 7); and promises the team that the Management Team's decision comes back on this row: it binds the team, except on a hiring decision, where it is direction and not the team's decision (The Board, E-0 to E-3, 10 December 2026). The team never sends a matter to The Board. It covers the **escalations** part of the link only; limits and contract signature, which the same row carries, are not covered here.
+Promises Governance (Management Team) that an issue of a Product Team reaches it only on a member's decision to escalate, and only after Business Support's consensus facilitation (a Coaching & Advice member outside the debate helps the team reach consensus, K-01) has failed (any matter; Strategy & Governance 7); and promises the team that the Management Team's decision comes back on this row: it binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team (The Board, E-0 to E-3, 10 December 2026). The team never sends a matter to The Board. It covers the **escalations** part of the link only; limits and contract signature, which the same row carries, are not covered here.
 
 ## Context-map link realized
 
@@ -41,7 +41,7 @@ Consensus decisions & escalation (Product Team, Management domain) owns what is 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The Management Team's decision | The decision on the escalated matter, reached by Management Team consensus; it binds the team, except on a hiring decision, where it is direction that returns the matter to the team (E-2; decisions of 5 December 2026). Where the Management Team could not reach consensus and The Board weighed in, the referral is recorded on the Management side (E-3) | Open | Before the team takes the matter up again |
+| The Management Team's decision | The decision on the escalated matter, reached by Management Team consensus; it binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team (E-2; decisions of 5 December 2026). Where the Management Team could not reach consensus and The Board weighed in, the referral is recorded on the Management side (E-3) | Open | Before the team takes the matter up again |
 
 ## Permitted interactions
 
@@ -50,7 +50,7 @@ This is an **agreed message** from the team to the Management Team, on the team'
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Consensus decisions & escalation (Product Team) | Escalate an issue the team cannot resolve by consensus, once facilitation has failed, on any member's decision, sent by the Consensus facilitator; record the Management Team's decision as the Management Team's and take it back to the team (E-3) | Escalate any matter before consensus facilitation has been tried; escalate a reserved matter, which is referred instead (Strategy & Governance 7); pass on the content of coaching; send a matter to The Board (E-0); record the Management Team's decision as the team's own consensus; treat the decision on an escalated hiring decision as the team's decision, open a vacancy on it or hand anybody over for employment on it (Management domain map, Decisions from review, 5 December 2026; E-2) |
-| Governance (Management Team) | Decide the escalated matter by Management Team consensus; the decision binds the team, except on a hiring decision, where it is direction (E-2); where the Management Team cannot reach consensus, take it to The Board and record that on the Management side (E-0, E-3) | Make the team's decision to open a vacancy or its selection: the outcome "only returns the matter to the team" (5 December 2026, kept by E-2) |
+| Governance (Management Team) | Decide the escalated matter by Management Team consensus; the decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team (E-2); where the Management Team cannot reach consensus, take it to The Board and record that on the Management side (E-0, E-3) | Make the team's decision to open a vacancy or its selection: the outcome "only returns the matter to the team" (5 December 2026, kept by E-2) |
 
 The Management Team learns which earlier steps have been taken from Business Support, never the content of coaching (Business Support domain map, Decisions from review, "What is shared on escalation?"); that is a separate link, not this one.
 

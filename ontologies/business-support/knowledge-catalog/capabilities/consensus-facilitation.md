@@ -80,7 +80,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Contract
 
-[`../contracts/consensus-facilitation.md`](../contracts/consensus-facilitation.md) (draft). Cross-domain contracts, one per drawn row, each carrying the event "help has ended" (third open register, bss3-042): [to a Product Team](../contracts/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation.md), [to the Technical Team](../contracts/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation.md), [to the Business Support Team's own Consensus decisions & escalation](../contracts/&-consensus-decisions-escalation-consensus-facilitation.md), [to the Management Team](../contracts/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching.md).
+[`../contracts/consensus-facilitation.md`](../contracts/consensus-facilitation.md) (draft). Cross-domain contracts, one per drawn row, each carrying the event "help has ended" (third open register, bss3-042): [to a Product Team](../contracts/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation.md), [to the Technical Team](../contracts/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation.md), [to the Business Support Team's own Consensus decisions & escalation](../contracts/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation.md), [to the Management Team](../contracts/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching.md).
 
 ## Open questions
 

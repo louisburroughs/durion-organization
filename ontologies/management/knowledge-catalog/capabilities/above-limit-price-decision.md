@@ -57,11 +57,11 @@ Settled by open register 2 (10 December 2026, mgmt2-058):
 
 - No separate count of exceptions to the team pricing limit is recorded. Each above-limit price decision is already a recorded exception here, and stage 1 of `mgmt:journey/delegated-limit-setting` ("Collection of evidence on current limits") reads the number of exceptions from these records as evidence that a limit may no longer fit (*Proposal* of `mgmt-strategy-governance`, carried in the final answer). Pricing & subscriptions records no count and owes no report.
 
-Set by The Board as draft policy content (10 December 2026, P-31; the percentages are `mgmt-strategy-governance`'s proposal, with no stated source): the team pricing limit is a discount up to 20% off the published price, and a credit or refund up to one month's fees; The Board sets an upper dollar cap at the first operating budget.
+Set by The Board as draft policy content (10 December 2026, P-31; the percentages are `mgmt-strategy-governance`'s proposal, with no stated source): the team pricing limit is a discount up to 20% off the published price, and a credit or refund up to one month's fees; the Management Team sets an upper dollar cap at the first operating budget (The Board, K-18, 10 December 2026: not The Board, as P-31 first said).
 
 Not settled; each is an open question:
 
-- The upper dollar cap (set by The Board at the first operating budget), and publication of the limit in the service catalog.
+- The upper dollar cap (set by the Management Team at the first operating budget; K-18, 10 December 2026), and publication of the limit in the service catalog.
 - What happens to the team's running commitments when the limit later changes.
 
 ## Rules it depends on

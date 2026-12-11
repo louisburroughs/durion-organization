@@ -1,5 +1,5 @@
 ---
-id: bss:catalog/contract/&-consensus-decisions-escalation-consensus-facilitation
+id: bss:catalog/contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
 status: draft
 steward: TBD
 version: 0.1.0

@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built trail tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built trail tooling's completeness, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1, 2 and 4: route of a team's need, retention rules for agent logs, and corporate systems. Settled: the split with observability (AI & Agent Engineering 6); test data is synthetic or made-up data and the Technical Team's own test accounts only (P-78, third open register)."
+    open_note: "Contract open questions 1, 2 and 4: route of a team's need, retention rules for agent logs, and corporate systems. Settled: the split with observability (AI & Agent Engineering 6); test data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only (P-78, third open register)."
 
   - id: "tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling"
     purpose: "Approve built trail tooling as complete, so that Product Teams can rely on it to trace their agents."

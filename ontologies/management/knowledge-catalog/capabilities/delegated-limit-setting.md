@@ -28,9 +28,9 @@ Sets the limits for outside buying, delegated contract signature and team pricin
 The limits now have **draft values**, set by The Board as policy content on 10 December 2026 (open register 3, P-31: the recommended option, relative to budget; the percentages are `mgmt-strategy-governance`'s proposal and rest on no stated source):
 
 - **Outside buying:** one purchase up to 10% of the team's approved yearly budget.
-- **Delegated signature:** within that limit, a term of 12 months or less, on standard terms. A customer contract is measured by its total value over the committed term after discounts; any contract with terms outside the published standard terms (liability, indemnity, extra credits, termination rights) goes higher whatever its value (P-62).
+- **Delegated signature:** within that limit, a term of 12 months or less, on standard terms. The limit applies to purchases only; a customer contract follows the approval of Sales & customer contracts (The Board, K-17, 10 December 2026). A customer contract is measured by its total value over the committed term after discounts; any contract with terms outside the published standard terms (liability, indemnity, extra credits, termination rights) goes higher whatever its value (P-62).
 - **Team pricing:** a discount up to 20% off the published price; a credit or refund up to one month's fees. A negotiated discount counts as price; a non-price term counts against the signature limit; the Account executive may agree alone only terms within agreed plans and a discount range the team set by consensus (P-63). A credit or refund is measured as the 12-month total of discretionary credits and refunds to the same customer; credits promised in the signed contract do not count (P-64).
-- **Upper cap:** The Board sets an upper dollar cap at the first operating budget. No figure is given.
+- **Upper cap:** the Management Team sets an upper dollar cap at the first operating budget (The Board, K-18, 10 December 2026: not The Board, as P-31 first said). No figure is given.
 
 Business Support buying outside help or an outside training programme has no separate limit (P-05); nor has a Product Team's own AI model provider account (P-07), nor paid training in the Technical Team beyond its agreed training budget line (P-82, the Technical Team's). The values are drafts until published in Business Support's service catalog.
 
@@ -97,7 +97,7 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 
 ## Open questions
 
-1. *Draft values set* (The Board, P-31, P-62 to P-64; see the top of this entry): relative to each team's approved yearly budget and published prices. Left open: the upper dollar cap; how P-31's "The Board sets an upper dollar cap" reads with Strategy & Governance 1 (limits are decided by the Management Team's consensus and are not in the board's reserved set), listed for confirmation.
+1. *Draft values set* (The Board, P-31, P-62 to P-64; see the top of this entry): relative to each team's approved yearly budget and published prices. Left open: the upper dollar cap's figure. Settled (The Board, K-18, 10 December 2026): the Management Team sets the cap, not The Board, so P-31's "The Board sets an upper dollar cap" is replaced and the limits stay outside the board's reserved set (Strategy & Governance 1).
 2. Settled on 7 December 2026: the Management Team decides a limit by consensus and the board does not approve it (Strategy & Governance 1).
 3. Settled on 7 December 2026: only three limits exist; there is no "spending" limit (Strategy & Governance 5). The Management context map's row to Product Teams still reads "Pricing, spending, outside-buying and signature limits out" and needs correcting.
 4. Settled on 7 December 2026: the limits are published once, through Business Support's service catalog, and Governance's record governs (Strategy & Governance 5). The same context-map row still sends the limits to Product Teams directly.

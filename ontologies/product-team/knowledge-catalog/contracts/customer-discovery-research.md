@@ -77,7 +77,7 @@ It promises nothing about how many customers took part.
 ## Rules enforced
 
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 4 (points 2 and 4 of the policy: every team, accepted as given). The policy states no requirement and no law.
-- Guarantees 7 and 8 rest on The Board's answers P-57 and P-52 (open register 3, `FINAL-SET.md` section 4), draft policy content not yet written as a catalog policy entry.
+- Guarantees 7 and 8 rest on The Board's answers P-57 and P-52 (open register 3, `FINAL-SET.md` section 4), draft policy content not yet written as a catalog policy entry. P-52's periods govern recordings (90 days) and masked notes (2 years); P-12's 12 months governs other raw material (The Board, K-20, 10 December 2026).
 - No Product Team policy or invariant exists for this capability. Guarantee 3 upholds the split the journey map and context map show (needs for the roadmap come from Customer need synthesis as "feedback & needs"); guarantee 5 upholds the domain map's "The Management Team decides whether to authorize a new venture". Neither has a catalog entry.
 
 ## Related capabilities

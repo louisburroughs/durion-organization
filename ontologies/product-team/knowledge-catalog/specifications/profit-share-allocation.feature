@@ -68,8 +68,9 @@ Feature: Profit share allocation
     Given the Product Team has not reached consensus on the split for the period
     When the team's bonus allocations are looked for
     Then nothing is sent toward Bonus payout for the period
-    And the matter follows the common route: Business Support's mediation, then the Consensus facilitator sends it to the Management Team for a decision
-    And the Management Team's decision binds the team
+    And the matter follows the common route: Business Support's facilitation, then the Consensus facilitator sends it to the Management Team for a decision
+    And the Management Team's decision binds the team only because the team and facilitation have both failed to agree
+    And an allocation the team agrees needs no outside approval
 
   # Decision: Management other 18
   Scenario: A member with a stake particular to them stands aside

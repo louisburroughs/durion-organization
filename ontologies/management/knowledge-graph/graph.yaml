@@ -5156,7 +5156,7 @@ nodes:
         - name: "Request to use emergency access"
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Recovery and hand-over to the authorised holder"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
+          roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Record and reset after use"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/security-incident-responder"]
   - id: mgmt:journey/workplace-records-hold-and-retention
@@ -5220,12 +5220,12 @@ nodes:
           when: "The vendor is used by one subdomain only"
           from_stage: 5
           rejoins: false
-          decision: ""
+          decision: "Management decisions-steward-survey.md, third open register, mgmt3-032 (10 December 2026); branch names confirmed by The Board, K-25 (CONFIRMATIONS-3.md, 10 December 2026)"
         - key: wider-vendor
           when: "The vendor is used by more than one subdomain, or by the corporation as a whole"
           from_stage: 5
           rejoins: false
-          decision: ""
+          decision: "Management decisions-steward-survey.md, third open register, mgmt3-032 (10 December 2026); branch names confirmed by The Board, K-25 (CONFIRMATIONS-3.md, 10 December 2026)"
       stages:
         - name: "Requirements and sourcing"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-planner"]
@@ -5482,13 +5482,13 @@ nodes:
   - id: mgmt:journey/escalated-deadlock-resolution
     type: Journey
     label: "Resolving a team's deadlock"
-    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3, open-register-3/REVISIT.md)."
+    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team only on a decision that belongs to the team, after the team and Business Support's facilitation have both failed; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3 and K-03, open-register-3/REVISIT.md and CONFIRMATIONS-3.md)."
     props:
       status: candidate
       basis: proposal
       kind: event
       trigger: "A team cannot reach consensus on a matter"
-      outcome: "The matter is resolved, by the team or by the Management Team's decision (binding, except on a hiring decision, where it is direction), recorded, and the team carries out the outcome"
+      outcome: "The matter is resolved, by the team or by the Management Team's decision (binding only on a decision that belongs to the team after facilitation failed; on a hiring decision, input), recorded, and the team carries out the outcome"
       hands_from: ["Consensus decision in each team (pt:journey/consensus-decision and the Team Management domains of Business Support and the Technical Team)"]
       hands_to: ["The team concerned: carrying out of the outcome"]
       stages:
@@ -14462,7 +14462,7 @@ nodes:
   - id: mgmt:capability/corporate-bonus-rule-setting
     type: Capability
     label: "Corporate bonus rule setting"
-    description: "Sets and maintains the corporate bonus rules that Payroll & benefits checks (eligibility as a current employee and team member, the bonus portion of a team's allocation); the rules' content is policy."
+    description: "Sets and maintains the corporate bonus rules that Payroll & benefits checks (eligibility as an employee on payroll, or a leaver paid pro rata, and a team member; the bonus portion of a team's allocation); the rules' content is policy."
     props:
       status: candidate
       basis: proposal
@@ -19579,7 +19579,7 @@ edges:
     to: mgmt:capability/escalated-deadlock-resolution
     type: relates_to
     props:
-      role: "Framing of the escalated decision with the conflict-of-interest rule applied"
+      role: "Framing of the escalated decision with the conflict-of-interest rule applied; records the referral to The Board when the Management Team cannot agree (K-07)"
   - from: mgmt:role/chief-technology-officer
     to: mgmt:capability/escalated-deadlock-resolution
     type: relates_to
@@ -37643,7 +37643,7 @@ edges:
       stage: 5
       branch: "single-subdomain-vendor"
       adds: true
-      basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-032; branch names are a Proposal until The Board confirms)"
+      basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-032; branch names confirmed by The Board, K-25, 10 December 2026)"
   - from: mgmt:journey/corporate-vendor-lifecycle
     to: mgmt:capability/corporate-vendor-management
     type: uses
@@ -37651,7 +37651,7 @@ edges:
       stage: 5
       branch: "wider-vendor"
       adds: true
-      basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-032; branch names are a Proposal until The Board confirms)"
+      basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-032; branch names confirmed by The Board, K-25, 10 December 2026)"
   - from: mgmt:role/investor-relations-officer
     to: mgmt:capability/financing-counsel-instruction
     type: relates_to

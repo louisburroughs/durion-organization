@@ -59,14 +59,13 @@ Settled by recorded decisions:
 - Records held in a sandbox are within the reach of the retention schedule and legal holds, and the holder carries the rule out (Business Support and Technical domain maps, Decisions from review, "How far do legal holds and the retention schedule reach?"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). So a record under a legal hold is not disposed of while the hold applies, and a record is not disposed of before the published period for its kind has passed.
 - **Records still to be kept leave a retiring sandbox.** When a sandbox is retired, records still to be kept (under a hold, or within their period) move to a Technical Team record store under Records management & retention's rules, so the sandbox can be retired (steward survey decision, Experimentation & Innovation 1). The record store sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention (open register, tech-047). It is read-only, readable only by the Sandbox steward and the role that made the record, and every read is logged; write-ups are kept while their item is in the register plus one year, agent logs for 90 days, and a legal hold overrides both (The Board, P-71, tech3-054, 10 December 2026; needs evidence).
 - **Unattended upkeep stays inside the limits The Board set** (P-76, tech3-059, 10 December 2026): patches and minor updates, rebuilds from the recorded definition, and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap; anything else is done by a person; a person reviews afterwards. Until the cap's figure is set, nothing is updated or retired with no person present.
-- **Only synthetic data and the team's own test accounts are in a sandbox.** No customer or personal data (The Board, P-78, tech3-061; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4).
+- **Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) are in a sandbox.** No customer or personal data (The Board, P-78, tech3-061; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4).
 
 Not settled by any recorded decision; each is an open question:
 
 - No period is set for kinds of record a sandbox holds other than write-ups and agent logs (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1). Nothing is disposed of on an assumed period.
 - The figure of the monthly spending cap (Open questions, 2).
 - A sandbox is used for more than one piece of tooling or experiment, and only one of them is retired.
-- Whether public data and Durion's own non-personal artifacts may be in a sandbox (point to confirm; sandbox policy, point 4).
 
 ## Rules it depends on
 

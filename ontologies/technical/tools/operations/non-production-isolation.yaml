@@ -43,7 +43,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061). Point to confirm: public data and Durion's own non-personal artifacts. No context-map row carries the rule (contract open question 1)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061). Point to confirm: public data and Durion's own non-personal artifacts. No context-map row carries the rule (contract open question 1)."
     outputs:
       - fact: "The isolated sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -55,7 +55,6 @@ operations:
       - "tech.not-found.isolation-rules-not-available"
       - "tech.declined.sandbox-connection-to-production"
       - "tech.declined.data-not-allowed-in-sandbox"
-      - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/non-production-isolation/record-sandbox-isolated"
     callers:
       roles:
@@ -86,7 +85,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "When the finding is about data: anything other than synthetic or made-up data and the Technical Team's own test accounts is a breach (P-78); public data and Durion's own non-personal artifacts are a point to confirm (contract open question 1)."
+        note: "When the finding is about data: anything other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is a breach (P-78); public data and Durion's own non-personal artifacts are a point to confirm (contract open question 1)."
     outputs:
       - fact: "A recorded isolation breach"
         to: "tech:role/sandbox-steward"

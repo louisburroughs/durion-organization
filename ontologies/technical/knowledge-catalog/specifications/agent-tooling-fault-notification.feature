@@ -74,8 +74,8 @@ Feature: Agent tooling fault notification
     When the fault notice is approved
     Then the finding is referred to Business Support's Vulnerability tracking
 
-  Scenario: Only synthetic data is used to reproduce a fault
+  Scenario: Only allowed data is used to reproduce a fault
     Given a fault from a Product Team's agent incident is to be reproduced in a tools-development sandbox
     When customer or personal data from the incident is offered
     Then the data does not go into the sandbox
-    And the fault is reproduced only with synthetic or made-up data and the Technical Team's own test accounts
+    And the fault is reproduced only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts

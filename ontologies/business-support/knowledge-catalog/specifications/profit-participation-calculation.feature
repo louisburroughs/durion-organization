@@ -90,5 +90,5 @@ Feature: Profit participation calculation
   Scenario: A credit or refund counts in the period the books record it
     Given a service credit or refund to a customer of the team's product is recorded in the books in a later period
     When the team's profit participation is calculated
-    Then the credit or refund lowers revenue, and so profit and participation, only in the period the books record it
+    Then the credit or refund counts as a cost, and so lowers profit and participation, only in the period the books record it
     And no closed period is reopened for it

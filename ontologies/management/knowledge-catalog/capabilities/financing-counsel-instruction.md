@@ -42,7 +42,7 @@ Candidates; none is agreed. **The role that instructs financing counsel is answe
 - The graph's accountable role is still the Treasurer alone (The Board, 9 December 2026, point 22); the split by kind is a graph change listed for the steward.
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase.
 - **Outside financing counsel** (The Board, R-19, item mgmt3-096; recommended option): a new candidate role, held by an outside firm engaged through Corporate purchasing. It is not yet a node in the graph and has no id here; it receives the instruction and acts for the corporation, and instructs nobody.
-- The CEO signs financing documents, as the board authorises (The Board, R-03, item bss3-071). This is the financing documents, not the engagement with the firm (open question 2). Listed for confirmation against Finance & Investor Relations 2 (`open-register-3/FINAL-SET.md` section 9, point 5).
+- The CEO signs financing documents, as the board authorises (The Board, R-03, item bss3-071). This is the financing documents, not the engagement with the firm (open question 2). The Board confirmed on 10 December 2026 (K-12) that R-03 and Finance & Investor Relations 2 read together: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support.
 - Legal advises on request through Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) and does not instruct (open register items mgmt-057, bss-119 and bss-120).
 
 ## How it is done

@@ -81,7 +81,7 @@ Feature: Credit and refund advice
   Scenario: A credit or refund counts in profit participation through the P&L
     Given the team asks what a service credit or refund does to its profit participation
     When the advice on the financial effect is given
-    Then the advice states that the credit or refund lowers revenue in the period the books record it
+    Then the advice states that the credit or refund is booked as a cost in the period the books record it
     And that it so lowers that period's profit and the team's profit participation
     And that a closed period is never reopened
     And no profit participation figure is calculated or issued by the advice

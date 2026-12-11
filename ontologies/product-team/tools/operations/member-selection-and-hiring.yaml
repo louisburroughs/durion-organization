@@ -108,7 +108,7 @@ operations:
       Use it once the team's consensus decision on the interviewed candidates has ended, in a selection or in no decision.
     when_not_to_use: >-
       Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected. The selection is never delegated to one member (steward survey, Management 1); a reference check is part of the team's selection, and no Business Support role takes part in it (Management 4).
-      Never use it to record the outcome of consensus facilitation or of an escalation as the team's selection: that outcome is direction and only returns the matter to the team, which must then reach consensus on a candidate itself (decision of 5 December 2026).
+      Never use it to record the outcome of consensus facilitation or of an escalation as the team's selection: that outcome is input and only returns the matter to the team, which must then reach consensus on a candidate itself (decision of 5 December 2026).
       It does not employ the person and makes no offer of employment.
     inputs:
       - fact: "A vacancy the team agreed by consensus to open, opened within corporate hiring procedures, for a published role"

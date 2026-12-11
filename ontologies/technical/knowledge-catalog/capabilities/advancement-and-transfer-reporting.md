@@ -125,7 +125,7 @@ No law is stated here. Which rules bear on passing an employee's development and
 ## Open questions
 
 1. *Closed (Talent Development 5):* named for an advancement or a transfer, where employment changes; counts otherwise.
-2. *Closed (tech-064; P-80, third open register):* what a long-unselected ready member is, is decided (see Exceptions), and the period is 12 months. The gap at stage 1 of `tech:journey/unselected-ready-member` can be removed (for the Technical steward). Noted: a finding lapses after the same 12 months, so the two periods meet; whether they run from different starts is not recorded.
+2. *Closed (tech-064; P-80, third open register):* what a long-unselected ready member is, is decided (see Exceptions), and the period is 12 months. The gap at stage 1 of `tech:journey/unselected-ready-member` can be removed (for the Technical steward). Settled (The Board, K-22, 10 December 2026): a finding renewed before it lapses counts as current, so the 12-month wait can pass.
 3. *Closed (Talent Development 1):* the Technical Team decides an advancement by consensus; the outcome exists once that consensus is recorded.
 4. *Closed (Talent Development 6):* a persistent mentor shortfall is reported here, as Mentor capacity monitoring states it against the measure the team sets; escalation follows only a failed consensus. The context-map row "advancement & transfer outcomes" does not yet name the shortfall. Needs agreement from `tech-team-management`.
 5. **When reporting happens:** on each outcome, at a reporting point, or both (gap, `tech:journey/advancement-and-transfer-reporting`, stage 1).

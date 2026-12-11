@@ -59,7 +59,7 @@ The decision is in the team's decision record and members can find it; the entry
 Settled by the sources:
 
 - **No consensus.** A matter the team has not reached consensus on is not recorded as a decision of the team (`pt:catalog/invariant/consensus-not-voting`, points 1 and 3; common consensus contract, guarantees 1 and 3).
-- **Outcome of an escalation on a hiring decision.** It is direction to the team and only returns the matter to it (Management domain map, Decisions from review, 5 December 2026; common consensus contract, guarantee 8). It is therefore not recorded as a decision of the team.
+- **Outcome of an escalation on a hiring decision.** It is input to the team (K-03) and only returns the matter to it (Management domain map, Decisions from review, 5 December 2026; common consensus contract, guarantee 8). It is therefore not recorded as a decision of the team.
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "Records management & retention sets the rules and whoever holds the record carries them out" (Technical domain map, Decisions from review; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2). The decision record is not disposed of while a hold covers it.
 
 Not settled; each is an open question below: how a recorded decision is revisited or replaced; what the review afterwards does with a wrong entry; how long the record is kept; whether outcomes the team did not reach itself (an escalation's outcome on other matters, a binding emergency decision) are kept here and how they are marked; whether a declared interest or a standing-aside is recorded; who may read the record.
@@ -70,7 +70,7 @@ No new rule is written for this capability.
 
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (`pt:catalog/invariant/consensus-not-voting`, Product Team, draft; it applies to the Technical Team through the domain map's Consensus decisions & escalation): only a decision reached by consensus is a decision of the team, so only that is recorded as one.
 - [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, Business Support, draft): the team carries out the schedule and any hold on its decision record; it sets neither.
-- [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md) contract, guarantee 8 (decision of 5 December 2026): an escalation's outcome on a hiring decision is direction, not the team's decision.
+- [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md) contract, guarantee 8 (decision of 5 December 2026): an escalation's outcome on a hiring decision is input, not the team's decision.
 
 ## Used by
 

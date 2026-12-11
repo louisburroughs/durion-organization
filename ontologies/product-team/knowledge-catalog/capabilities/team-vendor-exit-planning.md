@@ -66,7 +66,7 @@ Candidate, from the graph:
 - **Provider:** in-house.
 - **Reason given in the graph:** "AI can assess dependency and draft exit plans from contracts and usage; the team approves which risks to accept."
 
-The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. This capability drafts and approves the team's own dependency assessment and exit plan; Business Support hands over advice only (Finance 15). Changed by The Board's role answer R-37 (third open register, 10 December 2026): the exit plan is approved by the team's consensus, as are a renegotiation and an exit; the Team purchasing coordinator prepares the plan and the Consensus facilitator records the decision (R-34). This replaces the reading of Finance 7 (plans stand on the accountable role's approval) for exit plans, and the collision is listed for The Board's confirmation.
+The reason says "the team approves"; the accountable role in the graph is the Team purchasing coordinator. This capability drafts and approves the team's own dependency assessment and exit plan; Business Support hands over advice only (Finance 15). Changed by The Board's role answer R-37 (third open register, 10 December 2026): the exit plan is approved by the team's consensus, as are a renegotiation and an exit; the Team purchasing coordinator prepares the plan and the Consensus facilitator records the decision (R-34). This replaces the reading of Finance 7 (plans stand on the accountable role's approval) for exit plans, The Board confirmed on 10 December 2026 that R-37 governs: a vendor exit plan, renegotiation and exit rest on the team's consensus (K-14).
 
 ## Starts when
 

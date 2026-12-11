@@ -111,7 +111,7 @@ operations:
     kind: query
     when_to_use: >-
       Use it when a member of the Management Team needs to read what a member's TMLU says (The Board's role
-      answer R-17, mgmt3-094, 10 December 2026: every Management Team member may read every member's TMLU content).
+      answer R-17, mgmt3-094, 10 December 2026: every Management Team member may read every member's TMLU content; safeguards, K-09: reads only for the team's own work, every read logged, no AI agent reads the content, no copies).
     when_not_to_use: >-
       Never for anyone outside the Management Team, and never by an AI agent, which reads facts only
       (check-member-tmlu-record; open register mgmt2-064). It copies nothing out of the team's own records.
@@ -137,7 +137,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "R-17 names every Management Team member, but the graph has no role for a team member as such, so the caller listed is a candidate only. R-17 is a point to confirm with The Board for personal data (FINAL-SET section 9, point 2); Data Management & Security has not reviewed it."
+    open_note: "R-17 names every Management Team member, but the graph has no role for a team member as such, so the caller listed is a candidate only. The Board confirmed R-17 with safeguards (K-09, 10 December 2026): reads only for the team's own work, every read logged, no AI agent reads the content, no copies. Data Management & Security has not reviewed it."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."

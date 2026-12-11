@@ -53,7 +53,7 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: always
-        note: "Values decided (third open register, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap set by The Board at the first operating budget. Not yet published; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
+        note: "Values decided (third open register, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap set by the Management Team at the first operating budget. Not yet published; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
       - fact: "The pricing option whose effect Revenue expectation forecasting asks for"
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false

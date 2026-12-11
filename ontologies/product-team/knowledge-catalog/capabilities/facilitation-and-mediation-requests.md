@@ -29,7 +29,7 @@ sources:
 
 Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. The team and its members stay the ones who settle it.
 
-The id keeps the word "mediation" from before the Business Support decision that it does not mediate; ids are stable and only the label changed. This capability is the asking. The facilitation, the coaching and the advice are Business Support's capabilities; the decision is the team's (Consensus decision-making); taking an unresolved issue to the Management Team is Deadlock escalation.
+The id keeps the word "mediation" from before the Business Support decision that it does not mediate; ids are stable and only the label changed. The Board confirmed on 10 December 2026 (K-01) that the "mediation" in the escalation path means this facilitation: a Coaching & Advice member, outside the debate, helps the team reach consensus, and Business Support carries no messages between sides. This capability is the asking. The facilitation, the coaching and the advice are Business Support's capabilities; the decision is the team's (Consensus decision-making); taking an unresolved issue to the Management Team is Deadlock escalation.
 
 ## Where it sits
 

@@ -71,7 +71,7 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- What is transferred in a trial, and whether a copy of a product's own application may be used (Open questions 3). Customer and personal data may not (P-78).
+- What is transferred in a trial (Open questions 3).
 - How the replacement vendor reaches this subdomain (Open questions 4). The declared change comes on the two-way row with Shared services management (tech3-043).
 
 ## Rules it depends on
@@ -97,12 +97,12 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None intended. A trial transfer concerns a method and a technology, not a person. No customer or personal data enters the sandbox: only synthetic or made-up data and the Technical Team's own test accounts (The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Whether a copy of a product's own application may be used is a point to confirm (`tech.undecided.sandbox-data-rules-not-stated`, narrowed).
+None intended. A trial transfer concerns a method and a technology, not a person. No customer or personal data enters the sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Public data and Durion's own non-personal artifacts are also allowed, never customer or personal data (K-21); whether a copy of a product's own application counts as a non-personal artifact is not stated.
 
 ## Open questions
 
 1. **What a trial is judged against: settled in principle.** The steward survey decision (Experimentation & Innovation 9) sets the measure: the product's catalog and graph before the transfer, with the same concepts, rules and contracts and their specifications still passing. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (code `tech.not-ready.ontology-check-missing`, proposed). **Who runs the check in a Technical Team trial: settled** (open register 2, FINAL-SET tech2-041): where a catalog exists, Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering) run it, as at stage 4 of `tech:journey/migration-method-development`; this capability only reads the result and runs no check of its own. The decision notes that it needs agreement from `tech-knowledge-engineering`. Which role runs the check is a role question (parked).
 2. **Tried before supplied: settled** (steward survey decision, Experimentation & Innovation 8). A method for a mandatory change is supplied only after a trial here; a declined trial means it is revised, not supplied. `mgmt:journey/mandatory-cross-team-change` still has no trial stage (a graph change listed in the survey knock-on notes).
-3. **What is transferred.** Whether a trial moves a sample application built for the trial or a copy of a product's own application is not recorded. Its data is decided (The Board, P-78): synthetic or made-up data and the Technical Team's own test accounts only. Whether a product's own application may enter is a point to confirm.
+3. **What is transferred.** Whether a trial moves a sample application built for the trial or a copy of a product's own application is not recorded. Its data is decided (The Board, P-78, K-21): synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only; whether a copy of a product's own application counts as a non-personal artifact is not stated.
 4. **Inputs from outside the domain.** *Settled for the declared change* (tech3-043, third open register): the two-way row of the Technical context map with Shared services management carries the declared change and the method. The replacement vendor or component (Component sourcing, Architecture & Standards) still reaches this subdomain by no context-map row (Cross-team migration method, open question 5). Existing code `tech.undecided.migration-method-route-not-agreed`, narrowed.
 5. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

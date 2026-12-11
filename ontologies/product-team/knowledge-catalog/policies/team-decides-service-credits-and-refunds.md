@@ -29,9 +29,9 @@ Draft. Not agreed until a steward approves it.
 3. **Central billing issues.** The Management Team issues the decided credit or refund through central billing, in Revenue collection & billing operations. The team issues nothing itself.
 4. **Business Support advises, in two places.** Contract support advises on what the contract obliges; Pricing, budgeting & expense advisory advises on the financial effect. The team decides.
 5. **How a credit or refund is measured against the limit** (draft, The Board, 10 December 2026; open register 3, P-64). A credit or refund counts as its amount plus every other discretionary credit or refund to the same customer in the last 12 months. Credits promised in the signed contract do not count.
-6. **The limit's value for credits and refunds** (draft, The Board, 10 December 2026; open register 3, P-31). A credit or refund up to one month's fees is within the team pricing limit. The Board sets an upper dollar cap at the first operating budget. Governance sets the limit (point 2); this point records the value The Board chose, which is not yet published in the service catalog.
+6. **The limit's value for credits and refunds** (draft, The Board, 10 December 2026; open register 3, P-31). A credit or refund up to one month's fees is within the team pricing limit. The Management Team sets the upper dollar cap at the first operating budget (K-18). Governance sets the limit (point 2); this point records the value The Board chose, which is not yet published in the service catalog.
 7. **Above the limit, the Management Team decides** (steward survey, Finance 11; open register 3, pt3-025 and R-31). The team sends the planned credit or refund to Governance as a request; the CEO decides, and the Corporate secretary records the exception and returns it to the team. The recorded exception goes to central billing together with the credit or refund.
-8. **Effect on profit participation** (draft, The Board, 10 December 2026; open register 3, P-20). A credit or refund lowers revenue in the period the books record it, so it lowers that period's profit and profit participation. A closed period is never reopened.
+8. **Effect on profit participation** (draft, The Board, 10 December 2026; open register 3, P-20). A credit or refund is booked as a cost in the period the books record it (Finance 10; The Board, K-23, 10 December 2026, replacing the wording "lowers revenue"), so it lowers that period's profit and profit participation. A closed period is never reopened.
 
 ## Where it comes from
 
@@ -51,7 +51,7 @@ Draft. A policy, not an invariant: Durion's choice of where a decision sits and 
 
 ## What this entry does not say
 
-- The upper dollar cap on the limit (set by The Board at the first operating budget), or what "one month's fees" means exactly (which month; whether taxes count).
+- The upper dollar cap on the limit (set by the Management Team at the first operating budget (K-18)), or what "one month's fees" means exactly (which month; whether taxes count).
 - Whether points 5 and 6 are published in the service catalog: until they are, no credit or refund can be checked against them.
 - Whether the decision is one role's or the team's collective decision by consensus. The graph gives a candidate accountable role and a candidate mode; no domain-map line says which credit or refund matters, if any, are collective.
 - Who decides the final credits or refunds when a product is retired, sold or spun off.

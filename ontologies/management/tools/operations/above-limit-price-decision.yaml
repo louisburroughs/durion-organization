@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Draft value (The Board, P-31, 10 December 2026): a discount up to 20% off the published price; a credit or refund up to one month's fees; The Board sets an upper dollar cap at the first operating budget. A negotiated discount counts as price against this limit (P-63). Not yet published in the service catalog."
+        note: "Draft value (The Board, P-31, 10 December 2026): a discount up to 20% off the published price; a credit or refund up to one month's fees; the Management Team sets an upper dollar cap at the first operating budget (The Board, K-18, 10 December 2026: not The Board, as P-31 first said). A negotiated discount counts as price against this limit (P-63). Not yet published in the service catalog."
     outputs:
       - fact: "The review of the request"
         to: "mgmt:role/chief-executive-officer"

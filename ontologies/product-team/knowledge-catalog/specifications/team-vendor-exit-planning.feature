@@ -7,7 +7,7 @@
 # for what the capability produces.
 # The plan stands on the team's consensus: The Board's role answer R-37 (third open register, 10 December 2026;
 # ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md) replaces the Team purchasing coordinator's
-# approval drawn from Finance 15 and Finance 7. Finance 15 still holds that the team drafts its own plan and Business
+# approval drawn from Finance 15 and Finance 7 (confirmed by The Board, K-14, 10 December 2026). Finance 15 still holds that the team drafts its own plan and Business
 # Support advises only. The Team purchasing coordinator prepares the draft; the Consensus facilitator records the decision (R-34).
 # Not specified because undecided: what the plan holds when the product ends and no vendor is replaced;
 #          who carries out the exit; what a dependency assessment tests.

@@ -146,7 +146,7 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-      - fact: "Mediation and escalation when consensus fails"
+      - fact: "Facilitation and escalation when consensus fails"
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional

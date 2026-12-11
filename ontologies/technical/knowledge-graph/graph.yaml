@@ -3938,7 +3938,6 @@ nodes:
           roles: ["tech:role/sandbox-steward", "tech:role/agent-tooling-engineer", "tech:role/ontology-quality-toolsmith"]
         - name: "Isolation and security set-up"
           roles: ["tech:role/sandbox-steward", "bss:role/security-risk-architect"]
-          gap: "Rules for which data may enter a sandbox (for example no customer data) belong to Business Support's security and privacy policies and are not yet stated."
         - name: "Upkeep of the sandbox"
           roles: ["tech:role/sandbox-steward", "tech:role/technology-researcher"]
         - name: "Retirement of the sandbox"
@@ -25934,3 +25933,9 @@ edges:
     props:
       basis: "C-29; open-register-3 tech3-030"
       note: "Not requires: a team can also be rebuilt from new hires."
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: mgmt:capability/standards-publication-and-versioning
+    type: requires
+    props:
+      basis: "The Board, K-27 (mgmt3-035, A2), 10 December 2026; ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md"
+      note: "The generator tests each version against the approved permission-mapping standard; the standard must be published and versioned first (contract precondition 4)."

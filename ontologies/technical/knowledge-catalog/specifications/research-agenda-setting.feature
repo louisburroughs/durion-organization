@@ -55,7 +55,7 @@ Feature: Research agenda setting
   Scenario: When consensus on a new agenda fails, the previous agenda stands
     Given the Technical Team has an agreed research agenda
     And the team cannot reach consensus on a new agenda draft
-    When Business Support has mediated and the team still cannot agree
+    When Business Support's facilitation has been tried and the team still cannot agree
     Then the previous agreed research agenda still stands
     And the Consensus facilitator sends the matter to the Management Team
     And the agreed research agenda is the one the team reaches by consensus or the one the Management Team decides

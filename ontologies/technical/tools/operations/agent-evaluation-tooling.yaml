@@ -34,7 +34,7 @@ operations:
       Never build in a criterion of correctness: the Product Team supplies the criteria from its own
       catalog and approved standards when it runs the tooling, and drafted or proposed AI agent
       requirements are never criteria. Never build outside a tools-development sandbox or run the
-      tooling on a product. Test only with synthetic or made-up data and the Technical Team's own test accounts (P-78).
+      tooling on a product. Test only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (P-78).
     inputs:
       - fact: "The call for evaluation"
         from: "open"
@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built evaluation tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"

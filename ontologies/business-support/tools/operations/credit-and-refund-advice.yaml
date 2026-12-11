@@ -77,7 +77,7 @@ operations:
       - fact: "Advice on the financial effect: what the service credit or refund does to the team's revenue and product P&L"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
-      - fact: "Advice on the effect on profit participation: lower revenue in the period the books record the credit or refund, so lower profit and participation for that period; no closed period reopened (P-20)"
+      - fact: "Advice on the effect on profit participation: is booked as a cost in the period the books record the credit or refund, so lower profit and participation for that period; no closed period reopened (P-20)"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided)"

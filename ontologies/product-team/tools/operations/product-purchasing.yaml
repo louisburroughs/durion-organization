@@ -72,7 +72,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: the limit has no published value, and which capability holds the one check is not recorded. Its rule is decided (third open register, P-31): one purchase up to 10% of the team's approved yearly budget, under an upper dollar cap The Board sets at the first operating budget; an AI model provider account the team buys falls under the same limit (P-07). Settled (Finance 11): above the limit the team may plan the purchase and the Management Team decides it (the CEO, R-31). Above the limit and not yet decided, pt.not-ready.above-limit-item-not-decided is raised (third open register, pt3-019), replacing the Business Support code here."
+    open_note: "Contract open questions 2 and 4: the limit has no published value, and which capability holds the one check is not recorded. Its rule is decided (third open register, P-31): one purchase up to 10% of the team's approved yearly budget, under an upper dollar cap the Management Team sets at the first operating budget (K-18); an AI model provider account the team buys falls under the same limit (P-07). Settled (Finance 11): above the limit the team may plan the purchase and the Management Team decides it (the CEO, R-31). Above the limit and not yet decided, pt.not-ready.above-limit-item-not-decided is raised (third open register, pt3-019), replacing the Business Support code here."
 
   - id: "pt:operation/product-purchasing/propose-order"
     purpose: "Draft an order for a good or an outside service, for the accountable role to approve."

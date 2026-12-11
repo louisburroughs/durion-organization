@@ -23,7 +23,7 @@
 #   pt2-039, Strategy & Governance 6 and 7 as far as they concern the outcome and the board, confirmation 6,
 #   C-02, C-06 item 2 and C-32 as far as it concerns the board's answer binding a team): a team that cannot reach
 #   consensus goes to Business Support for mediation, then to the Management Team for a decision, which binds the
-#   team except on a hiring decision, where it is direction. A team never sends a matter to The Board; The Board
+#   team except on a hiring decision, where it is input. A team never sends a matter to The Board; The Board
 #   weighs in only when the Management Team cannot reach consensus, and that referral is recorded on the
 #   Management side. The Consensus facilitator sends the matter and records the Management Team's decision
 #   (E-3; R-40, R-42). hand-over-unresolved-matter and its event were removed (third open register, 10 December 2026).
@@ -152,7 +152,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when the Management Team has given its decision on an issue the team escalated, recorded apart
-      from the team's own consensus. It binds the team except on a hiring decision, where it is direction and
+      from the team's own consensus. It binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team and
       the matter goes back to the team's consensus (E-2, third open register). Any referral to The Board is
       recorded on the Management side; the Consensus facilitator records what comes back here (E-3; R-40).
     when_not_to_use: >-
@@ -166,7 +166,7 @@ operations:
         required: always
         note: "Personal data depends on the matter. Brought back by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome; Governance's event id is mgmt-strategy-governance's to name."
     outputs:
-      - fact: "The Management Team's decision, recorded as the Management Team's and binding the team; on a hiring decision, direction that returns the matter to the team"
+      - fact: "The Management Team's decision, recorded as the Management Team's and binding the team; on a hiring decision, input that returns the matter to the team"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
@@ -182,7 +182,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7), and so is what follows when the team still cannot reach consensus after the Management Team's input on a hiring decision (open question 13). Settled (E-0 to E-3, The Board, 10 December 2026): the Management Team's decision binds the team except on a hiring decision, where it is direction; a team never sends a matter to The Board. The decision is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
+    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7), and so is what follows when the team still cannot reach consensus after the Management Team's input on a hiring decision (open question 13). Settled (E-0 to E-3, The Board, 10 December 2026): the Management Team's decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team; a team never sends a matter to The Board. The decision is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
 
   - id: "pt:operation/deadlock-escalation/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

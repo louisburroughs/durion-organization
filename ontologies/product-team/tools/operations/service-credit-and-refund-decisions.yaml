@@ -59,7 +59,7 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: open
-        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count); The Board sets an upper dollar cap at the first operating budget. Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
+        note: "Draft value and measure set by The Board on 10 December 2026 (open register 3, P-31 and P-64): a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count); The Management Team sets the upper dollar cap at the first operating budget (K-18). Not yet published in the service catalog, and no row brings it here (contract open questions 1 and 3)."
       - fact: "The customer's discretionary credits and refunds in the last 12 months"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
@@ -297,7 +297,7 @@ events:
 
 open_questions:
   - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
-  - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees, with an upper dollar cap The Board sets at the first operating budget; P-64: the 12-month total for the customer, contractual credits excluded). Until they are published in the service catalog no operation can check a credit or refund against them (contract open question 1)."
+  - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees, with an upper dollar cap the Management Team sets at the first operating budget (K-18); P-64: the 12-month total for the customer, contractual credits excluded). Until they are published in the service catalog no operation can check a credit or refund against them (contract open question 1)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."

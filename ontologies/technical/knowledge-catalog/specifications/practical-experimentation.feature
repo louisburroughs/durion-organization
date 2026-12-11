@@ -71,8 +71,8 @@ Feature: Practical experimentation
     Then the question goes to Contract counsel
     And no trial starts until Contract counsel has answered
 
-  Scenario: Only synthetic data and the team's own test accounts enter the trial's sandbox
+  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) enter the trial's sandbox
     Given a trial is set up in a tools-development sandbox
     When the trial would use customer data or personal data
     Then that data does not enter the sandbox
-    And the trial runs on synthetic or made-up data or the Technical Team's own test accounts
+    And the trial runs on synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts

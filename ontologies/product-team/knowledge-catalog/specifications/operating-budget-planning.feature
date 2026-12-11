@@ -140,6 +140,6 @@ Feature: Operating budget planning
     And the members of the Product Team do not reach consensus on the draft
     Then the budget is not agreed
     And the budget is not settled by a majority vote or a tie-breaker
-    And the Product Team may ask the Business Support Team to mediate
+    And the Product Team may ask the Business Support Team to facilitate
     And an issue that stays unresolved is sent by the Consensus facilitator to the Management Team for a decision
     And the Management Team's decision binds the team

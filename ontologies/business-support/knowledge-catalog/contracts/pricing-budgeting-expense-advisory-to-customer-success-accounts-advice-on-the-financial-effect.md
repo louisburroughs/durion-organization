@@ -50,7 +50,7 @@ Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Advice on the financial effect | What the service credit or refund does to the team's revenue and product P&L | Open: yes where the request names a customer who is a person; flagged yes until decided | When the team asks (specification, scenario "A team is told the financial effect of a service credit or refund"). Service level: Open |
-| Advice on the effect on profit participation | That the credit or refund lowers revenue in the period the books record it, and so that period's profit and participation; a closed period is never reopened (capability contract, guarantee 10; third open register, P-20) | no | With the advice on the financial effect, when the team asks |
+| Advice on the effect on profit participation | That the credit or refund is booked as a cost in the period the books record it, and so that period's profit and participation; a closed period is never reopened (capability contract, guarantee 10; third open register, P-20) | no | With the advice on the financial effect, when the team asks |
 
 ## Required
 

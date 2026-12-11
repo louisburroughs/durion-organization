@@ -72,7 +72,7 @@ Not settled; each is an open question:
 
 - Whether the share may be used for anything other than payments to members.
 - A person who joined or left the team during the period.
-- Every member has a personal stake in an allocation among members; the conflict-of-interest rule is not in a catalog.
+- Every member has a personal stake in an allocation among members; the conflict-of-interest rule is not in a catalog. Settled in part (The Board, K-24, 10 December 2026): at the meeting a member with a personal stake gives facts when asked, then leaves (P-40); what is recorded follows P-27; both apply in every team. Governance's conflict-of-interest rule itself is still not in a catalog.
 - An allocation that adds up to more, or less, than the team's calculated share.
 
 ## Rules it depends on

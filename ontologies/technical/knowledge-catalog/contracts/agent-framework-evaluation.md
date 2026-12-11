@@ -68,7 +68,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 7. No recommendation is decided before the stage 2 checks are done (precondition 5; decisions-steward-survey, AI & Agent Engineering 9).
 8. Demonstration and adoption help are not done here; they are Adoption support's ("Demonstration and adoption help are left to Adoption support"; decisions-steward-survey, AI & Agent Engineering 9).
 9. Whether a framework's licence allows evaluation use without anyone signing for Durion is judged by the Agent tooling engineer as the trial owner; where the terms are unclear, they go to Contract counsel and no trial starts until the answer is back (R-52, third open register; draft; "The trial owner judges whether the licence allows evaluation use").
-10. Trial data is synthetic or made-up data and the Technical Team's own test accounts only; no customer or personal data goes into the sandbox, before or after the checks (P-78, third open register; draft; "Only synthetic data and the team's own test accounts go into a trial").
+10. Trial data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only; no customer or personal data goes into the sandbox, before or after the checks (P-78, third open register; draft; "Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) go into a trial").
 
 ## Error behaviour
 
@@ -87,7 +87,7 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | A trial is to start before the stage 2 checks and the Agent tooling engineer finds the licence terms unclear (R-52) | `tech.not-ready.trial-awaits-licence-clearance` (widening proposed, third open register) | No trial starts until Contract counsel has answered (guarantee 9) | Sends the terms to Contract counsel (Business Support Legal) and waits |
 | Customer data is to be used in a trial that starts before the stage 2 checks | `tech.declined.customer-data-in-early-trial` | No customer data is used (guarantee 6) | Runs the trial without customer data |
 | A recommendation is to be decided and the stage 2 checks are not all done | `tech.not-ready.recommendation-awaits-stage-two-checks` | No recommendation is decided (guarantee 7) | Waits for the checks |
-| Data other than synthetic or made-up data and the Technical Team's own test accounts is to be used in a trial, before or after the checks (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is trialled with it (guarantee 10) | Uses synthetic or made-up data or the Technical Team's own test accounts |
+| Data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is to be used in a trial, before or after the checks (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is trialled with it (guarantee 10) | Uses synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts |
 | The reasons for not recommending a candidate are to be published, and no rule says where or by which capability | `tech.undecided.unrecommended-candidate-reasons-publication` | The reasons stay with the evaluation (guarantee 3); nothing is published on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
@@ -122,7 +122,7 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 
 1. What a candidate is evaluated against, and whether the Agent methods engineer's view is needed for every candidate (entry, open question 1).
 2. Decided: a trial waits for licence clearance unless the licence allows evaluation use without signing; the recommendation waits for all checks (decisions-steward-survey, AI & Agent Engineering 9). Decided (R-52, The Board's choice, third open register, tech3-075): the trial owner judges, here the Agent tooling engineer; unclear terms go to Contract counsel and the trial waits (guarantee 9). Open: whether waiting for Contract counsel needs its own error code (see the notes).
-3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data and the Technical Team's own test accounts go into the sandbox; no customer or personal data (guarantee 10).
+3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts go into the sandbox; no customer or personal data (guarantee 10).
 4. Where the reasons for not recommending are published; the third output has no destination (entry, open question 4).
 5. The candidate's arrival and the evaluation's departure cross domain boundaries with no context-map row (entry, open question 5).
 6. Decided: demonstrating is Adoption support's (decisions-steward-survey, AI & Agent Engineering 9; guarantee 8).

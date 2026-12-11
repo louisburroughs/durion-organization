@@ -47,7 +47,7 @@ operations:
         from: "pt:role/site-reliability-engineer"
         personal_data: false
         required: conditional
-        note: "The Product Team's own sandbox (Experimentation & Innovation 14), unless the trial runs in production behind a switch for consenting customers (P-66; collision with Experimentation & Innovation 14 to confirm). No context-map row carries it."
+        note: "The Product Team's own sandbox (Experimentation & Innovation 14), unless the trial runs in production behind a switch for consenting customers (P-66, which governs a Product Team's own trial; Experimentation & Innovation 14 covers only the Technical Team's experiments; confirmed by The Board, K-16). No context-map row carries it."
       - fact: "Business Support's privacy rules"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false

@@ -113,7 +113,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "A team's escalated matter on which the Management Team could not reach consensus, referred and recorded on the Management side (The Board, E-0 and E-3, 10 December 2026). A team never sends one itself; the team-side referral operations (pt hand-over-unresolved-matter, tech record-board-referral, bss record-board-referral) are superseded. Which Management capability records the referral is open (escalated-deadlock-resolution contract, open question 7). Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
+        note: "A team's escalated matter on which the Management Team could not reach consensus, referred and recorded on the Management side (The Board, E-0 and E-3, 10 December 2026). A team never sends one itself; the team-side referral operations (pt hand-over-unresolved-matter, tech record-board-referral, bss record-board-referral) are superseded. The Management Team's Consensus facilitator records the referral (The Board, K-07, 10 December 2026); which Management capability holds the operation is open (escalated-deadlock-resolution contract, open question 7). Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"

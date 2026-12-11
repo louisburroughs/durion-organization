@@ -18,11 +18,11 @@
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
 
-  Scenario: Only synthetic data and the Technical Team's own test accounts are placed in a new sandbox
+  Scenario: Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are placed in a new sandbox
     Given a tools-development sandbox is being set up
     When customer data or personal data is to be placed in it
     Then that data is not placed in the sandbox
-    And the sandbox may be set up with synthetic or made-up data or the Technical Team's own test accounts
+    And the sandbox may be set up with synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts
 
   Scenario: A sandbox is set up from its definition for the Technical Team's tools development
     Given an experiment, a validation or the development of a tool in the Technical Team needs a sandbox
