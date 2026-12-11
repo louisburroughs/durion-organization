@@ -410,14 +410,6 @@ access_capabilities:
   - mgmt:permission/break-glass-access-custody/request-emergency-access-use
   - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
   - mgmt:permission/break-glass-access-custody/list-held-critical-accounts
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-technology-administrator
-- id: mgmt:access/break-glass-access-custody
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/break-glass-access-custody/reassign-emergency-access-custody
   basis: owned_by
   roles:
@@ -3244,14 +3236,6 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/non-payment-service-stop/record-subscription-end
-  basis: owned_by
-  roles:
-  - mgmt:role/billing-operations-specialist
-- id: mgmt:access/non-payment-service-stop
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder
   basis: owned_by
   roles:
@@ -3298,14 +3282,6 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/obligations-register-publication/read-required-condition-entry
-  basis: owned_by
-  roles:
-  - mgmt:role/compliance-officer
-- id: mgmt:access/obligations-register-publication
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/obligations-register-publication/record-reserved-matter-referral
   basis: owned_by
   roles:
@@ -3484,20 +3460,12 @@ access_capabilities:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
 - id: mgmt:access/own-deadlock-handling
-  label: Taking the Management Team's own deadlock to The Board
-  description: Handing a matter the Management Team still cannot agree on to The Board, with each member's position and whose matter it is, and recording The Board's answer.
+  label: Taking the Management Team's own deadlock to the board of directors
+  description: Handing a matter the Management Team still cannot agree on to the board of directors, with each member's position and whose matter it is, and recording the board's answer.
   described: true
   permissions:
   - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
   - mgmt:permission/own-deadlock-handling/record-board-answer
-  basis: owned_by
-  roles:
-  - mgmt:role/management-consensus-facilitator
-- id: mgmt:access/own-deadlock-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/own-deadlock-handling/request-steps-already-taken
   basis: owned_by
   roles:
@@ -5015,14 +4983,6 @@ access_capabilities:
   - mgmt:permission/team-risk-reporting/record-team-agreement
   - mgmt:permission/team-risk-reporting/hand-over-team-risk-report
   - mgmt:permission/team-risk-reporting/read-team-risk-report
-  basis: owned_by
-  roles:
-  - mgmt:role/management-work-coordinator
-- id: mgmt:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - mgmt:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:

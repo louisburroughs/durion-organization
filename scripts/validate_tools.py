@@ -188,7 +188,12 @@ for team, prefix in sorted(prefixes.items()):
                 err(path, f"event {ev.get('id')}: counterpart {ev.get('counterpart')} is not a graph node")
             if ev.get("direction") not in ("emits", "consumes"):
                 err(path, f"event {ev.get('id')}: direction must be emits or consumes")
-            if ev.get("operation") and not str(ev["operation"]).startswith(f"{prefix}:operation/{slug}/"):
+            # who emits an event is read from the file that lists it, never from the id's prefix
+            # (mgmt3-050), so another team's prefix is not an error; an emitting entry names an
+            # operation of this same file (open register 5, tech5-015)
+            file_ops = {op.get("id") for op in d.get("operations") or []}
+            if ev.get("operation") and (not str(ev["operation"]).startswith(f"{prefix}:operation/{slug}/")
+                                        or (ev.get("direction") == "emits" and ev["operation"] not in file_ops)):
                 err(path, f"event {ev.get('id')}: operation is not one of this file's")
             if not re.fullmatch(r"[a-z]+:event/[a-z0-9-]+/[a-z0-9-]+", str(ev.get("id"))):
                 err(path, f"event id {ev.get('id')} is not <prefix>:event/<capability-slug>/<fact-slug>")

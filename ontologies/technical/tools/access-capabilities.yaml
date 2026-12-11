@@ -1521,14 +1521,6 @@ access_capabilities:
   permissions:
   - tech:permission/escalation-to-management/record-facilitation-request
   - tech:permission/escalation-to-management/record-facilitation-request-closed
-  basis: owned_by
-  roles:
-  - tech:role/consensus-facilitator
-- id: tech:access/escalation-to-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - tech:permission/escalation-to-management/withdraw-escalation
   basis: owned_by
   roles:
@@ -2132,14 +2124,6 @@ access_capabilities:
   - tech:permission/membership-change-handling/hand-over-resignation
   - tech:permission/membership-change-handling/record-membership-change
   - tech:permission/membership-change-handling/read-membership-change
-  basis: owned_by
-  roles:
-  - tech:role/membership-coordinator
-- id: tech:access/membership-change-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - tech:permission/membership-change-handling/issue-member-count
   basis: owned_by
   roles:
@@ -3389,14 +3373,6 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/responsibility-cover-planning/request-emergency-access
-  basis: owned_by
-  roles:
-  - tech:role/tmlu-steward
-- id: tech:access/responsibility-cover-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - tech:permission/responsibility-cover-planning/record-emergency-access-use
   basis: owned_by
   roles:

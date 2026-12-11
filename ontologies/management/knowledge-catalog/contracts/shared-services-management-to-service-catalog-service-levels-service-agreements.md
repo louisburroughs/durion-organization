@@ -86,7 +86,7 @@ This is an **agreed message between two parties to an agreement**, published by 
 | A change is brought that Business Support has not decided and recorded | `mgmt.not-ready.service-change-not-decided` | Takes it through its own consensus first |
 | A change is to be recorded with only one side's agreement | `mgmt.not-ready.service-agreement-not-agreed-by-both-sides` | Continues the agreement |
 | The withdrawal or change would move a responsibility a decision from review assigned | `mgmt.undecided.service-withdrawal-moves-responsibility` | Waits for the user's decision |
-| The agreement owner does not agree to a decided change | `mgmt.undecided.service-agreement-disagreement` | Open |
+| The agreement owner does not agree to a decided change | `mgmt.declined.service-agreement-change-not-agreed` (renamed, mgmt5-029) | Open |
 
 ## Links
 

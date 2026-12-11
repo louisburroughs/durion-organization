@@ -5764,7 +5764,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record that a matter the Management Team still cannot agree on, its own after direction or a team's escalated matter, is referred to The Board. Never with coaching content.
+  description: Record that a matter the Management Team still cannot agree on, its own after direction or a team's escalated matter, is referred to the board of directors. Never with coaching content.
   described: true
 - id: mgmt:permission/own-deadlock-handling/record-board-answer
   capability: mgmt:capability/own-deadlock-handling

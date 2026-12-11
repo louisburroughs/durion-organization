@@ -3094,7 +3094,7 @@ nodes:
       stages:
         - name: "Check of the need against budget and buying limits"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward"]
-          gap: "The limits for outside buying are not yet defined (CLAUDE.md known gaps)."
+          gap: "The limits for outside buying are not yet defined (CLAUDE.md known gaps). The rule for the outside-buying cap is decided (fourth open register, P-03 option A); its dollar value waits for the first operating budget (fifth open register, P-02 and P-05)."
         - name: "Build-or-buy position for technical components"
           roles: ["tech:role/sourcing-analyst", "pt:role/product-engineer"]
         - name: "Sourcing advice and selection of the supplier"
@@ -5012,6 +5012,7 @@ nodes:
       stages:
         - name: "Planning of the handover"
           roles: ["pt:role/continuity-steward", "pt:role/work-coordinator"]
+          gap: "Precondition (pt5-046), not a missing capability: for an existing receiving Product Team, that team's consensus to take the product, recorded by the receiving team's pt:role/consensus-facilitator in pt:subdomain/consensus-decisions-escalation (fifth open register, pt5-046)."
         - name: "Transfer of the ontology and product knowledge"
           roles: ["pt:role/continuity-steward", "pt:role/catalog-steward", "pt:role/domain-modeler"]
         - name: "Transfer of operation and access"
@@ -5082,7 +5083,7 @@ nodes:
         - name: "Switching off the product"
           roles: ["pt:role/retirement-coordinator", "pt:role/delivery-engineer"]
         - name: "Report of completion to the Management Team"
-          roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
+          roles: ["pt:role/retirement-coordinator", "pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
           gap: "What happens to the team and its members after retirement is not decided."
   - id: pt:journey/practitioner-research-round
     type: Journey
@@ -15235,6 +15236,11 @@ edges:
     type: relates_to
     props:
       role: "Cost of planned hires for the budget"
+  - from: pt:role/membership-coordinator
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "Gives the team's member count at the end of the reporting period (fifth open register, R-01)"
   - from: pt:role/team-purchasing-coordinator
     to: pt:capability/operating-budget-planning
     type: relates_to
@@ -24174,6 +24180,11 @@ edges:
     props:
       stage: 7
   - from: pt:journey/backup-and-recovery-assurance
+    to: pt:capability/recovery-exercising
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/backup-and-recovery-assurance
     to: mgmt:capability/corporate-continuity-planning
     type: uses
     props:
@@ -25905,12 +25916,6 @@ edges:
     props:
       basis: "pt:catalog/contract/contract-signature-routing precondition 1"
       note: "A customer contract goes to signature only with terms the customer and the team have agreed."
-  - from: pt:capability/contract-signature-routing
-    to: bss:capability/delegated-limits-publication
-    type: requires
-    props:
-      basis: "pt:catalog/contract/contract-signature-routing precondition 2; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team point 4"
-      note: "The limit a contract is tested against is the published one."
   - from: pt:capability/contract-signature-routing
     to: bss:capability/signature-routing
     type: requires

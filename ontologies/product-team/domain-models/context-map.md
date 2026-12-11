@@ -109,7 +109,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Marketing | Customer onboarding & education | Launch readiness request; the area's explicit confirmation back | Steward survey decision Go-to-Market 10 |
 | Consensus decisions & escalation | Marketing | The team's recorded consensus on a launch or a product brand (team decision record) | Steward survey decision Go-to-Market 10, 12 |
 | Team budget & P&L | Marketing | The agreed operating budget available for campaigns before a profit share | Steward survey decision Go-to-Market 13 |
-| Customer success & accounts | Pricing & subscriptions | A change or ending of a subscription asked for by the customer, or at off-boarding; moving an existing customer at renewal | Steward survey decision Go-to-Market 14; open register 3, pt3-048 |
+| Customer success & accounts | Pricing & subscriptions | A change or ending of a subscription asked for by the customer, or at off-boarding; moving an existing customer at renewal; the end date of a subscription central billing has ended | Steward survey decision Go-to-Market 14; open register 3, pt3-048; the end date added by the fifth open register, pt5-063 |
 | Purchasing & outside services | DevOps | The decision to leave the vendor (the approved vendor exit plan) | Open register 3, pt3-032 (10 December 2026) |
 | SRE | Consensus decisions & escalation | An incident needing a decision beyond the Incident coordinator, for referral or a declared emergency | Open register 3, pt3-047 (10 December 2026) |
 | DevOps | Contracts & MCP tool catalog (both ways) | The regeneration of the MCP catalog in the pipeline; the result of the generation back | Open register 3, pt3-043.8 (10 December 2026) |
@@ -177,8 +177,9 @@ Click the diagram to open it full size.
 | Product Ontology → Go-to-Market and Customer Experience | **Published language** | Marketing and support speak the product's approved language, so what is sold and supported matches what is built. |
 | Go-to-Market → Finance | Customer–supplier | Prices drive revenue expectations and the budget. |
 | Finance → Product Evolution | Funding | The profit share can fund R&D (and marketing). |
-| Customer Experience → Product Evolution | Customer–supplier | Feedback and needs shape the roadmap. |
+| Customer Experience ↔ Product Evolution | Customer–supplier | Feedback and needs shape the roadmap, and the roadmap outcome comes back (fifth open register, pt5-051). |
 | Product Evolution ↔ Product Development | Partnership | The roadmap sets priorities; building surfaces discoveries. |
+| Product Evolution ↔ Go-to-Market | Partnership | Fifth open register, pt5-051: Product Evolution and Go-to-Market evolve together, each keeping its own model. |
 | Product Evolution → Product Ontology | Customer–supplier | Scope changes and new proposals start with the model. |
 | Management → Product Evolution | Consensus | The roadmap and proposals are collective decisions. |
 | Business Support → Management | **ACL in the team** | Coaching and advice support the team's own process; the team keeps its own TMLUs. |
@@ -222,15 +223,15 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 61 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 62 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Product Team interfaces with the Technical Team: 34 interfaces with 13 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Product Team interfaces with the Technical Team: 36 interfaces with 13 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 57 interfaces with 17 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 57 interfaces with 17 subdomains (1 more in the table not drawn)" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Management Team
@@ -244,7 +245,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product engineering | approved standards | Into the Product Team |
 | Pricing & subscriptions | billing data, including each subscription's end at off-boarding or retirement | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
-| Consensus decisions & escalation | limits, contract signature; a matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision, with the team's withdrawal of the escalation when it reaches consensus itself (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and the decision back, with The Board's answer on the Management Team's referral (The Board, E-0 to E-3, 10 December 2026) | Two-way |
+| Consensus decisions & escalation | limits, contract signature; a matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision, with the team's withdrawal of the escalation when it reaches consensus itself (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and the decision back, with the board of directors' answer on the Management Team's referral (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Profit participation allocation | bonus allocations ⇄ failing bonus items, with reasons | Two-way |
 | Membership & hiring | hiring procedures & conditions ⇄ hires | Two-way |
 | Purchasing & outside services | purchases for payment | Out to the Management Team |
@@ -263,7 +264,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
 | SRE | The risk from the team's own AI agents; risk insight back | Two-way |
 | SRE | Results of the team's recovery tests, to Enterprise risk, for the corporate continuity plan; a report, never a gate (fourth open register, mgmt4-056 row 3) | Out to the Management Team |
-| Consensus decisions & escalation | The Management Team's decision on an escalated matter (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and notice that the matter has stalled; direction on a risk treatment the team and Enterprise risk did not agree, returned to the team (Q-030) | Into the Product Team |
+| Consensus decisions & escalation | The Management Team's decision on an escalated matter (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), the board of directors' answer on the Management Team's referral, and notice that the matter has stalled; direction on a risk treatment the team and Enterprise risk did not agree, returned to the team (Q-030) | Into the Product Team |
 | Profit participation allocation | Corporate bonus rules | Into the Product Team |
 | Team budget & P&L | The team's agreed budget, registered | Out to the Management Team |
 | Team budget & P&L | Actuals from the books, including issued credits and refunds as costs | Into the Product Team |
@@ -294,6 +295,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Responsibilities & TMLUs | The original TMLU of a member when a termination case concerning the member starts, to Governance (the team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Out to the Management Team |
 | Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into the Product Team |
 | Customer success & accounts | Above-limit credit or refund: the team's request, to Governance; Governance's recorded exception or decline back (Q-093) | Two-way |
+| The subdomain that refers (named in the message) | A reserved matter the team refers itself to Compliance, after Business Support's compliant-path design named it reserved (Q-046; referred, not escalated) (fifth open register, mgmt5-015) | Out to the Management Team |
 | Product succession & continuity | The report that a retirement's steps are done, to Product portfolio management; its confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as done) back (Q-139) | Two-way |
 | Product succession & continuity | The signed terms of a product's sale or spin-off that bind the hand-over (what transfers, to whom, and by when) and the approved IP assignment, from Product portfolio management; never the price or negotiation papers (fourth open register, pt4-066) | Into the Product Team |
 
@@ -339,6 +341,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Into the Product Team |
 | Customer success & accounts | Breach decision for customers; "notice delivered", or a failed delivery (after the retry on the account's other recorded contact), per customer back for the breach record (open register 2, pt2-019) | Two-way |
 | Knowledge acquisition & practitioner research | Privacy referral of research or assessment work | Out to the Business Support Team |
+| Knowledge acquisition & practitioner research | Retention schedule and legal holds for research records, from Records management & retention; the report that research records were kept or disposed of, back (fifth open register, pt5-065) | Two-way |
 | Team budget & P&L | Dispute of a figure in an explained P&L (Q-095) | Out to the Business Support Team |
 | Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team; the signature result back, or the contract returned with the reason when a listed signer declines (open register 2, bss2-026) | Two-way |
 | Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
@@ -353,7 +356,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Domain modeling & context mapping | Advice on authorizing reuse of a registered model | Two-way |
 | Membership & hiring | Notice of the hand-over, which triggers the applicant-record transfer | Out to the Business Support Team |
 | Membership & hiring | Member count, to Service usage & demand reporting, at the end of the reporting period, as a number only with no names, for the small-group rule; only yes or no ("fewer than 5") enters the usage report (fourth open register, bss4-056) | Out to the Business Support Team |
-| Membership & hiring | Fitting recruiting partners with the sourcing advice and the check results (vendor security and privacy impact; passed, not passed or not yet done; no assessment detail); the team's request for a search or for engagement help back (open register 3, bss3-025) | Two-way |
+| Membership & hiring | Fitting recruiting partners with the sourcing advice and the check results (vendor security and privacy impact; passed, not passed or not yet done; no assessment detail); the team's request for a search or for engagement help back (open register 3, bss3-025); the agreed terms and the signed partner contract back (a terms summary and the contract record's reference, not the contract text) (fifth open register, bss5-054) | Two-way |
 | Purchasing & outside services | Summary of an incident's outcome and the notification decision, without the incident record, from Security operations & incident response and Privacy & data protection; a conditional input, never a precondition | Into the Product Team |
 | DevOps | What the vendor contract obliges on the return of data, from Contract ending and transfer support | Into the Product Team |
 | Purchasing & outside services | Vendor management advice: supplier-risk guidance and checklist, on request, for the team's own vendor contract (advice only, no gate) | Into the Product Team |
@@ -387,7 +390,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Product design & UX | design methods & systems | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs; registry and data catalog difference notice to the governing team | Two-way |
 | Catalog stewardship & change control | The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing (fourth open register, pt4-064) | Two-way |
-| DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way |
+| DevOps | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row); the tooling for a mandatory change, as help to meet it (fifth open register, mgmt5-026) | Two-way |
 | DevOps | A warning of a fault in delivery tooling, from API documentation & contract tooling; advice, DevOps decides (fourth open register, tech4-056) | Into the Product Team |
 | SRE | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back | Two-way |
 | Membership & hiring | members available for selection; for a member the team has selected and who consents to the move, the hand-over of the member's skills and remaining development needs, with the member taking part (C-29; fourth open register, tech4-070) | Into the Product Team |
@@ -396,6 +399,8 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Catalog stewardship & change control | The method for checking that a rule is right | Into the Product Team |
 | Catalog stewardship & change control | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review, from Ontology engineering methods; using it is optional (open register 3, tech3-036) | Into the Product Team |
 | SRE | A validation run the team chooses to host in its sandbox, from Generalization & validation: the item to validate and the checks to run in; the outcome of the run back (open register 3, tech3-034) | Two-way |
+| SRE | Masked product material for a sandbox, with its masking statement, to Tools-development sandboxes (C-05, P-21; fifth open register, pt5-059, bss5-041) | Out to the Technical Team |
+| SRE | Masked product material for reverse engineering, with its masking statement, to Ontology engineering methods; tooling reads inside the team's environment (C-05, P-69; fifth open register, pt5-059) | Out to the Technical Team |
 | Purchasing & outside services | Requests for a build-or-buy evaluation and a vendor and licence assessment; the assessment back | Two-way |
 | SRE | Agent evaluation tooling | Into the Product Team |
 | Product engineering | Agent evaluation tooling | Into the Product Team |

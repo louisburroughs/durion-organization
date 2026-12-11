@@ -82,8 +82,21 @@ for team, prefix in sorted(prefixes.items()):
     for f in files:
         cap = f.get("capability") or ""
         left = [op["permission"] for op in f.get("operations") or [] if op.get("permission") and op["permission"] not in covered]
-        if left:
-            bundles.append({"id": f"{prefix}:access/{cap.split('/')[-1]}", "label": "TODO", "description": "TODO",
+        bid = f"{prefix}:access/{cap.split('/')[-1]}"
+        same = next((b for b in bundles if b["id"] == bid and b.get("described")), None)
+        if left and same is None and bid in kept:
+            # described bundle whose old permissions are all gone: keep its text for the new ones
+            same = dict(kept[bid], permissions=[])
+            bundles.append(same)
+        if left and same:
+            # a described bundle already has this capability's id: add the permissions to it and
+            # keep its text (open register 5, mgmt5-039); list each one so the change is seen
+            same["permissions"] = same["permissions"] + left
+            covered |= set(left)
+            for p in left:
+                print(f"added {p} to described bundle {bid}")
+        elif left:
+            bundles.append({"id": bid, "label": "TODO", "description": "TODO",
                             "described": False, "permissions": left,
                             **({"basis": "owned_by", "roles": [owner[cap]]} if cap in owner else
                                # no accountable role yet (a parked role question): the operations' calling roles

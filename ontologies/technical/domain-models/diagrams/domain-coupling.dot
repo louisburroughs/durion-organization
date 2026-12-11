@@ -9,6 +9,8 @@ digraph G {
   DL [label="Delivery Practices
 & Tooling", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
   TD [label="Talent Development", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  TM [label="Team Management", fillcolor="#f4f8fe", color="#2b4c78", fontcolor="#1c2e48", fontsize=24, margin="0.35,0.2"];
+  BSN [label="Business Support Team\nadvice", fillcolor="#f1edf8", color="#6a4fa0", fontcolor="#121213", fontsize=22];
   PTM [label="Product Teams", fillcolor="#d7f3f0", color="#158f83", fontcolor="#121213", fontsize=24, penwidth=3];
   GOVN [label="Management Team\n(approves standards)", fillcolor="#fbf3e4", color="#a06a1a", fontcolor="#121213", fontsize=22];
   PTM -> EX [label="local innovations\nACL: generalize into reusable assets", color="#158f83", fontcolor="#158f83", penwidth=2.4];
@@ -25,4 +27,12 @@ digraph G {
   AR -> PTM [label="open host: reusable components,\npatterns, adoption by choice", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   KE -> PTM [label="open host: methods,\ntemplates, coaching", color="#158f83", fontcolor="#158f83", penwidth=2.4];
   DL -> PTM [label="open host: tooling\nteams run it themselves", color="#158f83", fontcolor="#158f83", penwidth=2.4];
+  TD -> TM [label="partnership:\nadmission, TMLU, readiness", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  EX -> AI [label="partnership:\nfindings & sandboxes ⇄ tooling", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  KE -> EX [label="customer-supplier:\nregistered models packaged", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  AI -> AR [label="partnership:\nversions, drafts ⇄ rules, checks", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  KE -> AR [label="customer-supplier:\nguideline proposals", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  TM -> EX [label="customer-supplier:\nsandbox budget, research days", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  TM -> GOVN [label="customer-supplier:\nhires, allocations, risk ⇄ decisions", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.4];
+  BSN -> TM [label="open host: facilitation, screening,\ntraining, financial advice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
 }

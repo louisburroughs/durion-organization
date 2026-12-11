@@ -98,7 +98,7 @@ operations:
       - "mgmt.not-found.service-agreement-not-found"
       - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
       - "mgmt.undecided.service-withdrawal-moves-responsibility"
-      - "mgmt.undecided.service-agreement-disagreement"
+      - "mgmt.declined.service-agreement-change-not-agreed"
     permission: "mgmt:permission/service-agreement-management/record-agreed-change"
     callers:
       roles:

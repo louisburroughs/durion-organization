@@ -2416,14 +2416,6 @@ access_capabilities:
   permissions:
   - bss:permission/policy-non-conformance-handling/record-risk-acceptance
   - bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
-  basis: owned_by
-  roles:
-  - bss:role/security-risk-architect
-- id: bss:access/policy-non-conformance-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - bss:permission/policy-non-conformance-handling/record-agreed-path
   basis: owned_by
   roles:
@@ -2733,14 +2725,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/quote-comparison/issue-corrected-quote-comparison
-  basis: owned_by
-  roles:
-  - bss:role/sourcing-advisor
-- id: bss:access/quote-comparison
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - bss:permission/quote-comparison/publish-quote-comparison-template
   basis: owned_by
   roles:
@@ -3001,14 +2985,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/responsibility-allocation/request-emergency-access
-  basis: owned_by
-  roles:
-  - bss:role/bss-tmlu-record-keeper
-- id: bss:access/responsibility-allocation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - bss:permission/responsibility-allocation/record-emergency-access-use
   basis: owned_by
   roles:

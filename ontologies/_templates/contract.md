@@ -16,9 +16,6 @@ sources: []                            # RAG ids, domain-map and context-map pat
 ---
 
 <!--
-TEMPLATE STATUS: Proposed (status: draft). Proposed by the Technical Team (Knowledge Engineering,
-Specification & contract methods); not approved as a standard. Delete this comment in a real contract.
-
 How to use it
 - One file, two kinds. Keep the block for your `contract_kind` and delete the other. Aim for under a page.
 - Save it as `knowledge-catalog/contracts/<slug>.md` in the team that owns the capability, or, for a

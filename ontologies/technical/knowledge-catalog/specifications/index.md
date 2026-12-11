@@ -46,10 +46,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Component inventory tooling](component-inventory-tooling.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 11 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 11 scenarios. | draft |
-| [Contract compatibility checking](contract-compatibility-checking.feature) | 7 scenarios. | draft |
+| [Contract compatibility checking](contract-compatibility-checking.feature) | 8 scenarios. | draft |
 | [Cross-context validation](cross-context-validation.feature) | 11 scenarios. | draft |
 | [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 7 scenarios. | draft |
-| [Cross-team migration method](cross-team-migration-method.feature) | 10 scenarios. | draft |
+| [Cross-team migration method](cross-team-migration-method.feature) | 11 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 11 scenarios. | draft |
 | [Decision input to standards](decision-input-to-standards.feature) | 6 scenarios. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
@@ -74,11 +74,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.feature) | 5 scenarios. | draft |
 | [Learning effectiveness review](learning-effectiveness-review.feature) | 12 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 7 scenarios. | draft |
-| [Mandatory change tooling](mandatory-change-tooling.feature) | 9 scenarios. | draft |
+| [Mandatory change tooling](mandatory-change-tooling.feature) | 10 scenarios. | draft |
 | [MCP catalog refresh](mcp-catalog-refresh.feature) | 7 scenarios. | draft |
 | [MCP specification tracking](mcp-specification-tracking.feature) | 5 scenarios. | draft |
 | [MCP tool catalog generation](mcp-tool-catalog-generation.feature) | 10 scenarios. | draft |
-| [Member transfer handover](member-transfer-handover.feature) | 9 scenarios. | draft |
+| [Member transfer handover](member-transfer-handover.feature) | 10 scenarios. | draft |
 | [Membership change handling](membership-change-handling.feature) | 6 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 9 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 8 scenarios. | draft |
@@ -99,10 +99,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Ontology method coaching](ontology-method-coaching.feature) | 5 scenarios. | draft |
 | [Ontology practice assessment](ontology-practice-assessment.feature) | 5 scenarios. | draft |
 | [Ontology rule correction method](ontology-rule-correction-method.feature) | 5 scenarios. | draft |
-| [OpenAPI specification generation](openapi-specification-generation.feature) | 7 scenarios. | draft |
-| [Pattern catalog curation](pattern-catalog-curation.feature) | 9 scenarios. | draft |
+| [OpenAPI specification generation](openapi-specification-generation.feature) | 8 scenarios. | draft |
+| [Pattern catalog curation](pattern-catalog-curation.feature) | 10 scenarios. | draft |
 | [Permissions file tooling](permissions-file-tooling.feature) | 6 scenarios. | draft |
-| [Pipeline automation](pipeline-automation.feature) | 5 scenarios. | draft |
+| [Pipeline automation](pipeline-automation.feature) | 6 scenarios. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.feature) | 9 scenarios. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.feature) | 8 scenarios. | draft |
 | [Placed person admission](placed-person-admission.feature) | 10 scenarios. | draft |
@@ -127,15 +127,15 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 6 scenarios. | draft |
 | [Reuse readiness assessment](reuse-readiness-assessment.feature) | 4 scenarios. | draft |
-| [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 11 scenarios. | draft |
+| [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 12 scenarios. | draft |
 | [Rule correctness review method](rule-correctness-review-method.feature) | 7 scenarios. | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.feature) | 6 scenarios. | draft |
-| [Sandbox provisioning](sandbox-provisioning.feature) | 12 scenarios. | draft |
+| [Sandbox provisioning](sandbox-provisioning.feature) | 13 scenarios. | draft |
 | [Sandbox upkeep](sandbox-upkeep.feature) | 13 scenarios. | draft |
 | [Security policy incorporation](security-policy-incorporation.feature) | 5 scenarios. | draft |
-| [Semantic model registration](semantic-model-registration.feature) | 6 scenarios. | draft |
+| [Semantic model registration](semantic-model-registration.feature) | 7 scenarios. | draft |
 | [Shared model adoption support](shared-model-adoption-support.feature) | 5 scenarios. | draft |
-| [Shared model fault notification](shared-model-fault-notification.feature) | 8 scenarios. | draft |
+| [Shared model notification](shared-model-fault-notification.feature) | 8 scenarios. | draft |
 | [Shared vendor selection](shared-vendor-selection.feature) | 10 scenarios. | draft |
 | [Standard billing integration](standard-billing-integration.feature) | 6 scenarios. | draft |
 | [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |

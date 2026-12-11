@@ -2446,14 +2446,6 @@ access_capabilities:
   - pt:permission/member-selection-and-hiring/request-training
   - pt:permission/member-selection-and-hiring/record-hire-outcome
   - pt:permission/member-selection-and-hiring/record-hiring-ended
-  basis: owned_by
-  roles:
-  - pt:role/membership-coordinator
-- id: pt:access/member-selection-and-hiring
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/member-selection-and-hiring/request-partner-search
   - pt:permission/member-selection-and-hiring/request-partner-engagement-help
   basis: owned_by
@@ -2879,14 +2871,6 @@ access_capabilities:
   described: true
   permissions:
   - pt:permission/price-setting/request-pricing-advice
-  basis: owned_by
-  roles:
-  - pt:role/pricing-steward
-- id: pt:access/price-setting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/price-setting/request-price-outside-limit
   basis: owned_by
   roles:
@@ -3295,14 +3279,6 @@ access_capabilities:
   - pt:permission/production-ai-agent-oversight/decline-agent-control-change
   - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
   - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
-  basis: owned_by
-  roles:
-  - pt:role/site-reliability-engineer
-- id: pt:access/production-ai-agent-oversight
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
   basis: owned_by
   roles:
@@ -3693,14 +3669,6 @@ access_capabilities:
   described: true
   permissions:
   - pt:permission/responsibility-allocation/request-emergency-access
-  basis: owned_by
-  roles:
-  - pt:role/tmlu-steward
-- id: pt:access/responsibility-allocation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/responsibility-allocation/record-emergency-access-use
   basis: owned_by
   roles:
@@ -4726,14 +4694,6 @@ access_capabilities:
   - pt:permission/team-risk-reporting/approve-team-risk-report
   - pt:permission/team-risk-reporting/hand-over-team-risk-report
   - pt:permission/team-risk-reporting/read-team-risk-report
-  basis: owned_by
-  roles:
-  - pt:role/work-coordinator
-- id: pt:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - pt:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:

@@ -7,9 +7,6 @@ sources: []
 ---
 
 <!--
-TEMPLATE STATUS: Proposed (status: draft). Proposed by the Technical Team (Knowledge Engineering,
-Specification & contract methods); not approved as a standard. Delete this comment in a real file.
-
 One file per team: `knowledge-catalog/contracts/errors.md`. The team that raises a code defines it;
 callers cite the full code, and its prefix shows which file holds it.
 
@@ -24,6 +21,9 @@ Classes (the same seven for every team):
 - `withdrawn`: the other party stopped.
 - `provider-unavailable`: a third party cannot deliver.
 - `undecided`: no rule exists yet, so stop and raise an open question.
+
+The Meaning and What the caller does next columns, and any message a tool returns with a code, name the
+condition by kind of fact; they never hold personal data, a person's name or a record's value.
 -->
 
 # <Team> error vocabulary

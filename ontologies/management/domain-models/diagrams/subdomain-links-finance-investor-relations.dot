@@ -48,6 +48,7 @@ digraph G {
   x_procurement__payables [label="Procurement\n(Shared Operations)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_workplace_technology_support__payables [label="Workplace technology &\nsupport\n(Shared Operations)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_governance__payables [label="Governance\n(Strategy & Governance)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_team_budget__payables [label="Team budget &\nprofit-share\nallocation\n(Team Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_compliance__tax_statutory_filings [label="Compliance\n(Risk & Compliance)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_capital_planning -> s_new_investor_relations [label="Funding needs", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   s_capital_planning -> s_existing_investor_relations [label="Use of capital, returns", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
@@ -164,7 +165,7 @@ digraph G {
   m35 [label="Platform administration of the\nfinance system (accounts,\nintegrations, vendor contact);\nsystem requirement needs,\nacceptance and access\nconfirmation …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_accounting_financial_reporting -> m35 [color="#2b4c78", penwidth=1.8, dir=back];
   m35 -> x_workplace_technology_support__accounting_financial_reporting [color="#2b4c78", penwidth=1.8, dir=forward];
-  m36 [label="Retirement decision with its\nend date; discretionary\ncredits once the team is gone", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m36 [label="Retirement decision with its\nend date; discretionary\ncredits once the team is gone;\nthe venture envelope set at\nauthorization (amount, time\nbox …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_product_portfolio_management__accounting_financial_reporting -> m36 [color="#2b4c78", penwidth=1.8, dir=none];
   m36 -> s_accounting_financial_reporting [color="#2b4c78", penwidth=1.8, dir=forward];
   m37 [label="Confirmation of receipt before\nan invoice is payable (for a\npurchase this subdomain\nraises)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
@@ -188,15 +189,18 @@ digraph G {
   m43 [label="Confirmation of receipt before\nan invoice is payable (for a\npurchase this subdomain\nraises)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_governance__payables -> m43 [color="#2b4c78", penwidth=1.8, dir=none];
   m43 -> s_payables [color="#2b4c78", penwidth=1.8, dir=forward];
-  m44 [label="Tax rules", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  s_tax_statutory_filings -> m44 [color="#2b4c78", penwidth=1.8, dir=back];
-  m44 -> x_compliance__tax_statutory_filings [color="#2b4c78", penwidth=1.8, dir=none];
-  m45 [label="Facts and records for a\ngovernment inquiry", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  s_tax_statutory_filings -> m45 [color="#2b4c78", penwidth=1.8, dir=none];
-  m45 -> x_compliance__tax_statutory_filings [color="#2b4c78", penwidth=1.8, dir=forward];
-  m46 [label="The need for a legal hold", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m44 [label="The Management Team's own team\npurchases, made within its\nlimits, for payment through\nTeam purchase payment; the row\nto Procurement stays for …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_team_budget__payables -> m44 [color="#2b4c78", penwidth=1.8, dir=none];
+  m44 -> s_payables [color="#2b4c78", penwidth=1.8, dir=forward];
+  m45 [label="Tax rules", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_tax_statutory_filings -> m45 [color="#2b4c78", penwidth=1.8, dir=back];
+  m45 -> x_compliance__tax_statutory_filings [color="#2b4c78", penwidth=1.8, dir=none];
+  m46 [label="Facts and records for a\ngovernment inquiry", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_tax_statutory_filings -> m46 [color="#2b4c78", penwidth=1.8, dir=none];
   m46 -> x_compliance__tax_statutory_filings [color="#2b4c78", penwidth=1.8, dir=forward];
+  m47 [label="The need for a legal hold", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_tax_statutory_filings -> m47 [color="#2b4c78", penwidth=1.8, dir=none];
+  m47 -> x_compliance__tax_statutory_filings [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Management Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

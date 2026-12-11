@@ -2097,7 +2097,7 @@ nodes:
   - id: bss:role/bss-consensus-steward
     type: Actor
     label: "Business Support consensus steward"
-    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team and recording its decision (E-3), without authority over members. Sends the matter and records The Board's answer when it comes back on the Management Team's referral (K-02; fourth open register, bss4-059). Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
+    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team and recording its decision (E-3), without authority over members. Sends the matter and records the board of directors' answer when it comes back on the Management Team's referral (K-02; fourth open register, bss4-059). Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
     props:
       status: candidate
       basis: proposal
@@ -2492,7 +2492,7 @@ nodes:
           roles: ["bss:role/people-practice-trainer"]
         - name: "Check for re-identification risk before a pattern leaves Business Support"
           roles: ["bss:role/privacy-officer", "bss:role/self-management-coach"]
-          gap: "Required before Organizational well-being (Management steward survey, Human Resources 17) and, as a Proposal, before a kaizen or gemba walk with other teams; which capability holds the check is open (contract open question 3); P-16 needs evidence (bss4-080). Fourth open register, bss4-063."
+          gap: "Required before Organizational well-being (Management steward survey, Human Resources 17) and, before a kaizen or gemba walk with other teams, which receives only a pattern that has passed the check (bss5-035). The check is held by bss:capability/data-protection-impact-checks (fifth open register, bss5-034, option C); the coach hands over the pattern already stripped. P-16 needs evidence (bss5-075; bss4-080). Fourth open register, bss4-063."
         - name: "Use in kaizen and gemba walks"
           roles: ["bss:role/improvement-walk-host"]
   - id: bss:journey/security-incident-response
@@ -4694,8 +4694,8 @@ nodes:
         - name: "Exploration of lower-cost or phased alternatives"
           roles: ["bss:role/pricing-and-budget-advisor", "bss:role/sourcing-advisor"]
         - name: "Route for a decision above the team's limits"
-          roles: ["mgmt:role/financial-controller", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
-          gap: "The Management Team's above-limit purchase decision: the CEO decides and the Corporate secretary records it (D-07, R-31; fourth open register, bss4-020). Whether the Financial controller stays at this stage, and whether the two other stage 3 capabilities stay beside it, is not decided."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          gap: "The Management Team's above-limit purchase decision: the CEO decides (accountable) and the Corporate secretary records it and returns it to the team (contributing) (D-07, R-31; fourth open register, bss4-020). The Financial controller leaves this stage (R-05, bss5-072; fifth open register, 11 December 2026). The decision is above-limit-purchase-decision, with above-limit-contract-signature beside it as the step that follows (bss5-049)."
         - name: "Team choice among the options"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-finance-steward"]
   - id: bss:journey/recruiting-partner-sourcing-advice
@@ -11323,6 +11323,13 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:term/deadlock-of-the-management-team
+    type: Concept
+    label: "Deadlock (of the Management Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 edges:
   - from: bss:domain/service-management
     to: bss:team
@@ -11593,6 +11600,11 @@ edges:
     type: relates_to
     props:
       role: "destination of the amount allocated there"
+  - from: bss:capability/profit-participation-calculation
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "destination of the Management Team's own share"
   - from: bss:capability/product-results-explanation
     to: bss:subdomain/product-economics-profit-participation
     type: part_of
@@ -13167,6 +13179,11 @@ edges:
     type: relates_to
     props:
       role: "source of the team's budget risks"
+  - from: bss:capability/team-risk-reporting
+    to: mgmt:capability/risk-insight-sharing
+    type: relates_to
+    props:
+      role: "receives the risk insight back (bss4-061; bss5-062)"
   - from: bss:capability/contract-ending-and-transfer-support
     to: bss:subdomain/contract-support
     type: part_of
@@ -14668,6 +14685,11 @@ edges:
     type: relates_to
     props:
       role: "Supply of the recorded requests behind each report"
+  - from: bss:role/bss-membership-coordinator
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "Gives the member count at the end of the reporting period (a number only, no names; R-01)"
   - from: bss:capability/demand-and-capacity-planning
     to: bss:role/service-demand-analyst
     type: owned_by
@@ -20026,11 +20048,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: bss:journey/over-limit-purchase-advice
-    to: mgmt:capability/team-spending-decisions
-    type: uses
-    props:
-      stage: 3
   - from: bss:journey/over-limit-purchase-advice
     to: mgmt:capability/above-limit-contract-signature
     type: uses

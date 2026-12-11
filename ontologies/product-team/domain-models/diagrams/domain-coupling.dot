@@ -17,8 +17,9 @@ digraph G {
   ON -> CX [label="published language:\ngrounded answers", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   GM -> EC [label="customer-supplier:\nrevenue expectations", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   EC -> EV [label="profit share:\nR&D fund", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
-  CX -> EV [label="customer-supplier:\nfeedback & needs", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
+  CX -> EV [label="customer-supplier:\nfeedback & needs, roadmap outcome", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
   EV -> DV [label="partnership:\npriorities ⇄ discoveries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
+  EV -> GM [label="partnership", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4, dir=both];
   EV -> ON [label="scope changes,\nproposed ontologies", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   SG -> EV [label="consensus decisions", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.4];
   BST -> SG [label="ACL in the team: coaching & advice\nteam keeps its own TMLUs", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.4];
