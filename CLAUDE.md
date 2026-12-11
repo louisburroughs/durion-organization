@@ -44,6 +44,7 @@ poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/models.py           Pydantic models of the graph files (read only); run it to prove the data loads unchanged
 scripts/catalog_models.py   Pydantic models of the catalog front matter, specification headers and error and glossary rows (read only); run it to prove they load unchanged
+scripts/tool_models.py      Pydantic models of the tool designs: operations files and the assembled permissions, access capabilities and lexicon (design only); run it to prove they load unchanged
 scripts/generate_schema.py  writes ontologies/_schemas/knowledge-graph.schema.json from the models (`--check` to compare; in CI)
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
 scripts/generate_capability_maps.py  writes each team's capability-map.md, role-map.md and journey-map.md from its graph.yaml
